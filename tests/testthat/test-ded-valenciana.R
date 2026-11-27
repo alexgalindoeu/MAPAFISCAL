@@ -249,3 +249,19 @@ test_that("C. Valenciana ac): gastos de salud (cinco conceptos, límites por con
   expect_equal(liquidar(pareja(), modo="individual")$deducciones_autonomicas$detalle$gastos_salud_bucodental, 150) # 30 % · (600 + 200)
   expect_equal(liquidar(pareja("d2"), modo="individual")$deducciones_autonomicas$detalle$gastos_salud_bucodental, 120) # 30 % · (200 + 200)
 })
+
+test_that("C. Valenciana b): nacimiento o adopción múltiples, 246 € por parto", {
+  # Ver docs/03, «C. Valenciana: nacimiento o adopción múltiples (art. 4.Uno.b)».
+  gem <- list(persona("h1","descendiente",0, nacido_en_ejercicio=TRUE), persona("h2","descendiente",0, nacido_en_ejercicio=TRUE))
+  pareja <- function(pm, sal2 = 20000) nuevo_hogar("v","ES-VC", c(list(
+    persona("d1","declarante",34, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",33, trabajo=if (sal2 > 0) list(dinerarias=sal2, cotizaciones_ss=1270) else NULL)), gem),
+    tipo_unidad_familiar="biparental", parto_multiple=pm)
+  det <- function(h, m) liquidar(h, modo=m)$deducciones_autonomicas$detalle$nacimiento_adopcion_multiple
+  expect_equal(det(pareja(TRUE), "individual"), 123)            # 246 / 2 progenitores
+  expect_equal(det(pareja(TRUE, 0), "conjunta"), 246)           # base 26.095 − 3.400 < 44.000
+  expect_null(det(pareja(FALSE), "individual"))                 # sin parto múltiple
+  mono <- nuevo_hogar("v","ES-VC", c(list(persona("d1","declarante",34,
+    trabajo=list(dinerarias=32000, cotizaciones_ss=2032))), gem), tipo_unidad_familiar="monoparental", parto_multiple=TRUE)
+  expect_equal(det(mono, "individual"), 166.62)                 # base 27.968: 246 · (1 − 968/3.000)
+})

@@ -54,7 +54,7 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
-  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente"]);
+  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente", "requiere_parto_multiple"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -104,6 +104,9 @@ function cuanto(d) {
     }
     case "fija_por_hijo_nacido": {
       const o = d.importes_por_orden;
+      // solo un importe por el parto o la adopción múltiple (C. Valenciana, art. 4.Uno.b)
+      if (!o && !d.importe && d.importe_multiple && d.requiere_parto_multiple && (d.anios_ventana || 1) === 1 && !d.multiple_por_hijo)
+        return `${eur(d.importe_multiple)} por cada parto múltiple o por las adopciones múltiples (dos o más en la misma fecha) del año`;
       let s = o ? textoPorOrden(o)
                 : `${eur(d.importe)} por cada hijo${d.importe_conjunta != null ? ` (${eur(d.importe_conjunta)} en tributación conjunta)` : ""}`;
       if (!s) return null;
@@ -160,6 +163,7 @@ function requisitos(d) {
   else if (fc === "no") r.push("No ser familia numerosa");
   else if (fc != null) return null;
   if (d.requiere_familia_numerosa_reciente) r.push("Haber obtenido el título de familia numerosa con efectos desde el 1 de enero de 2023: se aplica el año en que se obtiene y los dos siguientes");
+  if (d.requiere_parto_multiple) r.push("Que los hijos nazcan de un parto múltiple o se adopten dos o más en la misma fecha, y den derecho al mínimo por descendientes");
   if (d.requiere_monoparental) r.push("Ser familia monoparental");
   if (d.requiere_titulo_monoparental) r.push(`Tener el título de familia monoparental de categoría ${d.requiere_titulo_monoparental}`);
   if (d.requiere_discapacidad_grado != null) {

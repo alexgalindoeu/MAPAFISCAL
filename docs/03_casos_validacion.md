@@ -937,6 +937,20 @@ factor 1 − (base − 54.000) / 6.000.
 | Ídem, individual del primero | 30 % · (600 + 400/2) = 240 → 150 | **150 €** |
 | Ídem, individual del segundo | 30 % · (200 + 400/2) | **120 €** |
 
+### C. Valenciana: nacimiento o adopción múltiples (art. 4.Uno.b), 2026-11-27)
+
+Art. 4.Uno.b) Ley 13/1997: **246 €** por parto múltiple o por dos o más adopciones constituidas
+en la misma fecha del ejercicio, una vez por el hecho (no por hijo), con los límites y la
+reducción de los apartados Cuatro y Cinco (30.000/47.000 €; entre 27.000-30.000 y 44.000-47.000,
+factor 1 − (base − 27.000)/3.000). Si tienen derecho los dos progenitores, a partes iguales.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Pareja (30.000 + 20.000 €), gemelos, individual (`vc_parto_multiple`) | 246 / 2 | **123 €** cada uno |
+| Ídem, sin sueldo del cónyuge, conjunta | base 26.095 − 3.400 = 22.695 < 44.000 | **246 €** |
+| Sin parto múltiple | — | **0 €** |
+| Monoparental, 32.000 € (base 27.968), gemelos | 246 · (1 − 968/3.000) | **166,62 €** |
+
 ## Deducciones autonómicas — Castilla-La Mancha (Ley 8/2013)
 
 Codificadas en `tests/testthat/test-ded-clm.R`. 9 deducciones (de ~30).

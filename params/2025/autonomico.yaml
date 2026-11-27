@@ -2147,6 +2147,25 @@ territorios:
           base_max_conjunta: 47000
           taper_individual: [27000, 30000]
           taper_conjunta: [44000, 47000]
+        # Art. 4.Uno.b): 246 € por parto múltiple o por dos o más adopciones en la misma fecha,
+        # una vez por el hecho (no por hijo), prorrateado entre los progenitores. Compatible con
+        # a), c) y d). Los incrementos por despoblamiento (aa) son incompatibles para el mismo
+        # descendiente con a), b) y c): basta con excluir los de a), que ya incluyen a los nacidos
+        # en el ejercicio con los mismos límites de renta.
+        - id: nacimiento_adopcion_multiple
+          norma: "Art. 4.Uno.b), Cuatro y Cinco Ley 13/1997"
+          estado: confirmado
+          fuente: "Art. 4.Uno.b), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento o adopción múltiples» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-multiples.html)"
+          tipo: fija_por_hijo_nacido
+          anios_ventana: 1
+          importe: 0
+          importe_multiple: 246      # una vez por el parto o las adopciones de la misma fecha
+          requiere_parto_multiple: true
+          prorratea_progenitores: true
+          base_max_individual: 30000
+          base_max_conjunta: 47000
+          taper_individual: [27000, 30000]
+          taper_conjunta: [44000, 47000]
         # Art. 4.Uno.d): una sola deducción «por familia numerosa o monoparental»; las cuatro
         # variantes forman el grupo `fn_monoparental_vc` (se aplica la mayor, no se acumulan).
         - id: familia_numerosa_general
@@ -2601,7 +2620,6 @@ territorios:
           descendientes_min: 3
           descendientes_sin_deduccion: nacimiento_adopcion
       pendientes:
-        - nacimiento_adopcion_multiple
         - nacimiento_adopcion_discapacidad
         - conciliacion_trabajo_vida_familiar      # importe por hijo 6 meses-3 años, madre trabajadora
         - contratacion_indefinida_empleada_hogar_cuidado
