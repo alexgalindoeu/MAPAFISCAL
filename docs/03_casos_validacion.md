@@ -1405,6 +1405,55 @@ Test `tests/testthat/test-navarra-deducciones.R`; caso `nc_familia_numerosa` del
   mismo con y sin familia numerosa, en individual y en conjunta. El bloque
   `deduccion_familia_numerosa` pasa de `pendiente` a `no_aplica`.
 
+### Tributación conjunta
+
+Test `tests/testthat/test-navarra-conjunta.R`; casos `nc_conjunta_*` y
+`nc_alquiler_conjunta_manual` del validador. Arts. 73 y 75 del TR (texto consolidado del BOE:
+art. 73 vigente desde el 31-12-2022 y art. 75 desde el 30-12-2023, sin cambios en 2025) y manual
+de la Hacienda Foral, págs. 40 a 44. Hasta ahora el motor sumaba las rentas de la unidad y les
+aplicaba la tarifa, como en el régimen común; en Navarra no es así:
+
+- Cada sujeto pasivo (los cónyuges o la pareja estable y los hijos de la unidad) calcula su base
+  liquidable. Las generales negativas de unos se compensan con las positivas de los otros, por
+  orden de cuantía, de mayor a menor (art. 73.2).
+- La tarifa y el tipo del ahorro se aplican **por separado a cada uno** y la cuota íntegra de la
+  unidad es la suma de las cuotas individuales (art. 73.3; manual: «Se calculará para cada uno de
+  los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de
+  las cuotas individuales»).
+- Sobre esa suma se restan las deducciones que corresponderían a cada sujeto pasivo en
+  individual; el mínimo personal de cada hijo no puede exceder de su cuota íntegra individual
+  (art. 73.4: sin rentas, cero).
+- Límites propios: alquiler, 60.000 € de rentas de la unidad (art. 75.1.ª) y el 10 % medido
+  sobre las rentas de todos (manual, pág. 42); monoparental, +668 € (art. 75.4.ª, ya estaba).
+- No hay reducción por tributación conjunta en la base.
+
+Comprobación (escala del art. 59.1 sobre 28.095 €: 579,54 + 1.225,84 + 2.786,25 + 6.920 × 28 % =
+6.529,23 €):
+
+- **Dos sueldos de 30.000 €** (1.905 € de cotizaciones cada uno): cuota íntegra 2 × 6.529,23 =
+  **13.058,46 €** (antes, la escala sobre 56.190 €: 16.386,83 €). Cuota líquida 13.058,46 −
+  2 × 1.234 − 2 × 700 = **9.190,46 €**, la misma que en individual (2 × 4.595,23).
+- **Un sueldo de 30.000 € y el cónyuge sin rentas**: 6.529,23 − 1.234 − 1.234 − 700 =
+  **3.361,23 €** (el mínimo personal del cónyuge se resta de la cuota de la unidad).
+- **Hijo de 16 años con 5.000 € de trabajo**: su cuota es 579,54 + 542 × 22 % = 698,78 €, y la
+  de la unidad 6.529,23 + 698,78 = 7.228,01 €. Mínimos personales 1.234 + 1.234 + mín(1.234;
+  698,78); deducción por trabajo 700 + 698,78 (la del hijo, con el tope de la escala sobre sus
+  rendimientos); mínimo familiar 483 × (1,1976 + 1,40) / 2 = 627,32 € (incremento del 19,76 % =
+  40 − 50 × 8.095 / 20.000 para el padre y del 40 % para la madre). Cuota líquida
+  7.228,01 − 2.468 − 698,78 − 1.398,78 − 627,32 = **2.035,13 €**.
+- **Base negativa del cónyuge** (actividad con −5.000 €): 28.095 − 5.000 = 23.095 €; cuota
+  579,54 + 1.225,84 + 2.786,25 + 1.920 × 28 % = 5.129,23 €; líquida 5.129,23 − 2.468 − 700 =
+  **1.961,23 €**.
+- **Ejemplo del manual** (pág. 42): Antonio, con una pensión de invalidez absoluta exenta, y Laura,
+  con 41.000 € de rendimientos netos del trabajo, pagan 500 € al mes de alquiler a medias. En
+  conjunta cumplen el límite (41.000 ≤ 60.000) y el 10 % (6.000 > 4.100): **15 % de 6.000 =
+  900 €**. En individual Laura supera los 30.000 € y no deduce.
+- El bloque `minimo_familiar_deduccion` pasa a `confirmado`: el art. 73.4 confirma que en
+  conjunta cada progenitor aplica su parte con su propio incremento.
+- No modelado: la compensación entre miembros de los saldos negativos de incrementos de
+  patrimonio y de capital mobiliario (arts. 53.b y 54.2, con el límite del 25 %) y las bases
+  negativas de años anteriores (art. 74).
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

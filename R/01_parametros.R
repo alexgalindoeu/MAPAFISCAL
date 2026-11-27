@@ -137,8 +137,9 @@ cargar_parametros <- function(territorio, ejercicio = 2025) {
     nv$tipo <- "foral_navarra"
     nv$nombre <- "Comunidad Foral de Navarra"
     p$jurisdiccion <- nv
-    # Familia numerosa: no hay deducción propia en 2025 (bloque `no_aplica`).
-    registrar_aviso("[ES-NC] módulo Navarra: donativos, adquisición de vivienda (régimen transitorio) y reglas propias de la conjunta PENDIENTES.")
+    # Familia numerosa: no hay deducción propia en 2025 (bloque `no_aplica`). Conjunta: tarifa
+    # por sujeto pasivo y reglas de los arts. 73 y 75 (bloque `tributacion_conjunta`).
+    registrar_aviso("[ES-NC] módulo Navarra: donativos y adquisición de vivienda (régimen transitorio) PENDIENTES; en conjunta no se compensan entre miembros los saldos negativos de incrementos de patrimonio ni de capital mobiliario.")
   }
 
   class(p) <- "irpfsim_parametros"

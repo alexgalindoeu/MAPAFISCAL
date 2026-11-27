@@ -329,7 +329,8 @@ const FORAL = {
   deduccion_alquiler_navarra: b => ["Por alquiler de la vivienda habitual", [
     `${pctTipo(b.general.porcentaje)} de lo pagado, con un máximo de ${eur(b.general.limite)} al año.`,
     `${pctTipo(b.joven_o_monoparental.porcentaje)}, con un máximo de ${eur(b.joven_o_monoparental.limite)}, para los menores de ${b.joven_o_monoparental.edad_max} años y las familias monoparentales.`,
-    `Requisitos: que las rentas del contribuyente no superen ${eur(b.rentas_max)} y que el alquiler supere el ${pctTipo(b.umbral_esfuerzo)} de esas rentas.`]]
+    `Requisitos: que las rentas del contribuyente no superen ${eur(b.rentas_max)} y que el alquiler supere el ${pctTipo(b.umbral_esfuerzo)} de esas rentas.`,
+    ...(b.rentas_max_conjunta != null ? [`En declaración conjunta, el límite es de ${eur(b.rentas_max_conjunta)} para toda la unidad familiar, y el alquiler tiene que superar el ${pctTipo(b.umbral_esfuerzo)} de las rentas de todos sus miembros.`] : [])]]
 };
 
 export function fichaForal(clave, b, t, regimen, enlace) {

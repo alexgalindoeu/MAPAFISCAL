@@ -187,17 +187,28 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   else Filter(function(m) m$id == declarante_id, hogar$miembros)
 
   rentas <- agregar_rentas(personas, P, regimen)
-  # previsión social (art. 55.1.7.º) y, después, pensiones compensatorias
-  big_nv <- rentas$base_imponible_general
-  red_ps_nv <- min(reduccion_prevision_navarra(rentas$prevision_por_persona, J$reduccion_prevision_social), max(0, big_nv))
-  big_nv <- big_nv - red_ps_nv
-  red_pc_nv <- min(rentas$pensiones_compensatorias, max(0, big_nv))
-  blg <- max(0, big_nv - red_pc_nv)
-  bla <- rentas$base_imponible_ahorro
+  # Bases liquidables de cada sujeto pasivo (art. 73.1): previsión social (art. 55.1.7.º) y,
+  # después, pensiones compensatorias, cada uno sobre su propia base imponible general.
+  bases <- lapply(personas, function(p) {
+    r <- agregar_rentas(list(p), P, regimen)
+    big <- r$base_imponible_general
+    ps <- min(reduccion_prevision_navarra(r$prevision_por_persona, J$reduccion_prevision_social), max(0, big))
+    pc <- min(r$pensiones_compensatorias, max(0, big - ps))
+    list(id = p$id, blg = big - ps - pc, bla = r$base_imponible_ahorro, ps = ps, pc = pc)
+  })
+  red_ps_nv <- sum(vapply(bases, function(b) b$ps, numeric(1)))
+  red_pc_nv <- sum(vapply(bases, function(b) b$pc, numeric(1)))
+  blg_i <- compensar_bases_negativas_navarra(vapply(bases, function(b) b$blg, numeric(1)))
+  bla_i <- vapply(bases, function(b) b$bla, numeric(1))
+  blg <- sum(blg_i)
+  bla <- sum(bla_i)
 
-  cig <- aplicar_escala(blg, J$escala_general_foral$tramos)
-  cia <- aplicar_escala(bla, J$escala_ahorro_foral$tramos)
-  cuota_integra <- cig + cia
+  # Tarifa y tipo del ahorro aplicados por separado a cada sujeto pasivo; la cuota íntegra de
+  # la unidad familiar es la suma de las cuotas individuales (art. 73.3).
+  cuota_ind <- vapply(seq_along(personas), function(i)
+    aplicar_escala(blg_i[i], J$escala_general_foral$tramos) + aplicar_escala(bla_i[i], J$escala_ahorro_foral$tramos),
+    numeric(1))
+  cuota_integra <- sum(cuota_ind)
 
   # Deducción por trabajo en cuota (art. 62.5) — por perceptor
   ded_trabajo <- 0
@@ -218,7 +229,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   # rentas de cada sujeto pasivo: su base imponible (el motor no modela rentas exentas)
   rentas_sp <- function(p) { r <- agregar_rentas(list(p), P, "foral_navarra")
                              r$base_imponible_general + r$base_imponible_ahorro }
-  for (c in contribs_nv) {
+  minimo_personal_de <- function(c) {
     m <- mp$importe_general %||% 0
     # incremento por rentas: por tramos lineales desde 2026 (art. 62.9.a) c') a e'), LF 17/2025);
     # hasta 2025, importe fijo si las rentas no superan el umbral
@@ -230,10 +241,20 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     m <- m + (if (edad >= 75) mp$incremento_75 %||% 0 else if (edad >= 65) mp$incremento_65 %||% 0 else 0)
     if (identical(c$discapacidad, "33_64")) m <- m + (mp$incremento_discapacidad_33_64 %||% 0)
     if (identical(c$discapacidad, "65_mas")) m <- m + (mp$incremento_discapacidad_65_mas %||% 0)
+    m
+  }
+  for (c in contribs_nv) {
+    m <- minimo_personal_de(c)
     # unidad monoparental en tributación conjunta (art. 75.4.ª)
     if (modo == "conjunta" && identical(hogar$tipo_unidad_familiar, "monoparental"))
       m <- m + (mp$incremento_monoparental_conjunta %||% 0)
     ded_min <- ded_min + m
+  }
+  # En conjunta, cada hijo de la unidad familiar es sujeto pasivo con su mínimo personal, que no
+  # puede exceder de su cuota íntegra individual (art. 73.4): sin rentas, cero.
+  if (modo == "conjunta") for (i in seq_along(personas)) {
+    if (!identical(personas[[i]]$rol, "descendiente")) next
+    ded_min <- ded_min + min(minimo_personal_de(personas[[i]]), cuota_ind[i])
   }
 
   # Deducción por mínimo familiar — art. 62.9.b (descendientes y ascendientes).
@@ -287,7 +308,10 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     joven <- any(vapply(contribs_nv, function(p) (p$edad %||% 99) < da$joven_o_monoparental$edad_max, logical(1))) ||
       identical(hogar$tipo_unidad_familiar, "monoparental")
     cfg <- if (joven) da$joven_o_monoparental else da$general
-    if (bit <= da$rentas_max && alq > da$umbral_esfuerzo * bit)
+    # en conjunta, 60.000 € de rentas para la unidad familiar (art. 75.1.ª) y el 10 % sobre las
+    # rentas de todos sus miembros (manual de Hacienda Foral, ejemplo de Antonio y Laura)
+    rentas_max <- if (modo == "conjunta") da$rentas_max_conjunta %||% da$rentas_max else da$rentas_max
+    if (bit <= rentas_max && alq > da$umbral_esfuerzo * bit)
       ded_alq <- min(alq * cfg$porcentaje, cfg$limite, cuota_disponible)
   }
   if (alq > 0 && !is.null(de)) {
@@ -349,6 +373,21 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     cuota_diferencial = red2(cuota_diferencial),
     tipo_medio_efectivo = round(tme, 4)
   )
+}
+
+# Compensación entre los sujetos pasivos de una unidad familiar de Navarra (art. 73.2 TR IRPF
+# Navarra): las bases liquidables generales negativas de unos se restan de las positivas de los
+# otros, por orden de cuantía, de mayor a menor. Devuelve las bases ya compensadas (>= 0); lo
+# que no se puede compensar queda para ejercicios siguientes (no se modela).
+compensar_bases_negativas_navarra <- function(blg) {
+  negativo <- -sum(pmin(0, blg))
+  out <- pmax(0, blg)
+  for (i in order(-out)) {
+    if (negativo <= 0) break
+    q <- min(out[i], negativo)
+    out[i] <- out[i] - q; negativo <- negativo - q
+  }
+  out
 }
 
 # Reducción por aportaciones a previsión social en el País Vasco (arts. 70 a 72 de las NF del

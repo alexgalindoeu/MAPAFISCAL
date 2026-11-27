@@ -771,8 +771,8 @@
   },
   "minimo_familiar_deduccion": {
    "norma": "Art. 62.9.b) y c) DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Doce",
-   "fuente": "BOE-A-2024-1694 (texto literal del art. 62.9); Hacienda Foral de Navarra, Manual teórico Renta y Patrimonio 2025 (actualizado a 02-02-2026), apartados «Por mínimo personal» y «Por mínimo familiar» (IPREM de 8.400 € y ejemplo 4 del incremento por rentas)",
-   "estado": "provisional",
+   "fuente": "BOE-A-2024-1694 (texto literal del art. 62.9); Hacienda Foral de Navarra, Manual teórico Renta y Patrimonio 2025 (actualizado a 02-02-2026), apartados «Por mínimo personal» y «Por mínimo familiar» (IPREM de 8.400 € y ejemplo 4 del incremento por rentas); conjunta: art. 73.4 del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013)",
+   "estado": "confirmado",
    "edad_maxima_descendiente": 30,
    "incremento_rentas_descendientes": {
     "porcentaje_maximo": 40,
@@ -839,7 +839,7 @@
   },
   "deduccion_alquiler_vivienda": {
    "norma": "Art. 62.2 DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Nueve (efectos 2024)",
-   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2)",
+   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2); conjunta: art. 75.1.ª del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013) y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025, pág. 42 (el 10 % se mide sobre las rentas de la unidad familiar; ejemplo de Antonio y Laura, 900 €)",
    "estado": "confirmado",
    "general": {
     "porcentaje": 0.15,
@@ -851,6 +851,7 @@
     "edad_max": 30
    },
    "rentas_max": 30000,
+   "rentas_max_conjunta": 60000,
    "umbral_esfuerzo": 0.1
   },
   "deduccion_emancipacion": {

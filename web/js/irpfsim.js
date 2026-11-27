@@ -982,22 +982,46 @@
     }, 0);
   }
 
+  // Compensación entre sujetos pasivos de la unidad familiar (art. 73.2): las bases liquidables
+  // generales negativas se restan de las positivas, por orden de cuantía, de mayor a menor.
+  function compensarBasesNegativasNavarra(blg) {
+    let negativo = -blg.reduce((s, x) => s + Math.min(0, x), 0);
+    const out = blg.map(x => Math.max(0, x));
+    const orden = out.map((x, i) => i).sort((a, b) => out[b] - out[a] || a - b);
+    for (const i of orden) {
+      if (negativo <= 0) break;
+      const q = Math.min(out[i], negativo);
+      out[i] -= q; negativo -= q;
+    }
+    return out;
+  }
+
   function liquidarNavarraScope(hogar, P, modo, declaranteId) {
     const J = P.navarra;
+    // en conjunta, los declarantes y después los hijos, en el mismo orden que el motor R
     const personas = modo === "conjunta"
-      ? hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge" || m.rol === "descendiente")
+      ? hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge").concat(hogar.miembros.filter(m => m.rol === "descendiente"))
       : hogar.miembros.filter(m => m.id === declaranteId);
     const r = agregarRentas(personas, P, "foral_navarra");
-    // previsión social (art. 55.1.7.º) y, después, pensiones compensatorias (R/07_forales.R)
-    let bigNv = r.baseImponibleGeneral;
-    const redPsNv = Math.min(reduccionPrevisionNavarra(r.previsionPorPersona, J.reduccion_prevision_social), Math.max(0, bigNv));
-    bigNv -= redPsNv;
-    const redPcNv = Math.min(r.pensionesCompensatorias, Math.max(0, bigNv));
-    const blg = Math.max(0, bigNv - redPcNv);
-    const bla = r.baseImponibleAhorro;
-    const cig = aplicarEscala(blg, J.escala_general_foral);
-    const cia = aplicarEscala(bla, J.escala_ahorro_foral);
-    const cuotaIntegra = cig + cia;
+    // Bases liquidables de cada sujeto pasivo (art. 73.1): previsión social (art. 55.1.7.º) y,
+    // después, pensiones compensatorias, cada uno sobre su base imponible general (R/07_forales.R)
+    const bases = personas.map(p => {
+      const rp = agregarRentas([p], P, "foral_navarra");
+      const big = rp.baseImponibleGeneral;
+      const ps = Math.min(reduccionPrevisionNavarra(rp.previsionPorPersona, J.reduccion_prevision_social), Math.max(0, big));
+      const pc = Math.min(rp.pensionesCompensatorias, Math.max(0, big - ps));
+      return { blg: big - ps - pc, bla: rp.baseImponibleAhorro, ps, pc };
+    });
+    const redPsNv = bases.reduce((s, b) => s + b.ps, 0);
+    const redPcNv = bases.reduce((s, b) => s + b.pc, 0);
+    const blgI = compensarBasesNegativasNavarra(bases.map(b => b.blg));
+    const blaI = bases.map(b => b.bla);
+    const blg = blgI.reduce((s, x) => s + x, 0);
+    const bla = blaI.reduce((s, x) => s + x, 0);
+    // tarifa y tipo del ahorro por separado a cada sujeto pasivo; la cuota íntegra de la unidad
+    // familiar es la suma de las cuotas individuales (art. 73.3)
+    const cuotaInd = personas.map((p, i) => aplicarEscala(blgI[i], J.escala_general_foral) + aplicarEscala(blaI[i], J.escala_ahorro_foral));
+    const cuotaIntegra = cuotaInd.reduce((s, x) => s + x, 0);
     let dedTrabajo = 0;
     for (const pe of personas) {
       const rnt = rnTrabajoPrevio(pe, P, "foral_navarra");
@@ -1012,7 +1036,7 @@
     let dedMin = 0;
     // rentas de cada sujeto pasivo: su base imponible (el motor no modela rentas exentas)
     const rentasSp = p => { const rr = agregarRentas([p], P, "foral_navarra"); return rr.baseImponibleGeneral + rr.baseImponibleAhorro; };
-    for (const c of contribsNv) {
+    const minimoPersonalDe = c => {
       let m = num(mp.importe_general);
       // incremento por rentas: por tramos lineales desde 2026 (LF 17/2025); hasta 2025, fijo bajo el umbral
       const rs = rentasSp(c);
@@ -1023,10 +1047,18 @@
       m += edad >= 75 ? num(mp.incremento_75) : edad >= 65 ? num(mp.incremento_65) : 0;
       if (c.discapacidad === "33_64") m += num(mp.incremento_discapacidad_33_64);
       if (c.discapacidad === "65_mas") m += num(mp.incremento_discapacidad_65_mas);
+      return m;
+    };
+    for (const c of contribsNv) {
+      let m = minimoPersonalDe(c);
       // unidad monoparental en tributación conjunta (art. 75.4.ª)
       if (modo === "conjunta" && hogar.tipoUnidadFamiliar === "monoparental") m += num(mp.incremento_monoparental_conjunta);
       dedMin += m;
     }
+    // en conjunta, mínimo personal de cada hijo de la unidad, hasta su cuota íntegra individual (art. 73.4)
+    if (modo === "conjunta") personas.forEach((p, i) => {
+      if (p.rol === "descendiente") dedMin += Math.min(minimoPersonalDe(p), cuotaInd[i]);
+    });
 
     // mínimo familiar — art. 62.9.b (prorrateo entre progenitores en individual)
     const mf = J.minimo_familiar_deduccion;
@@ -1071,7 +1103,9 @@
     if (alq > 0 && da) {
       const joven = contribsNv.some(p => num(p.edad, 99) < da.joven_o_monoparental.edad_max) || hogar.tipoUnidadFamiliar === "monoparental";
       const cfg = joven ? da.joven_o_monoparental : da.general;
-      if (bit <= da.rentas_max && alq > da.umbral_esfuerzo * bit)
+      // en conjunta, 60.000 € para la unidad familiar (art. 75.1.ª) y el 10 % sobre sus rentas
+      const rentasMax = modo === "conjunta" && da.rentas_max_conjunta != null ? da.rentas_max_conjunta : da.rentas_max;
+      if (bit <= rentasMax && alq > da.umbral_esfuerzo * bit)
         dedAlq = Math.min(alq * cfg.porcentaje, cfg.limite, cuotaDisponible);
     }
     if (alq > 0 && de) {

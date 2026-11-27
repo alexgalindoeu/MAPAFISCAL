@@ -73,7 +73,7 @@ minimo_personal_deduccion:
 
 minimo_familiar_deduccion:
   norma: "Art. 62.9.b) y c) DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Doce"
-  fuente: "BOE-A-2024-1694 (texto literal del art. 62.9); Hacienda Foral de Navarra, Manual teórico Renta y Patrimonio 2025 (actualizado a 02-02-2026), apartados «Por mínimo personal» y «Por mínimo familiar» (IPREM de 8.400 € y ejemplo 4 del incremento por rentas)"
+  fuente: "BOE-A-2024-1694 (texto literal del art. 62.9); Hacienda Foral de Navarra, Manual teórico Renta y Patrimonio 2025 (actualizado a 02-02-2026), apartados «Por mínimo personal» y «Por mínimo familiar» (IPREM de 8.400 € y ejemplo 4 del incremento por rentas); conjunta: art. 73.4 del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013)"
   # Descendientes solteros menores de 30 años (o con discapacidad), que convivan y no tengan
   # rentas superiores al IPREM: 483 / 512 / 732 / 981 / 1.111 / 1.286 €, más 644 € si son menores
   # de 3 años. Si las rentas del sujeto pasivo no superan 30.000 €, ese importe se incrementa un
@@ -82,9 +82,10 @@ minimo_familiar_deduccion:
   # familiar: 674 € / 2.360 €. Se prorratea entre sujetos pasivos con derecho, salvo el
   # incremento, que cada uno aplica según sus propias rentas sobre su parte (ejemplo 4 del
   # manual de Hacienda Foral: 1.185,50 € por cónyuge, × 1,40 con 16.000 € y × 1,225 con 27.000).
-  # Provisional solo por la tributación conjunta, que el manual no ejemplifica: el motor suma
-  # la parte de cada sujeto pasivo de la unidad con su propio incremento.
-  estado: provisional
+  # En tributación conjunta se restan las deducciones «que correspondan en la tributación
+  # individual de cada sujeto pasivo» (art. 73.4 TR, texto consolidado del BOE): el motor suma
+  # la parte de cada progenitor con su propio incremento (ver `tributacion_conjunta`).
+  estado: confirmado
   edad_maxima_descendiente: 30
   incremento_rentas_descendientes: { porcentaje_maximo: 40, umbral_pleno: 20000, umbral_final: 30000, coeficiente: 50 }
   descendientes:
@@ -117,9 +118,27 @@ deduccion_trabajo_cuota:
   incremento_discapacidad_65_mas: 1.00
   # tope: no excede de aplicar la escala del art. 59.1 a los RNT
 
-deduccion_tributacion_conjunta:
-  norma: "Art. 71 y ss. TR IRPF Navarra"
-  estado: pendiente
+# Tributación conjunta (Título VI del TR). A diferencia del régimen común, no se suman las
+# rentas de la unidad familiar para aplicarles la tarifa:
+#   - cada sujeto pasivo (cónyuges o pareja estable y los hijos de la unidad) determina su base
+#     liquidable; las generales negativas de unos se compensan con las positivas de los otros,
+#     por orden de cuantía, de mayor a menor (art. 73.2);
+#   - la tarifa (art. 59) y el tipo del ahorro (art. 60) se aplican por separado a cada uno; la
+#     cuota íntegra de la unidad es la suma de esas cuotas individuales (art. 73.3);
+#   - sobre ella se restan las deducciones de los arts. 62 y 66 que correspondan en la
+#     tributación individual de cada sujeto pasivo; el mínimo personal de cada hijo no puede
+#     exceder de su cuota íntegra individual (art. 73.4);
+#   - límites propios: alquiler, 60.000 € de rentas de la unidad (art. 75.1.ª, en
+#     `deduccion_alquiler_vivienda`); donativos, el 25 % de la suma de las bases liquidables de
+#     todos los miembros (art. 75.2.ª); monoparental, +668 € de mínimo personal (art. 75.4.ª).
+#   - No hay reducción por tributación conjunta en la base (no existe en el TR).
+# No modelado: la compensación entre miembros de los saldos negativos de incrementos y
+# disminuciones de patrimonio y de capital mobiliario (arts. 53.b y 54.2, con el límite del
+# 25 %) ni las bases negativas de ejercicios anteriores (art. 74).
+tributacion_conjunta:
+  norma: "Arts. 73 y 75 DFL 4/2008 (TR IRPF Navarra): art. 73 en la redacción de la LF 23/2015 (apartados 2 y 4, efectos 1-1-2016) y de la LF 36/2022 (apartado 5); art. 75 en la redacción de la LF 30/2018 y de la LF 22/2023 (regla 4.ª, efectos 1-1-2024)"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): art. 73 en la versión en vigor desde el 31-12-2022 y art. 75 en la versión en vigor desde el 30-12-2023, sin cambios posteriores; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Tributación conjunta», págs. 40 a 44 («Cuota íntegra: se calculará para cada uno de los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de las cuotas individuales»)"
+  estado: confirmado
 
 deducciones_vivienda:
   norma: "Art. 62.1 TR IRPF Navarra (adquisición: régimen transitorio)"
@@ -135,11 +154,12 @@ deducciones_vivienda:
 # unidad familiar a la que se refiere el artículo 71.1.c)". Sin cambios en LF 20/2024.
 deduccion_alquiler_vivienda:
   norma: "Art. 62.2 DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Nueve (efectos 2024)"
-  fuente: "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2)"
+  fuente: "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2); conjunta: art. 75.1.ª del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013) y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025, pág. 42 (el 10 % se mide sobre las rentas de la unidad familiar; ejemplo de Antonio y Laura, 900 €)"
   estado: confirmado
   general:              { porcentaje: 0.15, limite: 1500 }
   joven_o_monoparental: { porcentaje: 0.20, limite: 1600, edad_max: 30 }   # edad inferior a 30, o unidad monoparental (art. 71.1.c)
   rentas_max: 30000       # rentas del sujeto pasivo, excluidas las exentas (el motor usa la base imponible)
+  rentas_max_conjunta: 60000   # para el conjunto de la unidad familiar (art. 75.1.ª)
   umbral_esfuerzo: 0.10   # el alquiler debe superar el 10 % de esas rentas
 
 # Deducción por arrendamiento para emancipación (sobre la cuota diferencial: reembolsable).
