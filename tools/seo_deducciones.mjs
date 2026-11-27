@@ -32,7 +32,12 @@ export const CAMPO = {
   donativos_investigacion: "los donativos a entidades que fomentan la investigación científica y la innovación tecnológica",
   inversion_cooperativas_cat: "las aportaciones de capital a cooperativas agrarias o de vivienda",
   gastos_guarderia: "los gastos de custodia en guarderías o centros de educación infantil autorizados",
-  gastos_estudios_no_superiores: "los gastos de estudios no superiores (libros de texto, material didáctico, transporte, uniforme y comedor escolar)"
+  gastos_estudios_no_superiores: "los gastos de estudios no superiores (libros de texto, material didáctico, transporte, uniforme y comedor escolar)",
+  gastos_salud_cronicas_raras: "los gastos de tratamiento y cuidado de personas con enfermedades crónicas de alta complejidad o raras",
+  gastos_salud_dano_cerebral_alzheimer: "los gastos de tratamiento y cuidado de personas con daño cerebral adquirido o alzhéimer",
+  gastos_salud_bucodental: "los gastos en salud bucodental no estética",
+  gastos_salud_mental: "los gastos de atención de la salud mental",
+  gastos_salud_lentes: "la compra de lentes graduadas, lentes de contacto y sus líquidos"
 };
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción" };
 
@@ -49,7 +54,7 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
-  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion"]);
+  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -213,6 +218,7 @@ function notas(d) {
     n.push(`El importe se ${f.factor === 2 ? "duplica" : `multiplica por ${f.factor}`} si ${q} tiene un grado de discapacidad igual o superior al ${f.grado === "65_mas" ? "65" : "33"} %.`);
   }
   if (d.duplica_hijo_discapacidad) n.push("Cada hijo con un grado de discapacidad igual o superior al 33 % cuenta el doble.");
+  if (d.limite_por_contribuyente) n.push("El límite es de cada contribuyente: en tributación conjunta, cada cónyuge tiene el suyo.");
   if (d.descendientes_sin_deduccion) {
     const q = DEDUCCION_POR_ID[d.descendientes_sin_deduccion]; if (!q) return null;
     n.push(`No cuentan los hijos por los que se aplica ${q}.`);
@@ -239,7 +245,11 @@ export function redactarFicha(f) {
   const grupos = supuestos.filter(s => s.grupo).map(s => s.grupo);
   return {
     titulo: f.titulo, normas: f.normas, boe: f.boe || [], url_aeat: f.url_aeat, supuestos,
-    excluyentes: grupos.length > 1 && new Set(grupos).size < grupos.length,
+    // Mixtos: conceptos que se suman, alguno con variantes excluyentes (`grupo`) dentro.
+    mixtos: grupos.length > 1 && new Set(grupos).size < grupos.length &&
+      (grupos.length < supuestos.length || new Set(grupos).size > 1),
+    excluyentes: grupos.length > 1 && new Set(grupos).size < grupos.length &&
+      grupos.length === supuestos.length && new Set(grupos).size === 1,
     // Variantes que solo difieren en la categoría de familia numerosa son excluyentes de por sí.
     acumulables: supuestos.length > 1 && !grupos.length &&
       new Set(f.supuestos.map(d => d.familia_numerosa_categoria ?? "-")).size < f.supuestos.length,
@@ -256,6 +266,7 @@ export function htmlFicha(r, enlace) {
   const extra = [];
   if (r.excluyentes) extra.push("Estos supuestos no se suman: se aplica el que dé más deducción.");
   if (r.acumulables) extra.push("Si se cumplen varios supuestos, sus importes se suman.");
+  if (r.mixtos) extra.push("Los distintos conceptos se suman; las variantes de un mismo concepto no: se aplica la que dé más deducción.");
   if (r.reparto) extra.push("Si dos contribuyentes tienen derecho y declaran por separado, se la reparten a partes iguales.");
   const fuentes = [
     ...r.boe.map(id => `<a href="${urlBoe(id)}" rel="noopener">${esc(id)}</a>`),

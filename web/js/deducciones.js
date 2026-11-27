@@ -44,7 +44,12 @@
     rehabilitacion_vivienda_pagos: "obras de rehabilitación de tu vivienda habitual",
     donativos_lengua_catalana: "donativos para el fomento de la lengua catalana u occitana",
     donativos_investigacion: "donativos a la investigación científica",
-    inversion_cooperativas_cat: "aportaciones de capital a cooperativas agrarias o de vivienda"
+    inversion_cooperativas_cat: "aportaciones de capital a cooperativas agrarias o de vivienda",
+    gastos_salud_cronicas_raras: "tratamientos de enfermedades crónicas de alta complejidad o raras",
+    gastos_salud_dano_cerebral_alzheimer: "tratamientos de daño cerebral adquirido o alzhéimer",
+    gastos_salud_bucodental: "dentista (tratamientos no estéticos)",
+    gastos_salud_mental: "atención de salud mental",
+    gastos_salud_lentes: "gafas graduadas, lentillas y líquidos"
   };
   // campos que se rellenan con las respuestas: gastos de los hijos (repartidos entre ellos) y del declarante
   const EDUCATIVOS = ["gastosLibrosTexto", "gastosEscolaridad", "gastosEstudiosNoSuperiores"];

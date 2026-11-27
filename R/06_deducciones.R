@@ -77,6 +77,7 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     base_ahorro_max: tope de la base imponible del ahorro; limite_por_hijo_adicional
 #     pagos_min_pct_base_imponible (porcentaje_campo): el gasto tiene que superar ese % de la
 #       suma de bases imponibles general y del ahorro (0435 + 0460)
+#     limite_por_contribuyente (porcentaje_campo): en conjunta, el límite es de cada cónyuge
 #     base_max_por_miembro_uf: base de la UF <= importe x nº de miembros (declarantes +
 #       descendientes < 18); requiere_familia_numerosa_reciente (hogar$familia_numerosa_reciente)
 #     requiere_discapacidad_65_de: "declarantes_o_descendientes" | "contribuyente_o_descendientes"
@@ -337,6 +338,20 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         if (ind_compartido) lim <- lim / n_prog
       }
       if (!is.null(lim)) val <- min(val, lim)
+      # `limite_por_contribuyente`: en conjunta, el límite (y la base máxima) es de cada
+      # cónyuge: cada uno con su gasto y la parte igual del de los demás miembros
+      # (C. Valenciana, art. 4.Uno.ac: «El límite de deducción se establecerá por contribuyente»)
+      if (isTRUE(g(d, "limite_por_contribuyente")) && es_conj && length(ambito) > 1) {
+        otros <- sum(vapply(hogar$miembros, function(m)
+          if ((m$rol %||% "") %in% c("declarante", "conyuge")) 0 else (m[[campo]] %||% 0), numeric(1)))
+        val <- sum(vapply(ambito, function(p) {
+          b <- (p[[campo]] %||% 0) + otros / length(ambito)
+          if (!is.null(g(d,"base_maxima"))) b <- min(b, g(d,"base_maxima"))
+          v <- b * porc
+          if (!is.null(lim)) v <- min(v, lim)
+          v
+        }, numeric(1)))
+      }
       tpc <- g(d, "limite_pct_cuota_autonomica")
       if (!is.null(tpc) && !is.na(cuota_integra_autonomica))
         val <- min(val, cuota_integra_autonomica * tpc)

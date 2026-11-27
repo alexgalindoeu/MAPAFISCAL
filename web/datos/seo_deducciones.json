@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-11-25",
+ "generado": "2026-11-27",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -1060,6 +1060,245 @@
        "taper_conjunta": [
         44000,
         47000
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por cantidades satisfechas en determinados gastos de salud",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+      "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+      "Art. 4.Uno.ac).3 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+      "Art. 4.Uno.ac).4 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+      "Art. 4.Uno.ac).5 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_salud_cronicas_raras",
+       "norma": "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_cronicas_raras",
+       "porcentaje": 1,
+       "limite": 100,
+       "grupo": "salud_cronicas_raras_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_cronicas_raras_familia_numerosa",
+       "norma": "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_cronicas_raras",
+       "porcentaje": 1,
+       "limite": 150,
+       "requiere_familia_numerosa": true,
+       "grupo": "salud_cronicas_raras_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_cronicas_raras_monoparental",
+       "norma": "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_cronicas_raras",
+       "porcentaje": 1,
+       "limite": 150,
+       "requiere_titulo_monoparental": "general",
+       "grupo": "salud_cronicas_raras_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_cronicas_raras_monoparental_especial",
+       "norma": "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_cronicas_raras",
+       "porcentaje": 1,
+       "limite": 150,
+       "requiere_titulo_monoparental": "especial",
+       "grupo": "salud_cronicas_raras_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_dano_cerebral_alzheimer",
+       "norma": "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_dano_cerebral_alzheimer",
+       "porcentaje": 1,
+       "limite": 100,
+       "grupo": "salud_dano_cerebral_alzheimer_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_dano_cerebral_alzheimer_familia_numerosa",
+       "norma": "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_dano_cerebral_alzheimer",
+       "porcentaje": 1,
+       "limite": 150,
+       "requiere_familia_numerosa": true,
+       "grupo": "salud_dano_cerebral_alzheimer_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_dano_cerebral_alzheimer_monoparental",
+       "norma": "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_dano_cerebral_alzheimer",
+       "porcentaje": 1,
+       "limite": 150,
+       "requiere_titulo_monoparental": "general",
+       "grupo": "salud_dano_cerebral_alzheimer_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_dano_cerebral_alzheimer_monoparental_especial",
+       "norma": "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_dano_cerebral_alzheimer",
+       "porcentaje": 1,
+       "limite": 150,
+       "requiere_titulo_monoparental": "especial",
+       "grupo": "salud_dano_cerebral_alzheimer_vc",
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_bucodental",
+       "norma": "Art. 4.Uno.ac).3 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_bucodental",
+       "porcentaje": 0.3,
+       "limite": 150,
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_mental",
+       "norma": "Art. 4.Uno.ac).4 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_mental",
+       "porcentaje": 0.3,
+       "limite": 150,
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
+       ]
+      },
+      {
+       "id": "gastos_salud_lentes_graduadas",
+       "norma": "Art. 4.Uno.ac).5 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_salud_lentes",
+       "porcentaje": 0.3,
+       "limite": 100,
+       "limite_por_contribuyente": true,
+       "base_max_individual": 60000,
+       "base_max_conjunta": 78000,
+       "taper_individual": [
+        54000,
+        60000
+       ],
+       "taper_conjunta": [
+        72000,
+        78000
        ]
       }
      ]

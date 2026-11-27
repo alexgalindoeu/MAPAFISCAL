@@ -75,6 +75,24 @@ add("vc_deporte_80", "ES-VC", "ninguna", "no",
 add("vc_deporte_taper", "ES-VC", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=63000, cotizaciones_ss=4000.5), gastos_deporte=400)),
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=63000,cotizacionesSs=4000.5), gastosDeporte=400)))
+# C. Valenciana ac): gastos de salud (DL 1/2026): los cinco conceptos; en pareja, límite por contribuyente
+add("vc_salud", "ES-VC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), gastos_salud_bucodental=600,
+                 gastos_salud_mental=200, gastos_salud_lentes=400, gastos_salud_cronicas_raras=80, gastos_salud_dano_cerebral_alzheimer=300)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), gastosSaludBucodental=600,
+              gastosSaludMental=200, gastosSaludLentes=400, gastosSaludCronicasRaras=80, gastosSaludDanoCerebralAlzheimer=300)))
+add("vc_salud_pareja", "ES-VC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), gastos_salud_bucodental=600),
+         persona("d2","conyuge",38, gastos_salud_bucodental=200),
+         persona("h1","descendiente",8, gastos_salud_bucodental=400)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), gastosSaludBucodental=600),
+         list(id="d2",rol="conyuge",edad=38, gastosSaludBucodental=200),
+         list(id="h1",rol="descendiente",edad=8, gastosSaludBucodental=400)))
+add("vc_salud_fn_taper", "ES-VC", "monoparental", "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=63000, cotizaciones_ss=4000.5), gastos_salud_cronicas_raras=300),
+         persona("h1","descendiente",10), persona("h2","descendiente",8), persona("h3","descendiente",5)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=63000,cotizacionesSs=4000.5), gastosSaludCronicasRaras=300),
+         list(id="h1",rol="descendiente",edad=10), list(id="h2",rol="descendiente",edad=8), list(id="h3",rol="descendiente",edad=5)))
 # Edad de 65 y 75 años: criterio de la AEAT («igual o superior a 65/75»): 65 y 75 cumplidos cuentan
 add("md_edad_65", "ES-MD", "ninguna", "no",
     list(persona("d1","declarante",65, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),

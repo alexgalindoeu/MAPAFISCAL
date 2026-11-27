@@ -221,6 +221,7 @@ export function paginasFichasDeduccion(ded, generado, ejercicio, CAMPO, { import
     </div>`).join("");
       if (r.excluyentes) incompat.push("Estos supuestos no se suman: se aplica el que dé más deducción.");
       if (r.acumulables) incompat.push("Si se cumplen varios supuestos, sus importes se suman.");
+      if (r.mixtos) incompat.push("Los distintos conceptos se suman; las variantes de un mismo concepto no: se aplica la que dé más deducción.");
       if (r.reparto) incompat.push("Si dos contribuyentes tienen derecho y declaran por separado, se la reparten a partes iguales.");
       normaTxt = r.normas.join("; ");
       const reqs = [...new Set(r.supuestos.flatMap(s => s.requisitos))];

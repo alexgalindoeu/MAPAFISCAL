@@ -911,6 +911,32 @@ Soltero, trabajo con cotizaciones del 6,35 % (base liquidable de 26.095 € con 
 | 63.000 € de trabajo, 400 € (`vc_deporte_taper`) | base 56.999,50: límite 150 · (1 − 2.999,50 / 6.000) = 75,01; 30 % · 400 = 120 | **75,01 €** |
 | 70.000 € de trabajo | base 63.555 > 60.000 | **0 €** |
 
+### C. Valenciana: gastos de salud (art. 4.Uno.ac), 2026-11-27)
+
+Art. 4.Uno.ac) Ley 13/1997 en la redacción del art. 2 del DL 1/2026 (DOGV-r-2026-90037), con
+efectos para los devengos desde el 1-1-2025. Cinco conceptos compatibles entre sí:
+(1) enfermedades crónicas de alta complejidad y «raras» y (2) daño cerebral adquirido o
+alzhéimer, «hasta 100 euros» cada uno (el gasto, con ese máximo; **150 €** en familia numerosa o
+monoparental); (3) salud bucodental no estética y (4) salud mental, **30 %** con un máximo de
+**150 €**; (5) lentes graduadas, lentillas y líquidos, **30 %** con un máximo de **100 €**. «El
+límite de deducción se establecerá por contribuyente»: en conjunta, un límite por cónyuge
+(`limite_por_contribuyente`), cada uno con su gasto y la mitad del de los hijos. Requisito y
+reducción de los límites como en la letra ad): 60.000/78.000 €, entre 54.000-60.000 (72.000-78.000)
+factor 1 − (base − 54.000) / 6.000.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Soltero, 30.000 € (base 26.095), bucodental 600, mental 200, lentes 400, crónica 80, alzhéimer 300 (`vc_salud`) | 150 (180 → tope) + 60 + 100 (120 → tope) + 80 + 100 (300 → tope) | **490 €** |
+| Ídem, familia numerosa general, crónica 300 | 300 → tope de 150 | **150 €** |
+| Monoparental con título del Decreto 19/2018, alzhéimer 200 | tope de 150 | **150 €** |
+| Monoparental sin título, alzhéimer 200 | tope de 100 | **100 €** |
+| 63.000 € de trabajo, bucodental 1.000 | base 56.999,50: límite 150 · (1 − 2.999,50/6.000) = 75,01 | **75,01 €** |
+| Ídem, familia numerosa, crónica 300 (`vc_salud_fn_taper`) | 150 · 0,500083 = 75,01 | **75,01 €** |
+| 70.000 € de trabajo | base 63.555 > 60.000 | **0 €** |
+| Pareja (30.000 + 20.000 €), bucodental 600 y 200, hijo 400, **conjunta** (`vc_salud_pareja`, este sin el sueldo del cónyuge) | d1: 30 % · (600 + 200) = 240 → 150; d2: 30 % · (200 + 200) = 120 | **270 €** |
+| Ídem, individual del primero | 30 % · (600 + 400/2) = 240 → 150 | **150 €** |
+| Ídem, individual del segundo | 30 % · (200 + 400/2) | **120 €** |
+
 ## Deducciones autonómicas — Castilla-La Mancha (Ley 8/2013)
 
 Codificadas en `tests/testthat/test-ded-clm.R`. 9 deducciones (de ~30).

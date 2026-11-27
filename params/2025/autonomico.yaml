@@ -2378,6 +2378,174 @@ territorios:
           grupo: deporte_vc     # variantes excluyentes: se aplica la mayor
           porcentaje: 1.00
           requiere_discapacidad_grado: "65_mas"
+        # Gastos de salud (art. 4.Uno.ac), red. DL 1/2026 con efectos desde 2025): cinco conceptos
+        # compatibles entre sí, cada uno con su límite «por contribuyente» (en conjunta, uno por
+        # cónyuge: `limite_por_contribuyente`). 1 y 2: «hasta 100 euros» (150 € en familia numerosa
+        # o monoparental), es decir, el gasto entero hasta ese importe; 3 y 4: 30 %, máximo 150 €;
+        # 5: 30 %, máximo 100 €. Base liquidable general + ahorro <= 60.000 € (78.000 € conjunta);
+        # entre 54.000-60.000 (72.000-78.000) los límites se multiplican por 1 − (base − 54.000)/6.000.
+        # El gasto del cónyuge y de los hijos o ascendientes con mínimo cuenta; el de los hijos se
+        # reparte entre los dos declarantes en individual («la base … se prorrateará»).
+        # Familia monoparental: la condición del Decreto 19/2018 (título de la Generalitat), como en
+        # la letra d). No se descuentan las primas de seguro ni lo reintegrable: el campo es el gasto
+        # neto que da derecho.
+        - id: gastos_salud_cronicas_raras
+          norma: "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_cronicas_raras
+          porcentaje: 1.00
+          limite: 100
+          grupo: salud_cronicas_raras_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_cronicas_raras_familia_numerosa
+          norma: "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_cronicas_raras
+          porcentaje: 1.00
+          limite: 150
+          requiere_familia_numerosa: true
+          grupo: salud_cronicas_raras_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_cronicas_raras_monoparental
+          norma: "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_cronicas_raras
+          porcentaje: 1.00
+          limite: 150
+          requiere_titulo_monoparental: general
+          grupo: salud_cronicas_raras_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_cronicas_raras_monoparental_especial
+          norma: "Art. 4.Uno.ac).1 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_cronicas_raras
+          porcentaje: 1.00
+          limite: 150
+          requiere_titulo_monoparental: especial
+          grupo: salud_cronicas_raras_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_dano_cerebral_alzheimer
+          norma: "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_dano_cerebral_alzheimer
+          porcentaje: 1.00
+          limite: 100
+          grupo: salud_dano_cerebral_alzheimer_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_dano_cerebral_alzheimer_familia_numerosa
+          norma: "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_dano_cerebral_alzheimer
+          porcentaje: 1.00
+          limite: 150
+          requiere_familia_numerosa: true
+          grupo: salud_dano_cerebral_alzheimer_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_dano_cerebral_alzheimer_monoparental
+          norma: "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_dano_cerebral_alzheimer
+          porcentaje: 1.00
+          limite: 150
+          requiere_titulo_monoparental: general
+          grupo: salud_dano_cerebral_alzheimer_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_dano_cerebral_alzheimer_monoparental_especial
+          norma: "Art. 4.Uno.ac).2 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_dano_cerebral_alzheimer
+          porcentaje: 1.00
+          limite: 150
+          requiere_titulo_monoparental: especial
+          grupo: salud_dano_cerebral_alzheimer_vc
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_bucodental
+          norma: "Art. 4.Uno.ac).3 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_bucodental
+          porcentaje: 0.30
+          limite: 150
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_mental
+          norma: "Art. 4.Uno.ac).4 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_mental
+          porcentaje: 0.30
+          limite: 150
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_lentes_graduadas
+          norma: "Art. 4.Uno.ac).5 Ley 13/1997 (red. DL 1/2026, efectos 1-1-2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.ac) Ley 13/1997 (BOE-A-1998-8202), redacción del art. 2 del Decreto-ley 1/2026, de 27 de febrero (DOGV-r-2026-90037, publicado en boe.es), con efectos para los devengos desde el 1-1-2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_lentes
+          porcentaje: 0.30
+          limite: 100
+          limite_por_contribuyente: true   # «El límite de deducción se establecerá por contribuyente»
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
         - id: dos_o_mas_descendientes
           norma: "Art. 4.Uno.t) Ley 13/1997"
           # Porcentaje y cálculo sobre la cuota cotejados (art. 4.Uno.t, BOE-A-1998-8202; Manual
@@ -2444,7 +2612,6 @@ territorios:
         - obras_conservacion_mejora_vivienda
         - donativos_ecologicos_patrimonio_lengua
         - incremento_costes_financiacion_vivienda
-        - gastos_salud
         - "(~25 más)"
 
   # Ceuta (ES-CE) y Melilla (ES-ML) quedan fuera del alcance de la herramienta

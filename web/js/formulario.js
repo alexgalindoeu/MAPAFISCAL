@@ -347,7 +347,12 @@
     donativos_lengua_catalana: "Donativos para el fomento de la lengua catalana",
     donativos_investigacion: "Donativos a centros de investigación",
     inversion_angel_inversor: "Inversión en empresas de nueva creación",
-    inversion_cooperativas_cat: "Aportaciones al capital de cooperativas"
+    inversion_cooperativas_cat: "Aportaciones al capital de cooperativas",
+    gastos_salud_cronicas_raras: "Tratamiento de enfermedades crónicas complejas o raras",
+    gastos_salud_dano_cerebral_alzheimer: "Tratamiento de daño cerebral adquirido o alzhéimer",
+    gastos_salud_bucodental: "Dentista (tratamientos no estéticos)",
+    gastos_salud_mental: "Atención de salud mental (psicólogo, psiquiatra)",
+    gastos_salud_lentes: "Gafas graduadas, lentillas y líquidos"
   };
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
 

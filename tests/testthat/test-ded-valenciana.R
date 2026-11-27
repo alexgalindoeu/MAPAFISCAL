@@ -206,3 +206,46 @@ test_that("C. Valenciana ad): deporte y actividades saludables (30/50/100 %, 150
   expect_equal(ded(40, 63000, 400), 75.01)             # base 56.999,50: 150 · (1 − 2.999,50/6.000)
   expect_equal(ded(40, 70000, 400), 0)                 # base 63.555 > 60.000
 })
+
+test_that("C. Valenciana ac): gastos de salud (cinco conceptos, límites por contribuyente, DL 1/2026)", {
+  # Ver docs/03, «C. Valenciana: gastos de salud (art. 4.Uno.ac)».
+  salud <- function(d) sum(unlist(d[grep("^gastos_salud", names(d))]))
+  ind <- function(sal, ..., fn = "no", uf = "ninguna", tm = "no", hijos = list()) {
+    h <- nuevo_hogar("v","ES-VC", c(list(persona("d1","declarante",40,
+      trabajo=list(dinerarias=sal, cotizaciones_ss=round(sal*0.0635,2)), ...)), hijos),
+      familia_numerosa = fn, tipo_unidad_familiar = uf, titulo_monoparental = tm)
+    liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  }
+  d <- ind(30000, gastos_salud_bucodental=600, gastos_salud_mental=200, gastos_salud_lentes=400,
+           gastos_salud_cronicas_raras=80, gastos_salud_dano_cerebral_alzheimer=300)
+  expect_equal(d$gastos_salud_bucodental, 150)                 # 30 % · 600 = 180 -> 150
+  expect_equal(d$gastos_salud_mental, 60)                      # 30 % · 200
+  expect_equal(d$gastos_salud_lentes_graduadas, 100)           # 30 % · 400 = 120 -> 100
+  expect_equal(d$gastos_salud_cronicas_raras, 80)              # el gasto, hasta 100
+  expect_equal(d$gastos_salud_dano_cerebral_alzheimer, 100)    # 300 -> 100
+  expect_equal(salud(d), 490)
+  # familia numerosa o monoparental (título del Decreto 19/2018): hasta 150 €
+  tres <- list(persona("h1","descendiente",10), persona("h2","descendiente",8), persona("h3","descendiente",5))
+  d <- ind(30000, gastos_salud_cronicas_raras=300, fn="general", uf="monoparental", hijos=tres)
+  expect_equal(salud(d), 150)
+  expect_equal(names(d)[grep("^gastos_salud", names(d))], "gastos_salud_cronicas_raras_familia_numerosa")
+  d <- ind(30000, gastos_salud_dano_cerebral_alzheimer=200, uf="monoparental", tm="general", hijos=tres[1])
+  expect_equal(salud(d), 150)
+  d <- ind(30000, gastos_salud_dano_cerebral_alzheimer=200, uf="monoparental", hijos=tres[1])
+  expect_equal(salud(d), 100)                                   # sin título: 100
+  # reducción del límite entre 54.000 y 60.000, y fuera por encima de 60.000
+  expect_equal(salud(ind(63000, gastos_salud_bucodental=1000)), 75.01)   # 150 · (1 − 2.999,50/6.000)
+  expect_equal(salud(ind(70000, gastos_salud_bucodental=1000)), 0)       # base 63.555 > 60.000
+
+  # pareja: el gasto del hijo se reparte; en conjunta, un límite por cónyuge
+  pareja <- function(primero = "d1") {
+    a <- persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), gastos_salud_bucodental=600)
+    b <- persona("d2","conyuge",38, trabajo=list(dinerarias=20000, cotizaciones_ss=1270), gastos_salud_bucodental=200)
+    if (primero == "d2") { a$rol <- "conyuge"; b$rol <- "declarante"; t <- a; a <- b; b <- t }
+    nuevo_hogar("v","ES-VC", list(a, b, persona("h1","descendiente",8, gastos_salud_bucodental=400)),
+                tipo_unidad_familiar = "biparental")
+  }
+  expect_equal(liquidar(pareja(), modo="conjunta")$deducciones_autonomicas$detalle$gastos_salud_bucodental, 270)  # 150 + 120
+  expect_equal(liquidar(pareja(), modo="individual")$deducciones_autonomicas$detalle$gastos_salud_bucodental, 150) # 30 % · (600 + 200)
+  expect_equal(liquidar(pareja("d2"), modo="individual")$deducciones_autonomicas$detalle$gastos_salud_bucodental, 120) # 30 % · (200 + 200)
+})

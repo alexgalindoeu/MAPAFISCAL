@@ -493,6 +493,20 @@
           if (indCompartido) limC /= nProg;
         }
         if (limC != null) val = Math.min(val, limC);
+        // limite_por_contribuyente: en conjunta, límite (y base máxima) de cada cónyuge, con su
+        // gasto y la parte igual del de los demás miembros (C. Valenciana, art. 4.Uno.ac)
+        if (d.limite_por_contribuyente && esConj && ambito.length > 1) {
+          let otros = 0;
+          for (const m of hogar.miembros) if (m.rol !== "declarante" && m.rol !== "conyuge") otros += num(m[camelize(d.campo)]);
+          val = 0;
+          for (const p of ambito) {
+            let b = num(p[camelize(d.campo)]) + otros / ambito.length;
+            if (d.base_maxima != null) b = Math.min(b, d.base_maxima);
+            let v = b * num(d.porcentaje);
+            if (lim != null) v = Math.min(v, lim);
+            val += v;
+          }
+        }
         if (d.limite_pct_cuota_autonomica != null && cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut))
           val = Math.min(val, cuotaIntegraAut * d.limite_pct_cuota_autonomica);
       } else if (d.tipo === "porcentaje_campo_hijo") {
