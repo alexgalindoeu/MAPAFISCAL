@@ -1383,6 +1383,28 @@ actualizado a 02-02-2026), 2026-09-26:
 - Tabla del mínimo personal del manual: 1.084 / 1.348 (65) / 1.669 (75) / 1.850 y 3.841
   (discapacidad) / 2.114, 2.435, 4.105, 4.426 (combinaciones): coincide con el motor.
 
+## Navarra 2025: familia numerosa, tributación conjunta, donativos y vivienda (2026-11-27)
+
+Fuentes oficiales: texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013, con la
+versión de cada artículo vigente en 2025), el texto consolidado del DFL 2/2023 de mecenazgo
+(BOE-A-2023-16401) y el *Manual teórico de la campaña de 2025* de la Hacienda Foral de Navarra
+(actualizado a 02-02-2026).
+
+### Familia numerosa
+
+Test `tests/testthat/test-navarra-deducciones.R`; caso `nc_familia_numerosa` del validador.
+
+- El art. 62 del TR en vigor en 2025 no tiene deducción por familia numerosa: sus apartados
+  son alquiler (2), actividades (3), donaciones (4), trabajo (5), cuotas sindicales (6),
+  partidos políticos (8), mínimos (9) y las de los apartados 10 a 14. El sumario de deducciones
+  de la cuota del manual (págs. 223 y 224) tampoco la recoge. La del art. 81 bis de la Ley
+  35/2006 es del régimen común y no se aplica a los residentes en Navarra.
+- Lo único que cambia con el título de familia numerosa es el porcentaje de la deducción
+  transitoria por vivienda (30 %, más abajo).
+- Comprobación: una pareja con un sueldo de 40.000 € y tres hijos de 10, 6 y 2 años paga lo
+  mismo con y sin familia numerosa, en individual y en conjunta. El bloque
+  `deduccion_familia_numerosa` pasa de `pendiente` a `no_aplica`.
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

@@ -165,9 +165,15 @@ deduccion_pension_jubilacion:
   rentas_max_individual: 21619.59     # otras rentas + pensión + deducción; el exceso reduce la deducción
   rentas_max_unidad_familiar: 28980
 
+# Navarra no tiene en 2025 una deducción por familia numerosa en la cuota (el art. 62.6 es la
+# de cuotas sindicales). Tampoco se aplica la del art. 81 bis de la Ley 35/2006, que es del
+# régimen común. La condición de familia numerosa solo sube al 30 % la deducción transitoria
+# por inversión en vivienda habitual (art. 62.1.g) en su redacción a 31-12-2012; ver
+# `deducciones_vivienda`).
 deduccion_familia_numerosa:
-  norma: "Art. 62.6 TR IRPF Navarra"
-  estado: pendiente
+  norma: "Art. 62 DFL 4/2008 (TR IRPF Navarra), redacción en vigor desde el 1-1-2025 (LF 20/2024): sus apartados 2 a 14 no recogen una deducción por familia numerosa; el 62.6 es la deducción por cuotas sindicales"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62 en la versión publicada el 31-12-2024 y en vigor desde el 1-1-2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones de la cuota» (sumario, págs. 223 y 224) y «Deducción por cuotas sindicales (art. 62.6 TRIRPF)», pág. 251"
+  estado: no_aplica
 
 deducciones_donativos:
   norma: "Ley Foral de mecenazgo de Navarra"

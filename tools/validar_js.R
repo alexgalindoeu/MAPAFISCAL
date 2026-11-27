@@ -741,6 +741,11 @@ add("nc_ejemplo4_manual", "ES-NC", "biparental", "no",
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=16000,cotizacionesSs=0)),
          list(id="d2",rol="conyuge",edad=38, trabajo=list(dinerarias=27000,cotizacionesSs=0)),
          list(id="h1",rol="descendiente",edad=7), list(id="h2",rol="descendiente",edad=5), list(id="h3",rol="descendiente",edad=2)))
+add("nc_familia_numerosa", "ES-NC", "biparental", "general",
+    list(persona("d1","declarante",42, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)), persona("d2","conyuge",40),
+         persona("h1","descendiente",10), persona("h2","descendiente",6), persona("h3","descendiente",2)),
+    list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=40000,cotizacionesSs=2540)), list(id="d2",rol="conyuge",edad=40),
+         list(id="h1",rol="descendiente",edad=10), list(id="h2",rol="descendiente",edad=6), list(id="h3",rol="descendiente",edad=2)))
 add("nc_monoparental_conjunta", "ES-NC", "monoparental", "no",
     list(persona("d1","declarante",42, trabajo=list(dinerarias=34000, cotizaciones_ss=2159)), persona("h1","descendiente",9), persona("h2","descendiente",12)),
     list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=34000,cotizacionesSs=2159)), list(id="h1",rol="descendiente",edad=9), list(id="h2",rol="descendiente",edad=12)))

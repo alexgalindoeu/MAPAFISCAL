@@ -137,6 +137,7 @@ cargar_parametros <- function(territorio, ejercicio = 2025) {
     nv$tipo <- "foral_navarra"
     nv$nombre <- "Comunidad Foral de Navarra"
     p$jurisdiccion <- nv
+    # Familia numerosa: no hay deducción propia en 2025 (bloque `no_aplica`).
     registrar_aviso("[ES-NC] módulo Navarra: donativos, adquisición de vivienda (régimen transitorio) y reglas propias de la conjunta PENDIENTES.")
   }
 
