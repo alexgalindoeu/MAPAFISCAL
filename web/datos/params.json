@@ -1,6 +1,6 @@
 {
  "ejercicio": 2026,
- "generado": "2026-11-25",
+ "generado": "2026-11-27",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -1092,13 +1092,35 @@
       "campo": "gastos_deporte",
       "porcentaje": 0.15,
       "limite": 100
+     },
+     {
+      "id": "asistencia_personas_discapacidad",
+      "norma": "Art. 18.1 y 18.2 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 18 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por asistencia a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html)",
+      "tipo": "fija_por_familiar_discapacidad",
+      "importe": 100,
+      "base_max_individual": 80000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 100000
+     },
+     {
+      "id": "asistencia_personas_discapacidad_empleada_hogar",
+      "norma": "Arts. 18.3 y 19.3 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Arts. 18.3 y 19.3 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por asistencia a personas con discapacidad», apartado 2 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "cuotas_ss_empleada_hogar",
+      "porcentaje": 0.2,
+      "limite": 500,
+      "grupo": "ayuda_domestica",
+      "requiere_familiar_gastos_asistencia": true
      }
     ],
     "pendientes": [
      "inversion_vivienda_protegida_jovenes",
      "adopcion_internacional",
      "conyuge_pareja_discapacidad",
-     "asistencia_personas_discapacidad",
      "inversion_sociedades_nueva_creacion",
      "defensa_juridica_laboral",
      "donativos_ecologicos",

@@ -103,6 +103,7 @@
       case "fija_por_hijo": return `${eurTxt(d.importe)} por hijo`;
       case "fija_por_hijo_nacido": return d.importes_por_orden ? `${eurTxt(Math.min(...Object.values(d.importes_por_orden)))} o más por hijo nacido o adoptado` : `${eurTxt(d.importe)} por hijo nacido o adoptado`;
       case "fija_por_ascendiente": return `${eurTxt(d.importe)} por ascendiente`;
+      case "fija_por_familiar_discapacidad": return `${eurTxt(d.importe)} por hijo o ascendiente con discapacidad`;
       case "porcentaje_campo": return `${pctTxt(d.porcentaje)} de ${GASTO[d.campo] || "ese gasto"}${lim}`;
       case "porcentaje_campo_hijo": return `${pctTxt(d.porcentaje)} de ${GASTO[d.campo] || "ese gasto"}${d.limite != null ? `, máximo ${eurTxt(d.limite)} por hijo` : ""}`;
       case "porcentaje_campos_hijo": return `Un porcentaje de ${Object.keys(d.campos).map(k => GASTO[k] || k).join(", ")}${d.limite != null ? `, máximo ${eurTxt(d.limite)} por hijo` : ""}`;
@@ -130,6 +131,7 @@
     if (d.requiere_zona_despoblada) q.push("Vivir en un municipio en riesgo de despoblación");
     if (d.municipio_hab_max != null) q.push(`Municipio de hasta ${eurTxt(d.municipio_hab_max).replace(" €", "")} habitantes`);
     if (d.requiere_progenitores_trabajan) q.push("Que los progenitores trabajen");
+    if (d.requiere_familiar_gastos_asistencia) q.push("Un hijo o ascendiente con discapacidad que necesite ayuda de terceros");
     if (d.base_max_individual != null) q.push(`Base imponible hasta ${eurTxt(d.base_max_individual)} (individual)${d.base_max_conjunta != null ? ` o ${eurTxt(d.base_max_conjunta)} (conjunta)` : ""}`);
     if (d.taper_individual) q.push(`Se reduce con bases entre ${eurTxt(d.taper_individual[0])} y ${eurTxt(d.taper_individual[1])}`);
     return q;

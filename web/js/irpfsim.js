@@ -385,11 +385,22 @@
       return true;
     };
     const esFamiliar = d =>
-      ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente"].includes(d.tipo) ||
+      ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad"].includes(d.tipo) ||
       (d.tipo === "fija" && (d.requiere_familia_numerosa != null || d.familia_numerosa_categoria != null ||
         d.requiere_monoparental || d.descendientes_min != null || d.requiere_dependiente_a_cargo ||
         d.requiere_familiar_discapacidad_65 || d.requiere_parto_multiple));
     const prorratea = d => d.prorratea_progenitores == null ? esFamiliar(d) : !!d.prorratea_progenitores;
+    // descendientes y ascendientes con discapacidad que dan derecho al mínimo por discapacidad
+    // (mismos filtros que minimoPersonalFamiliar); gastosAsistencia: solo los que además generan
+    // el mínimo por gastos de asistencia (Andalucía, art. 18)
+    const familiaresDiscapacidadMinimo = gastosAsistencia => {
+      const md = P.estatal.minimo_descendientes, ma = P.estatal.minimo_ascendientes;
+      const tieneDisc = p => !!(p.discapacidad && p.discapacidad !== "no");
+      let fam = desc.filter(h => tieneDisc(h) && num(h.rentasPropias) <= md.limite_rentas_descendiente)
+        .concat(asc.filter(a => tieneDisc(a) && num(a.rentasPropias) <= ma.limite_rentas_ascendiente && num(a.convivenciaMeses, 12) >= 6));
+      if (gastosAsistencia) fam = fam.filter(p => p.ayudaTerceros || p.movilidadReducida || p.discapacidad === "65_mas");
+      return fam;
+    };
 
     const pasaPuertas = d => {
       const b = basePuerta(d);
@@ -436,6 +447,8 @@
       if (d.requiere_familiar_discapacidad_65 &&
           !asc.concat(desc).some(p => (p.discapacidad || "no") === "65_mas")) return false;
       if (d.requiere_parto_multiple && !hogar.partoMultiple) return false;
+      // algún familiar con el mínimo por discapacidad y el de gastos de asistencia (Andalucía, art. 18.3)
+      if (d.requiere_familiar_gastos_asistencia && !familiaresDiscapacidadMinimo(true).length) return false;
       // discapacidad >= 65 % de un declarante (o de la persona del ámbito) o de un descendiente
       if (d.requiere_discapacidad_65_de != null) {
         const quien = (d.requiere_discapacidad_65_de === "contribuyente_o_descendientes" ? ambito : decs).concat(desc);
@@ -559,6 +572,9 @@
           return num(a.edad, 0) >= num(d.edad_ascendiente_min, 65) || porDisc;
         }).length;
         val = cuenta * num(d.importe);
+      } else if (d.tipo === "fija_por_familiar_discapacidad") {
+        // importe por cada descendiente o ascendiente con el mínimo por discapacidad (Andalucía, art. 18.1)
+        val = familiaresDiscapacidadMinimo(false).length * num(d.importe);
       }
       if (!taperEnLimite) val *= ft;
       // prorrateo por los meses en desempleo de los declarantes (12 si no se informa)

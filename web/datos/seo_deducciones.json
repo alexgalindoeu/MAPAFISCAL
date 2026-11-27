@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-11-25",
+ "generado": "2026-11-27",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -91,6 +91,38 @@
        "campo": "gastos_deporte",
        "porcentaje": 0.15,
        "limite": 100
+      }
+     ]
+    },
+    {
+     "titulo": "Por asistencia a personas con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 18.1 y 18.2 Ley 5/2021",
+      "Arts. 18.3 y 19.3 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "asistencia_personas_discapacidad",
+       "norma": "Art. 18.1 y 18.2 Ley 5/2021",
+       "tipo": "fija_por_familiar_discapacidad",
+       "importe": 100,
+       "base_max_individual": 80000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 100000
+      },
+      {
+       "id": "asistencia_personas_discapacidad_empleada_hogar",
+       "norma": "Arts. 18.3 y 19.3 Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.2,
+       "limite": 500,
+       "grupo": "ayuda_domestica",
+       "requiere_familiar_gastos_asistencia": true
       }
      ]
     }

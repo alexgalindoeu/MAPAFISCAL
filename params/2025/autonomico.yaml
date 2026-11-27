@@ -68,7 +68,7 @@ territorios:
         - { hasta: 60000,  tipo: 0.185 }
         - { hasta: .inf,   tipo: 0.225 }
     deducciones_autonomicas:
-      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 10 implementadas.
+      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 11 implementadas.
       estado: cargado
       fuente: "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía"
       lista:
@@ -211,11 +211,39 @@ territorios:
           campo: gastos_deporte
           porcentaje: 0.15
           limite: 100            # por contribuyente; sin límite de base (el art. 60 solo regula la justificación)
+        # Asistencia a personas con discapacidad (art. 18): 100 € por cada descendiente o
+        # ascendiente que da derecho al mínimo por discapacidad (apdo. 1; prorrateo y convivencia
+        # de la norma estatal, apdo. 2), y el 20 % de la cuota fija de la empleada de hogar, límite
+        # 500 € por contribuyente, si esa persona necesita ayuda de terceros y genera el mínimo por
+        # gastos de asistencia (apdo. 3). El límite de renta (80.000 / 100.000 €) está en el
+        # apdo. 1; el Manual de la AEAT también lo pone solo en el supuesto general. El apdo. 3 es
+        # incompatible con la ayuda doméstica por la misma empleada (art. 19.3): `grupo:
+        # ayuda_domestica`. Aproximaciones: «ayuda de terceras personas» = ayuda_terceros,
+        # movilidad reducida o grado >= 65 % (los que dan el mínimo por gastos de asistencia del
+        # motor); no se comprueba que el titular del hogar esté afiliado en Andalucía.
+        - id: asistencia_personas_discapacidad
+          norma: "Art. 18.1 y 18.2 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 18 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por asistencia a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html)"
+          tipo: fija_por_familiar_discapacidad
+          importe: 100
+          base_max_individual: 80000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 100000
+        - id: asistencia_personas_discapacidad_empleada_hogar
+          norma: "Arts. 18.3 y 19.3 Ley 5/2021"
+          estado: confirmado
+          fuente: "Arts. 18.3 y 19.3 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por asistencia a personas con discapacidad», apartado 2 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html)"
+          tipo: porcentaje_campo
+          campo: cuotas_ss_empleada_hogar
+          porcentaje: 0.20
+          limite: 500                  # por contribuyente; sin límite de base
+          grupo: ayuda_domestica       # incompatible con el art. 19 por la misma persona empleada
+          requiere_familiar_gastos_asistencia: true
       pendientes:
         - inversion_vivienda_protegida_jovenes
         - adopcion_internacional
         - conyuge_pareja_discapacidad          # 100 € — requiere flag de cónyuge no declarante con discapacidad >= 65 %
-        - asistencia_personas_discapacidad     # 100 € + 20 % empleada hogar
         - inversion_sociedades_nueva_creacion
         - defensa_juridica_laboral
         - donativos_ecologicos

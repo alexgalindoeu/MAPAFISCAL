@@ -190,3 +190,54 @@ test_that("Andalucía: los límites de renta usan la suma de bases IMPONIBLES (c
                 alquiler_vivienda_pagos=6000)
   expect_equal(liquidar(nuevo_hogar("v","ES-AN", list(d2)))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 900)
 })
+
+test_that("Andalucía: asistencia a personas con discapacidad, 100 € por familiar con mínimo (art. 18.1)", {
+  ded <- function(h, modo = "individual") liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+  mono <- function(...) nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)), ...),
+    tipo_unidad_familiar="monoparental")
+  # hijo con discapacidad 33-64 % y ascendiente de 80 años con 65 % o más: 2 x 100 = 200
+  expect_equal(ded(mono(persona("h1","descendiente",10, discapacidad="33_64"),
+                        persona("a1","ascendiente",80, discapacidad="65_mas")))$asistencia_personas_discapacidad, 200)
+  # sin discapacidad no cuenta; el ascendiente con 9.000 € de rentas no da el mínimo
+  expect_null(ded(mono(persona("h1","descendiente",10)))[["asistencia_personas_discapacidad"]])
+  expect_equal(ded(mono(persona("h1","descendiente",30, discapacidad="33_64"),
+                        persona("a1","ascendiente",80, discapacidad="65_mas", rentas_propias=9000)))$asistencia_personas_discapacidad, 100)
+  # dos progenitores en individual: prorrateo, 50 € cada uno
+  h2 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",43, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+    persona("h1","descendiente",12, discapacidad="65_mas")), tipo_unidad_familiar="biparental")
+  expect_equal(ded(h2)$asistencia_personas_discapacidad, 50)
+  # base imponible > 80.000 € en individual: no aplica
+  hbig <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=95000, cotizaciones_ss=4900)),
+    persona("h1","descendiente",10, discapacidad="33_64")), tipo_unidad_familiar="monoparental")
+  expect_null(ded(hbig)[["asistencia_personas_discapacidad"]])
+})
+
+test_that("Andalucía: asistencia a personas con discapacidad, 20 % de la empleada de hogar (art. 18.3)", {
+  ded <- function(h) liquidar(h, modo = "conjunta")$deducciones_autonomicas$detalle
+  # matrimonio, solo trabaja uno (no hay ayuda doméstica del art. 19.1.a), 1.800 € de cuotas
+  pareja <- function(hijo) {
+    d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))
+    d1$cuotas_ss_empleada_hogar <- 1800
+    nuevo_hogar("v","ES-AN", list(d1, persona("d2","conyuge",43), hijo), tipo_unidad_familiar="biparental")
+  }
+  # hijo con discapacidad >= 65 % (genera el mínimo por gastos de asistencia): 20 % de 1.800 = 360
+  d <- ded(pareja(persona("h1","descendiente",8, discapacidad="65_mas")))
+  expect_equal(d$asistencia_personas_discapacidad_empleada_hogar, 360)
+  expect_null(d[["ayuda_domestica"]])
+  # 33-64 % con ayuda de terceros: también
+  expect_equal(ded(pareja(persona("h1","descendiente",8, discapacidad="33_64", ayuda_terceros=TRUE)))$asistencia_personas_discapacidad_empleada_hogar, 360)
+  # 33-64 % sin ayuda de terceros ni movilidad reducida: no
+  expect_null(ded(pareja(persona("h1","descendiente",8, discapacidad="33_64")))[["asistencia_personas_discapacidad_empleada_hogar"]])
+  # sin límite de renta: con 150.000 € sigue aplicando (y la del apdo. 1 no)
+  d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=150000, cotizaciones_ss=5500))
+  d1$cuotas_ss_empleada_hogar <- 3000
+  dd <- liquidar(nuevo_hogar("v","ES-AN", list(d1, persona("h1","descendiente",8, discapacidad="65_mas")),
+                             tipo_unidad_familiar="monoparental"), modo="individual")$deducciones_autonomicas$detalle
+  # 20 % de 3.000 = 600 -> 500; la ayuda doméstica (art. 19.1.a) da lo mismo: una sola vez (grupo)
+  expect_equal(sum(unlist(dd[c("ayuda_domestica","asistencia_personas_discapacidad_empleada_hogar")])), 500)
+  expect_null(dd[["asistencia_personas_discapacidad"]])
+})

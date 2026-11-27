@@ -49,7 +49,8 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
-  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion"]);
+  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
+  "requiere_familiar_gastos_asistencia"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -118,6 +119,8 @@ function cuanto(d) {
       if (d.requiere_minimo_ascendiente) s += " que dé derecho al mínimo por ascendientes";
       return s;
     }
+    case "fija_por_familiar_discapacidad":
+      return `${eur(d.importe)} por cada descendiente o ascendiente con discapacidad que dé derecho al mínimo por discapacidad`;
     case "porcentaje_campo":
       if (!CAMPO[d.campo]) return null;
       return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]}${d.base_maxima != null ? ` (con una base máxima de ${eur(d.base_maxima)})` : ""}${lim}${d.limite_por_hijo_adicional != null ? ` más ${eur(d.limite_por_hijo_adicional)} por cada hijo a partir del segundo` : ""}${d.limite_pct_cuota_autonomica != null ? `, sin superar el ${pctTipo(d.limite_pct_cuota_autonomica)} de la cuota íntegra autonómica` : ""}`;
@@ -180,6 +183,7 @@ function requisitos(d) {
   if (d.requiere_trabajo_o_actividad) r.push("Obtener rendimientos del trabajo (también pensiones) o de actividades económicas");
   if (d.municipio_hab_max != null) r.push(`Residir en un municipio de menos de ${miles(String(d.municipio_hab_max + 1))} habitantes`);
   if (d.requiere_zona_despoblada) r.push("Residir en uno de los municipios que la comunidad considera en riesgo de despoblación");
+  if (d.requiere_familiar_gastos_asistencia) r.push("Que algún descendiente o ascendiente con discapacidad necesite la ayuda de terceras personas y dé derecho al mínimo por gastos de asistencia");
   if (d.requiere_progenitores_trabajan) r.push("Que los progenitores obtengan rendimientos del trabajo o de actividades económicas");
   if (d.requiere_desempleo) r.push(`Que algún progenitor esté en desempleo e inscrito como demandante de empleo${d.prorratea_desempleo ? " (el importe se prorratea por los meses en esa situación)" : ""}`);
   const base = etiquetaBase(d);
@@ -223,7 +227,7 @@ function notas(d) {
 // Mismo criterio que R/06_deducciones.R (es_familiar / prorratea): reparto entre progenitores.
 function esFamiliar(d) {
   if (d.prorratea_progenitores != null) return !!d.prorratea_progenitores;
-  return ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente"].includes(d.tipo) ||
+  return ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad"].includes(d.tipo) ||
     (d.tipo === "fija" && (d.requiere_familia_numerosa != null || d.familia_numerosa_categoria != null || d.requiere_monoparental || d.descendientes_min != null));
 }
 
@@ -366,6 +370,7 @@ function cuantiaCorta(d) {
       return [a, a === b ? eur(a) : `de ${eur(a)} a ${eur(b)}`, "por hijo nacido o adoptado"];
     }
     case "fija_por_ascendiente": return [d.importe, eur(d.importe), "por ascendiente"];
+    case "fija_por_familiar_discapacidad": return [d.importe, eur(d.importe), "por familiar con discapacidad"];
     case "porcentaje_campo": return [d.porcentaje, pctTipo(d.porcentaje), BASE_CORTA[d.campo] || "del gasto"];
     case "porcentaje_campo_hijo": return [d.porcentaje, pctTipo(d.porcentaje), "del gasto por hijo"];
     case "porcentaje_campos_hijo": {

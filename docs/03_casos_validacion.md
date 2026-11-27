@@ -685,7 +685,7 @@ municipio en riesgo de despoblación.
 
 ## Deducciones autonómicas — Andalucía (Ley 5/2021)
 
-Codificadas en `tests/testthat/test-ded-andalucia.R`. 10 deducciones (de ~17).
+Codificadas en `tests/testthat/test-ded-andalucia.R`. 11 deducciones (de ~17).
 Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 *Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía*.
 
@@ -700,6 +700,7 @@ Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 | Contribuyente con discapacidad ≥ 33 % (16) | **150 €**; *base ≤ 25.000 / 30.000* |
 | Gastos educativos de idiomas / informática (15) | **15 %**, límite **150 €/descendiente**; *base ≤ 80.000 / 100.000* |
 | Ayuda doméstica (19) | **20 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **500 €**, sin límite de base. Dos supuestos alternativos (variantes del `grupo: ayuda_domestica`): **a)** hijos con mínimo por descendientes y rendimientos del trabajo o de actividades (con cónyuge o pareja, **los dos**); **b)** titular o cónyuge de **75 años o más** |
+| Asistencia a personas con discapacidad (18) | **100 €** por descendiente o ascendiente con el mínimo por discapacidad (*base ≤ 80.000 / 100.000*, prorrateo); **20 %** de la cuota de la empleada de hogar, límite **500 €**, si esa persona necesita ayuda de terceros (sin límite de base; `grupo: ayuda_domestica`) |
 | Fomento del ejercicio físico (22 bis) | **15 %** de cuotas de gimnasios/clubes, límite **100 €/contribuyente**, **sin límite de base** (el art. 60 solo regula la justificación). Añadido por la Ley 8/2025 con efectos desde el 1-1-2025 |
 
 ### Comprobación numérica (test `an_ascendiente`, validado R↔JS)
@@ -755,8 +756,7 @@ no tenía esa puerta. Matrimonio en conjunta con tres hijos y un solo sueldo:
   por conjunta) = 20.822 € ≤ 30.000 → **200 €**.
 - 45.000 € de trabajo: base 36.742 € > 30.000 → **0 €** (antes el motor daba 200 €).
 
-**Pendientes:** cónyuge/pareja con discapacidad ≥ 65 % (requiere flag), asistencia a
-personas con discapacidad, inversión en vivienda protegida joven, adopción
+**Pendientes:** cónyuge/pareja con discapacidad ≥ 65 % (requiere flag), inversión en vivienda protegida joven, adopción
 internacional, inversión en sociedades, defensa jurídica laboral, donativos
 ecológicos, gastos veterinarios y familias celíacas.
 
@@ -797,6 +797,38 @@ general. Test `an_alquiler_discapacidad`: 30 años, discapacidad 33-64 %, 28.000
 trabajo (base 24.222 € ≤ 25.000), 12.000 € de alquiler: 15 % · 12.000 = 1.800 → topado a
 **1.500 €** (con el tope antiguo de 1.200 € la cuota líquida final habría sido distinta,
 porque a esta base la deducción no absorbe toda la cuota autonómica).
+
+### Asistencia a personas con discapacidad (art. 18, 2026-11-27)
+
+Art. 18 Ley 5/2021 (BOE, versión consolidada vigente en 2025) y Manual Práctico Renta 2025,
+Parte 2, Andalucía, «Por asistencia a personas con discapacidad».
+
+- **Apdo. 1:** «100 euros por persona con discapacidad» a quien tenga derecho al mínimo por
+  discapacidad de descendientes o ascendientes; suma de bases imponibles ≤ 80.000 € (individual)
+  o 100.000 € (conjunta); prorrateo de la norma estatal (apdo. 2). Tipo nuevo
+  `fija_por_familiar_discapacidad`: cuenta los descendientes y ascendientes con discapacidad que
+  generan el mínimo por descendientes o por ascendientes (rentas ≤ 8.000 €; ascendiente con
+  convivencia ≥ 6 meses). Es familiar: en individual con dos progenitores, la mitad.
+- **Apdo. 3:** 20 % de la cuota fija de la empleada de hogar, límite **500 €** por contribuyente,
+  si la persona con discapacidad necesita ayuda de terceros y genera el mínimo por gastos de
+  asistencia. Clave nueva `requiere_familiar_gastos_asistencia` (familiar con el mínimo por
+  discapacidad y ayuda de terceros, movilidad reducida o grado ≥ 65 %). Sin límite de renta (el
+  Manual pone el de 80.000 / 100.000 € solo en el supuesto general). Incompatible con la ayuda
+  doméstica por la misma empleada (art. 19.3): `grupo: ayuda_domestica`.
+
+| Hogar (tests) | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 30.000 €; hijo con 33-64 % y ascendiente de 80 con ≥ 65 % | 2 × 100 | **200 €** |
+| Igual, el ascendiente con 9.000 € de rentas (no da el mínimo) | 1 × 100 | **100 €** |
+| Pareja en individual, hijo con ≥ 65 % | 100 / 2 | **50 €** cada uno |
+| Monoparental, 95.000 € (base 88.100 € > 80.000) | — | **0 €** |
+| Matrimonio en conjunta, solo trabaja uno, hijo con ≥ 65 %, 1.800 € de cuotas | 20 % · 1.800 (la ayuda doméstica no: no trabajan los dos) | **360 €** |
+| Igual, hijo con 33-64 % sin ayuda de terceros | no genera el mínimo por gastos de asistencia | **0 €** |
+| Monoparental, 150.000 €, hijo con ≥ 65 %, 3.000 € de cuotas | 20 % · 3.000 = 600 → 500; la ayuda doméstica da lo mismo y no se suma | **500 €** |
+
+`an_asistencia_discapacidad` (validador): matrimonio en el que solo trabaja uno (36.000 €, sale
+mejor la conjunta), hijo de 8 años con ≥ 65 % y ascendiente de 79 con 33-64 %, 1.500 € de cuotas:
+apdo. 1, 2 × 100 = **200 €**; apdo. 3, 20 % · 1.500 = **300 €**.
 
 ---
 

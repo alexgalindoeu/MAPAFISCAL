@@ -320,6 +320,23 @@ add("an_ayuda_75", "ES-AN", "biparental", "no",
          list(id="d2",rol="conyuge",edad=72, capitalMobiliario=list(intereses=6000)),
          list(id="h1",rol="descendiente",edad=20)))
 
+# 5n0d. Andalucía (2026-11-27) — asistencia a personas con discapacidad (art. 18): pareja en
+# la que solo trabaja uno (sale mejor la conjunta); hijo de 8 años con 65 % y ascendiente de
+# 79 con 33-64 % sin ayuda de terceros: 2 x 100 = 200 € (apdo. 1); el hijo genera el mínimo
+# por gastos de asistencia: 20 % de 1.500 = 300 € (apdo. 3; la ayuda doméstica no, el
+# cónyuge no trabaja)
+add("an_asistencia_discapacidad", "ES-AN", "biparental", "no",
+    list({d <- persona("d1","declarante",47, trabajo=list(dinerarias=36000, cotizaciones_ss=2286));
+          d$cuotas_ss_empleada_hogar <- 1500; d},
+         persona("d2","conyuge",45),
+         persona("h1","descendiente",8, discapacidad="65_mas"),
+         persona("a1","ascendiente",79, discapacidad="33_64")),
+    list(list(id="d1",rol="declarante",edad=47, trabajo=list(dinerarias=36000,cotizacionesSs=2286),
+              cuotasSsEmpleadaHogar=1500),
+         list(id="d2",rol="conyuge",edad=45),
+         list(id="h1",rol="descendiente",edad=8, discapacidad="65_mas"),
+         list(id="a1",rol="ascendiente",edad=79, discapacidad="33_64", rentasPropias=0)))
+
 # 5n. Madrid — familia numerosa especial (% cuota autonómica) + cuidado de ascendiente
 add("md_fn_asc", "ES-MD", "biparental", "especial",
     list(persona("d1","declarante",44, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),

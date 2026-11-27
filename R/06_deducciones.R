@@ -88,6 +88,10 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #       "contribuyente_o_descendientes"|"declarantes_o_descendientes"}
 #     miembros_uf_hijos_edad_max (base_max_por_miembro_uf): edad máxima de los hijos que
 #       cuentan como miembros de la UF (17 por defecto)
+#   fija_por_familiar_discapacidad: `importe` por cada descendiente o ascendiente con
+#     discapacidad que genera el mínimo por descendientes o ascendientes (Andalucía, art. 18.1)
+#   requiere_familiar_gastos_asistencia: alguno de ellos genera además el mínimo por gastos de
+#     asistencia (ayuda de terceros, movilidad reducida o grado >= 65 %) (Andalucía, art. 18.3)
 #   fija_por_ascendiente: edad_ascendiente_min, ascendiente_discapacidad (false/"65_mas"),
 #     edad_ascendiente_min_discapacidad, requiere_minimo_ascendiente (ver el bloque del tipo)
 #   tipo: "porcentaje_campos_hijo" -> varios campos por hijo con límite único por hijo
@@ -175,12 +179,31 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   es_familiar <- function(d) {
     tipo <- g(d, "tipo")
     tipo %in% c("fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo",
-                "porcentaje_campos_hijo", "fija_por_ascendiente") ||
+                "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad") ||
       (identical(tipo, "fija") && (!is.null(g(d,"requiere_familia_numerosa")) ||
          !is.null(g(d,"familia_numerosa_categoria")) || isTRUE(g(d,"requiere_monoparental")) ||
          !is.null(g(d,"descendientes_min")) || isTRUE(g(d,"requiere_dependiente_a_cargo")) ||
          isTRUE(g(d,"requiere_familiar_discapacidad_65")) || isTRUE(g(d,"requiere_parto_multiple"))))
   }
+  # Descendientes y ascendientes con discapacidad que dan derecho al mínimo por discapacidad
+  # de la normativa estatal: los que generan el mínimo por descendientes o por ascendientes
+  # (mismos filtros que minimo_personal_familiar(), R/04_minimos.R) y tienen discapacidad.
+  # `gastos_asistencia = TRUE`: solo los que además generan el mínimo por gastos de
+  # asistencia (ayuda de terceros, movilidad reducida o grado >= 65 %) (Andalucía, art. 18)
+  familiares_discapacidad_minimo <- function(gastos_asistencia = FALSE) {
+    md <- P$estatal$minimo_descendientes; ma <- P$estatal$minimo_ascendientes
+    dd <- Filter(function(h) !identical(h$discapacidad %||% "no", "no") &&
+                   (h$rentas_propias %||% 0) <= md$limite_rentas_descendiente, desc)
+    aa <- Filter(function(a) !identical(a$discapacidad %||% "no", "no") &&
+                   (a$rentas_propias %||% 0) <= ma$limite_rentas_ascendiente &&
+                   (a$convivencia_meses %||% 12) >= 6, ascendientes(hogar))
+    fam <- c(dd, aa)
+    if (gastos_asistencia)
+      fam <- Filter(function(p) isTRUE(p$ayuda_terceros) || isTRUE(p$movilidad_reducida) ||
+                      identical(p$discapacidad, "65_mas"), fam)
+    fam
+  }
+
   prorratea <- function(d) {
     pp <- g(d, "prorratea_progenitores")
     if (is.null(pp)) es_familiar(d) else isTRUE(pp)
@@ -257,6 +280,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       if (!hay) return(FALSE)
     }
     if (isTRUE(g(d,"requiere_parto_multiple")) && !isTRUE(hogar$parto_multiple)) return(FALSE)
+    # algún descendiente o ascendiente que genera el mínimo por discapacidad y el de gastos de
+    # asistencia (Andalucía, art. 18.3 Ley 5/2021)
+    if (isTRUE(g(d, "requiere_familiar_gastos_asistencia")) &&
+        !length(familiares_discapacidad_minimo(gastos_asistencia = TRUE))) return(FALSE)
     # discapacidad >= 65 % de algún declarante (o, con "contribuyente_o_descendientes", de la
     # persona del ámbito liquidado) o de algún descendiente (CyL art. 3; Galicia art. 5.Tres)
     r65 <- g(d, "requiere_discapacidad_65_de")
@@ -429,6 +456,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         (a$edad %||% 0) >= (g(d,"edad_ascendiente_min") %||% 65) || por_disc
       }, logical(1)))
       val <- cuenta * (g(d,"importe") %||% 0)
+
+    } else if (identical(tipo, "fija_por_familiar_discapacidad")) {
+      # `importe` por cada descendiente o ascendiente que da derecho al mínimo por
+      # discapacidad (Andalucía, art. 18.1 Ley 5/2021); familiar: se prorratea
+      val <- length(familiares_discapacidad_minimo()) * (g(d, "importe") %||% 0)
     }
 
     if (!taper_en_limite) val <- val * ft
