@@ -721,7 +721,7 @@ estatal 120 €, 60 € en la parte autonómica): conjunta, 10 % · (361,17 − 
 
 ## Deducciones autonómicas — Andalucía (Ley 5/2021)
 
-Codificadas en `tests/testthat/test-ded-andalucia.R`. 12 deducciones (de ~17).
+Codificadas en `tests/testthat/test-ded-andalucia.R`. 13 deducciones (de ~17).
 Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 *Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía*.
 
@@ -738,6 +738,7 @@ Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 | Ayuda doméstica (19) | **20 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **500 €**, sin límite de base. Dos supuestos alternativos (variantes del `grupo: ayuda_domestica`): **a)** hijos con mínimo por descendientes y rendimientos del trabajo o de actividades (con cónyuge o pareja, **los dos**); **b)** titular o cónyuge de **75 años o más** |
 | Asistencia a personas con discapacidad (18) | **100 €** por descendiente o ascendiente con el mínimo por discapacidad (*base ≤ 80.000 / 100.000*, prorrateo); **20 %** de la cuota de la empleada de hogar, límite **500 €**, si esa persona necesita ayuda de terceros (sin límite de base; `grupo: ayuda_domestica`) |
 | Familias con enfermedad celíaca (22 quater) | **100 €** por persona del núcleo familiar (contribuyente, cónyuge, descendientes y ascendientes con mínimo) con celiaquía diagnosticada; a partes iguales entre los contribuyentes con derecho; sin límite de base. Efectos desde el 1-1-2025 |
+| Gastos veterinarios (22 ter) | **30 %** de los gastos veterinarios obligatorios de animales de compañía adquiridos desde 2025 (o perros de asistencia), límite **100 €/contribuyente**; *base ≤ 80.000 / 100.000*. Efectos desde el 1-1-2025 |
 | Fomento del ejercicio físico (22 bis) | **15 %** de cuotas de gimnasios/clubes, límite **100 €/contribuyente**, **sin límite de base** (el art. 60 solo regula la justificación). Añadido por la Ley 8/2025 con efectos desde el 1-1-2025 |
 
 ### Comprobación numérica (test `an_ascendiente`, validado R↔JS)
@@ -795,7 +796,7 @@ no tenía esa puerta. Matrimonio en conjunta con tres hijos y un solo sueldo:
 
 **Pendientes:** cónyuge/pareja con discapacidad ≥ 65 % (requiere flag), inversión en vivienda protegida joven, adopción
 internacional, inversión en sociedades, defensa jurídica laboral, donativos
-ecológicos y gastos veterinarios.
+ecológicos.
 
 ### Cotejo con la fuente (2026-09-28, issue #26)
 
@@ -891,6 +892,28 @@ su núcleo). La web pregunta la casilla a cada persona solo en Andalucía.
 `an_celiaquia` (validador): pareja con 31.000 y 26.000 € (sale mejor la individual), cónyuge e
 hijo de 4 años celíacos, ascendiente celíaco de 82 años con 9.000 € de rentas: 2 × 100 / 2 =
 **100 €** en cada declaración.
+
+### Gastos veterinarios (art. 22 ter, 2026-11-27)
+
+Art. 22 ter Ley 5/2021 (añadido por la DF 9.ª.4 de la Ley 8/2025, efectos desde el 1-1-2025) y
+Manual Práctico Renta 2025, Parte 2, Andalucía: «30% de las cantidades satisfechas en el periodo
+impositivo en concepto de gastos veterinarios derivados de la adquisición de animales de compañía
+o de la tenencia de perros de asistencia»; «importe máximo de la deducción será de 100 euros
+anuales por contribuyente»; suma de bases imponibles ≤ 80.000 € (individual) / 100.000 €
+(conjunta). Solo cuentan vacunaciones, desparasitación y tratamientos obligatorios y la
+esterilización preceptiva, pagados desde el 1-1-2025, el año siguiente a la adquisición (tres si
+es adopción; toda la tenencia si es perro de asistencia), con factura, y solo por animales
+adquiridos desde 2025 (salvo perros de asistencia). Campo nuevo `gastos_veterinarios` por
+declarante (el gasto que ya cumple todo eso); tipo `porcentaje_campo`.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Soltero, 30.000 €, 250 € de veterinario | 30 % · 250 | **75 €** |
+| Lo mismo con 600 € | 30 % · 600 = 180 → tope | **100 €** |
+| 90.000 € de trabajo (`an_veterinarios_renta_alta`): base 90.000 − 5.715 − 2.000 = 82.285 > 80.000 | — | **0 €** |
+| Pareja en individual, 500 € y 200 € | 100 (tope) + 30 % · 200 = 60 | **160 €** entre los dos |
+
+`an_veterinarios_pareja` (validador): 450 € y 180 € → 100 + 54 €.
 
 ---
 

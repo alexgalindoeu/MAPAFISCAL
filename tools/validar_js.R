@@ -362,6 +362,18 @@ add("an_celiaquia", "ES-AN", "biparental", "no",
          list(id="h1",rol="descendiente",edad=4, enfermedadCeliaca=TRUE), list(id="h2",rol="descendiente",edad=8),
          list(id="a1",rol="ascendiente",edad=82, rentasPropias=9000, enfermedadCeliaca=TRUE)))
 
+# 5n0g. Andalucía (2026-11-27) — gastos veterinarios (art. 22 ter): pareja con los dos sueldos,
+# 450 € de veterinario de uno (30 % = 135 -> 100) y 180 € del otro (54); y un soltero con
+# 90.000 € (base 82.285 > 80.000): nada
+add("an_veterinarios_pareja", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=29000, cotizaciones_ss=1842), gastos_veterinarios=450),
+         persona("d2","conyuge",34, trabajo=list(dinerarias=24000, cotizaciones_ss=1524), gastos_veterinarios=180)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=29000,cotizacionesSs=1842), gastosVeterinarios=450),
+         list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=24000,cotizacionesSs=1524), gastosVeterinarios=180)))
+add("an_veterinarios_renta_alta", "ES-AN", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=90000, cotizaciones_ss=5715), gastos_veterinarios=600)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=90000,cotizacionesSs=5715), gastosVeterinarios=600)))
+
 # 5n. Madrid — familia numerosa especial (% cuota autonómica) + cuidado de ascendiente
 add("md_fn_asc", "ES-MD", "biparental", "especial",
     list(persona("d1","declarante",44, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),

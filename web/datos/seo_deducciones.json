@@ -145,6 +145,30 @@
        "importe": 100
       }
      ]
+    },
+    {
+     "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/gastos-veterinarios-derivados-adquisicion-animales-compania.html",
+     "boe": [
+      "BOE-A-2026-945",
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 22 ter Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_veterinarios",
+       "norma": "Art. 22 ter Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_veterinarios",
+       "porcentaje": 0.3,
+       "limite": 100,
+       "base_max_individual": 80000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 100000
+      }
+     ]
     }
    ]
   },

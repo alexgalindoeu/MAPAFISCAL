@@ -268,3 +268,24 @@ test_that("Andalucía: familias con enfermedad celíaca, 100 € por persona del
     persona("d1","declarante",45, trabajo=list(dinerarias=150000, cotizaciones_ss=5500), enfermedad_celiaca=TRUE)))
   expect_equal(cel(h4, "individual"), 100)
 })
+
+test_that("Andalucía: gastos veterinarios 30 %, límite 100 € por contribuyente (art. 22 ter)", {
+  vet <- function(sueldo, gasto, modo = "individual") {
+    d1 <- persona("d1","declarante",35, trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635)))
+    d1$gastos_veterinarios <- gasto
+    liquidar(nuevo_hogar("v","ES-AN", list(d1)), modo = modo)$deducciones_autonomicas$detalle[["gastos_veterinarios"]]
+  }
+  expect_equal(vet(30000, 250), 75)      # 30 % de 250
+  expect_equal(vet(30000, 600), 100)     # 30 % de 600 = 180 -> tope 100
+  # 90.000 € de trabajo: base imponible 90.000 − 5.715 − 2.000 = 82.285 > 80.000 -> no
+  expect_null(vet(90000, 600))
+  # pareja en individual: cada uno con su gasto y su límite
+  d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d1$gastos_veterinarios <- 500
+  d2 <- persona("d2","conyuge",38, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)); d2$gastos_veterinarios <- 200
+  l <- liquidar(nuevo_hogar("v","ES-AN", list(d1, d2), tipo_unidad_familiar="biparental"), modo="individual")
+  expect_equal(l$deducciones_autonomicas$detalle$gastos_veterinarios, 100)   # d1: 30 % de 500 = 150 -> 100
+  # d2 aplica en la suya el 30 % de sus 200 € = 60: la cuota autonómica del hogar baja 160 en total
+  d1$gastos_veterinarios <- 0; d2$gastos_veterinarios <- 0
+  l0 <- liquidar(nuevo_hogar("v","ES-AN", list(d1, d2), tipo_unidad_familiar="biparental"), modo="individual")
+  expect_equal(l0$cuota_liquida_autonomica - l$cuota_liquida_autonomica, 160)
+})

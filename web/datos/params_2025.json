@@ -1090,6 +1090,19 @@
       "tipo": "fija_por_persona_flag",
       "flag": "enfermedad_celiaca",
       "importe": 100
+     },
+     {
+      "id": "gastos_veterinarios",
+      "norma": "Art. 22 ter Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 22 ter Ley 5/2021, añadido por la DF 9.ª.4 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/gastos-veterinarios-derivados-adquisicion-animales-compania.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "gastos_veterinarios",
+      "porcentaje": 0.3,
+      "limite": 100,
+      "base_max_individual": 80000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 100000
      }
     ],
     "pendientes": [
@@ -1098,8 +1111,7 @@
      "conyuge_pareja_discapacidad",
      "inversion_sociedades_nueva_creacion",
      "defensa_juridica_laboral",
-     "donativos_ecologicos",
-     "gastos_veterinarios"
+     "donativos_ecologicos"
     ]
    },
    "minimo_autonomico": {

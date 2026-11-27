@@ -21,6 +21,7 @@ export const CAMPO = {
   alquiler_vivienda_pagos: "las cantidades pagadas por el alquiler de la vivienda habitual",
   cuotas_ss_empleada_hogar: "las cotizaciones a la Seguridad Social de la persona empleada del hogar que paga el contribuyente",
   gastos_deporte: "los gastos en ejercicio físico y práctica deportiva",
+  gastos_veterinarios: "los gastos veterinarios obligatorios (vacunas, desparasitación, tratamientos obligatorios y esterilización preceptiva) de animales de compañía adquiridos desde 2025 o de perros de asistencia",
   gastos_cuidado_hijos: "las cantidades pagadas por el cuidado de los hijos (persona empleada del hogar o escuela infantil)",
   gastos_libros_texto: "la compra de libros de texto y material escolar",
   gastos_idiomas_informatica: "las clases extraescolares de idiomas e informática",

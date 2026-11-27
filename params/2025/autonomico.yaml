@@ -68,7 +68,7 @@ territorios:
         - { hasta: 60000,  tipo: 0.185 }
         - { hasta: .inf,   tipo: 0.225 }
     deducciones_autonomicas:
-      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 12 implementadas.
+      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 13 implementadas.
       estado: cargado
       fuente: "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía"
       lista:
@@ -253,6 +253,24 @@ territorios:
           tipo: fija_por_persona_flag
           flag: enfermedad_celiaca
           importe: 100
+        # Gastos veterinarios (art. 22 ter, con efectos desde el 1-1-2025): 30 % de lo pagado
+        # desde el 1-1-2025 en vacunaciones, desparasitación y tratamientos obligatorios y en la
+        # esterilización preceptiva, el año siguiente a la adquisición del animal de compañía
+        # (los tres siguientes si es adopción; toda la tenencia si es perro de asistencia), con
+        # factura del veterinario; solo adquisiciones desde el 1-1-2025, salvo perros de
+        # asistencia. Límite 100 € por contribuyente; suma de bases imponibles <= 80.000 €
+        # (individual) / 100.000 € (conjunta). El campo es el gasto que ya cumple todo eso.
+        - id: gastos_veterinarios
+          norma: "Art. 22 ter Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 22 ter Ley 5/2021, añadido por la DF 9.ª.4 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/gastos-veterinarios-derivados-adquisicion-animales-compania.html)"
+          tipo: porcentaje_campo
+          campo: gastos_veterinarios
+          porcentaje: 0.30
+          limite: 100                  # por contribuyente
+          base_max_individual: 80000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 100000
       pendientes:
         - inversion_vivienda_protegida_jovenes
         - adopcion_internacional
@@ -260,7 +278,6 @@ territorios:
         - inversion_sociedades_nueva_creacion
         - defensa_juridica_laboral
         - donativos_ecologicos
-        - gastos_veterinarios
 
   ES-AR:
     nombre: "Aragón"

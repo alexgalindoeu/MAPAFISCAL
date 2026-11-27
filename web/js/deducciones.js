@@ -33,6 +33,7 @@
     alquiler_vivienda_pagos: "el alquiler de tu vivienda habitual",
     cuotas_ss_empleada_hogar: "las cotizaciones de una persona empleada del hogar",
     gastos_deporte: "gastos de deporte y ejercicio físico",
+    gastos_veterinarios: "gastos veterinarios obligatorios de tu animal de compañía",
     gastos_cuidado_hijos: "el cuidado de tus hijos (empleada del hogar o escuela infantil)",
     gastos_libros_texto: "libros de texto y material escolar",
     gastos_idiomas_informatica: "clases extraescolares de idiomas o informática",

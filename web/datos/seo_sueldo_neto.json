@@ -6551,6 +6551,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -7512,6 +7529,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -8475,6 +8509,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -9436,6 +9487,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -10399,6 +10467,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -11360,6 +11445,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -12323,6 +12425,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -13284,6 +13403,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -14247,6 +14383,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -15208,6 +15361,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -16171,6 +16341,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -17132,6 +17319,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -18095,6 +18299,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -19056,6 +19277,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -20019,6 +20257,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -20980,6 +21235,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -21943,6 +22215,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -22904,6 +23193,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -23867,6 +24173,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -24828,6 +25151,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -25791,6 +26131,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -26752,6 +27109,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -27715,6 +28089,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -28676,6 +29067,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 80000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
