@@ -34,6 +34,8 @@ export const CAMPO = {
   gastos_guarderia: "los gastos de custodia en guarderías o centros de educación infantil autorizados",
   gastos_estudios_no_superiores: "los gastos de estudios no superiores (libros de texto, material didáctico, transporte, uniforme y comedor escolar)"
 };
+// circunstancia personal de las deducciones `fija_por_persona_flag`
+const FLAG = { enfermedad_celiaca: "enfermedad celíaca diagnosticada" };
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción" };
 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
@@ -50,7 +52,7 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
   "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
-  "requiere_familiar_gastos_asistencia", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
+  "requiere_familiar_gastos_asistencia", "flag", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
   "base_max_progenitores_descendientes"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
@@ -120,6 +122,9 @@ function cuanto(d) {
       if (d.requiere_minimo_ascendiente) s += " que dé derecho al mínimo por ascendientes";
       return s;
     }
+    case "fija_por_persona_flag":
+      if (!FLAG[d.flag]) return null;
+      return `${eur(d.importe)} por cada persona del núcleo familiar (el contribuyente, su cónyuge o pareja de hecho inscrita y los descendientes y ascendientes que le dan derecho al mínimo) con ${FLAG[d.flag]}`;
     case "fija_por_familiar_discapacidad":
       return `${eur(d.importe)} por cada descendiente o ascendiente con discapacidad que dé derecho al mínimo por discapacidad`;
     case "porcentaje_campo":
@@ -231,7 +236,7 @@ function notas(d) {
 // Mismo criterio que R/06_deducciones.R (es_familiar / prorratea): reparto entre progenitores.
 function esFamiliar(d) {
   if (d.prorratea_progenitores != null) return !!d.prorratea_progenitores;
-  return ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad"].includes(d.tipo) ||
+  return ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad", "fija_por_persona_flag"].includes(d.tipo) ||
     (d.tipo === "fija" && (d.requiere_familia_numerosa != null || d.familia_numerosa_categoria != null || d.requiere_monoparental || d.descendientes_min != null));
 }
 
@@ -375,6 +380,7 @@ function cuantiaCorta(d) {
     }
     case "fija_por_ascendiente": return [d.importe, eur(d.importe), "por ascendiente"];
     case "fija_por_familiar_discapacidad": return [d.importe, eur(d.importe), "por familiar con discapacidad"];
+    case "fija_por_persona_flag": return [d.importe, eur(d.importe), "por persona de la familia"];
     case "porcentaje_campo": return [d.porcentaje, pctTipo(d.porcentaje), BASE_CORTA[d.campo] || "del gasto"];
     case "porcentaje_campo_hijo": return [d.porcentaje, pctTipo(d.porcentaje), "del gasto por hijo"];
     case "porcentaje_campos_hijo": {

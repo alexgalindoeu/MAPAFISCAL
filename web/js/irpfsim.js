@@ -385,7 +385,7 @@
       return true;
     };
     const esFamiliar = d =>
-      ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad"].includes(d.tipo) ||
+      ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad", "fija_por_persona_flag"].includes(d.tipo) ||
       (d.tipo === "fija" && (d.requiere_familia_numerosa != null || d.familia_numerosa_categoria != null ||
         d.requiere_monoparental || d.descendientes_min != null || d.requiere_dependiente_a_cargo ||
         d.requiere_familiar_discapacidad_65 || d.requiere_parto_multiple));
@@ -589,6 +589,13 @@
           return num(a.edad, 0) >= num(d.edad_ascendiente_min, 65) || porDisc;
         }).length;
         val = cuenta * num(d.importe);
+      } else if (d.tipo === "fija_por_persona_flag") {
+        // importe por cada persona del núcleo familiar (declarantes y descendientes/ascendientes
+        // con mínimo) con el flag (Andalucía, art. 22 quater: enfermedad celíaca)
+        const ma = P.estatal.minimo_ascendientes, fl = camelize(d.flag);
+        const ascMin = asc.filter(a => num(a.rentasPropias) <= ma.limite_rentas_ascendiente &&
+          (num(a.edad, 0) >= ma.edad_minima || (a.discapacidad && a.discapacidad !== "no")) && num(a.convivenciaMeses, 12) >= 6);
+        val = decs.concat(descendientesConMinimo(), ascMin).filter(p => p[fl] === true).length * num(d.importe);
       } else if (d.tipo === "fija_por_familiar_discapacidad") {
         // importe por cada descendiente o ascendiente con el mínimo por discapacidad (Andalucía, art. 18.1)
         val = familiaresDiscapacidadMinimo(false).length * num(d.importe);

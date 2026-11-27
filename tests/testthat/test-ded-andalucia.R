@@ -241,3 +241,30 @@ test_that("Andalucía: asistencia a personas con discapacidad, 20 % de la emplea
   expect_equal(sum(unlist(dd[c("ayuda_domestica","asistencia_personas_discapacidad_empleada_hogar")])), 500)
   expect_null(dd[["asistencia_personas_discapacidad"]])
 })
+
+test_that("Andalucía: familias con enfermedad celíaca, 100 € por persona del núcleo familiar (art. 22 quater)", {
+  cel <- function(h, modo) liquidar(h, modo = modo)$deducciones_autonomicas$detalle[["familias_enfermedad_celiaca"]]
+  # monoparental celíaco con un hijo celíaco y otro no, y un ascendiente celíaco de 70 años: 3 x 100
+  h <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), enfermedad_celiaca=TRUE),
+    persona("h1","descendiente",10, enfermedad_celiaca=TRUE), persona("h2","descendiente",7),
+    persona("a1","ascendiente",70, enfermedad_celiaca=TRUE)), tipo_unidad_familiar="monoparental")
+  expect_equal(cel(h, "individual"), 300)
+  # un hijo de 27 años sin discapacidad o un ascendiente con 9.000 € de rentas no dan el mínimo: no cuentan
+  h2 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",55, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("h1","descendiente",27, enfermedad_celiaca=TRUE),
+    persona("a1","ascendiente",80, rentas_propias=9000, enfermedad_celiaca=TRUE)), tipo_unidad_familiar="monoparental")
+  expect_null(cel(h2, "individual"))
+  # pareja: cónyuge celíaco y un hijo celíaco -> 200 en conjunta; en individual, 100 cada uno (a partes iguales)
+  h3 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",38, trabajo=list(dinerarias=25000, cotizaciones_ss=1588), enfermedad_celiaca=TRUE),
+    persona("h1","descendiente",5, enfermedad_celiaca=TRUE)), tipo_unidad_familiar="biparental")
+  expect_equal(cel(h3, "conjunta"), 200)
+  expect_equal(cel(h3, "individual"), 100)
+  # sin límite de renta: con 150.000 € también
+  h4 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=150000, cotizaciones_ss=5500), enfermedad_celiaca=TRUE)))
+  expect_equal(cel(h4, "individual"), 100)
+})

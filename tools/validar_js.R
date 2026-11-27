@@ -349,6 +349,19 @@ add("md_dos_descendientes_ingresos", "ES-MD", "biparental", "no",
          list(id="d2",rol="conyuge",edad=38),
          list(id="h1",rol="descendiente",edad=6), list(id="h2",rol="descendiente",edad=9)))
 
+# 5n0f. Andalucía (2026-11-27) — familias con enfermedad celíaca (art. 22 quater): pareja con
+# los dos sueldos (sale mejor la individual), cónyuge y un hijo celíacos, ascendiente celíaco de
+# 82 años con 9.000 € de rentas (no da el mínimo): 2 x 100, 100 € en cada declaración
+add("an_celiaquia", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",41, trabajo=list(dinerarias=31000, cotizaciones_ss=1969)),
+         persona("d2","conyuge",39, trabajo=list(dinerarias=26000, cotizaciones_ss=1651), enfermedad_celiaca=TRUE),
+         persona("h1","descendiente",4, enfermedad_celiaca=TRUE), persona("h2","descendiente",8),
+         persona("a1","ascendiente",82, rentas_propias=9000, enfermedad_celiaca=TRUE)),
+    list(list(id="d1",rol="declarante",edad=41, trabajo=list(dinerarias=31000,cotizacionesSs=1969)),
+         list(id="d2",rol="conyuge",edad=39, trabajo=list(dinerarias=26000,cotizacionesSs=1651), enfermedadCeliaca=TRUE),
+         list(id="h1",rol="descendiente",edad=4, enfermedadCeliaca=TRUE), list(id="h2",rol="descendiente",edad=8),
+         list(id="a1",rol="ascendiente",edad=82, rentasPropias=9000, enfermedadCeliaca=TRUE)))
+
 # 5n. Madrid — familia numerosa especial (% cuota autonómica) + cuidado de ascendiente
 add("md_fn_asc", "ES-MD", "biparental", "especial",
     list(persona("d1","declarante",44, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),

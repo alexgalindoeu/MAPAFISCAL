@@ -125,6 +125,26 @@
        "requiere_familiar_gastos_asistencia": true
       }
      ]
+    },
+    {
+     "titulo": "Para familias con enfermedad celíaca diagnosticada",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/familias-enfermedad-celiaca-diagnosticada.html",
+     "boe": [
+      "BOE-A-2026-945",
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 22 quater Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "familias_enfermedad_celiaca",
+       "norma": "Art. 22 quater Ley 5/2021",
+       "tipo": "fija_por_persona_flag",
+       "flag": "enfermedad_celiaca",
+       "importe": 100
+      }
+     ]
     }
    ]
   },

@@ -721,7 +721,7 @@ estatal 120 €, 60 € en la parte autonómica): conjunta, 10 % · (361,17 − 
 
 ## Deducciones autonómicas — Andalucía (Ley 5/2021)
 
-Codificadas en `tests/testthat/test-ded-andalucia.R`. 11 deducciones (de ~17).
+Codificadas en `tests/testthat/test-ded-andalucia.R`. 12 deducciones (de ~17).
 Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 *Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía*.
 
@@ -737,6 +737,7 @@ Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 | Gastos educativos de idiomas / informática (15) | **15 %**, límite **150 €/descendiente**; *base ≤ 80.000 / 100.000* |
 | Ayuda doméstica (19) | **20 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **500 €**, sin límite de base. Dos supuestos alternativos (variantes del `grupo: ayuda_domestica`): **a)** hijos con mínimo por descendientes y rendimientos del trabajo o de actividades (con cónyuge o pareja, **los dos**); **b)** titular o cónyuge de **75 años o más** |
 | Asistencia a personas con discapacidad (18) | **100 €** por descendiente o ascendiente con el mínimo por discapacidad (*base ≤ 80.000 / 100.000*, prorrateo); **20 %** de la cuota de la empleada de hogar, límite **500 €**, si esa persona necesita ayuda de terceros (sin límite de base; `grupo: ayuda_domestica`) |
+| Familias con enfermedad celíaca (22 quater) | **100 €** por persona del núcleo familiar (contribuyente, cónyuge, descendientes y ascendientes con mínimo) con celiaquía diagnosticada; a partes iguales entre los contribuyentes con derecho; sin límite de base. Efectos desde el 1-1-2025 |
 | Fomento del ejercicio físico (22 bis) | **15 %** de cuotas de gimnasios/clubes, límite **100 €/contribuyente**, **sin límite de base** (el art. 60 solo regula la justificación). Añadido por la Ley 8/2025 con efectos desde el 1-1-2025 |
 
 ### Comprobación numérica (test `an_ascendiente`, validado R↔JS)
@@ -794,7 +795,7 @@ no tenía esa puerta. Matrimonio en conjunta con tres hijos y un solo sueldo:
 
 **Pendientes:** cónyuge/pareja con discapacidad ≥ 65 % (requiere flag), inversión en vivienda protegida joven, adopción
 internacional, inversión en sociedades, defensa jurídica laboral, donativos
-ecológicos, gastos veterinarios y familias celíacas.
+ecológicos y gastos veterinarios.
 
 ### Cotejo con la fuente (2026-09-28, issue #26)
 
@@ -865,6 +866,31 @@ Parte 2, Andalucía, «Por asistencia a personas con discapacidad».
 `an_asistencia_discapacidad` (validador): matrimonio en el que solo trabaja uno (36.000 €, sale
 mejor la conjunta), hijo de 8 años con ≥ 65 % y ascendiente de 79 con 33-64 %, 1.500 € de cuotas:
 apdo. 1, 2 × 100 = **200 €**; apdo. 3, 20 % · 1.500 = **300 €**.
+
+### Familias con enfermedad celíaca (art. 22 quater, 2026-11-27)
+
+Art. 22 quater Ley 5/2021 (añadido por la DF 9.ª.5 de la Ley 8/2025, con efectos desde el
+1-1-2025 según su DF 18.ª.b; BOE-A-2026-945) y Manual Práctico Renta 2025, Parte 2, Andalucía:
+«100 euros por cada persona integrante de su núcleo familiar que tenga enfermedad celíaca
+diagnosticada»; núcleo familiar = el contribuyente, su cónyuge o pareja inscrita y quienes le dan
+derecho al mínimo por descendientes o ascendientes; «Cuando dos o más contribuyentes tengan derecho
+[…] por razón de una misma persona, su importe se distribuirá por partes iguales». Sin límite de
+renta. Tipo nuevo `fija_por_persona_flag` (`flag: enfermedad_celiaca`, campo por persona, R y JS):
+cuenta los declarantes con el flag y los descendientes y ascendientes con mínimo que lo tienen. Es
+familiar: en individual con dos declarantes, cada uno la mitad (los dos tienen a cada persona en
+su núcleo). La web pregunta la casilla a cada persona solo en Andalucía.
+
+| Hogar (tests) | Cálculo | Deducción |
+|---|---|---|
+| Monoparental celíaco, hijo celíaco, otro hijo no, ascendiente celíaco de 70 años | 3 × 100 | **300 €** |
+| Hijo celíaco de 27 años sin discapacidad y ascendiente con 9.000 € de rentas | no dan el mínimo | **0 €** |
+| Pareja: cónyuge e hijo celíacos, conjunta | 2 × 100 | **200 €** |
+| Lo mismo en individual | 200 / 2 | **100 €** cada uno |
+| Soltero celíaco con 150.000 € | sin límite de renta | **100 €** |
+
+`an_celiaquia` (validador): pareja con 31.000 y 26.000 € (sale mejor la individual), cónyuge e
+hijo de 4 años celíacos, ascendiente celíaco de 82 años con 9.000 € de rentas: 2 × 100 / 2 =
+**100 €** en cada declaración.
 
 ---
 

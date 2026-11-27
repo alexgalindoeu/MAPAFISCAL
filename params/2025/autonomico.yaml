@@ -68,7 +68,7 @@ territorios:
         - { hasta: 60000,  tipo: 0.185 }
         - { hasta: .inf,   tipo: 0.225 }
     deducciones_autonomicas:
-      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 11 implementadas.
+      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 12 implementadas.
       estado: cargado
       fuente: "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía"
       lista:
@@ -240,6 +240,19 @@ territorios:
           limite: 500                  # por contribuyente; sin límite de base
           grupo: ayuda_domestica       # incompatible con el art. 19 por la misma persona empleada
           requiere_familiar_gastos_asistencia: true
+        # Familias con enfermedad celíaca (art. 22 quater, con efectos desde el 1-1-2025): 100 €
+        # por cada persona del núcleo familiar con celiaquía diagnosticada (informe médico
+        # oficial): el contribuyente, su cónyuge o pareja inscrita y quienes le dan derecho al
+        # mínimo por descendientes o ascendientes. Por la misma persona, entre los contribuyentes
+        # con derecho, a partes iguales. Sin límite de renta. Campo por persona:
+        # `enfermedad_celiaca: true`.
+        - id: familias_enfermedad_celiaca
+          norma: "Art. 22 quater Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 22 quater Ley 5/2021, añadido por la DF 9.ª.5 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para familias con enfermedad celíaca diagnosticada» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/familias-enfermedad-celiaca-diagnosticada.html)"
+          tipo: fija_por_persona_flag
+          flag: enfermedad_celiaca
+          importe: 100
       pendientes:
         - inversion_vivienda_protegida_jovenes
         - adopcion_internacional
@@ -248,7 +261,6 @@ territorios:
         - defensa_juridica_laboral
         - donativos_ecologicos
         - gastos_veterinarios
-        - familias_celiacas
 
   ES-AR:
     nombre: "Aragón"

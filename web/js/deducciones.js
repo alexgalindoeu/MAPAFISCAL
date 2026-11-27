@@ -104,6 +104,7 @@
       case "fija_por_hijo_nacido": return d.importes_por_orden ? `${eurTxt(Math.min(...Object.values(d.importes_por_orden)))} o más por hijo nacido o adoptado` : `${eurTxt(d.importe)} por hijo nacido o adoptado`;
       case "fija_por_ascendiente": return `${eurTxt(d.importe)} por ascendiente`;
       case "fija_por_familiar_discapacidad": return `${eurTxt(d.importe)} por hijo o ascendiente con discapacidad`;
+      case "fija_por_persona_flag": return `${eurTxt(d.importe)} por persona de la familia${d.flag === "enfermedad_celiaca" ? " con enfermedad celíaca" : ""}`;
       case "porcentaje_campo": return `${pctTxt(d.porcentaje)} de ${GASTO[d.campo] || "ese gasto"}${lim}`;
       case "porcentaje_campo_hijo": return `${pctTxt(d.porcentaje)} de ${GASTO[d.campo] || "ese gasto"}${d.limite != null ? `, máximo ${eurTxt(d.limite)} por hijo` : ""}`;
       case "porcentaje_campos_hijo": return `Un porcentaje de ${Object.keys(d.campos).map(k => GASTO[k] || k).join(", ")}${d.limite != null ? `, máximo ${eurTxt(d.limite)} por hijo` : ""}`;

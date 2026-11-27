@@ -161,3 +161,26 @@ test("plantillas: el formulario pide cada dato según el régimen", () => {
   assert.match(html("foral_pais_vasco"), /data-k="personas\.d1\.compra"/);
   assert.match(html("comun"), /id="f-salario"/, "el declarante conserva los ids de antes");
 });
+
+test("circunstancias personales: la celiaquía (Andalucía) llega al motor y vuelve al formulario", () => {
+  const T = P.territorios;
+  assert.deepEqual(F.camposTerritorio(T["ES-AN"], {}).persona, ["enfermedad_celiaca"]);
+  assert.deepEqual(F.camposTerritorio(T["ES-MD"], {}).persona, []);
+  const e = F.estadoInicial();
+  e.territorio = "ES-AN"; e.pareja = "si";
+  e.personas.d2.enfermedadCeliaca = true;
+  e.hijos = [{ edad: 6, discapacidad: "no", compartida: false, rentas: 0, gastos: {}, enfermedadCeliaca: true }];
+  e.ascendientes = [{ edad: 80, discapacidad: "no", rentas: 0, enfermedadCeliaca: true }];
+  const h = F.hogarDesdeEstado(e, ctx);
+  const por = id => h.miembros.find(m => m.id === id);
+  assert.equal(por("d1").enfermedadCeliaca, undefined);
+  assert.equal(por("d2").enfermedadCeliaca, true);
+  assert.equal(por("h1").enfermedadCeliaca, true);
+  assert.equal(por("a1").enfermedadCeliaca, true);
+  const e2 = F.estadoDesdeHogar(h);
+  assert.equal(e2.personas.d2.enfermedadCeliaca, true);
+  assert.equal(e2.hijos[0].enfermedadCeliaca, true);
+  assert.equal(e2.ascendientes[0].enfermedadCeliaca, true);
+  const ctxAn = { ejercicio: 2025, regimen: "comun", cotizar: ctx.cotizar, campos: F.camposTerritorio(T["ES-AN"], {}) };
+  assert.match(F.plantillas.htmlFamilia(e, ctxAn), /data-k="hijos\.0\.enfermedadCeliaca"/);
+});

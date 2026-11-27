@@ -92,6 +92,8 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     menos el resto de deducciones autonómicas y la parte autonómica de las estatales);
 #     base_max_progenitores_descendientes (suma de bases imponibles de los declarantes y de los
 #     descendientes con mínimo); descendientes_con_minimo_min (Madrid, art. 14)
+#   fija_por_persona_flag: `importe` por cada persona del núcleo familiar (declarantes y
+#     descendientes/ascendientes con mínimo) con `flag` (p. ej. enfermedad_celiaca) a TRUE
 #   fija_por_familiar_discapacidad: `importe` por cada descendiente o ascendiente con
 #     discapacidad que genera el mínimo por descendientes o ascendientes (Andalucía, art. 18.1)
 #   requiere_familiar_gastos_asistencia: alguno de ellos genera además el mínimo por gastos de
@@ -184,7 +186,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   es_familiar <- function(d) {
     tipo <- g(d, "tipo")
     tipo %in% c("fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo",
-                "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad") ||
+                "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad",
+                "fija_por_persona_flag") ||
       (identical(tipo, "fija") && (!is.null(g(d,"requiere_familia_numerosa")) ||
          !is.null(g(d,"familia_numerosa_categoria")) || isTRUE(g(d,"requiere_monoparental")) ||
          !is.null(g(d,"descendientes_min")) || isTRUE(g(d,"requiere_dependiente_a_cargo")) ||
@@ -486,6 +489,19 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         (a$edad %||% 0) >= (g(d,"edad_ascendiente_min") %||% 65) || por_disc
       }, logical(1)))
       val <- cuenta * (g(d,"importe") %||% 0)
+
+    } else if (identical(tipo, "fija_por_persona_flag")) {
+      # `importe` por cada persona del núcleo familiar con `flag: TRUE`: los declarantes del
+      # hogar y los descendientes y ascendientes que generan el mínimo (Andalucía, art. 22
+      # quater: enfermedad celíaca). Familiar: en individual con dos declarantes, a partes
+      # iguales (los dos tienen derecho por cada persona del núcleo)
+      fl <- g(d, "flag")
+      ma <- P$estatal$minimo_ascendientes
+      asc_min <- Filter(function(a) (a$rentas_propias %||% 0) <= ma$limite_rentas_ascendiente &&
+                          ((a$edad %||% 0) >= ma$edad_minima || !identical(a$discapacidad %||% "no", "no")) &&
+                          (a$convivencia_meses %||% 12) >= 6, ascendientes(hogar))
+      nucleo <- c(decs, descendientes_con_minimo(), asc_min)
+      val <- sum(vapply(nucleo, function(p) isTRUE(p[[fl]]), logical(1))) * (g(d, "importe") %||% 0)
 
     } else if (identical(tipo, "fija_por_familiar_discapacidad")) {
       # `importe` por cada descendiente o ascendiente que da derecho al mínimo por
