@@ -951,6 +951,23 @@ factor 1 − (base − 27.000)/3.000). Si tienen derecho los dos progenitores, a
 | Sin parto múltiple | — | **0 €** |
 | Monoparental, 32.000 € (base 27.968), gemelos | 246 · (1 − 968/3.000) | **166,62 €** |
 
+### C. Valenciana: nacimiento o adopción de personas con discapacidad (art. 4.Uno.c), 2026-11-27)
+
+Art. 4.Uno.c) Ley 13/1997 (red. DL 14/2025): por cada hijo nacido, adoptado, acogido o con
+delegación de guarda en el ejercicio con discapacidad ≥ 65 % (o intelectual o mental permanente
+≥ 33 %, que el motor no distingue), **246 €** si es el único y **303 €** si convive con otra
+persona que también dé derecho a la deducción. Límites y reducción de los apartados Cuatro y
+Cinco; a partes iguales entre los progenitores. Soltero o pareja, 30.000 € (base 26.095):
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, un bebé con discapacidad ≥ 65 % | 246 | **246 €** |
+| Monoparental, gemelos con discapacidad ≥ 65 % (`vc_nacimiento_discapacidad`) | 303 · 2 | **606 €** |
+| Monoparental, gemelos, solo uno ≥ 65 % (el otro 33-64 %) | 246 | **246 €** |
+| Bebé con discapacidad 33-64 % | — | **0 €** |
+| Hijo de 1 año con discapacidad ≥ 65 % | no nació en el ejercicio | **0 €** |
+| Pareja (30.000 + 20.000 €), individual | 246 / 2 | **123 €** |
+
 ## Deducciones autonómicas — Castilla-La Mancha (Ley 8/2013)
 
 Codificadas en `tests/testthat/test-ded-clm.R`. 9 deducciones (de ~30).

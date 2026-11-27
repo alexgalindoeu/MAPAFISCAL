@@ -3666,6 +3666,29 @@
       ]
      },
      {
+      "id": "nacimiento_adopcion_discapacidad",
+      "norma": "Art. 4.Uno.c), Cuatro y Cinco Ley 13/1997 (red. DL 14/2025)",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.c), Cuatro y Cinco Ley 13/1997, redacción del Decreto-ley 14/2025 (DOGV-r-2025-90320) vigente a 31-12-2025 (BOE-A-1998-8202); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, acogimiento o delegación de guarda de personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-acogimiento-delegacion-guarda-discapacidad.html)",
+      "tipo": "fija_por_hijo_nacido",
+      "anios_ventana": 1,
+      "importe": 246,
+      "importe_si_varios": 303,
+      "importe_multiple": 0,
+      "hijo_discapacidad_grado": "65_mas",
+      "prorratea_progenitores": true,
+      "base_max_individual": 30000,
+      "base_max_conjunta": 47000,
+      "taper_individual": [
+       27000,
+       30000
+      ],
+      "taper_conjunta": [
+       44000,
+       47000
+      ]
+     },
+     {
       "id": "familia_numerosa_general",
       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
       "grupo": "fn_monoparental_vc",
@@ -4329,7 +4352,6 @@
      }
     ],
     "pendientes": [
-     "nacimiento_adopcion_discapacidad",
      "conciliacion_trabajo_vida_familiar",
      "contratacion_indefinida_empleada_hogar_cuidado",
      "primera_adquisicion_vivienda_35",

@@ -54,7 +54,7 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
-  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente", "requiere_parto_multiple"]);
+  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente", "requiere_parto_multiple", "hijo_discapacidad_grado", "importe_si_varios"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -109,11 +109,16 @@ function cuanto(d) {
         return `${eur(d.importe_multiple)} por cada parto múltiple o por las adopciones múltiples (dos o más en la misma fecha) del año`;
       let s = o ? textoPorOrden(o)
                 : `${eur(d.importe)} por cada hijo${d.importe_conjunta != null ? ` (${eur(d.importe_conjunta)} en tributación conjunta)` : ""}`;
+      if (d.hijo_discapacidad_grado != null) {
+        if (d.hijo_discapacidad_grado !== "65_mas" || o) return null;
+        s += " con un grado de discapacidad igual o superior al 65 %";
+      }
       if (!s) return null;
       const desde = d.anios_ventana_desde || 1, hasta = d.anios_ventana || 1;
       if (desde > 1) s += `, en cada uno de los ${hasta - desde + 1} años siguientes al del nacimiento o la adopción`;
       else if (hasta === 1) s += " nacido o adoptado en el año";
       else return null;
+      if (d.importe_si_varios != null) s += ` (${eur(d.importe_si_varios)} por cada uno si en el año son dos o más los que dan derecho a la deducción)`;
       if (d.importe_multiple) s += d.multiple_por_hijo
         ? `; en partos o adopciones múltiples, ${eur(d.importe_multiple)} más por cada hijo`
         : `; en partos o adopciones múltiples, ${eur(d.importe_multiple)} más`;

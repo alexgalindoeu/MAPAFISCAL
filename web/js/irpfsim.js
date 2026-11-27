@@ -532,9 +532,11 @@
       } else if (d.tipo === "fija_por_hijo_nacido") {
         const ventana = num(d.anios_ventana, 1), desde = num(d.anios_ventana_desde, 1);
         // anios_ventana_desde: la ventana empieza en el N-ésimo ejercicio (edad >= N − 1)
-        const esNacido = h => desde > 1
+        // hijo_discapacidad_grado: solo cuentan los nacidos con esa discapacidad (C. Valenciana, art. 4.Uno.c)
+        const esNacido = h => (desde > 1
           ? (!h.nacidoEnEjercicio && num(h.edad, 99) >= desde - 1 && num(h.edad, 99) <= ventana - 1)
-          : (num(h.edad, 99) <= ventana - 1 || h.nacidoEnEjercicio);
+          : (num(h.edad, 99) <= ventana - 1 || h.nacidoEnEjercicio)) &&
+          (d.hijo_discapacidad_grado == null || (h.discapacidad || "no") === d.hijo_discapacidad_grado);
         // duplica_hijo_discapacidad: x2 por hijo con discapacidad >= 33 %
         const fHijo = h => (d.duplica_hijo_discapacidad && h.discapacidad && h.discapacidad !== "no") ? 2 : 1;
         if (d.importes_por_orden) {
@@ -542,7 +544,9 @@
           val = 0;
           ord.forEach((h, k) => { if (esNacido(h)) val += num(importePorOrden(d.importes_por_orden, k + 1)) * fHijo(h); });
         } else {
-          const impH = (esConj && d.importe_conjunta != null) ? d.importe_conjunta : num(d.importe);
+          let impH = (esConj && d.importe_conjunta != null) ? d.importe_conjunta : num(d.importe);
+          // importe_si_varios: importe por hijo si hay dos o más que dan derecho
+          if (d.importe_si_varios != null && desc.filter(esNacido).length >= 2) impH = d.importe_si_varios;
           val = desc.filter(esNacido).reduce((s, h) => s + impH * fHijo(h), 0);
           if (hogar.partoMultiple) {
             const im = num(d.importe_multiple != null ? d.importe_multiple : impH);

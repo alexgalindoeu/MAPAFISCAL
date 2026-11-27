@@ -265,3 +265,21 @@ test_that("C. Valenciana b): nacimiento o adopción múltiples, 246 € por part
     trabajo=list(dinerarias=32000, cotizaciones_ss=2032))), gem), tipo_unidad_familiar="monoparental", parto_multiple=TRUE)
   expect_equal(det(mono, "individual"), 166.62)                 # base 27.968: 246 · (1 − 968/3.000)
 })
+
+test_that("C. Valenciana c): nacimiento de un hijo con discapacidad, 246 € (303 € si son dos o más)", {
+  # Ver docs/03, «C. Valenciana: nacimiento o adopción de personas con discapacidad (art. 4.Uno.c)».
+  bebe <- function(id, disc) persona(id, "descendiente", 0, discapacidad = disc, nacido_en_ejercicio = TRUE)
+  mono <- function(...) nuevo_hogar("v","ES-VC", c(list(persona("d1","declarante",34,
+    trabajo=list(dinerarias=30000, cotizaciones_ss=1905))), list(...)), tipo_unidad_familiar="monoparental")
+  det <- function(h, m = "individual") liquidar(h, modo=m)$deducciones_autonomicas$detalle$nacimiento_adopcion_discapacidad
+  expect_equal(det(mono(bebe("h1","65_mas"))), 246)
+  expect_equal(det(mono(bebe("h1","65_mas"), bebe("h2","65_mas"))), 606)     # 303 · 2
+  expect_equal(det(mono(bebe("h1","65_mas"), bebe("h2","33_64"))), 246)      # el otro no da derecho
+  expect_null(det(mono(bebe("h1","33_64"))))
+  expect_null(det(mono(persona("h1","descendiente",1, discapacidad="65_mas"))))  # nacido el año anterior
+  pareja <- nuevo_hogar("v","ES-VC", list(
+    persona("d1","declarante",34, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",33, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)), bebe("h1","65_mas")),
+    tipo_unidad_familiar="biparental")
+  expect_equal(det(pareja), 123)                                              # 246 / 2
+})

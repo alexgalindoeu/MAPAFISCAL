@@ -84,6 +84,8 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     (en fija_por_hijo) hijos_desde_orden: N -> solo cuentan los hijos a partir del N-ésimo
 #     (en fija_por_hijo_nacido) anios_ventana_desde: N -> la ventana empieza en el N-ésimo año
 #     duplica_hijo_discapacidad (fija_por_hijo[_nacido]): x2 por hijo con discapacidad >= 33 %
+#     (en fija_por_hijo_nacido) hijo_discapacidad_grado: G -> solo los nacidos con ese grado;
+#     importe_si_varios: importe por hijo cuando dan derecho dos o más
 #     descendientes_edad_max_cuenta: E -> descendientes_min/max solo cuentan edad <= E
 #     factor_discapacidad: {factor, grado: "33"|"65_mas", de: "contribuyente"|
 #       "contribuyente_o_descendientes"|"declarantes_o_descendientes"}
@@ -395,6 +397,14 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       # `duplica_hijo_discapacidad`: x2 por cada hijo con discapacidad >= 33 % (Galicia 5.Dos.4)
       f_hijo <- function(h) if (isTRUE(g(d, "duplica_hijo_discapacidad")) &&
                                  !identical(h$discapacidad %||% "no", "no")) 2 else 1
+      # `hijo_discapacidad_grado: G`: solo cuentan los nacidos con esa discapacidad;
+      # `importe_si_varios`: importe por hijo si hay dos o más que dan derecho (C. Valenciana,
+      # art. 4.Uno.c: 246 € si es el único, 303 € si convive con otro que dé derecho)
+      hdg <- g(d, "hijo_discapacidad_grado")
+      if (!is.null(hdg)) {
+        es_nac0 <- es_nacido
+        es_nacido <- function(h) es_nac0(h) && identical(h$discapacidad %||% "no", hdg)
+      }
       nacidos <- Filter(es_nacido, desc)
       ipo <- g(d, "importes_por_orden")
       if (!is.null(ipo)) {
@@ -404,6 +414,7 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         }
       } else {
         imp_h <- if (es_conj && !is.null(g(d,"importe_conjunta"))) g(d,"importe_conjunta") else (g(d,"importe") %||% 0)
+        if (!is.null(g(d, "importe_si_varios")) && length(nacidos) >= 2) imp_h <- g(d, "importe_si_varios")
         val <- sum(vapply(nacidos, function(h) imp_h * f_hijo(h), numeric(1)))
         if (isTRUE(hogar$parto_multiple)) {
           im <- g(d,"importe_multiple") %||% imp_h

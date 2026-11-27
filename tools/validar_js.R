@@ -96,6 +96,13 @@ add("vc_parto_multiple", "ES-VC", "biparental", "no",
          list(id="d2",rol="conyuge",edad=33, trabajo=list(dinerarias=20000,cotizacionesSs=1270)),
          list(id="h1",rol="descendiente",edad=0,nacidoEnEjercicio=TRUE), list(id="h2",rol="descendiente",edad=0,nacidoEnEjercicio=TRUE)),
     parto_multiple = TRUE)
+add("vc_nacimiento_discapacidad", "ES-VC", "monoparental", "no",
+    list(persona("d1","declarante",34, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("h1","descendiente",0, discapacidad="65_mas", nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, discapacidad="65_mas", nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="h1",rol="descendiente",edad=0,discapacidad="65_mas",nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0,discapacidad="65_mas",nacidoEnEjercicio=TRUE)))
 add("vc_salud_fn_taper", "ES-VC", "monoparental", "general",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=63000, cotizaciones_ss=4000.5), gastos_salud_cronicas_raras=300),
          persona("h1","descendiente",10), persona("h2","descendiente",8), persona("h3","descendiente",5)),
