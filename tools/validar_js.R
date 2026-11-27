@@ -370,6 +370,13 @@ add("an_veterinarios_pareja", "ES-AN", "biparental", "no",
          persona("d2","conyuge",34, trabajo=list(dinerarias=24000, cotizaciones_ss=1524), gastos_veterinarios=180)),
     list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=29000,cotizacionesSs=1842), gastosVeterinarios=450),
          list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=24000,cotizacionesSs=1524), gastosVeterinarios=180)))
+# 5n0h. Madrid (2026-11-27) — intereses de la hipoteca de jóvenes (art. 12): pareja de 29 y
+# 31 años con 2.400 € de intereses cada uno; solo cuenta la parte del menor de 30: 600 €
+add("md_hipoteca_jovenes", "ES-MD", "biparental", "no",
+    list(persona("d1","declarante",29, trabajo=list(dinerarias=40000, cotizaciones_ss=2540), intereses_hipoteca_vivienda_habitual=2400),
+         persona("d2","conyuge",31, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), intereses_hipoteca_vivienda_habitual=2400)),
+    list(list(id="d1",rol="declarante",edad=29, trabajo=list(dinerarias=40000,cotizacionesSs=2540), interesesHipotecaViviendaHabitual=2400),
+         list(id="d2",rol="conyuge",edad=31, trabajo=list(dinerarias=30000,cotizacionesSs=1905), interesesHipotecaViviendaHabitual=2400)))
 add("an_veterinarios_renta_alta", "ES-AN", "ninguna", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=90000, cotizaciones_ss=5715), gastos_veterinarios=600)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=90000,cotizacionesSs=5715), gastosVeterinarios=600)))

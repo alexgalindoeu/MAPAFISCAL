@@ -508,7 +508,8 @@
         let base = 0;
         for (const m of hogar.miembros) {
           const v = num(m[camelize(d.campo)]);
-          if (m.rol === "declarante" || m.rol === "conyuge") { if (idsAmbito.has(m.id)) base += v; }
+          // gasto_solo_de_quien_cumple: solo el del declarante que cumple los requisitos personales (Madrid, art. 12)
+          if (m.rol === "declarante" || m.rol === "conyuge") { if (idsAmbito.has(m.id) && (!d.gasto_solo_de_quien_cumple || pasaPersonales(d, m))) base += v; }
           else base += indCompartido ? v / nProg : v;
         }
         // pagos_min_pct_base_imponible: el gasto tiene que superar ese % de 0435 + 0460 (Madrid, art. 8)

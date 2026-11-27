@@ -178,3 +178,20 @@ test_that("Madrid: familias con dos o más descendientes e ingresos reducidos, 1
   expect_equal(da$familias_dos_descendientes_ingresos_reducidos,
                round(0.10 * (l$cuota_integra_autonomica - da$nacimiento_adopcion), 2), tolerance = 0.011)
 })
+
+test_that("Madrid: intereses de la hipoteca de jóvenes menores de 30 años, 25 %, límite 1.031 € (art. 12)", {
+  joven <- function(edad, intereses, sueldo = 40000) persona("d1","declarante",edad,
+    trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635)), intereses_hipoteca_vivienda_habitual=intereses)
+  ded <- function(h, modo = "individual") liquidar(h, modo = modo)$deducciones_autonomicas$detalle[["intereses_prestamo_vivienda_jovenes"]]
+  expect_equal(ded(nuevo_hogar("v","ES-MD", list(joven(28, 2000)))), 500)    # 25 % de 2.000
+  expect_equal(ded(nuevo_hogar("v","ES-MD", list(joven(28, 6000)))), 1031)   # 1.500 -> tope
+  expect_null(ded(nuevo_hogar("v","ES-MD", list(joven(30, 2000)))))          # 30 años a 31-12: no
+  # sin límite de renta
+  expect_equal(ded(nuevo_hogar("v","ES-MD", list(joven(29, 3000, 120000)))), 750)
+  # pareja en conjunta, uno de 29 y otro de 31, 2.400 € de intereses cada uno: solo cuenta la
+  # parte del menor de 30 -> 25 % de 2.400 = 600 (no 1.031 por los 4.800 €)
+  d2 <- persona("d2","conyuge",31, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), intereses_hipoteca_vivienda_habitual=2400)
+  h <- nuevo_hogar("v","ES-MD", list(joven(29, 2400), d2), tipo_unidad_familiar="biparental")
+  expect_equal(ded(h, "conjunta"), 600)
+  expect_equal(ded(h, "individual"), 600)   # la del joven (d1); el de 31 no tiene
+})

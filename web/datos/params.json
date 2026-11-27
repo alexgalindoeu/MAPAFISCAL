@@ -3251,13 +3251,24 @@
       "porcentaje": 0.1,
       "descendientes_con_minimo_min": 2,
       "base_max_progenitores_descendientes": 24744
+     },
+     {
+      "id": "intereses_prestamo_vivienda_jovenes",
+      "norma": "Art. 12 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 12 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610) vigente en 2025, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627); AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/pago-intereses-prestamos-adquisicion-vivienda-jovenes.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "intereses_hipoteca_vivienda_habitual",
+      "porcentaje": 0.25,
+      "limite": 1031,
+      "edad_max": 30,
+      "gasto_solo_de_quien_cumple": true
      }
     ],
     "pendientes": [
      "acogimiento_no_remunerado_mayores_65",
      "empleada_hogar_familiar_dependiente_o_discapacidad",
      "acogimiento_familiar_menores",
-     "intereses_prestamos_vivienda_jovenes_30",
      "intereses_prestamos_estudios_grado_master_doctorado",
      "adquisicion_vivienda_por_nacimiento",
      "donativos_fundaciones_clubes_deportivos",

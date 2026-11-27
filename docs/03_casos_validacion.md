@@ -573,7 +573,7 @@ mínimo por ascendiente 1.150 + 1.400 = 2.550 € (antes, 1.150).
 
 ## Deducciones autonómicas — Comunidad de Madrid (DL 1/2010)
 
-Codificadas en `tests/testthat/test-ded-madrid.R`. 8 deducciones (de ~23), contando
+Codificadas en `tests/testthat/test-ded-madrid.R`. 9 deducciones (de ~23), contando
 como una las variantes de la empleada de hogar.
 Fuente: TR de tributos cedidos de la Comunidad de Madrid (DL 1/2010), arts. 4, 7 bis,
 8, 11, 11 bis, 13 bis, y AEAT *Manual Práctico Renta 2025, Parte 2 — Deducciones
@@ -588,6 +588,7 @@ autonómicas / Comunidad de Madrid*.
 | Cuidado de ascendientes (7 bis) | **515,50 €** por ascendiente > 65 años o con discapacidad ≥ 33 % con derecho a mínimo por ascendientes; prorrateo |
 | Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. Pendientes b) y c) (familiar dependiente o con discapacidad) |
 | Familias con dos o más descendientes e ingresos reducidos (14) | **10 %** de la cuota íntegra autonómica menos el resto de deducciones autonómicas y la parte autonómica de las estatales; 2 o más descendientes con mínimo; bases imponibles de progenitores (individual o conjunta) y descendientes ≤ **24.744 €** |
+| Intereses de la hipoteca de jóvenes (12) | **25 %** de los intereses del préstamo hipotecario de la vivienda habitual, límite **1.031 €** (también en conjunta); menores de 30 años; solo la parte de quien cumple la edad; sin límite de base |
 | Gastos educativos (11) | Por hijo: **15 %** de escolaridad e idiomas y **5 %** de vestuario escolar, con **un único límite por hijo**: 412,40 €; **927,90 €** si hay gasto de escolaridad; **1.031 €** en el primer ciclo de infantil (0-2 años, solo escolaridad). Prorrateo; UF ≤ 30.930 € × miembros. Tipo `porcentaje_campos_hijo` |
 
 ### Alquiler en Madrid: el 20 % de la base imponible (2026-11-24)
@@ -659,7 +660,7 @@ bases imponibles (2026-09-26) el motor la usaba y daba 1.958,90 €. Con 132.000
 ciclo) → **1.958,90 €**.
 
 **Pendientes:** acogimiento no remunerado de mayores (1.546,50 €, requiere flag), intereses
-de préstamos (vivienda joven < 30, estudios de grado/máster/doctorado), adquisición de
+de préstamos para estudios de grado/máster/doctorado, adquisición de
 vivienda por nacimiento, adopción internacional, autoempleo de jóvenes, inversión en
 entidades nuevas / MAB / nuevos contribuyentes del extranjero, donativos, y las de
 municipio en riesgo de despoblación.
@@ -716,6 +717,28 @@ Pareja con un sueldo de 22.000 € (cotizaciones 1.397 €) y dos hijos de 6 y 9
 
 `md_dos_descendientes_ingresos` (validador): el mismo hogar con 150 € de donativos (deducción
 estatal 120 €, 60 € en la parte autonómica): conjunta, 10 % · (361,17 − 60) = **30,12 €**.
+
+### Intereses de la hipoteca de jóvenes menores de 30 años (art. 12, 2026-11-27)
+
+Art. 12 DL 1/2010 (redacción de la Ley 13/2023) y Manual Práctico Renta 2025, Parte 2, Comunidad
+de Madrid: «Los contribuyentes menores de treinta años podrán deducirse el 25 por ciento de los
+intereses satisfechos durante el período impositivo por préstamos hipotecarios obtenidos para la
+adquisición de su vivienda habitual, con el límite máximo de deducción de 1.031 euros anuales»
+(también en conjunta, según el Manual). Si solo uno de los titulares cumple la edad, «será este
+contribuyente el único que pueda aplicar la deducción […] por las cantidades que haya satisfecho
+correspondientes a su cuota de titularidad». Sin límite de renta. Campo nuevo
+`intereses_hipoteca_vivienda_habitual` por declarante; clave nueva `gasto_solo_de_quien_cumple`
+(R y JS): solo suma el gasto de quien cumple los requisitos personales. Aproximación: edad a
+31-12 (`edad_max: 30`), así que el año en que se cumplen 30 no se aplica, aunque la ley deja
+deducir los intereses hasta el mes anterior.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| 28 años, 2.000 € de intereses | 25 % · 2.000 | **500 €** |
+| 28 años, 6.000 € | 1.500 → tope | **1.031 €** |
+| 30 años a 31-12 | — | **0 €** |
+| 29 años, 120.000 € de sueldo, 3.000 € | sin límite de renta | **750 €** |
+| Pareja de 29 y 31 años, 2.400 € cada uno (`md_hipoteca_jovenes`), conjunta o individual | solo la parte del de 29: 25 % · 2.400 | **600 €** |
 
 ---
 

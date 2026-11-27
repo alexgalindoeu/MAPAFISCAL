@@ -21,6 +21,7 @@ export const CAMPO = {
   alquiler_vivienda_pagos: "las cantidades pagadas por el alquiler de la vivienda habitual",
   cuotas_ss_empleada_hogar: "las cotizaciones a la Seguridad Social de la persona empleada del hogar que paga el contribuyente",
   gastos_deporte: "los gastos en ejercicio físico y práctica deportiva",
+  intereses_hipoteca_vivienda_habitual: "los intereses pagados en el año por el préstamo hipotecario para la adquisición de la vivienda habitual",
   gastos_veterinarios: "los gastos veterinarios obligatorios (vacunas, desparasitación, tratamientos obligatorios y esterilización preceptiva) de animales de compañía adquiridos desde 2025 o de perros de asistencia",
   gastos_cuidado_hijos: "las cantidades pagadas por el cuidado de los hijos (persona empleada del hogar o escuela infantil)",
   gastos_libros_texto: "la compra de libros de texto y material escolar",
@@ -42,7 +43,7 @@ const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
 const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_gate", "prorratea_progenitores",
   "multiple_por_hijo", "campo", "campos", "anios_ventana", "anios_ventana_desde", "importe", "importe_multiple",
-  "importes_por_orden", "importe_conjunta", "base_maxima", "limite_pct_cuota_autonomica", "limite_por_hijo_adicional", "base_ahorro_max", "pagos_min_pct_base_imponible", "por_declarante_en_conjunta", "porcentaje", "limite", "limite_conjunta", "limite_si_campo", "primer_ciclo",
+  "importes_por_orden", "importe_conjunta", "base_maxima", "limite_pct_cuota_autonomica", "limite_por_hijo_adicional", "base_ahorro_max", "pagos_min_pct_base_imponible", "por_declarante_en_conjunta", "gasto_solo_de_quien_cumple", "porcentaje", "limite", "limite_conjunta", "limite_si_campo", "primer_ciclo",
   "sobre_cuota_integra", "hijos_desde_orden", "edad_hijo_min", "edad_hijo_max", "edad_ascendiente_min",
   "ascendiente_discapacidad", "edad_ascendiente_min_discapacidad", "requiere_minimo_ascendiente",
   "base_max_individual", "base_max_conjunta", "base_min_individual", "base_min_conjunta",

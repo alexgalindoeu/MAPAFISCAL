@@ -340,6 +340,7 @@
     gastos_cuidado_hijos: "Cuidado de hijos pequeños (guardería o cuidador)",
     gastos_conciliacion_menores: "Cuidado de hijos menores de 6 años",
     gastos_deporte: "Gimnasio, clubes y actividades deportivas",
+    intereses_hipoteca_vivienda_habitual: "Intereses de la hipoteca de tu vivienda habitual",
     gastos_veterinarios: "Veterinario de tu animal de compañía (vacunas, desparasitación, esterilización)",
     gastos_emancipacion: "Gastos de emancipación (mudanza, mobiliario, fianza)",
     gastos_estudios_no_superiores: "Gastos de estudios no universitarios de tus hijos",

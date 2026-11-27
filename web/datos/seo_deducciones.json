@@ -891,6 +891,28 @@
        "base_max_progenitores_descendientes": 24744
       }
      ]
+    },
+    {
+     "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/pago-intereses-prestamos-adquisicion-vivienda-jovenes.html",
+     "boe": [
+      "BOE-A-2024-5610"
+     ],
+     "normas": [
+      "Art. 12 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "intereses_prestamo_vivienda_jovenes",
+       "norma": "Art. 12 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "intereses_hipoteca_vivienda_habitual",
+       "porcentaje": 0.25,
+       "limite": 1031,
+       "edad_max": 30,
+       "gasto_solo_de_quien_cumple": true
+      }
+     ]
     }
    ]
   },

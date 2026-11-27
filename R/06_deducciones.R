@@ -75,6 +75,8 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     base_gate: "menos_minimo" -> base imponible − mínimo del gravamen autonómico (0520)
 #     base_gate: "general_menos_minimo" -> base imponible general − mínimo (0435 − 0519);
 #     base_ahorro_max: tope de la base imponible del ahorro; limite_por_hijo_adicional
+#     gasto_solo_de_quien_cumple (porcentaje_campo): solo el gasto del declarante que cumple
+#       los requisitos personales (edad, discapacidad), no el de su cónyuge en conjunta
 #     pagos_min_pct_base_imponible (porcentaje_campo): el gasto tiene que superar ese % de la
 #       suma de bases imponibles general y del ahorro (0435 + 0460)
 #     base_max_por_miembro_uf: base de la UF <= importe x nº de miembros (declarantes +
@@ -380,7 +382,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       base <- sum(vapply(hogar$miembros, function(m) {
         v <- m[[campo]] %||% 0
         es_decl <- (m$rol %||% "") %in% c("declarante", "conyuge")
-        if (es_decl) { if ((m$id %||% "") %in% ids_ambito) v else 0 }
+        # `gasto_solo_de_quien_cumple`: solo cuenta el gasto del declarante que cumple los
+        # requisitos personales (p. ej. la edad; Madrid, art. 12: «será este contribuyente el
+        # único que pueda aplicar la deducción»)
+        if (es_decl) { if ((m$id %||% "") %in% ids_ambito &&
+                           (!isTRUE(g(d, "gasto_solo_de_quien_cumple")) || pasa_personales(d, m))) v else 0 }
         else if (ind_compartido) v / n_prog else v
       }, numeric(1)))
       # `pagos_min_pct_base_imponible`: solo hay deducción si el gasto supera ese porcentaje
