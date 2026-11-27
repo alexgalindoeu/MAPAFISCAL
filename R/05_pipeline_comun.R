@@ -236,7 +236,8 @@ liquidar_comun_scope <- function(hogar, P, modo, declarante_id = NULL) {
                                      cuota_integra_autonomica = cuota_integra_autonomica,
                                      minimo = minimo, declarante_id = declarante_id,
                                      minimo_autonomico = minimo_aut,
-                                     minimo_contrib_desc = mpf$contribuyente + mpf$descendientes)
+                                     minimo_contrib_desc = mpf$contribuyente + mpf$descendientes,
+                                     deducciones_estatales_autonomicas = ded_est$total_autonomico)
 
   cl_est <- max(0, cuota_integra_estatal - ded_est$total_estatal)
   cl_aut <- max(0, cuota_integra_autonomica - ded_aut$total - ded_est$total_autonomico)

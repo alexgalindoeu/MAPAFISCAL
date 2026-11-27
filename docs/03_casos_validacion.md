@@ -573,7 +573,7 @@ mínimo por ascendiente 1.150 + 1.400 = 2.550 € (antes, 1.150).
 
 ## Deducciones autonómicas — Comunidad de Madrid (DL 1/2010)
 
-Codificadas en `tests/testthat/test-ded-madrid.R`. 7 deducciones (de ~23), contando
+Codificadas en `tests/testthat/test-ded-madrid.R`. 8 deducciones (de ~23), contando
 como una las variantes de la empleada de hogar.
 Fuente: TR de tributos cedidos de la Comunidad de Madrid (DL 1/2010), arts. 4, 7 bis,
 8, 11, 11 bis, 13 bis, y AEAT *Manual Práctico Renta 2025, Parte 2 — Deducciones
@@ -587,6 +587,7 @@ autonómicas / Comunidad de Madrid*.
 | Familia numerosa especial (13 bis) | **100 % de la cuota íntegra autonómica**, tope **12.372 € / 24.744 €**; mismos requisitos |
 | Cuidado de ascendientes (7 bis) | **515,50 €** por ascendiente > 65 años o con discapacidad ≥ 33 % con derecho a mínimo por ascendientes; prorrateo |
 | Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. Pendientes b) y c) (familiar dependiente o con discapacidad) |
+| Familias con dos o más descendientes e ingresos reducidos (14) | **10 %** de la cuota íntegra autonómica menos el resto de deducciones autonómicas y la parte autonómica de las estatales; 2 o más descendientes con mínimo; bases imponibles de progenitores (individual o conjunta) y descendientes ≤ **24.744 €** |
 | Gastos educativos (11) | Por hijo: **15 %** de escolaridad e idiomas y **5 %** de vestuario escolar, con **un único límite por hijo**: 412,40 €; **927,90 €** si hay gasto de escolaridad; **1.031 €** en el primer ciclo de infantil (0-2 años, solo escolaridad). Prorrateo; UF ≤ 30.930 € × miembros. Tipo `porcentaje_campos_hijo` |
 
 ### Alquiler en Madrid: el 20 % de la base imponible (2026-11-24)
@@ -657,8 +658,7 @@ bases imponibles (2026-09-26) el motor la usaba y daba 1.958,90 €. Con 132.000
 927,90; hijo de 2 años 15 % · 9.000 = 1.350 → 1.031 (los idiomas no cuentan en el primer
 ciclo) → **1.958,90 €**.
 
-**Pendientes:** acogimiento no remunerado de mayores (1.546,50 €, requiere flag),
-familias con dos o más descendientes e ingresos reducidos (10 % de la cuota), intereses
+**Pendientes:** acogimiento no remunerado de mayores (1.546,50 €, requiere flag), intereses
 de préstamos (vivienda joven < 30, estudios de grado/máster/doctorado), adquisición de
 vivienda por nacimiento, adopción internacional, autoempleo de jóvenes, inversión en
 entidades nuevas / MAB / nuevos contribuyentes del extranjero, donativos, y las de
@@ -680,6 +680,42 @@ municipio en riesgo de despoblación.
   ese gasto) y `primer_ciclo: {edad_hijo_max, limite, campos}` (hasta esa edad solo cuentan
   esos campos, con su límite). Es familiar: se prorratea entre progenitores en individual.
   La web pide sus campos por hijo (`camposDe()` en `app.js`).
+
+### Familias con dos o más descendientes e ingresos reducidos (art. 14, 2026-11-27)
+
+Art. 14 DL 1/2010 (redacción de la Ley 13/2023, BOE, versión consolidada vigente en 2025) y
+Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid: «deducción del 10 por 100 del importe
+resultante de minorar la cuota íntegra autonómica en el resto de deducciones autonómicas
+aplicables en la Comunidad de Madrid y la parte de deducciones estatales que se apliquen sobre
+dicha cuota íntegra autonómica», con dos o más descendientes que generen el mínimo y una suma
+de bases imponibles (general + ahorro) ≤ **24.744 €**: las de los contribuyentes con derecho al
+mínimo por esos descendientes, «tanto si declaran individual como conjuntamente», y las de los
+propios descendientes. Sin límite de importe y fuera del art. 18.
+
+Claves nuevas (R y JS) del tipo `porcentaje_cuota_autonomica`: `sobre_cuota_liquida_autonomica`
+(cuota íntegra autonómica − deducciones autonómicas ya calculadas, también las de la 2.ª pasada
+que van antes en la lista, como la del art. 13 bis − parte autonómica de las estatales, que
+ahora se pasa al cálculo), `descendientes_con_minimo_min` y `base_max_progenitores_descendientes`
+(suma de las bases imponibles de cada declarante del hogar y de los descendientes con mínimo; la
+del descendiente, la de sus rentas o, si no constan, `rentas_propias`).
+
+Pareja con un sueldo de 22.000 € (cotizaciones 1.397 €) y dos hijos de 6 y 9 años: base imponible
+22.000 − 1.397 − 2.000 = 18.603 € ≤ 24.744.
+
+- **Conjunta:** base liquidable 18.603 − 3.400 = 15.203; mínimo autonómico 5.956,65 + 2.575,85 +
+  2.897,83 = 11.430,33. Cuota: 13.362,22 · 8,5 % + 1.840,78 · 10,7 % = 1.332,75; menos
+  11.430,33 · 8,5 % = 971,58 → cuota íntegra autonómica **361,17**; 10 % = **36,12 €**.
+- **Individual (el que trabaja):** mínimo 5.956,65 + (2.575,85 + 2.897,83) / 2 = 8.693,49; cuota
+  1.696,55 − 738,95 = 957,61; 10 % = **95,76 €**.
+- El cónyuge con 18.000 € (rendimiento neto 16.857, reducción del art. 20 de 3.793,25, base
+  11.063,75): suma 29.666,75 > 24.744 → **0 €**, también en la declaración individual del otro.
+  Con 10.000 € la reducción del art. 20 deja su base en 63 € → sí se aplica.
+- Un hijo con 7.000 € de rentas: 18.603 + 7.000 = 25.603 > 24.744 → **0 €**. Un hijo de 26
+  años sin discapacidad no genera el mínimo → un solo descendiente → **0 €**.
+- Con un recién nacido, en individual: 10 % de (cuota íntegra autonómica − 360,85 de nacimiento).
+
+`md_dos_descendientes_ingresos` (validador): el mismo hogar con 150 € de donativos (deducción
+estatal 120 €, 60 € en la parte autonómica): conjunta, 10 % · (361,17 − 60) = **30,12 €**.
 
 ---
 

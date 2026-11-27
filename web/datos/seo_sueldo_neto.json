@@ -7087,6 +7087,13 @@
          "miembros": 1
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -8034,6 +8041,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -8983,6 +8997,13 @@
          "miembros": 1
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -9889,8 +9910,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 433.68,
-      "neto": 18266.32,
+      "irpf": 417.31,
+      "neto": 18282.69,
       "modo": "conjunta"
      },
      "pareja": {
@@ -9899,8 +9920,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 186.03,
-      "neto": 18513.97,
+      "irpf": 180.29,
+      "neto": 18519.71,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -9930,6 +9951,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -10837,8 +10865,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 897.43,
-      "neto": 18737.57,
+      "irpf": 859.67,
+      "neto": 18775.33,
       "modo": "conjunta"
      },
      "pareja": {
@@ -10847,8 +10875,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 613.68,
-      "neto": 19021.32,
+      "irpf": 589.29,
+      "neto": 19045.71,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -10878,6 +10906,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11785,8 +11820,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1053.9,
-      "neto": 19142.1,
+      "irpf": 1008.76,
+      "neto": 19187.24,
       "modo": "conjunta"
      },
      "pareja": {
@@ -11795,8 +11830,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 770.15,
-      "neto": 19425.85,
+      "irpf": 738.39,
+      "neto": 19457.61,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -11826,6 +11861,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -12733,8 +12775,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1138.79,
-      "neto": 19431.21,
+      "irpf": 1089.65,
+      "neto": 19480.35,
       "modo": "conjunta"
      },
      "pareja": {
@@ -12743,8 +12785,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 855.04,
-      "neto": 19714.96,
+      "irpf": 819.28,
+      "neto": 19750.72,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -12774,6 +12816,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13681,8 +13730,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1563.28,
-      "neto": 20876.72,
+      "irpf": 1494.13,
+      "neto": 20945.87,
       "modo": "conjunta"
      },
      "pareja": {
@@ -13691,8 +13740,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1279.53,
-      "neto": 21160.47,
+      "irpf": 1223.76,
+      "neto": 21216.24,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -13722,6 +13771,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -14629,8 +14685,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1780.16,
-      "neto": 21594.84,
+      "irpf": 1700.54,
+      "neto": 21674.46,
       "modo": "conjunta"
      },
      "pareja": {
@@ -14639,8 +14695,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1491.78,
-      "neto": 21883.22,
+      "irpf": 1426,
+      "neto": 21949,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -14670,6 +14726,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -15577,8 +15640,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1826.53,
-      "neto": 21735.47,
+      "irpf": 1744.52,
+      "neto": 21817.48,
       "modo": "conjunta"
      },
      "pareja": {
@@ -15587,8 +15650,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1534.23,
-      "neto": 22027.77,
+      "irpf": 1466.45,
+      "neto": 22095.55,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -15618,6 +15681,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16525,8 +16595,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2012.04,
-      "neto": 22297.96,
+      "irpf": 1920.46,
+      "neto": 22389.54,
       "modo": "conjunta"
      },
      "pareja": {
@@ -16535,8 +16605,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1704.02,
-      "neto": 22605.98,
+      "irpf": 1628.24,
+      "neto": 22681.76,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -16566,6 +16636,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -17473,8 +17550,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2530.7,
-      "neto": 23649.3,
+      "irpf": 2415.18,
+      "neto": 23764.82,
       "modo": "conjunta"
      },
      "pareja": {
@@ -17483,8 +17560,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 2183.2,
-      "neto": 23996.8,
+      "irpf": 2083.68,
+      "neto": 24096.32,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -17514,6 +17591,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -18463,6 +18547,13 @@
          "miembros": 1
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -19410,6 +19501,13 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -20359,6 +20457,13 @@
          "miembros": 1
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -21306,6 +21411,13 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -22255,6 +22367,13 @@
          "miembros": 2
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -23202,6 +23321,13 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24151,6 +24277,13 @@
          "miembros": 2
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25098,6 +25231,13 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -26047,6 +26187,13 @@
          "miembros": 2
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -26994,6 +27141,13 @@
          "por_miembro": 30930,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27943,6 +28097,13 @@
          "miembros": 3
         }
        ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -28890,6 +29051,13 @@
          "por_miembro": 30930,
          "miembros": 4
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]

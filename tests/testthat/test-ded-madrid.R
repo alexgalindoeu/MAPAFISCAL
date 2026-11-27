@@ -147,3 +147,34 @@ test_that("Madrid art. 8: el alquiler tiene que superar el 20 % de la base impon
   expect_equal(ded(4700), 1237.20)    # 30 % · 4.700 = 1.410 -> tope 1.237,20 €
   expect_equal(ded(9000), 1237.20)
 })
+
+test_that("Madrid: familias con dos o más descendientes e ingresos reducidos, 10 % (art. 14)", {
+  hogar <- function(sueldo2 = 0, h1 = persona("h1","descendiente",6), h2 = persona("h2","descendiente",9)) {
+    d2 <- if (sueldo2 > 0) persona("d2","conyuge",38, trabajo=list(dinerarias=sueldo2, cotizaciones_ss=round(sueldo2*0.0635)))
+          else persona("d2","conyuge",38)
+    nuevo_hogar("v","ES-MD", list(persona("d1","declarante",40, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)),
+                                  d2, h1, h2), tipo_unidad_familiar="biparental")
+  }
+  ded <- function(h, modo) liquidar(h, modo = modo)$deducciones_autonomicas$detalle[["familias_dos_descendientes_ingresos_reducidos"]]
+  # base imponible 22.000 − 1.397 − 2.000 = 18.603 <= 24.744
+  # conjunta: base liquidable 15.203; cuota íntegra autonómica 1.332,75 − 971,58 = 361,17 -> 10 % = 36,12
+  expect_equal(ded(hogar(), "conjunta"), 36.12)
+  # individual (d1): mínimo 5.956,65 + (2.575,85 + 2.897,83) / 2 = 8.693,49; cuota 1.696,55 − 738,95 = 957,61 -> 95,76
+  expect_equal(ded(hogar(), "individual"), 95.76)
+  # el cónyuge con 18.000 € (rendimiento neto 16.857, reducción del art. 20 de 3.793,25, base
+  # 11.063,75): suma 29.666,75 > 24.744 -> no, ni siquiera en la declaración individual de d1
+  expect_null(ded(hogar(18000), "individual"))
+  expect_null(ded(hogar(18000), "conjunta"))
+  # con 10.000 € la reducción del art. 20 deja su base en 63 €: suma 18.666 <= 24.744 -> sí
+  expect_false(is.null(ded(hogar(10000), "conjunta")))
+  # la base del hijo cuenta: 7.000 € de rentas propias -> 25.603 > 24.744
+  expect_null(ded(hogar(h2 = persona("h2","descendiente",19, rentas_propias=7000)), "conjunta"))
+  # un hijo de 26 años sin discapacidad no genera el mínimo: solo queda un descendiente
+  expect_null(ded(hogar(h2 = persona("h2","descendiente",26)), "conjunta"))
+  # se calcula sobre la cuota minorada por el resto de deducciones autonómicas (nacimiento, art. 4)
+  l <- liquidar(hogar(h2 = persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)), modo = "individual")
+  da <- l$deducciones_autonomicas$detalle
+  expect_equal(da$nacimiento_adopcion, 360.85)   # 721,70 / 2 (prorrateo)
+  expect_equal(da$familias_dos_descendientes_ingresos_reducidos,
+               round(0.10 * (l$cuota_integra_autonomica - da$nacimiento_adopcion), 2), tolerance = 0.011)
+})

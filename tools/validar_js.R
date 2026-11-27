@@ -337,6 +337,18 @@ add("an_asistencia_discapacidad", "ES-AN", "biparental", "no",
          list(id="h1",rol="descendiente",edad=8, discapacidad="65_mas"),
          list(id="a1",rol="ascendiente",edad=79, discapacidad="33_64", rentasPropias=0)))
 
+# 5n0e. Madrid (2026-11-27) — familias con dos o más descendientes e ingresos reducidos
+# (art. 14): pareja con un sueldo de 22.000 € (base 18.603 <= 24.744), hijos de 6 y 9 años,
+# 150 € de donativos (deducción estatal 120 €, 60 € en la parte autonómica); conjunta:
+# 10 % · (361,17 − 60) = 30,12 €
+add("md_dos_descendientes_ingresos", "ES-MD", "biparental", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)); d$donativos <- 150; d},
+         persona("d2","conyuge",38),
+         persona("h1","descendiente",6), persona("h2","descendiente",9)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=22000,cotizacionesSs=1397), donativos=150),
+         list(id="d2",rol="conyuge",edad=38),
+         list(id="h1",rol="descendiente",edad=6), list(id="h2",rol="descendiente",edad=9)))
+
 # 5n. Madrid — familia numerosa especial (% cuota autonómica) + cuidado de ascendiente
 add("md_fn_asc", "ES-MD", "biparental", "especial",
     list(persona("d1","declarante",44, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),

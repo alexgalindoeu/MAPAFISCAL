@@ -826,6 +826,27 @@
        "suma_bases": "imponibles"
       }
      ]
+    },
+    {
+     "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/familias-dos-descendientes-ingresos-reducidos.html",
+     "boe": [
+      "BOE-A-2024-5610"
+     ],
+     "normas": [
+      "Art. 14 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "familias_dos_descendientes_ingresos_reducidos",
+       "norma": "Art. 14 DL 1/2010 Madrid",
+       "tipo": "porcentaje_cuota_autonomica",
+       "sobre_cuota_liquida_autonomica": true,
+       "porcentaje": 0.1,
+       "descendientes_con_minimo_min": 2,
+       "base_max_progenitores_descendientes": 24744
+      }
+     ]
     }
    ]
   },

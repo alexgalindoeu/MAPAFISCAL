@@ -3186,13 +3186,23 @@
       },
       "base_max_por_miembro_uf": 30930,
       "suma_bases": "imponibles"
+     },
+     {
+      "id": "familias_dos_descendientes_ingresos_reducidos",
+      "norma": "Art. 14 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 14 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610) vigente en 2025, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627); AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Para familias con dos o más descendientes e ingresos reducidos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/familias-dos-descendientes-ingresos-reducidos.html)",
+      "tipo": "porcentaje_cuota_autonomica",
+      "sobre_cuota_liquida_autonomica": true,
+      "porcentaje": 0.1,
+      "descendientes_con_minimo_min": 2,
+      "base_max_progenitores_descendientes": 24744
      }
     ],
     "pendientes": [
      "acogimiento_no_remunerado_mayores_65",
      "empleada_hogar_familiar_dependiente_o_discapacidad",
      "acogimiento_familiar_menores",
-     "familias_dos_mas_descendientes_ingresos_reducidos",
      "intereses_prestamos_vivienda_jovenes_30",
      "intereses_prestamos_estudios_grado_master_doctorado",
      "adquisicion_vivienda_por_nacimiento",

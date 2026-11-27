@@ -1680,7 +1680,7 @@ territorios:
         - { hasta: .inf,     tipo: 0.205 }
     deducciones_autonomicas:
       # TR de tributos cedidos de la Comunidad de Madrid (DL 1/2010). Catálogo total ~23;
-      # 9 implementadas.
+      # 10 implementadas.
       estado: cargado
       fuente: "TR tributos cedidos de la Comunidad de Madrid (DL 1/2010), arts. 4, 7, 7 bis, 8, 11, 11 bis, 13 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Comunidad de Madrid"
       lista:
@@ -1826,11 +1826,28 @@ territorios:
           primer_ciclo: { edad_hijo_max: 2, limite: 1031, campos: [gastos_escolaridad] }
           base_max_por_miembro_uf: 30930
           suma_bases: imponibles       # art. 18.2: base imponible de la UF (0435 + 0460)
+        # Art. 14: 10 % de la cuota íntegra autonómica minorada en el resto de deducciones
+        # autonómicas y en la parte autonómica de las estatales, con dos o más descendientes que
+        # generan el mínimo y una suma de bases imponibles (general + ahorro) <= 24.744 €: las de
+        # los contribuyentes con derecho al mínimo por esos descendientes, declaren individual o
+        # conjuntamente, más las de los propios descendientes. Sin límite de importe; no está en
+        # el art. 18. Va la última de la lista: se calcula sobre la cuota ya minorada por las
+        # demás (también por la del art. 13 bis). Aproximaciones: los contribuyentes con derecho
+        # al mínimo son los declarantes del hogar; la base del descendiente es la de sus rentas
+        # o, si no constan, `rentas_propias`.
+        - id: familias_dos_descendientes_ingresos_reducidos
+          norma: "Art. 14 DL 1/2010 Madrid"
+          estado: confirmado
+          fuente: "Art. 14 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610) vigente en 2025, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627); AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Para familias con dos o más descendientes e ingresos reducidos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/familias-dos-descendientes-ingresos-reducidos.html)"
+          tipo: porcentaje_cuota_autonomica
+          sobre_cuota_liquida_autonomica: true
+          porcentaje: 0.10
+          descendientes_con_minimo_min: 2
+          base_max_progenitores_descendientes: 24744
       pendientes:
         - acogimiento_no_remunerado_mayores_65     # 1.546,50 € — requiere flag de acogimiento
         - empleada_hogar_familiar_dependiente_o_discapacidad  # art. 11 bis.2.b) y c): falta un campo de grado de dependencia y de familiar con discapacidad >= 33 %
         - acogimiento_familiar_menores
-        - familias_dos_mas_descendientes_ingresos_reducidos  # 10 % cuota autonómica si base UF < 24.000 y 2+ desc.
         - intereses_prestamos_vivienda_jovenes_30   # % sobre intereses del préstamo — falta el campo
         - intereses_prestamos_estudios_grado_master_doctorado
         - adquisicion_vivienda_por_nacimiento

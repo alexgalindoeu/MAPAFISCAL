@@ -50,7 +50,8 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
   "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
-  "requiere_familiar_gastos_asistencia"]);
+  "requiere_familiar_gastos_asistencia", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
+  "base_max_progenitores_descendientes"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -141,6 +142,7 @@ function cuanto(d) {
       return s;
     }
     case "porcentaje_cuota_autonomica":
+      if (d.sobre_cuota_liquida_autonomica) return `${pctTipo(d.porcentaje)} de la cuota íntegra autonómica una vez restadas las demás deducciones autonómicas y la parte autonómica de las deducciones estatales${lim}`;
       return `${pctTipo(d.porcentaje)} de la cuota ${d.sobre_cuota_integra ? "íntegra " : ""}autonómica${lim}`;
     default: return null;
   }
@@ -179,6 +181,7 @@ function requisitos(d) {
     else if (a != null) r.push(`Tener al menos ${hijos(a)}${que}`);
     else r.push(`Tener ${b} hijos${que} como máximo`);
   }
+  if (d.descendientes_con_minimo_min != null) r.push(`Tener al menos ${hijos(d.descendientes_con_minimo_min)} que den derecho al mínimo por descendientes`);
   if (d.descendiente_edad_max != null) r.push(`Tener algún hijo${edadHijos(d.descendiente_edad_max)}`);
   if (d.requiere_trabajo_o_actividad) r.push("Obtener rendimientos del trabajo (también pensiones) o de actividades económicas");
   if (d.municipio_hab_max != null) r.push(`Residir en un municipio de menos de ${miles(String(d.municipio_hab_max + 1))} habitantes`);
@@ -196,6 +199,7 @@ function requisitos(d) {
     else r.push(`Que ${base} ${rc} en tributación conjunta`);
   }
   if (d.base_max_por_miembro_uf != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_por_miembro_uf)} por cada miembro de la unidad familiar`);
+  if (d.base_max_progenitores_descendientes != null) r.push(`Que la suma de las bases imponibles general y del ahorro de los contribuyentes con derecho al mínimo por esos hijos (declaren individual o conjuntamente) y de los propios hijos no supere ${eur(d.base_max_progenitores_descendientes)}`);
   if (d.base_ahorro_max != null) r.push(`Que la base imponible del ahorro no supere ${eur(d.base_ahorro_max)}`);
   if (d.pagos_min_pct_base_imponible != null) r.push(`Que lo pagado supere el ${pctTipo(d.pagos_min_pct_base_imponible)} de la base imponible (general más ahorro)`);
   return r;

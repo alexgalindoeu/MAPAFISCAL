@@ -124,6 +124,8 @@
     if (d.requiere_familia_numerosa === "especial" || d.familia_numerosa_categoria === "especial") q.push("Familia numerosa especial");
     if (d.familia_numerosa_categoria === "general") q.push("Familia numerosa general");
     if (d.requiere_monoparental) q.push("Familia monoparental");
+    if (d.descendientes_con_minimo_min != null) q.push(`Al menos ${d.descendientes_con_minimo_min} hijos con derecho al mínimo`);
+    if (d.base_max_progenitores_descendientes != null) q.push(`Bases imponibles de padres e hijos hasta ${eurTxt(d.base_max_progenitores_descendientes)}`);
     if (d.descendientes_min != null) q.push(`Al menos ${d.descendientes_min} ${d.descendientes_min === 1 ? "hijo" : "hijos"}`);
     if (d.descendiente_edad_max != null) q.push(`Algún hijo de ${d.descendiente_edad_max} años o menos`);
     if (d.edad_hijo_max != null) q.push(`Por hijos de ${d.edad_hijo_max} años o menos`);

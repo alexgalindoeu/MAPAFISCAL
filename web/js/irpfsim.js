@@ -345,7 +345,7 @@
     return mejor < 0 ? 0 : ipo[mejor + "+"];
   }
 
-  function deduccionesAutonomicas(hogar, terr, P, modo, baseTotal, cuotaIntegraAut, minimo, declaranteId, baseImponible, minimoAut, baseImponibleAhorro, minimoContribDesc) {
+  function deduccionesAutonomicas(hogar, terr, P, modo, baseTotal, cuotaIntegraAut, minimo, declaranteId, baseImponible, minimoAut, baseImponibleAhorro, minimoContribDesc, dedEstAut) {
     minimo = minimo || 0;
     // suma de bases imponibles (0435 + 0460) y mínimo del gravamen autonómico (0520): los usan
     // `suma_bases: imponibles` y `base_gate: menos_minimo` (base imponible − mínimo autonómico)
@@ -390,6 +390,20 @@
         d.requiere_monoparental || d.descendientes_min != null || d.requiere_dependiente_a_cargo ||
         d.requiere_familiar_discapacidad_65 || d.requiere_parto_multiple));
     const prorratea = d => d.prorratea_progenitores == null ? esFamiliar(d) : !!d.prorratea_progenitores;
+    // descendientes que generan el mínimo por descendientes (mismo filtro que minimoPersonalFamiliar)
+    const descendientesConMinimo = () => {
+      const md = P.estatal.minimo_descendientes;
+      return desc.filter(h => num(h.rentasPropias) <= md.limite_rentas_descendiente &&
+        (num(h.edad, 99) < md.edad_maxima || (h.discapacidad && h.discapacidad !== "no")));
+    };
+    // suma de bases imponibles (general + ahorro) de los declarantes, declaren individual o
+    // conjuntamente, y de los descendientes con mínimo (Madrid, art. 14); la del descendiente:
+    // la de sus rentas, si constan, o `rentasPropias`
+    const baseProgenitoresDescendientes = () => {
+      const bi = p => { const r = agregarRentas([p], P, "comun"); return r.baseImponibleGeneral + r.baseImponibleAhorro; };
+      return decs.reduce((s, p) => s + bi(p), 0) +
+        descendientesConMinimo().reduce((s, h) => { const b = bi(h); return s + (b > 0 ? b : num(h.rentasPropias)); }, 0);
+    };
     // descendientes y ascendientes con discapacidad que dan derecho al mínimo por discapacidad
     // (mismos filtros que minimoPersonalFamiliar); gastosAsistencia: solo los que además generan
     // el mínimo por gastos de asistencia (Andalucía, art. 18)
@@ -414,6 +428,9 @@
       // límite de la UF por miembro (Madrid, art. 18.2): declarantes + descendientes < 18
       if (d.base_max_por_miembro_uf != null &&
           bUf > d.base_max_por_miembro_uf * (decs.length + desc.filter(h => num(h.edad, 99) <= num(d.miembros_uf_hijos_edad_max, 17)).length)) return false;
+      // base_max_progenitores_descendientes / descendientes_con_minimo_min (Madrid, art. 14)
+      if (d.base_max_progenitores_descendientes != null && baseProgenitoresDescendientes() > d.base_max_progenitores_descendientes) return false;
+      if (d.descendientes_con_minimo_min != null && descendientesConMinimo().length < d.descendientes_con_minimo_min) return false;
       if (d.requiere_familia_numerosa_reciente && !hogar.familiaNumerosaReciente) return false;
       // descendientes_sin_deduccion: no cuentan los que dan derecho a esa otra deducción
       // descendientes_edad_max_cuenta: descendientes_min/max solo cuentan a los de edad <= E
@@ -613,7 +630,11 @@
       for (const d of da.lista) {
         if (d.tipo !== "porcentaje_cuota_autonomica" || !pasaPuertas(d)) continue;
         if (d.min_descendientes != null && desc.length < d.min_descendientes) continue;
-        const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut) : baseCuota;
+        // sobre_cuota_liquida_autonomica: cuota íntegra autonómica menos todas las autonómicas
+        // anteriores y la parte autonómica de las estatales (Madrid, art. 14)
+        const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut)
+          : d.sobre_cuota_liquida_autonomica ? Math.max(0, cuotaIntegraAut - total - num(dedEstAut))
+          : baseCuota;
         let val = b * num(d.porcentaje);
         const lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
         if (lim != null) val = Math.min(val, lim);
@@ -783,9 +804,10 @@
     const cuotaIntegraEstatal = cigEst + ciaEst;
     const cuotaIntegraAutonomica = cigAut + ciaAut;
 
-    const dedAut = deduccionesAutonomicas(hogar, terr, P, modo, blg + bla, cuotaIntegraAutonomica, mpf.total, declaranteId,
-      r.baseImponibleGeneral + r.baseImponibleAhorro, minimoAut, r.baseImponibleAhorro, mpf.contribuyente + mpf.descendientes);
     const dedEst = deduccionesEstatales(personas, P, blg + bla);
+    const dedAut = deduccionesAutonomicas(hogar, terr, P, modo, blg + bla, cuotaIntegraAutonomica, mpf.total, declaranteId,
+      r.baseImponibleGeneral + r.baseImponibleAhorro, minimoAut, r.baseImponibleAhorro, mpf.contribuyente + mpf.descendientes,
+      dedEst.totalAutonomico);
     let clEst = Math.max(0, cuotaIntegraEstatal - dedEst.totalEstatal);
     let clAut = Math.max(0, cuotaIntegraAutonomica - dedAut.total - dedEst.totalAutonomico);
 

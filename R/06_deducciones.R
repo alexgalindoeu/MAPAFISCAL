@@ -88,6 +88,10 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #       "contribuyente_o_descendientes"|"declarantes_o_descendientes"}
 #     miembros_uf_hijos_edad_max (base_max_por_miembro_uf): edad máxima de los hijos que
 #       cuentan como miembros de la UF (17 por defecto)
+#   porcentaje_cuota_autonomica: sobre_cuota_liquida_autonomica (cuota íntegra autonómica
+#     menos el resto de deducciones autonómicas y la parte autonómica de las estatales);
+#     base_max_progenitores_descendientes (suma de bases imponibles de los declarantes y de los
+#     descendientes con mínimo); descendientes_con_minimo_min (Madrid, art. 14)
 #   fija_por_familiar_discapacidad: `importe` por cada descendiente o ascendiente con
 #     discapacidad que genera el mínimo por descendientes o ascendientes (Andalucía, art. 18.1)
 #   requiere_familiar_gastos_asistencia: alguno de ellos genera además el mínimo por gastos de
@@ -110,7 +114,8 @@ importe_por_orden <- function(ipo, k) {
 deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_total = 0,
                                     cuota_integra_autonomica = NA_real_, minimo = 0,
                                     declarante_id = NULL, minimo_autonomico = minimo,
-                                    minimo_contrib_desc = minimo) {
+                                    minimo_contrib_desc = minimo,
+                                    deducciones_estatales_autonomicas = 0) {
   da <- P$jurisdiccion$deducciones_autonomicas
   if (is.null(da) || identical(da$estado, "pendiente") ||
       !length(da$lista %||% list())) {
@@ -204,6 +209,24 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     fam
   }
 
+  # Descendientes que generan el mínimo por descendientes (mismo filtro que
+  # minimo_personal_familiar(), R/04_minimos.R)
+  descendientes_con_minimo <- function() {
+    md <- P$estatal$minimo_descendientes
+    Filter(function(h) (h$rentas_propias %||% 0) <= md$limite_rentas_descendiente &&
+             ((h$edad %||% 99) < md$edad_maxima || !identical(h$discapacidad %||% "no", "no")), desc)
+  }
+  # Suma de las bases imponibles (general + ahorro) de los declarantes del hogar, declaren
+  # individual o conjuntamente, y de los descendientes que generan el mínimo (Madrid, art. 14
+  # DL 1/2010). Base de cada descendiente: la de sus rentas, si constan; si no, `rentas_propias`.
+  base_progenitores_descendientes <- function() {
+    bi <- function(p) { r <- agregar_rentas(list(p), P, "comun")
+      r$base_imponible_general + r$base_imponible_ahorro }
+    sum(vapply(decs, bi, numeric(1))) +
+      sum(vapply(descendientes_con_minimo(), function(h) {
+        b <- bi(h); if (b > 0) b else (h$rentas_propias %||% 0) }, numeric(1)))
+  }
+
   prorratea <- function(d) {
     pp <- g(d, "prorratea_progenitores")
     if (is.null(pp)) es_familiar(d) else isTRUE(pp)
@@ -227,6 +250,13 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       n_uf <- length(decs) + sum(vapply(desc, function(h) (h$edad %||% 99) <= e_uf, logical(1)))
       if (b_uf > bpm * n_uf) return(FALSE)
     }
+    # `base_max_progenitores_descendientes`: suma de bases imponibles de los progenitores y de
+    # los descendientes con mínimo (Madrid, art. 14); `descendientes_con_minimo_min`: número
+    # mínimo de descendientes que generan el mínimo por descendientes
+    bpd <- g(d, "base_max_progenitores_descendientes")
+    if (!is.null(bpd) && base_progenitores_descendientes() > bpd) return(FALSE)
+    dcm <- g(d, "descendientes_con_minimo_min")
+    if (!is.null(dcm) && length(descendientes_con_minimo()) < dcm) return(FALSE)
     if (isTRUE(g(d, "requiere_familia_numerosa_reciente")) &&
         !isTRUE(hogar$familia_numerosa_reciente)) return(FALSE)
     # `descendientes_edad_max_cuenta: E`: descendientes_min/max solo cuentan a los de edad <= E
@@ -514,7 +544,13 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       if (!identical(g(d,"tipo"), "porcentaje_cuota_autonomica")) next
       if (!pasa_puertas(d)) next
       if (!is.null(g(d,"min_descendientes")) && length(desc) < g(d,"min_descendientes")) next
-      b <- if (isTRUE(g(d,"sobre_cuota_integra"))) max(0, cuota_integra_autonomica) else base_cuota
+      # `sobre_cuota_liquida_autonomica`: sobre la cuota íntegra autonómica menos TODAS las
+      # deducciones autonómicas anteriores (también las de esta 2ª pasada que van antes en la
+      # lista) y la parte autonómica de las estatales (Madrid, art. 14 DL 1/2010)
+      b <- if (isTRUE(g(d,"sobre_cuota_integra"))) max(0, cuota_integra_autonomica)
+           else if (isTRUE(g(d, "sobre_cuota_liquida_autonomica")))
+             max(0, cuota_integra_autonomica - total - deducciones_estatales_autonomicas)
+           else base_cuota
       val <- b * (g(d,"porcentaje") %||% 0)
       lim <- if (es_conj && !is.null(g(d,"limite_conjunta"))) g(d,"limite_conjunta") else g(d,"limite")
       if (!is.null(lim)) val <- min(val, lim)
