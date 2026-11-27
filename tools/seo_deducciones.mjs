@@ -326,6 +326,10 @@ const FORAL = {
     `${eur(b.incremento_rentas_bajas)} más si las rentas del contribuyente no superan ${eur(b.umbral_rentas_bajas)}.`,
     `${eur(b.incremento_65)} más desde los 65 años, o ${eur(b.incremento_75)} desde los 75 (no se suman).`,
     `${eur(b.incremento_discapacidad_33_64)} más con un grado de discapacidad de entre el 33 % y el 64 %, o ${eur(b.incremento_discapacidad_65_mas)} con un grado igual o superior al 65 %.`]],
+  deduccion_donativos_navarra: b => ["Por donaciones", [
+    `${pctTipo(b.porcentaje)} de lo donado a fundaciones, asociaciones de utilidad pública, ONG de desarrollo y demás entidades del régimen especial de mecenazgo (o de uno equivalente en otra administración).`,
+    `La base de la deducción no puede pasar del ${pctTipo(b.limite_base_liquidable_pct)} de la base liquidable del contribuyente; en declaración conjunta, de la suma de las de toda la unidad familiar.`,
+    "El mecenazgo social, medioambiental, deportivo y cultural, con entidades y proyectos declarados por el Gobierno de Navarra, tiene porcentajes propios."]],
   deduccion_alquiler_navarra: b => ["Por alquiler de la vivienda habitual", [
     `${pctTipo(b.general.porcentaje)} de lo pagado, con un máximo de ${eur(b.general.limite)} al año.`,
     `${pctTipo(b.joven_o_monoparental.porcentaje)}, con un máximo de ${eur(b.joven_o_monoparental.limite)}, para los menores de ${b.joven_o_monoparental.edad_max} años y las familias monoparentales.`,
@@ -334,7 +338,8 @@ const FORAL = {
 };
 
 export function fichaForal(clave, b, t, regimen, enlace) {
-  const k = regimen === "foral_navarra" && clave === "deduccion_alquiler_vivienda" ? "deduccion_alquiler_navarra" : clave;
+  const PROPIAS_NAVARRA = { deduccion_alquiler_vivienda: "deduccion_alquiler_navarra", deduccion_donativos: "deduccion_donativos_navarra" };
+  const k = regimen === "foral_navarra" && PROPIAS_NAVARRA[clave] ? PROPIAS_NAVARRA[clave] : clave;
   if (!FORAL[k]) return { error: `${t} ${clave}: bloque sin texto` };
   let r;
   try { r = FORAL[k](b, t); } catch (e) { return { error: `${t} ${clave}: ${e.message}` }; }

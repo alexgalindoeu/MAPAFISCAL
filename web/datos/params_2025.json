@@ -820,6 +820,13 @@
    "rentas_max_conjunta": 60000,
    "umbral_esfuerzo": 0.1
   },
+  "deduccion_donativos": {
+   "norma": "Art. 62.4 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 22/2023; arts. 15 a 17 DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo); arts. 64.1 y 75.2.ª TR IRPF Navarra",
+   "fuente": "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024: art. 16.1 «el 25 por ciento de las donaciones», art. 17, límite del art. 64.1 del TR); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 62.4, 64.1 («no podrán exceder del 25 por 100 de la base liquidable del sujeto pasivo») y 75.2.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones por donaciones», págs. 245 a 251, y pág. 43 (conjunta)",
+   "estado": "confirmado",
+   "porcentaje": 0.25,
+   "limite_base_liquidable_pct": 0.25
+  },
   "deduccion_emancipacion": {
    "norma": "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024)",
    "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 '23 a 35 años inclusive ... 50 por 100 de la renta ... límite máximo de 280 euros mensuales'; A.3 'rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar'",

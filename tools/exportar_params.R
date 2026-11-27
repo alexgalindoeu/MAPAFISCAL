@@ -104,6 +104,7 @@ params_web <- function(ejercicio) {
       incremento_discapacidad_33_64 = nv$deduccion_trabajo_cuota$incremento_discapacidad_33_64,
       incremento_discapacidad_65_mas = nv$deduccion_trabajo_cuota$incremento_discapacidad_65_mas),
     deduccion_alquiler_vivienda = nv$deduccion_alquiler_vivienda,
+    deduccion_donativos = nv$deduccion_donativos,
     deduccion_emancipacion = nv$deduccion_emancipacion,
     deduccion_pension_jubilacion = nv$deduccion_pension_jubilacion,
     reduccion_prevision_social = nv$reduccion_prevision_social,

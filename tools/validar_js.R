@@ -768,6 +768,18 @@ add("nc_alquiler_conjunta_manual", "ES-NC", "biparental", "no",
          persona("d2","conyuge",58, trabajo=list(dinerarias=41000, cotizaciones_ss=0), alquiler_vivienda_pagos=3000)),
     list(list(id="d1",rol="declarante",edad=60, alquilerViviendaPagos=3000),
          list(id="d2",rol="conyuge",edad=58, trabajo=list(dinerarias=41000,cotizacionesSs=0), alquilerViviendaPagos=3000)))
+# 15c. Navarra: donaciones (art. 62.4 y DFL 2/2023): 25 %, límite del 25 % de la base liquidable
+add("nc_donativos", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), donativos=600)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), donativos=600)))
+add("nc_donativos_limite", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, capital_mobiliario=list(intereses=18000), donativos=10000)),
+    list(list(id="d1",rol="declarante",edad=40, capitalMobiliario=list(intereses=18000), donativos=10000)))
+add("nc_donativos_conjunta", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=4000, cotizaciones_ss=0), donativos=5000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=4000,cotizacionesSs=0), donativos=5000)))
 add("nc_monoparental_conjunta", "ES-NC", "monoparental", "no",
     list(persona("d1","declarante",42, trabajo=list(dinerarias=34000, cotizaciones_ss=2159)), persona("h1","descendiente",9), persona("h2","descendiente",12)),
     list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=34000,cotizacionesSs=2159)), list(id="h1",rol="descendiente",edad=9), list(id="h2",rol="descendiente",edad=12)))

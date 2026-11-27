@@ -69,7 +69,8 @@ export const SITUACIONES = {
     nombre: "Hacer un donativo", corto: "donativo", que: "hacer un donativo",
     hogar: (s, d) => `Una persona de 40 años con ${s} que dona ${euros(d.importes.donativo)} en el año a una ONG acogida a la Ley 49/2002, frente a la misma persona sin donativo.`,
     comun: n => `la deducción por donativos (${n.deduccion_donativos})`,
-    foral: ""
+    // solo Navarra tiene pieza foral confirmada para este caso
+    foral: "la deducción foral por donaciones, el 25 % de lo donado a entidades del régimen de mecenazgo (art. 62.4 del texto refundido del IRPF de Navarra y Decreto Foral Legislativo 2/2023)"
   }
 };
 

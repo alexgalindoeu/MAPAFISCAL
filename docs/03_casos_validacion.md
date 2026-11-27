@@ -1454,6 +1454,30 @@ Comprobación (escala del art. 59.1 sobre 28.095 €: 579,54 + 1.225,84 + 2.786,
   patrimonio y de capital mobiliario (arts. 53.b y 54.2, con el límite del 25 %) y las bases
   negativas de años anteriores (art. 74).
 
+### Donativos
+
+Test `tests/testthat/test-navarra-deducciones.R`; casos `nc_donativos*` del validador. Art. 62.4
+del TR (remite al DFL 2/2023), arts. 15 a 17 del DFL 2/2023 (BOE-A-2023-16401, consolidado a
+31-12-2024: «el 25 por ciento de las donaciones»), art. 64.1 («no podrán exceder del 25 por 100
+de la base liquidable del sujeto pasivo») y art. 75.2.ª (en conjunta, la suma de las bases
+liquidables de todos los miembros). Manual, págs. 43 y 245 a 251.
+
+- Donaciones a fundaciones, asociaciones de utilidad pública, ONG de desarrollo y demás entidades
+  del título I del DFL 2/2023 o de un régimen equivalente de otra administración (la Ley 49/2002):
+  **25 %**. El motor toma como base liquidable la general más la del ahorro.
+- Soltero con 30.000 € y 600 € donados: 25 % × 600 = **150 €**; cuota líquida 4.595,23 − 150 =
+  4.445,23 €.
+- 18.000 € de intereses y 10.000 € donados: base máxima 25 % × 18.000 = 4.500; deducción
+  25 % × 4.500 = **1.125 €**.
+- Conjunta, 30.000 € (1.905 € de cotizaciones) y 4.000 €, con 5.000 € donados por el segundo:
+  bases 28.095 + 4.000 = 32.095; base máxima 8.023,75 ≥ 5.000; deducción **1.250 €**. Cuota
+  íntegra 6.529,23 + 520 = 7.049,23; líquida 7.049,23 − 2.468 − (700 + 520) − 1.250 =
+  2.111,23 €. En individual, el segundo no tiene cuota de la que deducir.
+- No modelado: el mecenazgo social, medioambiental, deportivo y cultural (80 % de los primeros
+  250 € y 40 % del resto, con entidades y proyectos declarados por el Gobierno de Navarra) y las
+  demás deducciones que comparten el límite del 25 % (cuotas sindicales, partidos políticos,
+  renovables y vehículos eléctricos).
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

@@ -195,9 +195,21 @@ deduccion_familia_numerosa:
   fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62 en la versión publicada el 31-12-2024 y en vigor desde el 1-1-2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones de la cuota» (sumario, págs. 223 y 224) y «Deducción por cuotas sindicales (art. 62.6 TRIRPF)», pág. 251"
   estado: no_aplica
 
-deducciones_donativos:
-  norma: "Ley Foral de mecenazgo de Navarra"
-  estado: pendiente
+# Donaciones a entidades que aplican el régimen especial del título I del DFL 2/2023 (o uno
+# equivalente en otra administración, como la Ley 49/2002): el 25 % de lo donado. La base, junto
+# con las de cuotas sindicales, partidos políticos y las inversiones de los apartados 12 a 14 del
+# art. 62, no puede pasar del 25 % de la base liquidable del sujeto pasivo (art. 64.1); en
+# conjunta, de la suma de las bases liquidables de todos los miembros (art. 75.2.ª). El motor
+# toma como base liquidable la general más la especial del ahorro.
+# No modelado: el mecenazgo social, medioambiental, deportivo y cultural (80 % de los primeros
+# 250 € y 40 % del resto, solo con entidades y proyectos declarados por el Gobierno de Navarra)
+# ni las demás deducciones que comparten el límite del 25 %.
+deduccion_donativos:
+  norma: "Art. 62.4 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 22/2023; arts. 15 a 17 DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo); arts. 64.1 y 75.2.ª TR IRPF Navarra"
+  fuente: "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024: art. 16.1 «el 25 por ciento de las donaciones», art. 17, límite del art. 64.1 del TR); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 62.4, 64.1 («no podrán exceder del 25 por 100 de la base liquidable del sujeto pasivo») y 75.2.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones por donaciones», págs. 245 a 251, y pág. 43 (conjunta)"
+  estado: confirmado
+  porcentaje: 0.25
+  limite_base_liquidable_pct: 0.25
 
 reduccion_prevision_social:
   norma: "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada"

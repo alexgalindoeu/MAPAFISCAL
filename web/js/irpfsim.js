@@ -1130,20 +1130,29 @@
       }
     }
 
-    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq);
+    // donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 %; base hasta el 25 % de la base liquidable
+    // del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
+    const dd = J.deduccion_donativos;
+    let dedDon = 0;
+    const donado = personas.reduce((s, p) => s + num(p.donativos), 0);
+    if (donado > 0 && dd && dd.porcentaje != null)
+      dedDon = Math.min(Math.min(donado, dd.limite_base_liquidable_pct * (blg + bla)) * dd.porcentaje, Math.max(0, cuotaDisponible - dedAlq));
+
+    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedDon);
     const dedCd = dedEman + dedPen;
     const detCd = {};
     if (dedEman > 0) detCd.emancipacion = red2(dedEman);
     if (dedPen > 0) detCd.pensionJubilacion = red2(dedPen);
     const detAut = { minimoPersonal: red2(dedMin), minimoFamiliar: red2(dedFam), trabajo: red2(dedTrabajo) };
     if (dedAlq > 0) detAut.alquilerVivienda = red2(dedAlq);
+    if (dedDon > 0) detAut.donativos = red2(dedDon);
     return {
       modo, regimen: "foral_navarra", componentesRenta: r,
       baseImponibleGeneral: r.baseImponibleGeneral, baseImponibleAhorro: r.baseImponibleAhorro,
       reduccionesBase: { previsionSocial: redPsNv, pensionesCompensatorias: redPcNv }, baseLiquidableGeneral: blg, baseLiquidableAhorro: bla,
       minimoPersonalFamiliar: { total: red2(dedMin + dedFam) },
       cuotaIntegraEstatal: 0, cuotaIntegraAutonomica: red2(cuotaIntegra), cuotaIntegraTotal: red2(cuotaIntegra),
-      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq), detalle: detAut },
+      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq + dedDon), detalle: detAut },
       cuotaLiquidaEstatal: 0, cuotaLiquidaAutonomica: red2(cuotaLiquida), cuotaLiquidaTotal: red2(cuotaLiquida),
       deduccionRendimientosTrabajo: { total: 0, detalle: {} }, cuotaResultanteAutoliquidacion: red2(cuotaLiquida),   // DA 61.ª: solo régimen común
       retenciones: red2(r.retenciones), deduccionesCuotaDiferencial: { total: red2(dedCd), detalle: detCd },

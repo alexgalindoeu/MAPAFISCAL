@@ -3083,15 +3083,19 @@
     "territorio": "ES-NC",
     "nombre": "Comunidad Foral de Navarra",
     "regimen": "foral_navarra",
-    "publicable": false,
+    "publicable": true,
     "piezas": [
-     "deducciones_donativos"
+     "deduccion_donativos"
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
 
     ],
-    "ahorro": null
+    "ahorro": {
+     "20000": 62.5,
+     "35000": 62.5,
+     "60000": 62.5
+    }
    }
   }
  }

@@ -94,7 +94,7 @@ SITUACIONES <- list(
     pv = "deduccion_adquisicion_vivienda", nc = "deducciones_vivienda"),
   "donativo" = list(
     hogar = function(s, con) list(miembros = list(trabajador("d1", s, donativos = if (con) 250 else 0)), tipo = "ninguna"),
-    comun = "deduccion_donativos", minimo_aut = NULL, pv = NULL, nc = "deducciones_donativos")
+    comun = "deduccion_donativos", minimo_aut = NULL, pv = NULL, nc = "deduccion_donativos")
 )
 
 nombre_territorio <- function(t) cargar_parametros(t, EJERCICIO)$jurisdiccion$nombre %||% t
