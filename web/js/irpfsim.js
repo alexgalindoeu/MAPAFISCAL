@@ -382,6 +382,8 @@
       }
       if (d.requiere_discapacidad_contribuyente && !disc) return false;
       if (d.requiere_trabajo_o_actividad && !p.trabajo && !p.actividades) return false;
+      // requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, art. 11 bis.4.c)
+      if (d.requiere_actividad_o_prestacion && !p.trabajo && !p.actividades && !p.desempleado) return false;
       return true;
     };
     const esFamiliar = d =>
@@ -464,6 +466,15 @@
       if (d.requiere_familiar_discapacidad_65 &&
           !asc.concat(desc).some(p => (p.discapacidad || "no") === "65_mas")) return false;
       if (d.requiere_parto_multiple && !hogar.partoMultiple) return false;
+      // requiere_familiar_discapacidad_conviviente: descendiente o ascendiente con mínimo y discapacidad,
+      // o cónyuge fuera del ámbito con discapacidad y base imponible <= 8.000 € (Madrid, art. 11 bis.2.c y 3)
+      if (d.requiere_familiar_discapacidad_conviviente) {
+        const otros = decs.filter(p => !idsAmbito.has(p.id) && p.discapacidad && p.discapacidad !== "no" && num(p.convivenciaMeses, 12) >= 6 && (() => {
+          const r = agregarRentas([p], P, "comun");
+          return r.baseImponibleGeneral + r.baseImponibleAhorro <= P.estatal.minimo_descendientes.limite_rentas_descendiente;
+        })());
+        if (!familiaresDiscapacidadMinimo(false).length && !otros.length) return false;
+      }
       // algún familiar con el mínimo por discapacidad y el de gastos de asistencia (Andalucía, art. 18.3)
       if (d.requiere_familiar_gastos_asistencia && !familiaresDiscapacidadMinimo(true).length) return false;
       // discapacidad >= 65 % de un declarante (o de la persona del ámbito) o de un descendiente

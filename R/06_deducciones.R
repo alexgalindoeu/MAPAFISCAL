@@ -98,6 +98,9 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     descendientes/ascendientes con mínimo) con `flag` (p. ej. enfermedad_celiaca) a TRUE
 #   fija_por_familiar_discapacidad: `importe` por cada descendiente o ascendiente con
 #     discapacidad que genera el mínimo por descendientes o ascendientes (Andalucía, art. 18.1)
+#   requiere_familiar_discapacidad_conviviente: descendiente o ascendiente con mínimo y
+#     discapacidad, o cónyuge (fuera del ámbito) con discapacidad y base imponible <= 8.000 €;
+#   requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, 11 bis)
 #   requiere_familiar_gastos_asistencia: alguno de ellos genera además el mínimo por gastos de
 #     asistencia (ayuda de terceros, movilidad reducida o grado >= 65 %) (Andalucía, art. 18.3)
 #   fija_por_ascendiente: edad_ascendiente_min, ascendiente_discapacidad (false/"65_mas"),
@@ -180,6 +183,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # `requiere_trabajo_o_actividad`: la persona obtiene rendimientos del trabajo (también
     # pensiones) o de actividades económicas (Aragón, art. 110-14)
     if (isTRUE(g(d,"requiere_trabajo_o_actividad")) && is.null(p$trabajo) && is.null(p$actividades)) return(FALSE)
+    # `requiere_actividad_o_prestacion`: actividad por cuenta propia o ajena, pensión o prestación
+    # por desempleo (trabajo, que incluye las pensiones, actividades o `desempleado`) (Madrid, art. 11 bis.4.c)
+    if (isTRUE(g(d,"requiere_actividad_o_prestacion")) && is.null(p$trabajo) && is.null(p$actividades) &&
+        !isTRUE(p$desempleado)) return(FALSE)
     TRUE
   }
 
@@ -317,6 +324,17 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     if (isTRUE(g(d,"requiere_parto_multiple")) && !isTRUE(hogar$parto_multiple)) return(FALSE)
     # algún descendiente o ascendiente que genera el mínimo por discapacidad y el de gastos de
     # asistencia (Andalucía, art. 18.3 Ley 5/2021)
+    # `requiere_familiar_discapacidad_conviviente`: convive con un descendiente o ascendiente con
+    # mínimo y discapacidad >= 33 %, o con el cónyuge (el otro declarante, fuera del ámbito
+    # liquidado) con discapacidad >= 33 % y base imponible <= 8.000 € (Madrid, art. 11 bis.2.c y 3)
+    if (isTRUE(g(d, "requiere_familiar_discapacidad_conviviente"))) {
+      otros <- Filter(function(p) !((p$id %||% "") %in% ids_ambito) &&
+                        !identical(p$discapacidad %||% "no", "no") && (p$convivencia_meses %||% 12) >= 6 && {
+                          r <- agregar_rentas(list(p), P, "comun")
+                          r$base_imponible_general + r$base_imponible_ahorro <= P$estatal$minimo_descendientes$limite_rentas_descendiente
+                        }, decs)
+      if (!length(familiares_discapacidad_minimo()) && !length(otros)) return(FALSE)
+    }
     if (isTRUE(g(d, "requiere_familiar_gastos_asistencia")) &&
         !length(familiares_discapacidad_minimo(gastos_asistencia = TRUE))) return(FALSE)
     # discapacidad >= 65 % de algún declarante (o, con "contribuyente_o_descendientes", de la

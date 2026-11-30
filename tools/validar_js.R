@@ -377,6 +377,14 @@ add("md_hipoteca_jovenes", "ES-MD", "biparental", "no",
          persona("d2","conyuge",31, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), intereses_hipoteca_vivienda_habitual=2400)),
     list(list(id="d1",rol="declarante",edad=29, trabajo=list(dinerarias=40000,cotizacionesSs=2540), interesesHipotecaViviendaHabitual=2400),
          list(id="d2",rol="conyuge",edad=31, trabajo=list(dinerarias=30000,cotizacionesSs=1905), interesesHipotecaViviendaHabitual=2400)))
+# 5n0i. Madrid (2026-11-27) — empleada de hogar por convivir con un familiar con discapacidad
+# (art. 11 bis.2.c): pensionista de 68 años con su hijo de 40 años con >= 65 % y sin rentas,
+# 1.600 € de cuotas: 25 % = 400 € (tope 463,95)
+add("md_empleada_familiar_discapacidad", "ES-MD", "monoparental", "no",
+    list(persona("d1","declarante",68, trabajo=list(dinerarias=22000, pension_jubilacion=TRUE), cuotas_ss_empleada_hogar=1600),
+         persona("h1","descendiente",40, discapacidad="65_mas")),
+    list(list(id="d1",rol="declarante",edad=68, trabajo=list(dinerarias=22000, pensionJubilacion=TRUE), cuotasSsEmpleadaHogar=1600),
+         list(id="h1",rol="descendiente",edad=40, discapacidad="65_mas")))
 add("an_veterinarios_renta_alta", "ES-AN", "ninguna", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=90000, cotizaciones_ss=5715), gastos_veterinarios=600)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=90000,cotizacionesSs=5715), gastosVeterinarios=600)))

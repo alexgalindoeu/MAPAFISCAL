@@ -54,7 +54,7 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
   "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
-  "requiere_familiar_gastos_asistencia", "flag", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
+  "requiere_familiar_gastos_asistencia", "requiere_familiar_discapacidad_conviviente", "requiere_actividad_o_prestacion", "flag", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
   "base_max_progenitores_descendientes"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
@@ -193,6 +193,8 @@ function requisitos(d) {
   if (d.requiere_trabajo_o_actividad) r.push("Obtener rendimientos del trabajo (también pensiones) o de actividades económicas");
   if (d.municipio_hab_max != null) r.push(`Residir en un municipio de menos de ${miles(String(d.municipio_hab_max + 1))} habitantes`);
   if (d.requiere_zona_despoblada) r.push("Residir en uno de los municipios que la comunidad considera en riesgo de despoblación");
+  if (d.requiere_familiar_discapacidad_conviviente) r.push("Convivir con un descendiente o ascendiente que dé derecho al mínimo, o con el cónyuge, con un grado de discapacidad igual o superior al 33 % (el cónyuge, con rentas de hasta 8.000 €)");
+  if (d.requiere_actividad_o_prestacion) r.push("Que el empleador trabaje por cuenta propia o ajena o cobre una pensión o una prestación por desempleo");
   if (d.requiere_familiar_gastos_asistencia) r.push("Que algún descendiente o ascendiente con discapacidad necesite la ayuda de terceras personas y dé derecho al mínimo por gastos de asistencia");
   if (d.requiere_progenitores_trabajan) r.push("Que los progenitores obtengan rendimientos del trabajo o de actividades económicas");
   if (d.requiere_desempleo) r.push(`Que algún progenitor esté en desempleo e inscrito como demandante de empleo${d.prorratea_desempleo ? " (el importe se prorratea por los meses en esa situación)" : ""}`);

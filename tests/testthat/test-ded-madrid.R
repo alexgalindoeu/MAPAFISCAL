@@ -195,3 +195,37 @@ test_that("Madrid: intereses de la hipoteca de jóvenes menores de 30 años, 25 
   expect_equal(ded(h, "conjunta"), 600)
   expect_equal(ded(h, "individual"), 600)   # la del joven (d1); el de 31 no tiene
 })
+
+test_that("Madrid: empleada de hogar por convivir con un familiar con discapacidad (art. 11 bis.2.c)", {
+  ded <- function(h, modo = "individual") {
+    d <- liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+    d[grep("empleada_hogar|cuidado_hijos", names(d))]
+  }
+  titular <- function(...) { d <- persona("d1","declarante",50, ...); d$cuotas_ss_empleada_hogar <- 1200; d }
+  trabajo <- list(dinerarias=30000, cotizaciones_ss=1905)
+  # soltero con trabajo y su madre de 80 años con discapacidad 33-64 % a cargo: 25 % de 1.200 = 300
+  h <- nuevo_hogar("v","ES-MD", list(titular(trabajo=trabajo), persona("a1","ascendiente",80, discapacidad="33_64")))
+  expect_equal(ded(h), list(empleada_hogar_familiar_discapacidad = 300))
+  # el ascendiente sin discapacidad no basta (el supuesto b, dependencia, no está modelado)
+  expect_length(ded(nuevo_hogar("v","ES-MD", list(titular(trabajo=trabajo), persona("a1","ascendiente",80)))), 0)
+  # el ascendiente con 9.000 € de rentas no da el mínimo: no cuenta
+  expect_length(ded(nuevo_hogar("v","ES-MD", list(titular(trabajo=trabajo),
+    persona("a1","ascendiente",80, discapacidad="33_64", rentas_propias=9000)))), 0)
+  # el empleador sin actividad, pensión ni desempleo (solo intereses): no
+  expect_length(ded(nuevo_hogar("v","ES-MD", list(titular(capital_mobiliario=list(intereses=20000)),
+    persona("a1","ascendiente",80, discapacidad="33_64")))), 0)
+  # con prestación por desempleo, sí
+  expect_equal(ded(nuevo_hogar("v","ES-MD", list(titular(capital_mobiliario=list(intereses=20000), desempleado=TRUE),
+    persona("a1","ascendiente",80, discapacidad="33_64"))))[[1]], 300)
+  # cónyuge con discapacidad y sin rentas, en la declaración individual del otro: c); con
+  # familia numerosa, 40 % de 1.200 = 480
+  hc <- nuevo_hogar("v","ES-MD", list(titular(trabajo=trabajo), persona("d2","conyuge",48, discapacidad="65_mas"),
+    persona("h1","descendiente",15), persona("h2","descendiente",17), persona("h3","descendiente",19)),
+    tipo_unidad_familiar="biparental", familia_numerosa="general")
+  expect_equal(ded(hc, "individual"), list(empleada_hogar_familiar_discapacidad_fn = 480))
+  # cónyuge con discapacidad pero 20.000 € de sueldo (rentas > 8.000): no
+  hc2 <- nuevo_hogar("v","ES-MD", list(titular(trabajo=trabajo),
+    persona("d2","conyuge",48, discapacidad="33_64", trabajo=list(dinerarias=20000, cotizaciones_ss=1270))),
+    tipo_unidad_familiar="biparental")
+  expect_length(ded(hc2, "individual"), 0)
+})

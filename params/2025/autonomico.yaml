@@ -1780,8 +1780,8 @@ territorios:
         #   a) hijo menor de 3 años con mínimo por descendientes, y el contribuyente y el otro
         #      progenitor con actividad por cuenta propia o ajena (requiere_progenitores_trabajan);
         #   d) contribuyente con discapacidad >= 33 % (sin requisito de actividad).
-        # Los supuestos b) y c) (convivir con un familiar dependiente > 65 años o con
-        # discapacidad >= 33 %) están en `pendientes`. Aproximaciones: el hijo cuenta el año
+        # El supuesto c) (convivir con un familiar con discapacidad >= 33 %) va después; el b)
+        # (familiar dependiente > 65 años) está en `pendientes`. Aproximaciones: el hijo cuenta el año
         # entero si tiene <= 2 años a 31-12 (la ley prorratea por meses) y no se comprueban
         # las 40 horas mensuales. Límite de renta del art. 18.2 como en el art. 13 bis.
         - id: cuidado_hijos_menores_3_empleada_hogar
@@ -1834,6 +1834,38 @@ territorios:
           grupo: empleada_hogar_md
           requiere_familia_numerosa: true
           requiere_discapacidad_contribuyente: true
+          base_max_por_miembro_uf: 30930
+          suma_bases: imponibles       # art. 18.2: base imponible de la UF (0435 + 0460)
+        # Supuesto c) (art. 11 bis.2.c y 3): convivir con un descendiente o ascendiente por el que
+        # se tenga el mínimo, o con el cónyuge, con discapacidad >= 33 % (cónyuge: convivencia > 183
+        # días y rentas <= 8.000 €), y el empleador con actividad, pensión o prestación por desempleo
+        # (art. 11 bis.4.c). Aproximaciones: no se modelan los colaterales de segundo grado
+        # (hermanos); las rentas del cónyuge son su base imponible.
+        - id: empleada_hogar_familiar_discapacidad
+          norma: "Arts. 11 bis.2.c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid"
+          estado: confirmado
+          fuente: "Arts. 11 bis y 18.2 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-hijos-menores-mayores-discapacitados.html)"
+          tipo: porcentaje_campo
+          campo: cuotas_ss_empleada_hogar
+          porcentaje: 0.25
+          limite: 463.95
+          grupo: empleada_hogar_md
+          requiere_familiar_discapacidad_conviviente: true
+          requiere_actividad_o_prestacion: true
+          base_max_por_miembro_uf: 30930
+          suma_bases: imponibles       # art. 18.2: base imponible de la UF (0435 + 0460)
+        - id: empleada_hogar_familiar_discapacidad_fn
+          norma: "Arts. 11 bis.1 (familia numerosa), 11 bis.2.c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid"
+          estado: confirmado
+          fuente: "Arts. 11 bis y 18.2 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-hijos-menores-mayores-discapacitados.html)"
+          tipo: porcentaje_campo
+          campo: cuotas_ss_empleada_hogar
+          porcentaje: 0.40
+          limite: 618.60
+          grupo: empleada_hogar_md
+          requiere_familia_numerosa: true
+          requiere_familiar_discapacidad_conviviente: true
+          requiere_actividad_o_prestacion: true
           base_max_por_miembro_uf: 30930
           suma_bases: imponibles       # art. 18.2: base imponible de la UF (0435 + 0460)
         # Art. 11: por hijo con mínimo por descendientes, 15 % de escolaridad e idiomas y 5 %
@@ -1892,7 +1924,7 @@ territorios:
           gasto_solo_de_quien_cumple: true
       pendientes:
         - acogimiento_no_remunerado_mayores_65     # 1.546,50 € — requiere flag de acogimiento
-        - empleada_hogar_familiar_dependiente_o_discapacidad  # art. 11 bis.2.b) y c): falta un campo de grado de dependencia y de familiar con discapacidad >= 33 %
+        - empleada_hogar_familiar_dependiente_mayor_65  # art. 11 bis.2.b): falta un campo de grado de dependencia
         - acogimiento_familiar_menores
         - intereses_prestamos_estudios_grado_master_doctorado
         - adquisicion_vivienda_por_nacimiento

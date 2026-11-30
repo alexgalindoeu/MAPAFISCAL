@@ -586,7 +586,7 @@ autonómicas / Comunidad de Madrid*.
 | Familia numerosa general (13 bis) | **50 % de la cuota íntegra autonómica**, tope **6.186 € / 12.372 €** (ind./conj.). **Solo si el título se obtiene con efectos desde el 1-1-2023**, en ese ejercicio y en los dos siguientes (`familia_numerosa_reciente`; si no se informa, no se aplica). UF ≤ 30.930 € × nº de miembros (art. 18.2) |
 | Familia numerosa especial (13 bis) | **100 % de la cuota íntegra autonómica**, tope **12.372 € / 24.744 €**; mismos requisitos |
 | Cuidado de ascendientes (7 bis) | **515,50 €** por ascendiente > 65 años o con discapacidad ≥ 33 % con derecho a mínimo por ascendientes; prorrateo |
-| Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. Pendientes b) y c) (familiar dependiente o con discapacidad) |
+| Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **c)** convivir con un descendiente o ascendiente con mínimo o con el cónyuge, con discapacidad ≥ 33 %, y el empleador con actividad, pensión o desempleo; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. Pendiente b) (familiar dependiente > 65 años) |
 | Familias con dos o más descendientes e ingresos reducidos (14) | **10 %** de la cuota íntegra autonómica menos el resto de deducciones autonómicas y la parte autonómica de las estatales; 2 o más descendientes con mínimo; bases imponibles de progenitores (individual o conjunta) y descendientes ≤ **24.744 €** |
 | Intereses de la hipoteca de jóvenes (12) | **25 %** de los intereses del préstamo hipotecario de la vivienda habitual, límite **1.031 €** (también en conjunta); menores de 30 años; solo la parte de quien cumple la edad; sin límite de base |
 | Gastos educativos (11) | Por hijo: **15 %** de escolaridad e idiomas y **5 %** de vestuario escolar, con **un único límite por hijo**: 412,40 €; **927,90 €** si hay gasto de escolaridad; **1.031 €** en el primer ciclo de infantil (0-2 años, solo escolaridad). Prorrateo; UF ≤ 30.930 € × miembros. Tipo `porcentaje_campos_hijo` |
@@ -739,6 +739,32 @@ deducir los intereses hasta el mes anterior.
 | 30 años a 31-12 | — | **0 €** |
 | 29 años, 120.000 € de sueldo, 3.000 € | sin límite de renta | **750 €** |
 | Pareja de 29 y 31 años, 2.400 € cada uno (`md_hipoteca_jovenes`), conjunta o individual | solo la parte del de 29: 25 % · 2.400 | **600 €** |
+
+### Empleada de hogar por convivir con un familiar con discapacidad (art. 11 bis.2.c, 2026-11-27)
+
+Art. 11 bis DL 1/2010 (redacción de la Ley 13/2023) y Manual Práctico Renta 2025, Parte 2: la
+deducción de la empleada de hogar (25 %, límite 463,95 €; 40 % y 618,60 € con familia numerosa)
+también procede cuando «el contribuyente conviva con un ascendiente, descendiente, colateral por
+consanguinidad de segundo grado, o cónyuge que tenga reconocido un grado de discapacidad igual o
+superior al 33 por ciento» (letra c). Solo cuentan los ascendientes y descendientes con mínimo y
+el cónyuge que convive más de 183 días con rentas ≤ 8.000 € (apdo. 3), y el empleador tiene que
+trabajar o cobrar una pensión o una prestación por desempleo (apdo. 4.c). Límite de la UF del
+art. 18.2. Claves nuevas (R y JS): `requiere_familiar_discapacidad_conviviente` y
+`requiere_actividad_o_prestacion`. Variantes nuevas del `grupo: empleada_hogar_md`. Sin modelar:
+los colaterales (hermanos) y la letra b) (familiar dependiente mayor de 65 años, falta el grado
+de dependencia). Cuotas de 1.200 € (tests):
+
+| Hogar | Deducción |
+|---|---|
+| Soltero con trabajo, madre de 80 años con 33-64 % a cargo | 25 % · 1.200 = **300 €** |
+| La madre sin discapacidad, o con 9.000 € de rentas | **0 €** |
+| El titular solo con intereses (sin trabajo, pensión ni desempleo) | **0 €** |
+| Lo mismo, en desempleo | **300 €** |
+| Individual, cónyuge con ≥ 65 % y sin rentas, familia numerosa general | 40 % · 1.200 = **480 €** |
+| Cónyuge con 33-64 % y 20.000 € de sueldo | **0 €** |
+
+`md_empleada_familiar_discapacidad` (validador): pensionista de 68 años (pensión de 22.000 €) que
+vive con su hijo de 40 años con discapacidad ≥ 65 % sin rentas, 1.600 € de cuotas: 25 % = 400 €.
 
 ---
 
