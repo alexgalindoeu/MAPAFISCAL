@@ -91,7 +91,7 @@ SITUACIONES <- list(
     hogar_pv = function(s, con) list(miembros = list(trabajador("d1", s, edad = 45,
       adquisicion_vivienda_pagos = if (con) 9000 else 0)), tipo = "ninguna"),
     comun = "deduccion_vivienda_transitoria", minimo_aut = NULL,
-    pv = "deduccion_adquisicion_vivienda", nc = "deducciones_vivienda"),
+    pv = "deduccion_adquisicion_vivienda", nc = "deduccion_vivienda_transitoria"),
   "donativo" = list(
     hogar = function(s, con) list(miembros = list(trabajador("d1", s, donativos = if (con) 250 else 0)), tipo = "ninguna"),
     comun = "deduccion_donativos", minimo_aut = NULL, pv = NULL, nc = "deduccion_donativos")

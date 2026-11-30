@@ -1478,6 +1478,38 @@ liquidables de todos los miembros). Manual, págs. 43 y 245 a 251.
   demás deducciones que comparten el límite del 25 % (cuotas sindicales, partidos políticos,
   renovables y vehículos eléctricos).
 
+### Vivienda habitual adquirida antes de 2013 (régimen transitorio)
+
+Test `tests/testthat/test-navarra-vivienda.R`; casos `nc_vivienda*` del validador. La deducción
+por inversión en vivienda habitual se suprimió en 2018, pero la DT 15.ª del TR (redacción de la
+LF 23/2015) la mantiene para las viviendas adquiridas o rehabilitadas antes del 1-1-2013 (y las
+obras o pagos iniciados antes), con las condiciones vigentes a 31-12-2012 y sin límite de rentas.
+Texto consolidado del BOE: DT 15.ª y art. 62.1 en su versión a 31-12-2012. Manual, págs. 43 y
+235 a 245. El motor usa el mismo dato que en régimen común (`vivienda_transitoria_pagos`:
+amortización, intereses y gastos del préstamo pagados en el año).
+
+- **15 %** de lo pagado (art. 62.1.a); **18 %** si la unidad familiar tiene dos o más hijos (los
+  menores de edad); **30 %** para la vivienda habitual de una familia numerosa a 31 de diciembre
+  (art. 62.1.g) o de una familia monoparental acreditada de la LF 5/2019 (manual). El porcentaje
+  es el mismo en individual que en conjunta.
+- Base máxima: **7.000 €** al año en individual y **15.000 €** en conjunta (DT 15.ª.2).
+- Soltero con 30.000 € y 9.000 € pagados: 15 % × 7.000 = **1.050 €**; cuota líquida
+  4.595,23 − 1.050 = 3.545,23 €. Con 4.000 € pagados: 600 €.
+- Pareja con dos hijos de 8 y 4 años: 18 % × 7.000 = **1.260 €** en la individual del que paga y
+  18 % × 9.000 = 1.620 € en conjunta. Si el segundo hijo tiene 20 años, 15 %.
+- Monoparental con título (un hijo): 30 % × 7.000 = 2.100 €.
+- **Ejemplo de don Alfredo** (manual, pág. 43): viudo con dos hijos menores, préstamo de 2010
+  con 12.500 € de amortización y 7.500 € de intereses en 2025. «En declaración separada de don
+  Alfredo 30% de 7.000€ = 2.100€ [...] En declaración conjunta 30% (por familia numerosa) de
+  15.000€ = 4.500€». El motor (con 60.000 € de sueldo para que haya cuota) da 2.100 € y
+  **4.500 €**.
+- Con poca cuota la deducción se queda en lo que queda de cuota (no es reembolsable).
+- No modelado: el límite de 120.000 € (240.000 € en conjunta) de bases de toda la vida, la
+  minoración por viviendas anteriores o por reinversión, la comprobación patrimonial (art. 65),
+  los porcentajes incrementados de las rehabilitaciones de 2009 a 2011 (DA 28.ª) y los regímenes
+  de las DT 17.ª y 24.ª (compras de 2013 a 2017, con límite de «suma de bases» de 24.000 a
+  30.000 €, o de 48.000 a 60.000 € en conjunta).
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

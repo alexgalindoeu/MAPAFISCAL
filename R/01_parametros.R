@@ -139,8 +139,9 @@ cargar_parametros <- function(territorio, ejercicio = 2025) {
     p$jurisdiccion <- nv
     # Familia numerosa: no hay deducción propia en 2025 (bloque `no_aplica`). Conjunta: tarifa
     # por sujeto pasivo y reglas de los arts. 73 y 75 (bloque `tributacion_conjunta`).
-    # Donativos: régimen general del DFL 2/2023 (25 %), sin el mecenazgo declarado.
-    registrar_aviso("[ES-NC] módulo Navarra: adquisición de vivienda (régimen transitorio) PENDIENTE; sin mecenazgo social, cultural, deportivo ni medioambiental; en conjunta no se compensan entre miembros los saldos negativos de incrementos de patrimonio ni de capital mobiliario.")
+    # Donativos: régimen general del DFL 2/2023 (25 %), sin el mecenazgo declarado. Vivienda:
+    # régimen transitorio de la DT 15.ª (compras anteriores a 2013).
+    registrar_aviso("[ES-NC] módulo Navarra: vivienda solo con el régimen transitorio de compras anteriores a 2013 (sin las DT 17.ª y 24.ª ni el límite de 120.000 € de bases); sin mecenazgo social, cultural, deportivo ni medioambiental; en conjunta no se compensan entre miembros los saldos negativos de incrementos de patrimonio ni de capital mobiliario.")
   }
 
   class(p) <- "irpfsim_parametros"

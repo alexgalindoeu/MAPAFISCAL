@@ -339,13 +339,28 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
 
   # Donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 % de lo donado; la base no pasa del 25 % de
   # la base liquidable del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
+  # Vivienda habitual adquirida antes de 2013 (DT 15.ª y art. 62.1.a y g a 31-12-2012): 15 %,
+  # 18 % con dos o más hijos en la unidad familiar, 30 % para familias numerosas o monoparentales
+  # acreditadas; base hasta 7.000 € (15.000 € en conjunta). Pagos del ámbito.
+  dv <- J$deduccion_vivienda_transitoria; ded_viv <- 0
+  viv <- sum(vapply(personas, function(p) p$vivienda_transitoria_pagos %||% 0, numeric(1)))
+  if (viv > 0 && !is.null(dv$porcentaje_general)) {
+    # hijos de la unidad familiar (art. 71): los menores de edad
+    hijos_uf <- length(Filter(function(d) (d$edad %||% 99) < 18, descendientes(hogar)))
+    pct <- if (!identical(hogar$familia_numerosa %||% "no", "no") || !identical(hogar$titulo_monoparental %||% "no", "no"))
+             dv$porcentaje_familia_numerosa
+           else if (hijos_uf >= dv$hijos_minimos) dv$porcentaje_dos_hijos else dv$porcentaje_general
+    base_max <- if (modo == "conjunta") dv$base_maxima_conjunta else dv$base_maxima_individual
+    ded_viv <- min(min(viv, base_max) * pct, max(0, cuota_disponible - ded_alq))
+  }
+
   dd <- J$deduccion_donativos; ded_don <- 0
   donado <- sum(vapply(personas, function(p) p$donativos %||% 0, numeric(1)))
   if (donado > 0 && !is.null(dd$porcentaje))
     ded_don <- min(min(donado, dd$limite_base_liquidable_pct * (blg + bla)) * dd$porcentaje,
-                   max(0, cuota_disponible - ded_alq))
+                   max(0, cuota_disponible - ded_alq - ded_viv))
 
-  cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_don)
+  cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_don)
   ded_cd <- ded_eman + ded_pen
   cuota_diferencial <- cuota_liquida - rentas$retenciones - ded_cd
   tme <- if (bit > 0) cuota_liquida / bit else 0
@@ -354,6 +369,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   if (ded_pen > 0) det_cd$pension_jubilacion <- red2(ded_pen)
   det_aut <- list(minimo_personal = red2(ded_min), minimo_familiar = red2(ded_fam), trabajo = red2(ded_trabajo))
   if (ded_alq > 0) det_aut$alquiler_vivienda <- red2(ded_alq)
+  if (ded_viv > 0) det_aut$vivienda_transitoria <- red2(ded_viv)
   if (ded_don > 0) det_aut$donativos <- red2(ded_don)
 
   list(
@@ -369,7 +385,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     cuota_integra_estatal = 0,
     cuota_integra_autonomica = red2(cuota_integra),
     cuota_integra_total = red2(cuota_integra),
-    deducciones_autonomicas = list(total = red2(ded_min + ded_fam + ded_trabajo + ded_alq + ded_don),
+    deducciones_autonomicas = list(total = red2(ded_min + ded_fam + ded_trabajo + ded_alq + ded_viv + ded_don),
       detalle = det_aut),
     deducciones_estatales = list(total_estatal = 0, total_autonomico = 0, detalle = list()),
     cuota_liquida_estatal = 0,

@@ -326,6 +326,10 @@ const FORAL = {
     `${eur(b.incremento_rentas_bajas)} más si las rentas del contribuyente no superan ${eur(b.umbral_rentas_bajas)}.`,
     `${eur(b.incremento_65)} más desde los 65 años, o ${eur(b.incremento_75)} desde los 75 (no se suman).`,
     `${eur(b.incremento_discapacidad_33_64)} más con un grado de discapacidad de entre el 33 % y el 64 %, o ${eur(b.incremento_discapacidad_65_mas)} con un grado igual o superior al 65 %.`]],
+  deduccion_vivienda_transitoria: b => ["Por inversión en vivienda habitual (compras anteriores a 2013)", [
+    `${pctTipo(b.porcentaje_general)} de lo pagado en el año por la vivienda habitual (amortización, intereses y gastos del préstamo), con una base máxima de ${eur(b.base_maxima_individual)} al año en declaración individual y ${eur(b.base_maxima_conjunta)} en conjunta.`,
+    `${pctTipo(b.porcentaje_dos_hijos)} si la unidad familiar tiene ${b.hijos_minimos} o más hijos, y ${pctTipo(b.porcentaje_familia_numerosa)} para las familias numerosas y las monoparentales acreditadas, declaren en individual o en conjunta.`,
+    "Es un régimen transitorio: solo para viviendas compradas o rehabilitadas antes de 2013 (o con obras o pagos iniciados antes), en las condiciones vigentes a 31 de diciembre de 2012 y sin límite de rentas. Las compras de 2013 a 2017 tienen sus propios regímenes, con límite de rentas."]],
   deduccion_donativos_navarra: b => ["Por donaciones", [
     `${pctTipo(b.porcentaje)} de lo donado a fundaciones, asociaciones de utilidad pública, ONG de desarrollo y demás entidades del régimen especial de mecenazgo (o de uno equivalente en otra administración).`,
     `La base de la deducción no puede pasar del ${pctTipo(b.limite_base_liquidable_pct)} de la base liquidable del contribuyente; en declaración conjunta, de la suma de las de toda la unidad familiar.`,

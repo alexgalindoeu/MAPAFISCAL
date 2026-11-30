@@ -780,6 +780,25 @@ add("nc_donativos_conjunta", "ES-NC", "biparental", "no",
          persona("d2","conyuge",40, trabajo=list(dinerarias=4000, cotizaciones_ss=0), donativos=5000)),
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
          list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=4000,cotizacionesSs=0), donativos=5000)))
+# 15d. Navarra: vivienda habitual adquirida antes de 2013 (DT 15.ª): 15 / 18 / 30 %, base 7.000 / 15.000 €
+add("nc_vivienda", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), vivienda_transitoria_pagos=9000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), viviendaTransitoriaPagos=9000)))
+add("nc_vivienda_dos_hijos", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), vivienda_transitoria_pagos=9000),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("h1","descendiente",8), persona("h2","descendiente",4)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), viviendaTransitoriaPagos=9000),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="h1",rol="descendiente",edad=8), list(id="h2",rol="descendiente",edad=4)))
+add("nc_vivienda_alfredo_manual", "ES-NC", "monoparental", "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=60000, cotizaciones_ss=3810), vivienda_transitoria_pagos=20000),
+         persona("h1","descendiente",12), persona("h2","descendiente",9)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=60000,cotizacionesSs=3810), viviendaTransitoriaPagos=20000),
+         list(id="h1",rol="descendiente",edad=12), list(id="h2",rol="descendiente",edad=9)))
+add("nc_vivienda_monoparental", "ES-NC", "monoparental", "no", titulo_mono = "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), vivienda_transitoria_pagos=9000), persona("h1","descendiente",6)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), viviendaTransitoriaPagos=9000), list(id="h1",rol="descendiente",edad=6)))
 add("nc_monoparental_conjunta", "ES-NC", "monoparental", "no",
     list(persona("d1","declarante",42, trabajo=list(dinerarias=34000, cotizaciones_ss=2159)), persona("h1","descendiente",9), persona("h2","descendiente",12)),
     list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=34000,cotizacionesSs=2159)), list(id="h1",rol="descendiente",edad=9), list(id="h2",rol="descendiente",edad=12)))

@@ -63,7 +63,9 @@ export const SITUACIONES = {
     nombre: "Hipoteca anterior a 2013", corto: "hipoteca previa a 2013", que: "pagar una hipoteca firmada antes de 2013",
     hogar: (s, d) => `Una persona de 45 años con ${s} que paga ${euros(d.importes.hipoteca)} al año (capital e intereses) por la hipoteca de una vivienda habitual comprada antes de 2013, frente a la misma persona sin hipoteca.`,
     comun: n => `la deducción estatal transitoria por inversión en vivienda habitual (${n.deduccion_vivienda_transitoria})`,
-    foral: "la deducción foral por adquisición de vivienda habitual, que en el País Vasco no depende de la fecha de compra"
+    foral: t => t.regimen === "foral_navarra"
+      ? "la deducción foral transitoria por inversión en vivienda habitual de las compras anteriores a 2013 (disposición transitoria 15.ª del texto refundido del IRPF de Navarra): el 15 % de lo pagado, con una base máxima de 7.000 € al año"
+      : "la deducción foral por adquisición de vivienda habitual, que en el País Vasco no depende de la fecha de compra"
   },
   "donativo": {
     nombre: "Hacer un donativo", corto: "donativo", que: "hacer un donativo",
@@ -97,7 +99,7 @@ const de = x => x.startsWith("el ") ? "del " + x.slice(3) : "de " + x;
 function explicacion(sit, t, d) {
   const S = SITUACIONES[sit];
   const auto = t.deducciones_autonomicas.map(x => `«${x.titulo}»`);
-  if (t.regimen !== "comun") return `En ${t.nombre} la cifra sale ${de(S.foral)}.`;
+  if (t.regimen !== "comun") return `En ${t.nombre} la cifra sale ${de(typeof S.foral === "function" ? S.foral(t) : S.foral)}.`;
   const piezas = [];
   if (t.piezas.length) piezas.push(S.comun(d.normas) + (t.minimo_autonomico_propio ? `, con los importes propios que fija ${t.nombre} para su tramo autonómico` : ""));
   if (auto.length) piezas.push(`la deducción autonómica ${auto.join(" y ")}`);

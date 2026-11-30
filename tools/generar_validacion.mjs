@@ -162,6 +162,14 @@ const EJEMPLOS = [
     cifras: [
       ["Deducción por alquiler de vivienda en conjunta (15 % de 6.000 €)", 900, l => l.deduccionesAutonomicas.detalle.alquilerVivienda]
     ]
+  },
+  {
+    caso: "nc_vivienda_alfredo_manual", fuente: "Hacienda Foral de Navarra", modo: "conjunta",
+    titulo: "Ejemplo de la deducción por vivienda en declaración conjunta del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: don Alfredo, viudo con dos hijos menores, préstamo de 2010 (12.500 € de amortización y 7.500 € de intereses)",
+    anclas: ["**Ejemplo de don Alfredo** (manual, pág. 43)", "**4.500 €**"],
+    cifras: [
+      ["Deducción por vivienda en conjunta (30 % de 15.000 €)", 4500, l => l.deduccionesAutonomicas.detalle.viviendaTransitoria]
+    ]
   }
 ];
 function comprobarEjemplos(CASOS, PS, docs) {

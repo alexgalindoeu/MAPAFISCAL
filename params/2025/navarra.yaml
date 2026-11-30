@@ -140,10 +140,33 @@ tributacion_conjunta:
   fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): art. 73 en la versión en vigor desde el 31-12-2022 y art. 75 en la versión en vigor desde el 30-12-2023, sin cambios posteriores; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Tributación conjunta», págs. 40 a 44 («Cuota íntegra: se calculará para cada uno de los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de las cuotas individuales»)"
   estado: confirmado
 
-deducciones_vivienda:
-  norma: "Art. 62.1 TR IRPF Navarra (adquisición: régimen transitorio)"
-  estado: pendiente
-  adquisicion: {}
+# Deducción por inversión en vivienda habitual: suprimida desde 2018, con regímenes transitorios.
+# El motor aplica la DT 15.ª (vivienda adquirida o rehabilitada antes del 1-1-2013, obras
+# iniciadas o cantidades pagadas antes de esa fecha), con las condiciones vigentes a 31-12-2012
+# y sin límite de rentas: el campo `vivienda_transitoria_pagos` del hogar (amortización,
+# intereses y gastos del préstamo pagados en el año) es el mismo que usa el régimen común para
+# las compras anteriores a 2013.
+#   - 15 % de lo pagado (art. 62.1.a); 18 % si la unidad familiar tiene dos o más hijos; 30 % en
+#     la vivienda habitual de una familia numerosa a 31 de diciembre (art. 62.1.g) o de una
+#     familia monoparental de la LF 5/2019 (manual). El porcentaje no depende de declarar en
+#     individual o en conjunta.
+#   - Base máxima: 7.000 € al año en individual y 15.000 € en conjunta (DT 15.ª.2).
+# No modelado: el límite de 120.000 € (240.000 € en conjunta) de bases de toda la vida, la
+# minoración por viviendas anteriores o por reinversión, la comprobación patrimonial (art. 65),
+# los porcentajes incrementados de las rehabilitaciones de 2009 a 2011 (DA 28.ª) y los regímenes
+# de las DT 17.ª y 24.ª (compras de 2013 a 2017, con límite de «suma de bases»).
+deduccion_vivienda_transitoria:
+  norma: "DT 15.ª DFL 4/2008 (TR IRPF Navarra), redacción de la LF 23/2015 (efectos 1-1-2016), y art. 62.1.a) y g) en su redacción vigente a 31-12-2012"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): DT 15.ª («La base máxima de la deducción será de 7.000 euros anuales en tributación individual y de 15.000 euros anuales en el supuesto de tributación conjunta») y art. 62.1.a) y g) en la versión consolidada a 31-12-2012 (15 %; 18 % con dos o más hijos en la unidad familiar; 30 % para familias numerosas); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vivienda habitual», págs. 235 a 245 (familias monoparentales de la LF 5/2019 como las numerosas), y ejemplo de don Alfredo, pág. 43 (2.100 € en individual y 4.500 € en conjunta)"
+  estado: confirmado
+  porcentaje_general: 0.15
+  porcentaje_dos_hijos: 0.18
+  hijos_minimos: 2
+  porcentaje_familia_numerosa: 0.30      # también familias monoparentales acreditadas (LF 5/2019)
+  base_maxima_individual: 7000
+  base_maxima_conjunta: 15000
+  limite_bases_total_individual: 120000  # no se aplica: el motor no lleva el histórico de bases
+  limite_bases_total_conjunta: 240000
 
 # Deducción por alquiler de vivienda habitual (cuota). Texto literal de la LF 22/2023:
 # "El 15 por 100, con el máximo de 1.500 euros anuales [...] siempre que: – el sujeto
