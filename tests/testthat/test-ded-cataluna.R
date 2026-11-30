@@ -99,3 +99,21 @@ test_that("Cataluña: alquiler (art. 612-3), límite de 1.000 € en conjunta si
   d <- liquidar(h, modo = "conjunta")$deducciones_autonomicas$detalle
   expect_equal(d$arrendamiento_vivienda_habitual, 1000)
 })
+
+test_that("Cataluña: viudedad (art. 612-2), 150 € o 300 € con descendientes, el año y los dos siguientes", {
+  # Ver docs/03, «Cataluña: viudedad (art. 612-2)».
+  viu <- function(anio, hijos = list(), uf = "ninguna") {
+    h <- nuevo_hogar("v","ES-CT", c(list(persona("d1","declarante",60,
+      trabajo=list(dinerarias=30000, cotizaciones_ss=1905), anio_viudedad=anio)), hijos), tipo_unidad_familiar = uf)
+    d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+    sum(unlist(d[grep("^viudedad", names(d))]))
+  }
+  expect_equal(viu(2025), 150)
+  expect_equal(viu(2023), 150)                              # dos ejercicios después
+  expect_equal(viu(2022), 0)                                # fuera de plazo
+  expect_equal(viu(2026), 0)
+  expect_equal(viu(NULL), 0)
+  expect_equal(viu(2024, list(persona("h1","descendiente",12)), "monoparental"), 300)
+  # un descendiente con más de 8.000 € de rentas no da derecho al mínimo: 150
+  expect_equal(viu(2024, list(persona("h1","descendiente",22, rentas_propias=9000)), "monoparental"), 150)
+})

@@ -54,7 +54,7 @@ const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categ
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
-  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente", "requiere_parto_multiple", "hijo_discapacidad_grado", "importe_si_varios"]);
+  "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion", "limite_por_contribuyente", "requiere_parto_multiple", "hijo_discapacidad_grado", "importe_si_varios", "requiere_viudedad_anios", "descendientes_con_minimo"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -184,12 +184,14 @@ function requisitos(d) {
   if (d.edad_min != null) r.push(`Que el contribuyente tenga ${d.edad_min} años o más`);
   if (d.descendientes_min != null || d.descendientes_max != null) {
     const a = d.descendientes_min, b = d.descendientes_max;
-    const que = d.descendientes_edad_max_cuenta != null ? edadHijos(d.descendientes_edad_max_cuenta) : "";
+    const que = (d.descendientes_edad_max_cuenta != null ? edadHijos(d.descendientes_edad_max_cuenta) : "") +
+      (d.descendientes_con_minimo ? " con derecho al mínimo por descendientes" : "");
     if (a != null && a === b) r.push(`Tener ${hijos(a)}${que}`);
     else if (a != null && b != null) r.push(`Tener entre ${a} y ${b} hijos${que}`);
     else if (a != null) r.push(`Tener al menos ${hijos(a)}${que}`);
     else r.push(`Tener ${b} hijos${que} como máximo`);
   }
+  if (d.requiere_viudedad_anios != null) r.push(`Haber quedado viudo o viuda en el año de la declaración o en los ${d.requiere_viudedad_anios - 1} anteriores`);
   if (d.descendiente_edad_max != null) r.push(`Tener algún hijo${edadHijos(d.descendiente_edad_max)}`);
   if (d.requiere_trabajo_o_actividad) r.push("Obtener rendimientos del trabajo (también pensiones) o de actividades económicas");
   if (d.municipio_hab_max != null) r.push(`Residir en un municipio de menos de ${miles(String(d.municipio_hab_max + 1))} habitantes`);

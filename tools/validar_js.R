@@ -103,6 +103,15 @@ add("vc_nacimiento_discapacidad", "ES-VC", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
          list(id="h1",rol="descendiente",edad=0,discapacidad="65_mas",nacidoEnEjercicio=TRUE),
          list(id="h2",rol="descendiente",edad=0,discapacidad="65_mas",nacidoEnEjercicio=TRUE)))
+# Cataluña, art. 612-2: viudedad (150 €, 300 € con descendientes con mínimo; el año y los dos siguientes)
+add("ct_viudedad", "ES-CT", "ninguna", "no",
+    list(persona("d1","declarante",60, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), anio_viudedad=2023)),
+    list(list(id="d1",rol="declarante",edad=60, trabajo=list(dinerarias=30000,cotizacionesSs=1905), anioViudedad=2023)))
+add("ct_viudedad_hijo", "ES-CT", "monoparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), anio_viudedad=2025),
+         persona("h1","descendiente",12)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), anioViudedad=2025),
+         list(id="h1",rol="descendiente",edad=12)))
 add("vc_salud_fn_taper", "ES-VC", "monoparental", "general",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=63000, cotizaciones_ss=4000.5), gastos_salud_cronicas_raras=300),
          persona("h1","descendiente",10), persona("h2","descendiente",8), persona("h3","descendiente",5)),

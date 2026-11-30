@@ -170,6 +170,14 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # `requiere_trabajo_o_actividad`: la persona obtiene rendimientos del trabajo (también
     # pensiones) o de actividades económicas (Aragón, art. 110-14)
     if (isTRUE(g(d,"requiere_trabajo_o_actividad")) && is.null(p$trabajo) && is.null(p$actividades)) return(FALSE)
+    # `requiere_viudedad_anios: N`: la persona quedó viuda en el ejercicio o en los N − 1
+    # anteriores (`anio_viudedad`; Cataluña, art. 612-2: el año y los dos siguientes)
+    rva <- g(d, "requiere_viudedad_anios")
+    if (!is.null(rva)) {
+      av <- suppressWarnings(as.integer(p$anio_viudedad %||% NA))
+      dif <- as.integer(hogar$ejercicio %||% P$meta$ejercicio) - av
+      if (is.na(dif) || dif < 0 || dif >= rva) return(FALSE)
+    }
     TRUE
   }
 
@@ -212,7 +220,15 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # `descendientes_edad_max_cuenta: E`: descendientes_min/max solo cuentan a los de edad <= E
     # (Galicia: «dos o más hijos menores de edad», «dos o más hijos de 3 o menos años»)
     emc <- g(d, "descendientes_edad_max_cuenta")
-    nd <- if (is.null(emc)) length(desc) else sum(vapply(desc, function(h) (h$edad %||% 99) <= emc, logical(1)))
+    # `descendientes_con_minimo`: solo cuentan los que dan derecho al mínimo por descendientes
+    # (rentas y edad, como en R/04_minimos.R; Cataluña, art. 612-2.2)
+    desc_n <- desc
+    if (isTRUE(g(d, "descendientes_con_minimo"))) {
+      md <- P$estatal$minimo_descendientes
+      desc_n <- Filter(function(h) (h$rentas_propias %||% 0) <= md$limite_rentas_descendiente &&
+                         ((h$edad %||% 99) < md$edad_maxima || (h$discapacidad %||% "no") != "no"), desc)
+    }
+    nd <- if (is.null(emc)) length(desc_n) else sum(vapply(desc_n, function(h) (h$edad %||% 99) <= emc, logical(1)))
     # `descendientes_sin_deduccion: <id>`: no cuentan los descendientes que dan derecho a
     # la deducción <id> de la misma lista, si esta pasa sus puertas (C. Valenciana, art.
     # 4.Uno.aa: los incrementos por despoblamiento son incompatibles con los de nacimiento)

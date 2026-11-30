@@ -161,3 +161,18 @@ test("plantillas: el formulario pide cada dato según el régimen", () => {
   assert.match(html("foral_pais_vasco"), /data-k="personas\.d1\.compra"/);
   assert.match(html("comun"), /id="f-salario"/, "el declarante conserva los ids de antes");
 });
+
+test("viudedad reciente (Cataluña, art. 612-2): el formulario la pide solo donde hay deducción y llega al motor", () => {
+  const T = P.territorios;
+  const e = F.estadoInicial();
+  const html = t => F.plantillas.htmlDatosPersonales(e, "d1", { ejercicio: 2025, terr: T[t] });
+  assert.match(html("ES-CT"), /data-k="personas\.d1\.anioViudedad"/);
+  assert.match(html("ES-CT"), /Sí, en 2023/);
+  assert.doesNotMatch(html("ES-MD"), /anioViudedad/);
+  e.territorio = "ES-CT"; e.personas.d1.anioViudedad = "2024";
+  const h = F.hogarDesdeEstado(e, ctx);
+  assert.equal(h.miembros.find(m => m.id === "d1").anioViudedad, 2024);
+  assert.equal(F.estadoDesdeHogar(h).personas.d1.anioViudedad, "2024");
+  e.personas.d1.anioViudedad = "no";
+  assert.equal(F.hogarDesdeEstado(e, ctx).miembros.find(m => m.id === "d1").anioViudedad, undefined);
+});

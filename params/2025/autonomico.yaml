@@ -1143,10 +1143,10 @@ territorios:
         - { hasta: .inf,   tipo: 0.255 }
     deducciones_autonomicas:
       # Catálogo del libro sexto del Código Tributario de Catalunya (DL 1/2024), arts. 612-x.
-      # 7 de 13 deducciones implementadas; 6 pendientes por requerir campos de entrada
-      # no modelados (año de viudedad, condición de víctima de violencia, más de un pagador,
-      # préstamo AGAUR de máster/doctorado) o por estar ya cubiertas vía la deducción
-      # estatal transitoria por vivienda (tramo autonómico general del 7,5 %).
+      # 8 de 13 deducciones implementadas; el resto, pendientes por requerir campos de entrada
+      # no modelados (condición de víctima de violencia, más de un pagador, préstamo AGAUR de
+      # máster/doctorado) o por estar ya cubiertas vía la deducción estatal transitoria por
+      # vivienda (tramo autonómico general del 7,5 %).
       estado: cargado
       fuente: "DL 1/2024 (libro sexto del Código Tributario de Catalunya); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Cataluña"
       lista:
@@ -1175,6 +1175,30 @@ territorios:
           requiere_monoparental: true
           prorratea_progenitores: false
           grupo: nacimiento_ct
+        # Viudedad (art. 612-2): 150 € el año en que se queda viudo y los dos siguientes (en 2025,
+        # viudedades de 2023, 2024 y 2025: `anio_viudedad`, casilla 1936 del Anexo B.5); 300 € en
+        # lugar de 150 si tiene a su cargo descendientes que dan derecho al mínimo. Sin límite de
+        # renta. Es personal: no se reparte con nadie.
+        - id: viudedad
+          norma: "Art. 612-2.1 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-2 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya; BOE-A-2024-6951), redacción original vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Para contribuyentes que hayan quedado viudos en los ejercicios 2023, 2024 y 2025» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/contribuyentes-que-hayan-quedado-viudos.html)"
+          tipo: fija
+          importe: 150
+          requiere_viudedad_anios: 3
+          prorratea_progenitores: false
+          grupo: viudedad_ct
+        - id: viudedad_descendientes
+          norma: "Art. 612-2.2 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-2 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya; BOE-A-2024-6951), redacción original vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Para contribuyentes que hayan quedado viudos en los ejercicios 2023, 2024 y 2025» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/contribuyentes-que-hayan-quedado-viudos.html)"
+          tipo: fija
+          importe: 300
+          requiere_viudedad_anios: 3
+          descendientes_min: 1
+          descendientes_con_minimo: true
+          prorratea_progenitores: false
+          grupo: viudedad_ct
         # Alquiler (art. 612-3): 10 %, 500 € (1.000 € en conjunta si alguno de los declarantes
         # cumple un requisito, y 1.000 € para familias numerosas o monoparentales sin más
         # requisitos). Límite de renta: base imponible − mínimo (0435 + 0460 − 0520) <= 30.000 €
@@ -1280,7 +1304,6 @@ territorios:
           limite: 3000
       pendientes:
         # Requieren campos de entrada no modelados por el motor:
-        - viudedad_2023_2025                 # necesita "año de viudedad" + nº descendientes -> 150/300 €
         - alquiler_vivienda_victimas_violencia_machista  # necesita flag "víctima de violencia machista" -> 100 %/1.000 €
         - obligacion_declarar_dos_pagadores  # necesita flag ">1 pagador" y trabajo 15.876–22.000; deducción = cuota aut − cuota estatal
         - intereses_prestamos_master_doctorado  # préstamos AGAUR; campo específico

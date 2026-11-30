@@ -109,7 +109,7 @@ y que el caso sin DT 9ª computa los 40.000 € íntegros.
 
 ## Deducciones autonómicas — Cataluña (DL 1/2024)
 
-Codificadas en `tests/testthat/test-ded-cataluna.R`. 7 de las 13 deducciones del
+Codificadas en `tests/testthat/test-ded-cataluna.R`. 8 de las 13 deducciones del
 libro sexto del Código Tributario de Catalunya. Cotejadas (11-2026) con el Manual Práctico
 de Renta 2025 de la AEAT: confirmadas todas salvo el ángel inversor (provisional: no distingue el 50 %
 de las sociedades participadas por universidades).
@@ -123,9 +123,21 @@ de las sociedades participadas por universidades).
 | Donativos a I+D+i (612-7) | 30 %, tope 10 % de la cuota íntegra autonómica | 400 € → 120 €; 50.000 € → 10 % de la cuota autonómica |
 | Inversión de ángel inversor (612-9) | 40 %, límite 12.000 € | 10.000 € → 4.000 €; 40.000 € → 12.000 € |
 | Inversión en cooperativas agrarias/vivienda (612-12) | 20 %, límite 3.000 € | 5.000 € → 1.000 € |
+| Viudedad (612-2), 2026-11-27 | **150 €** el año en que se queda viudo y los dos siguientes (en 2025, viudedades de 2023, 2024 y 2025; `anio_viudedad`); **300 €** en su lugar con descendientes que dan derecho al mínimo (`descendientes_con_minimo`); sin límite de renta, no se reparte | ver la tabla de abajo |
 
-**Pendientes** (requieren campos de entrada que el motor no modela): viudedad
-2023-2025 (612-2), alquiler de víctimas de violencia machista (612-11), deducción
+### Cataluña: viudedad (art. 612-2)
+
+Declarante de 60 años con 30.000 € de trabajo, individual:
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Viudo en 2025 | año de la viudedad | **150 €** |
+| Viudo en 2023 (`ct_viudedad`) | 2025 es el segundo año siguiente | **150 €** |
+| Viudo en 2022 o en 2026, o sin viudedad | fuera de plazo | **0 €** |
+| Viuda en 2025 (45 años) con un hijo de 12 (`ct_viudedad_hijo`) | descendiente con mínimo | **300 €** |
+| Viudo en 2024 con un hijo de 22 años con 9.000 € de rentas | no da derecho al mínimo | **150 €** |
+
+**Pendientes** (requieren campos de entrada que el motor no modela): alquiler de víctimas de violencia machista (612-11), deducción
 por obligación de declarar por > 1 pagador (612-10), intereses de préstamos AGAUR
 de máster/doctorado (612-5). El tramo autonómico general del 7,5 % por inversión en
 vivienda (613-1) lo aplica ya la deducción estatal transitoria (DT 18ª LIRPF); el

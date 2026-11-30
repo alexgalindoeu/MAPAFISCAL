@@ -382,6 +382,11 @@
       }
       if (d.requiere_discapacidad_contribuyente && !disc) return false;
       if (d.requiere_trabajo_o_actividad && !p.trabajo && !p.actividades) return false;
+      // requiere_viudedad_anios: viudedad en el ejercicio o en los N − 1 anteriores (Cataluña, art. 612-2)
+      if (d.requiere_viudedad_anios != null) {
+        const dif = num(hogar.ejercicio, P.ejercicio) - parseInt(p.anioViudedad, 10);
+        if (!Number.isFinite(dif) || dif < 0 || dif >= d.requiere_viudedad_anios) return false;
+      }
       return true;
     };
     const esFamiliar = d =>
@@ -406,8 +411,13 @@
       if (d.requiere_familia_numerosa_reciente && !hogar.familiaNumerosaReciente) return false;
       // descendientes_sin_deduccion: no cuentan los que dan derecho a esa otra deducción
       // descendientes_edad_max_cuenta: descendientes_min/max solo cuentan a los de edad <= E
+      // descendientes_con_minimo: solo los que dan derecho al mínimo por descendientes
+      const mdm = P.estatal.minimo_descendientes;
+      const descN = d.descendientes_con_minimo
+        ? desc.filter(h => num(h.rentasPropias) <= mdm.limite_rentas_descendiente && (num(h.edad, 99) < mdm.edad_maxima || (h.discapacidad && h.discapacidad !== "no")))
+        : desc;
       let nd = d.descendientes_edad_max_cuenta != null
-        ? desc.filter(h => num(h.edad, 99) <= d.descendientes_edad_max_cuenta).length : desc.length;
+        ? descN.filter(h => num(h.edad, 99) <= d.descendientes_edad_max_cuenta).length : descN.length;
       if (d.descendientes_sin_deduccion != null) {
         const d2 = da.lista.find(x => x.id === d.descendientes_sin_deduccion);
         if (d2 && pasaPuertas(d2)) {
