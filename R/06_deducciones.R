@@ -103,6 +103,19 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #   requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, 11 bis)
 #   requiere_familiar_gastos_asistencia: alguno de ellos genera además el mínimo por gastos de
 #     asistencia (ayuda de terceros, movilidad reducida o grado >= 65 %) (Andalucía, art. 18.3)
+#   requiere_flag_contribuyente: <campo>: circunstancia sí/no de la persona (p. ej.
+#     alta_censo_primera_vez), junto con los demás requisitos personales
+#   dependencia_vale (con requiere_discapacidad_contribuyente): también vale un grado de
+#     dependencia reconocido (`dependencia`); familiar_dependencia (con
+#     requiere_familiar_discapacidad_conviviente): también el familiar > 65 años con dependencia
+#   solo_hijos_con: <campo> (fija_por_hijo): solo los descendientes con esa circunstancia (p. ej.
+#     acogimiento_familiar); importes_por_orden e incremento_ambos_progenitores
+#   multiple_solo_primer_anio (fija_por_hijo_nacido): el incremento por parto múltiple, solo el
+#     año del nacimiento; incluye_acogidos: los menores en acogimiento familiar también cuentan
+#   fija_por_unidad: `importe` por cada unidad de `campo` (admite fracciones); campo_del_hogar:
+#     el campo se suma entre todos los declarantes
+#   base_max_pct_base_liquidable (porcentaje_campo): tope de la base sobre la base liquidable
+#   aplicar_al_final (porcentaje_campo): se aplica después de todas las demás (Madrid, art. 17 bis)
 #   fija_por_ascendiente: edad_ascendiente_min, ascendiente_discapacidad (false/"65_mas"),
 #     edad_ascendiente_min_discapacidad, requiere_minimo_ascendiente (ver el bloque del tipo)
 #   tipo: "porcentaje_campos_hijo" -> varios campos por hijo con límite único por hijo
@@ -168,6 +181,20 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   # p. ej. d$limite resolviendo a d$limite_pct_cuota_autonomica).
   g <- function(d, k) d[[k]]
 
+  # Base imponible (general + ahorro) de una persona
+  bi_persona <- function(p) { r <- agregar_rentas(list(p), P, "comun")
+    r$base_imponible_general + r$base_imponible_ahorro }
+  # Unidad familiar (art. 82.1 LIRPF): con cónyuge, los dos cónyuges y los hijos menores, se
+  # declare como se declare; sin matrimonio, el contribuyente y los hijos menores que conviven
+  # con él. En conjunta, la base es la de la declaración.
+  decs_uf <- if (es_conj || identical(hogar$tipo_unidad_familiar, "biparental")) decs else ambito
+  base_imponible_uf <- function(edad_max) {
+    if (es_conj) return(base_imp)
+    menores <- Filter(function(h) (h$edad %||% 99) <= edad_max, desc)
+    sum(vapply(decs_uf, bi_persona, numeric(1))) +
+      sum(vapply(menores, function(h) { b <- bi_persona(h); if (b > 0) b else (h$rentas_propias %||% 0) }, numeric(1)))
+  }
+
   pasa_personales <- function(d, p) {
     edad <- p$edad %||% 40
     disc <- !identical(p$discapacidad %||% "no", "no")
@@ -179,7 +206,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       if (!is.null(g(d,"edad_max")) && edad >= g(d,"edad_max")) return(FALSE)
       if (!is.null(g(d,"edad_min")) && edad <  g(d,"edad_min")) return(FALSE)
     }
-    if (isTRUE(g(d,"requiere_discapacidad_contribuyente")) && !disc) return(FALSE)
+    if (isTRUE(g(d,"requiere_discapacidad_contribuyente")) && !disc &&
+        !(isTRUE(g(d,"dependencia_vale")) && isTRUE(p$dependencia))) return(FALSE)
+    rfc <- g(d, "requiere_flag_contribuyente")
+    if (!is.null(rfc) && !isTRUE(p[[rfc]])) return(FALSE)
     # `requiere_trabajo_o_actividad`: la persona obtiene rendimientos del trabajo (también
     # pensiones) o de actividades económicas (Aragón, art. 110-14)
     if (isTRUE(g(d,"requiere_trabajo_o_actividad")) && is.null(p$trabajo) && is.null(p$actividades)) return(FALSE)
@@ -252,14 +282,15 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     if (!is.null(g(d,"base_max_conjunta"))   &&  es_conj && b > g(d,"base_max_conjunta"))   return(FALSE)
     if (!is.null(g(d,"base_min_individual")) && !es_conj && b < g(d,"base_min_individual")) return(FALSE)
     if (!is.null(g(d,"base_min_conjunta"))   &&  es_conj && b < g(d,"base_min_conjunta"))   return(FALSE)
-    b_uf <- if (identical(g(d, "suma_bases"), "imponibles")) base_imp else base_uf
+    e_uf <- g(d, "miembros_uf_hijos_edad_max") %||% 17   # Galicia (libros): hijos < 25 -> 24
+    b_uf <- if (is.null(g(d,"base_max_unidad_familiar")) && is.null(g(d,"base_max_por_miembro_uf"))) 0
+            else if (identical(g(d, "suma_bases"), "imponibles")) base_imponible_uf(e_uf) else base_uf
     if (!is.null(g(d,"base_max_unidad_familiar")) && b_uf > g(d,"base_max_unidad_familiar")) return(FALSE)
     # límite de la UF proporcional a sus miembros (Madrid, art. 18.2 DL 1/2010): miembros =
     # declarantes + descendientes menores de 18 (aproximación de la unidad familiar)
     bpm <- g(d, "base_max_por_miembro_uf")
     if (!is.null(bpm)) {
-      e_uf <- g(d, "miembros_uf_hijos_edad_max") %||% 17   # Galicia (libros): hijos < 25 -> 24
-      n_uf <- length(decs) + sum(vapply(desc, function(h) (h$edad %||% 99) <= e_uf, logical(1)))
+      n_uf <- length(decs_uf) + sum(vapply(desc, function(h) (h$edad %||% 99) <= e_uf, logical(1)))
       if (b_uf > bpm * n_uf) return(FALSE)
     }
     # `base_max_progenitores_descendientes`: suma de bases imponibles de los progenitores y de
@@ -327,13 +358,20 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # `requiere_familiar_discapacidad_conviviente`: convive con un descendiente o ascendiente con
     # mínimo y discapacidad >= 33 %, o con el cónyuge (el otro declarante, fuera del ámbito
     # liquidado) con discapacidad >= 33 % y base imponible <= 8.000 € (Madrid, art. 11 bis.2.c y 3)
+    # Con `familiar_dependencia` también el familiar > 65 años con grado de dependencia (letra b)
+    # y, en las dos letras, el hermano que convive (`convive_hermano_dependiente`, del declarante)
     if (isTRUE(g(d, "requiere_familiar_discapacidad_conviviente"))) {
-      otros <- Filter(function(p) !((p$id %||% "") %in% ids_ambito) &&
-                        !identical(p$discapacidad %||% "no", "no") && (p$convivencia_meses %||% 12) >= 6 && {
-                          r <- agregar_rentas(list(p), P, "comun")
-                          r$base_imponible_general + r$base_imponible_ahorro <= P$estatal$minimo_descendientes$limite_rentas_descendiente
-                        }, decs)
-      if (!length(familiares_discapacidad_minimo()) && !length(otros)) return(FALSE)
+      cuida <- function(p) !identical(p$discapacidad %||% "no", "no") ||
+        (isTRUE(g(d, "familiar_dependencia")) && isTRUE(p$dependencia) && (p$edad %||% 0) >= 65)
+      otros <- Filter(function(p) !((p$id %||% "") %in% ids_ambito) && cuida(p) && (p$convivencia_meses %||% 12) >= 6 &&
+                        bi_persona(p) <= P$estatal$minimo_descendientes$limite_rentas_descendiente, decs)
+      ma <- P$estatal$minimo_ascendientes
+      asc_min <- Filter(function(a) (a$rentas_propias %||% 0) <= ma$limite_rentas_ascendiente &&
+                          ((a$edad %||% 0) >= ma$edad_minima || !identical(a$discapacidad %||% "no", "no")) &&
+                          (a$convivencia_meses %||% 12) >= 6, ascendientes(hogar))
+      hermano <- isTRUE(g(d, "familiar_dependencia")) &&
+        any(vapply(ambito, function(p) isTRUE(p$convive_hermano_dependiente), logical(1)))
+      if (!length(Filter(cuida, c(descendientes_con_minimo(), asc_min))) && !length(otros) && !hermano) return(FALSE)
     }
     if (isTRUE(g(d, "requiere_familiar_gastos_asistencia")) &&
         !length(familiares_discapacidad_minimo(gastos_asistencia = TRUE))) return(FALSE)
@@ -378,6 +416,7 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   # deducción (p. ej. alquiler general / joven / discapacidad): se aplica la mayor.
   cand <- list()
   for (d in da$lista) {
+    if (isTRUE(g(d, "aplicar_al_final"))) next
     if (!pasa_puertas(d)) next
     tipo <- g(d, "tipo"); val <- 0
     porc <- g(d, "porcentaje") %||% 0
@@ -412,6 +451,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       umb <- g(d, "pagos_min_pct_base_imponible")
       if (!is.null(umb) && !(base > umb * base_imp)) base <- 0
       if (!is.null(g(d,"base_maxima"))) base <- min(base, g(d,"base_maxima"))
+      bpl <- g(d, "base_max_pct_base_liquidable")   # p. ej. donativos: 10 % de la base liquidable
+      if (!is.null(bpl)) base <- min(base, bpl * base_total)
       val <- base * porc
       # `limite_por_hijo_adicional`: el límite sube ese importe por cada descendiente a partir
       # del segundo; en individual con dos progenitores el límite se reparte (Canarias, art. 7 bis)
@@ -457,6 +498,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       # p. ej. los dos años siguientes al nacimiento (Galicia, art. 5.Dos.2)
       desde <- g(d, "anios_ventana_desde") %||% 1
       es_nacido <- function(h) {
+        # el menor en acogimiento familiar no es un hijo nacido o adoptado
+        if (isTRUE(h$acogimiento_familiar) && !isTRUE(g(d, "incluye_acogidos"))) return(FALSE)
         if (desde > 1) return(!isTRUE(h$nacido_en_ejercicio) && (h$edad %||% 99) >= desde - 1 &&
                                 (h$edad %||% 99) <= ventana - 1)
         (h$edad %||% 99) <= ventana - 1 || isTRUE(h$nacido_en_ejercicio)
@@ -478,18 +521,34 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
           im <- g(d,"importe_multiple") %||% imp_h
           # `multiple_por_hijo`: el incremento es por cada hijo nacido en el parto múltiple,
           # no una sola vez por el hogar (p. ej. Andalucía, art. 11.3 Ley 5/2021)
-          val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im * length(nacidos) else im
+          # `multiple_solo_primer_anio`: solo por los nacidos en el ejercicio (Madrid, art. 4)
+          nac_m <- if (isTRUE(g(d, "multiple_solo_primer_anio")))
+            Filter(function(h) (h$edad %||% 99) == 0 || isTRUE(h$nacido_en_ejercicio), nacidos) else nacidos
+          val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im * length(nac_m) else im
         }
       }
 
     } else if (identical(tipo, "fija_por_hijo")) {
       hh <- Filter(function(h) (is.null(g(d,"edad_hijo_min")) || (h$edad %||% 99) >= g(d,"edad_hijo_min")) &&
-                               (is.null(g(d,"edad_hijo_max")) || (h$edad %||% 99) <= g(d,"edad_hijo_max")), desc)
+                               (is.null(g(d,"edad_hijo_max")) || (h$edad %||% 99) <= g(d,"edad_hijo_max")) &&
+                               (is.null(g(d,"solo_hijos_con")) || isTRUE(h[[g(d,"solo_hijos_con")]])), desc)
       # `hijos_desde_orden: N`: solo cuentan a partir del N-ésimo (p. ej. 1.000 € desde el sexto)
       n_h <- max(0, length(hh) - ((g(d, "hijos_desde_orden") %||% 1) - 1))
       if (isTRUE(g(d, "duplica_hijo_discapacidad")))   # cada hijo con discapacidad >= 33 % cuenta dos veces
         n_h <- n_h + sum(vapply(utils::tail(hh, n_h), function(h) !identical(h$discapacidad %||% "no", "no"), logical(1)))
       val <- n_h * (g(d,"importe") %||% 0)
+      # importes según el orden (Madrid, art. 6: 1.º, 2.º y 3.º o sucesivos menores acogidos)
+      ipo_h <- g(d, "importes_por_orden")
+      if (!is.null(ipo_h)) val <- sum(vapply(seq_along(hh), function(k) importe_por_orden(ipo_h, k), numeric(1)))
+      # el hijo convive con los dos progenitores: incremento (Madrid, art. 5: 50 %)
+      iap <- g(d, "incremento_ambos_progenitores")
+      if (!is.null(iap) && n_prog > 1) val <- val * (1 + iap)
+
+    } else if (identical(tipo, "fija_por_unidad")) {
+      # `importe` por cada unidad de `campo` (viviendas, personas acogidas); una vivienda de la
+      # que se tiene la mitad son 0,5 unidades
+      quien_u <- if (isTRUE(g(d, "campo_del_hogar"))) decs else ambito
+      val <- (g(d, "importe") %||% 0) * sum(vapply(quien_u, function(p) p[[campo]] %||% 0, numeric(1)))
 
     } else if (identical(tipo, "fija_por_ascendiente")) {
       # cuenta el ascendiente por edad (`edad_ascendiente_min`) o por discapacidad;
@@ -597,6 +656,14 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       val <- val * factor_taper(d)
       if (val > 0) { det[[g(d,"id") %||% "ded"]] <- red2(val); total <- total + val }
     }
+  }
+
+  # Tercera pasada: las que se aplican después de todas las demás (Madrid, art. 17 bis)
+  for (d in da$lista) {
+    if (!isTRUE(g(d, "aplicar_al_final")) || !pasa_puertas(d)) next
+    val <- (g(d,"porcentaje") %||% 0) *
+      sum(vapply(ambito, function(p) p[[g(d, "campo")]] %||% 0, numeric(1)))
+    if (val > 0) { det[[g(d,"id") %||% "ded"]] <- red2(val); total <- total + val }
   }
 
   list(detalle = det, total = red2(total), estado = "cargado")
