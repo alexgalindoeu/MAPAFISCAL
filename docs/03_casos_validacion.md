@@ -586,7 +586,7 @@ autonómicas / Comunidad de Madrid*.
 | Familia numerosa general (13 bis) | **50 % de la cuota íntegra autonómica**, tope **6.186 € / 12.372 €** (ind./conj.). **Solo si el título se obtiene con efectos desde el 1-1-2023**, en ese ejercicio y en los dos siguientes (`familia_numerosa_reciente`; si no se informa, no se aplica). UF ≤ 30.930 € × nº de miembros (art. 18.2) |
 | Familia numerosa especial (13 bis) | **100 % de la cuota íntegra autonómica**, tope **12.372 € / 24.744 €**; mismos requisitos |
 | Cuidado de ascendientes (7 bis) | **515,50 €** por ascendiente > 65 años o con discapacidad ≥ 33 % con derecho a mínimo por ascendientes; prorrateo |
-| Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **c)** convivir con un descendiente o ascendiente con mínimo o con el cónyuge, con discapacidad ≥ 33 %, y el empleador con actividad, pensión o desempleo; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. Pendiente b) (familiar dependiente > 65 años) |
+| Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **c)** convivir con un descendiente o ascendiente con mínimo o con el cónyuge, con discapacidad ≥ 33 %, y el empleador con actividad, pensión o desempleo; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. **b)** lo mismo con un familiar > 65 años con grado de dependencia (también un hermano que convive) |
 | Familias con dos o más descendientes e ingresos reducidos (14) | **10 %** de la cuota íntegra autonómica menos el resto de deducciones autonómicas y la parte autonómica de las estatales; 2 o más descendientes con mínimo; bases imponibles de progenitores (individual o conjunta) y descendientes ≤ **24.744 €** |
 | Intereses de la hipoteca de jóvenes (12) | **25 %** de los intereses del préstamo hipotecario de la vivienda habitual, límite **1.031 €** (también en conjunta); menores de 30 años; solo la parte de quien cumple la edad; sin límite de base |
 | Gastos educativos (11) | Por hijo: **15 %** de escolaridad e idiomas y **5 %** de vestuario escolar, con **un único límite por hijo**: 412,40 €; **927,90 €** si hay gasto de escolaridad; **1.031 €** en el primer ciclo de infantil (0-2 años, solo escolaridad). Prorrateo; UF ≤ 30.930 € × miembros. Tipo `porcentaje_campos_hijo` |
@@ -750,9 +750,7 @@ superior al 33 por ciento» (letra c). Solo cuentan los ascendientes y descendie
 el cónyuge que convive más de 183 días con rentas ≤ 8.000 € (apdo. 3), y el empleador tiene que
 trabajar o cobrar una pensión o una prestación por desempleo (apdo. 4.c). Límite de la UF del
 art. 18.2. Claves nuevas (R y JS): `requiere_familiar_discapacidad_conviviente` y
-`requiere_actividad_o_prestacion`. Variantes nuevas del `grupo: empleada_hogar_md`. Sin modelar:
-los colaterales (hermanos) y la letra b) (familiar dependiente mayor de 65 años, falta el grado
-de dependencia). Cuotas de 1.200 € (tests):
+`requiere_actividad_o_prestacion`. Variantes nuevas del `grupo: empleada_hogar_md`. La letra b) y los hermanos se añaden el 1-12-2026 (ver abajo). Cuotas de 1.200 € (tests):
 
 | Hogar | Deducción |
 |---|---|
@@ -765,6 +763,53 @@ de dependencia). Cuotas de 1.200 € (tests):
 
 `md_empleada_familiar_discapacidad` (validador): pensionista de 68 años (pensión de 22.000 €) que
 vive con su hijo de 40 años con discapacidad ≥ 65 % sin rentas, 1.600 € de cuotas: 25 % = 400 €.
+
+---
+
+### Catálogo completo de Madrid (2026-12-01)
+
+Las 23 letras del art. 3 DL 1/2010 vigentes en 2025, cotejadas con las 23 páginas del Manual
+Práctico Renta 2025 (Parte 2, Comunidad de Madrid) y con el texto consolidado del BOE
+(BOCM-m-2010-90068, p=20250627). 31 supuestos, todos `confirmado`; `pendientes` queda vacío.
+
+**Correcciones de lo que ya se calculaba**
+- **Límite de la unidad familiar** (arts. 4, 8 y 18.2; también Galicia, libros): en individual se suman
+  las bases de los dos cónyuges y las de los hijos menores, «con independencia de que opten o no por
+  el régimen de tributación conjunta». Sin matrimonio, el contribuyente y sus hijos menores. Antes se
+  miraba solo la base del declarante. Pareja de 33.000 € y 48.000 € con un recién nacido: la base de la
+  UF pasa de 61.860 € y no hay deducción por nacimiento (antes, 360,85 €).
+- **Parto múltiple** (art. 4): + 721,70 € por cada hijo y solo el primer periodo. Gemelos nacidos en el
+  año y un hermano de 2 años: 3 · 721,70 + 2 · 721,70 = 3.608,50 €.
+- **Cuidado de ascendientes** (art. 7 bis): solo si el ascendiente da derecho al mínimo.
+- **Alquiler** (art. 8): en conjunta solo cuenta el alquiler del firmante menor de 40 años.
+
+| Deducción | Cálculo | Importe |
+|---|---|---|
+| Adopción internacional (5) | 721,70 · 1,5, entre los dos padres | 541,28 € cada uno |
+| Acogimiento familiar (6), 4 menores | 618,60 + 773,25 + 2 · 927,90 | 3.247,65 € |
+| Acogimiento de mayores (7), una persona | fija; a medias entre cónyuges en individual | 1.546,50 € |
+| Gastos del arrendador (8 bis) | 10 % · 1.200; tope 154,65 | 120 € |
+| Viviendas vacías (8 ter), 1,5 viviendas | 1.000 · 1,5 | 1.500 € |
+| Donativos (9 y 18.3), base liquidable 28.000 y 9.000 donados | 15 % · mín(9.000; 2.800) | 420 € |
+| Subida de tipos (10), exceso de 800 | 25 %; tope 300; incompatible con el art. 12 | 200 € |
+| Traslado a municipio de < 2.500 hab. (10 bis) | fija, dos ejercicios | 1.000 € |
+| Vivienda en esos municipios (10 ter), 90.000 | 10 % / 10 años; tope 1.546,50 | 900 € |
+| Préstamo de estudios (12 bis), 640 de intereses | 100 % | 640 € |
+| Vivienda por nacimiento (13), 120.000 | 10 % / 10 años; incompatible con el 10 ter | 1.200 € |
+| Empresas nuevas (15), 30.000 | 40 %; tope 9.279 (laborales, cooperativas y universidades: 50 %, tope 12.372 cada una) | 9.279 € |
+| Autoempleo (16), 34 años | fija; no se multiplica en conjunta | 1.031 € |
+| MAB (17), 60.000 | 20 %; tope 10.310 | 10.310 € |
+| Nuevos residentes (17 bis), 10.000 | 20 %, después de todas las demás | 2.000 € |
+| **2026:** matrícula de jóvenes que trabajan (12 ter), 600 | 50 %; tope 400; menos de 30 años | 300 € |
+
+**Aproximaciones que quedan:** la edad se mira a 31 de diciembre (art. 12: no se prorratea el año en
+que se cumplen 30); empleada de hogar por hijo menor de 3 años: no se prorratea el año en que los
+cumple; incompatibilidad de los arts. 10 y 12 por declaración y no por contribuyente en conjunta;
+el resto no aplicado del art. 17 bis no se arrastra a otros años. Los requisitos documentales y de
+mantenimiento los declara el usuario al indicar el dato.
+
+Validador: `md_uf_individual`, `md_acogimiento_adopcion`, `md_vivienda_donativos`, `md_inversiones`
+y `md_dependencia_multiple`.
 
 ---
 

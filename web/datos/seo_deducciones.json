@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-11-27",
+ "generado": "2026-12-01",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -799,6 +799,60 @@
    "regimen": "comun",
    "fichas": [
     {
+     "titulo": "Por arrendamiento de la vivienda habitual",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/arrendamiento-vivienda-habitual.html",
+     "boe": [
+      "BOE-A-2025-3303"
+     ],
+     "normas": [
+      "Arts. 8 y 18.1 DL 1/2010 Madrid (redacción del art. único.3 de la Ley 5/2024, para los periodos desde el 1-1-2024)"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual",
+       "norma": "Arts. 8 y 18.1 DL 1/2010 Madrid (redacción del art. único.3 de la Ley 5/2024, para los periodos desde el 1-1-2024)",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.3,
+       "limite": 1237.2,
+       "edad_max": 40,
+       "gasto_solo_de_quien_cumple": true,
+       "pagos_min_pct_base_imponible": 0.2,
+       "base_max_individual": 26414.22,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 37322.2,
+       "base_max_unidad_familiar": 61860
+      }
+     ]
+    },
+    {
+     "titulo": "Por nacimiento o adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/nacimiento-adopcion-hijos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 4 y 18.1 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Arts. 4 y 18.1 DL 1/2010 Madrid",
+       "tipo": "fija_por_hijo_nacido",
+       "importe": 721.7,
+       "importe_multiple": 721.7,
+       "multiple_por_hijo": true,
+       "multiple_solo_primer_anio": true,
+       "anios_ventana": 3,
+       "base_max_individual": 30930,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 37322.2,
+       "base_max_unidad_familiar": 61860,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
      "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/obtencion-condicion-familia-numerosa.html",
      "boe": [
@@ -832,6 +886,127 @@
        "limite_conjunta": 24744,
        "familia_numerosa_categoria": "especial",
        "requiere_familia_numerosa_reciente": true,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por cuidado de ascendientes",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-ascendientes.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 7 bis DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_ascendientes",
+       "norma": "Art. 7 bis DL 1/2010 Madrid",
+       "tipo": "fija_por_ascendiente",
+       "importe": 515.5,
+       "edad_ascendiente_min": 65,
+       "requiere_minimo_ascendiente": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-hijos-menores-mayores-discapacitados.html",
+     "boe": [
+      "BOE-A-2024-5610"
+     ],
+     "normas": [
+      "Arts. 11 bis.2.a) y 18.2 DL 1/2010 Madrid",
+      "Arts. 11 bis.1 (familia numerosa), 11 bis.2.a) y 18.2 DL 1/2010 Madrid",
+      "Arts. 11 bis.2.d) y 18.2 DL 1/2010 Madrid",
+      "Arts. 11 bis.1 (familia numerosa), 11 bis.2.d) y 18.2 DL 1/2010 Madrid",
+      "Arts. 11 bis.2.b) y c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid",
+      "Arts. 11 bis.1 (familia numerosa), 11 bis.2.b) y c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_hijos_menores_3_empleada_hogar",
+       "norma": "Arts. 11 bis.2.a) y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.25,
+       "limite": 463.95,
+       "grupo": "empleada_hogar_md",
+       "descendiente_edad_max": 2,
+       "requiere_progenitores_trabajan": true,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      },
+      {
+       "id": "cuidado_hijos_menores_3_empleada_hogar_fn",
+       "norma": "Arts. 11 bis.1 (familia numerosa), 11 bis.2.a) y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.4,
+       "limite": 618.6,
+       "grupo": "empleada_hogar_md",
+       "requiere_familia_numerosa": true,
+       "descendiente_edad_max": 2,
+       "requiere_progenitores_trabajan": true,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      },
+      {
+       "id": "empleada_hogar_contribuyente_discapacidad",
+       "norma": "Arts. 11 bis.2.d) y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.25,
+       "limite": 463.95,
+       "grupo": "empleada_hogar_md",
+       "requiere_discapacidad_contribuyente": true,
+       "dependencia_vale": true,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      },
+      {
+       "id": "empleada_hogar_contribuyente_discapacidad_fn",
+       "norma": "Arts. 11 bis.1 (familia numerosa), 11 bis.2.d) y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.4,
+       "limite": 618.6,
+       "grupo": "empleada_hogar_md",
+       "requiere_familia_numerosa": true,
+       "requiere_discapacidad_contribuyente": true,
+       "dependencia_vale": true,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      },
+      {
+       "id": "empleada_hogar_familiar_discapacidad",
+       "norma": "Arts. 11 bis.2.b) y c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.25,
+       "limite": 463.95,
+       "grupo": "empleada_hogar_md",
+       "requiere_familiar_discapacidad_conviviente": true,
+       "familiar_dependencia": true,
+       "requiere_actividad_o_prestacion": true,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      },
+      {
+       "id": "empleada_hogar_familiar_discapacidad_fn",
+       "norma": "Arts. 11 bis.1 (familia numerosa), 11 bis.2.b) y c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.4,
+       "limite": 618.6,
+       "grupo": "empleada_hogar_md",
+       "requiere_familia_numerosa": true,
+       "requiere_familiar_discapacidad_conviviente": true,
+       "familiar_dependencia": true,
+       "requiere_actividad_o_prestacion": true,
        "base_max_por_miembro_uf": 30930,
        "suma_bases": "imponibles"
       }
@@ -907,10 +1082,352 @@
        "norma": "Art. 12 DL 1/2010 Madrid",
        "tipo": "porcentaje_campo",
        "campo": "intereses_hipoteca_vivienda_habitual",
+       "grupo": "intereses_vivienda_md",
        "porcentaje": 0.25,
        "limite": 1031,
        "edad_max": 30,
        "gasto_solo_de_quien_cumple": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por adopción internacional de niños",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/adopcion-internacional-ninos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 5 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "adopcion_internacional",
+       "norma": "Art. 5 DL 1/2010 Madrid",
+       "tipo": "fija_por_hijo",
+       "solo_hijos_con": "adopcion_internacional",
+       "importe": 721.7,
+       "incremento_ambos_progenitores": 0.5,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por acogimiento familiar de menores",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/acogimiento-familiar-menores.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 6 y 18.1 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "acogimiento_familiar_menores",
+       "norma": "Arts. 6 y 18.1 DL 1/2010 Madrid",
+       "tipo": "fija_por_hijo",
+       "solo_hijos_con": "acogimiento_familiar",
+       "edad_hijo_max": 17,
+       "importes_por_orden": {
+        "1": 618.6,
+        "2": 773.25,
+        "3+": 927.9
+       },
+       "prorratea_progenitores": true,
+       "base_max_individual": 26414.22,
+       "base_max_conjunta": 37322.2,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/acogimiento-no-remunerado-mayores-65-anos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7 y 18.1 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "acogimiento_no_remunerado_mayores",
+       "norma": "Arts. 7 y 18.1 DL 1/2010 Madrid",
+       "tipo": "fija_por_unidad",
+       "campo": "personas_acogidas_mayores",
+       "campo_del_hogar": true,
+       "importe": 1546.5,
+       "prorratea_progenitores": true,
+       "base_max_individual": 26414.22,
+       "base_max_conjunta": 37322.2,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos derivados del arrendamiento de viviendas",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/gastos-derivados-arrendamiento-viviendas.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 8 bis DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_arrendamiento_viviendas",
+       "norma": "Art. 8 bis DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_arrendador_vivienda",
+       "porcentaje": 0.1,
+       "limite": 154.65
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de viviendas vacías",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/arrendamiento-viviendas-vacias.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 8 ter DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_viviendas_vacias",
+       "norma": "Art. 8 ter DL 1/2010 Madrid",
+       "tipo": "fija_por_unidad",
+       "campo": "viviendas_vacias_arrendadas",
+       "importe": 1000
+      }
+     ]
+    },
+    {
+     "titulo": "Por donativos a fundaciones y clubes deportivos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/donativos-fundaciones-clubes-deportivos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 9 y 18.3 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "donativos_fundaciones_clubes_deportivos",
+       "norma": "Arts. 9 y 18.3 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_fundaciones_madrid",
+       "porcentaje": 0.15,
+       "base_max_pct_base_liquidable": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/incremento-costes-financiacion-ajena___.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 10 y 18.2 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "incremento_costes_financiacion_vivienda",
+       "norma": "Arts. 10 y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "exceso_intereses_hipoteca_euribor",
+       "porcentaje": 0.25,
+       "limite": 300,
+       "grupo": "intereses_vivienda_md",
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cambio-residencia-municipio-riesgo-despoblacion.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 10 bis y 18.2 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "cambio_residencia_municipio_despoblacion",
+       "norma": "Arts. 10 bis y 18.2 DL 1/2010 Madrid",
+       "tipo": "fija",
+       "importe": 1000,
+       "requiere_flag_contribuyente": "cambio_residencia_despoblacion",
+       "prorratea_progenitores": false,
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/adquisicion-vivienda-habitual-municipios-riesgo-despoblacion.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 10 ter y 18.2 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "adquisicion_vivienda_municipios_despoblacion",
+       "norma": "Arts. 10 ter y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "precio_adquisicion_vivienda_despoblacion",
+       "porcentaje": 0.01,
+       "limite": 1546.5,
+       "grupo": "adquisicion_vivienda_md",
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/pago-intereses-prestamos-estudios.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 12 bis y 18.4.e) DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "intereses_prestamos_estudios",
+       "norma": "Arts. 12 bis y 18.4.e) DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "intereses_prestamo_estudios",
+       "porcentaje": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/adquisicion-vivienda-habitual-nacimiento-adopcion-hijos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 13 y 18.2 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "adquisicion_vivienda_por_nacimiento",
+       "norma": "Arts. 13 y 18.2 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "precio_adquisicion_vivienda_nacimiento",
+       "porcentaje": 0.01,
+       "limite": 1546.5,
+       "grupo": "adquisicion_vivienda_md",
+       "base_max_por_miembro_uf": 30930,
+       "suma_bases": "imponibles"
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversion-adquisicion-acciones-participaciones-sociales.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 15.1 a 3 DL 1/2010 Madrid",
+      "Art. 15.5 DL 1/2010 Madrid",
+      "Art. 15.4 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_entidades_nueva_creacion",
+       "norma": "Art. 15.1 a 3 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion_md",
+       "porcentaje": 0.4,
+       "limite": 9279
+      },
+      {
+       "id": "inversion_sociedades_laborales_cooperativas",
+       "norma": "Art. 15.5 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_laborales_cooperativas_md",
+       "porcentaje": 0.5,
+       "limite": 12372
+      },
+      {
+       "id": "inversion_entidades_universidades",
+       "norma": "Art. 15.4 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_universidades_md",
+       "porcentaje": 0.5,
+       "limite": 12372
+      }
+     ]
+    },
+    {
+     "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/fomento-autoempleo-jovenes-menores-35-anos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 16 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "autoempleo_jovenes",
+       "norma": "Art. 16 DL 1/2010 Madrid",
+       "tipo": "fija",
+       "importe": 1031,
+       "edad_max": 35,
+       "requiere_flag_contribuyente": "alta_censo_primera_vez",
+       "prorratea_progenitores": false
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversiones-realizadas-entidades-cotizadas.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 17 DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_mab",
+       "norma": "Art. 17 DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_mab",
+       "porcentaje": 0.2,
+       "limite": 10310
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversiones-nuevos-contribuyentes-procedentes-extranjero.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 17 bis DL 1/2010 Madrid"
+     ],
+     "supuestos": [
+      {
+       "id": "nuevos_contribuyentes_extranjero",
+       "norma": "Art. 17 bis DL 1/2010 Madrid",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nuevo_residente_md",
+       "porcentaje": 0.2,
+       "aplicar_al_final": true
       }
      ]
     }

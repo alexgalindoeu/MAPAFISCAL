@@ -389,6 +389,50 @@ add("an_veterinarios_renta_alta", "ES-AN", "ninguna", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=90000, cotizaciones_ss=5715), gastos_veterinarios=600)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=90000,cotizacionesSs=5715), gastosVeterinarios=600)))
 
+# 5n0j. Madrid (2026-12-01) — catálogo completo. Unidad familiar en individual: la base del cónyuge
+# deja sin deducción por nacimiento a quien por sí solo la tendría
+add("md_uf_individual", "ES-MD", "biparental", "no",
+    list(persona("d1","declarante",34, trabajo=list(dinerarias=33000, cotizaciones_ss=2096)),
+         persona("d2","conyuge",34, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=33000,cotizacionesSs=2096)),
+         list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=48000,cotizacionesSs=3048)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
+# arts. 4 (múltiple), 5, 6 y 7
+add("md_acogimiento_adopcion", "ES-MD", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=27000, cotizaciones_ss=1715), personas_acogidas_mayores=1),
+         persona("d2","conyuge",41, trabajo=list(dinerarias=21000, cotizaciones_ss=1334)),
+         persona("h1","descendiente",4, adopcion_internacional=TRUE, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",2, acogimiento_familiar=TRUE), persona("h3","descendiente",9, acogimiento_familiar=TRUE)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=27000,cotizacionesSs=1715), personasAcogidasMayores=1),
+         list(id="d2",rol="conyuge",edad=41, trabajo=list(dinerarias=21000,cotizacionesSs=1334)),
+         list(id="h1",rol="descendiente",edad=4, adopcionInternacional=TRUE, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=2, acogimientoFamiliar=TRUE), list(id="h3",rol="descendiente",edad=9, acogimientoFamiliar=TRUE)))
+# arts. 8 bis, 8 ter, 9, 10, 10 bis, 10 ter, 12 bis y 13
+add("md_vivienda_donativos", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",33, trabajo=list(dinerarias=31000, cotizaciones_ss=1969), gastos_arrendador_vivienda=900,
+                 viviendas_vacias_arrendadas=0.5, donativos_fundaciones_madrid=6000, exceso_intereses_hipoteca_euribor=700,
+                 cambio_residencia_despoblacion=TRUE, precio_adquisicion_vivienda_despoblacion=80000, intereses_prestamo_estudios=210)),
+    list(list(id="d1",rol="declarante",edad=33, trabajo=list(dinerarias=31000,cotizacionesSs=1969), gastosArrendadorVivienda=900,
+              viviendasVaciasArrendadas=0.5, donativosFundacionesMadrid=6000, excesoInteresesHipotecaEuribor=700,
+              cambioResidenciaDespoblacion=TRUE, precioAdquisicionViviendaDespoblacion=80000, interesesPrestamoEstudios=210)))
+# arts. 15, 16, 17 y 17 bis (el último, después de los demás)
+add("md_inversiones", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",34, trabajo=list(dinerarias=180000, cotizaciones_ss=3800), alta_censo_primera_vez=TRUE,
+                 inversion_nueva_creacion_md=8000, inversion_laborales_cooperativas_md=3000, inversion_universidades_md=2000,
+                 inversion_mab=5000, inversion_nuevo_residente_md=10000)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=180000,cotizacionesSs=3800), altaCensoPrimeraVez=TRUE,
+              inversionNuevaCreacionMd=8000, inversionLaboralesCooperativasMd=3000, inversionUniversidadesMd=2000,
+              inversionMab=5000, inversionNuevoResidenteMd=10000)))
+# art. 11 bis: ascendiente dependiente sin discapacidad; y parto múltiple con hermano de 2 años
+add("md_dependencia_multiple", "ES-MD", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=26000, cotizaciones_ss=1651), cuotas_ss_empleada_hogar=1500),
+         persona("h1","descendiente",0), persona("h2","descendiente",0), persona("h3","descendiente",2),
+         persona("a1","ascendiente",80, dependencia=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=26000,cotizacionesSs=1651), cuotasSsEmpleadaHogar=1500),
+         list(id="h1",rol="descendiente",edad=0), list(id="h2",rol="descendiente",edad=0), list(id="h3",rol="descendiente",edad=2),
+         list(id="a1",rol="ascendiente",edad=80, dependencia=TRUE)))
+
 # 5n. Madrid — familia numerosa especial (% cuota autonómica) + cuidado de ascendiente
 add("md_fn_asc", "ES-MD", "biparental", "especial",
     list(persona("d1","declarante",44, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),

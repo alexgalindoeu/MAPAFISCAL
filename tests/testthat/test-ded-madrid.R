@@ -229,3 +229,139 @@ test_that("Madrid: empleada de hogar por convivir con un familiar con discapacid
     tipo_unidad_familiar="biparental")
   expect_length(ded(hc2, "individual"), 0)
 })
+
+# --- Catálogo completo (1-12-2026), cotejado con el Manual Práctico Renta 2025 ---------------
+md_ded <- function(h, modo = "individual", ej = 2025) {
+  h$ejercicio <- ej
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+md_sueldo <- function(x) list(dinerarias = x, cotizaciones_ss = round(x * 0.0635))
+
+test_that("Madrid: todas las deducciones cargadas están confirmadas y no queda ninguna pendiente", {
+  da <- cargar_parametros("ES-MD", 2025)$jurisdiccion$deducciones_autonomicas
+  expect_length(da$lista, 31)
+  expect_true(all(vapply(da$lista, function(d) identical(d$estado, "confirmado") && !is.null(d$fuente), logical(1))))
+  expect_length(da$pendientes, 0)
+})
+
+test_that("Madrid: el límite de la unidad familiar suma a los dos cónyuges también en individual", {
+  # base de cada uno < 30.930, pero la de la UF > 61.860: sin deducción por nacimiento
+  uf <- function(s1, s2, tipo = "biparental") nuevo_hogar("v","ES-MD", list(
+    persona("d1","declarante",34, trabajo = md_sueldo(s1)), persona("d2","conyuge",34, trabajo = md_sueldo(s2)),
+    persona("h1","descendiente",0, nacido_en_ejercicio = TRUE)), tipo_unidad_familiar = tipo)
+  expect_equal(md_ded(uf(33000, 33000))$nacimiento_adopcion, 360.85)     # 2 x 28.905: 57.810 <= 61.860
+  expect_null(md_ded(uf(33000, 48000))$nacimiento_adopcion)              # la del cónyuge la supera
+  # sin matrimonio, cada progenitor forma su propia unidad familiar: no se suma la del otro
+  expect_equal(md_ded(uf(33000, 48000, "ninguna"))$nacimiento_adopcion, 360.85)
+  # los ingresos de un hijo menor también cuentan
+  h <- uf(33000, 33000); h$miembros[[3]]$rentas_propias <- 5000
+  expect_null(md_ded(h)$nacimiento_adopcion)
+})
+
+test_that("Madrid: parto múltiple, 721,70 € más por cada hijo y solo el primer año (art. 4)", {
+  h <- function(multiple) nuevo_hogar("v","ES-MD", list(persona("d1","declarante",34, trabajo = md_sueldo(25000)),
+    persona("h1","descendiente",0), persona("h2","descendiente",0), persona("h3","descendiente",2)),
+    tipo_unidad_familiar = "monoparental", parto_multiple = multiple)
+  expect_equal(md_ded(h(FALSE))$nacimiento_adopcion, 2165.10)            # 3 x 721,70
+  expect_equal(md_ded(h(TRUE))$nacimiento_adopcion, 3608.50)             # + 2 x 721,70 (los de este año)
+})
+
+test_that("Madrid: cuidado de ascendientes solo por quien da derecho al mínimo (art. 7 bis)", {
+  h <- function(r) nuevo_hogar("v","ES-MD", list(persona("d1","declarante",50, trabajo = md_sueldo(30000)),
+    persona("a1","ascendiente",82, rentas_propias = r)))
+  expect_equal(md_ded(h(8000))$cuidado_ascendientes, 515.50)
+  expect_null(md_ded(h(9000))$cuidado_ascendientes)
+})
+
+test_that("Madrid: acogimiento familiar según el orden y con límite de renta (art. 6)", {
+  h <- function(n, s = 25000) nuevo_hogar("v","ES-MD", c(list(persona("d1","declarante",45, trabajo = md_sueldo(s))),
+    lapply(seq_len(n), function(i) persona(paste0("h", i), "descendiente", 1, acogimiento_familiar = TRUE))),
+    tipo_unidad_familiar = "monoparental")
+  expect_equal(md_ded(h(1))$acogimiento_familiar_menores, 618.60)
+  expect_equal(md_ded(h(4))$acogimiento_familiar_menores, 3247.65)       # 618,60 + 773,25 + 2 x 927,90
+  expect_null(md_ded(h(1))$nacimiento_adopcion)                          # no es un hijo nacido ni adoptado
+  expect_null(md_ded(h(1, 35000))$acogimiento_familiar_menores)          # base > 26.414,22
+})
+
+test_that("Madrid: adopción internacional, +50 % con los dos padres y compatible con la del art. 4", {
+  hijo <- function() persona("h1","descendiente",5, adopcion_internacional = TRUE, nacido_en_ejercicio = TRUE)
+  h1 <- nuevo_hogar("v","ES-MD", list(persona("d1","declarante",40, trabajo = md_sueldo(28000)), hijo()), tipo_unidad_familiar = "monoparental")
+  d <- md_ded(h1)
+  expect_equal(d$adopcion_internacional, 721.70); expect_equal(d$nacimiento_adopcion, 721.70)
+  h2 <- nuevo_hogar("v","ES-MD", list(persona("d1","declarante",40, trabajo = md_sueldo(28000)),
+    persona("d2","conyuge",40, trabajo = md_sueldo(20000)), hijo()), tipo_unidad_familiar = "biparental")
+  expect_equal(md_ded(h2)$adopcion_internacional, 541.28)                # 1.082,55 / 2
+  expect_equal(md_ded(h2, "conjunta")$adopcion_internacional, 1082.55)
+})
+
+test_that("Madrid: acogimiento de mayores, viviendas vacías y gastos del arrendador (arts. 7, 8 bis y 8 ter)", {
+  h <- nuevo_hogar("v","ES-MD", list(persona("d1","declarante",50, trabajo = md_sueldo(25000), personas_acogidas_mayores = 1,
+    viviendas_vacias_arrendadas = 1.5, gastos_arrendador_vivienda = 1200)))
+  d <- md_ded(h)
+  expect_equal(d$acogimiento_no_remunerado_mayores, 1546.50)
+  expect_equal(d$arrendamiento_viviendas_vacias, 1500)
+  expect_equal(d$gastos_arrendamiento_viviendas, 120)
+  h$miembros[[1]]$gastos_arrendador_vivienda <- 5000
+  expect_equal(md_ded(h)$gastos_arrendamiento_viviendas, 154.65)
+  # la persona acogida por los dos cónyuges se reparte
+  p <- nuevo_hogar("v","ES-MD", list(persona("d1","declarante",50, trabajo = md_sueldo(25000), personas_acogidas_mayores = 1),
+    persona("d2","conyuge",50, trabajo = md_sueldo(20000))), tipo_unidad_familiar = "biparental")
+  expect_equal(md_ded(p)$acogimiento_no_remunerado_mayores, 773.25)
+})
+
+test_that("Madrid: donativos con base máxima del 10 % de la base liquidable (arts. 9 y 18.3)", {
+  h <- function(x) nuevo_hogar("v","ES-MD", list(persona("d1","declarante",40, trabajo = list(dinerarias = 32000, cotizaciones_ss = 2000), donativos_fundaciones_madrid = x)))
+  expect_equal(md_ded(h(500))$donativos_fundaciones_clubes_deportivos, 75)
+  # base liquidable 32.000 − 2.000 − 2.000 = 28.000: base máxima 2.800 -> 420
+  expect_equal(md_ded(h(9000))$donativos_fundaciones_clubes_deportivos, 420)
+})
+
+test_that("Madrid: vivienda — tipos de interés, nacimiento y despoblación, con sus incompatibilidades", {
+  h <- function(edad = 40, s = 28000, ...) nuevo_hogar("v","ES-MD", list(persona("d1","declarante", edad, trabajo = md_sueldo(s), ...)))
+  expect_equal(md_ded(h(exceso_intereses_hipoteca_euribor = 800))$incremento_costes_financiacion_vivienda, 200)
+  expect_equal(md_ded(h(exceso_intereses_hipoteca_euribor = 3000))$incremento_costes_financiacion_vivienda, 300)
+  expect_null(md_ded(h(s = 45000, exceso_intereses_hipoteca_euribor = 800))$incremento_costes_financiacion_vivienda)   # UF > 30.930
+  # arts. 10 y 12: solo la mayor
+  d <- md_ded(h(28, exceso_intereses_hipoteca_euribor = 800, intereses_hipoteca_vivienda_habitual = 2000))
+  expect_equal(sum(unlist(d[grep("intereses|costes", names(d))])), 500)
+  # 1 % del precio con tope anual; arts. 13 y 10 ter, incompatibles
+  expect_equal(md_ded(h(precio_adquisicion_vivienda_nacimiento = 120000))$adquisicion_vivienda_por_nacimiento, 1200)
+  expect_equal(md_ded(h(precio_adquisicion_vivienda_nacimiento = 250000))$adquisicion_vivienda_por_nacimiento, 1546.50)
+  # la edad solo se exige el año de la compra
+  expect_equal(md_ded(h(40, precio_adquisicion_vivienda_despoblacion = 90000))$adquisicion_vivienda_municipios_despoblacion, 900)
+  d2 <- md_ded(h(precio_adquisicion_vivienda_nacimiento = 120000, precio_adquisicion_vivienda_despoblacion = 120000))
+  expect_length(d2[grep("adquisicion_vivienda", names(d2))], 1)
+  expect_equal(md_ded(h(34, cambio_residencia_despoblacion = TRUE))$cambio_residencia_municipio_despoblacion, 1000)
+})
+
+test_that("Madrid: estudios, autoempleo e inversiones (arts. 12 bis, 15, 16, 17 y 17 bis)", {
+  h <- function(edad = 30, s = 60000, ...) nuevo_hogar("v","ES-MD", list(persona("d1","declarante", edad, trabajo = md_sueldo(s), ...)))
+  expect_equal(md_ded(h(intereses_prestamo_estudios = 640))$intereses_prestamos_estudios, 640)
+  expect_equal(md_ded(h(34, alta_censo_primera_vez = TRUE))$autoempleo_jovenes, 1031)
+  expect_null(md_ded(h(35, alta_censo_primera_vez = TRUE))$autoempleo_jovenes)
+  d <- md_ded(h(50, inversion_nueva_creacion_md = 30000, inversion_laborales_cooperativas_md = 10000, inversion_universidades_md = 30000, inversion_mab = 60000))
+  expect_equal(d$inversion_entidades_nueva_creacion, 9279)
+  expect_equal(d$inversion_sociedades_laborales_cooperativas, 5000)
+  expect_equal(d$inversion_entidades_universidades, 12372)
+  expect_equal(d$inversion_mab, 10310)
+  expect_equal(md_ded(h(50, inversion_nuevo_residente_md = 10000))$nuevos_contribuyentes_extranjero, 2000)
+})
+
+test_that("Madrid: empleada de hogar por dependencia (art. 11 bis.2, letras b y d) y por un hermano", {
+  h <- function(..., asc = NULL) nuevo_hogar("v","ES-MD", c(list(persona("d1","declarante",50, trabajo = md_sueldo(30000), cuotas_ss_empleada_hogar = 1200, ...)), asc))
+  dep <- function(edad) list(persona("a1","ascendiente", edad, dependencia = TRUE))
+  expect_equal(md_ded(h(asc = dep(80)))$empleada_hogar_familiar_discapacidad, 300)
+  expect_equal(md_ded(h(dependencia = TRUE))$empleada_hogar_contribuyente_discapacidad, 300)
+  expect_equal(md_ded(h(convive_hermano_dependiente = TRUE))$empleada_hogar_familiar_discapacidad, 300)
+  expect_length(md_ded(h())[grep("empleada", names(md_ded(h())))], 0)
+})
+
+test_that("Madrid 2026: añade la matrícula de jóvenes que trabajan (art. 12 ter) y mantiene el resto", {
+  h <- function(edad, x = 600, ...) nuevo_hogar("v","ES-MD", list(persona("d1","declarante", edad, matricula_estudios_joven = x, ...)))
+  expect_equal(md_ded(h(25, trabajo = md_sueldo(22000)), ej = 2026)$estudios_jovenes_empleados, 300)
+  expect_equal(md_ded(h(25, 2000, trabajo = md_sueldo(22000)), ej = 2026)$estudios_jovenes_empleados, 400)
+  expect_null(md_ded(h(30, trabajo = md_sueldo(22000)), ej = 2026)$estudios_jovenes_empleados)
+  expect_null(md_ded(h(25, capital_mobiliario = list(intereses = 20000)), ej = 2026)$estudios_jovenes_empleados)
+  expect_null(md_ded(h(25, trabajo = md_sueldo(22000)))$estudios_jovenes_empleados)      # no existe en 2025
+  expect_length(cargar_parametros("ES-MD", 2026)$jurisdiccion$deducciones_autonomicas$lista, 32)
+})

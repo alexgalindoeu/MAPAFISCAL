@@ -22,6 +22,18 @@ export const CAMPO = {
   cuotas_ss_empleada_hogar: "las cotizaciones a la Seguridad Social de la persona empleada del hogar que paga el contribuyente",
   gastos_deporte: "los gastos en ejercicio físico y práctica deportiva",
   intereses_hipoteca_vivienda_habitual: "los intereses pagados en el año por el préstamo hipotecario para la adquisición de la vivienda habitual",
+  intereses_prestamo_estudios: "los intereses pagados en el año por préstamos de entidades de crédito para cursar estudios de Grado, Máster o Doctorado, propios, del cónyuge o de los descendientes que dan derecho al mínimo",
+  matricula_estudios_joven: "la matrícula de un curso completo de Grado universitario oficial o de un ciclo formativo de grado superior",
+  exceso_intereses_hipoteca_euribor: "lo pagado de más en el año en intereses de la hipoteca de la vivienda habitual (a tipo variable, anterior al año y de una vivienda de hasta 390.000 €) respecto de los que habrían salido, mes a mes, con el euríbor de diciembre de 2022",
+  donativos_fundaciones_madrid: "las cantidades donadas a fundaciones y a clubes deportivos elementales y básicos inscritos en los registros de la Comunidad de Madrid",
+  gastos_arrendador_vivienda: "los gastos de conservación y reparación, formalización del contrato, seguros de daños e impagos y certificado energético de las viviendas que se alquilan",
+  precio_adquisicion_vivienda_nacimiento: "lo que costó, con gastos e impuestos, la vivienda habitual (el 10 % repartido en diez años), comprada desde 2023 en los tres años siguientes al nacimiento o la adopción de un hijo",
+  precio_adquisicion_vivienda_despoblacion: "lo que costó, con gastos e impuestos, la vivienda habitual (el 10 % repartido en diez años), comprada desde 2024, con menos de 35 años, en un municipio de menos de 2.500 habitantes",
+  inversion_nueva_creacion_md: "las cantidades invertidas en la constitución o ampliación de capital de sociedades anónimas o limitadas nuevas o de reciente creación con domicilio en la Comunidad de Madrid",
+  inversion_laborales_cooperativas_md: "las cantidades invertidas en la constitución o ampliación de capital de sociedades laborales y cooperativas",
+  inversion_universidades_md: "las cantidades invertidas en sociedades creadas o participadas por universidades o centros de investigación",
+  inversion_mab: "las cantidades invertidas en ampliaciones de capital u ofertas públicas del segmento de empresas en expansión del Mercado Alternativo Bursátil",
+  inversion_nuevo_residente_md: "lo invertido en valores por quien traslada su residencia a la Comunidad de Madrid sin haber residido en España los cinco años anteriores, mantenidos seis años",
   gastos_veterinarios: "los gastos veterinarios obligatorios (vacunas, desparasitación, tratamientos obligatorios y esterilización preceptiva) de animales de compañía adquiridos desde 2025 o de perros de asistencia",
   gastos_cuidado_hijos: "las cantidades pagadas por el cuidado de los hijos (persona empleada del hogar o escuela infantil)",
   gastos_libros_texto: "la compra de libros de texto y material escolar",
@@ -38,6 +50,23 @@ export const CAMPO = {
 };
 // circunstancia personal de las deducciones `fija_por_persona_flag`
 const FLAG = { enfermedad_celiaca: "enfermedad celíaca diagnosticada" };
+// circunstancia del hijo (solo_hijos_con) y del contribuyente (requiere_flag_contribuyente)
+const HIJO_CON = { acogimiento_familiar: "menor en acogimiento familiar durante más de 183 días del año", adopcion_internacional: "hijo adoptado en el año en adopción internacional" };
+const CONTRIBUYENTE_CON = {
+  alta_censo_primera_vez: "Que se dé de alta por primera vez en el censo de empresarios, profesionales y retenedores en el año, y se mantenga al menos un año",
+  cambio_residencia_despoblacion: "Que traslade su residencia habitual, con menos de 35 años, a un municipio de menos de 2.500 habitantes, comprando o alquilando la vivienda, y la mantenga ese año y los tres siguientes"
+};
+const UNIDAD = { viviendas_vacias_arrendadas: "vivienda que llevaba al menos un año vacía y se alquila con un contrato de tres años o más, en el año del contrato (en proporción a la titularidad)",
+  personas_acogidas_mayores: "persona mayor de 65 años (sin parentesco hasta el cuarto grado) o con discapacidad de al menos el 33 % acogida sin contraprestación más de 183 días del año" };
+// deducciones que salen en la página del territorio pero sin página propia (decisión: no crear más páginas)
+// «territorio:id»: el mismo id puede tener página en otro territorio
+const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:familias_enfermedad_celiaca", "ES-AN:gastos_veterinarios",
+  ...["arrendamiento_vivienda_habitual", "nacimiento_adopcion", "cuidado_ascendientes", "cuidado_hijos_menores_3_empleada_hogar",
+    "familias_dos_descendientes_ingresos_reducidos", "intereses_prestamo_vivienda_jovenes", "adopcion_internacional", "acogimiento_familiar_menores",
+    "acogimiento_no_remunerado_mayores", "gastos_arrendamiento_viviendas", "arrendamiento_viviendas_vacias",
+    "donativos_fundaciones_clubes_deportivos", "incremento_costes_financiacion_vivienda", "cambio_residencia_municipio_despoblacion",
+    "adquisicion_vivienda_municipios_despoblacion", "intereses_prestamos_estudios", "adquisicion_vivienda_por_nacimiento",
+    "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x)]);
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción" };
 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
@@ -49,7 +78,9 @@ const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_ga
   "base_max_individual", "base_max_conjunta", "base_min_individual", "base_min_conjunta",
   "miembros_uf_hijos_edad_max", "descendientes_min", "descendientes_max", "descendientes_edad_max_cuenta",
   "prorratea_desempleo"]);
-const EXPLICADAS = new Set(["requiere_familia_numerosa", "familia_numerosa_categoria", "requiere_familia_numerosa_reciente",
+for (const k of ["solo_hijos_con", "incremento_ambos_progenitores", "campo_del_hogar", "multiple_solo_primer_anio", "dependencia_vale",
+  "familiar_dependencia", "base_max_pct_base_liquidable", "gasto_solo_de_quien_cumple"]) INTERNAS.add(k);
+const EXPLICADAS = new Set(["base_max_unidad_familiar", "requiere_flag_contribuyente", "aplicar_al_final", "requiere_familia_numerosa", "familia_numerosa_categoria", "requiere_familia_numerosa_reciente",
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
@@ -95,7 +126,18 @@ function cuanto(d) {
   const lim = d.limite != null ? `, con un máximo de ${eur(d.limite)}${d.limite_conjunta != null ? ` (${eur(d.limite_conjunta)} en tributación conjunta)` : ""}` : "";
   switch (d.tipo) {
     case "fija": return eur(d.importe) + (d.por_declarante_en_conjunta ? " (en tributación conjunta, por cada cónyuge que cumpla los requisitos)" : "");
+    case "fija_por_unidad":
+      if (!UNIDAD[d.campo]) return null;
+      return `${eur(d.importe)} por cada ${UNIDAD[d.campo]}`;
     case "fija_por_hijo": {
+      if (d.solo_hijos_con != null) {
+        const q = HIJO_CON[d.solo_hijos_con], o = d.importes_por_orden;
+        if (!q) return null;
+        let t = o ? `Por cada ${q}: ${Object.entries(o).map(([k, v]) => `${eur(v)} por el ${ORDINAL[parseInt(k)]}${k.endsWith("+") ? " y siguientes" : ""}`).join(", ").replace(/, ([^,]*)$/, " y $1")}`
+          : `${eur(d.importe)} por cada ${q}`;
+        if (d.incremento_ambos_progenitores) t += `, un ${pctTipo(d.incremento_ambos_progenitores)} más si convive con los dos padres adoptivos`;
+        return t;
+      }
       let s = `${eur(d.importe)} por cada hijo`;
       if (d.hijos_desde_orden) s += ` a partir del ${d.hijos_desde_orden}.º`;
       if (d.edad_hijo_min != null && d.edad_hijo_max != null) s += ` de entre ${d.edad_hijo_min} y ${d.edad_hijo_max} años`;
@@ -111,15 +153,17 @@ function cuanto(d) {
       const desde = d.anios_ventana_desde || 1, hasta = d.anios_ventana || 1;
       if (desde > 1) s += `, en cada uno de los ${hasta - desde + 1} años siguientes al del nacimiento o la adopción`;
       else if (hasta === 1) s += " nacido o adoptado en el año";
+      else if (hasta === 3) s += " nacido o adoptado, en el año del nacimiento o la adopción y en los dos siguientes";
       else return null;
       if (d.importe_multiple) s += d.multiple_por_hijo
-        ? `; en partos o adopciones múltiples, ${eur(d.importe_multiple)} más por cada hijo`
+        ? `; en partos o adopciones múltiples, ${eur(d.importe_multiple)} más por cada hijo${d.multiple_solo_primer_anio ? " el primer año" : ""}`
         : `; en partos o adopciones múltiples, ${eur(d.importe_multiple)} más`;
       return s;
     }
     case "fija_por_ascendiente": {
       let s = `${eur(d.importe)} por cada ascendiente mayor de ${(d.edad_ascendiente_min ?? 65) - 1} años`;
       if (d.ascendiente_discapacidad === "65_mas") s += ` o mayor de ${(d.edad_ascendiente_min_discapacidad ?? 1) - 1} años con un grado de discapacidad igual o superior al 65 %`;
+      else if (d.ascendiente_discapacidad == null) s += " o con un grado de discapacidad igual o superior al 33 %";
       else if (d.ascendiente_discapacidad !== false) return null;
       if (d.requiere_minimo_ascendiente) s += " que dé derecho al mínimo por ascendientes";
       return s;
@@ -173,7 +217,13 @@ function requisitos(d) {
     if (d.requiere_discapacidad_grado !== "65_mas") return null;
     r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 65 %");
   }
-  if (d.requiere_discapacidad_contribuyente) r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 33 %");
+  if (d.requiere_discapacidad_contribuyente) r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 33 %" + (d.dependencia_vale ? " o un grado de dependencia reconocido" : ""));
+  if (d.requiere_flag_contribuyente != null) {
+    if (!CONTRIBUYENTE_CON[d.requiere_flag_contribuyente]) return null;
+    r.push(CONTRIBUYENTE_CON[d.requiere_flag_contribuyente]);
+  }
+  if (d.base_max_pct_base_liquidable != null) r.push(`Que la base de la deducción no supere el ${pctTipo(d.base_max_pct_base_liquidable)} de la base liquidable`);
+  if (d.aplicar_al_final) r.push("Se aplica después del resto de deducciones; lo que no cabe en la cuota puede pasar a los cinco años siguientes");
   if (d.requiere_discapacidad_65_de) {
     const q = conQuien(d.requiere_discapacidad_65_de); if (!q) return null;
     r.push(`Que ${q} tenga un grado de discapacidad igual o superior al 65 %`);
@@ -193,7 +243,9 @@ function requisitos(d) {
   if (d.requiere_trabajo_o_actividad) r.push("Obtener rendimientos del trabajo (también pensiones) o de actividades económicas");
   if (d.municipio_hab_max != null) r.push(`Residir en un municipio de menos de ${miles(String(d.municipio_hab_max + 1))} habitantes`);
   if (d.requiere_zona_despoblada) r.push("Residir en uno de los municipios que la comunidad considera en riesgo de despoblación");
-  if (d.requiere_familiar_discapacidad_conviviente) r.push("Convivir con un descendiente o ascendiente que dé derecho al mínimo, o con el cónyuge, con un grado de discapacidad igual o superior al 33 % (el cónyuge, con rentas de hasta 8.000 €)");
+  if (d.requiere_familiar_discapacidad_conviviente) r.push(d.familiar_dependencia
+    ? "Convivir con un descendiente o ascendiente que dé derecho al mínimo, con el cónyuge o con un hermano (estos dos, con rentas de hasta 8.000 €) que tenga un grado de discapacidad igual o superior al 33 % o sea mayor de 65 años con un grado de dependencia"
+    : "Convivir con un descendiente o ascendiente que dé derecho al mínimo, o con el cónyuge, con un grado de discapacidad igual o superior al 33 % (el cónyuge, con rentas de hasta 8.000 €)");
   if (d.requiere_actividad_o_prestacion) r.push("Que el empleador trabaje por cuenta propia o ajena o cobre una pensión o una prestación por desempleo");
   if (d.requiere_familiar_gastos_asistencia) r.push("Que algún descendiente o ascendiente con discapacidad necesite la ayuda de terceras personas y dé derecho al mínimo por gastos de asistencia");
   if (d.requiere_progenitores_trabajan) r.push("Que los progenitores obtengan rendimientos del trabajo o de actividades económicas");
@@ -207,6 +259,7 @@ function requisitos(d) {
     else if (ri) r.push(`Que ${base} ${ri} en tributación individual`);
     else r.push(`Que ${base} ${rc} en tributación conjunta`);
   }
+  if (d.base_max_unidad_familiar != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_unidad_familiar)}`);
   if (d.base_max_por_miembro_uf != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_por_miembro_uf)} por cada miembro de la unidad familiar`);
   if (d.base_max_progenitores_descendientes != null) r.push(`Que la suma de las bases imponibles general y del ahorro de los contribuyentes con derecho al mínimo por esos hijos (declaren individual o conjuntamente) y de los propios hijos no supere ${eur(d.base_max_progenitores_descendientes)}`);
   if (d.base_ahorro_max != null) r.push(`Que la base imponible del ahorro no supere ${eur(d.base_ahorro_max)}`);
@@ -376,7 +429,12 @@ const listaO = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " o " + xs[xs.
 function cuantiaCorta(d) {
   switch (d.tipo) {
     case "fija": return [d.importe, eur(d.importe), ""];
-    case "fija_por_hijo": return [d.importe, eur(d.importe), "por hijo"];
+    case "fija_por_unidad": return [d.importe, eur(d.importe), d.campo === "viviendas_vacias_arrendadas" ? "por vivienda" : "por persona"];
+    case "fija_por_hijo": {
+      const v = d.importes_por_orden ? Object.values(d.importes_por_orden) : [d.importe];
+      const a = Math.min(...v), b = Math.max(...v);
+      return [a, a === b ? eur(a) : `de ${eur(a)} a ${eur(b)}`, d.solo_hijos_con === "acogimiento_familiar" ? "por menor" : "por hijo"];
+    }
     case "fija_por_hijo_nacido": {
       const v = d.importes_por_orden ? Object.values(d.importes_por_orden) : [d.importe];
       const a = Math.min(...v), b = Math.max(...v);
@@ -518,8 +576,9 @@ export function paginaDeducciones(codigo, t, generado, avisos, ejercicio = 2025)
       const r = redactarFicha(f);
       if (r.error) { avisos.push(`${codigo}: «${f.titulo}» no se publica (${r.error})`); continue; }
       // Página propia solo si la fuente primaria va enlazada (si no, queda solo en la lista).
-      const slug = r.boe.length || r.url_aeat ? slugUnico(f.titulo) : null;
-      if (!slug) avisos.push(`${codigo}: «${f.titulo}» sin página propia (fuente sin enlace)`);
+      const sinPagina = f.supuestos.some(d => SIN_PAGINA.has(codigo + ":" + d.id));
+      const slug = !sinPagina && (r.boe.length || r.url_aeat) ? slugUnico(f.titulo) : null;
+      if (!slug && !sinPagina) avisos.push(`${codigo}: «${f.titulo}» sin página propia (fuente sin enlace)`);
       fichas.push({ titulo: r.titulo, html: htmlFicha(r, slug && base + slug + "/"), slug, redaccion: r, ficha: f });
     }
   } else {
