@@ -133,7 +133,7 @@ function cuanto(d) {
       if (d.solo_hijos_con != null) {
         const q = HIJO_CON[d.solo_hijos_con], o = d.importes_por_orden;
         if (!q) return null;
-        let t = o ? `Por cada ${q}: ${Object.entries(o).map(([k, v]) => `${eur(v)} por el ${ORDINAL[parseInt(k)]}${k.endsWith("+") ? " y siguientes" : ""}`).join(", ").replace(/, ([^,]*)$/, " y $1")}`
+        let t = o ? `Por cada ${q}: ${Object.entries(o).map(([k, v]) => `${eur(v)} por el ${parseInt(k) === 1 ? "primero" : ORDINAL[parseInt(k)]}${k.endsWith("+") ? " y siguientes" : ""}`).join(", ").replace(/, ([^,]*)$/, " y $1")}`
           : `${eur(d.importe)} por cada ${q}`;
         if (d.incremento_ambos_progenitores) t += `, un ${pctTipo(d.incremento_ambos_progenitores)} más si convive con los dos padres adoptivos`;
         return t;
@@ -161,7 +161,7 @@ function cuanto(d) {
       return s;
     }
     case "fija_por_ascendiente": {
-      let s = `${eur(d.importe)} por cada ascendiente mayor de ${(d.edad_ascendiente_min ?? 65) - 1} años`;
+      let s = `${eur(d.importe)} por cada ascendiente de ${d.edad_ascendiente_min ?? 65} años o más`;
       if (d.ascendiente_discapacidad === "65_mas") s += ` o mayor de ${(d.edad_ascendiente_min_discapacidad ?? 1) - 1} años con un grado de discapacidad igual o superior al 65 %`;
       else if (d.ascendiente_discapacidad == null) s += " o con un grado de discapacidad igual o superior al 33 %";
       else if (d.ascendiente_discapacidad !== false) return null;
@@ -239,7 +239,7 @@ function requisitos(d) {
     else r.push(`Tener ${b} hijos${que} como máximo`);
   }
   if (d.descendientes_con_minimo_min != null) r.push(`Tener al menos ${hijos(d.descendientes_con_minimo_min)} que den derecho al mínimo por descendientes`);
-  if (d.descendiente_edad_max != null) r.push(`Tener algún hijo${edadHijos(d.descendiente_edad_max)}`);
+  if (d.descendiente_edad_max != null) r.push(`Tener algún hijo${edadHijos(d.descendiente_edad_max).replace("menores", "menor")}`);
   if (d.requiere_trabajo_o_actividad) r.push("Obtener rendimientos del trabajo (también pensiones) o de actividades económicas");
   if (d.municipio_hab_max != null) r.push(`Residir en un municipio de menos de ${miles(String(d.municipio_hab_max + 1))} habitantes`);
   if (d.requiere_zona_despoblada) r.push("Residir en uno de los municipios que la comunidad considera en riesgo de despoblación");
@@ -423,7 +423,10 @@ export function fichaForal(clave, b, t, regimen, enlace) {
 // Cuantía y límite en corto de cada supuesto, para la tabla de arriba; el detalle (requisitos,
 // reducciones por renta, incrementos) está en la ficha de cada deducción.
 // Base del porcentaje en corto; por defecto, «del gasto».
-const BASE_CORTA = { alquiler_vivienda_pagos: "de lo pagado", donativos_lengua_catalana: "de lo donado", donativos_investigacion: "de lo donado",
+const BASE_CORTA = { precio_adquisicion_vivienda_nacimiento: "del precio, cada año", precio_adquisicion_vivienda_despoblacion: "del precio, cada año",
+  intereses_prestamo_estudios: "de los intereses", intereses_hipoteca_vivienda_habitual: "de los intereses", exceso_intereses_hipoteca_euribor: "de lo pagado de más", donativos_fundaciones_madrid: "de lo donado",
+  inversion_nueva_creacion_md: "de lo invertido", inversion_laborales_cooperativas_md: "de lo invertido", inversion_universidades_md: "de lo invertido", inversion_mab: "de lo invertido", inversion_nuevo_residente_md: "de lo invertido",
+  alquiler_vivienda_pagos: "de lo pagado", donativos_lengua_catalana: "de lo donado", donativos_investigacion: "de lo donado",
   inversion_cooperativas_cat: "de lo aportado", rehabilitacion_vivienda_pagos: "de lo invertido" };
 const listaO = xs => xs.length > 1 ? xs.slice(0, -1).join(", ") + " o " + xs[xs.length - 1] : xs[0];
 function cuantiaCorta(d) {
