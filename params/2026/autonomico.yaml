@@ -5,7 +5,8 @@
 # cambios de 2026 por territorio (escala, mínimos, deducciones), con su norma y su
 # fuente. Ojo con la herencia: `deducciones_autonomicas: lista:` es una lista sin
 # nombre, así que si un territorio la redefine para 2026 hay que escribirla entera
-# (igual que `tramos`).
+# (igual que `tramos`). Para cambios sueltos: `lista_anadir` (nuevas) y `lista_cambiar`
+# ({ id: { clave: valor } }), ver R/01_parametros.R.
 #
 # ESCALAS Y MÍNIMOS DE 2026 — cotejo del 11-11-2026
 #   Resumen oficial: Ministerio de Hacienda (SGFAL), «Tributación Autonómica. Medidas 2026»,
@@ -61,6 +62,26 @@ meta:
   escalas_estado: provisional   # 12 confirmadas; AN, GA y CN, pendientes de un proyecto de ley
 
 territorios:
+
+  # Madrid: comparado artículo a artículo (arts. 3 a 18 DL 1/2010) el texto consolidado del BOE
+  # vigente en 2025 (p=20250627) con los de 2026 (p=20251229 y p=20260710): la única novedad en
+  # deducciones es el art. 12 ter (DF 1.ª.4 de la Ley 6/2025, en vigor desde el 1-1-2026).
+  ES-MD:
+    deducciones_autonomicas:
+      lista_anadir:
+        # Aproximación: los 300 días de alta, los 5 meses simultáneos y el curso completo los declara
+        # el usuario al indicar el gasto. No vale con contrato de formación.
+        - id: estudios_jovenes_empleados
+          norma: "Arts. 12 ter y 18.4.f) DL 1/2010 Madrid"
+          estado: confirmado
+          fuente: "Art. 12 ter DL 1/2010, añadido por la disposición final 1.4 de la Ley 6/2025, de 23 de diciembre (BOE-A-2026-3218), en vigor desde el 1-1-2026; versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20260710)"
+          tipo: porcentaje_campo
+          campo: matricula_estudios_joven
+          porcentaje: 0.50
+          limite: 400
+          edad_max: 30
+          gasto_solo_de_quien_cumple: true
+          requiere_trabajo_o_actividad: true
 
   ES-EX:
     escala_general_autonomica:

@@ -35,6 +35,30 @@ fusionar_params <- function(base, cambios) {
   base
 }
 
+# Cambios sueltos en la lista de deducciones de un territorio respecto del ejercicio del que
+# hereda, sin volver a escribirla entera: `lista_anadir` (deducciones nuevas) y
+# `lista_cambiar: { <id>: { clave: valor } }` (fusión por clave; `<id>: ~` la elimina).
+.cambios_lista_deducciones <- function(r) {
+  for (t in names(r$territorios)) {
+    da <- r$territorios[[t]]$deducciones_autonomicas
+    if (is.null(da$lista_anadir) && !"lista_cambiar" %in% names(da)) next
+    ids <- vapply(da$lista, function(d) d$id %||% "", character(1))
+    cambios <- da[["lista_cambiar"]]
+    for (id in names(cambios)) {
+      if (!id %in% ids) stop(sprintf("irpfsim: lista_cambiar de %s: no existe «%s».", t, id), call. = FALSE)
+      if (is.null(cambios[[id]])) { da$lista <- da$lista[ids != id]; ids <- ids[ids != id] }
+      else { k <- which(ids == id)[1]; da$lista[[k]] <- fusionar_params(da$lista[[k]], cambios[[id]]) }
+    }
+    for (d in da[["lista_anadir"]]) {
+      if (d$id %in% ids) stop(sprintf("irpfsim: lista_anadir de %s: «%s» ya existe.", t, d$id), call. = FALSE)
+      da$lista[[length(da$lista) + 1]] <- d; ids <- c(ids, d$id)
+    }
+    da[["lista_anadir"]] <- NULL; da[["lista_cambiar"]] <- NULL
+    r$territorios[[t]]$deducciones_autonomicas <- da
+  }
+  r
+}
+
 #' Lee un fichero de parámetros de un ejercicio, resolviendo su herencia.
 leer_params <- function(ejercicio, fichero, base = .params_dir()) {
   ruta <- file.path(base, as.character(ejercicio), fichero)
@@ -51,6 +75,7 @@ leer_params <- function(ejercicio, fichero, base = .params_dir()) {
   ruta_padre <- file.path(base, padre)
   if (!file.exists(ruta_padre)) stop(sprintf("irpfsim: %s hereda de %s, que no existe.", ruta, padre), call. = FALSE)
   r <- fusionar_params(.resolver_herencia(ruta_padre, base, c(vistos, ruta)), x)
+  r <- .cambios_lista_deducciones(r)
   r$meta$hereda_de <- padre
   r
 }

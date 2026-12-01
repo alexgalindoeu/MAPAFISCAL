@@ -76,6 +76,7 @@
     const m = { id, rol, edad: pos(p.edad) || 40, discapacidad: disc };
     if (disc !== "no" && p.movilidadReducida) m.movilidadReducida = true;
     if (disc !== "no" && p.ayudaTerceros) m.ayudaTerceros = true;
+    for (const f of Object.keys(FLAGS_PERSONA)) if (p[camel(f)] === true) m[camel(f)] = true;
     m.desempleado = !!p.desempleado;
     if (p.desempleado) m.mesesDesempleo = Math.max(1, Math.min(12, Math.round(n(p.mesesDesempleo)) || 12));
 
@@ -155,12 +156,15 @@
       const m = { id: "h" + (i + 1), rol: "descendiente", edad, rentasPropias: pos(h.rentas), nacidoEnEjercicio: edad === 0 };
       if (["33_64", "65_mas"].includes(h.discapacidad)) m.discapacidad = h.discapacidad;
       if (h.compartida) m.convivenciaMeses = 0;      // custodia compartida: el mínimo se reparte (factor 0,5)
+      for (const f of Object.keys(FLAGS_PERSONA)) if (h[camel(f)] === true) m[camel(f)] = true;
+      if (m.adopcionInternacional) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
       for (const [c, v] of Object.entries(h.gastos || {})) if (pos(v) > 0) m[camel(c)] = pos(v);
       miembros.push(m);
     });
     (e.ascendientes || []).forEach((a, i) => {
       const m = { id: "a" + (i + 1), rol: "ascendiente", edad: Math.round(pos(a.edad)), rentasPropias: pos(a.rentas) };
       if (["33_64", "65_mas"].includes(a.discapacidad)) m.discapacidad = a.discapacidad;
+      for (const f of Object.keys(FLAGS_PERSONA)) if (a[camel(f)] === true) m[camel(f)] = true;
       miembros.push(m);
     });
     const hab = parseInt(e.municipio, 10);
@@ -206,6 +210,7 @@
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
       colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes
     });
+    for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
       const amort = n(i.amortizacion);
       return { ingresos: n(i.ingresos), financieros: n(i.gastosFinancieros),
@@ -245,8 +250,10 @@
     e.personas.d2 = d2 ? personaDesdeMiembro(d2) : personaInicial(0);
     e.gastos = gastosLibres(d1);
     e.hijos = ms.filter(m => m.rol === "descendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no",
-      compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m) }));
-    e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias) }));
+      compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
+      ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
+    e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
+      ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.familiaNumerosa = h.familiaNumerosa || "no";
     e.fnReciente = !!h.familiaNumerosaReciente;
     e.tituloMonoparental = h.tituloMonoparental || "no";
@@ -334,6 +341,8 @@
     gastos_cuidado_hijos: "Cuidado de hijos pequeños (guardería o cuidador)",
     gastos_conciliacion_menores: "Cuidado de hijos menores de 6 años",
     gastos_deporte: "Gimnasio, clubes y actividades deportivas",
+    intereses_hipoteca_vivienda_habitual: "Intereses de la hipoteca de tu vivienda habitual",
+    gastos_veterinarios: "Veterinario de tu animal de compañía (vacunas, desparasitación, esterilización)",
     gastos_emancipacion: "Gastos de emancipación (mudanza, mobiliario, fianza)",
     gastos_estudios_no_superiores: "Gastos de estudios no universitarios de tus hijos",
     gastos_enfermedad: "Gastos de enfermedad (consultas, dentista, óptica)",
@@ -347,17 +356,58 @@
     donativos_lengua_catalana: "Donativos para el fomento de la lengua catalana",
     donativos_investigacion: "Donativos a centros de investigación",
     inversion_angel_inversor: "Inversión en empresas de nueva creación",
-    inversion_cooperativas_cat: "Aportaciones al capital de cooperativas"
+    inversion_cooperativas_cat: "Aportaciones al capital de cooperativas",
+    intereses_prestamo_estudios: "Intereses de un préstamo para estudios universitarios (tuyos, de tu cónyuge o de tus hijos)",
+    matricula_estudios_joven: "Matrícula de grado o FP superior, si tienes menos de 30 años y trabajas (al menos 300 días de alta)",
+    exceso_intereses_hipoteca_euribor: "Hipoteca variable: lo que has pagado de más en intereses respecto del euríbor de diciembre de 2022 (vivienda de hasta 390.000 €)",
+    donativos_fundaciones_madrid: "Donativos a fundaciones y clubes deportivos inscritos en la Comunidad de Madrid",
+    gastos_arrendador_vivienda: "Si alquilas una vivienda: reparaciones, contrato, seguros y certificado energético",
+    viviendas_vacias_arrendadas: "Viviendas que llevaban un año vacías y alquilaste este año (si tienes una parte, pon la parte: 0,5)",
+    personas_acogidas_mayores: "Personas mayores de 65 años o con discapacidad que acoges sin cobrar (no familiares si son mayores)",
+    precio_adquisicion_vivienda_nacimiento: "Precio de la vivienda comprada desde 2023 en los tres años siguientes a nacer o adoptar un hijo (con gastos e impuestos)",
+    precio_adquisicion_vivienda_despoblacion: "Precio de la vivienda comprada desde 2024, con menos de 35 años, en un municipio de menos de 2.500 habitantes",
+    inversion_nueva_creacion_md: "Inversión en acciones de empresas nuevas o recientes de Madrid",
+    inversion_laborales_cooperativas_md: "Inversión en sociedades laborales o cooperativas",
+    inversion_universidades_md: "Inversión en empresas de universidades o centros de investigación",
+    inversion_mab: "Inversión en empresas en expansión del mercado alternativo bursátil",
+    inversion_nuevo_residente_md: "Inversiones al trasladarte a Madrid desde el extranjero (sin residir en España los cinco años anteriores)"
   };
+  // campos que se cuentan por unidades, no en euros
+  const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores"]);
+  // campos poco frecuentes: se agrupan en un desplegable para no alargar el paso de gastos
+  const POCO_FRECUENTES = new Set(["exceso_intereses_hipoteca_euribor", "viviendas_vacias_arrendadas", "personas_acogidas_mayores",
+    "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
+    "precio_adquisicion_vivienda_despoblacion", "inversion_nueva_creacion_md", "inversion_laborales_cooperativas_md",
+    "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
+  // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
+  // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios
+  const FLAGS_PERSONA = {
+    enfermedad_celiaca: "Enfermedad celíaca diagnosticada (con informe médico oficial)",
+    dependencia: "Grado de dependencia reconocido",
+    acogimiento_familiar: "Está en acogimiento familiar (más de 183 días del año)",
+    adopcion_internacional: "Adoptado este año en adopción internacional",
+    alta_censo_primera_vez: "Alta por primera vez como autónomo este año (censo de Hacienda), menos de 35 años",
+    cambio_residencia_despoblacion: "Traslado, este año o el anterior y con menos de 35 años, a un municipio de menos de 2.500 habitantes",
+    convive_hermano_dependiente: "Convive con un hermano con discapacidad, o mayor de 65 años y dependiente, con rentas de hasta 8.000 €"
+  };
+  // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
+  const FLAG_DE = { acogimiento_familiar: "h", adopcion_internacional: "h", alta_censo_primera_vez: "d",
+    cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d" };
+  const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
+  const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
   // { hogar: [campo], hijo: [[campo, edadMax]] }. El alquiler de la vivienda habitual tiene
   // su propio campo. En régimen común, con hijos de menos de 3 años, la guardería cuenta
   // además para el incremento de la deducción por maternidad (art. 81.2 LIRPF).
   function camposTerritorio(terr, opciones) {
     const lista = (terr && terr.deducciones_autonomicas && terr.deducciones_autonomicas.lista) || [];
-    const hogar = new Map(), hijo = new Map();
+    const hogar = new Map(), hijo = new Map(), persona = new Set();
     for (const d of lista) {
+      for (const f of [d.solo_hijos_con, d.requiere_flag_contribuyente]) if (f && FLAGS_PERSONA[f]) persona.add(f);
+      if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
+      if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
+      if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
       if (d.tipo === "porcentaje_campos_hijo") {
         const max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
         for (const c of Object.keys(d.campos || {})) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
@@ -367,11 +417,11 @@
       if (d.tipo === "porcentaje_campo_hijo") {
         const prev = hijo.get(d.campo), max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
         hijo.set(d.campo, prev == null ? max : Math.max(prev, max));
-      } else if (d.tipo === "porcentaje_campo") hogar.set(d.campo, true);
+      } else if (d.tipo === "porcentaje_campo" || d.tipo === "fija_por_unidad") hogar.set(d.campo, true);
     }
     if (opciones && opciones.menor3 && terr && terr.regimen === "comun" && !hogar.has("gastos_guarderia") && !hijo.has("gastos_guarderia"))
       hogar.set("gastos_guarderia", true);
-    return { hogar: [...hogar.keys()], hijo: [...hijo.entries()] };
+    return { hogar: [...hogar.keys()], hijo: [...hijo.entries()], persona: [...persona] };
   }
 
   // ---- plantillas -----------------------------------------------------------------------------
@@ -427,6 +477,7 @@
       h += casilla(e, r + "movilidadReducida", "Movilidad reducida o necesidad de ayuda para desplazarse") +
         casilla(e, r + "ayudaTerceros", "Necesita ayuda de terceras personas (o grado de dependencia)");
     }
+    for (const f of flagsPara(ctx, "d")) h += casilla(e, r + camel(f), FLAGS_PERSONA[f]);
     h += casilla(e, r + "desempleado", tu ? "Estoy en desempleo e inscrito como demandante de empleo" : "Está en desempleo e inscrito como demandante de empleo");
     if (p.desempleado) h += numero(e, r + "mesesDesempleo", `Meses de ${ctx.ejercicio} en desempleo`, 'min="1" max="12" step="1"');
     return h;
@@ -543,6 +594,7 @@
         <div class="rejilla2">${numero(e, k + "edad", "Edad a 31 de diciembre", 'min="0" max="40" step="1"', n(x.edad) === 0 ? `Nacido o adoptado en ${ej}` : "")}
           ${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
         ${casilla(e, k + "compartida", "Custodia compartida con su otro progenitor (fuera de tu unidad familiar)")}
+        ${flagsPara(ctx, "h").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
         ${importe(e, k + "rentas", "Sus rentas anuales, si tiene", "Con más de 8.000 € no da derecho al mínimo.", { step: 100 })}
         ${extras ? `<div class="item-gastos">${extras}</div>` : ""}</li>`;
     }).join("");
@@ -551,6 +603,7 @@
       return `<li class="tarjeta-item"><div class="item-cab"><span class="item-n">Ascendiente ${i + 1}</span>
           <button class="btn btn-txt btn-sm" type="button" data-quitar="ascendientes" data-i="${i}" aria-label="Quitar ascendiente ${i + 1}">Quitar</button></div>
         <div class="rejilla2">${numero(e, k + "edad", "Edad", 'min="0" max="120" step="1"')}${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
+        ${flagsPara(ctx, "a").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
         ${importe(e, k + "rentas", "Sus rentas anuales (pensión incluida)", "Con más de 8.000 € no da derecho al mínimo.", { step: 100 })}</li>`;
     }).join("");
     const nacidos = e.hijos.filter(x => Math.round(n(x.edad)) === 0).length;
@@ -567,10 +620,14 @@
     return h;
   }
 
-  function htmlGastosTerritorio(e, ctx) {
+  function htmlGastosTerritorio(e, ctx, abiertos) {
     const campos = ctx.campos.hogar || [];
+    const campo = c => UNIDADES.has(c) ? numero(e, "gastos." + c, esc(etiqueta(c)), 'min="0" max="20" step="any"') : importe(e, "gastos." + c, esc(etiqueta(c)));
+    const raros = campos.filter(c => POCO_FRECUENTES.has(c));
     if (!campos.length && !(ctx.campos.hijo || []).length) return `<p class="ayuda">En ${esc(ctx.nombre)} no hay deducciones autonómicas por gastos que tengas que indicar aparte.</p>`;
-    let h = campos.map(c => importe(e, "gastos." + c, esc(etiqueta(c)))).join("");
+    let h = campos.filter(c => !POCO_FRECUENTES.has(c)).map(campo).join("");
+    if (raros.length) h += desplegable("gastos-raros", "Otras deducciones menos frecuentes", raros.some(c => pos((e.gastos || {})[c])), abiertos || new Set(),
+      raros.map(campo).join(""), "Vivienda, alquiler de pisos, donativos, acogimiento e inversiones.");
     if ((ctx.campos.hijo || []).length) h += `<p class="ayuda">Los gastos de cada hijo (${ctx.campos.hijo.map(([c]) => esc(etiqueta(c).toLowerCase())).join(", ")}) se indican en su ficha, en el paso 2.</p>`;
     return h;
   }
@@ -608,7 +665,7 @@
           <label><input type="radio" name="ver" data-k="ver" value="d1"${e.ver === "d1" ? " checked" : ""} data-foco="ver-d1"><span>Tú</span></label>
           <label><input type="radio" name="ver" data-k="ver" value="d2"${e.ver === "d2" ? " checked" : ""} data-foco="ver-d2"><span>Tu cónyuge</span></label></div>` : "";
       zona("ingresos").innerHTML = htmlIngresos(e, e.ver, ctx, abiertos);
-      zona("gastos").innerHTML = htmlGastosTerritorio(e, ctx);
+      zona("gastos").innerHTML = htmlGastosTerritorio(e, ctx, abiertos);
       pintarAvisos(ctx);
       if (foco) {
         const el = raiz.querySelector(`[data-k="${foco}"]:not([type="radio"])`) || raiz.querySelector(`[data-foco="${foco}"]`);

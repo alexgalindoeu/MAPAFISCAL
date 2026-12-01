@@ -190,3 +190,102 @@ test_that("Andalucía: los límites de renta usan la suma de bases IMPONIBLES (c
                 alquiler_vivienda_pagos=6000)
   expect_equal(liquidar(nuevo_hogar("v","ES-AN", list(d2)))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 900)
 })
+
+test_that("Andalucía: asistencia a personas con discapacidad, 100 € por familiar con mínimo (art. 18.1)", {
+  ded <- function(h, modo = "individual") liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+  mono <- function(...) nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)), ...),
+    tipo_unidad_familiar="monoparental")
+  # hijo con discapacidad 33-64 % y ascendiente de 80 años con 65 % o más: 2 x 100 = 200
+  expect_equal(ded(mono(persona("h1","descendiente",10, discapacidad="33_64"),
+                        persona("a1","ascendiente",80, discapacidad="65_mas")))$asistencia_personas_discapacidad, 200)
+  # sin discapacidad no cuenta; el ascendiente con 9.000 € de rentas no da el mínimo
+  expect_null(ded(mono(persona("h1","descendiente",10)))[["asistencia_personas_discapacidad"]])
+  expect_equal(ded(mono(persona("h1","descendiente",30, discapacidad="33_64"),
+                        persona("a1","ascendiente",80, discapacidad="65_mas", rentas_propias=9000)))$asistencia_personas_discapacidad, 100)
+  # dos progenitores en individual: prorrateo, 50 € cada uno
+  h2 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",43, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+    persona("h1","descendiente",12, discapacidad="65_mas")), tipo_unidad_familiar="biparental")
+  expect_equal(ded(h2)$asistencia_personas_discapacidad, 50)
+  # base imponible > 80.000 € en individual: no aplica
+  hbig <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=95000, cotizaciones_ss=4900)),
+    persona("h1","descendiente",10, discapacidad="33_64")), tipo_unidad_familiar="monoparental")
+  expect_null(ded(hbig)[["asistencia_personas_discapacidad"]])
+})
+
+test_that("Andalucía: asistencia a personas con discapacidad, 20 % de la empleada de hogar (art. 18.3)", {
+  ded <- function(h) liquidar(h, modo = "conjunta")$deducciones_autonomicas$detalle
+  # matrimonio, solo trabaja uno (no hay ayuda doméstica del art. 19.1.a), 1.800 € de cuotas
+  pareja <- function(hijo) {
+    d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))
+    d1$cuotas_ss_empleada_hogar <- 1800
+    nuevo_hogar("v","ES-AN", list(d1, persona("d2","conyuge",43), hijo), tipo_unidad_familiar="biparental")
+  }
+  # hijo con discapacidad >= 65 % (genera el mínimo por gastos de asistencia): 20 % de 1.800 = 360
+  d <- ded(pareja(persona("h1","descendiente",8, discapacidad="65_mas")))
+  expect_equal(d$asistencia_personas_discapacidad_empleada_hogar, 360)
+  expect_null(d[["ayuda_domestica"]])
+  # 33-64 % con ayuda de terceros: también
+  expect_equal(ded(pareja(persona("h1","descendiente",8, discapacidad="33_64", ayuda_terceros=TRUE)))$asistencia_personas_discapacidad_empleada_hogar, 360)
+  # 33-64 % sin ayuda de terceros ni movilidad reducida: no
+  expect_null(ded(pareja(persona("h1","descendiente",8, discapacidad="33_64")))[["asistencia_personas_discapacidad_empleada_hogar"]])
+  # sin límite de renta: con 150.000 € sigue aplicando (y la del apdo. 1 no)
+  d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=150000, cotizaciones_ss=5500))
+  d1$cuotas_ss_empleada_hogar <- 3000
+  dd <- liquidar(nuevo_hogar("v","ES-AN", list(d1, persona("h1","descendiente",8, discapacidad="65_mas")),
+                             tipo_unidad_familiar="monoparental"), modo="individual")$deducciones_autonomicas$detalle
+  # 20 % de 3.000 = 600 -> 500; la ayuda doméstica (art. 19.1.a) da lo mismo: una sola vez (grupo)
+  expect_equal(sum(unlist(dd[c("ayuda_domestica","asistencia_personas_discapacidad_empleada_hogar")])), 500)
+  expect_null(dd[["asistencia_personas_discapacidad"]])
+})
+
+test_that("Andalucía: familias con enfermedad celíaca, 100 € por persona del núcleo familiar (art. 22 quater)", {
+  cel <- function(h, modo) liquidar(h, modo = modo)$deducciones_autonomicas$detalle[["familias_enfermedad_celiaca"]]
+  # monoparental celíaco con un hijo celíaco y otro no, y un ascendiente celíaco de 70 años: 3 x 100
+  h <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), enfermedad_celiaca=TRUE),
+    persona("h1","descendiente",10, enfermedad_celiaca=TRUE), persona("h2","descendiente",7),
+    persona("a1","ascendiente",70, enfermedad_celiaca=TRUE)), tipo_unidad_familiar="monoparental")
+  expect_equal(cel(h, "individual"), 300)
+  # un hijo de 27 años sin discapacidad o un ascendiente con 9.000 € de rentas no dan el mínimo: no cuentan
+  h2 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",55, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("h1","descendiente",27, enfermedad_celiaca=TRUE),
+    persona("a1","ascendiente",80, rentas_propias=9000, enfermedad_celiaca=TRUE)), tipo_unidad_familiar="monoparental")
+  expect_null(cel(h2, "individual"))
+  # pareja: cónyuge celíaco y un hijo celíaco -> 200 en conjunta; en individual, 100 cada uno (a partes iguales)
+  h3 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",38, trabajo=list(dinerarias=25000, cotizaciones_ss=1588), enfermedad_celiaca=TRUE),
+    persona("h1","descendiente",5, enfermedad_celiaca=TRUE)), tipo_unidad_familiar="biparental")
+  expect_equal(cel(h3, "conjunta"), 200)
+  expect_equal(cel(h3, "individual"), 100)
+  # sin límite de renta: con 150.000 € también
+  h4 <- nuevo_hogar("v","ES-AN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=150000, cotizaciones_ss=5500), enfermedad_celiaca=TRUE)))
+  expect_equal(cel(h4, "individual"), 100)
+})
+
+test_that("Andalucía: gastos veterinarios 30 %, límite 100 € por contribuyente (art. 22 ter)", {
+  vet <- function(sueldo, gasto, modo = "individual") {
+    d1 <- persona("d1","declarante",35, trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635)))
+    d1$gastos_veterinarios <- gasto
+    liquidar(nuevo_hogar("v","ES-AN", list(d1)), modo = modo)$deducciones_autonomicas$detalle[["gastos_veterinarios"]]
+  }
+  expect_equal(vet(30000, 250), 75)      # 30 % de 250
+  expect_equal(vet(30000, 600), 100)     # 30 % de 600 = 180 -> tope 100
+  # 90.000 € de trabajo: base imponible 90.000 − 5.715 − 2.000 = 82.285 > 80.000 -> no
+  expect_null(vet(90000, 600))
+  # pareja en individual: cada uno con su gasto y su límite
+  d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d1$gastos_veterinarios <- 500
+  d2 <- persona("d2","conyuge",38, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)); d2$gastos_veterinarios <- 200
+  l <- liquidar(nuevo_hogar("v","ES-AN", list(d1, d2), tipo_unidad_familiar="biparental"), modo="individual")
+  expect_equal(l$deducciones_autonomicas$detalle$gastos_veterinarios, 100)   # d1: 30 % de 500 = 150 -> 100
+  # d2 aplica en la suya el 30 % de sus 200 € = 60: la cuota autonómica del hogar baja 160 en total
+  d1$gastos_veterinarios <- 0; d2$gastos_veterinarios <- 0
+  l0 <- liquidar(nuevo_hogar("v","ES-AN", list(d1, d2), tipo_unidad_familiar="biparental"), modo="individual")
+  expect_equal(l0$cuota_liquida_autonomica - l$cuota_liquida_autonomica, 160)
+})

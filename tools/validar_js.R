@@ -320,6 +320,119 @@ add("an_ayuda_75", "ES-AN", "biparental", "no",
          list(id="d2",rol="conyuge",edad=72, capitalMobiliario=list(intereses=6000)),
          list(id="h1",rol="descendiente",edad=20)))
 
+# 5n0d. Andalucía (2026-11-27) — asistencia a personas con discapacidad (art. 18): pareja en
+# la que solo trabaja uno (sale mejor la conjunta); hijo de 8 años con 65 % y ascendiente de
+# 79 con 33-64 % sin ayuda de terceros: 2 x 100 = 200 € (apdo. 1); el hijo genera el mínimo
+# por gastos de asistencia: 20 % de 1.500 = 300 € (apdo. 3; la ayuda doméstica no, el
+# cónyuge no trabaja)
+add("an_asistencia_discapacidad", "ES-AN", "biparental", "no",
+    list({d <- persona("d1","declarante",47, trabajo=list(dinerarias=36000, cotizaciones_ss=2286));
+          d$cuotas_ss_empleada_hogar <- 1500; d},
+         persona("d2","conyuge",45),
+         persona("h1","descendiente",8, discapacidad="65_mas"),
+         persona("a1","ascendiente",79, discapacidad="33_64")),
+    list(list(id="d1",rol="declarante",edad=47, trabajo=list(dinerarias=36000,cotizacionesSs=2286),
+              cuotasSsEmpleadaHogar=1500),
+         list(id="d2",rol="conyuge",edad=45),
+         list(id="h1",rol="descendiente",edad=8, discapacidad="65_mas"),
+         list(id="a1",rol="ascendiente",edad=79, discapacidad="33_64", rentasPropias=0)))
+
+# 5n0e. Madrid (2026-11-27) — familias con dos o más descendientes e ingresos reducidos
+# (art. 14): pareja con un sueldo de 22.000 € (base 18.603 <= 24.744), hijos de 6 y 9 años,
+# 150 € de donativos (deducción estatal 120 €, 60 € en la parte autonómica); conjunta:
+# 10 % · (361,17 − 60) = 30,12 €
+add("md_dos_descendientes_ingresos", "ES-MD", "biparental", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)); d$donativos <- 150; d},
+         persona("d2","conyuge",38),
+         persona("h1","descendiente",6), persona("h2","descendiente",9)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=22000,cotizacionesSs=1397), donativos=150),
+         list(id="d2",rol="conyuge",edad=38),
+         list(id="h1",rol="descendiente",edad=6), list(id="h2",rol="descendiente",edad=9)))
+
+# 5n0f. Andalucía (2026-11-27) — familias con enfermedad celíaca (art. 22 quater): pareja con
+# los dos sueldos (sale mejor la individual), cónyuge y un hijo celíacos, ascendiente celíaco de
+# 82 años con 9.000 € de rentas (no da el mínimo): 2 x 100, 100 € en cada declaración
+add("an_celiaquia", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",41, trabajo=list(dinerarias=31000, cotizaciones_ss=1969)),
+         persona("d2","conyuge",39, trabajo=list(dinerarias=26000, cotizaciones_ss=1651), enfermedad_celiaca=TRUE),
+         persona("h1","descendiente",4, enfermedad_celiaca=TRUE), persona("h2","descendiente",8),
+         persona("a1","ascendiente",82, rentas_propias=9000, enfermedad_celiaca=TRUE)),
+    list(list(id="d1",rol="declarante",edad=41, trabajo=list(dinerarias=31000,cotizacionesSs=1969)),
+         list(id="d2",rol="conyuge",edad=39, trabajo=list(dinerarias=26000,cotizacionesSs=1651), enfermedadCeliaca=TRUE),
+         list(id="h1",rol="descendiente",edad=4, enfermedadCeliaca=TRUE), list(id="h2",rol="descendiente",edad=8),
+         list(id="a1",rol="ascendiente",edad=82, rentasPropias=9000, enfermedadCeliaca=TRUE)))
+
+# 5n0g. Andalucía (2026-11-27) — gastos veterinarios (art. 22 ter): pareja con los dos sueldos,
+# 450 € de veterinario de uno (30 % = 135 -> 100) y 180 € del otro (54); y un soltero con
+# 90.000 € (base 82.285 > 80.000): nada
+add("an_veterinarios_pareja", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=29000, cotizaciones_ss=1842), gastos_veterinarios=450),
+         persona("d2","conyuge",34, trabajo=list(dinerarias=24000, cotizaciones_ss=1524), gastos_veterinarios=180)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=29000,cotizacionesSs=1842), gastosVeterinarios=450),
+         list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=24000,cotizacionesSs=1524), gastosVeterinarios=180)))
+# 5n0h. Madrid (2026-11-27) — intereses de la hipoteca de jóvenes (art. 12): pareja de 29 y
+# 31 años con 2.400 € de intereses cada uno; solo cuenta la parte del menor de 30: 600 €
+add("md_hipoteca_jovenes", "ES-MD", "biparental", "no",
+    list(persona("d1","declarante",29, trabajo=list(dinerarias=40000, cotizaciones_ss=2540), intereses_hipoteca_vivienda_habitual=2400),
+         persona("d2","conyuge",31, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), intereses_hipoteca_vivienda_habitual=2400)),
+    list(list(id="d1",rol="declarante",edad=29, trabajo=list(dinerarias=40000,cotizacionesSs=2540), interesesHipotecaViviendaHabitual=2400),
+         list(id="d2",rol="conyuge",edad=31, trabajo=list(dinerarias=30000,cotizacionesSs=1905), interesesHipotecaViviendaHabitual=2400)))
+# 5n0i. Madrid (2026-11-27) — empleada de hogar por convivir con un familiar con discapacidad
+# (art. 11 bis.2.c): pensionista de 68 años con su hijo de 40 años con >= 65 % y sin rentas,
+# 1.600 € de cuotas: 25 % = 400 € (tope 463,95)
+add("md_empleada_familiar_discapacidad", "ES-MD", "monoparental", "no",
+    list(persona("d1","declarante",68, trabajo=list(dinerarias=22000, pension_jubilacion=TRUE), cuotas_ss_empleada_hogar=1600),
+         persona("h1","descendiente",40, discapacidad="65_mas")),
+    list(list(id="d1",rol="declarante",edad=68, trabajo=list(dinerarias=22000, pensionJubilacion=TRUE), cuotasSsEmpleadaHogar=1600),
+         list(id="h1",rol="descendiente",edad=40, discapacidad="65_mas")))
+add("an_veterinarios_renta_alta", "ES-AN", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=90000, cotizaciones_ss=5715), gastos_veterinarios=600)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=90000,cotizacionesSs=5715), gastosVeterinarios=600)))
+
+# 5n0j. Madrid (2026-12-01) — catálogo completo. Unidad familiar en individual: la base del cónyuge
+# deja sin deducción por nacimiento a quien por sí solo la tendría
+add("md_uf_individual", "ES-MD", "biparental", "no",
+    list(persona("d1","declarante",34, trabajo=list(dinerarias=33000, cotizaciones_ss=2096)),
+         persona("d2","conyuge",34, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=33000,cotizacionesSs=2096)),
+         list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=48000,cotizacionesSs=3048)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
+# arts. 4 (múltiple), 5, 6 y 7
+add("md_acogimiento_adopcion", "ES-MD", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=27000, cotizaciones_ss=1715), personas_acogidas_mayores=1),
+         persona("d2","conyuge",41, trabajo=list(dinerarias=21000, cotizaciones_ss=1334)),
+         persona("h1","descendiente",4, adopcion_internacional=TRUE, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",2, acogimiento_familiar=TRUE), persona("h3","descendiente",9, acogimiento_familiar=TRUE)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=27000,cotizacionesSs=1715), personasAcogidasMayores=1),
+         list(id="d2",rol="conyuge",edad=41, trabajo=list(dinerarias=21000,cotizacionesSs=1334)),
+         list(id="h1",rol="descendiente",edad=4, adopcionInternacional=TRUE, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=2, acogimientoFamiliar=TRUE), list(id="h3",rol="descendiente",edad=9, acogimientoFamiliar=TRUE)))
+# arts. 8 bis, 8 ter, 9, 10, 10 bis, 10 ter, 12 bis y 13
+add("md_vivienda_donativos", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",33, trabajo=list(dinerarias=31000, cotizaciones_ss=1969), gastos_arrendador_vivienda=900,
+                 viviendas_vacias_arrendadas=0.5, donativos_fundaciones_madrid=6000, exceso_intereses_hipoteca_euribor=700,
+                 cambio_residencia_despoblacion=TRUE, precio_adquisicion_vivienda_despoblacion=80000, intereses_prestamo_estudios=210)),
+    list(list(id="d1",rol="declarante",edad=33, trabajo=list(dinerarias=31000,cotizacionesSs=1969), gastosArrendadorVivienda=900,
+              viviendasVaciasArrendadas=0.5, donativosFundacionesMadrid=6000, excesoInteresesHipotecaEuribor=700,
+              cambioResidenciaDespoblacion=TRUE, precioAdquisicionViviendaDespoblacion=80000, interesesPrestamoEstudios=210)))
+# arts. 15, 16, 17 y 17 bis (el último, después de los demás)
+add("md_inversiones", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",34, trabajo=list(dinerarias=180000, cotizaciones_ss=3800), alta_censo_primera_vez=TRUE,
+                 inversion_nueva_creacion_md=8000, inversion_laborales_cooperativas_md=3000, inversion_universidades_md=2000,
+                 inversion_mab=5000, inversion_nuevo_residente_md=10000)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=180000,cotizacionesSs=3800), altaCensoPrimeraVez=TRUE,
+              inversionNuevaCreacionMd=8000, inversionLaboralesCooperativasMd=3000, inversionUniversidadesMd=2000,
+              inversionMab=5000, inversionNuevoResidenteMd=10000)))
+# art. 11 bis: ascendiente dependiente sin discapacidad; y parto múltiple con hermano de 2 años
+add("md_dependencia_multiple", "ES-MD", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=26000, cotizaciones_ss=1651), cuotas_ss_empleada_hogar=1500),
+         persona("h1","descendiente",0), persona("h2","descendiente",0), persona("h3","descendiente",2),
+         persona("a1","ascendiente",80, dependencia=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=26000,cotizacionesSs=1651), cuotasSsEmpleadaHogar=1500),
+         list(id="h1",rol="descendiente",edad=0), list(id="h2",rol="descendiente",edad=0), list(id="h3",rol="descendiente",edad=2),
+         list(id="a1",rol="ascendiente",edad=80, dependencia=TRUE)))
+
 # 5n. Madrid — familia numerosa especial (% cuota autonómica) + cuidado de ascendiente
 add("md_fn_asc", "ES-MD", "biparental", "especial",
     list(persona("d1","declarante",44, trabajo=list(dinerarias=48000, cotizaciones_ss=3048)),

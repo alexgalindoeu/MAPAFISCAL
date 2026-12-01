@@ -1,6 +1,6 @@
 {
  "ejercicio": 2026,
- "generado": "2026-11-25",
+ "generado": "2026-12-01",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -1092,18 +1092,60 @@
       "campo": "gastos_deporte",
       "porcentaje": 0.15,
       "limite": 100
+     },
+     {
+      "id": "asistencia_personas_discapacidad",
+      "norma": "Art. 18.1 y 18.2 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 18 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por asistencia a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html)",
+      "tipo": "fija_por_familiar_discapacidad",
+      "importe": 100,
+      "base_max_individual": 80000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 100000
+     },
+     {
+      "id": "asistencia_personas_discapacidad_empleada_hogar",
+      "norma": "Arts. 18.3 y 19.3 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Arts. 18.3 y 19.3 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por asistencia a personas con discapacidad», apartado 2 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/asistencia-personas-discapacidad.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "cuotas_ss_empleada_hogar",
+      "porcentaje": 0.2,
+      "limite": 500,
+      "grupo": "ayuda_domestica",
+      "requiere_familiar_gastos_asistencia": true
+     },
+     {
+      "id": "familias_enfermedad_celiaca",
+      "norma": "Art. 22 quater Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 22 quater Ley 5/2021, añadido por la DF 9.ª.5 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para familias con enfermedad celíaca diagnosticada» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/familias-enfermedad-celiaca-diagnosticada.html)",
+      "tipo": "fija_por_persona_flag",
+      "flag": "enfermedad_celiaca",
+      "importe": 100
+     },
+     {
+      "id": "gastos_veterinarios",
+      "norma": "Art. 22 ter Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 22 ter Ley 5/2021, añadido por la DF 9.ª.4 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/gastos-veterinarios-derivados-adquisicion-animales-compania.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "gastos_veterinarios",
+      "porcentaje": 0.3,
+      "limite": 100,
+      "base_max_individual": 80000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 100000
      }
     ],
     "pendientes": [
      "inversion_vivienda_protegida_jovenes",
      "adopcion_internacional",
      "conyuge_pareja_discapacidad",
-     "asistencia_personas_discapacidad",
      "inversion_sociedades_nueva_creacion",
      "defensa_juridica_laboral",
-     "donativos_ecologicos",
-     "gastos_veterinarios",
-     "familias_celiacas"
+     "donativos_ecologicos"
     ]
    },
    "minimo_autonomico": {
@@ -3047,17 +3089,19 @@
    "bonificacion_residencia": null,
    "deducciones_autonomicas": {
     "estado": "cargado",
-    "fuente": "TR tributos cedidos de la Comunidad de Madrid (DL 1/2010), arts. 4, 7, 7 bis, 8, 11, 11 bis, 13 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Comunidad de Madrid",
+    "fuente": "TR tributos cedidos de la Comunidad de Madrid (DL 1/2010), arts. 4 a 18; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Comunidad de Madrid",
     "lista": [
      {
       "id": "arrendamiento_vivienda_habitual",
-      "norma": "Art. 8 DL 1/2010 Madrid (redacción del art. único.3 de la Ley 5/2024, para los periodos desde el 1-1-2024)",
-      "fuente": "Art. 8 del TR de tributos cedidos de la Comunidad de Madrid (DL 1/2010), versión consolidada del BOE (BOCM-m-2010-90068) vigente en 2025: «Solo se tendrá derecho a la deducción cuando las cantidades abonadas por el arrendamiento de la vivienda habitual superen el 20 por ciento de la base imponible, entendiendo como tal la suma de la base imponible general y la del ahorro del contribuyente»; Ley 5/2024 (BOE-A-2025-3303)",
+      "norma": "Arts. 8 y 18.1 DL 1/2010 Madrid (redacción del art. único.3 de la Ley 5/2024, para los periodos desde el 1-1-2024)",
+      "estado": "confirmado",
+      "fuente": "Arts. 8 y 18.1 DL 1/2010, versión consolidada del BOE (BOCM-m-2010-90068) vigente en 2025; Ley 5/2024 (BOE-A-2025-3303); AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por arrendamiento de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/arrendamiento-vivienda-habitual.html)",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
       "porcentaje": 0.3,
       "limite": 1237.2,
       "edad_max": 40,
+      "gasto_solo_de_quien_cumple": true,
       "pagos_min_pct_base_imponible": 0.2,
       "base_max_individual": 26414.22,
       "suma_bases": "imponibles",
@@ -3066,10 +3110,14 @@
      },
      {
       "id": "nacimiento_adopcion",
-      "norma": "Art. 4 DL 1/2010 Madrid",
+      "norma": "Arts. 4 y 18.1 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 4 y 18.1 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/nacimiento-adopcion-hijos.html)",
       "tipo": "fija_por_hijo_nacido",
       "importe": 721.7,
       "importe_multiple": 721.7,
+      "multiple_por_hijo": true,
+      "multiple_solo_primer_anio": true,
       "anios_ventana": 3,
       "base_max_individual": 30930,
       "suma_bases": "imponibles",
@@ -3110,9 +3158,12 @@
      {
       "id": "cuidado_ascendientes",
       "norma": "Art. 7 bis DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 7 bis DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por cuidado de ascendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-ascendientes.html)",
       "tipo": "fija_por_ascendiente",
       "importe": 515.5,
       "edad_ascendiente_min": 65,
+      "requiere_minimo_ascendiente": true,
       "prorratea_progenitores": true
      },
      {
@@ -3157,6 +3208,7 @@
       "limite": 463.95,
       "grupo": "empleada_hogar_md",
       "requiere_discapacidad_contribuyente": true,
+      "dependencia_vale": true,
       "base_max_por_miembro_uf": 30930,
       "suma_bases": "imponibles"
      },
@@ -3172,6 +3224,40 @@
       "grupo": "empleada_hogar_md",
       "requiere_familia_numerosa": true,
       "requiere_discapacidad_contribuyente": true,
+      "dependencia_vale": true,
+      "base_max_por_miembro_uf": 30930,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "empleada_hogar_familiar_discapacidad",
+      "norma": "Arts. 11 bis.2.b) y c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 11 bis y 18.2 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-hijos-menores-mayores-discapacitados.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "cuotas_ss_empleada_hogar",
+      "porcentaje": 0.25,
+      "limite": 463.95,
+      "grupo": "empleada_hogar_md",
+      "requiere_familiar_discapacidad_conviviente": true,
+      "familiar_dependencia": true,
+      "requiere_actividad_o_prestacion": true,
+      "base_max_por_miembro_uf": 30930,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "empleada_hogar_familiar_discapacidad_fn",
+      "norma": "Arts. 11 bis.1 (familia numerosa), 11 bis.2.b) y c), 11 bis.3, 11 bis.4.c) y 18.2 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 11 bis y 18.2 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cuidado-hijos-menores-mayores-discapacitados.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "cuotas_ss_empleada_hogar",
+      "porcentaje": 0.4,
+      "limite": 618.6,
+      "grupo": "empleada_hogar_md",
+      "requiere_familia_numerosa": true,
+      "requiere_familiar_discapacidad_conviviente": true,
+      "familiar_dependencia": true,
+      "requiere_actividad_o_prestacion": true,
       "base_max_por_miembro_uf": 30930,
       "suma_bases": "imponibles"
      },
@@ -3198,27 +3284,240 @@
       },
       "base_max_por_miembro_uf": 30930,
       "suma_bases": "imponibles"
+     },
+     {
+      "id": "familias_dos_descendientes_ingresos_reducidos",
+      "norma": "Art. 14 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 14 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610) vigente en 2025, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627); AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Para familias con dos o más descendientes e ingresos reducidos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/familias-dos-descendientes-ingresos-reducidos.html)",
+      "tipo": "porcentaje_cuota_autonomica",
+      "sobre_cuota_liquida_autonomica": true,
+      "porcentaje": 0.1,
+      "descendientes_con_minimo_min": 2,
+      "base_max_progenitores_descendientes": 24744
+     },
+     {
+      "id": "intereses_prestamo_vivienda_jovenes",
+      "norma": "Art. 12 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 12 DL 1/2010, redacción de la Ley 13/2023 (BOE-A-2024-5610) vigente en 2025, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627); AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/pago-intereses-prestamos-adquisicion-vivienda-jovenes.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "intereses_hipoteca_vivienda_habitual",
+      "grupo": "intereses_vivienda_md",
+      "porcentaje": 0.25,
+      "limite": 1031,
+      "edad_max": 30,
+      "gasto_solo_de_quien_cumple": true
+     },
+     {
+      "id": "adopcion_internacional",
+      "norma": "Art. 5 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 5 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por adopción internacional de niños» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/adopcion-internacional-ninos.html)",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "adopcion_internacional",
+      "importe": 721.7,
+      "incremento_ambos_progenitores": 0.5,
+      "prorratea_progenitores": true
+     },
+     {
+      "id": "acogimiento_familiar_menores",
+      "norma": "Arts. 6 y 18.1 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 18.1 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por acogimiento familiar de menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/acogimiento-familiar-menores.html)",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importes_por_orden": {
+       "1": 618.6,
+       "2": 773.25,
+       "3+": 927.9
+      },
+      "prorratea_progenitores": true,
+      "base_max_individual": 26414.22,
+      "base_max_conjunta": 37322.2,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "acogimiento_no_remunerado_mayores",
+      "norma": "Arts. 7 y 18.1 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 7 y 18.1 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/acogimiento-no-remunerado-mayores-65-anos.html)",
+      "tipo": "fija_por_unidad",
+      "campo": "personas_acogidas_mayores",
+      "campo_del_hogar": true,
+      "importe": 1546.5,
+      "prorratea_progenitores": true,
+      "base_max_individual": 26414.22,
+      "base_max_conjunta": 37322.2,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "gastos_arrendamiento_viviendas",
+      "norma": "Art. 8 bis DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 8 bis DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por gastos derivados del arrendamiento de viviendas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/gastos-derivados-arrendamiento-viviendas.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "gastos_arrendador_vivienda",
+      "porcentaje": 0.1,
+      "limite": 154.65
+     },
+     {
+      "id": "arrendamiento_viviendas_vacias",
+      "norma": "Art. 8 ter DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 8 ter DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por arrendamiento de viviendas vacías» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/arrendamiento-viviendas-vacias.html)",
+      "tipo": "fija_por_unidad",
+      "campo": "viviendas_vacias_arrendadas",
+      "importe": 1000
+     },
+     {
+      "id": "donativos_fundaciones_clubes_deportivos",
+      "norma": "Arts. 9 y 18.3 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 9 y 18.3 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por donativos a fundaciones y clubes deportivos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/donativos-fundaciones-clubes-deportivos.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "donativos_fundaciones_madrid",
+      "porcentaje": 0.15,
+      "base_max_pct_base_liquidable": 0.1
+     },
+     {
+      "id": "incremento_costes_financiacion_vivienda",
+      "norma": "Arts. 10 y 18.2 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 10 y 18.2 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/incremento-costes-financiacion-ajena___.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "exceso_intereses_hipoteca_euribor",
+      "porcentaje": 0.25,
+      "limite": 300,
+      "grupo": "intereses_vivienda_md",
+      "base_max_por_miembro_uf": 30930,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "cambio_residencia_municipio_despoblacion",
+      "norma": "Arts. 10 bis y 18.2 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 10 bis y 18.2 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por cambio de residencia a un municipio en riesgo de despoblación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/cambio-residencia-municipio-riesgo-despoblacion.html)",
+      "tipo": "fija",
+      "importe": 1000,
+      "requiere_flag_contribuyente": "cambio_residencia_despoblacion",
+      "prorratea_progenitores": false,
+      "base_max_por_miembro_uf": 30930,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "adquisicion_vivienda_municipios_despoblacion",
+      "norma": "Arts. 10 ter y 18.2 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 10 ter y 18.2 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por adquisición de vivienda habitual en municipios en riesgo de despoblación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/adquisicion-vivienda-habitual-municipios-riesgo-despoblacion.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "precio_adquisicion_vivienda_despoblacion",
+      "porcentaje": 0.01,
+      "limite": 1546.5,
+      "grupo": "adquisicion_vivienda_md",
+      "base_max_por_miembro_uf": 30930,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "intereses_prestamos_estudios",
+      "norma": "Arts. 12 bis y 18.4.e) DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 12 bis y 18.4.e) DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/pago-intereses-prestamos-estudios.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "intereses_prestamo_estudios",
+      "porcentaje": 1
+     },
+     {
+      "id": "adquisicion_vivienda_por_nacimiento",
+      "norma": "Arts. 13 y 18.2 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Arts. 13 y 18.2 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por adquisición de vivienda habitual por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/adquisicion-vivienda-habitual-nacimiento-adopcion-hijos.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "precio_adquisicion_vivienda_nacimiento",
+      "porcentaje": 0.01,
+      "limite": 1546.5,
+      "grupo": "adquisicion_vivienda_md",
+      "base_max_por_miembro_uf": 30930,
+      "suma_bases": "imponibles"
+     },
+     {
+      "id": "inversion_entidades_nueva_creacion",
+      "norma": "Art. 15.1 a 3 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 15 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversion-adquisicion-acciones-participaciones-sociales.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_nueva_creacion_md",
+      "porcentaje": 0.4,
+      "limite": 9279
+     },
+     {
+      "id": "inversion_sociedades_laborales_cooperativas",
+      "norma": "Art. 15.5 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 15 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversion-adquisicion-acciones-participaciones-sociales.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_laborales_cooperativas_md",
+      "porcentaje": 0.5,
+      "limite": 12372
+     },
+     {
+      "id": "inversion_entidades_universidades",
+      "norma": "Art. 15.4 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 15 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversion-adquisicion-acciones-participaciones-sociales.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_universidades_md",
+      "porcentaje": 0.5,
+      "limite": 12372
+     },
+     {
+      "id": "autoempleo_jovenes",
+      "norma": "Art. 16 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 16 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Para el fomento del autoempleo de jóvenes menores de 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/fomento-autoempleo-jovenes-menores-35-anos.html)",
+      "tipo": "fija",
+      "importe": 1031,
+      "edad_max": 35,
+      "requiere_flag_contribuyente": "alta_censo_primera_vez",
+      "prorratea_progenitores": false
+     },
+     {
+      "id": "inversion_mab",
+      "norma": "Art. 17 DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 17 DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversiones-realizadas-entidades-cotizadas.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_mab",
+      "porcentaje": 0.2,
+      "limite": 10310
+     },
+     {
+      "id": "nuevos_contribuyentes_extranjero",
+      "norma": "Art. 17 bis DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 17 bis DL 1/2010, versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20250627), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid, «Por inversiones de nuevos contribuyentes procedentes del extranjero» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-madrid/inversiones-nuevos-contribuyentes-procedentes-extranjero.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_nuevo_residente_md",
+      "porcentaje": 0.2,
+      "aplicar_al_final": true
+     },
+     {
+      "id": "estudios_jovenes_empleados",
+      "norma": "Arts. 12 ter y 18.4.f) DL 1/2010 Madrid",
+      "estado": "confirmado",
+      "fuente": "Art. 12 ter DL 1/2010, añadido por la disposición final 1.4 de la Ley 6/2025, de 23 de diciembre (BOE-A-2026-3218), en vigor desde el 1-1-2026; versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068&tn=1&p=20260710)",
+      "tipo": "porcentaje_campo",
+      "campo": "matricula_estudios_joven",
+      "porcentaje": 0.5,
+      "limite": 400,
+      "edad_max": 30,
+      "gasto_solo_de_quien_cumple": true,
+      "requiere_trabajo_o_actividad": true
      }
     ],
     "pendientes": [
-     "acogimiento_no_remunerado_mayores_65",
-     "empleada_hogar_familiar_dependiente_o_discapacidad",
-     "acogimiento_familiar_menores",
-     "familias_dos_mas_descendientes_ingresos_reducidos",
-     "intereses_prestamos_vivienda_jovenes_30",
-     "intereses_prestamos_estudios_grado_master_doctorado",
-     "adquisicion_vivienda_por_nacimiento",
-     "donativos_fundaciones_clubes_deportivos",
-     "inversion_entidades_nueva_creacion",
-     "fomento_autoempleo_jovenes_35",
-     "inversiones_mab",
-     "nuevos_contribuyentes_extranjero",
-     "cambio_residencia_municipio_despoblacion",
-     "adquisicion_vivienda_municipios_despoblacion",
-     "incremento_costes_financiacion_ajena_vivienda",
-     "arrendamiento_viviendas_vacias",
-     "gastos_derivados_arrendamiento",
-     "adopcion_internacional"
+
     ]
    },
    "minimo_autonomico": {

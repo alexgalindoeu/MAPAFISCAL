@@ -161,3 +161,52 @@ test("plantillas: el formulario pide cada dato según el régimen", () => {
   assert.match(html("foral_pais_vasco"), /data-k="personas\.d1\.compra"/);
   assert.match(html("comun"), /id="f-salario"/, "el declarante conserva los ids de antes");
 });
+
+test("circunstancias personales: la celiaquía (Andalucía) llega al motor y vuelve al formulario", () => {
+  const T = P.territorios;
+  assert.deepEqual(F.camposTerritorio(T["ES-AN"], {}).persona, ["enfermedad_celiaca"]);
+  assert.deepEqual(F.camposTerritorio(T["ES-AR"], {}).persona, []);
+  const e = F.estadoInicial();
+  e.territorio = "ES-AN"; e.pareja = "si";
+  e.personas.d2.enfermedadCeliaca = true;
+  e.hijos = [{ edad: 6, discapacidad: "no", compartida: false, rentas: 0, gastos: {}, enfermedadCeliaca: true }];
+  e.ascendientes = [{ edad: 80, discapacidad: "no", rentas: 0, enfermedadCeliaca: true }];
+  const h = F.hogarDesdeEstado(e, ctx);
+  const por = id => h.miembros.find(m => m.id === id);
+  assert.equal(por("d1").enfermedadCeliaca, undefined);
+  assert.equal(por("d2").enfermedadCeliaca, true);
+  assert.equal(por("h1").enfermedadCeliaca, true);
+  assert.equal(por("a1").enfermedadCeliaca, true);
+  const e2 = F.estadoDesdeHogar(h);
+  assert.equal(e2.personas.d2.enfermedadCeliaca, true);
+  assert.equal(e2.hijos[0].enfermedadCeliaca, true);
+  assert.equal(e2.ascendientes[0].enfermedadCeliaca, true);
+  const ctxAn = { ejercicio: 2025, regimen: "comun", cotizar: ctx.cotizar, campos: F.camposTerritorio(T["ES-AN"], {}) };
+  assert.match(F.plantillas.htmlFamilia(e, ctxAn), /data-k="hijos\.0\.enfermedadCeliaca"/);
+});
+
+test("Madrid: las circunstancias se preguntan a quien toca, llegan al motor y vuelven al formulario", () => {
+  const T = P.territorios, campos = F.camposTerritorio(T["ES-MD"], {});
+  for (const f of ["dependencia", "acogimiento_familiar", "adopcion_internacional", "alta_censo_primera_vez", "cambio_residencia_despoblacion", "convive_hermano_dependiente"])
+    assert.ok(campos.persona.includes(f), "falta " + f);
+  for (const c of ["viviendas_vacias_arrendadas", "personas_acogidas_mayores", "intereses_prestamo_estudios"]) assert.ok(campos.hogar.includes(c), "falta " + c);
+  const e = F.estadoInicial();
+  e.hijos = [{ edad: 6, discapacidad: "no", compartida: false, rentas: 0, gastos: {}, adopcionInternacional: true }];
+  e.personas.d1.altaCensoPrimeraVez = true;
+  e.gastos = { viviendas_vacias_arrendadas: 0.5 };
+  const c = Object.assign({ campos, nombre: "Madrid", ejercicio: 2025, regimen: "comun" }, {});
+  const familia = F.plantillas.htmlFamilia(e, c), propios = F.plantillas.htmlDatosPersonales(e, "d1", c), gastos = F.plantillas.htmlGastosTerritorio(e, c);
+  assert.match(familia, /hijos.0.acogimientoFamiliar/);
+  assert.doesNotMatch(familia, /hijos.0.altaCensoPrimeraVez/);
+  assert.match(propios, /altaCensoPrimeraVez/);
+  assert.doesNotMatch(propios, /acogimientoFamiliar/);
+  assert.match(gastos, /Otras deducciones menos frecuentes/);
+  assert.match(gastos, /type="number"[^>]*gastos.viviendas_vacias_arrendadas/);
+  const h = F.hogarDesdeEstado(e, ctx);
+  assert.equal(h.miembros.find(m => m.id === "d1").altaCensoPrimeraVez, true);
+  assert.equal(h.miembros.find(m => m.id === "d1").viviendasVaciasArrendadas, 0.5);
+  assert.equal(h.miembros.find(m => m.id === "h1").nacidoEnEjercicio, true);
+  const e2 = F.estadoDesdeHogar(h);
+  assert.equal(e2.personas.d1.altaCensoPrimeraVez, true);
+  assert.equal(e2.hijos[0].adopcionInternacional, true);
+});

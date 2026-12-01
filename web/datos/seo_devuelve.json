@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-11-25",
+ "generado": "2026-12-01",
  "salarios": [
   20000,
   35000,
@@ -241,11 +241,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "nacimiento_adopcion",
+      "titulo": "Por nacimiento o adopción de hijos"
+     }
     ],
     "ahorro": {
-     "20000": 968.4,
-     "35000": 968.38,
+     "20000": 1690.1,
+     "35000": 1690.08,
      "60000": 968.4
     }
    },
@@ -921,12 +924,15 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "cuidado_ascendientes",
+      "titulo": "Por cuidado de ascendientes"
+     }
     ],
     "ahorro": {
-     "20000": 474.88,
-     "35000": 474.88,
-     "60000": 474.88
+     "20000": 990.38,
+     "35000": 990.38,
+     "60000": 990.38
     }
    },
    "ES-MC": {
@@ -2296,10 +2302,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual",
+      "titulo": "Por arrendamiento de la vivienda habitual"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 865.71,
      "35000": 0,
      "60000": 0
     }

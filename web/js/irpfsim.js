@@ -345,7 +345,7 @@
     return mejor < 0 ? 0 : ipo[mejor + "+"];
   }
 
-  function deduccionesAutonomicas(hogar, terr, P, modo, baseTotal, cuotaIntegraAut, minimo, declaranteId, baseImponible, minimoAut, baseImponibleAhorro, minimoContribDesc) {
+  function deduccionesAutonomicas(hogar, terr, P, modo, baseTotal, cuotaIntegraAut, minimo, declaranteId, baseImponible, minimoAut, baseImponibleAhorro, minimoContribDesc, dedEstAut) {
     minimo = minimo || 0;
     // suma de bases imponibles (0435 + 0460) y mínimo del gravamen autonómico (0520): los usan
     // `suma_bases: imponibles` y `base_gate: menos_minimo` (base imponible − mínimo autonómico)
@@ -370,6 +370,14 @@
     if (!ambito.length) ambito = decs.slice(0, 1);
     const idsAmbito = new Set(ambito.map(p => p.id));
     const indCompartido = !esConj && nProg > 1;
+    // base imponible (general + ahorro) de una persona
+    const biPersona = p => { const r = agregarRentas([p], P, "comun"); return r.baseImponibleGeneral + r.baseImponibleAhorro; };
+    // unidad familiar (art. 82.1 LIRPF): los dos cónyuges y los hijos menores, se declare como se
+    // declare; sin matrimonio, el contribuyente y sus hijos menores. En conjunta, la declaración.
+    const decsUf = esConj || hogar.tipoUnidadFamiliar === "biparental" ? decs : ambito;
+    const baseImponibleUf = edadMax => esConj ? baseImp
+      : decsUf.reduce((s, p) => s + biPersona(p), 0) +
+        desc.filter(h => num(h.edad, 99) <= edadMax).reduce((s, h) => { const b = biPersona(h); return s + (b > 0 ? b : num(h.rentasPropias)); }, 0);
 
     const pasaPersonales = (d, p) => {
       const edad = num(p.edad, 40), disc = !!(p.discapacidad && p.discapacidad !== "no");
@@ -380,16 +388,45 @@
         if (d.edad_max != null && edad >= d.edad_max) return false;
         if (d.edad_min != null && edad < d.edad_min) return false;
       }
-      if (d.requiere_discapacidad_contribuyente && !disc) return false;
+      if (d.requiere_discapacidad_contribuyente && !disc && !(d.dependencia_vale && p.dependencia === true)) return false;
+      // requiere_flag_contribuyente: circunstancia sí/no de la persona
+      if (d.requiere_flag_contribuyente != null && p[camelize(d.requiere_flag_contribuyente)] !== true) return false;
       if (d.requiere_trabajo_o_actividad && !p.trabajo && !p.actividades) return false;
+      // requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, art. 11 bis.4.c)
+      if (d.requiere_actividad_o_prestacion && !p.trabajo && !p.actividades && !p.desempleado) return false;
       return true;
     };
     const esFamiliar = d =>
-      ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente"].includes(d.tipo) ||
+      ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad", "fija_por_persona_flag"].includes(d.tipo) ||
       (d.tipo === "fija" && (d.requiere_familia_numerosa != null || d.familia_numerosa_categoria != null ||
         d.requiere_monoparental || d.descendientes_min != null || d.requiere_dependiente_a_cargo ||
         d.requiere_familiar_discapacidad_65 || d.requiere_parto_multiple));
     const prorratea = d => d.prorratea_progenitores == null ? esFamiliar(d) : !!d.prorratea_progenitores;
+    // descendientes que generan el mínimo por descendientes (mismo filtro que minimoPersonalFamiliar)
+    const descendientesConMinimo = () => {
+      const md = P.estatal.minimo_descendientes;
+      return desc.filter(h => num(h.rentasPropias) <= md.limite_rentas_descendiente &&
+        (num(h.edad, 99) < md.edad_maxima || (h.discapacidad && h.discapacidad !== "no")));
+    };
+    // suma de bases imponibles (general + ahorro) de los declarantes, declaren individual o
+    // conjuntamente, y de los descendientes con mínimo (Madrid, art. 14); la del descendiente:
+    // la de sus rentas, si constan, o `rentasPropias`
+    const baseProgenitoresDescendientes = () => {
+      const bi = p => { const r = agregarRentas([p], P, "comun"); return r.baseImponibleGeneral + r.baseImponibleAhorro; };
+      return decs.reduce((s, p) => s + bi(p), 0) +
+        descendientesConMinimo().reduce((s, h) => { const b = bi(h); return s + (b > 0 ? b : num(h.rentasPropias)); }, 0);
+    };
+    // descendientes y ascendientes con discapacidad que dan derecho al mínimo por discapacidad
+    // (mismos filtros que minimoPersonalFamiliar); gastosAsistencia: solo los que además generan
+    // el mínimo por gastos de asistencia (Andalucía, art. 18)
+    const familiaresDiscapacidadMinimo = gastosAsistencia => {
+      const md = P.estatal.minimo_descendientes, ma = P.estatal.minimo_ascendientes;
+      const tieneDisc = p => !!(p.discapacidad && p.discapacidad !== "no");
+      let fam = desc.filter(h => tieneDisc(h) && num(h.rentasPropias) <= md.limite_rentas_descendiente)
+        .concat(asc.filter(a => tieneDisc(a) && num(a.rentasPropias) <= ma.limite_rentas_ascendiente && num(a.convivenciaMeses, 12) >= 6));
+      if (gastosAsistencia) fam = fam.filter(p => p.ayudaTerceros || p.movilidadReducida || p.discapacidad === "65_mas");
+      return fam;
+    };
 
     const pasaPuertas = d => {
       const b = basePuerta(d);
@@ -398,11 +435,16 @@
       if (d.base_max_conjunta != null && esConj && b > d.base_max_conjunta) return false;
       if (d.base_min_individual != null && !esConj && b < d.base_min_individual) return false;
       if (d.base_min_conjunta != null && esConj && b < d.base_min_conjunta) return false;
-      const bUf = d.suma_bases === "imponibles" ? baseImp : baseTotal;
+      const eUf = num(d.miembros_uf_hijos_edad_max, 17);
+      const bUf = d.base_max_unidad_familiar == null && d.base_max_por_miembro_uf == null ? 0
+        : d.suma_bases === "imponibles" ? baseImponibleUf(eUf) : baseTotal;
       if (d.base_max_unidad_familiar != null && bUf > d.base_max_unidad_familiar) return false;
       // límite de la UF por miembro (Madrid, art. 18.2): declarantes + descendientes < 18
       if (d.base_max_por_miembro_uf != null &&
-          bUf > d.base_max_por_miembro_uf * (decs.length + desc.filter(h => num(h.edad, 99) <= num(d.miembros_uf_hijos_edad_max, 17)).length)) return false;
+          bUf > d.base_max_por_miembro_uf * (decsUf.length + desc.filter(h => num(h.edad, 99) <= eUf).length)) return false;
+      // base_max_progenitores_descendientes / descendientes_con_minimo_min (Madrid, art. 14)
+      if (d.base_max_progenitores_descendientes != null && baseProgenitoresDescendientes() > d.base_max_progenitores_descendientes) return false;
+      if (d.descendientes_con_minimo_min != null && descendientesConMinimo().length < d.descendientes_con_minimo_min) return false;
       if (d.requiere_familia_numerosa_reciente && !hogar.familiaNumerosaReciente) return false;
       // descendientes_sin_deduccion: no cuentan los que dan derecho a esa otra deducción
       // descendientes_edad_max_cuenta: descendientes_min/max solo cuentan a los de edad <= E
@@ -436,6 +478,21 @@
       if (d.requiere_familiar_discapacidad_65 &&
           !asc.concat(desc).some(p => (p.discapacidad || "no") === "65_mas")) return false;
       if (d.requiere_parto_multiple && !hogar.partoMultiple) return false;
+      // requiere_familiar_discapacidad_conviviente: descendiente o ascendiente con mínimo y discapacidad,
+      // o cónyuge fuera del ámbito con discapacidad y base imponible <= 8.000 € (Madrid, art. 11 bis.2.c y 3)
+      if (d.requiere_familiar_discapacidad_conviviente) {
+        // familiar_dependencia: también el familiar > 65 años con dependencia (letra b) y el hermano que convive
+        const cuida = p => !!(p.discapacidad && p.discapacidad !== "no") || (d.familiar_dependencia && p.dependencia === true && num(p.edad, 0) >= 65);
+        const otros = decs.filter(p => !idsAmbito.has(p.id) && cuida(p) && num(p.convivenciaMeses, 12) >= 6 &&
+          biPersona(p) <= P.estatal.minimo_descendientes.limite_rentas_descendiente);
+        const maF = P.estatal.minimo_ascendientes;
+        const ascMinF = asc.filter(a => num(a.rentasPropias) <= maF.limite_rentas_ascendiente &&
+          (num(a.edad, 0) >= maF.edad_minima || (a.discapacidad && a.discapacidad !== "no")) && num(a.convivenciaMeses, 12) >= 6);
+        const hermano = d.familiar_dependencia && ambito.some(p => p.conviveHermanoDependiente === true);
+        if (!descendientesConMinimo().concat(ascMinF).some(cuida) && !otros.length && !hermano) return false;
+      }
+      // algún familiar con el mínimo por discapacidad y el de gastos de asistencia (Andalucía, art. 18.3)
+      if (d.requiere_familiar_gastos_asistencia && !familiaresDiscapacidadMinimo(true).length) return false;
       // discapacidad >= 65 % de un declarante (o de la persona del ámbito) o de un descendiente
       if (d.requiere_discapacidad_65_de != null) {
         const quien = (d.requiere_discapacidad_65_de === "contribuyente_o_descendientes" ? ambito : decs).concat(desc);
@@ -462,6 +519,7 @@
 
     const cand = [];
     for (const d of da.lista) {
+      if (d.aplicar_al_final) continue;
       if (!pasaPuertas(d)) continue;
       let val = 0;
       const ft = factorTaper(d);
@@ -478,12 +536,15 @@
         let base = 0;
         for (const m of hogar.miembros) {
           const v = num(m[camelize(d.campo)]);
-          if (m.rol === "declarante" || m.rol === "conyuge") { if (idsAmbito.has(m.id)) base += v; }
+          // gasto_solo_de_quien_cumple: solo el del declarante que cumple los requisitos personales (Madrid, art. 12)
+          if (m.rol === "declarante" || m.rol === "conyuge") { if (idsAmbito.has(m.id) && (!d.gasto_solo_de_quien_cumple || pasaPersonales(d, m))) base += v; }
           else base += indCompartido ? v / nProg : v;
         }
         // pagos_min_pct_base_imponible: el gasto tiene que superar ese % de 0435 + 0460 (Madrid, art. 8)
         if (d.pagos_min_pct_base_imponible != null && !(base > num(d.pagos_min_pct_base_imponible) * baseImp)) base = 0;
         if (d.base_maxima != null) base = Math.min(base, d.base_maxima);
+        // base_max_pct_base_liquidable: p. ej. donativos, 10 % de la base liquidable
+        if (d.base_max_pct_base_liquidable != null) base = Math.min(base, d.base_max_pct_base_liquidable * baseTotal);
         val = base * num(d.porcentaje);
         // limite_por_hijo_adicional: el límite sube por cada descendiente a partir del segundo;
         // en individual con dos progenitores se reparte (Canarias, art. 7 bis)
@@ -518,7 +579,7 @@
       } else if (d.tipo === "fija_por_hijo_nacido") {
         const ventana = num(d.anios_ventana, 1), desde = num(d.anios_ventana_desde, 1);
         // anios_ventana_desde: la ventana empieza en el N-ésimo ejercicio (edad >= N − 1)
-        const esNacido = h => desde > 1
+        const esNacido = h => (h.acogimientoFamiliar === true && !d.incluye_acogidos) ? false : desde > 1
           ? (!h.nacidoEnEjercicio && num(h.edad, 99) >= desde - 1 && num(h.edad, 99) <= ventana - 1)
           : (num(h.edad, 99) <= ventana - 1 || h.nacidoEnEjercicio);
         // duplica_hijo_discapacidad: x2 por hijo con discapacidad >= 33 %
@@ -533,17 +594,26 @@
           if (hogar.partoMultiple) {
             const im = num(d.importe_multiple != null ? d.importe_multiple : impH);
             // multiple_por_hijo: el incremento es por cada hijo nacido en el parto múltiple
-            val += d.multiple_por_hijo ? im * desc.filter(esNacido).length : im;
+            // multiple_solo_primer_anio: solo por los nacidos en el ejercicio (Madrid, art. 4)
+            const nacM = desc.filter(h => esNacido(h) && (!d.multiple_solo_primer_anio || num(h.edad, 99) === 0 || h.nacidoEnEjercicio));
+            val += d.multiple_por_hijo ? im * nacM.length : im;
           }
         }
       } else if (d.tipo === "fija_por_hijo") {
         const hh = desc.filter(h => (d.edad_hijo_min == null || num(h.edad, 99) >= d.edad_hijo_min) &&
-                                    (d.edad_hijo_max == null || num(h.edad, 99) <= d.edad_hijo_max));
+                                    (d.edad_hijo_max == null || num(h.edad, 99) <= d.edad_hijo_max) &&
+                                    (d.solo_hijos_con == null || h[camelize(d.solo_hijos_con)] === true));
         // hijos_desde_orden: solo cuentan a partir del N-ésimo
         let nH = Math.max(0, hh.length - (num(d.hijos_desde_orden, 1) - 1));
         // duplica_hijo_discapacidad: cada hijo con discapacidad >= 33 % cuenta dos veces
         if (d.duplica_hijo_discapacidad && nH > 0) nH += hh.slice(-nH).filter(h => h.discapacidad && h.discapacidad !== "no").length;
         val = nH * num(d.importe);
+        // importes según el orden (Madrid, art. 6) e incremento si convive con los dos progenitores (art. 5)
+        if (d.importes_por_orden) val = hh.reduce((s, h, k) => s + num(importePorOrden(d.importes_por_orden, k + 1)), 0);
+        if (d.incremento_ambos_progenitores != null && nProg > 1) val *= 1 + d.incremento_ambos_progenitores;
+      } else if (d.tipo === "fija_por_unidad") {
+        // importe por cada unidad del campo (viviendas, personas acogidas); admite fracciones
+        val = num(d.importe) * (d.campo_del_hogar ? decs : ambito).reduce((s, p) => s + num(p[camelize(d.campo)]), 0);
       } else if (d.tipo === "fija_por_ascendiente") {
         // por edad o por discapacidad (ascendiente_discapacidad: omitido = cualquier grado,
         // false = no cuenta, "65_mas" = solo ese grado); requiere_minimo_ascendiente: mismo
@@ -559,6 +629,16 @@
           return num(a.edad, 0) >= num(d.edad_ascendiente_min, 65) || porDisc;
         }).length;
         val = cuenta * num(d.importe);
+      } else if (d.tipo === "fija_por_persona_flag") {
+        // importe por cada persona del núcleo familiar (declarantes y descendientes/ascendientes
+        // con mínimo) con el flag (Andalucía, art. 22 quater: enfermedad celíaca)
+        const ma = P.estatal.minimo_ascendientes, fl = camelize(d.flag);
+        const ascMin = asc.filter(a => num(a.rentasPropias) <= ma.limite_rentas_ascendiente &&
+          (num(a.edad, 0) >= ma.edad_minima || (a.discapacidad && a.discapacidad !== "no")) && num(a.convivenciaMeses, 12) >= 6);
+        val = decs.concat(descendientesConMinimo(), ascMin).filter(p => p[fl] === true).length * num(d.importe);
+      } else if (d.tipo === "fija_por_familiar_discapacidad") {
+        // importe por cada descendiente o ascendiente con el mínimo por discapacidad (Andalucía, art. 18.1)
+        val = familiaresDiscapacidadMinimo(false).length * num(d.importe);
       }
       if (!taperEnLimite) val *= ft;
       // prorrateo por los meses en desempleo de los declarantes (12 si no se informa)
@@ -597,13 +677,23 @@
       for (const d of da.lista) {
         if (d.tipo !== "porcentaje_cuota_autonomica" || !pasaPuertas(d)) continue;
         if (d.min_descendientes != null && desc.length < d.min_descendientes) continue;
-        const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut) : baseCuota;
+        // sobre_cuota_liquida_autonomica: cuota íntegra autonómica menos todas las autonómicas
+        // anteriores y la parte autonómica de las estatales (Madrid, art. 14)
+        const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut)
+          : d.sobre_cuota_liquida_autonomica ? Math.max(0, cuotaIntegraAut - total - num(dedEstAut))
+          : baseCuota;
         let val = b * num(d.porcentaje);
         const lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
         if (lim != null) val = Math.min(val, lim);
         val *= factorTaper(d);
         if (val > 0) { detalle[d.id || "ded"] = red2(val); total += val; }
       }
+    }
+    // 3ª pasada: las que se aplican después de todas las demás (Madrid, art. 17 bis)
+    for (const d of da.lista) {
+      if (!d.aplicar_al_final || !pasaPuertas(d)) continue;
+      const val = num(d.porcentaje) * ambito.reduce((s, p) => s + num(p[camelize(d.campo)]), 0);
+      if (val > 0) { detalle[d.id || "ded"] = red2(val); total += val; }
     }
     return { detalle, total: red2(total), estado: "cargado" };
   }
@@ -767,9 +857,10 @@
     const cuotaIntegraEstatal = cigEst + ciaEst;
     const cuotaIntegraAutonomica = cigAut + ciaAut;
 
-    const dedAut = deduccionesAutonomicas(hogar, terr, P, modo, blg + bla, cuotaIntegraAutonomica, mpf.total, declaranteId,
-      r.baseImponibleGeneral + r.baseImponibleAhorro, minimoAut, r.baseImponibleAhorro, mpf.contribuyente + mpf.descendientes);
     const dedEst = deduccionesEstatales(personas, P, blg + bla);
+    const dedAut = deduccionesAutonomicas(hogar, terr, P, modo, blg + bla, cuotaIntegraAutonomica, mpf.total, declaranteId,
+      r.baseImponibleGeneral + r.baseImponibleAhorro, minimoAut, r.baseImponibleAhorro, mpf.contribuyente + mpf.descendientes,
+      dedEst.totalAutonomico);
     let clEst = Math.max(0, cuotaIntegraEstatal - dedEst.totalEstatal);
     let clAut = Math.max(0, cuotaIntegraAutonomica - dedAut.total - dedEst.totalAutonomico);
 

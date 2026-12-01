@@ -33,6 +33,20 @@
     alquiler_vivienda_pagos: "el alquiler de tu vivienda habitual",
     cuotas_ss_empleada_hogar: "las cotizaciones de una persona empleada del hogar",
     gastos_deporte: "gastos de deporte y ejercicio físico",
+    intereses_hipoteca_vivienda_habitual: "los intereses de la hipoteca de tu vivienda habitual",
+    gastos_veterinarios: "gastos veterinarios obligatorios de tu animal de compañía",
+    intereses_prestamo_estudios: "los intereses de un préstamo para estudios universitarios",
+    matricula_estudios_joven: "la matrícula de un grado universitario o FP superior",
+    exceso_intereses_hipoteca_euribor: "lo que pagas de más en intereses por tu hipoteca variable respecto del euríbor de diciembre de 2022",
+    donativos_fundaciones_madrid: "donativos a fundaciones y clubes deportivos de Madrid",
+    gastos_arrendador_vivienda: "gastos de una vivienda que alquilas",
+    precio_adquisicion_vivienda_nacimiento: "la compra de tu vivienda tras nacer o adoptar un hijo",
+    precio_adquisicion_vivienda_despoblacion: "la compra de tu vivienda en un municipio de menos de 2.500 habitantes",
+    inversion_nueva_creacion_md: "acciones de empresas nuevas o de reciente creación",
+    inversion_laborales_cooperativas_md: "aportaciones a sociedades laborales o cooperativas",
+    inversion_universidades_md: "inversión en empresas de universidades o centros de investigación",
+    inversion_mab: "inversión en empresas en expansión del mercado alternativo bursátil",
+    inversion_nuevo_residente_md: "inversiones al trasladarte a Madrid desde el extranjero",
     gastos_cuidado_hijos: "el cuidado de tus hijos (empleada del hogar o escuela infantil)",
     gastos_libros_texto: "libros de texto y material escolar",
     gastos_idiomas_informatica: "clases extraescolares de idiomas o informática",
@@ -100,9 +114,15 @@
     const lim = d.limite != null ? `, máximo ${eurTxt(d.limite)}` : "";
     switch (d.tipo) {
       case "fija": return eurTxt(d.importe);
-      case "fija_por_hijo": return `${eurTxt(d.importe)} por hijo`;
+      case "fija_por_hijo": {
+        const que = { acogimiento_familiar: " en acogimiento familiar", adopcion_internacional: " adoptado en adopción internacional" }[d.solo_hijos_con] || "";
+        return d.importes_por_orden ? `De ${eurTxt(Math.min(...Object.values(d.importes_por_orden)))} a ${eurTxt(Math.max(...Object.values(d.importes_por_orden)))} por menor${que}` : `${eurTxt(d.importe)} por hijo${que}`;
+      }
+      case "fija_por_unidad": return `${eurTxt(d.importe)} por cada ${d.campo === "viviendas_vacias_arrendadas" ? "vivienda vacía que alquilas" : "persona acogida"}`;
       case "fija_por_hijo_nacido": return d.importes_por_orden ? `${eurTxt(Math.min(...Object.values(d.importes_por_orden)))} o más por hijo nacido o adoptado` : `${eurTxt(d.importe)} por hijo nacido o adoptado`;
       case "fija_por_ascendiente": return `${eurTxt(d.importe)} por ascendiente`;
+      case "fija_por_familiar_discapacidad": return `${eurTxt(d.importe)} por hijo o ascendiente con discapacidad`;
+      case "fija_por_persona_flag": return `${eurTxt(d.importe)} por persona de la familia${d.flag === "enfermedad_celiaca" ? " con enfermedad celíaca" : ""}`;
       case "porcentaje_campo": return `${pctTxt(d.porcentaje)} de ${GASTO[d.campo] || "ese gasto"}${lim}`;
       case "porcentaje_campo_hijo": return `${pctTxt(d.porcentaje)} de ${GASTO[d.campo] || "ese gasto"}${d.limite != null ? `, máximo ${eurTxt(d.limite)} por hijo` : ""}`;
       case "porcentaje_campos_hijo": return `Un porcentaje de ${Object.keys(d.campos).map(k => GASTO[k] || k).join(", ")}${d.limite != null ? `, máximo ${eurTxt(d.limite)} por hijo` : ""}`;
@@ -116,13 +136,18 @@
     const q = [];
     if (d.edad_max != null) q.push(d.edad_min_alt != null ? `Menos de ${d.edad_max} años o ${d.edad_min_alt} o más` : `Tener menos de ${d.edad_max} años`);
     if (d.edad_min != null) q.push(`Tener ${d.edad_min} años o más`);
-    if (d.requiere_discapacidad_contribuyente) q.push("Discapacidad propia igual o superior al 33 %");
+    if (d.requiere_discapacidad_contribuyente) q.push("Discapacidad propia igual o superior al 33 %" + (d.dependencia_vale ? " o grado de dependencia" : ""));
+    if (d.requiere_flag_contribuyente === "alta_censo_primera_vez") q.push("Alta por primera vez como autónomo en el año");
+    if (d.requiere_flag_contribuyente === "cambio_residencia_despoblacion") q.push("Trasladarte con menos de 35 años a un municipio de menos de 2.500 habitantes (ese año y el siguiente)");
+    if (d.requiere_trabajo_o_actividad) q.push("Trabajar por cuenta propia o ajena");
     if (d.requiere_discapacidad_grado === "65_mas") q.push("Discapacidad propia igual o superior al 65 %");
     if (d.requiere_discapacidad_65_de) q.push("Discapacidad igual o superior al 65 % (tuya o de un hijo)");
     if (d.requiere_familia_numerosa === true) q.push("Título de familia numerosa");
     if (d.requiere_familia_numerosa === "especial" || d.familia_numerosa_categoria === "especial") q.push("Familia numerosa especial");
     if (d.familia_numerosa_categoria === "general") q.push("Familia numerosa general");
     if (d.requiere_monoparental) q.push("Familia monoparental");
+    if (d.descendientes_con_minimo_min != null) q.push(`Al menos ${d.descendientes_con_minimo_min} hijos con derecho al mínimo`);
+    if (d.base_max_progenitores_descendientes != null) q.push(`Bases imponibles de padres e hijos hasta ${eurTxt(d.base_max_progenitores_descendientes)}`);
     if (d.descendientes_min != null) q.push(`Al menos ${d.descendientes_min} ${d.descendientes_min === 1 ? "hijo" : "hijos"}`);
     if (d.descendiente_edad_max != null) q.push(`Algún hijo de ${d.descendiente_edad_max} años o menos`);
     if (d.edad_hijo_max != null) q.push(`Por hijos de ${d.edad_hijo_max} años o menos`);
@@ -130,6 +155,7 @@
     if (d.requiere_zona_despoblada) q.push("Vivir en un municipio en riesgo de despoblación");
     if (d.municipio_hab_max != null) q.push(`Municipio de hasta ${eurTxt(d.municipio_hab_max).replace(" €", "")} habitantes`);
     if (d.requiere_progenitores_trabajan) q.push("Que los progenitores trabajen");
+    if (d.requiere_familiar_gastos_asistencia) q.push("Un hijo o ascendiente con discapacidad que necesite ayuda de terceros");
     if (d.base_max_individual != null) q.push(`Base imponible hasta ${eurTxt(d.base_max_individual)} (individual)${d.base_max_conjunta != null ? ` o ${eurTxt(d.base_max_conjunta)} (conjunta)` : ""}`);
     if (d.taper_individual) q.push(`Se reduce con bases entre ${eurTxt(d.taper_individual[0])} y ${eurTxt(d.taper_individual[1])}`);
     return q;

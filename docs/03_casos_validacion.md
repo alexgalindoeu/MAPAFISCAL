@@ -573,7 +573,7 @@ mínimo por ascendiente 1.150 + 1.400 = 2.550 € (antes, 1.150).
 
 ## Deducciones autonómicas — Comunidad de Madrid (DL 1/2010)
 
-Codificadas en `tests/testthat/test-ded-madrid.R`. 7 deducciones (de ~23), contando
+Codificadas en `tests/testthat/test-ded-madrid.R`. 9 deducciones (de ~23), contando
 como una las variantes de la empleada de hogar.
 Fuente: TR de tributos cedidos de la Comunidad de Madrid (DL 1/2010), arts. 4, 7 bis,
 8, 11, 11 bis, 13 bis, y AEAT *Manual Práctico Renta 2025, Parte 2 — Deducciones
@@ -586,7 +586,9 @@ autonómicas / Comunidad de Madrid*.
 | Familia numerosa general (13 bis) | **50 % de la cuota íntegra autonómica**, tope **6.186 € / 12.372 €** (ind./conj.). **Solo si el título se obtiene con efectos desde el 1-1-2023**, en ese ejercicio y en los dos siguientes (`familia_numerosa_reciente`; si no se informa, no se aplica). UF ≤ 30.930 € × nº de miembros (art. 18.2) |
 | Familia numerosa especial (13 bis) | **100 % de la cuota íntegra autonómica**, tope **12.372 € / 24.744 €**; mismos requisitos |
 | Cuidado de ascendientes (7 bis) | **515,50 €** por ascendiente > 65 años o con discapacidad ≥ 33 % con derecho a mínimo por ascendientes; prorrateo |
-| Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. Pendientes b) y c) (familiar dependiente o con discapacidad) |
+| Empleada de hogar (11 bis) | **25 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **463,95 €**; **40 % / 618,60 €** para titulares de familia numerosa. Supuestos modelados (variantes del `grupo: empleada_hogar_md`): **a)** hijo < 3 años y los dos progenitores con actividad; **c)** convivir con un descendiente o ascendiente con mínimo o con el cónyuge, con discapacidad ≥ 33 %, y el empleador con actividad, pensión o desempleo; **d)** contribuyente con discapacidad ≥ 33 %. UF ≤ 30.930 € × miembros. **b)** lo mismo con un familiar > 65 años con grado de dependencia (también un hermano que convive) |
+| Familias con dos o más descendientes e ingresos reducidos (14) | **10 %** de la cuota íntegra autonómica menos el resto de deducciones autonómicas y la parte autonómica de las estatales; 2 o más descendientes con mínimo; bases imponibles de progenitores (individual o conjunta) y descendientes ≤ **24.744 €** |
+| Intereses de la hipoteca de jóvenes (12) | **25 %** de los intereses del préstamo hipotecario de la vivienda habitual, límite **1.031 €** (también en conjunta); menores de 30 años; solo la parte de quien cumple la edad; sin límite de base |
 | Gastos educativos (11) | Por hijo: **15 %** de escolaridad e idiomas y **5 %** de vestuario escolar, con **un único límite por hijo**: 412,40 €; **927,90 €** si hay gasto de escolaridad; **1.031 €** en el primer ciclo de infantil (0-2 años, solo escolaridad). Prorrateo; UF ≤ 30.930 € × miembros. Tipo `porcentaje_campos_hijo` |
 
 ### Alquiler en Madrid: el 20 % de la base imponible (2026-11-24)
@@ -657,9 +659,8 @@ bases imponibles (2026-09-26) el motor la usaba y daba 1.958,90 €. Con 132.000
 927,90; hijo de 2 años 15 % · 9.000 = 1.350 → 1.031 (los idiomas no cuentan en el primer
 ciclo) → **1.958,90 €**.
 
-**Pendientes:** acogimiento no remunerado de mayores (1.546,50 €, requiere flag),
-familias con dos o más descendientes e ingresos reducidos (10 % de la cuota), intereses
-de préstamos (vivienda joven < 30, estudios de grado/máster/doctorado), adquisición de
+**Pendientes:** acogimiento no remunerado de mayores (1.546,50 €, requiere flag), intereses
+de préstamos para estudios de grado/máster/doctorado, adquisición de
 vivienda por nacimiento, adopción internacional, autoempleo de jóvenes, inversión en
 entidades nuevas / MAB / nuevos contribuyentes del extranjero, donativos, y las de
 municipio en riesgo de despoblación.
@@ -681,11 +682,140 @@ municipio en riesgo de despoblación.
   esos campos, con su límite). Es familiar: se prorratea entre progenitores en individual.
   La web pide sus campos por hijo (`camposDe()` en `app.js`).
 
+### Familias con dos o más descendientes e ingresos reducidos (art. 14, 2026-11-27)
+
+Art. 14 DL 1/2010 (redacción de la Ley 13/2023, BOE, versión consolidada vigente en 2025) y
+Manual Práctico Renta 2025, Parte 2, Comunidad de Madrid: «deducción del 10 por 100 del importe
+resultante de minorar la cuota íntegra autonómica en el resto de deducciones autonómicas
+aplicables en la Comunidad de Madrid y la parte de deducciones estatales que se apliquen sobre
+dicha cuota íntegra autonómica», con dos o más descendientes que generen el mínimo y una suma
+de bases imponibles (general + ahorro) ≤ **24.744 €**: las de los contribuyentes con derecho al
+mínimo por esos descendientes, «tanto si declaran individual como conjuntamente», y las de los
+propios descendientes. Sin límite de importe y fuera del art. 18.
+
+Claves nuevas (R y JS) del tipo `porcentaje_cuota_autonomica`: `sobre_cuota_liquida_autonomica`
+(cuota íntegra autonómica − deducciones autonómicas ya calculadas, también las de la 2.ª pasada
+que van antes en la lista, como la del art. 13 bis − parte autonómica de las estatales, que
+ahora se pasa al cálculo), `descendientes_con_minimo_min` y `base_max_progenitores_descendientes`
+(suma de las bases imponibles de cada declarante del hogar y de los descendientes con mínimo; la
+del descendiente, la de sus rentas o, si no constan, `rentas_propias`).
+
+Pareja con un sueldo de 22.000 € (cotizaciones 1.397 €) y dos hijos de 6 y 9 años: base imponible
+22.000 − 1.397 − 2.000 = 18.603 € ≤ 24.744.
+
+- **Conjunta:** base liquidable 18.603 − 3.400 = 15.203; mínimo autonómico 5.956,65 + 2.575,85 +
+  2.897,83 = 11.430,33. Cuota: 13.362,22 · 8,5 % + 1.840,78 · 10,7 % = 1.332,75; menos
+  11.430,33 · 8,5 % = 971,58 → cuota íntegra autonómica **361,17**; 10 % = **36,12 €**.
+- **Individual (el que trabaja):** mínimo 5.956,65 + (2.575,85 + 2.897,83) / 2 = 8.693,49; cuota
+  1.696,55 − 738,95 = 957,61; 10 % = **95,76 €**.
+- El cónyuge con 18.000 € (rendimiento neto 16.857, reducción del art. 20 de 3.793,25, base
+  11.063,75): suma 29.666,75 > 24.744 → **0 €**, también en la declaración individual del otro.
+  Con 10.000 € la reducción del art. 20 deja su base en 63 € → sí se aplica.
+- Un hijo con 7.000 € de rentas: 18.603 + 7.000 = 25.603 > 24.744 → **0 €**. Un hijo de 26
+  años sin discapacidad no genera el mínimo → un solo descendiente → **0 €**.
+- Con un recién nacido, en individual: 10 % de (cuota íntegra autonómica − 360,85 de nacimiento).
+
+`md_dos_descendientes_ingresos` (validador): el mismo hogar con 150 € de donativos (deducción
+estatal 120 €, 60 € en la parte autonómica): conjunta, 10 % · (361,17 − 60) = **30,12 €**.
+
+### Intereses de la hipoteca de jóvenes menores de 30 años (art. 12, 2026-11-27)
+
+Art. 12 DL 1/2010 (redacción de la Ley 13/2023) y Manual Práctico Renta 2025, Parte 2, Comunidad
+de Madrid: «Los contribuyentes menores de treinta años podrán deducirse el 25 por ciento de los
+intereses satisfechos durante el período impositivo por préstamos hipotecarios obtenidos para la
+adquisición de su vivienda habitual, con el límite máximo de deducción de 1.031 euros anuales»
+(también en conjunta, según el Manual). Si solo uno de los titulares cumple la edad, «será este
+contribuyente el único que pueda aplicar la deducción […] por las cantidades que haya satisfecho
+correspondientes a su cuota de titularidad». Sin límite de renta. Campo nuevo
+`intereses_hipoteca_vivienda_habitual` por declarante; clave nueva `gasto_solo_de_quien_cumple`
+(R y JS): solo suma el gasto de quien cumple los requisitos personales. Aproximación: edad a
+31-12 (`edad_max: 30`), así que el año en que se cumplen 30 no se aplica, aunque la ley deja
+deducir los intereses hasta el mes anterior.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| 28 años, 2.000 € de intereses | 25 % · 2.000 | **500 €** |
+| 28 años, 6.000 € | 1.500 → tope | **1.031 €** |
+| 30 años a 31-12 | — | **0 €** |
+| 29 años, 120.000 € de sueldo, 3.000 € | sin límite de renta | **750 €** |
+| Pareja de 29 y 31 años, 2.400 € cada uno (`md_hipoteca_jovenes`), conjunta o individual | solo la parte del de 29: 25 % · 2.400 | **600 €** |
+
+### Empleada de hogar por convivir con un familiar con discapacidad (art. 11 bis.2.c, 2026-11-27)
+
+Art. 11 bis DL 1/2010 (redacción de la Ley 13/2023) y Manual Práctico Renta 2025, Parte 2: la
+deducción de la empleada de hogar (25 %, límite 463,95 €; 40 % y 618,60 € con familia numerosa)
+también procede cuando «el contribuyente conviva con un ascendiente, descendiente, colateral por
+consanguinidad de segundo grado, o cónyuge que tenga reconocido un grado de discapacidad igual o
+superior al 33 por ciento» (letra c). Solo cuentan los ascendientes y descendientes con mínimo y
+el cónyuge que convive más de 183 días con rentas ≤ 8.000 € (apdo. 3), y el empleador tiene que
+trabajar o cobrar una pensión o una prestación por desempleo (apdo. 4.c). Límite de la UF del
+art. 18.2. Claves nuevas (R y JS): `requiere_familiar_discapacidad_conviviente` y
+`requiere_actividad_o_prestacion`. Variantes nuevas del `grupo: empleada_hogar_md`. La letra b) y los hermanos se añaden el 1-12-2026 (ver abajo). Cuotas de 1.200 € (tests):
+
+| Hogar | Deducción |
+|---|---|
+| Soltero con trabajo, madre de 80 años con 33-64 % a cargo | 25 % · 1.200 = **300 €** |
+| La madre sin discapacidad, o con 9.000 € de rentas | **0 €** |
+| El titular solo con intereses (sin trabajo, pensión ni desempleo) | **0 €** |
+| Lo mismo, en desempleo | **300 €** |
+| Individual, cónyuge con ≥ 65 % y sin rentas, familia numerosa general | 40 % · 1.200 = **480 €** |
+| Cónyuge con 33-64 % y 20.000 € de sueldo | **0 €** |
+
+`md_empleada_familiar_discapacidad` (validador): pensionista de 68 años (pensión de 22.000 €) que
+vive con su hijo de 40 años con discapacidad ≥ 65 % sin rentas, 1.600 € de cuotas: 25 % = 400 €.
+
+---
+
+### Catálogo completo de Madrid (2026-12-01)
+
+Las 23 letras del art. 3 DL 1/2010 vigentes en 2025, cotejadas con las 23 páginas del Manual
+Práctico Renta 2025 (Parte 2, Comunidad de Madrid) y con el texto consolidado del BOE
+(BOCM-m-2010-90068, p=20250627). 31 supuestos, todos `confirmado`; `pendientes` queda vacío.
+
+**Correcciones de lo que ya se calculaba**
+- **Límite de la unidad familiar** (arts. 4, 8 y 18.2; también Galicia, libros): en individual se suman
+  las bases de los dos cónyuges y las de los hijos menores, «con independencia de que opten o no por
+  el régimen de tributación conjunta». Sin matrimonio, el contribuyente y sus hijos menores. Antes se
+  miraba solo la base del declarante. Pareja de 33.000 € y 48.000 € con un recién nacido: la base de la
+  UF pasa de 61.860 € y no hay deducción por nacimiento (antes, 360,85 €).
+- **Parto múltiple** (art. 4): + 721,70 € por cada hijo y solo el primer periodo. Gemelos nacidos en el
+  año y un hermano de 2 años: 3 · 721,70 + 2 · 721,70 = 3.608,50 €.
+- **Cuidado de ascendientes** (art. 7 bis): solo si el ascendiente da derecho al mínimo.
+- **Alquiler** (art. 8): en conjunta solo cuenta el alquiler del firmante menor de 40 años.
+
+| Deducción | Cálculo | Importe |
+|---|---|---|
+| Adopción internacional (5) | 721,70 · 1,5, entre los dos padres | 541,28 € cada uno |
+| Acogimiento familiar (6), 4 menores | 618,60 + 773,25 + 2 · 927,90 | 3.247,65 € |
+| Acogimiento de mayores (7), una persona | fija; a medias entre cónyuges en individual | 1.546,50 € |
+| Gastos del arrendador (8 bis) | 10 % · 1.200; tope 154,65 | 120 € |
+| Viviendas vacías (8 ter), 1,5 viviendas | 1.000 · 1,5 | 1.500 € |
+| Donativos (9 y 18.3), base liquidable 28.000 y 9.000 donados | 15 % · mín(9.000; 2.800) | 420 € |
+| Subida de tipos (10), exceso de 800 | 25 %; tope 300; incompatible con el art. 12 | 200 € |
+| Traslado a municipio de < 2.500 hab. (10 bis) | fija, dos ejercicios | 1.000 € |
+| Vivienda en esos municipios (10 ter), 90.000 | 10 % / 10 años; tope 1.546,50 | 900 € |
+| Préstamo de estudios (12 bis), 640 de intereses | 100 % | 640 € |
+| Vivienda por nacimiento (13), 120.000 | 10 % / 10 años; incompatible con el 10 ter | 1.200 € |
+| Empresas nuevas (15), 30.000 | 40 %; tope 9.279 (laborales, cooperativas y universidades: 50 %, tope 12.372 cada una) | 9.279 € |
+| Autoempleo (16), 34 años | fija; no se multiplica en conjunta | 1.031 € |
+| MAB (17), 60.000 | 20 %; tope 10.310 | 10.310 € |
+| Nuevos residentes (17 bis), 10.000 | 20 %, después de todas las demás | 2.000 € |
+| **2026:** matrícula de jóvenes que trabajan (12 ter), 600 | 50 %; tope 400; menos de 30 años | 300 € |
+
+**Aproximaciones que quedan:** la edad se mira a 31 de diciembre (art. 12: no se prorratea el año en
+que se cumplen 30); empleada de hogar por hijo menor de 3 años: no se prorratea el año en que los
+cumple; incompatibilidad de los arts. 10 y 12 por declaración y no por contribuyente en conjunta;
+el resto no aplicado del art. 17 bis no se arrastra a otros años. Los requisitos documentales y de
+mantenimiento los declara el usuario al indicar el dato.
+
+Validador: `md_uf_individual`, `md_acogimiento_adopcion`, `md_vivienda_donativos`, `md_inversiones`
+y `md_dependencia_multiple`.
+
 ---
 
 ## Deducciones autonómicas — Andalucía (Ley 5/2021)
 
-Codificadas en `tests/testthat/test-ded-andalucia.R`. 10 deducciones (de ~17).
+Codificadas en `tests/testthat/test-ded-andalucia.R`. 13 deducciones (de ~17).
 Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 *Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía*.
 
@@ -700,6 +830,9 @@ Fuente: Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis, y AEAT
 | Contribuyente con discapacidad ≥ 33 % (16) | **150 €**; *base ≤ 25.000 / 30.000* |
 | Gastos educativos de idiomas / informática (15) | **15 %**, límite **150 €/descendiente**; *base ≤ 80.000 / 100.000* |
 | Ayuda doméstica (19) | **20 %** de las cuotas al Sistema Especial de Empleados de Hogar, límite **500 €**, sin límite de base. Dos supuestos alternativos (variantes del `grupo: ayuda_domestica`): **a)** hijos con mínimo por descendientes y rendimientos del trabajo o de actividades (con cónyuge o pareja, **los dos**); **b)** titular o cónyuge de **75 años o más** |
+| Asistencia a personas con discapacidad (18) | **100 €** por descendiente o ascendiente con el mínimo por discapacidad (*base ≤ 80.000 / 100.000*, prorrateo); **20 %** de la cuota de la empleada de hogar, límite **500 €**, si esa persona necesita ayuda de terceros (sin límite de base; `grupo: ayuda_domestica`) |
+| Familias con enfermedad celíaca (22 quater) | **100 €** por persona del núcleo familiar (contribuyente, cónyuge, descendientes y ascendientes con mínimo) con celiaquía diagnosticada; a partes iguales entre los contribuyentes con derecho; sin límite de base. Efectos desde el 1-1-2025 |
+| Gastos veterinarios (22 ter) | **30 %** de los gastos veterinarios obligatorios de animales de compañía adquiridos desde 2025 (o perros de asistencia), límite **100 €/contribuyente**; *base ≤ 80.000 / 100.000*. Efectos desde el 1-1-2025 |
 | Fomento del ejercicio físico (22 bis) | **15 %** de cuotas de gimnasios/clubes, límite **100 €/contribuyente**, **sin límite de base** (el art. 60 solo regula la justificación). Añadido por la Ley 8/2025 con efectos desde el 1-1-2025 |
 
 ### Comprobación numérica (test `an_ascendiente`, validado R↔JS)
@@ -755,10 +888,9 @@ no tenía esa puerta. Matrimonio en conjunta con tres hijos y un solo sueldo:
   por conjunta) = 20.822 € ≤ 30.000 → **200 €**.
 - 45.000 € de trabajo: base 36.742 € > 30.000 → **0 €** (antes el motor daba 200 €).
 
-**Pendientes:** cónyuge/pareja con discapacidad ≥ 65 % (requiere flag), asistencia a
-personas con discapacidad, inversión en vivienda protegida joven, adopción
+**Pendientes:** cónyuge/pareja con discapacidad ≥ 65 % (requiere flag), inversión en vivienda protegida joven, adopción
 internacional, inversión en sociedades, defensa jurídica laboral, donativos
-ecológicos, gastos veterinarios y familias celíacas.
+ecológicos.
 
 ### Cotejo con la fuente (2026-09-28, issue #26)
 
@@ -797,6 +929,85 @@ general. Test `an_alquiler_discapacidad`: 30 años, discapacidad 33-64 %, 28.000
 trabajo (base 24.222 € ≤ 25.000), 12.000 € de alquiler: 15 % · 12.000 = 1.800 → topado a
 **1.500 €** (con el tope antiguo de 1.200 € la cuota líquida final habría sido distinta,
 porque a esta base la deducción no absorbe toda la cuota autonómica).
+
+### Asistencia a personas con discapacidad (art. 18, 2026-11-27)
+
+Art. 18 Ley 5/2021 (BOE, versión consolidada vigente en 2025) y Manual Práctico Renta 2025,
+Parte 2, Andalucía, «Por asistencia a personas con discapacidad».
+
+- **Apdo. 1:** «100 euros por persona con discapacidad» a quien tenga derecho al mínimo por
+  discapacidad de descendientes o ascendientes; suma de bases imponibles ≤ 80.000 € (individual)
+  o 100.000 € (conjunta); prorrateo de la norma estatal (apdo. 2). Tipo nuevo
+  `fija_por_familiar_discapacidad`: cuenta los descendientes y ascendientes con discapacidad que
+  generan el mínimo por descendientes o por ascendientes (rentas ≤ 8.000 €; ascendiente con
+  convivencia ≥ 6 meses). Es familiar: en individual con dos progenitores, la mitad.
+- **Apdo. 3:** 20 % de la cuota fija de la empleada de hogar, límite **500 €** por contribuyente,
+  si la persona con discapacidad necesita ayuda de terceros y genera el mínimo por gastos de
+  asistencia. Clave nueva `requiere_familiar_gastos_asistencia` (familiar con el mínimo por
+  discapacidad y ayuda de terceros, movilidad reducida o grado ≥ 65 %). Sin límite de renta (el
+  Manual pone el de 80.000 / 100.000 € solo en el supuesto general). Incompatible con la ayuda
+  doméstica por la misma empleada (art. 19.3): `grupo: ayuda_domestica`.
+
+| Hogar (tests) | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 30.000 €; hijo con 33-64 % y ascendiente de 80 con ≥ 65 % | 2 × 100 | **200 €** |
+| Igual, el ascendiente con 9.000 € de rentas (no da el mínimo) | 1 × 100 | **100 €** |
+| Pareja en individual, hijo con ≥ 65 % | 100 / 2 | **50 €** cada uno |
+| Monoparental, 95.000 € (base 88.100 € > 80.000) | — | **0 €** |
+| Matrimonio en conjunta, solo trabaja uno, hijo con ≥ 65 %, 1.800 € de cuotas | 20 % · 1.800 (la ayuda doméstica no: no trabajan los dos) | **360 €** |
+| Igual, hijo con 33-64 % sin ayuda de terceros | no genera el mínimo por gastos de asistencia | **0 €** |
+| Monoparental, 150.000 €, hijo con ≥ 65 %, 3.000 € de cuotas | 20 % · 3.000 = 600 → 500; la ayuda doméstica da lo mismo y no se suma | **500 €** |
+
+`an_asistencia_discapacidad` (validador): matrimonio en el que solo trabaja uno (36.000 €, sale
+mejor la conjunta), hijo de 8 años con ≥ 65 % y ascendiente de 79 con 33-64 %, 1.500 € de cuotas:
+apdo. 1, 2 × 100 = **200 €**; apdo. 3, 20 % · 1.500 = **300 €**.
+
+### Familias con enfermedad celíaca (art. 22 quater, 2026-11-27)
+
+Art. 22 quater Ley 5/2021 (añadido por la DF 9.ª.5 de la Ley 8/2025, con efectos desde el
+1-1-2025 según su DF 18.ª.b; BOE-A-2026-945) y Manual Práctico Renta 2025, Parte 2, Andalucía:
+«100 euros por cada persona integrante de su núcleo familiar que tenga enfermedad celíaca
+diagnosticada»; núcleo familiar = el contribuyente, su cónyuge o pareja inscrita y quienes le dan
+derecho al mínimo por descendientes o ascendientes; «Cuando dos o más contribuyentes tengan derecho
+[…] por razón de una misma persona, su importe se distribuirá por partes iguales». Sin límite de
+renta. Tipo nuevo `fija_por_persona_flag` (`flag: enfermedad_celiaca`, campo por persona, R y JS):
+cuenta los declarantes con el flag y los descendientes y ascendientes con mínimo que lo tienen. Es
+familiar: en individual con dos declarantes, cada uno la mitad (los dos tienen a cada persona en
+su núcleo). La web pregunta la casilla a cada persona solo en Andalucía.
+
+| Hogar (tests) | Cálculo | Deducción |
+|---|---|---|
+| Monoparental celíaco, hijo celíaco, otro hijo no, ascendiente celíaco de 70 años | 3 × 100 | **300 €** |
+| Hijo celíaco de 27 años sin discapacidad y ascendiente con 9.000 € de rentas | no dan el mínimo | **0 €** |
+| Pareja: cónyuge e hijo celíacos, conjunta | 2 × 100 | **200 €** |
+| Lo mismo en individual | 200 / 2 | **100 €** cada uno |
+| Soltero celíaco con 150.000 € | sin límite de renta | **100 €** |
+
+`an_celiaquia` (validador): pareja con 31.000 y 26.000 € (sale mejor la individual), cónyuge e
+hijo de 4 años celíacos, ascendiente celíaco de 82 años con 9.000 € de rentas: 2 × 100 / 2 =
+**100 €** en cada declaración.
+
+### Gastos veterinarios (art. 22 ter, 2026-11-27)
+
+Art. 22 ter Ley 5/2021 (añadido por la DF 9.ª.4 de la Ley 8/2025, efectos desde el 1-1-2025) y
+Manual Práctico Renta 2025, Parte 2, Andalucía: «30% de las cantidades satisfechas en el periodo
+impositivo en concepto de gastos veterinarios derivados de la adquisición de animales de compañía
+o de la tenencia de perros de asistencia»; «importe máximo de la deducción será de 100 euros
+anuales por contribuyente»; suma de bases imponibles ≤ 80.000 € (individual) / 100.000 €
+(conjunta). Solo cuentan vacunaciones, desparasitación y tratamientos obligatorios y la
+esterilización preceptiva, pagados desde el 1-1-2025, el año siguiente a la adquisición (tres si
+es adopción; toda la tenencia si es perro de asistencia), con factura, y solo por animales
+adquiridos desde 2025 (salvo perros de asistencia). Campo nuevo `gastos_veterinarios` por
+declarante (el gasto que ya cumple todo eso); tipo `porcentaje_campo`.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Soltero, 30.000 €, 250 € de veterinario | 30 % · 250 | **75 €** |
+| Lo mismo con 600 € | 30 % · 600 = 180 → tope | **100 €** |
+| 90.000 € de trabajo (`an_veterinarios_renta_alta`): base 90.000 − 5.715 − 2.000 = 82.285 > 80.000 | — | **0 €** |
+| Pareja en individual, 500 € y 200 € | 100 (tope) + 30 % · 200 = 60 | **160 €** entre los dos |
+
+`an_veterinarios_pareja` (validador): 450 € y 180 € → 100 + 54 €.
 
 ---
 

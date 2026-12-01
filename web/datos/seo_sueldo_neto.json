@@ -1,6 +1,6 @@
 {
  "ejercicio": 2026,
- "generado": "2026-11-25",
+ "generado": "2026-12-01",
  "supuesto": {
   "edad": 40,
   "hijos": 0,
@@ -6527,6 +6527,47 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -7048,7 +7089,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -7069,6 +7163,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -7457,6 +7710,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -7979,7 +8273,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -8000,6 +8347,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -8388,6 +8894,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -8910,7 +9457,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -8931,6 +9531,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -9319,6 +10078,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -9821,8 +10621,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 433.68,
-      "neto": 18266.32,
+      "irpf": 417.31,
+      "neto": 18282.69,
       "modo": "conjunta"
      },
      "pareja": {
@@ -9831,8 +10631,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 186.03,
-      "neto": 18513.97,
+      "irpf": 180.29,
+      "neto": 18519.71,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -9841,7 +10641,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -9862,6 +10715,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -10250,6 +11262,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -10752,8 +11805,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 897.43,
-      "neto": 18737.57,
+      "irpf": 859.67,
+      "neto": 18775.33,
       "modo": "conjunta"
      },
      "pareja": {
@@ -10762,8 +11815,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 613.68,
-      "neto": 19021.32,
+      "irpf": 589.29,
+      "neto": 19045.71,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -10772,7 +11825,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -10793,6 +11899,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11181,6 +12446,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -11683,8 +12989,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1053.9,
-      "neto": 19142.1,
+      "irpf": 1008.76,
+      "neto": 19187.24,
       "modo": "conjunta"
      },
      "pareja": {
@@ -11693,8 +12999,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 770.15,
-      "neto": 19425.85,
+      "irpf": 738.39,
+      "neto": 19457.61,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -11703,7 +13009,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -11724,6 +13083,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -12112,6 +13630,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -12614,8 +14173,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1138.79,
-      "neto": 19431.21,
+      "irpf": 1089.65,
+      "neto": 19480.35,
       "modo": "conjunta"
      },
      "pareja": {
@@ -12624,8 +14183,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 855.04,
-      "neto": 19714.96,
+      "irpf": 819.28,
+      "neto": 19750.72,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -12634,7 +14193,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -12655,6 +14267,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13043,6 +14814,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -13545,8 +15357,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1563.28,
-      "neto": 20876.72,
+      "irpf": 1494.13,
+      "neto": 20945.87,
       "modo": "conjunta"
      },
      "pareja": {
@@ -13555,8 +15367,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1279.53,
-      "neto": 21160.47,
+      "irpf": 1223.76,
+      "neto": 21216.24,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -13565,7 +15377,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -13586,6 +15451,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13974,6 +15998,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -14476,8 +16541,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1780.16,
-      "neto": 21594.84,
+      "irpf": 1700.54,
+      "neto": 21674.46,
       "modo": "conjunta"
      },
      "pareja": {
@@ -14486,8 +16551,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1491.78,
-      "neto": 21883.22,
+      "irpf": 1426,
+      "neto": 21949,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -14496,7 +16561,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -14517,6 +16635,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -14905,6 +17182,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -15407,8 +17725,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 1826.53,
-      "neto": 21735.47,
+      "irpf": 1744.52,
+      "neto": 21817.48,
       "modo": "conjunta"
      },
      "pareja": {
@@ -15417,8 +17735,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1534.23,
-      "neto": 22027.77,
+      "irpf": 1466.45,
+      "neto": 22095.55,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -15427,7 +17745,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -15448,6 +17819,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -15836,6 +18366,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -16338,8 +18909,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2012.04,
-      "neto": 22297.96,
+      "irpf": 1920.46,
+      "neto": 22389.54,
       "modo": "conjunta"
      },
      "pareja": {
@@ -16348,8 +18919,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1704.02,
-      "neto": 22605.98,
+      "irpf": 1628.24,
+      "neto": 22681.76,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -16358,7 +18929,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -16379,6 +19003,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16767,6 +19550,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -17269,8 +20093,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2530.7,
-      "neto": 23649.3,
+      "irpf": 2415.18,
+      "neto": 23764.82,
       "modo": "conjunta"
      },
      "pareja": {
@@ -17279,8 +20103,8 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 2183.2,
-      "neto": 23996.8,
+      "irpf": 2083.68,
+      "neto": 24096.32,
       "modo": "conjunta"
      },
      "mas_1000": {
@@ -17289,7 +20113,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -17310,6 +20187,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -17698,6 +20734,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -18220,7 +21297,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -18241,6 +21371,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 26414.22,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -18629,6 +21918,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -19151,7 +22481,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -19172,6 +22555,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -19560,6 +23102,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -20082,7 +23665,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 30930,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -20103,6 +23739,165 @@
          "por_miembro": 30930,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "por_miembro": 30930,
+         "miembros": 1
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -20491,6 +24286,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -21013,7 +24849,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -21034,6 +24923,165 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -21422,6 +25470,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -21944,7 +26033,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -21965,6 +26107,165 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -22353,6 +26654,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -22875,7 +27217,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -22896,6 +27291,165 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 37322.2,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -23284,6 +27838,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -23806,7 +28401,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -23827,6 +28475,165 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24215,6 +29022,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -24737,7 +29585,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -24758,6 +29659,165 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -25146,6 +30206,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -25668,7 +30769,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -25689,6 +30843,165 @@
          "por_miembro": 30930,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "por_miembro": 30930,
+         "miembros": 2
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -26077,6 +31390,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -26599,7 +31953,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -26620,6 +32027,165 @@
          "por_miembro": 30930,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27008,6 +32574,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -27530,7 +33137,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -27551,6 +33211,165 @@
          "por_miembro": 30930,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "por_miembro": 30930,
+         "miembros": 3
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27939,6 +33758,47 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por asistencia a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 80000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familias con enfermedad celíaca diagnosticada",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 80000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -28461,7 +34321,60 @@
      },
      "renta": [
       {
+       "titulo": "Por arrendamiento de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 30930,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por la obtención de la condición de familia numerosa de categoría general o especial",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "por_miembro": 30930,
+         "miembros": 4
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuidado de ascendientes",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad",
        "sin_limite": false,
        "puertas": [
         {
@@ -28482,6 +34395,165 @@
          "por_miembro": 30930,
          "miembros": 4
         }
+       ]
+      },
+      {
+       "titulo": "Para familias con dos o más descendientes e ingresos reducidos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adopción internacional de niños",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por acogimiento familiar de menores",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acogimiento no remunerado de mayores de 65 años y/o con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 26414.22,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 37322.2,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos derivados del arrendamiento de viviendas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de viviendas vacías",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donativos a fundaciones y clubes deportivos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "por_miembro": 30930,
+         "miembros": 4
+        }
+       ]
+      },
+      {
+       "titulo": "Por cambio de residencia a un municipio en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "por_miembro": 30930,
+         "miembros": 4
+        }
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual en municipios en riesgo de despoblación",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "por_miembro": 30930,
+         "miembros": 4
+        }
+       ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por adquisición de vivienda habitual por nacimiento o adopción de hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "por_miembro": 30930,
+         "miembros": 4
+        }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para el fomento del autoempleo de jóvenes menores de 35 años",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversiones de nuevos contribuyentes procedentes del extranjero",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
