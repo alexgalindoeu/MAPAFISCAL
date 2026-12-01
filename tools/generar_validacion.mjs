@@ -154,6 +154,22 @@ const EJEMPLOS = [
     cifras: [
       ["Deducción por mínimo familiar de Paco + la de Teresa (1.659,70 + 1.452,24)", 3111.94, l => l.deduccionesAutonomicas.detalle.minimoFamiliar]
     ]
+  },
+  {
+    caso: "nc_alquiler_conjunta_manual", fuente: "Hacienda Foral de Navarra", modo: "conjunta",
+    titulo: "Ejemplo de la deducción por alquiler en declaración conjunta del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: Antonio (pensión exenta) y Laura (41.000 €), 500 € de alquiler al mes",
+    anclas: ["**Ejemplo del manual** (pág. 42)", "**15 % de 6.000 =\n  900 €**"],
+    cifras: [
+      ["Deducción por alquiler de vivienda en conjunta (15 % de 6.000 €)", 900, l => l.deduccionesAutonomicas.detalle.alquilerVivienda]
+    ]
+  },
+  {
+    caso: "nc_vivienda_alfredo_manual", fuente: "Hacienda Foral de Navarra", modo: "conjunta",
+    titulo: "Ejemplo de la deducción por vivienda en declaración conjunta del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: don Alfredo, viudo con dos hijos menores, préstamo de 2010 (12.500 € de amortización y 7.500 € de intereses)",
+    anclas: ["**Ejemplo de don Alfredo** (manual, pág. 43)", "**4.500 €**"],
+    cifras: [
+      ["Deducción por vivienda en conjunta (30 % de 15.000 €)", 4500, l => l.deduccionesAutonomicas.detalle.viviendaTransitoria]
+    ]
   }
 ];
 function comprobarEjemplos(CASOS, PS, docs) {

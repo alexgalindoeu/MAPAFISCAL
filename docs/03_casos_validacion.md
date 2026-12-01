@@ -1594,6 +1594,133 @@ actualizado a 02-02-2026), 2026-09-26:
 - Tabla del mínimo personal del manual: 1.084 / 1.348 (65) / 1.669 (75) / 1.850 y 3.841
   (discapacidad) / 2.114, 2.435, 4.105, 4.426 (combinaciones): coincide con el motor.
 
+## Navarra 2025: familia numerosa, tributación conjunta, donativos y vivienda (2026-11-27)
+
+Fuentes oficiales: texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013, con la
+versión de cada artículo vigente en 2025), el texto consolidado del DFL 2/2023 de mecenazgo
+(BOE-A-2023-16401) y el *Manual teórico de la campaña de 2025* de la Hacienda Foral de Navarra
+(actualizado a 02-02-2026).
+
+### Familia numerosa
+
+Test `tests/testthat/test-navarra-deducciones.R`; caso `nc_familia_numerosa` del validador.
+
+- El art. 62 del TR en vigor en 2025 no tiene deducción por familia numerosa: sus apartados
+  son alquiler (2), actividades (3), donaciones (4), trabajo (5), cuotas sindicales (6),
+  partidos políticos (8), mínimos (9) y las de los apartados 10 a 14. El sumario de deducciones
+  de la cuota del manual (págs. 223 y 224) tampoco la recoge. La del art. 81 bis de la Ley
+  35/2006 es del régimen común y no se aplica a los residentes en Navarra.
+- Lo único que cambia con el título de familia numerosa es el porcentaje de la deducción
+  transitoria por vivienda (30 %, más abajo).
+- Comprobación: una pareja con un sueldo de 40.000 € y tres hijos de 10, 6 y 2 años paga lo
+  mismo con y sin familia numerosa, en individual y en conjunta. El bloque
+  `deduccion_familia_numerosa` pasa de `pendiente` a `no_aplica`.
+
+### Tributación conjunta
+
+Test `tests/testthat/test-navarra-conjunta.R`; casos `nc_conjunta_*` y
+`nc_alquiler_conjunta_manual` del validador. Arts. 73 y 75 del TR (texto consolidado del BOE:
+art. 73 vigente desde el 31-12-2022 y art. 75 desde el 30-12-2023, sin cambios en 2025) y manual
+de la Hacienda Foral, págs. 40 a 44. Hasta ahora el motor sumaba las rentas de la unidad y les
+aplicaba la tarifa, como en el régimen común; en Navarra no es así:
+
+- Cada sujeto pasivo (los cónyuges o la pareja estable y los hijos de la unidad) calcula su base
+  liquidable. Las generales negativas de unos se compensan con las positivas de los otros, por
+  orden de cuantía, de mayor a menor (art. 73.2).
+- La tarifa y el tipo del ahorro se aplican **por separado a cada uno** y la cuota íntegra de la
+  unidad es la suma de las cuotas individuales (art. 73.3; manual: «Se calculará para cada uno de
+  los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de
+  las cuotas individuales»).
+- Sobre esa suma se restan las deducciones que corresponderían a cada sujeto pasivo en
+  individual; el mínimo personal de cada hijo no puede exceder de su cuota íntegra individual
+  (art. 73.4: sin rentas, cero).
+- Límites propios: alquiler, 60.000 € de rentas de la unidad (art. 75.1.ª) y el 10 % medido
+  sobre las rentas de todos (manual, pág. 42); monoparental, +668 € (art. 75.4.ª, ya estaba).
+- No hay reducción por tributación conjunta en la base.
+
+Comprobación (escala del art. 59.1 sobre 28.095 €: 579,54 + 1.225,84 + 2.786,25 + 6.920 × 28 % =
+6.529,23 €):
+
+- **Dos sueldos de 30.000 €** (1.905 € de cotizaciones cada uno): cuota íntegra 2 × 6.529,23 =
+  **13.058,46 €** (antes, la escala sobre 56.190 €: 16.386,83 €). Cuota líquida 13.058,46 −
+  2 × 1.234 − 2 × 700 = **9.190,46 €**, la misma que en individual (2 × 4.595,23).
+- **Un sueldo de 30.000 € y el cónyuge sin rentas**: 6.529,23 − 1.234 − 1.234 − 700 =
+  **3.361,23 €** (el mínimo personal del cónyuge se resta de la cuota de la unidad).
+- **Hijo de 16 años con 5.000 € de trabajo**: su cuota es 579,54 + 542 × 22 % = 698,78 €, y la
+  de la unidad 6.529,23 + 698,78 = 7.228,01 €. Mínimos personales 1.234 + 1.234 + mín(1.234;
+  698,78); deducción por trabajo 700 + 698,78 (la del hijo, con el tope de la escala sobre sus
+  rendimientos); mínimo familiar 483 × (1,1976 + 1,40) / 2 = 627,32 € (incremento del 19,76 % =
+  40 − 50 × 8.095 / 20.000 para el padre y del 40 % para la madre). Cuota líquida
+  7.228,01 − 2.468 − 698,78 − 1.398,78 − 627,32 = **2.035,13 €**.
+- **Base negativa del cónyuge** (actividad con −5.000 €): 28.095 − 5.000 = 23.095 €; cuota
+  579,54 + 1.225,84 + 2.786,25 + 1.920 × 28 % = 5.129,23 €; líquida 5.129,23 − 2.468 − 700 =
+  **1.961,23 €**.
+- **Ejemplo del manual** (pág. 42): Antonio, con una pensión de invalidez absoluta exenta, y Laura,
+  con 41.000 € de rendimientos netos del trabajo, pagan 500 € al mes de alquiler a medias. En
+  conjunta cumplen el límite (41.000 ≤ 60.000) y el 10 % (6.000 > 4.100): **15 % de 6.000 =
+  900 €**. En individual Laura supera los 30.000 € y no deduce.
+- El bloque `minimo_familiar_deduccion` pasa a `confirmado`: el art. 73.4 confirma que en
+  conjunta cada progenitor aplica su parte con su propio incremento.
+- No modelado: la compensación entre miembros de los saldos negativos de incrementos de
+  patrimonio y de capital mobiliario (arts. 53.b y 54.2, con el límite del 25 %) y las bases
+  negativas de años anteriores (art. 74).
+
+### Donativos
+
+Test `tests/testthat/test-navarra-deducciones.R`; casos `nc_donativos*` del validador. Art. 62.4
+del TR (remite al DFL 2/2023), arts. 15 a 17 del DFL 2/2023 (BOE-A-2023-16401, consolidado a
+31-12-2024: «el 25 por ciento de las donaciones»), art. 64.1 («no podrán exceder del 25 por 100
+de la base liquidable del sujeto pasivo») y art. 75.2.ª (en conjunta, la suma de las bases
+liquidables de todos los miembros). Manual, págs. 43 y 245 a 251.
+
+- Donaciones a fundaciones, asociaciones de utilidad pública, ONG de desarrollo y demás entidades
+  del título I del DFL 2/2023 o de un régimen equivalente de otra administración (la Ley 49/2002):
+  **25 %**. El motor toma como base liquidable la general más la del ahorro.
+- Soltero con 30.000 € y 600 € donados: 25 % × 600 = **150 €**; cuota líquida 4.595,23 − 150 =
+  4.445,23 €.
+- 18.000 € de intereses y 10.000 € donados: base máxima 25 % × 18.000 = 4.500; deducción
+  25 % × 4.500 = **1.125 €**.
+- Conjunta, 30.000 € (1.905 € de cotizaciones) y 4.000 €, con 5.000 € donados por el segundo:
+  bases 28.095 + 4.000 = 32.095; base máxima 8.023,75 ≥ 5.000; deducción **1.250 €**. Cuota
+  íntegra 6.529,23 + 520 = 7.049,23; líquida 7.049,23 − 2.468 − (700 + 520) − 1.250 =
+  2.111,23 €. En individual, el segundo no tiene cuota de la que deducir.
+- No modelado: el mecenazgo social, medioambiental, deportivo y cultural (80 % de los primeros
+  250 € y 40 % del resto, con entidades y proyectos declarados por el Gobierno de Navarra) y las
+  demás deducciones que comparten el límite del 25 % (cuotas sindicales, partidos políticos,
+  renovables y vehículos eléctricos).
+
+### Vivienda habitual adquirida antes de 2013 (régimen transitorio)
+
+Test `tests/testthat/test-navarra-vivienda.R`; casos `nc_vivienda*` del validador. La deducción
+por inversión en vivienda habitual se suprimió en 2018, pero la DT 15.ª del TR (redacción de la
+LF 23/2015) la mantiene para las viviendas adquiridas o rehabilitadas antes del 1-1-2013 (y las
+obras o pagos iniciados antes), con las condiciones vigentes a 31-12-2012 y sin límite de rentas.
+Texto consolidado del BOE: DT 15.ª y art. 62.1 en su versión a 31-12-2012. Manual, págs. 43 y
+235 a 245. El motor usa el mismo dato que en régimen común (`vivienda_transitoria_pagos`:
+amortización, intereses y gastos del préstamo pagados en el año).
+
+- **15 %** de lo pagado (art. 62.1.a); **18 %** si la unidad familiar tiene dos o más hijos (los
+  menores de edad); **30 %** para la vivienda habitual de una familia numerosa a 31 de diciembre
+  (art. 62.1.g) o de una familia monoparental acreditada de la LF 5/2019 (manual). El porcentaje
+  es el mismo en individual que en conjunta.
+- Base máxima: **7.000 €** al año en individual y **15.000 €** en conjunta (DT 15.ª.2).
+- Soltero con 30.000 € y 9.000 € pagados: 15 % × 7.000 = **1.050 €**; cuota líquida
+  4.595,23 − 1.050 = 3.545,23 €. Con 4.000 € pagados: 600 €.
+- Pareja con dos hijos de 8 y 4 años: 18 % × 7.000 = **1.260 €** en la individual del que paga y
+  18 % × 9.000 = 1.620 € en conjunta. Si el segundo hijo tiene 20 años, 15 %.
+- Monoparental con título (un hijo): 30 % × 7.000 = 2.100 €.
+- **Ejemplo de don Alfredo** (manual, pág. 43): viudo con dos hijos menores, préstamo de 2010
+  con 12.500 € de amortización y 7.500 € de intereses en 2025. «En declaración separada de don
+  Alfredo 30% de 7.000€ = 2.100€ [...] En declaración conjunta 30% (por familia numerosa) de
+  15.000€ = 4.500€». El motor (con 60.000 € de sueldo para que haya cuota) da 2.100 € y
+  **4.500 €**.
+- Con poca cuota la deducción se queda en lo que queda de cuota (no es reembolsable).
+- No modelado: el límite de 120.000 € (240.000 € en conjunta) de bases de toda la vida, la
+  minoración por viviendas anteriores o por reinversión, la comprobación patrimonial (art. 65),
+  los porcentajes incrementados de las rehabilitaciones de 2009 a 2011 (DA 28.ª) y los regímenes
+  de las DT 17.ª y 24.ª (compras de 2013 a 2017, con límite de «suma de bases» de 24.000 a
+  30.000 €, o de 48.000 a 60.000 € en conjunta).
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

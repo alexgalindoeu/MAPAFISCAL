@@ -854,6 +854,64 @@ add("nc_ejemplo4_manual", "ES-NC", "biparental", "no",
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=16000,cotizacionesSs=0)),
          list(id="d2",rol="conyuge",edad=38, trabajo=list(dinerarias=27000,cotizacionesSs=0)),
          list(id="h1",rol="descendiente",edad=7), list(id="h2",rol="descendiente",edad=5), list(id="h3",rol="descendiente",edad=2)))
+add("nc_familia_numerosa", "ES-NC", "biparental", "general",
+    list(persona("d1","declarante",42, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)), persona("d2","conyuge",40),
+         persona("h1","descendiente",10), persona("h2","descendiente",6), persona("h3","descendiente",2)),
+    list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=40000,cotizacionesSs=2540)), list(id="d2",rol="conyuge",edad=40),
+         list(id="h1",rol="descendiente",edad=10), list(id="h2",rol="descendiente",edad=6), list(id="h3",rol="descendiente",edad=2)))
+# 15b. Navarra: tributación conjunta (arts. 73 y 75): tarifa por sujeto pasivo, mínimo personal
+# del hijo hasta su cuota, compensación de bases negativas y alquiler de la unidad familiar
+add("nc_conjunta_dos_sueldos", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905))))
+add("nc_conjunta_hijo_rentas", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)), persona("d2","conyuge",40),
+         persona("h1","descendiente",16, rentas_propias=5000, trabajo=list(dinerarias=5000, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)), list(id="d2",rol="conyuge",edad=40),
+         list(id="h1",rol="descendiente",edad=16, rentasPropias=5000, trabajo=list(dinerarias=5000,cotizacionesSs=0))))
+add("nc_conjunta_base_negativa", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("d2","conyuge",40, actividades=list(metodo="directa_normal", rendimiento_neto_previo=-5000))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="d2",rol="conyuge",edad=40, actividades=list(metodo="directa_normal", rendimientoNetoPrevio=-5000))))
+add("nc_alquiler_conjunta_manual", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",60, alquiler_vivienda_pagos=3000),
+         persona("d2","conyuge",58, trabajo=list(dinerarias=41000, cotizaciones_ss=0), alquiler_vivienda_pagos=3000)),
+    list(list(id="d1",rol="declarante",edad=60, alquilerViviendaPagos=3000),
+         list(id="d2",rol="conyuge",edad=58, trabajo=list(dinerarias=41000,cotizacionesSs=0), alquilerViviendaPagos=3000)))
+# 15c. Navarra: donaciones (art. 62.4 y DFL 2/2023): 25 %, límite del 25 % de la base liquidable
+add("nc_donativos", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), donativos=600)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), donativos=600)))
+add("nc_donativos_limite", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, capital_mobiliario=list(intereses=18000), donativos=10000)),
+    list(list(id="d1",rol="declarante",edad=40, capitalMobiliario=list(intereses=18000), donativos=10000)))
+add("nc_donativos_conjunta", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=4000, cotizaciones_ss=0), donativos=5000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=4000,cotizacionesSs=0), donativos=5000)))
+# 15d. Navarra: vivienda habitual adquirida antes de 2013 (DT 15.ª): 15 / 18 / 30 %, base 7.000 / 15.000 €
+add("nc_vivienda", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), vivienda_transitoria_pagos=9000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), viviendaTransitoriaPagos=9000)))
+add("nc_vivienda_dos_hijos", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), vivienda_transitoria_pagos=9000),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         persona("h1","descendiente",8), persona("h2","descendiente",4)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), viviendaTransitoriaPagos=9000),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="h1",rol="descendiente",edad=8), list(id="h2",rol="descendiente",edad=4)))
+add("nc_vivienda_alfredo_manual", "ES-NC", "monoparental", "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=60000, cotizaciones_ss=3810), vivienda_transitoria_pagos=20000),
+         persona("h1","descendiente",12), persona("h2","descendiente",9)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=60000,cotizacionesSs=3810), viviendaTransitoriaPagos=20000),
+         list(id="h1",rol="descendiente",edad=12), list(id="h2",rol="descendiente",edad=9)))
+add("nc_vivienda_monoparental", "ES-NC", "monoparental", "no", titulo_mono = "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), vivienda_transitoria_pagos=9000), persona("h1","descendiente",6)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), viviendaTransitoriaPagos=9000), list(id="h1",rol="descendiente",edad=6)))
 add("nc_monoparental_conjunta", "ES-NC", "monoparental", "no",
     list(persona("d1","declarante",42, trabajo=list(dinerarias=34000, cotizaciones_ss=2159)), persona("h1","descendiente",9), persona("h2","descendiente",12)),
     list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=34000,cotizacionesSs=2159)), list(id="h1",rol="descendiente",edad=9), list(id="h2",rol="descendiente",edad=12)))

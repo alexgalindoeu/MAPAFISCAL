@@ -55,3 +55,51 @@ test_that("mínimo personal en individual: cada declarante con su edad", {
   m2 <- liquidar_navarra_scope(h, P, "individual", "d2")$deducciones_autonomicas$detalle$minimo_personal
   expect_equal(m2 - m1, P$jurisdiccion$minimo_personal_deduccion$incremento_65)   # +264 € por tener >= 65
 })
+
+# Donaciones (docs/03, «Navarra 2025: ... donativos»): 25 % (DFL 2/2023, art. 16), base hasta el
+# 25 % de la base liquidable (art. 64.1 TR; en conjunta, de toda la unidad, art. 75.2.ª).
+test_that("donativos: 25 % de lo donado", {
+  h <- nc(list(persona("d1", "declarante", 40, trabajo = list(dinerarias = 30000, cotizaciones_ss = 1905),
+                       donativos = 600)))
+  l <- ded(h)
+  expect_equal(l$deducciones_autonomicas$detalle$donativos, 150)
+  expect_equal(l$cuota_liquida_total, 4595.23 - 150)
+})
+
+test_that("donativos: la base no pasa del 25 % de la base liquidable", {
+  # 18.000 € de intereses (base liquidable del ahorro): base máxima 4.500 -> 25 % = 1.125
+  h <- nc(list(persona("d1", "declarante", 40, capital_mobiliario = list(intereses = 18000), donativos = 10000)))
+  l <- ded(h)
+  expect_equal(l$base_liquidable_ahorro, 18000)
+  expect_equal(l$deducciones_autonomicas$detalle$donativos, 1125)
+})
+
+test_that("donativos en conjunta: el límite es el 25 % de la suma de bases de la unidad (art. 75.2.ª)", {
+  m <- list(persona("d1", "declarante", 40, trabajo = list(dinerarias = 30000, cotizaciones_ss = 1905)),
+            persona("d2", "conyuge", 40, trabajo = list(dinerarias = 4000, cotizaciones_ss = 0), donativos = 5000))
+  h <- nc(m, uf = "biparental")
+  # conjunta: bases 28.095 + 4.000 = 32.095 -> base máxima 8.023,75; 25 % de 5.000 = 1.250
+  expect_equal(ded(h, "conjunta")$deducciones_autonomicas$detalle$donativos, 1250)
+  # individual de d2: base máxima 25 % de 4.000 = 1.000, deducción 250, pero su cuota
+  # (579,54 + 0 ...) menos mínimos y trabajo es cero
+  P <- cargar_parametros("ES-NC")
+  expect_null(liquidar_navarra_scope(h, P, "individual", "d2")$deducciones_autonomicas$detalle$donativos)
+})
+
+# Familia numerosa (docs/03, «Navarra 2025: familia numerosa»): el art. 62 del TR no tiene
+# deducción propia y la del art. 81 bis LIRPF es del régimen común.
+test_that("familia numerosa: en Navarra 2025 no hay deducción propia en la cuota", {
+  P <- cargar_parametros("ES-NC")
+  expect_identical(P$jurisdiccion$deduccion_familia_numerosa$estado, "no_aplica")
+  expect_match(P$jurisdiccion$deduccion_familia_numerosa$fuente, "BON-n-2008-90013")
+  miembros <- list(persona("d1", "declarante", 42, trabajo = list(dinerarias = 40000, cotizaciones_ss = 2540)),
+                   persona("d2", "conyuge", 40),
+                   persona("h1", "descendiente", 10), persona("h2", "descendiente", 6), persona("h3", "descendiente", 2))
+  for (modo in c("individual", "conjunta")) {
+    sin <- liquidar(nuevo_hogar("n", "ES-NC", miembros, tipo_unidad_familiar = "biparental"), modo = modo)
+    con <- liquidar(nuevo_hogar("n", "ES-NC", miembros, tipo_unidad_familiar = "biparental",
+                                familia_numerosa = "general", titulo_familia_numerosa = TRUE), modo = modo)
+    expect_equal(con$cuota_diferencial, sin$cuota_diferencial)
+    expect_null(con$deducciones_cuota_diferencial$detalle$familia_numerosa)
+  }
+})
