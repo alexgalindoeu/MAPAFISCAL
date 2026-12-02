@@ -61,13 +61,13 @@ const UNIDAD = { viviendas_vacias_arrendadas: "vivienda que llevaba al menos un 
 // deducciones que salen en la página del territorio pero sin página propia (decisión: no crear más páginas)
 // «territorio:id»: el mismo id puede tener página en otro territorio
 const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:familias_enfermedad_celiaca", "ES-AN:gastos_veterinarios",
-  ...["arrendamiento_vivienda_habitual", "nacimiento_adopcion", "cuidado_ascendientes", "cuidado_hijos_menores_3_empleada_hogar",
+  ...["cuidado_ascendientes", "cuidado_hijos_menores_3_empleada_hogar",
     "familias_dos_descendientes_ingresos_reducidos", "intereses_prestamo_vivienda_jovenes", "adopcion_internacional", "acogimiento_familiar_menores",
     "acogimiento_no_remunerado_mayores", "gastos_arrendamiento_viviendas", "arrendamiento_viviendas_vacias",
     "donativos_fundaciones_clubes_deportivos", "incremento_costes_financiacion_vivienda", "cambio_residencia_municipio_despoblacion",
     "adquisicion_vivienda_municipios_despoblacion", "intereses_prestamos_estudios", "adquisicion_vivienda_por_nacimiento",
     "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x)]);
-const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción" };
+const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción" };
 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
 const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_gate", "prorratea_progenitores",

@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-01",
+ "generado": "2026-12-02",
  "salarios": [
   20000,
   35000,
@@ -2764,15 +2764,19 @@
     "territorio": "ES-NC",
     "nombre": "Comunidad Foral de Navarra",
     "regimen": "foral_navarra",
-    "publicable": false,
+    "publicable": true,
     "piezas": [
-     "deducciones_vivienda"
+     "deduccion_vivienda_transitoria"
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
 
     ],
-    "ahorro": null
+    "ahorro": {
+     "20000": 1050,
+     "35000": 1050,
+     "60000": 1050
+    }
    }
   },
   "donativo": {
@@ -3092,15 +3096,19 @@
     "territorio": "ES-NC",
     "nombre": "Comunidad Foral de Navarra",
     "regimen": "foral_navarra",
-    "publicable": false,
+    "publicable": true,
     "piezas": [
-     "deducciones_donativos"
+     "deduccion_donativos"
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
 
     ],
-    "ahorro": null
+    "ahorro": {
+     "20000": 62.5,
+     "35000": 62.5,
+     "60000": 62.5
+    }
    }
   }
  }
