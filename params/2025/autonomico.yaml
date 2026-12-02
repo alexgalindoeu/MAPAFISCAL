@@ -2437,11 +2437,29 @@ territorios:
         # Reducción lineal común a la mayoría (art. 4.Cuatro y Cinco): importe (o límite)
         # íntegro si base liquidable < 27.000 (44.000 conjunta); entre 27.000 y 30.000
         # (44.000-47.000) se multiplica por 1 − (base − 27.000)/3.000.
+        # Nacidos o adoptados desde 2025: 600 / 750 / 900 € por orden, ese año y los dos siguientes.
+        # «Los contribuyentes con hijos nacidos o adoptados con anterioridad al ejercicio 2025 […]
+        # aplicarán en cuanto a los mismos lo previsto en el apartado A)» del Manual: 300 € por hijo.
+        # Falta el acogimiento (600 / 750 / 900) y el reparto solo si el otro también tiene derecho.
         - id: nacimiento_adopcion
           norma: "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997 (red. Ley 5/2025)"
+          fuente: "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html)"
           tipo: fija_por_hijo_nacido
-          anios_ventana: 3                 # ejercicio del nacimiento y los dos siguientes
+          anios_ventana: 1                 # en 2025, solo los nacidos en el año
           importes_por_orden: { "1": 600, "2": 750, "3+": 900 }
+          prorratea_progenitores: true
+          base_max_individual: 30000
+          base_max_conjunta: 47000
+          taper_individual: [27000, 30000]
+          taper_conjunta: [44000, 47000]
+        - id: nacimiento_adopcion_antes_2025
+          norma: "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción anterior a la Ley 5/2025"
+          fuente: "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html), apartado A"
+          tipo: fija_por_hijo_nacido
+          anios_ventana_desde: 2           # nacidos en 2023 y 2024
+          anios_ventana: 3
+          importe: 300
+          importe_multiple: 0
           prorratea_progenitores: true
           base_max_individual: 30000
           base_max_conjunta: 47000
@@ -2712,7 +2730,7 @@ territorios:
           requiere_zona_despoblada: true
           descendientes_min: 1
           descendientes_max: 1
-          descendientes_sin_deduccion: nacimiento_adopcion
+          descendientes_sin_deduccion: nacimiento_adopcion_antes_2025
         - id: residencia_despoblamiento_2_descendientes
           norma: "Art. 4.Uno.aa) y Seis Ley 13/1997"
           estado: confirmado
@@ -2722,7 +2740,7 @@ territorios:
           requiere_zona_despoblada: true
           descendientes_min: 2
           descendientes_max: 2
-          descendientes_sin_deduccion: nacimiento_adopcion
+          descendientes_sin_deduccion: nacimiento_adopcion_antes_2025
         - id: residencia_despoblamiento_3_descendientes
           norma: "Art. 4.Uno.aa) y Seis Ley 13/1997"
           estado: confirmado
@@ -2731,7 +2749,7 @@ territorios:
           importe: 264
           requiere_zona_despoblada: true
           descendientes_min: 3
-          descendientes_sin_deduccion: nacimiento_adopcion
+          descendientes_sin_deduccion: nacimiento_adopcion_antes_2025
       pendientes:
         - nacimiento_adopcion_multiple
         - nacimiento_adopcion_discapacidad

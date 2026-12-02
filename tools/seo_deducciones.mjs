@@ -67,7 +67,7 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "donativos_fundaciones_clubes_deportivos", "incremento_costes_financiacion_vivienda", "cambio_residencia_municipio_despoblacion",
     "adquisicion_vivienda_municipios_despoblacion", "intereses_prestamos_estudios", "adquisicion_vivienda_por_nacimiento",
     "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x)]);
-const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción" };
+const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción" };
 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
 const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_gate", "prorratea_progenitores",
