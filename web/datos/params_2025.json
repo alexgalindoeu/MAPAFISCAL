@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-01",
+ "generado": "2026-12-02",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -3910,13 +3910,35 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997 (red. Ley 5/2025)",
+      "fuente": "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html)",
       "tipo": "fija_por_hijo_nacido",
-      "anios_ventana": 3,
+      "anios_ventana": 1,
       "importes_por_orden": {
        "1": 600,
        "2": 750,
        "3+": 900
       },
+      "prorratea_progenitores": true,
+      "base_max_individual": 30000,
+      "base_max_conjunta": 47000,
+      "taper_individual": [
+       27000,
+       30000
+      ],
+      "taper_conjunta": [
+       44000,
+       47000
+      ]
+     },
+     {
+      "id": "nacimiento_adopcion_antes_2025",
+      "norma": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción anterior a la Ley 5/2025",
+      "fuente": "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html), apartado A",
+      "tipo": "fija_por_hijo_nacido",
+      "anios_ventana_desde": 2,
+      "anios_ventana": 3,
+      "importe": 300,
+      "importe_multiple": 0,
       "prorratea_progenitores": true,
       "base_max_individual": 30000,
       "base_max_conjunta": 47000,
@@ -4321,7 +4343,7 @@
       "requiere_zona_despoblada": true,
       "descendientes_min": 1,
       "descendientes_max": 1,
-      "descendientes_sin_deduccion": "nacimiento_adopcion"
+      "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
      },
      {
       "id": "residencia_despoblamiento_2_descendientes",
@@ -4333,7 +4355,7 @@
       "requiere_zona_despoblada": true,
       "descendientes_min": 2,
       "descendientes_max": 2,
-      "descendientes_sin_deduccion": "nacimiento_adopcion"
+      "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
      },
      {
       "id": "residencia_despoblamiento_3_descendientes",
@@ -4344,7 +4366,7 @@
       "importe": 264,
       "requiere_zona_despoblada": true,
       "descendientes_min": 3,
-      "descendientes_sin_deduccion": "nacimiento_adopcion"
+      "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
      }
     ],
     "pendientes": [

@@ -94,13 +94,22 @@ test_that("CV: taper lineal entre 27.000 y 30.000 (monoparental a base 28.500 ->
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle[["familia_monoparental"]], 165)
 })
 
-test_that("CV: nacimiento 2025 = 600/750/900 por orden, ventana de 3 ejercicios", {
-  h <- nuevo_hogar("v","ES-VC", list(persona("d1","declarante",33,
-    trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
-    persona("h1","descendiente",5), persona("h2","descendiente",2)),
-    tipo_unidad_familiar="monoparental")
-  # h2 (2 años) es el 2º hijo y está dentro de la ventana -> 750 €
-  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion, 750)
+test_that("CV: nacimiento, 600/750/900 por orden desde 2025 y 300 por los nacidos antes", {
+  ded <- function(e1, e2, ej = 2025) {
+    h <- nuevo_hogar("v","ES-VC", list(persona("d1","declarante",33,
+      trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+      persona("h1","descendiente",e1), persona("h2","descendiente",e2)),
+      tipo_unidad_familiar="monoparental", ejercicio = ej)
+    d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+    c(d[["nacimiento_adopcion"]] %||% 0, d[["nacimiento_adopcion_antes_2025"]] %||% 0)
+  }
+  expect_equal(ded(5, 2), c(0, 300))      # nacido en 2023: 300 €, no 750
+  expect_equal(ded(5, 0), c(750, 0))      # nacido en 2025, 2.º hijo
+  expect_equal(ded(1, 0), c(750, 300))    # nacido en 2024: 300; en 2025: 750
+  expect_equal(ded(3, 2), c(0, 300))
+  # 2026: los de 2025 y 2026 por orden; los de 2024, último año de 300 €
+  expect_equal(ded(1, 0, 2026), c(1350, 0))
+  expect_equal(ded(5, 2, 2026), c(0, 300))
 })
 
 test_that("CV: familia numerosa especial 660 € con taper 31.000-35.000 (base 33.000 -> 330)", {
@@ -167,12 +176,12 @@ test_that("CV: el incremento por despoblamiento no cuenta a los hijos con deducc
     tipo_unidad_familiar="monoparental", municipio_habitantes=800, zona_despoblada=TRUE)
   # base 20.000 aprox.: el hijo de 1 año tiene deducción por nacimiento -> solo cuenta el de 6 -> 132
   d <- liquidar(mk(24000), modo="individual")$deducciones_autonomicas$detalle
-  expect_true(d$nacimiento_adopcion > 0)
+  expect_true(d[["nacimiento_adopcion_antes_2025"]] > 0)   # nacido en 2024: 300 €
   expect_equal(d$residencia_despoblamiento_1_descendiente, 132)
   expect_null(d[["residencia_despoblamiento_2_descendientes"]])
   # base > 30.000: sin deducción por nacimiento -> cuentan los dos -> 198
   d2 <- liquidar(mk(40000), modo="individual")$deducciones_autonomicas$detalle
-  expect_null(d2[["nacimiento_adopcion"]])
+  expect_null(d2[["nacimiento_adopcion_antes_2025"]])
   expect_equal(d2$residencia_despoblamiento_2_descendientes, 198)
 })
 
