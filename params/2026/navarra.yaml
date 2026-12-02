@@ -58,3 +58,12 @@ deduccion_pension_jubilacion:
   umbral: 15400                       # antes, 14.490 €
   rentas_max_individual: 21619.59     # sin cambios
   rentas_max_unidad_familiar: 30800   # antes, 28.980 €
+  limites_en_todos_los_casos: true    # nueva letra C: el límite de rentas también para B.1 (con complemento a mínimos)
+  # minimas: se heredan las de 2025; las cuantías mínimas de 2026 no se han comprobado (provisional)
+
+# Emancipación: hasta los 35 años desde 2026 (DA 67.ª.d); el reparto entre titulares con 280 €
+# (art. 68 quinquies.C.7, LF 17/2025).
+deduccion_emancipacion:
+  norma: "Art. 68 quinquies.A y C.7 y DA 67.ª.d) DFL 4/2008, redacción de la LF 17/2025 (efectos 1-1-2026)"
+  fuente: "BOE-A-2026-3910 (LF 17/2025); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 31-12-2025"
+  edad_max: 35

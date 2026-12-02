@@ -875,13 +875,15 @@
    "limite_bases_total_conjunta": 240000
   },
   "deduccion_emancipacion": {
-   "norma": "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024)",
-   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 '23 a 35 años inclusive ... 50 por 100 de la renta ... límite máximo de 280 euros mensuales'; A.3 'rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar'",
+   "norma": "Art. 68 quinquies.A y C.7 y DA 67.ª.d) DFL 4/2008, redacción de la LF 17/2025 (efectos 1-1-2026)",
+   "fuente": "BOE-A-2026-3910 (LF 17/2025); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 31-12-2025",
    "estado": "provisional",
    "edad_min": 23,
    "edad_max": 35,
    "porcentaje": 0.5,
-   "limite_mensual": 280,
+   "limite_mensual_vivienda": 280,
+   "alquiler_maximo_mensual": 700,
+   "rentas_min": 3000,
    "rentas_max_individual": 22000,
    "rentas_max_unidad_familiar": 33000
   },
@@ -891,7 +893,14 @@
    "estado": "provisional",
    "umbral": 15400,
    "rentas_max_individual": 21619.59,
-   "rentas_max_unidad_familiar": 30800
+   "rentas_max_unidad_familiar": 30800,
+   "minimas": {
+    "jubilacion_65": 12241.6,
+    "jubilacion_65_conyuge_no_cargo": 11620,
+    "jubilacion_menor_65": 11452,
+    "jubilacion_menor_65_conyuge_no_cargo": 10824.8
+   },
+   "limites_en_todos_los_casos": true
   },
   "reduccion_prevision_social": {
    "norma": "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada",
@@ -966,6 +975,12 @@
    "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), capítulo VII («Imputaciones de renta»)",
    "estado": "confirmado",
    "aplica": false
+  },
+  "tributacion_conjunta": {
+   "norma": "Arts. 73 y 75 DFL 4/2008 (TR IRPF Navarra): art. 73 en la redacción de la LF 23/2015 (apartados 2 y 4, efectos 1-1-2016) y de la LF 36/2022 (apartado 5); art. 75 en la redacción de la LF 30/2018 y de la LF 22/2023 (regla 4.ª, efectos 1-1-2024)",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): art. 73 en la versión en vigor desde el 31-12-2022 y art. 75 en la versión en vigor desde el 30-12-2023, sin cambios posteriores; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Tributación conjunta», págs. 40 a 44 («Cuota íntegra: se calculará para cada uno de los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de las cuotas individuales»)",
+   "estado": "confirmado",
+   "mayoria_edad": 18
   }
  },
  "territorios": {

@@ -961,6 +961,37 @@ add("nc_dt7_antiguo", "ES-NC", "ninguna", "no",
       ganancias=list(list(valorTransmision=150000, valorAdquisicion=50000, fechaAdquisicion="1985-06-10",
                           fechaTransmision="2025-06-30", tipoElemento="inmueble", esTransmision=TRUE)))))
 
+# 15f. Navarra: emancipación, alquiler por sujeto pasivo y pensiones (ficha de Navarra, E8 a E12)
+add("nc_emancipacion_abono", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",34, trabajo=list(dinerarias=18000, cotizaciones_ss=1143), alquiler_vivienda_pagos=7200, cobra_emancipa=TRUE)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=18000,cotizacionesSs=1143), alquilerViviendaPagos=7200, cobraEmancipa=TRUE)))
+add("nc_emancipacion_pareja", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",26, trabajo=list(dinerarias=15000, cotizaciones_ss=0), alquiler_vivienda_pagos=3900, cobra_emancipa=TRUE),
+         persona("d2","conyuge",27, trabajo=list(dinerarias=15000, cotizaciones_ss=0), alquiler_vivienda_pagos=3900)),
+    list(list(id="d1",rol="declarante",edad=26, trabajo=list(dinerarias=15000,cotizacionesSs=0), alquilerViviendaPagos=3900, cobraEmancipa=TRUE),
+         list(id="d2",rol="conyuge",edad=27, trabajo=list(dinerarias=15000,cotizacionesSs=0), alquilerViviendaPagos=3900)))
+add("nc_alquiler_manual_233_2", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",28, trabajo=list(dinerarias=22000, cotizaciones_ss=0), alquiler_vivienda_pagos=9000),
+         persona("d2","conyuge",31, trabajo=list(dinerarias=36000, cotizaciones_ss=0), alquiler_vivienda_pagos=9000)),
+    list(list(id="d1",rol="declarante",edad=28, trabajo=list(dinerarias=22000,cotizacionesSs=0), alquilerViviendaPagos=9000),
+         list(id="d2",rol="conyuge",edad=31, trabajo=list(dinerarias=36000,cotizacionesSs=0), alquilerViviendaPagos=9000)))
+add("nc_alquiler_manual_234_4", "ES-NC", "monoparental", "no",
+    list(persona("d1","declarante",29, trabajo=list(dinerarias=45000, cotizaciones_ss=0), alquiler_vivienda_pagos=8400), persona("h1","descendiente",6)),
+    list(list(id="d1",rol="declarante",edad=29, trabajo=list(dinerarias=45000,cotizacionesSs=0), alquilerViviendaPagos=8400), list(id="h1",rol="descendiente",edad=6)))
+add("nc_pension_minima", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=11000, cotizaciones_ss=0, pension_jubilacion=TRUE))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=11000,cotizacionesSs=0, pensionJubilacion=TRUE))))
+add("nc_pension_complemento", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=11000, cotizaciones_ss=0, pension_jubilacion=TRUE), pension_complemento_minimos=TRUE,
+                 capital_mobiliario=list(intereses=15000))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=11000,cotizacionesSs=0, pensionJubilacion=TRUE), pensionComplementoMinimos=TRUE,
+              capitalMobiliario=list(intereses=15000))))
+add("nc_pension_unidad_familiar", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=13000, cotizaciones_ss=0, pension_jubilacion=TRUE)),
+         persona("d2","conyuge",68, trabajo=list(dinerarias=14600, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=13000,cotizacionesSs=0, pensionJubilacion=TRUE)),
+         list(id="d2",rol="conyuge",edad=68, trabajo=list(dinerarias=14600,cotizacionesSs=0))))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

@@ -1761,6 +1761,42 @@ con sus ejemplos como contraste. Tests: `tests/testthat/test-navarra-*.R`; casos
   Inmueble comprado el 10-6-1985 (12 años a 1996): la parte hasta 2006 (7.875 / 14.630 = 0,5383)
   no tributa: 100.000 − 53.830 = 46.170 € (caso `nc_dt7_antiguo`; el del manual es `nc_dt7_manual`).
 
+### Emancipación, alquiler y pensiones de jubilación (E8 a E12)
+
+- **E8, edad de la emancipación.** De 23 a **34** años en 2025 (DA 67.ª.c; manual, pág. 291) y
+  hasta 35 desde 2026 (DA 67.ª.d). 34 años, 600 €/mes: 12 × min(300; 280) = **3.360 €**
+  (caso `nc_emancipacion_abono`); con 35 años en 2025, 0.
+- **E9, requisitos de la emancipación (art. 68 quinquies.A).** Solo si se ha pedido el abono
+  anticipado (casilla `cobra_emancipa`; sin ella, va por el art. 62.2: 26 años, 7.200 € de
+  alquiler, 20 % = 1.440 €); alquiler de hasta 700 €/mes (con 750 €/mes, 0); rentas de al menos
+  3.000 €; 280 € al mes **por vivienda**, repartidos entre los titulares del contrato; rentas de toda
+  la unidad familiar hasta 33.000 €. Caso `nc_emancipacion_pareja`: dos titulares, 650 €/mes en
+  total, rentas 15.000 + 15.000 = 30.000 ≤ 33.000: 12 × 280 / 2 = **1.680 €** para quien la cobra; el
+  otro aplica el art. 62.2 (3.900 × 20 % = 780 €). Con 20.000 € el segundo, 35.000 > 33.000: 0.
+- **E12, alquiler en conjunta (art. 62.2 y 75.1.ª).** El porcentaje y el tope son de cada sujeto
+  pasivo; el límite de 60.000 € y el 10 % se miden con las rentas de la unidad.
+  **Ejemplos del manual** (págs. 233 y 234):
+  1. 29.000 y 36.000, 45 años, 7.000 de alquiler a medias: conjunta 0 (65.000 > 60.000);
+     individual 15 % de 3.500 = **525** y 0 (36.000 > 30.000).
+  2. 28 y 31 años, 22.000 y 36.000, 18.000 a medias (caso `nc_alquiler_manual_233_2`): conjunta
+     min(20 % × 9.000; 1.600) + 15 % × 9.000 = 1.600 + 1.350 = **2.950**; individual **1.600** y 0.
+  3. 22.000 y 29.500, ella paga los 11.000: **1.500** en las dos modalidades.
+  4. Madre de 29 años con un hijo de 6, 45.000 €, 8.400 de alquiler (caso
+     `nc_alquiler_manual_234_4`): conjunta 45.000 ≤ 60.000, 20 % de 8.400 = 1.680 → **1.600**;
+     individual 0 (45.000 > 30.000).
+- **E10 y E11, pensión de jubilación (art. 68.B).** Sin complemento a mínimos (B.2), la pensión
+  tiene que superar la mínima (2025, RDL 1/2025 y manual, págs. 287 y 289: 12.241,60 € con 65 años
+  sin cónyuge; 11.620 € con cónyuge no a cargo; 11.452 € y 10.824,80 € por debajo de 65). El límite
+  de la unidad familiar (28.980 €) se mide con las rentas de todos sus miembros, también en
+  individual.
+  - 13.000 € a los 70, sin unidad familiar, con 8.000 € de intereses: 1.490 − (22.490 − 21.619,59) =
+    **619,59 €** (caso `nc_pension`).
+  - 11.000 € a los 70 sin complemento (por debajo de 12.241,60): **0** (caso `nc_pension_minima`).
+    Con complemento a mínimos (B.1) y 15.000 € de intereses: 14.490 − 11.000 = **3.490 €**, sin
+    límite de rentas en 2025 (caso `nc_pension_complemento`).
+  - 13.000 € y el cónyuge 16.000 €: 29.000 + 1.490 − 28.980 = 1.510 > 1.490 → **0** (el motor daba
+    1.490). Con 14.600 € el cónyuge: exceso 110 → **1.380 €** (caso `nc_pension_unidad_familiar`).
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

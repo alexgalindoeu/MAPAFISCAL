@@ -22,10 +22,10 @@ test_that("alquiler: sin deducción si las rentas superan 30.000 € o el alquil
   expect_null(ded(poco)$deducciones_autonomicas$detalle$alquiler_vivienda)
 })
 
-test_that("emancipación (23-35 años): 50 % hasta 280 €/mes, reembolsable, excluye la del art. 62.2", {
+test_that("emancipación (23-34 años en 2025, con el abono pedido): 50 % hasta 280 €/mes, reembolsable, excluye la del art. 62.2", {
   # rn = 20.000 − 1.270 = 18.730 <= 22.000 ; 50 % de 7.200 = 3.600 -> tope 3.360
   h <- nc(list(persona("d1", "declarante", 28, trabajo = list(dinerarias = 20000, cotizaciones_ss = 1270),
-                       alquiler_vivienda_pagos = 7200)))
+                       alquiler_vivienda_pagos = 7200, cobra_emancipa = TRUE)))
   l <- ded(h)
   expect_equal(l$deducciones_cuota_diferencial$detalle$emancipacion, 3360)
   expect_null(l$deducciones_autonomicas$detalle$alquiler_vivienda)
@@ -33,7 +33,8 @@ test_that("emancipación (23-35 años): 50 % hasta 280 €/mes, reembolsable, ex
 })
 
 test_that("pensión de jubilación contributiva: complemento hasta 14.490 € con límite de rentas", {
-  p1 <- persona("d1", "declarante", 70, trabajo = list(dinerarias = 12000, cotizaciones_ss = 0,
+  # 12.000 € con complemento a mínimos (68.B.1); sin él no llega a la mínima (12.241,60 €)
+  p1 <- persona("d1", "declarante", 70, pension_complemento_minimos = TRUE, trabajo = list(dinerarias = 12000, cotizaciones_ss = 0,
                                                         pension_jubilacion = TRUE))
   expect_equal(ded(nc(list(p1)))$deducciones_cuota_diferencial$detalle$pension_jubilacion, 2490)
   # con 8.000 € de intereses: rentas 21.000 + deducción 1.490 superan 21.619,59 en 870,41

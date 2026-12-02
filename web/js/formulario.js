@@ -133,6 +133,11 @@
       m.reducciones = { pensionesCompensatorias: pos(p.compensatoria), anualidadesAlimentosHijos: pos(p.alimentos) };
 
     m.alquilerViviendaPagos = pos(p.alquiler);
+    // Navarra: emancipación (art. 68 quinquies.A) solo con el abono anticipado pedido; titulares
+    // del contrato para repartir los 280 € al mes por vivienda
+    if (p.cobraEmancipa) m.cobraEmancipa = true;
+    if (pos(p.titularesAlquiler) >= 1) m.titularesAlquiler = Math.round(pos(p.titularesAlquiler));
+    if (p.complementoMinimos) m.pensionComplementoMinimos = true;
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
@@ -209,7 +214,8 @@
       planIndividual: n(ps.aportacionIndividual), planEmpresa: n(ps.contribucionEmpresarial),
       compensatoria: n(rd.pensionesCompensatorias), alimentos: n(rd.anualidadesAlimentosHijos),
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
-      colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes
+      colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
+      cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -505,6 +511,7 @@
     let h = `<h3 class="subtitulo-form">Trabajo o pensión</h3>
       ${importe(e, r + "salario", "Salario o pensión bruta anual", "Retribuciones dinerarias íntegras del certificado de retenciones de tu empresa o de la Seguridad Social.", { step: 100 })}
       ${casilla(e, r + "pension", "Es una pensión de jubilación de la Seguridad Social")}
+      ${reg === "foral_navarra" && p.pension ? casilla(e, r + "complementoMinimos", "La pensión lleva complemento a mínimos") : ""}
       <div class="campo"><label for="${idCampo(r + "ss")}">Cotizaciones a la Seguridad Social</label>
         <div class="con-sufijo"><input type="text" data-importe id="${idCampo(r + "ss")}" data-k="${r}ss" min="0" step="10" inputmode="decimal" value="${imp(ssVal)}" aria-describedby="${idCampo(r + "ss")}-ay"><span>€</span></div>
         <p class="ayuda" id="${idCampo(r + "ss")}-ay">${ssAuto ? `Estimadas con los tipos del trabajador de ${ej} (contrato indefinido). Cámbialas si las conoces: vienen en tu certificado de retenciones.`
@@ -591,6 +598,11 @@
         ${importe(e, r + "alimentos", "Anualidades por alimentos a tus hijos", "Fijadas por resolución judicial.", { step: 100 })}</div>`);
 
     let viv = importe(e, r + "alquiler", `Alquiler de tu vivienda habitual pagado en ${ej}`, null, { step: 50 });
+    if (reg === "foral_navarra" && pos(p.alquiler) > 0) {
+      const ed = n(p.edad);
+      if (ed >= 23 && ed <= 35) viv += casilla(e, r + "cobraEmancipa", "Cobro la ayuda EmanciPA del Gobierno de Navarra (abono anticipado de la deducción por emancipación)");
+      viv += numero(e, r + "titularesAlquiler", "Personas que firman el contrato de alquiler", 'min="1" max="10" step="1"');
+    }
     if (reg === "comun") viv += importe(e, r + "hipoteca", "Hipoteca de tu vivienda habitual comprada antes de 2013", `Capital, intereses y seguros vinculados pagados en ${ej} (régimen transitorio).`, { step: 100 });
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +

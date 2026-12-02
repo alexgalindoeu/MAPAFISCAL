@@ -1120,6 +1120,22 @@
     return out;
   }
 
+  // Hijos de la unidad familiar de Navarra (art. 71): menores de edad y mayores con curatela
+  // representativa (patria potestad prorrogada o rehabilitada)
+  function hijosUnidadFamiliarNavarra(hogar, J) {
+    const tc = J.tributacion_conjunta || {};
+    const edad = tc.mayoria_edad != null ? tc.mayoria_edad : 18;
+    return hogar.miembros.filter(m => m.rol === "descendiente" && (num(m.edad, 99) < edad || !!m.curatelaRepresentativa));
+  }
+  function monoparentalNavarra(hogar, J) { return hogar.tipoUnidadFamiliar === "monoparental"; }
+  // pensión mínima de jubilación (art. 68.B.2): con 65 años o más, o menos; sin cónyuge o con
+  // cónyuge no a cargo
+  function pensionMinimaNavarra(p, conConyuge, m) {
+    if (!m) return 0;
+    return num(p.edad, 0) >= 65 ? (conConyuge ? m.jubilacion_65_conyuge_no_cargo : m.jubilacion_65)
+      : (conConyuge ? m.jubilacion_menor_65_conyuge_no_cargo : m.jubilacion_menor_65);
+  }
+
   function liquidarNavarraScope(hogar, P, modo, declaranteId) {
     const J = P.navarra;
     // en conjunta, los declarantes y después los hijos, en el mismo orden que el motor R
@@ -1219,39 +1235,62 @@
     const bit = r.baseImponibleGeneral + r.baseImponibleAhorro;
     const cuotaDisponible = Math.max(0, cuotaIntegra - dedMin - dedFam - dedTrabajo);
 
-    // alquiler (art. 62.2, cuota) y emancipación (art. 68 quinquies.A, cuota diferencial):
-    // incompatibles; se aplica la más favorable. Pagos propios del ámbito.
-    const alq = contribsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
-    const da = J.deduccion_alquiler_vivienda, de = J.deduccion_emancipacion;
-    let dedAlq = 0, dedEman = 0;
-    if (alq > 0 && da) {
-      const joven = contribsNv.some(p => num(p.edad, 99) < da.joven_o_monoparental.edad_max) || hogar.tipoUnidadFamiliar === "monoparental";
-      const cfg = joven ? da.joven_o_monoparental : da.general;
-      // en conjunta, 60.000 € para la unidad familiar (art. 75.1.ª) y el 10 % sobre sus rentas
-      const rentasMax = modo === "conjunta" && da.rentas_max_conjunta != null ? da.rentas_max_conjunta : da.rentas_max;
-      if (bit <= rentasMax && alq > da.umbral_esfuerzo * bit)
-        dedAlq = Math.min(alq * cfg.porcentaje, cfg.limite, cuotaDisponible);
-    }
-    if (alq > 0 && de) {
-      const edadOk = contribsNv.some(p => num(p.edad, 0) >= de.edad_min && num(p.edad, 0) <= de.edad_max);
-      const enUf = decsNv.length > 1 || hogar.miembros.some(m => m.rol === "descendiente");
-      const limR = enUf ? de.rentas_max_unidad_familiar : de.rentas_max_individual;
-      if (edadOk && bit <= limR) dedEman = Math.min(alq * de.porcentaje, 12 * de.limite_mensual);
-    }
-    if (dedEman > 0 && dedEman >= dedAlq) dedAlq = 0; else dedEman = 0;
+    // unidad familiar (art. 71): sus rentas miden los límites «de la unidad familiar» de los arts.
+    // 68 y 68 quinquies, también en individual (R/07_forales.R)
+    const hijosUf = hijosUnidadFamiliarNavarra(hogar, J);
+    const enUf = decsNv.length > 1 || hijosUf.length > 0;
+    const rentasUf = decsNv.concat(hijosUf).reduce((s, p) => s + rentasSp(p), 0);
 
-    // pensión de jubilación contributiva (art. 68.B, cuota diferencial): hasta 14.490 €
+    // emancipación (art. 68 quinquies.A, cuota diferencial): con el abono anticipado pedido, de 23 a
+    // 34 años (35 desde 2026), alquiler de hasta 700 €/mes, rentas de 3.000 a 22.000 € (33.000 € la
+    // unidad familiar): 50 % con 280 €/mes por vivienda, repartido entre los titulares
+    const de = J.deduccion_emancipacion;
+    let dedEman = 0;
+    const conEman = [];
+    const alqVivienda = decsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
+    if (de) for (const p of contribsNv) {
+      const pagos = num(p.alquilerViviendaPagos);
+      if (!p.cobraEmancipa || pagos <= 0) continue;
+      const e = num(p.edad, 0);
+      const mes = p.alquilerMensual != null ? num(p.alquilerMensual) : alqVivienda / 12;
+      const titulares = p.titularesAlquiler != null ? num(p.titularesAlquiler) : Math.max(1, decsNv.filter(q => num(q.alquilerViviendaPagos) > 0).length);
+      const rp = rentasSp(p);
+      const rentasOk = rp >= num(de.rentas_min) && (enUf ? rentasUf <= de.rentas_max_unidad_familiar : rp <= de.rentas_max_individual);
+      if (e < de.edad_min || e > de.edad_max || mes > (de.alquiler_maximo_mensual == null ? Infinity : de.alquiler_maximo_mensual) || !rentasOk) continue;
+      dedEman += 12 * Math.min(de.porcentaje * mes, de.limite_mensual_vivienda != null ? de.limite_mensual_vivienda : de.limite_mensual) / titulares;
+      conEman.push(p.id);
+    }
+
+    // alquiler (art. 62.2, cuota) por sujeto pasivo; en conjunta, 60.000 € y el 10 % sobre las
+    // rentas de la unidad familiar (art. 75.1.ª); quien cobra la emancipación no la aplica
+    const da = J.deduccion_alquiler_vivienda;
+    let dedAlq = 0;
+    const alq = contribsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
+    if (alq > 0 && da) {
+      const rentasMax = modo === "conjunta" && da.rentas_max_conjunta != null ? da.rentas_max_conjunta : da.rentas_max;
+      if (bit <= rentasMax && alq > da.umbral_esfuerzo * bit) for (const p of contribsNv) {
+        const pagos = num(p.alquilerViviendaPagos);
+        if (pagos <= 0 || conEman.includes(p.id)) continue;
+        const joven = num(p.edad, 99) < da.joven_o_monoparental.edad_max || monoparentalNavarra(hogar, J);
+        const cfg = joven ? da.joven_o_monoparental : da.general;
+        dedAlq += Math.min(pagos * cfg.porcentaje, cfg.limite);
+      }
+      dedAlq = Math.min(dedAlq, cuotaDisponible);
+    }
+
+    // pensiones de jubilación (art. 68.B, cuota diferencial): sin complemento a mínimos, la pensión
+    // tiene que superar la mínima; límite de la unidad familiar con las rentas de todos sus miembros
     const dp = J.deduccion_pension_jubilacion;
     let dedPen = 0;
     if (dp) for (const p of contribsNv) {
       const pen = num(p.trabajo && p.trabajo.dinerarias);
-      if (p.trabajo && p.trabajo.pensionJubilacion && pen > 0 && pen < dp.umbral) {
-        let d = dp.umbral - pen;
-        const lim = decsNv.length > 1 ? dp.rentas_max_unidad_familiar : dp.rentas_max_individual;
-        const exceso = (bit + d) - lim;
-        if (exceso > 0) d = Math.max(0, d - exceso);
-        dedPen += d;
-      }
+      if (!(p.trabajo && p.trabajo.pensionJubilacion) || pen <= 0 || pen >= dp.umbral) continue;
+      const comp = !!p.pensionComplementoMinimos;
+      if (!comp && pen <= pensionMinimaNavarra(p, decsNv.length > 1, dp.minimas)) continue;
+      const d = dp.umbral - pen;
+      const lim = enUf ? dp.rentas_max_unidad_familiar : (comp && !dp.limites_en_todos_los_casos ? Infinity : dp.rentas_max_individual);
+      const rentas = enUf ? rentasUf : rentasSp(p);
+      dedPen += Math.max(0, d - Math.max(0, rentas + d - lim));
     }
 
     // donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 %; base hasta el 25 % de la base liquidable

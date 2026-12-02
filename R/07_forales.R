@@ -299,42 +299,70 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   bit <- rentas$base_imponible_general + rentas$base_imponible_ahorro
   cuota_disponible <- max(0, cuota_integra - ded_min - ded_fam - ded_trabajo)
 
-  # Alquiler (art. 62.2, cuota) y emancipación (art. 68 quinquies.A, cuota diferencial):
-  # incompatibles entre sí; se aplica la más favorable. Pagos propios del ámbito.
-  alq <- sum(vapply(contribs_nv, function(p) p$alquiler_vivienda_pagos %||% 0, numeric(1)))
-  da <- J$deduccion_alquiler_vivienda; de <- J$deduccion_emancipacion
-  ded_alq <- 0; ded_eman <- 0
-  if (alq > 0 && !is.null(da)) {
-    joven <- any(vapply(contribs_nv, function(p) (p$edad %||% 99) < da$joven_o_monoparental$edad_max, logical(1))) ||
-      identical(hogar$tipo_unidad_familiar, "monoparental")
-    cfg <- if (joven) da$joven_o_monoparental else da$general
-    # en conjunta, 60.000 € de rentas para la unidad familiar (art. 75.1.ª) y el 10 % sobre las
-    # rentas de todos sus miembros (manual de Hacienda Foral, ejemplo de Antonio y Laura)
-    rentas_max <- if (modo == "conjunta") da$rentas_max_conjunta %||% da$rentas_max else da$rentas_max
-    if (bit <= rentas_max && alq > da$umbral_esfuerzo * bit)
-      ded_alq <- min(alq * cfg$porcentaje, cfg$limite, cuota_disponible)
-  }
-  if (alq > 0 && !is.null(de)) {
-    edad_ok <- any(vapply(contribs_nv, function(p) {
-      e <- p$edad %||% 0; e >= de$edad_min && e <= de$edad_max }, logical(1)))
-    en_uf <- length(declarantes(hogar)) > 1 || length(descendientes(hogar)) > 0
-    lim_r <- if (en_uf) de$rentas_max_unidad_familiar else de$rentas_max_individual
-    if (edad_ok && bit <= lim_r) ded_eman <- min(alq * de$porcentaje, 12 * de$limite_mensual)
-  }
-  if (ded_eman > 0 && ded_eman >= ded_alq) ded_alq <- 0 else ded_eman <- 0
+  # Unidad familiar (art. 71): los cónyuges o la pareja estable y los hijos de la unidad. Sus
+  # rentas (base imponible de cada miembro; el motor no modela las exentas) son las que miden los
+  # límites «de la unidad familiar» de los arts. 68 y 68 quinquies, también en individual.
+  hijos_uf <- hijos_unidad_familiar_navarra(hogar, J)
+  en_uf <- length(declarantes(hogar)) > 1 || length(hijos_uf) > 0
+  rentas_uf <- sum(vapply(c(declarantes(hogar), hijos_uf), rentas_sp, numeric(1)))
 
-  # Pensión de jubilación contributiva (art. 68.B, cuota diferencial): hasta 14.490 €
+  # Emancipación (art. 68 quinquies.A, cuota diferencial): solo quien ha pedido el abono
+  # anticipado (EmanciPA), de 23 a 34 años en 2025 (35 desde 2026), con un alquiler de hasta
+  # 700 €/mes y rentas de 3.000 € a 22.000 € (33.000 € las de toda la unidad familiar): el 50 %
+  # del alquiler con un máximo de 280 €/mes por vivienda, repartido entre los titulares del contrato.
+  de <- J$deduccion_emancipacion; ded_eman <- 0; con_eman <- character()
+  alq_vivienda <- sum(vapply(declarantes(hogar), function(p) p$alquiler_vivienda_pagos %||% 0, numeric(1)))
+  if (!is.null(de)) for (p in contribs_nv) {
+    pagos <- p$alquiler_vivienda_pagos %||% 0
+    if (!isTRUE(p$cobra_emancipa) || pagos <= 0) next
+    e <- p$edad %||% 0
+    mes <- p$alquiler_mensual %||% (alq_vivienda / 12)
+    titulares <- p$titulares_alquiler %||%
+      max(1, sum(vapply(declarantes(hogar), function(q) (q$alquiler_vivienda_pagos %||% 0) > 0, logical(1))))
+    rp <- rentas_sp(p)
+    rentas_ok <- rp >= (de$rentas_min %||% 0) &&
+      (if (en_uf) rentas_uf <= de$rentas_max_unidad_familiar else rp <= de$rentas_max_individual)
+    if (e < de$edad_min || e > de$edad_max || mes > (de$alquiler_maximo_mensual %||% Inf) || !rentas_ok) next
+    ded_eman <- ded_eman + 12 * min(de$porcentaje * mes, de$limite_mensual_vivienda %||% de$limite_mensual) / titulares
+    con_eman <- c(con_eman, p$id)
+  }
+
+  # Alquiler (art. 62.2, cuota), por sujeto pasivo: 15 % con el máximo de 1.500 €, o 20 % y
+  # 1.600 € si tiene menos de 30 años o forma parte de una unidad monoparental; rentas de hasta
+  # 30.000 € y alquiler de más del 10 % de ellas. En conjunta, 60.000 € y el 10 % sobre las rentas
+  # de la unidad familiar (art. 75.1.ª; manual, págs. 42 y 233). Quien cobra la emancipación no
+  # la aplica (en conjunta, el otro cónyuge sí).
+  da <- J$deduccion_alquiler_vivienda; ded_alq <- 0
+  alq <- sum(vapply(contribs_nv, function(p) p$alquiler_vivienda_pagos %||% 0, numeric(1)))
+  if (alq > 0 && !is.null(da)) {
+    rentas_max <- if (modo == "conjunta") da$rentas_max_conjunta %||% da$rentas_max else da$rentas_max
+    if (bit <= rentas_max && alq > da$umbral_esfuerzo * bit) for (p in contribs_nv) {
+      pagos <- p$alquiler_vivienda_pagos %||% 0
+      if (pagos <= 0 || p$id %in% con_eman) next
+      joven <- (p$edad %||% 99) < da$joven_o_monoparental$edad_max || monoparental_navarra(hogar, J)
+      cfg <- if (joven) da$joven_o_monoparental else da$general
+      ded_alq <- ded_alq + min(pagos * cfg$porcentaje, cfg$limite)
+    }
+    ded_alq <- min(ded_alq, cuota_disponible)
+  }
+
+  # Pensiones de jubilación (art. 68.B, cuota diferencial): la diferencia hasta 14.490 € (15.400 €
+  # en 2026). Sin complemento a mínimos (B.2), la pensión tiene que superar la mínima. El límite
+  # de rentas es el de la unidad familiar (28.980 €) si el pensionista forma parte de una, medido
+  # con las rentas de todos sus miembros también en individual; si no, 21.619,59 € (en 2025, no
+  # para la pensión con complemento a mínimos, B.1). Lo que lo supera reduce la deducción.
   dp <- J$deduccion_pension_jubilacion; ded_pen <- 0
   if (!is.null(dp)) for (p in contribs_nv) {
     tr <- p$trabajo
     pen <- tr$dinerarias %||% 0
-    if (isTRUE(tr$pension_jubilacion) && pen > 0 && pen < dp$umbral) {
-      d <- dp$umbral - pen
-      lim <- if (length(declarantes(hogar)) > 1) dp$rentas_max_unidad_familiar else dp$rentas_max_individual
-      exceso <- (bit + d) - lim
-      if (exceso > 0) d <- max(0, d - exceso)
-      ded_pen <- ded_pen + d
-    }
+    if (!isTRUE(tr$pension_jubilacion) || pen <= 0 || pen >= dp$umbral) next
+    comp <- isTRUE(p$pension_complemento_minimos)
+    if (!comp && pen <= pension_minima_navarra(p, length(declarantes(hogar)) > 1, dp$minimas)) next
+    d <- dp$umbral - pen
+    lim <- if (en_uf) dp$rentas_max_unidad_familiar
+           else if (comp && !isTRUE(dp$limites_en_todos_los_casos)) Inf else dp$rentas_max_individual
+    rentas_lim <- if (en_uf) rentas_uf else rentas_sp(p)
+    ded_pen <- ded_pen + max(0, d - max(0, rentas_lim + d - lim))
   }
 
   # Donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 % de lo donado; la base no pasa del 25 % de
@@ -462,4 +490,22 @@ importe_por_tramos <- function(x, tramos) {
     if (is.infinite(tr$hasta) || x <= tr$hasta)
       return(max(0, tr$base - (tr$coef %||% 0) * (x - (tr$desde %||% 0))))
   0
+}
+
+# Hijos de la unidad familiar de Navarra (art. 71 TR IRPF Navarra): los menores de edad y los
+# mayores con la patria potestad prorrogada o rehabilitada (curatela representativa).
+hijos_unidad_familiar_navarra <- function(hogar, J) {
+  edad <- J$tributacion_conjunta$mayoria_edad %||% 18
+  Filter(function(d) (d$edad %||% 99) < edad || isTRUE(d$curatela_representativa), descendientes(hogar))
+}
+
+# Unidad monoparental de Navarra (arts. 62.2 y 75.4.ª): la declarada en el hogar.
+monoparental_navarra <- function(hogar, J) identical(hogar$tipo_unidad_familiar, "monoparental")
+
+# Pensión mínima de jubilación con la que se compara el art. 68.B.2: con 65 años o más, o menos;
+# sin cónyuge o con cónyuge no a cargo (con cónyuge a cargo la mínima supera el umbral).
+pension_minima_navarra <- function(p, con_conyuge, m) {
+  if (is.null(m)) return(0)
+  if ((p$edad %||% 0) >= 65) (if (con_conyuge) m$jubilacion_65_conyuge_no_cargo else m$jubilacion_65)
+  else (if (con_conyuge) m$jubilacion_menor_65_conyuge_no_cargo else m$jubilacion_menor_65)
 }

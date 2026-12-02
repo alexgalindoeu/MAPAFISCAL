@@ -139,6 +139,7 @@ tributacion_conjunta:
   norma: "Arts. 73 y 75 DFL 4/2008 (TR IRPF Navarra): art. 73 en la redacción de la LF 23/2015 (apartados 2 y 4, efectos 1-1-2016) y de la LF 36/2022 (apartado 5); art. 75 en la redacción de la LF 30/2018 y de la LF 22/2023 (regla 4.ª, efectos 1-1-2024)"
   fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): art. 73 en la versión en vigor desde el 31-12-2022 y art. 75 en la versión en vigor desde el 30-12-2023, sin cambios posteriores; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Tributación conjunta», págs. 40 a 44 («Cuota íntegra: se calculará para cada uno de los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de las cuotas individuales»)"
   estado: confirmado
+  mayoria_edad: 18   # hijos de la unidad familiar (art. 71.1): menores de edad, o mayores con curatela representativa
 
 # Deducción por inversión en vivienda habitual: suprimida desde 2018, con regímenes transitorios.
 # El motor aplica la DT 15.ª (vivienda adquirida o rehabilitada antes del 1-1-2013, obras
@@ -185,28 +186,38 @@ deduccion_alquiler_vivienda:
   rentas_max_conjunta: 60000   # para el conjunto de la unidad familiar (art. 75.1.ª)
   umbral_esfuerzo: 0.10   # el alquiler debe superar el 10 % de esas rentas
 
-# Deducción por arrendamiento para emancipación (sobre la cuota diferencial: reembolsable).
-# Incompatible con la del art. 62.2: el motor aplica la más favorable.
+# Deducción por arrendamiento para emancipación (sobre la cuota diferencial: reembolsable). Solo
+# para quien ha pedido el abono anticipado (EmanciPA): no se elige automáticamente frente a la del
+# art. 62.2, que quien la cobra no puede aplicar (en conjunta, el otro cónyuge sí).
 deduccion_emancipacion:
-  norma: "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024)"
-  fuente: "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 '23 a 35 años inclusive ... 50 por 100 de la renta ... límite máximo de 280 euros mensuales'; A.3 'rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar'"
-  estado: provisional   # resto de requisitos del art. 68 quinquies.A (contrato, no ser titular de vivienda, duración máxima) no modelados; rentas aproximadas por la base imponible del ámbito
+  norma: "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024); edad máxima de 2025 en la DA 67.ª.c)"
+  fuente: "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 «50 por 100 de la renta ... límite máximo de 280 euros mensuales»; A.3 «rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar»; BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025, DA 67.ª.c) (hasta 34 años en 2025); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 291 (alquiler de hasta 700 € al mes, rentas mínimas de 3.000 €, 280 € por vivienda repartidos entre los titulares, abono anticipado)"
+  estado: provisional   # no modelados: rentas del último ejercicio con plazo de declaración vencido (el motor usa las del año), ahorro de hasta 5.000 €, bienes de hasta 90.000 €, no tener otra vivienda y arrendador no pariente
   edad_min: 23
-  edad_max: 35
+  edad_max: 34
   porcentaje: 0.50
-  limite_mensual: 280
+  limite_mensual_vivienda: 280      # por vivienda, repartido entre los titulares del contrato
+  alquiler_maximo_mensual: 700
+  rentas_min: 3000
   rentas_max_individual: 22000
   rentas_max_unidad_familiar: 33000
 
-# Deducción por pensión de jubilación contributiva (sobre la cuota diferencial:
-# reembolsable): diferencia hasta 14.490 € (art. 68.B.2, redacción LF 20/2024).
+# Deducción por pensión de jubilación (sobre la cuota diferencial: reembolsable): diferencia hasta
+# 14.490 € (art. 68.B, redacción LF 20/2024). B.1, con complemento a mínimos: sin límite de rentas
+# sin unidad familiar; B.2, sin complemento: la pensión tiene que superar la mínima. Límite de
+# rentas: 21.619,59 € (28.980 € para el conjunto de la unidad familiar), contando la deducción.
 deduccion_pension_jubilacion:
   norma: "Art. 68.B DFL 4/2008, redacción de la Ley Foral 20/2024, art. primero.Trece (efectos 2025)"
-  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre)"
-  estado: provisional   # no distingue las pensiones con complemento a mínimos (68.B.1: diferencia sobre la cuantía mínima); requisito de no declarar Patrimonio no modelado; rentas aproximadas por la base imponible
+  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 10 y págs. 287 a 289 (cuantías mínimas de 2025 del RDL 1/2025)"
+  estado: provisional   # no modelados: viudedad (68.A), días parciales, renta garantizada o IMV y requisito de no declarar Patrimonio; rentas aproximadas por la base imponible; el cónyuge se supone no a cargo
   umbral: 14490
   rentas_max_individual: 21619.59     # otras rentas + pensión + deducción; el exceso reduce la deducción
-  rentas_max_unidad_familiar: 28980
+  rentas_max_unidad_familiar: 28980   # rentas de toda la unidad familiar, también en individual
+  minimas:                            # cuantías mínimas de 2025 (RDL 1/2025; manual, págs. 287 y 289)
+    jubilacion_65: 12241.60
+    jubilacion_65_conyuge_no_cargo: 11620.00
+    jubilacion_menor_65: 11452.00
+    jubilacion_menor_65_conyuge_no_cargo: 10824.80
 
 # Navarra no tiene en 2025 una deducción por familia numerosa en la cuota (el art. 62.6 es la
 # de cuotas sindicales). Tampoco se aplica la del art. 81 bis de la Ley 35/2006, que es del

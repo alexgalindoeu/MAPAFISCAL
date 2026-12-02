@@ -113,7 +113,8 @@ params_web <- function(ejercicio) {
     dt_abatimiento_pre1994 = nv$dt_abatimiento_pre1994,
     actividades = nv$actividades,
     capital_inmobiliario = nv$capital_inmobiliario,
-    imputacion_rentas_inmobiliarias = nv$imputacion_rentas_inmobiliarias
+    imputacion_rentas_inmobiliarias = nv$imputacion_rentas_inmobiliarias,
+    tributacion_conjunta = nv$tributacion_conjunta
   )
   territorios[["ES-NC"]] <- list(nombre = "Comunidad Foral de Navarra", regimen = "foral_navarra")
 
