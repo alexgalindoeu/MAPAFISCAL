@@ -91,6 +91,8 @@ minimo_familiar_deduccion:
   descendientes:
     importes: { "1": 483, "2": 512, "3": 732, "4": 981, "5": 1111, "6+": 1286 }
     incremento_menor_3_anios: 644
+    adopcion_anios: 3                       # adopción: año de inscripción y los dos siguientes, sea cual sea la edad (art. 62.9.b)
+    incremento_adopcion_internacional: 1170 # en lugar de los 644 € si la adopción es internacional
     incremento_discapacidad_33_64: 674
     incremento_discapacidad_65_mas: 2360
   ascendientes:
@@ -99,6 +101,7 @@ minimo_familiar_deduccion:
     incremento_discapacidad_33_64: 674
     incremento_discapacidad_65_mas: 2360
   limite_rentas_familiar: 8400   # IPREM 2025: 8.400 € (manual de Hacienda Foral; prórroga de los PGE 2023)
+  prorrateo_custodia_compartida: 0.5   # custodia compartida: cada progenitor aplica la mitad (art. 62.9; manual, pág. 228)
 
 reduccion_rendimientos_trabajo:
   norma: "Art. 55 TR IRPF Navarra"
@@ -355,3 +358,15 @@ capital_inmobiliario:
     zona_tensionada: 0.50
     bolsa_publica: 0.70
     bolsa_publica_zona_tensionada: 0.90
+
+# Anualidades por alimentos a los hijos por decisión judicial (art. 59.3): si son menores que la
+# base liquidable general, la escala se aplica por separado a su importe y al resto de la base.
+# Cuentan hasta 6.000 € por hijo (8.000 € con discapacidad del 33 % o más). No se aplica con
+# custodia compartida (no modelado: el motor no lo sabe del pagador). Ejemplo del manual (pág. 219):
+# base liquidable 36.000 € y 7.500 € a dos hijos: 6.642,63 + 1.248,78 = 7.891,41 €.
+anualidades_alimentos_hijos:
+  norma: "Art. 59.3 DFL 4/2008 (TR IRPF Navarra), redacción vigente en 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 59.3 en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 219"
+  estado: confirmado
+  limite_por_hijo: 6000
+  limite_hijo_discapacidad: 8000

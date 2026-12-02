@@ -131,6 +131,8 @@
       ? Object.assign({ aportacionIndividual: pos(p.planIndividual) }, pos(p.planEmpresa) ? { contribucionEmpresarial: pos(p.planEmpresa) } : {}) : null;
     if (pos(p.compensatoria) || pos(p.alimentos))
       m.reducciones = { pensionesCompensatorias: pos(p.compensatoria), anualidadesAlimentosHijos: pos(p.alimentos) };
+    if (pos(p.alimentos) && pos(p.hijosAlimentos) >= 1) m.hijosConAnualidad = Math.round(pos(p.hijosAlimentos));
+    if (pos(p.alimentos) && pos(p.hijosAlimentosDisc) >= 1) m.hijosConAnualidadDiscapacidad = Math.round(pos(p.hijosAlimentosDisc));
 
     m.alquilerViviendaPagos = pos(p.alquiler);
     // Navarra: emancipación (art. 68 quinquies.A) solo con el abono anticipado pedido; titulares
@@ -164,6 +166,7 @@
       if (h.compartida) m.convivenciaMeses = 0;      // custodia compartida: el mínimo se reparte (factor 0,5)
       for (const f of Object.keys(FLAGS_PERSONA)) if (h[camel(f)] === true) m[camel(f)] = true;
       if (m.adopcionInternacional) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
+      if (pos(h.anioAdopcion) > 1900) m.anioAdopcion = Math.round(pos(h.anioAdopcion));   // Navarra: año de inscripción
       for (const [c, v] of Object.entries(h.gastos || {})) if (pos(v) > 0) m[camel(c)] = pos(v);
       miembros.push(m);
     });
@@ -215,6 +218,7 @@
       compensatoria: n(rd.pensionesCompensatorias), alimentos: n(rd.anualidadesAlimentosHijos),
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
       colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
+      hijosAlimentos: n(m.hijosConAnualidad), hijosAlimentosDisc: n(m.hijosConAnualidadDiscapacidad),
       cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos
     });
     for (const k of flagsDe(m)) p[k] = true;
@@ -259,6 +263,7 @@
     e.gastos = gastosLibres(d1);
     e.hijos = ms.filter(m => m.rol === "descendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no",
       compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
+      ...(m.anioAdopcion != null ? { anioAdopcion: n(m.anioAdopcion) } : {}),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
@@ -595,7 +600,9 @@
       `<div class="rejilla2">${importe(e, r + "planIndividual", reg === "foral_pais_vasco" ? "Tus aportaciones a planes de pensiones o EPSV" : "Tus aportaciones a planes de pensiones", null, { step: 100 })}
         ${importe(e, r + "planEmpresa", "Lo que aporta tu empresa a tu plan", "Viene en el certificado de retenciones; suma también como salario en especie.", { step: 100 })}</div>
       <div class="rejilla2">${importe(e, r + "compensatoria", "Pensión compensatoria a tu excónyuge", "Fijada por resolución judicial.", { step: 100 })}
-        ${importe(e, r + "alimentos", "Anualidades por alimentos a tus hijos", "Fijadas por resolución judicial.", { step: 100 })}</div>`);
+        ${importe(e, r + "alimentos", "Anualidades por alimentos a tus hijos", "Fijadas por resolución judicial.", { step: 100 })}</div>` +
+      (reg === "foral_navarra" && pos(p.alimentos) ? `<div class="rejilla2">${numero(e, r + "hijosAlimentos", "¿A cuántos hijos pagas pensión de alimentos?", 'min="1" max="10" step="1"')}
+        ${numero(e, r + "hijosAlimentosDisc", "De ellos, con discapacidad del 33 % o más", 'min="0" max="10" step="1"')}</div>` : ""));
 
     let viv = importe(e, r + "alquiler", `Alquiler de tu vivienda habitual pagado en ${ej}`, null, { step: 50 });
     if (reg === "foral_navarra" && pos(p.alquiler) > 0) {
@@ -624,6 +631,8 @@
           ${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
         ${casilla(e, k + "compartida", "Custodia compartida con su otro progenitor (fuera de tu unidad familiar)")}
         ${flagsPara(ctx, "h").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
+        ${ctx.regimen === "foral_navarra" ? numero(e, k + "anioAdopcion", "Si es adoptado, año de inscripción de la adopción", 'min="1990" max="2100" step="1"') +
+          (pos(x.anioAdopcion) > 1900 && !flagsPara(ctx, "h").includes("adopcion_internacional") ? casilla(e, k + "adopcionInternacional", "Adopción internacional") : "") : ""}
         ${importe(e, k + "rentas", "Sus rentas anuales, si tiene", "Con más de 8.000 € no da derecho al mínimo.", { step: 100 })}
         ${extras ? `<div class="item-gastos">${extras}</div>` : ""}</li>`;
     }).join("");

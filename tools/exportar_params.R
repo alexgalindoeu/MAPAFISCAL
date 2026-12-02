@@ -114,7 +114,8 @@ params_web <- function(ejercicio) {
     actividades = nv$actividades,
     capital_inmobiliario = nv$capital_inmobiliario,
     imputacion_rentas_inmobiliarias = nv$imputacion_rentas_inmobiliarias,
-    tributacion_conjunta = nv$tributacion_conjunta
+    tributacion_conjunta = nv$tributacion_conjunta,
+    anualidades_alimentos_hijos = nv$anualidades_alimentos_hijos
   )
   territorios[["ES-NC"]] <- list(nombre = "Comunidad Foral de Navarra", regimen = "foral_navarra")
 

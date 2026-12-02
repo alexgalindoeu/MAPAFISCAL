@@ -1127,7 +1127,31 @@
     const edad = tc.mayoria_edad != null ? tc.mayoria_edad : 18;
     return hogar.miembros.filter(m => m.rol === "descendiente" && (num(m.edad, 99) < edad || !!m.curatelaRepresentativa));
   }
-  function monoparentalNavarra(hogar, J) { return hogar.tipoUnidadFamiliar === "monoparental"; }
+  // unidad monoparental (arts. 62.2, 71.1.c y 75.4.ª): sin pareja, con hijos de la unidad que
+  // conviven con el sujeto pasivo (sin custodia compartida)
+  function monoparentalNavarra(hogar, J) {
+    if (hogar.tipoUnidadFamiliar !== "monoparental" || hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge").length > 1) return false;
+    const hijos = hijosUnidadFamiliarNavarra(hogar, J);
+    return hijos.length > 0 && hijos.every(d => d.convivenciaMeses == null || num(d.convivenciaMeses) >= 6);
+  }
+  // incremento por menores (art. 62.9.b): 644 € con menos de 3 años; en la adopción, el año de la
+  // inscripción y los dos siguientes (1.170 € si es internacional)
+  function incrementoMenorNavarra(d, dd, ejercicio) {
+    if (d.anioAdopcion != null) {
+      const k = num(ejercicio) - num(d.anioAdopcion);
+      if (k < 0 || k >= (dd.adopcion_anios != null ? dd.adopcion_anios : 3)) return 0;
+      return d.adopcionInternacional ? num(dd.incremento_adopcion_internacional) : num(dd.incremento_menor_3_anios);
+    }
+    return num(d.edad, 99) < 3 ? num(dd.incremento_menor_3_anios) : 0;
+  }
+  // anualidades por alimentos a los hijos (art. 59.3): 6.000 € por hijo, 8.000 € con discapacidad
+  function anualidadAlimentosNavarra(p, cfg) {
+    const a = num(p.reducciones && p.reducciones.anualidadesAlimentosHijos);
+    if (a <= 0 || !cfg) return 0;
+    const n = p.hijosConAnualidad != null ? num(p.hijosConAnualidad) : 1;
+    const nd = Math.min(n, num(p.hijosConAnualidadDiscapacidad));
+    return Math.min(a, cfg.limite_por_hijo * (n - nd) + cfg.limite_hijo_discapacidad * nd);
+  }
   // pensión mínima de jubilación (art. 68.B.2): con 65 años o más, o menos; sin cónyuge o con
   // cónyuge no a cargo
   function pensionMinimaNavarra(p, conConyuge, m) {
@@ -1139,8 +1163,9 @@
   function liquidarNavarraScope(hogar, P, modo, declaranteId) {
     const J = P.navarra;
     // en conjunta, los declarantes y después los hijos, en el mismo orden que el motor R
+    // en conjunta, los cónyuges y los hijos de la unidad familiar (art. 71), como el motor R
     const personas = modo === "conjunta"
-      ? hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge").concat(hogar.miembros.filter(m => m.rol === "descendiente"))
+      ? hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge").concat(hijosUnidadFamiliarNavarra(hogar, J))
       : hogar.miembros.filter(m => m.id === declaranteId);
     const r = agregarRentas(personas, P, "foral_navarra");
     // Bases liquidables de cada sujeto pasivo (art. 73.1): previsión social (art. 55.1.7.º) y,
@@ -1150,7 +1175,7 @@
       const big = rp.baseImponibleGeneral;
       const ps = Math.min(reduccionPrevisionNavarra(rp.previsionPorPersona, J.reduccion_prevision_social), Math.max(0, big));
       const pc = Math.min(rp.pensionesCompensatorias, Math.max(0, big - ps));
-      return { blg: big - ps - pc, bla: rp.baseImponibleAhorro, ps, pc };
+      return { blg: big - ps - pc, bla: rp.baseImponibleAhorro, ps, pc, anualidad: anualidadAlimentosNavarra(p, J.anualidades_alimentos_hijos) };
     });
     const redPsNv = bases.reduce((s, b) => s + b.ps, 0);
     const redPcNv = bases.reduce((s, b) => s + b.pc, 0);
@@ -1160,7 +1185,9 @@
     const bla = blaI.reduce((s, x) => s + x, 0);
     // tarifa y tipo del ahorro por separado a cada sujeto pasivo; la cuota íntegra de la unidad
     // familiar es la suma de las cuotas individuales (art. 73.3)
-    const cuotaInd = personas.map((p, i) => aplicarEscala(blgI[i], J.escala_general_foral) + aplicarEscala(blaI[i], J.escala_ahorro_foral));
+    // anualidades por alimentos a los hijos (art. 59.3): escala por separado si son menores que la base
+    const escalaGeneralNv = (b, a) => a > 0 && a < b ? aplicarEscala(a, J.escala_general_foral) + aplicarEscala(b - a, J.escala_general_foral) : aplicarEscala(b, J.escala_general_foral);
+    const cuotaInd = personas.map((p, i) => escalaGeneralNv(blgI[i], bases[i].anualidad) + aplicarEscala(blaI[i], J.escala_ahorro_foral));
     const cuotaIntegra = cuotaInd.reduce((s, x) => s + x, 0);
     let dedTrabajo = 0;
     for (const pe of personas) {
@@ -1192,7 +1219,7 @@
     for (const c of contribsNv) {
       let m = minimoPersonalDe(c);
       // unidad monoparental en tributación conjunta (art. 75.4.ª)
-      if (modo === "conjunta" && hogar.tipoUnidadFamiliar === "monoparental") m += num(mp.incremento_monoparental_conjunta);
+      if (modo === "conjunta" && monoparentalNavarra(hogar, J)) m += num(mp.incremento_monoparental_conjunta);
       dedMin += m;
     }
     // en conjunta, mínimo personal de cada hijo de la unidad, hasta su cuota íntegra individual (art. 73.4)
@@ -1217,11 +1244,13 @@
       descNv.forEach((d, i) => {
         const key = i < 5 ? String(i + 1) : "6+";
         let imp = num(mf.descendientes.importes[key] != null ? mf.descendientes.importes[key] : mf.descendientes.importes["6+"]);
-        if (num(d.edad, 99) < 3) imp += num(mf.descendientes.incremento_menor_3_anios);
+        imp += incrementoMenorNavarra(d, mf.descendientes, P.ejercicio);
         let disc = 0;
         if (d.discapacidad === "33_64") disc = num(mf.descendientes.incremento_discapacidad_33_64);
         if (d.discapacidad === "65_mas") disc = num(mf.descendientes.incremento_discapacidad_65_mas);
-        dedFam += imp * prorrNv * factorInc + disc * prorrNv;
+        // custodia compartida: se prorratea con el otro progenitor (art. 62.9)
+        const fc = d.convivenciaMeses != null && num(d.convivenciaMeses) < 6 ? (mf.prorrateo_custodia_compartida != null ? mf.prorrateo_custodia_compartida : 0.5) : 1;
+        dedFam += (imp * prorrNv * factorInc + disc * prorrNv) * fc;
       });
       hogar.miembros.filter(m => m.rol === "ascendiente" && num(m.rentasPropias) <= limR &&
         (num(m.edad, 0) >= 65 || (m.discapacidad && m.discapacidad !== "no"))).forEach(a => {

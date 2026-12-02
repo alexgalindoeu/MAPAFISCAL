@@ -1797,6 +1797,33 @@ con sus ejemplos como contraste. Tests: `tests/testthat/test-navarra-*.R`; casos
   - 13.000 € y el cónyuge 16.000 €: 29.000 + 1.490 − 28.980 = 1.510 > 1.490 → **0** (el motor daba
     1.490). Con 14.600 € el cónyuge: exceso 110 → **1.380 €** (caso `nc_pension_unidad_familiar`).
 
+### Unidad familiar, monoparental, custodia compartida, alimentos y adopción (E13 a E17)
+
+- **E13, sujetos pasivos en conjunta (art. 71).** Solo los cónyuges y los hijos menores de edad o
+  con curatela representativa. Caso `nc_conjunta_hijo_mayor`: 30.000 € del padre y un hijo de 22
+  años con 12.000 €: base de la conjunta **30.000 €** (antes, 42.000 €); con curatela, 42.000 €.
+- **E14, unidad monoparental (arts. 62.2, 71.1.c y 75.4.ª).** Exige hijos de la unidad (menores)
+  que convivan con el sujeto pasivo, sin custodia compartida. Madre de 45 años, 28.000 €, 6.000 € de
+  alquiler, conjunta: con un hijo de 10, 20 % = **1.200 €** y +668 € de mínimo personal; con un hijo
+  de 20 (caso `nc_monoparental_hijo_mayor`) o con custodia compartida (caso
+  `nc_monoparental_compartida`), 15 % = **900 €** y mínimo personal 1.084 + 150 = 1.234 €.
+- **E15, custodia compartida.** El mínimo por descendiente se prorratea con el otro progenitor
+  (art. 62.9; manual, pág. 228): un hijo de 10 años con 40.000 € de sueldo: 483 → **241,50 €**
+  (caso `nc_custodia_compartida`).
+- **E16, anualidades por alimentos (art. 59.3).** Si son menores que la base liquidable general,
+  la escala se aplica por separado a las anualidades (hasta 6.000 € por hijo, 8.000 € con
+  discapacidad) y al resto. **Ejemplo del manual** (pág. 219): base liquidable 36.000 €, 7.500 € a
+  dos hijos: escala(28.500) + escala(7.500) = 6.642,63 + 1.248,78 = **7.891,41 €** (caso
+  `nc_alimentos_manual_219`; sin la regla, escala(36.000) = 8.771,28 €). Base 30.000 € y 8.000 € a un
+  hijo, cuentan 6.000: 5.382,63 + 918,78 = **6.301,41 €** (antes, 7.062,63). Caso
+  `nc_alimentos_limite`: 30.000 € de rendimiento y 9.000 € a dos hijos, uno con discapacidad (tope
+  14.000): 4.547,88 + 1.578,78 = 6.126,66 €. Sin el número de hijos, el motor toma uno.
+- **E17, adopción (art. 62.9.b).** El incremento de 644 € (1.170 € si es internacional) se aplica
+  el año de la inscripción y los dos siguientes, sea cual sea la edad del hijo: internacional,
+  hijo único, inscrito en 2025: 483 + 1.170 = **1.653 €**; nacional inscrito en 2023: 483 + 644 =
+  **1.127 €**; inscrito en 2022: 483 € (con 60.000 € de sueldo, sin incremento por rentas). Caso
+  `nc_adopcion`, con dos hijos adoptados.
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

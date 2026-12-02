@@ -992,6 +992,45 @@ add("nc_pension_unidad_familiar", "ES-NC", "biparental", "no",
     list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=13000,cotizacionesSs=0, pensionJubilacion=TRUE)),
          list(id="d2",rol="conyuge",edad=68, trabajo=list(dinerarias=14600,cotizacionesSs=0))))
 
+# 15g. Navarra: unidad familiar, monoparental, custodia compartida, alimentos y adopción (E13 a E17)
+add("nc_conjunta_hijo_mayor", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=0)), persona("d2","conyuge",50),
+         persona("h1","descendiente",22, trabajo=list(dinerarias=12000, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=0)), list(id="d2",rol="conyuge",edad=50),
+         list(id="h1",rol="descendiente",edad=22, trabajo=list(dinerarias=12000,cotizacionesSs=0))))
+add("nc_monoparental_compartida", "ES-NC", "monoparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=28000, cotizaciones_ss=0), alquiler_vivienda_pagos=6000),
+         persona("h1","descendiente",10, convivencia_meses=0)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=28000,cotizacionesSs=0), alquilerViviendaPagos=6000),
+         list(id="h1",rol="descendiente",edad=10, convivenciaMeses=0)))
+add("nc_monoparental_hijo_mayor", "ES-NC", "monoparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=28000, cotizaciones_ss=0), alquiler_vivienda_pagos=6000),
+         persona("h1","descendiente",20)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=28000,cotizacionesSs=0), alquilerViviendaPagos=6000),
+         list(id="h1",rol="descendiente",edad=20)))
+add("nc_alimentos_manual_219", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(base_general_otros=36000),
+                 reducciones=list(anualidades_alimentos_hijos=7500), hijos_con_anualidad=2)),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(baseGeneralOtros=36000),
+              reducciones=list(anualidadesAlimentosHijos=7500), hijosConAnualidad=2)))
+add("nc_alimentos_limite", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=32000, cotizaciones_ss=2000),
+                 reducciones=list(anualidades_alimentos_hijos=9000), hijos_con_anualidad=2, hijos_con_anualidad_discapacidad=1)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=32000,cotizacionesSs=2000),
+              reducciones=list(anualidadesAlimentosHijos=9000), hijosConAnualidad=2, hijosConAnualidadDiscapacidad=1)))
+add("nc_adopcion", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=60000, cotizaciones_ss=0)),
+         persona("d2","conyuge",44, trabajo=list(dinerarias=20000, cotizaciones_ss=0)),
+         persona("h1","descendiente",6, anio_adopcion=2025, adopcion_internacional=TRUE),
+         persona("h2","descendiente",8, anio_adopcion=2023)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=60000,cotizacionesSs=0)),
+         list(id="d2",rol="conyuge",edad=44, trabajo=list(dinerarias=20000,cotizacionesSs=0)),
+         list(id="h1",rol="descendiente",edad=6, anioAdopcion=2025, adopcionInternacional=TRUE),
+         list(id="h2",rol="descendiente",edad=8, anioAdopcion=2023)))
+add("nc_custodia_compartida", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0)), persona("h1","descendiente",10, convivencia_meses=0)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0)), list(id="h1",rol="descendiente",edad=10, convivenciaMeses=0)))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

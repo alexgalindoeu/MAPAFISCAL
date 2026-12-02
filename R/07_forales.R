@@ -182,8 +182,9 @@ deducciones_forales_pv <- function(hogar, J, modo, base_total, declarante_id = N
 liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   regimen <- "foral_navarra"
   J <- P$jurisdiccion
-  personas <- if (modo == "conjunta")
-    c(declarantes(hogar), Filter(function(m) m$rol == "descendiente", hogar$miembros))
+  # en conjunta, sujetos pasivos: los cónyuges y los hijos de la unidad familiar (art. 71: menores
+  # de edad o con curatela representativa); los hijos mayores declaran por su cuenta
+  personas <- if (modo == "conjunta") c(declarantes(hogar), hijos_unidad_familiar_navarra(hogar, J))
   else Filter(function(m) m$id == declarante_id, hogar$miembros)
 
   rentas <- agregar_rentas(personas, P, regimen)
@@ -194,7 +195,8 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     big <- r$base_imponible_general
     ps <- min(reduccion_prevision_navarra(r$prevision_por_persona, J$reduccion_prevision_social), max(0, big))
     pc <- min(r$pensiones_compensatorias, max(0, big - ps))
-    list(id = p$id, blg = big - ps - pc, bla = r$base_imponible_ahorro, ps = ps, pc = pc)
+    list(id = p$id, blg = big - ps - pc, bla = r$base_imponible_ahorro, ps = ps, pc = pc,
+         anualidad = anualidad_alimentos_navarra(p, J$anualidades_alimentos_hijos))
   })
   red_ps_nv <- sum(vapply(bases, function(b) b$ps, numeric(1)))
   red_pc_nv <- sum(vapply(bases, function(b) b$pc, numeric(1)))
@@ -205,8 +207,14 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
 
   # Tarifa y tipo del ahorro aplicados por separado a cada sujeto pasivo; la cuota íntegra de
   # la unidad familiar es la suma de las cuotas individuales (art. 73.3).
+  # Anualidades por alimentos a los hijos (art. 59.3): si son menores que la base liquidable
+  # general, la escala se aplica por separado a las anualidades y al resto de la base.
+  escala_general_nv <- function(b, a) {
+    esc <- J$escala_general_foral$tramos
+    if (a > 0 && a < b) aplicar_escala(a, esc) + aplicar_escala(b - a, esc) else aplicar_escala(b, esc)
+  }
   cuota_ind <- vapply(seq_along(personas), function(i)
-    aplicar_escala(blg_i[i], J$escala_general_foral$tramos) + aplicar_escala(bla_i[i], J$escala_ahorro_foral$tramos),
+    escala_general_nv(blg_i[i], bases[[i]]$anualidad) + aplicar_escala(bla_i[i], J$escala_ahorro_foral$tramos),
     numeric(1))
   cuota_integra <- sum(cuota_ind)
 
@@ -246,7 +254,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   for (c in contribs_nv) {
     m <- minimo_personal_de(c)
     # unidad monoparental en tributación conjunta (art. 75.4.ª)
-    if (modo == "conjunta" && identical(hogar$tipo_unidad_familiar, "monoparental"))
+    if (modo == "conjunta" && monoparental_navarra(hogar, J))
       m <- m + (mp$incremento_monoparental_conjunta %||% 0)
     ded_min <- ded_min + m
   }
@@ -277,11 +285,14 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
       d <- desc_nv[[i]]
       key <- if (i <= 5) as.character(i) else "6+"
       imp <- dd$importes[[key]] %||% dd$importes[["6+"]] %||% 0
-      if ((d$edad %||% 99) < 3) imp <- imp + (dd$incremento_menor_3_anios %||% 0)
+      imp <- imp + incremento_menor_navarra(d, dd, P$meta$ejercicio)
       disc <- 0
       if (identical(d$discapacidad, "33_64")) disc <- dd$incremento_discapacidad_33_64 %||% 0
       if (identical(d$discapacidad, "65_mas")) disc <- dd$incremento_discapacidad_65_mas %||% 0
-      ded_fam <- ded_fam + imp * prorr_nv * factor_inc + disc * prorr_nv
+      # custodia compartida (el hijo convive menos de medio año con el sujeto pasivo): se prorratea
+      # con el otro progenitor (art. 62.9; manual, pág. 228)
+      fc <- if ((d$convivencia_meses %||% 12) < 6) mf$prorrateo_custodia_compartida %||% 0.5 else 1
+      ded_fam <- ded_fam + (imp * prorr_nv * factor_inc + disc * prorr_nv) * fc
     }
     aa <- mf$ascendientes
     asc_nv <- Filter(function(a) (a$rentas_propias %||% 0) <= (mf$limite_rentas_familiar %||% 8000) &&
@@ -499,8 +510,35 @@ hijos_unidad_familiar_navarra <- function(hogar, J) {
   Filter(function(d) (d$edad %||% 99) < edad || isTRUE(d$curatela_representativa), descendientes(hogar))
 }
 
-# Unidad monoparental de Navarra (arts. 62.2 y 75.4.ª): la declarada en el hogar.
-monoparental_navarra <- function(hogar, J) identical(hogar$tipo_unidad_familiar, "monoparental")
+# Unidad monoparental de Navarra (arts. 62.2, 71.1.c y 75.4.ª): el padre o la madre sin pareja con
+# hijos de la unidad familiar que conviven con él (sin custodia compartida).
+monoparental_navarra <- function(hogar, J) {
+  if (!identical(hogar$tipo_unidad_familiar, "monoparental") || length(declarantes(hogar)) > 1) return(FALSE)
+  hijos <- hijos_unidad_familiar_navarra(hogar, J)
+  length(hijos) > 0 && all(vapply(hijos, function(d) (d$convivencia_meses %||% 12) >= 6, logical(1)))
+}
+
+# Incremento del mínimo por descendientes menores (art. 62.9.b): 644 € los menores de 3 años; en
+# la adopción, el año de la inscripción y los dos siguientes, sea cual sea la edad (1.170 € si es
+# internacional).
+incremento_menor_navarra <- function(d, dd, ejercicio) {
+  if (!is.null(d$anio_adopcion)) {
+    k <- as.integer(ejercicio) - as.integer(d$anio_adopcion)
+    if (k < 0 || k >= (dd$adopcion_anios %||% 3)) return(0)
+    return(if (isTRUE(d$adopcion_internacional)) dd$incremento_adopcion_internacional %||% 0 else dd$incremento_menor_3_anios %||% 0)
+  }
+  if ((d$edad %||% 99) < 3) dd$incremento_menor_3_anios %||% 0 else 0
+}
+
+# Anualidades por alimentos a los hijos de Navarra (art. 59.3): hasta 6.000 € por hijo (8.000 €
+# con discapacidad del 33 % o más). Sin el número de hijos, se toma uno.
+anualidad_alimentos_navarra <- function(p, cfg) {
+  a <- p$reducciones$anualidades_alimentos_hijos %||% 0
+  if (a <= 0 || is.null(cfg)) return(0)
+  n <- p$hijos_con_anualidad %||% 1
+  nd <- min(n, p$hijos_con_anualidad_discapacidad %||% 0)
+  min(a, cfg$limite_por_hijo * (n - nd) + cfg$limite_hijo_discapacidad * nd)
+}
 
 # Pensión mínima de jubilación con la que se compara el art. 68.B.2: con 65 años o más, o menos;
 # sin cónyuge o con cónyuge no a cargo (con cónyuge a cargo la mínima supera el umbral).

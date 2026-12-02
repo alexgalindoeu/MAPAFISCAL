@@ -790,6 +790,8 @@
      "6+": 1286
     },
     "incremento_menor_3_anios": 644,
+    "adopcion_anios": 3,
+    "incremento_adopcion_internacional": 1170,
     "incremento_discapacidad_33_64": 674,
     "incremento_discapacidad_65_mas": 2360
    },
@@ -799,7 +801,8 @@
     "incremento_discapacidad_33_64": 674,
     "incremento_discapacidad_65_mas": 2360
    },
-   "limite_rentas_familiar": 8400
+   "limite_rentas_familiar": 8400,
+   "prorrateo_custodia_compartida": 0.5
   },
   "deduccion_trabajo_cuota": {
    "tramos": [
@@ -981,6 +984,13 @@
    "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): art. 73 en la versión en vigor desde el 31-12-2022 y art. 75 en la versión en vigor desde el 30-12-2023, sin cambios posteriores; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Tributación conjunta», págs. 40 a 44 («Cuota íntegra: se calculará para cada uno de los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de las cuotas individuales»)",
    "estado": "confirmado",
    "mayoria_edad": 18
+  },
+  "anualidades_alimentos_hijos": {
+   "norma": "Art. 59.3 DFL 4/2008 (TR IRPF Navarra), redacción vigente en 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 59.3 en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 219",
+   "estado": "confirmado",
+   "limite_por_hijo": 6000,
+   "limite_hijo_discapacidad": 8000
   }
  },
  "territorios": {
