@@ -148,6 +148,22 @@ const EJEMPLOS = [
     ]
   },
   {
+    caso: "nc_inmuebles_olite_manual", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de Olite del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: una vivienda y un local alquilados",
+    anclas: ["**Ejemplo de Olite** (manual, pág. 99)", "**1.359 €**", "**8.952 €**"],
+    cifras: [
+      ["Rendimiento neto del capital inmobiliario (1.359 + 8.952)", 10311, l => l.componentesRenta.capitalInmobiliario]
+    ]
+  },
+  {
+    caso: "nc_dt7_manual", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de la DT 7.ª del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: inmueble comprado en 1992 por 40.000 € y vendido en 2025 por 300.000 €",
+    anclas: ["**Ejemplo del manual** (pág. 172)", "**ganancia sujeta 222.069,79 €**"],
+    cifras: [
+      ["Ganancia patrimonial sujeta", 222069.79, l => l.componentesRenta.gananciasAhorro]
+    ]
+  },
+  {
     caso: "nc_ejemplo4_manual", fuente: "Hacienda Foral de Navarra", modo: "individual",
     titulo: "Ejemplo 4 del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: Paco (16.000 €) y Teresa (27.000 €), hijos de 2, 5 y 7 años, declaraciones individuales",
     anclas: ["**Cotejo con el manual de Hacienda Foral**", "Paco × 1,40 = **1.659,70 €**", "**1.452,24 €**"],

@@ -1721,6 +1721,46 @@ amortización, intereses y gastos del préstamo pagados en el año).
   de las DT 17.ª y 24.ª (compras de 2013 a 2017, con límite de «suma de bases» de 24.000 a
   30.000 €, o de 48.000 a 60.000 € en conjunta).
 
+## Navarra 2025: errores de la ficha del motor, tanda 1 (2026-12-02)
+
+Corrección de los errores E1 a E17 de la ficha de Navarra (`mapafiscal-coordinacion/motor/navarra.md`,
+§0). Fuentes: BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013) en sus versiones de 2025 y
+2026, y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026),
+con sus ejemplos como contraste. Tests: `tests/testthat/test-navarra-*.R`; casos `nc_*` de
+`tools/validar_js.R`.
+
+### Rentas: imputación, actividades, alquileres y DT 7.ª (E1 a E7)
+
+- **E1, imputación de rentas inmobiliarias.** No existe en Navarra (art. 53.a: las únicas
+  imputaciones son las de los arts. 51, 52.4 y 52 bis). Caso `nc_imputacion`: 100.000 € de valor
+  catastral sin revisar y 60.000 € revisado: **0 €** en la base (en régimen común serían
+  2.000 + 660 = 2.660 €).
+- **E2 a E4, actividades.** Sin reducción por inicio de actividad. Directa simplificada: el 5 %
+  del rendimiento neto positivo sin tope (art. 36.A.3): 30.000 → **28.500**; 60.000 → **57.000**
+  (en común, 58.000 por el tope de 2.000 €; caso `nc_act_simplificada`, con inicio de actividad que
+  no reduce nada). Directa especial (art. 36.B), que sustituye a la objetiva desde 2021: 10 %, 35 %
+  agrícola y 45 % transporte de mercancías: 20.000 → **18.000 / 13.000 / 11.000**. Los porcentajes
+  no se aplican a las subvenciones (art. 36.D): caso `nc_act_especial_agraria`, 20.000 con 2.000 de
+  subvención → 20.000 − 35 % × 18.000 = **13.700**. Si llega una actividad en módulos se calcula en
+  directa normal, con aviso.
+- **E5 y E6, alquiler de inmuebles (art. 25).** Los gastos de cada inmueble no pueden superar sus
+  ingresos (3.000 de ingresos y 4.000 de gastos → **0**, no −1.000). El neto positivo de una vivienda
+  se reduce un 50 % (zona tensionada), 70 % (Nasuvinsa) o 90 % (las dos cosas), con el contrato
+  inscrito en el Registro.
+  **Ejemplo de Olite** (manual, pág. 99): vivienda 7.200 − 5.841 = **1.359 €** y local
+  9.600 − 648 = **8.952 €**, sin reducción (caso `nc_inmuebles_olite_manual`: 10.311 €).
+  Caso `nc_inmuebles_reduccion`: 1.359 × 50 % = 679,50; (9.000 − 2.000) × 10 % = 700; local con
+  3.000 de ingresos y 4.000 de gastos = 0; total **1.379,50 €**.
+- **E7, DT 7.ª.** Corte de la generación a 31-12-2006, sin límite de 400.000 €; parte generada =
+  días de la adquisición al 31-12-2006 (los dos incluidos) / días de la adquisición a la venta,
+  redondeada a cuatro decimales; con más de 10 años (inmuebles), 5 (acciones cotizadas) u 8 (resto)
+  a 31-12-1996, esa parte no tributa.
+  **Ejemplo del manual** (pág. 172): comprado el 30-5-1992 por 40.000 y vendido el 30-9-2025 por
+  300.000. Ganancia 260.000; días 5.329 / 12.176 = 0,4377; generada hasta 2006: 113.802; años a
+  1996: 5, exceso 3, reducción 33,33 % = 37.930,21; **ganancia sujeta 222.069,79 €**.
+  Inmueble comprado el 10-6-1985 (12 años a 1996): la parte hasta 2006 (7.875 / 14.630 = 0,5383)
+  no tributa: 100.000 − 53.830 = 46.170 € (caso `nc_dt7_antiguo`; el del manual es `nc_dt7_manual`).
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

@@ -916,6 +916,51 @@ add("nc_monoparental_conjunta", "ES-NC", "monoparental", "no",
     list(persona("d1","declarante",42, trabajo=list(dinerarias=34000, cotizaciones_ss=2159)), persona("h1","descendiente",9), persona("h2","descendiente",12)),
     list(list(id="d1",rol="declarante",edad=42, trabajo=list(dinerarias=34000,cotizacionesSs=2159)), list(id="h1",rol="descendiente",edad=9), list(id="h2",rol="descendiente",edad=12)))
 
+# 15e. Navarra: rentas (ficha de Navarra, E1 a E7). Sin imputación de rentas inmobiliarias;
+# actividades sin reducción por inicio, 5 % sin tope y directa especial; alquiler de inmuebles con
+# gastos hasta los ingresos y reducción del art. 25.2; DT 7.ª con corte a 31-12-2006.
+add("nc_imputacion", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),
+                 imputacion_inmobiliaria=list(list(valor_catastral=100000), list(valor_catastral=60000, revisado_10_anios=TRUE)))),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905),
+              imputacionInmobiliaria=list(list(valorCatastral=100000), list(valorCatastral=60000, revisado10Anios=TRUE)))))
+add("nc_act_simplificada", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, actividades=list(metodo="directa_simplificada", rendimiento_neto_previo=60000, inicio_actividad=TRUE))),
+    list(list(id="d1",rol="declarante",edad=45, actividades=list(metodo="directa_simplificada", rendimientoNetoPrevio=60000, inicioActividad=TRUE))))
+add("nc_act_especial_agraria", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, actividades=list(metodo="directa_especial", tipo_especial="agraria", rendimiento_neto_previo=20000, subvenciones=2000))),
+    list(list(id="d1",rol="declarante",edad=45, actividades=list(metodo="directa_especial", tipoEspecial="agraria", rendimientoNetoPrevio=20000, subvenciones=2000))))
+add("nc_inmuebles_olite_manual", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",55, trabajo=list(dinerarias=25000, cotizaciones_ss=1587), capital_inmobiliario=list(
+      list(ingresos=7200, gastos_deducibles=5841, arrendamiento_vivienda=TRUE, tipo_arrendamiento="general"),
+      list(ingresos=9600, gastos_deducibles=648)))),
+    list(list(id="d1",rol="declarante",edad=55, trabajo=list(dinerarias=25000,cotizacionesSs=1587), capitalInmobiliario=list(
+      list(ingresos=7200, gastosDeducibles=5841, arrendamientoVivienda=TRUE, tipoArrendamiento="general"),
+      list(ingresos=9600, gastosDeducibles=648)))))
+add("nc_inmuebles_reduccion", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",55, trabajo=list(dinerarias=25000, cotizaciones_ss=1587), capital_inmobiliario=list(
+      list(ingresos=7200, gastos_deducibles=5841, arrendamiento_vivienda=TRUE, tipo_arrendamiento="zona_tensionada"),
+      list(ingresos=9000, gastos_deducibles=2000, arrendamiento_vivienda=TRUE, tipo_arrendamiento="bolsa_publica_zona_tensionada"),
+      list(ingresos=3000, gastos_deducibles=2500, gastos_financieros=1500)))),
+    list(list(id="d1",rol="declarante",edad=55, trabajo=list(dinerarias=25000,cotizacionesSs=1587), capitalInmobiliario=list(
+      list(ingresos=7200, gastosDeducibles=5841, arrendamientoVivienda=TRUE, tipoArrendamiento="zona_tensionada"),
+      list(ingresos=9000, gastosDeducibles=2000, arrendamientoVivienda=TRUE, tipoArrendamiento="bolsa_publica_zona_tensionada"),
+      list(ingresos=3000, gastosDeducibles=2500, gastosFinancieros=1500)))))
+add("nc_dt7_manual", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=15000, cotizaciones_ss=0, pension_jubilacion=TRUE),
+      ganancias=list(list(valor_transmision=300000, valor_adquisicion=40000, fecha_adquisicion="1992-05-30",
+                          fecha_transmision="2025-09-30", tipo_elemento="inmueble", es_transmision=TRUE)))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=15000,cotizacionesSs=0, pensionJubilacion=TRUE),
+      ganancias=list(list(valorTransmision=300000, valorAdquisicion=40000, fechaAdquisicion="1992-05-30",
+                          fechaTransmision="2025-09-30", tipoElemento="inmueble", esTransmision=TRUE)))))
+add("nc_dt7_antiguo", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=15000, cotizaciones_ss=0, pension_jubilacion=TRUE),
+      ganancias=list(list(valor_transmision=150000, valor_adquisicion=50000, fecha_adquisicion="1985-06-10",
+                          fecha_transmision="2025-06-30", tipo_elemento="inmueble", es_transmision=TRUE)))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=15000,cotizacionesSs=0, pensionJubilacion=TRUE),
+      ganancias=list(list(valorTransmision=150000, valorAdquisicion=50000, fechaAdquisicion="1985-06-10",
+                          fechaTransmision="2025-06-30", tipoElemento="inmueble", esTransmision=TRUE)))))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

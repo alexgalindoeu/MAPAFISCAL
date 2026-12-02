@@ -130,6 +130,15 @@
       // ingresos íntegros de cada inmueble (art. 23.1.a.1.º LIRPF)
       const gfin = regimen === "comun" ? Math.min(num(im.gastosFinancieros), Math.max(0, ingresos)) : num(im.gastosFinancieros);
       let neto = ingresos - (num(im.gastosDeducibles) + gfin);
+      // Navarra (art. 25): gastos hasta los ingresos de cada inmueble y reducción del 50 / 70 / 90 %
+      // del neto positivo de una vivienda (R/03_rentas.R)
+      const ciNv = regimen === "foral_navarra" && P.navarra.capital_inmobiliario;
+      if (ciNv) {
+        if (ciNv.gastos_hasta_ingresos_por_inmueble) neto = Math.max(0, neto);
+        if (im.arrendamientoVivienda && neto > 0) neto = neto * (1 - num(ciNv.reduccion[im.tipoArrendamiento || "general"]));
+        total += neto;
+        continue;
+      }
       if (im.arrendamientoVivienda && neto > 0) {
         // porcentajes de params, como rn_capital_inmobiliario() en R; un tipo desconocido
         // toma el general
@@ -163,9 +172,21 @@
     };
   }
 
-  function rnActividades(pe, P) {
+  // Navarra (arts. 34 a 36): sin reducción por inicio; 5 % sin tope en directa simplificada;
+  // 10 / 35 / 45 % en directa especial; nada sobre las subvenciones; sin estimación objetiva
+  function rnActividadesNavarra(ac, an) {
+    const metodo = ac.metodo || "directa_normal";
+    const rnp = metodo === "objetiva" && ac.rendimientoNetoPrevio == null ? num(ac.rendimientoNetoModulos) : num(ac.rendimientoNetoPrevio);
+    const de = an.directa_especial || {};
+    const pct = metodo === "directa_simplificada" ? num(an.directa_simplificada && an.directa_simplificada.reduccion)
+      : metodo === "directa_especial" ? num(de[ac.tipoEspecial || "general"] != null ? de[ac.tipoEspecial || "general"] : de.general) : 0;
+    return rnp - pct * Math.max(0, rnp - num(ac.subvenciones));
+  }
+
+  function rnActividades(pe, P, regimen) {
     const ac = pe.actividades;
     if (!ac) return 0;
+    if (regimen === "foral_navarra" && P.navarra.actividades) return rnActividadesNavarra(ac, P.navarra.actividades);
     if (ac.metodo === "objetiva") return num(ac.rendimientoNetoModulos);
     let rnp = num(ac.rendimientoNetoPrevio);
     if (ac.metodo === "directa_simplificada") {
@@ -177,10 +198,12 @@
   }
 
   // un inmueble { valorCatastral, revisado10Anios } o una lista de ellos (se suman)
-  function imputacionInmobiliaria(pe, P) {
+  // Navarra no tiene imputación de rentas inmobiliarias (art. 53.a TR)
+  function imputacionInmobiliaria(pe, P, regimen) {
     const ii = pe.imputacionInmobiliaria;
     if (!ii) return 0;
-    if (Array.isArray(ii)) return ii.reduce((s, x) => s + imputacionInmobiliaria({ imputacionInmobiliaria: x }, P), 0);
+    if (regimen === "foral_navarra" && P.navarra.imputacion_rentas_inmobiliarias && P.navarra.imputacion_rentas_inmobiliarias.aplica === false) return 0;
+    if (Array.isArray(ii)) return ii.reduce((s, x) => s + imputacionInmobiliaria({ imputacionInmobiliaria: x }, P, regimen), 0);
     const tipo = ii.revisado10Anios ? P.estatal.imputacion_renta_inmobiliaria.tipo_revisado_10_anios
                                     : P.estatal.imputacion_renta_inmobiliaria.tipo_general;
     return num(ii.valorCatastral) * tipo;
@@ -196,13 +219,23 @@
     if (dt && el.fechaAdquisicion && new Date(el.fechaAdquisicion) <= new Date(dt.fecha_corte_adquisicion || "1994-12-31")) {
       // sin fecha de transmisión, el 31-12 del ejercicio de los parámetros (= el del hogar)
       const dTot = (new Date(el.fechaTransmision || (P.ejercicio + "-12-31")) - new Date(el.fechaAdquisicion)) / 86400000;
-      const dPre = (new Date("2006-01-20") - new Date(el.fechaAdquisicion)) / 86400000;
-      const fracPre = dTot > 0 ? Math.min(1, Math.max(0, dPre / dTot)) : 1;
+      // corte de la generación: 20-1-2006; en Navarra, 31-12-2006 con los dos días extremos y la
+      // proporción a cuatro decimales (DT 7.ª)
+      const dPre = Math.round((new Date(dt.fecha_corte_generacion || "2006-01-20") - new Date(el.fechaAdquisicion)) / 86400000) + (dt.dias_inclusivos ? 1 : 0);
+      let fracPre = dTot > 0 ? Math.min(1, Math.max(0, dPre / dTot)) : 1;
+      if (dt.redondeo_proporcion != null) fracPre = Math.round(fracPre * Math.pow(10, dt.redondeo_proporcion)) / Math.pow(10, dt.redondeo_proporcion);
       const gananciaPre = ganancia * fracPre;
       const anios = Math.ceil((new Date("1996-12-31") - new Date(el.fechaAdquisicion)) / (365.25 * 86400000));
       const exceso = Math.max(0, anios - 2);
       const coef = { inmueble: dt.coeficientes_por_anio_exceso.inmuebles, accion_cotizada: dt.coeficientes_por_anio_exceso.acciones_cotizadas }[el.tipoElemento] || dt.coeficientes_por_anio_exceso.resto;
-      ganancia -= Math.min(1, exceso * coef) * gananciaPre;
+      let pctRed = Math.min(1, exceso * coef);
+      // Navarra: más de 10 / 5 / 8 años a 31-12-1996 -> la parte generada hasta el corte no tributa
+      const ns = dt.anios_no_sujecion;
+      if (ns) {
+        const tope = { inmueble: ns.inmuebles, accion_cotizada: ns.acciones_cotizadas }[el.tipoElemento];
+        if (anios > (tope != null ? tope : ns.resto)) pctRed = 1;
+      }
+      ganancia -= pctRed * gananciaPre;
     }
     return { ahorro: ganancia, general: 0 };
   }
@@ -232,8 +265,8 @@
       trabajoPrevio += tPrevio;
       const ci = rnCapitalInmobiliario(pe, P, regimen);
       const cm = rnCapitalMobiliario(pe, P, regimen);
-      const ac = rnActividades(pe, P);
-      const im = imputacionInmobiliaria(pe, P);
+      const ac = rnActividades(pe, P, regimen);
+      const im = imputacionInmobiliaria(pe, P, regimen);
       capInmob += ci; capMobA += cm.ahorro; capMobG += cm.general; actividades += ac; imput += im;
       for (const el of (pe.ganancias || [])) {
         const gg = gananciaElemento(el, P, regimen);

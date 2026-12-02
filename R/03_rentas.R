@@ -132,6 +132,17 @@ rn_capital_inmobiliario <- function(pers, P, regimen) {
     if (regimen == "comun") gfin <- min(gfin, max(0, ingresos))
     gastos   <- (im$gastos_deducibles %||% 0) + gfin
     neto     <- ingresos - gastos
+    # Navarra (art. 25 TR IRPF Navarra): los gastos de cada inmueble no pueden superar sus
+    # ingresos íntegros (el exceso se arrastra cuatro años, no modelado) y el rendimiento neto
+    # positivo de una vivienda se reduce un 50 % (zona tensionada), un 70 % (bolsa pública de
+    # alquiler, Nasuvinsa) o un 90 % (las dos cosas), con el contrato inscrito en el Registro.
+    if (regimen == "foral_navarra" && !is.null(ci <- P$jurisdiccion$capital_inmobiliario)) {
+      if (isTRUE(ci$gastos_hasta_ingresos_por_inmueble)) neto <- max(0, neto)
+      if (isTRUE(im$arrendamiento_vivienda) && neto > 0)
+        neto <- neto * (1 - (ci$reduccion[[im$tipo_arrendamiento %||% "general"]] %||% 0))
+      total <- total + neto
+      next
+    }
     if (isTRUE(im$arrendamiento_vivienda) && neto > 0) {
       if (regimen == "comun") {
         r <- P$estatal$capital_inmobiliario$reduccion_arrendamiento_vivienda
@@ -172,10 +183,12 @@ rn_capital_mobiliario <- function(pers, P, regimen) {
 }
 
 # --- Actividades económicas ------------------------------------------------
-rn_actividades <- function(pers, P) {
+rn_actividades <- function(pers, P, regimen = "comun") {
   ac <- pers$actividades
   if (is.null(ac)) return(0)
   metodo <- ac$metodo %||% "directa_normal"
+  if (regimen == "foral_navarra" && !is.null(P$jurisdiccion$actividades))
+    return(rn_actividades_navarra(ac, metodo, P$jurisdiccion$actividades))
   if (metodo == "objetiva") {
     if (is.null(ac$rendimiento_neto_modulos)) {
       registrar_aviso("Actividad en estimación objetiva sin `rendimiento_neto_modulos`: subsistema de módulos PENDIENTE (Orden HFP 2025). Se toma 0.")
@@ -196,14 +209,35 @@ rn_actividades <- function(pers, P) {
   rnp
 }
 
+# Navarra (arts. 34 a 36 TR IRPF Navarra): sin reducción por inicio de actividad; en directa
+# simplificada, el 5 % del rendimiento neto positivo sin tope (art. 36.A.3); en directa especial,
+# el 10 % (35 % agrícola, 45 % transporte de mercancías) (art. 36.B). Los porcentajes no se
+# aplican a las subvenciones (art. 36.D). La estimación objetiva no existe desde 2021: si llega
+# una actividad en módulos se calcula en directa normal, con aviso.
+rn_actividades_navarra <- function(ac, metodo, an) {
+  rnp <- ac$rendimiento_neto_previo %||% 0
+  if (metodo == "objetiva") {
+    registrar_aviso("[ES-NC] En Navarra no hay estimación objetiva desde 2021 (la sustituye la directa especial): la actividad se calcula en estimación directa normal.")
+    rnp <- ac$rendimiento_neto_previo %||% ac$rendimiento_neto_modulos %||% 0
+  }
+  pct <- switch(metodo,
+                directa_simplificada = an$directa_simplificada$reduccion %||% 0,
+                directa_especial = an$directa_especial[[ac$tipo_especial %||% "general"]] %||% an$directa_especial$general %||% 0,
+                0)
+  rnp - pct * max(0, rnp - (ac$subvenciones %||% 0))
+}
+
 # --- Imputación de rentas inmobiliarias -----------------------------------
 # imputacion_inmobiliaria: un inmueble list(valor_catastral, revisado_10_anios) o una lista
 # de ellos (p. ej. uno con valor catastral revisado y otro sin revisar), que se suman
-imputacion_inmobiliaria <- function(pers, P) {
+# Navarra no tiene imputación de rentas inmobiliarias (art. 53.a TR IRPF Navarra): bloque
+# `imputacion_rentas_inmobiliarias` con `aplica: false`.
+imputacion_inmobiliaria <- function(pers, P, regimen = "comun") {
   ii <- pers$imputacion_inmobiliaria
   if (is.null(ii) || !length(ii)) return(0)
+  if (regimen == "foral_navarra" && isFALSE(P$jurisdiccion$imputacion_rentas_inmobiliarias$aplica)) return(0)
   if (is.null(names(ii))) return(sum(vapply(ii, function(x)
-    imputacion_inmobiliaria(list(imputacion_inmobiliaria = x), P), numeric(1))))
+    imputacion_inmobiliaria(list(imputacion_inmobiliaria = x), P, regimen), numeric(1))))
   tipo <- if (isTRUE(ii$revisado_10_anios)) P$estatal$imputacion_renta_inmobiliaria$tipo_revisado_10_anios
           else P$estatal$imputacion_renta_inmobiliaria$tipo_general
   (ii$valor_catastral %||% 0) * tipo
@@ -229,8 +263,13 @@ ganancia_elemento <- function(el, P, regimen) {
     # sin fecha de transmisión, el 31-12 del ejercicio de los parámetros (= el del hogar)
     f_trans <- el$fecha_transmision %||% sprintf("%d-12-31", as.integer(P$meta$ejercicio))
     d_total <- as.numeric(as.Date(f_trans) - as.Date(el$fecha_adquisicion))
-    d_pre   <- as.numeric(as.Date("2006-01-20") - as.Date(el$fecha_adquisicion))
+    # fecha de corte de la generación: 20-1-2006 (común y País Vasco); 31-12-2006 en Navarra
+    # (DT 7.ª TR IRPF Navarra), contando los dos días extremos y con la proporción redondeada a
+    # cuatro decimales (manual de Hacienda Foral, ejemplo de la pág. 172)
+    d_pre   <- as.numeric(as.Date(dt$fecha_corte_generacion %||% "2006-01-20") - as.Date(el$fecha_adquisicion)) +
+      (if (isTRUE(dt$dias_inclusivos)) 1 else 0)
     frac_pre <- if (d_total > 0) min(1, max(0, d_pre / d_total)) else 1
+    if (!is.null(dt$redondeo_proporcion)) frac_pre <- round(frac_pre, dt$redondeo_proporcion)
     ganancia_pre <- ganancia * frac_pre
     # años de permanencia (redondeo al alza) que exceden de 2 a 1996-12-31
     anios <- ceiling(as.numeric(as.Date("1996-12-31") - as.Date(el$fecha_adquisicion)) / 365.25)
@@ -239,7 +278,15 @@ ganancia_elemento <- function(el, P, regimen) {
                    "inmueble" = dt$coeficientes_por_anio_exceso$inmuebles,
                    "accion_cotizada" = dt$coeficientes_por_anio_exceso$acciones_cotizadas,
                    dt$coeficientes_por_anio_exceso$resto)
-    reduccion <- min(1, exceso * coef) * ganancia_pre
+    pct_red <- min(1, exceso * coef)
+    # Navarra: con más de 10 (inmuebles), 5 (acciones cotizadas) u 8 años (resto) a 31-12-1996,
+    # la parte generada hasta la fecha de corte no tributa
+    if (!is.null(ns <- dt$anios_no_sujecion)) {
+      tope <- switch(el$tipo_elemento %||% "resto", "inmueble" = ns$inmuebles,
+                     "accion_cotizada" = ns$acciones_cotizadas, ns$resto)
+      if (anios > tope) pct_red <- 1
+    }
+    reduccion <- pct_red * ganancia_pre
     # límite de 400.000 € de valor de transmisión acumulado: se controla fuera (aquí se marca)
     ganancia <- ganancia - reduccion
   }

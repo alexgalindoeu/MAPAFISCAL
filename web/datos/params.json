@@ -917,15 +917,55 @@
    "ultimo_anio_anterior": 2020
   },
   "dt_abatimiento_pre1994": {
-   "norma": "DT TR IRPF Navarra (equivalente a la DT 9ª LIRPF)",
-   "estado": "provisional",
-   "limite_valor_transmision_acumulado": 400000,
-   "fecha_corte_adquisicion": "1994-12-31",
+   "norma": "DT 7.ª DFL 4/2008 (TR IRPF Navarra)",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), DT 7.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 170 a 174 (ejemplo de la pág. 172: inmueble comprado el 30-5-1992 por 40.000 € y vendido el 30-9-2025 por 300.000 €, ganancia sujeta de 222.069,79 €)",
+   "estado": "confirmado",
+   "limite_valor_transmision_acumulado": null,
+   "fecha_corte_adquisicion": "1994-12-30",
+   "fecha_corte_generacion": "2006-12-31",
+   "dias_inclusivos": true,
+   "redondeo_proporcion": 4,
+   "anios_no_sujecion": {
+    "inmuebles": 10,
+    "acciones_cotizadas": 5,
+    "resto": 8
+   },
    "coeficientes_por_anio_exceso": {
     "inmuebles": 0.1111,
     "acciones_cotizadas": 0.25,
     "resto": 0.1428
    }
+  },
+  "actividades": {
+   "norma": "Arts. 34 a 36 DFL 4/2008 (TR IRPF Navarra), redacción vigente en 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 34 a 36 en su versión de 2025 (art. 36.A.3, 36.B y 36.D); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Rendimientos de actividades empresariales y profesionales», pág. 135 y siguientes",
+   "estado": "confirmado",
+   "directa_simplificada": {
+    "reduccion": 0.05
+   },
+   "directa_especial": {
+    "general": 0.1,
+    "agraria": 0.35,
+    "transporte_mercancias": 0.45
+   }
+  },
+  "capital_inmobiliario": {
+   "norma": "Art. 25 DFL 4/2008 (TR IRPF Navarra), apartados 1 y 2, redacción vigente en 2025 (con el cambio de la LF 17/2025 en el 25.2, efectos 1-1-2025)",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 25 en sus versiones de 2025 y 2026 (BOE-A-2026-3910); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 95 a 99",
+   "estado": "confirmado",
+   "gastos_hasta_ingresos_por_inmueble": true,
+   "reduccion": {
+    "general": 0,
+    "zona_tensionada": 0.5,
+    "bolsa_publica": 0.7,
+    "bolsa_publica_zona_tensionada": 0.9
+   }
+  },
+  "imputacion_rentas_inmobiliarias": {
+   "norma": "Art. 53.a) DFL 4/2008 (TR IRPF Navarra); arts. 51, 52.4 y 52 bis",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), capítulo VII («Imputaciones de renta»)",
+   "estado": "confirmado",
+   "aplica": false
   }
  },
  "territorios": {

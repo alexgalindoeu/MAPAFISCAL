@@ -111,9 +111,10 @@
 
     m.actividades = null;
     if (p.actMetodo === "objetiva") m.actividades = { metodo: "objetiva", rendimientoNetoModulos: n(p.actModulos) };
-    else if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal") {
+    else if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal" || p.actMetodo === "directa_especial") {
       m.actividades = { metodo: p.actMetodo, rendimientoNetoPrevio: red2(pos(p.actIngresos) - pos(p.actGastos)),
         ingresos: pos(p.actIngresos), gastos: pos(p.actGastos) };
+      if (p.actMetodo === "directa_especial") m.actividades.tipoEspecial = p.actTipoEspecial || "general";
       if (p.actInicio) m.actividades.inicioActividad = true;
     }
 
@@ -222,7 +223,8 @@
       if (x.revisado10Anios) p.catastralRevisado += n(x.valorCatastral); else p.catastralOtro += n(x.valorCatastral);
     }
     if (ac) {
-      p.actMetodo = ac.metodo === "objetiva" ? "objetiva" : ac.metodo === "directa_normal" ? "directa_normal" : "directa_simplificada";
+      p.actMetodo = ["objetiva", "directa_normal", "directa_especial"].includes(ac.metodo) ? ac.metodo : "directa_simplificada";
+      if (ac.metodo === "directa_especial") p.actTipoEspecial = ac.tipoEspecial || "general";
       if (p.actMetodo === "objetiva") p.actModulos = n(ac.rendimientoNetoModulos);
       else if (ac.ingresos != null) { p.actIngresos = n(ac.ingresos); p.actGastos = n(ac.gastos); }
       else { p.actIngresos = n(ac.rendimientoNetoPrevio); p.actGastos = 0; }
@@ -486,7 +488,11 @@
   function tiposArrendamiento(regimen) {
     if (regimen === "foral_pais_vasco") return [["no_vivienda", "No es vivienda (local, garaje, temporada)"], ["vivienda_habitual", "Vivienda habitual del inquilino (bonificación 30 %)"],
       ["zona_tensionada", "Vivienda en zona tensionada (70 %)"], ["programas_publicos", "Vivienda en programas públicos de alquiler (70 %)"]];
-    if (regimen === "foral_navarra") return [["no_vivienda", "No es vivienda (local, garaje, temporada)"], ["general", "Vivienda habitual del inquilino"]];
+    // Navarra (art. 25.2): reducción solo con el contrato inscrito en el Registro de Contratos de
+    // Arrendamiento de Vivienda de Navarra
+    if (regimen === "foral_navarra") return [["no_vivienda", "No es vivienda (local, garaje, temporada)"],
+      ["general", "Vivienda sin contrato registrado o fuera de zona tensionada"], ["zona_tensionada", "Vivienda en zona tensionada con contrato registrado (50 %)"],
+      ["bolsa_publica", "A través de Nasuvinsa, la bolsa pública de alquiler (70 %)"], ["bolsa_publica_zona_tensionada", "Nasuvinsa en zona tensionada (90 %)"]];
     return [["no_vivienda", "No es vivienda (local, garaje, temporada)"], ["general", "Vivienda: reducción general del 50 %"],
       ["zona_tensionada_bajada", "Zona tensionada con rebaja de la renta (90 %)"], ["joven_o_admon", "Primer alquiler a joven de 18 a 35 años o a la Administración (70 %)"],
       ["rehabilitacion", "Vivienda rehabilitada en los dos años anteriores (60 %)"]];
@@ -531,22 +537,33 @@
           ${importe(e, k + "gastos", "IBI, comunidad, seguro y otros gastos", null, { step: 50 })}
           ${importe(e, k + "amortizacion", "Amortización", "3 % del valor de la construcción (sin el suelo).", { step: 50 })}</div></li>`;
     }).join("");
-    const conInm = (p.inmuebles || []).length || pos(p.catastralRevisado) || pos(p.catastralOtro);
-    h += desplegable(id + "-inm", "¿Tienes pisos o locales alquilados, o a tu disposición?", conInm, abiertos,
-      `<ul class="lista-items">${inms}</ul><button class="btn btn-sec btn-sm" type="button" data-anadir="${r}inmuebles">+ Añadir inmueble alquilado</button>
+    // Navarra no tiene imputación de rentas inmobiliarias (art. 53.a TR IRPF Navarra)
+    const sinImput = reg === "foral_navarra";
+    const conInm = (p.inmuebles || []).length || (!sinImput && (pos(p.catastralRevisado) || pos(p.catastralOtro)));
+    h += desplegable(id + "-inm", sinImput ? "¿Tienes pisos o locales alquilados?" : "¿Tienes pisos o locales alquilados, o a tu disposición?", conInm, abiertos,
+      `<ul class="lista-items">${inms}</ul><button class="btn btn-sec btn-sm" type="button" data-anadir="${r}inmuebles">+ Añadir inmueble alquilado</button>` +
+      (sinImput ? '<p class="ayuda">En Navarra los inmuebles vacíos o de segunda residencia no tributan: no hay imputación de rentas.</p>' : `
       <p class="gastos-titulo">Inmuebles a tu disposición (segunda residencia o vacíos)</p>
       <div class="rejilla2">${importe(e, r + "catastralRevisado", "Valor catastral revisado en los últimos diez años", "Tributa el 1,1 %.", { step: 1000 })}
         ${importe(e, r + "catastralOtro", "Valor catastral del resto", "Tributa el 2 %.", { step: 1000 })}</div>
-      <p class="ayuda">Viene en el recibo del IBI. Pon tu parte (según tu porcentaje de propiedad) y, si no estuvo vacío todo el año, la proporción de días.</p>`);
+      <p class="ayuda">Viene en el recibo del IBI. Pon tu parte (según tu porcentaje de propiedad) y, si no estuvo vacío todo el año, la proporción de días.</p>`));
 
     const conAct = p.actMetodo !== "no";
+    // Navarra (arts. 34 a 36 TR): sin módulos desde 2021 (los sustituye la directa especial), sin
+    // reducción por inicio de actividad y el 5 % de la directa simplificada sin tope
+    const nv = reg === "foral_navarra";
     let act = selector(e, r + "actMetodo", "Método de estimación", [["no", "No tengo actividad económica"], ["directa_simplificada", "Estimación directa simplificada"],
-      ["directa_normal", "Estimación directa normal"], ["objetiva", "Estimación objetiva (módulos)"]]);
-    if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal") {
+      ["directa_normal", "Estimación directa normal"], nv ? ["directa_especial", "Estimación directa especial"] : ["objetiva", "Estimación objetiva (módulos)"]]);
+    if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal" || (nv && p.actMetodo === "directa_especial")) {
+      if (p.actMetodo === "directa_especial")
+        act += selector(e, r + "actTipoEspecial", "Tipo de actividad", [["general", "Otra actividad (10 %)"], ["agraria", "Agricultura, ganadería o forestal (35 %)"],
+          ["transporte_mercancias", "Transporte de mercancías por carretera (45 %)"]]);
       act += `<div class="rejilla2">${importe(e, r + "actIngresos", "Ingresos del año", null, { step: 100 })}
-        ${importe(e, r + "actGastos", "Gastos deducibles (incluida tu cuota de autónomo)", null, { step: 100 })}</div>` +
-        (p.actMetodo === "directa_simplificada" ? '<p class="ayuda">Restamos solos los gastos de difícil justificación (5 %, hasta 2.000 €).</p>' : "") +
-        casilla(e, r + "actInicio", "Empecé la actividad hace menos de dos años (reducción del 20 %)");
+        ${importe(e, r + "actGastos", p.actMetodo === "directa_especial" ? "Gastos deducibles, sin amortizaciones ni provisiones" : "Gastos deducibles (incluida tu cuota de autónomo)", null, { step: 100 })}</div>` +
+        (p.actMetodo === "directa_simplificada" ? (nv ? '<p class="ayuda">Restamos solos los gastos de difícil justificación (5 % del rendimiento neto).</p>'
+          : '<p class="ayuda">Restamos solos los gastos de difícil justificación (5 %, hasta 2.000 €).</p>') : "") +
+        (p.actMetodo === "directa_especial" ? '<p class="ayuda">Restamos solos el porcentaje de gastos de la estimación directa especial (art. 36.B).</p>' : "") +
+        (nv ? "" : casilla(e, r + "actInicio", "Empecé la actividad hace menos de dos años (reducción del 20 %)"));
     } else if (p.actMetodo === "objetiva") {
       act += importe(e, r + "actModulos", "Rendimiento neto de módulos", "El que resulta de los módulos de tu actividad (Orden de módulos del ejercicio).", { step: 100 });
     }

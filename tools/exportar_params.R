@@ -110,7 +110,10 @@ params_web <- function(ejercicio) {
     deduccion_pension_jubilacion = nv$deduccion_pension_jubilacion,
     reduccion_prevision_social = nv$reduccion_prevision_social,
     prestaciones_prevision_capital = nv$prestaciones_prevision_capital,
-    dt_abatimiento_pre1994 = nv$dt_abatimiento_pre1994
+    dt_abatimiento_pre1994 = nv$dt_abatimiento_pre1994,
+    actividades = nv$actividades,
+    capital_inmobiliario = nv$capital_inmobiliario,
+    imputacion_rentas_inmobiliarias = nv$imputacion_rentas_inmobiliarias
   )
   territorios[["ES-NC"]] <- list(nombre = "Comunidad Foral de Navarra", regimen = "foral_navarra")
 
