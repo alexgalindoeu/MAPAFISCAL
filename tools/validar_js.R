@@ -1053,6 +1053,34 @@ add("nc_sindicato_pareja_conjunta", "ES-NC", "biparental", "no",
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=9000,cotizacionesSs=0), cuotasSindicales=400),
          list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=9000,cotizacionesSs=0), cuotasSindicales=400, cuotasPartidos=300)))
 
+# 15i. Navarra, tanda 2: mecenazgo, renovables (62.12), vehículos (62.13) y recarga (62.14), con el
+# límite conjunto del 25 % (64.1)
+add("nc_mecenazgo", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), mecenazgo_navarra=400)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), mecenazgoNavarra=400)))
+add("nc_renovables_bateria", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=34000, cotizaciones_ss=0), inversion_renovables=8000, tipo_renovables=c("sin_emisiones","bateria"))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=34000,cotizacionesSs=0), inversionRenovables=8000, tipoRenovables=list("sin_emisiones","bateria"))))
+add("nc_vehiculo_rentas_bajas", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=0), compra_vehiculo_electrico=40000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=24000,cotizacionesSs=0), compraVehiculoElectrico=40000)))
+add("nc_vehiculo_hibrido_moto", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=60000, cotizaciones_ss=0), compra_vehiculo_electrico=12000, vehiculo_hibrido=TRUE,
+                 categoria_vehiculo="l3_l5", ayuda_vehiculo=1000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=60000,cotizacionesSs=0), compraVehiculoElectrico=12000, vehiculoHibrido=TRUE,
+              categoriaVehiculo="l3_l5", ayudaVehiculo=1000)))
+add("nc_vehiculo_pareja", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=0), compra_vehiculo_electrico=30000),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=25000,cotizacionesSs=0), compraVehiculoElectrico=30000),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0))))
+add("nc_recarga", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), instalacion_recarga=6000, potencia_recarga=11)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), instalacionRecarga=6000, potenciaRecarga=11)))
+add("nc_limite25_mecenazgo_vehiculo", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=0), mecenazgo_navarra=250, compra_vehiculo_electrico=30000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=0), mecenazgoNavarra=250, compraVehiculoElectrico=30000)))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

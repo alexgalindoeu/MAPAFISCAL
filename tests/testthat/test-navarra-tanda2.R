@@ -46,3 +46,40 @@ test_that("límite conjunto del 25 % de la base liquidable (64.1): primero el ma
   expect_equal(l[["donativos"]], 1250)
   expect_null(l[["cuotas_sindicales"]])      # el cupo se agota con la donación (25 % > 15 %)
 })
+
+test_that("mecenazgo de Navarra: 80 % de los primeros 250 € y 40 % del resto", {
+  l <- function(x) det(liquidar(nc(list(persona("d1", "declarante", 40, trabajo = sueldo(30000), mecenazgo_navarra = x)))))
+  expect_equal(l(400)[["mecenazgo"]], 260)    # 200 + 0,40 × 150
+  expect_equal(l(100)[["mecenazgo"]], 80)
+})
+
+test_that("vehículo eléctrico (62.13): 30 % o 35 % según rentas, dentro del cupo del 25 %", {
+  l <- function(s, ...) det(liquidar(nc(list(persona("d1", "declarante", 40, trabajo = sueldo(s), ...)))))
+  # rentas 40.000 > 30.000: 30 %; cupo 0,25 × 40.000 = 10.000 -> 3.000
+  expect_equal(l(40000, compra_vehiculo_electrico = 40000)[["vehiculo"]], 3000)
+  # rentas 24.000: 35 %; cupo 6.000 -> 2.100
+  expect_equal(l(24000, compra_vehiculo_electrico = 40000)[["vehiculo"]], 2100)
+  # híbrido enchufable con rentas altas: 5 % de 35.000 - 5.000 de ayuda = 1.500
+  expect_equal(l(200000, compra_vehiculo_electrico = 40000, vehiculo_hibrido = TRUE, ayuda_vehiculo = 5000)[["vehiculo"]], 1500)
+  # ciclomotor (L1e-L2e): base máxima 5.000; 35 % -> 1.750
+  expect_equal(l(29000, compra_vehiculo_electrico = 12000, categoria_vehiculo = "l1_l2")[["vehiculo"]], 1750)
+})
+
+test_that("renovables (62.12) y puntos de recarga (62.14)", {
+  l <- function(s, ...) det(liquidar(nc(list(persona("d1", "declarante", 40, trabajo = sueldo(s), ...)))))
+  # fotovoltaica con batería: 15 + 10 + 10 = 35 -> tope 30 %
+  expect_equal(l(34000, inversion_renovables = 8000, tipo_renovables = c("sin_emisiones", "bateria"))[["renovables"]], 2400)
+  expect_equal(l(20000, inversion_renovables = 8000, tipo_renovables = c("sin_emisiones", "bateria"))[["renovables"]], 1500)
+  expect_equal(l(34000, inversion_renovables = 8000)[["renovables"]], 1200)          # solo el 15 %
+  expect_equal(l(30000, instalacion_recarga = 1500, potencia_recarga = 7.4)[["recarga"]], 255)
+  expect_equal(l(30000, instalacion_recarga = 6000, potencia_recarga = 11)[["recarga"]], 850)
+  expect_equal(l(30000, instalacion_recarga = 1000, potencia_recarga = 3.7)[["recarga"]], 150)
+})
+
+test_that("límite del 25 % con mecenazgo y vehículo: primero el mayor porcentaje", {
+  # base liquidable 20.000: cupo 5.000; mecenazgo 250 al 80 % = 200; vehículo (35 %) sobre 4.750
+  l <- det(liquidar(nc(list(persona("d1", "declarante", 40, trabajo = sueldo(20000), mecenazgo_navarra = 250,
+                                    compra_vehiculo_electrico = 30000)))))
+  expect_equal(l[["mecenazgo"]], 200)
+  expect_equal(l[["vehiculo"]], 1662.5)
+})

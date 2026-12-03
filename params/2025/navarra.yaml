@@ -238,9 +238,8 @@ deduccion_familia_numerosa:
 # art. 62, no puede pasar del 25 % de la base liquidable del sujeto pasivo (art. 64.1); en
 # conjunta, de la suma de las bases liquidables de todos los miembros (art. 75.2.ª). El motor
 # toma como base liquidable la general más la especial del ahorro.
-# No modelado: el mecenazgo social, medioambiental, deportivo y cultural (80 % de los primeros
-# 250 € y 40 % del resto, solo con entidades y proyectos declarados por el Gobierno de Navarra)
-# ni las demás deducciones que comparten el límite del 25 %.
+# El mecenazgo social, medioambiental, deportivo y cultural y las demás deducciones que comparten
+# el límite del 25 % van en sus propios bloques (`deduccion_mecenazgo`, `limite_conjunto_bases_25`).
 deduccion_donativos:
   norma: "Art. 62.4 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 22/2023; arts. 15 a 17 DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo); arts. 64.1 y 75.2.ª TR IRPF Navarra"
   fuente: "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024: art. 16.1 «el 25 por ciento de las donaciones», art. 17, límite del art. 64.1 del TR); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 62.4, 64.1 («no podrán exceder del 25 por 100 de la base liquidable del sujeto pasivo») y 75.2.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones por donaciones», págs. 245 a 251, y pág. 43 (conjunta)"
@@ -287,6 +286,72 @@ deduccion_cuidado_familiares:
   edad_hijo_max: 16          # menores de 16 años
   edad_propia: 65
   discapacidad_propia: "65_mas"
+
+# Mecenazgo social, medioambiental, deportivo y cultural, con entidades y proyectos declarados por
+# el Gobierno de Navarra: 80 % de los primeros 250 € y 40 % del resto; el tramo de 250 € va por
+# cada tipo de mecenazgo (el motor trata lo donado como un solo tipo). Base dentro del límite
+# conjunto del 25 % (art. 64.1).
+deduccion_mecenazgo:
+  norma: "DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo), títulos del mecenazgo cultural, social, medioambiental y deportivo; art. 64.1 TR IRPF Navarra"
+  fuente: "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Incentivos fiscales al mecenazgo», págs. 251 y 252 («el límite del 80 por ciento de los primeros 250 ... se aplicará a cada tipo de mecenazgo»; límite conjunto con las cuotas sindicales, los partidos y las inversiones en renovables, vehículos y recarga)"
+  estado: confirmado   # un solo tipo de mecenazgo por sujeto pasivo en el motor
+  primer_tramo: 250
+  pct_primer_tramo: 0.80
+  pct_resto: 0.40
+
+# Instalaciones de energías renovables para autoconsumo (art. 62.12), con informe del órgano de
+# energía: 15 %, con incrementos que no pueden pasar del 30 %; las subvenciones exentas se restan
+# de la base. No modelado: el incremento por hidrógeno renovable (hasta 15 puntos).
+deduccion_renovables:
+  norma: "Art. 62.12 DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.12; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversiones en instalaciones de energías renovables (Art. 62.12 TRIRPF)», pág. 255 («el 15 por ciento»; «sin que en ningún caso supere el 30 por ciento»; 10 puntos sin emisiones y con batería de más de 2 kWh; 5 puntos por microrred, autoconsumo compartido o comunidad energética, comunidad de vecinos e instalación térmica conectada a calefacción o ACS)"
+  estado: confirmado
+  base: 0.15
+  maximo: 0.30
+  incrementos:
+    sin_emisiones: 0.10        # fotovoltaica, eólica, hidráulica u otras sin emisiones
+    bateria: 0.10              # acumulación de más de 2 kWh
+    microrred: 0.05            # microrred con dos fuentes renovables diferentes
+    compartido: 0.05           # autoconsumo compartido o comunidad energética
+    comunidad_vecinos: 0.05
+    termica_conectada: 0.05    # uso térmico conectado al sistema de calefacción o ACS
+
+# Vehículos eléctricos (30 %) o híbridos enchufables (5 %) nuevos (art. 62.13); 35 % y 10 % con
+# rentas, exentas incluidas, de hasta 30.000 € (60.000 € el conjunto de la unidad familiar). Base
+# máxima por categoría; las subvenciones exentas se restan después del tope. No modelados: uno por
+# categoría cada 5 años y el arrastre a 4 años de lo que no cabe.
+deduccion_vehiculo:
+  norma: "Art. 62.13 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 20/2024 (sin bicicletas desde 2025)"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.13; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vehículos eléctricos o híbridos enchufables (Art. 62.13 TRIRPF)», págs. 256 y 257 («del 30 por ciento si son vehículos eléctricos y del 5 por ciento si son vehículos híbridos enchufables»; bases de 35.000, 5.000, 10.000 y 15.000 euros; «no superen 30.000 euros ... al 35 por ciento ... al 10 por ciento»; «60.000 euros»)"
+  estado: confirmado
+  electrico: 0.30
+  hibrido: 0.05
+  electrico_rentas: 0.35
+  hibrido_rentas: 0.10
+  rentas_individual: 30000
+  rentas_unidad: 60000
+  bases:
+    m1_n1: 35000
+    l1_l2: 5000
+    l3_l5: 10000
+    l6_l7: 15000
+
+# Sistemas de recarga de vehículos eléctricos (art. 62.14), con informe del órgano de energía:
+# 15 %; 17 % de 7,4 a 22 kW; 20 % por encima de 22 kW. Base máxima de 5.000 € (potencia normal,
+# hasta 22 kW), 25.000 € (alta potencia hasta 50 kW) o 200.000 € (más de 50 kW).
+deduccion_recarga:
+  norma: "Art. 62.14 DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.14; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en sistemas de recarga (Art. 62.14 TRIRPF)», pág. 257 (potencia «igual o superior a 7,4 kW e igual o inferior a 22 kW» y «superior a 22 kW»; «a) ... potencia normal: 5.000 euros. b) ... hasta 50 kW: 25.000 euros. c) ... más de 50 kW: 200.000 euros»)"
+  estado: confirmado
+  general: 0.15
+  media: 0.17
+  alta: 0.20
+  kw_media: 7.4
+  kw_alta: 22
+  kw_50: 50
+  base_normal: 5000
+  base_hasta_50kw: 25000
+  base_mas_50kw: 200000
 
 reduccion_prevision_social:
   norma: "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada"

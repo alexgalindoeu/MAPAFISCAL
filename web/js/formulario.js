@@ -142,6 +142,12 @@
     if (p.complementoMinimos) m.pensionComplementoMinimos = true;
     // Navarra: cuotas sindicales (62.6), partidos (62.8) y cuidado de familiares (62.9.c)
     for (const k of ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar"]) if (pos(p[k])) m[k] = pos(p[k]);
+    // Navarra: mecenazgo, renovables (62.12), vehículo eléctrico (62.13) y recarga (62.14)
+    for (const k of ["mecenazgoNavarra", "inversionRenovables", "ayudaRenovables", "compraVehiculoElectrico", "ayudaVehiculo", "instalacionRecarga", "potenciaRecarga"])
+      if (pos(p[k])) m[k] = pos(p[k]);
+    const tiposRen = [["renSinEmisiones", "sin_emisiones"], ["renBateria", "bateria"], ["renCompartido", "compartido"]].filter(([k]) => p[k]).map(([, t]) => t);
+    if (pos(p.inversionRenovables) && tiposRen.length) m.tipoRenovables = tiposRen;
+    if (pos(p.compraVehiculoElectrico)) { if (p.vehiculoHibrido) m.vehiculoHibrido = true; if (p.categoriaVehiculo && p.categoriaVehiculo !== "m1_n1") m.categoriaVehiculo = p.categoriaVehiculo; }
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
@@ -222,7 +228,12 @@
       colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
       hijosAlimentos: n(m.hijosConAnualidad), hijosAlimentosDisc: n(m.hijosConAnualidadDiscapacidad),
       cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos,
-      cuotasSindicales: n(m.cuotasSindicales), cuotasPartidos: n(m.cuotasPartidos), cuotasEmpleadaHogar: n(m.cuotasEmpleadaHogar)
+      cuotasSindicales: n(m.cuotasSindicales), cuotasPartidos: n(m.cuotasPartidos), cuotasEmpleadaHogar: n(m.cuotasEmpleadaHogar),
+      mecenazgoNavarra: n(m.mecenazgoNavarra), inversionRenovables: n(m.inversionRenovables), ayudaRenovables: n(m.ayudaRenovables),
+      renSinEmisiones: (m.tipoRenovables || []).includes("sin_emisiones"), renBateria: (m.tipoRenovables || []).includes("bateria"),
+      renCompartido: (m.tipoRenovables || []).includes("compartido"),
+      compraVehiculoElectrico: n(m.compraVehiculoElectrico), ayudaVehiculo: n(m.ayudaVehiculo), vehiculoHibrido: !!m.vehiculoHibrido,
+      categoriaVehiculo: m.categoriaVehiculo || "m1_n1", instalacionRecarga: n(m.instalacionRecarga), potenciaRecarga: n(m.potenciaRecarga)
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -621,11 +632,22 @@
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
     h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos), abiertos, viv);
     if (reg === "foral_navarra") {
-      const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar"];
+      const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar", "mecenazgoNavarra", "inversionRenovables", "compraVehiculoElectrico", "instalacionRecarga"];
       h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,
         `<div class="rejilla2">${importe(e, r + "cuotasSindicales", `Cuotas pagadas al sindicato en ${ej}`, "Deduces el 15 %, con 600 € de base, si cobras un sueldo o una pensión.")}
           ${importe(e, r + "cuotasPartidos", `Cuotas o donaciones a partidos políticos en ${ej}`, "Deduces el 15 %, con 600 € de base.")}</div>` +
-        importe(e, r + "cuotasEmpleadaHogar", "Seguridad Social que pagas como empleador por quien cuida en casa a un menor de 16 años, a un mayor o a alguien con discapacidad", "Solo la parte del empleador, no la de la trabajadora. Deduces el 75 %; en pareja, la mitad cada uno.", { step: 50 }));
+        importe(e, r + "cuotasEmpleadaHogar", "Seguridad Social que pagas como empleador por quien cuida en casa a un menor de 16 años, a un mayor o a alguien con discapacidad", "Solo la parte del empleador, no la de la trabajadora. Deduces el 75 %; en pareja, la mitad cada uno.", { step: 50 }) +
+        importe(e, r + "mecenazgoNavarra", "Donaciones de mecenazgo a proyectos o entidades reconocidos por el Gobierno de Navarra", "Cultura, social, deporte o medio ambiente: deduces el 80 % de los primeros 250 € y el 40 % del resto.") +
+        `<div class="rejilla2">${importe(e, r + "inversionRenovables", "Placas solares u otra instalación renovable para autoconsumo, con informe de Industria", null, { step: 100 })}
+          ${importe(e, r + "ayudaRenovables", "Ayuda pública exenta recibida para esa instalación", null, { step: 100 })}</div>` +
+        (pos(p.inversionRenovables) ? casilla(e, r + "renSinEmisiones", "Produce electricidad sin emisiones (fotovoltaica, eólica…)") + casilla(e, r + "renBateria", "Tiene batería de más de 2 kWh") +
+          casilla(e, r + "renCompartido", "Autoconsumo compartido o comunidad energética") : "") +
+        `<div class="rejilla2">${importe(e, r + "compraVehiculoElectrico", `Precio de un coche o moto eléctrico o híbrido enchufable nuevo comprado en ${ej}`, null, { step: 100 })}
+          ${importe(e, r + "ayudaVehiculo", "Ayuda pública exenta para comprarlo", null, { step: 100 })}</div>` +
+        (pos(p.compraVehiculoElectrico) ? casilla(e, r + "vehiculoHibrido", "Es híbrido enchufable (no eléctrico puro)") +
+          selector(e, r + "categoriaVehiculo", "Tipo de vehículo", [["m1_n1", "Turismo o furgoneta"], ["l1_l2", "Ciclomotor o triciclo"], ["l3_l5", "Moto"], ["l6_l7", "Cuadriciclo"]]) : "") +
+        `<div class="rejilla2">${importe(e, r + "instalacionRecarga", "Punto de recarga instalado, con informe de Industria", null, { step: 100 })}
+          ${numero(e, r + "potenciaRecarga", "Potencia del punto de recarga (kW)", 'min="0" step="0.1"')}</div>`);
     }
     return h;
   }

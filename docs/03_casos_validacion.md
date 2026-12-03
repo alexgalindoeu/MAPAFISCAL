@@ -2237,3 +2237,30 @@ liquidable es el sueldo.
   0,25 × 5.000 = **1.250 €**; el sindicato ya no cabe: 0 (`nc_limite25_donativos`). La norma no
   fija el orden entre deducciones: el motor toma el más favorable. `nc_sindicato_pareja_conjunta`
   comprueba la paridad R ↔ JS con dos sujetos pasivos y las dos modalidades.
+
+### Grupo 2: mecenazgo, renovables, vehículos, recarga y límite del 25 %
+
+Todas estas bases comparten el cupo del 25 % de la base liquidable (art. 64.1); se llenan
+primero las de mayor porcentaje.
+
+- **Mecenazgo (DFL 2/2023; manual, págs. 251 y 252).** 400 € → 0,80 × 250 + 0,40 × 150 =
+  **260 €** (`nc_mecenazgo`); 100 € → **80 €**.
+- **Renovables (art. 62.12; manual, pág. 255).** Fotovoltaica con batería de 8.000 €: 15 + 10
+  (sin emisiones) + 10 (batería) = 35, con tope del 30 %. Base liquidable 34.000 € (cupo 8.500):
+  0,30 × 8.000 = **2.400 €** (`nc_renovables_bateria`). Con base liquidable 20.000 € (cupo
+  5.000): 0,30 × 5.000 = **1.500 €**. Sin incrementos: 0,15 × 8.000 = 1.200 €.
+- **Vehículos (art. 62.13; manual, págs. 256 y 257).** Eléctrico de 40.000 € (base máxima
+  35.000 €). Rentas de 40.000 €: 30 % y cupo de 10.000 €: **3.000 €**. Rentas de 24.000 €
+  (≤ 30.000): 35 % y cupo de 6.000 €: **2.100 €** (`nc_vehiculo_rentas_bajas`). Ciclomotor de
+  12.000 € (base máxima 5.000 €) con rentas de 29.000 €: 0,35 × 5.000 = **1.750 €**. Híbrido
+  enchufable de 40.000 € con 5.000 € de ayuda y rentas altas: 0,05 × (35.000 − 5.000) =
+  **1.500 €** (la ayuda se resta después del tope). En pareja, el límite de rentas es de 60.000 €
+  para la unidad familiar (`nc_vehiculo_pareja`: 25.000 + 30.000 = 55.000 → 35 %). El ejemplo de
+  la ficha usa rentas de 45.000 € con base liquidable de 40.000 € (rentas exentas); el motor no
+  modela las exentas y el test usa un sueldo de 40.000 €, con el mismo resultado.
+- **Recarga (art. 62.14; manual, pág. 257).** 1.500 € a 7,4 kW: 0,17 × 1.500 = **255 €**. 6.000 €
+  a 11 kW: 0,17 × 5.000 = **850 €** (`nc_recarga`). 1.000 € a 3,7 kW: 0,15 × 1.000 = 150 €.
+- **Límite del 25 % con mecenazgo y vehículo.** Base liquidable 20.000 € (cupo 5.000 €):
+  mecenazgo de 250 € al 80 % = **200 €**; el vehículo eléctrico (rentas de 20.000 €, 35 %) entra
+  con los 4.750 € que quedan: 0,35 × 4.750 = **1.662,50 €** (`nc_limite25_mecenazgo_vehiculo`).
+  La ficha lo calcula al 30 % (rentas de más de 30.000 €): 200 + 0,30 × 4.750 = 1.625 €.

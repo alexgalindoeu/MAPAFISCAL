@@ -426,6 +426,39 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     if ((p$trabajo$dinerarias %||% 0) > 0) min(p$cuotas_sindicales %||% 0, ds$base_maxima) else 0, numeric(1))), ds$porcentaje)
   dpp <- J$deduccion_partidos
   if (!is.null(dpp)) add25("partidos", sum(vapply(personas, function(p) min(p$cuotas_partidos %||% 0, dpp$base_maxima), numeric(1))), dpp$porcentaje)
+  # Mecenazgo social, medioambiental, deportivo y cultural (DFL 2/2023): 80 % de los primeros
+  # 250 € y 40 % del resto (el motor trata lo donado como un solo tipo de mecenazgo)
+  dm <- J$deduccion_mecenazgo
+  if (!is.null(dm)) {
+    mec <- vapply(personas, function(p) p$mecenazgo_navarra %||% 0, numeric(1))
+    add25("mecenazgo", sum(pmin(mec, dm$primer_tramo)), dm$pct_primer_tramo)
+    add25("mecenazgo", sum(pmax(0, mec - dm$primer_tramo)), dm$pct_resto)
+  }
+  # Renovables (62.12), vehículos eléctricos o híbridos enchufables nuevos (62.13) y puntos de
+  # recarga (62.14), por sujeto pasivo; las subvenciones exentas se restan de la base (en los
+  # vehículos, después del tope de su categoría)
+  dr <- J$deduccion_renovables; dv13 <- J$deduccion_vehiculo; dk <- J$deduccion_recarga
+  for (p in personas) {
+    inv <- max(0, (p$inversion_renovables %||% 0) - (p$ayuda_renovables %||% 0))
+    if (!is.null(dr) && inv > 0)
+      add25("renovables", inv, min(dr$maximo, dr$base + sum(vapply(as.character(unlist(p$tipo_renovables)),
+                                                                  function(t) dr$incrementos[[t]] %||% 0, numeric(1)))))
+    precio <- p$compra_vehiculo_electrico %||% 0
+    if (!is.null(dv13) && precio > 0) {
+      bv <- max(0, min(precio, dv13$bases[[p$categoria_vehiculo %||% "m1_n1"]]) - (p$ayuda_vehiculo %||% 0))
+      bajas <- if (en_uf) rentas_uf <= dv13$rentas_unidad else rentas_sp(p) <= dv13$rentas_individual
+      pv <- if (isTRUE(p$vehiculo_hibrido)) (if (bajas) dv13$hibrido_rentas else dv13$hibrido)
+            else if (bajas) dv13$electrico_rentas else dv13$electrico
+      add25("vehiculo", bv, pv)
+    }
+    rec <- p$instalacion_recarga %||% 0
+    if (!is.null(dk) && rec > 0) {
+      kw <- p$potencia_recarga %||% 0
+      pk <- if (kw > dk$kw_alta) dk$alta else if (kw >= dk$kw_media) dk$media else dk$general
+      tope <- if (kw <= dk$kw_alta) dk$base_normal else if (kw <= dk$kw_50) dk$base_hasta_50kw else dk$base_mas_50kw
+      add25("recarga", min(rec, tope), pk)
+    }
+  }
   ded25 <- list()
   if (length(b25)) {
     cupo <- (J$limite_conjunto_bases_25$porcentaje_base_liquidable %||% dd$limite_base_liquidable_pct) * (blg + bla)

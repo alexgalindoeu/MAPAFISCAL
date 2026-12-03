@@ -1363,6 +1363,33 @@
     if (ds) add25("cuotasSindicales", personas.reduce((s, p) => s + (num(p.trabajo && p.trabajo.dinerarias) > 0 ? Math.min(num(p.cuotasSindicales), ds.base_maxima) : 0), 0), ds.porcentaje);
     const dpp = J.deduccion_partidos;
     if (dpp) add25("partidos", personas.reduce((s, p) => s + Math.min(num(p.cuotasPartidos), dpp.base_maxima), 0), dpp.porcentaje);
+    // mecenazgo de Navarra (DFL 2/2023): 80 % de los primeros 250 € y 40 % del resto
+    const dm = J.deduccion_mecenazgo;
+    if (dm) {
+      add25("mecenazgo", personas.reduce((s, p) => s + Math.min(num(p.mecenazgoNavarra), dm.primer_tramo), 0), dm.pct_primer_tramo);
+      add25("mecenazgo", personas.reduce((s, p) => s + Math.max(0, num(p.mecenazgoNavarra) - dm.primer_tramo), 0), dm.pct_resto);
+    }
+    // renovables (62.12), vehículos (62.13) y puntos de recarga (62.14), por sujeto pasivo
+    const dr = J.deduccion_renovables, dv13 = J.deduccion_vehiculo, dk = J.deduccion_recarga;
+    for (const p of personas) {
+      const inv = Math.max(0, num(p.inversionRenovables) - num(p.ayudaRenovables));
+      if (dr && inv > 0)
+        add25("renovables", inv, Math.min(dr.maximo, dr.base + [].concat(p.tipoRenovables || []).reduce((s, t) => s + num(dr.incrementos[t]), 0)));
+      const precio = num(p.compraVehiculoElectrico);
+      if (dv13 && precio > 0) {
+        const bv = Math.max(0, Math.min(precio, dv13.bases[p.categoriaVehiculo || "m1_n1"]) - num(p.ayudaVehiculo));
+        const bajas = enUf ? rentasUf <= dv13.rentas_unidad : rentasSp(p) <= dv13.rentas_individual;
+        const pv = p.vehiculoHibrido ? (bajas ? dv13.hibrido_rentas : dv13.hibrido) : (bajas ? dv13.electrico_rentas : dv13.electrico);
+        add25("vehiculo", bv, pv);
+      }
+      const rec = num(p.instalacionRecarga);
+      if (dk && rec > 0) {
+        const kw = num(p.potenciaRecarga);
+        const pk = kw > dk.kw_alta ? dk.alta : kw >= dk.kw_media ? dk.media : dk.general;
+        const tope = kw <= dk.kw_alta ? dk.base_normal : kw <= dk.kw_50 ? dk.base_hasta_50kw : dk.base_mas_50kw;
+        add25("recarga", Math.min(rec, tope), pk);
+      }
+    }
     const ded25 = {};
     if (b25.length) {
       const lc = J.limite_conjunto_bases_25;
