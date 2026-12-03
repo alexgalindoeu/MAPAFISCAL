@@ -148,11 +148,59 @@ const EJEMPLOS = [
     ]
   },
   {
+    caso: "nc_inmuebles_olite_manual", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de Olite del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: una vivienda y un local alquilados",
+    anclas: ["**Ejemplo de Olite** (manual, pág. 99)", "**1.359 €**", "**8.952 €**"],
+    cifras: [
+      ["Rendimiento neto del capital inmobiliario (1.359 + 8.952)", 10311, l => l.componentesRenta.capitalInmobiliario]
+    ]
+  },
+  {
+    caso: "nc_dt7_manual", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de la DT 7.ª del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: inmueble comprado en 1992 por 40.000 € y vendido en 2025 por 300.000 €",
+    anclas: ["**Ejemplo del manual** (pág. 172)", "**ganancia sujeta 222.069,79 €**"],
+    cifras: [
+      ["Ganancia patrimonial sujeta", 222069.79, l => l.componentesRenta.gananciasAhorro]
+    ]
+  },
+  {
+    caso: "nc_alimentos_manual_219", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de las anualidades por alimentos del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: base liquidable de 36.000 € y 7.500 € a dos hijos",
+    anclas: ["**Ejemplo del manual** (pág. 219)", "**7.891,41 €**"],
+    cifras: [
+      ["Cuota íntegra (escala por separado a las anualidades y al resto de la base)", 7891.41, l => l.cuotaIntegraTotal]
+    ]
+  },
+  {
+    caso: "nc_alquiler_manual_233_2", fuente: "Hacienda Foral de Navarra", modo: "conjunta",
+    titulo: "Ejemplo 2 de la deducción por alquiler del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: pareja de 28 y 31 años, 22.000 € y 36.000 €, 18.000 € de alquiler a medias, declaración conjunta",
+    anclas: ["**Ejemplos del manual** (págs. 233 y 234)", "1.600 + 1.350 = **2.950**"],
+    cifras: [
+      ["Deducción por alquiler en conjunta (1.600 + 1.350)", 2950, l => l.deduccionesAutonomicas.detalle.alquilerVivienda]
+    ]
+  },
+  {
     caso: "nc_ejemplo4_manual", fuente: "Hacienda Foral de Navarra", modo: "individual",
     titulo: "Ejemplo 4 del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: Paco (16.000 €) y Teresa (27.000 €), hijos de 2, 5 y 7 años, declaraciones individuales",
     anclas: ["**Cotejo con el manual de Hacienda Foral**", "Paco × 1,40 = **1.659,70 €**", "**1.452,24 €**"],
     cifras: [
       ["Deducción por mínimo familiar de Paco + la de Teresa (1.659,70 + 1.452,24)", 3111.94, l => l.deduccionesAutonomicas.detalle.minimoFamiliar]
+    ]
+  },
+  {
+    caso: "nc_alquiler_conjunta_manual", fuente: "Hacienda Foral de Navarra", modo: "conjunta",
+    titulo: "Ejemplo de la deducción por alquiler en declaración conjunta del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: Antonio (pensión exenta) y Laura (41.000 €), 500 € de alquiler al mes",
+    anclas: ["**Ejemplo del manual** (pág. 42)", "**15 % de 6.000 =\n  900 €**"],
+    cifras: [
+      ["Deducción por alquiler de vivienda en conjunta (15 % de 6.000 €)", 900, l => l.deduccionesAutonomicas.detalle.alquilerVivienda]
+    ]
+  },
+  {
+    caso: "nc_vivienda_alfredo_manual", fuente: "Hacienda Foral de Navarra", modo: "conjunta",
+    titulo: "Ejemplo de la deducción por vivienda en declaración conjunta del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: don Alfredo, viudo con dos hijos menores, préstamo de 2010 (12.500 € de amortización y 7.500 € de intereses)",
+    anclas: ["**Ejemplo de don Alfredo** (manual, pág. 43)", "**4.500 €**"],
+    cifras: [
+      ["Deducción por vivienda en conjunta (30 % de 15.000 €)", 4500, l => l.deduccionesAutonomicas.detalle.viviendaTransitoria]
     ]
   }
 ];

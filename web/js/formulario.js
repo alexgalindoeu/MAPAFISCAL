@@ -111,9 +111,10 @@
 
     m.actividades = null;
     if (p.actMetodo === "objetiva") m.actividades = { metodo: "objetiva", rendimientoNetoModulos: n(p.actModulos) };
-    else if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal") {
+    else if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal" || p.actMetodo === "directa_especial") {
       m.actividades = { metodo: p.actMetodo, rendimientoNetoPrevio: red2(pos(p.actIngresos) - pos(p.actGastos)),
         ingresos: pos(p.actIngresos), gastos: pos(p.actGastos) };
+      if (p.actMetodo === "directa_especial") m.actividades.tipoEspecial = p.actTipoEspecial || "general";
       if (p.actInicio) m.actividades.inicioActividad = true;
     }
 
@@ -130,8 +131,15 @@
       ? Object.assign({ aportacionIndividual: pos(p.planIndividual) }, pos(p.planEmpresa) ? { contribucionEmpresarial: pos(p.planEmpresa) } : {}) : null;
     if (pos(p.compensatoria) || pos(p.alimentos))
       m.reducciones = { pensionesCompensatorias: pos(p.compensatoria), anualidadesAlimentosHijos: pos(p.alimentos) };
+    if (pos(p.alimentos) && pos(p.hijosAlimentos) >= 1) m.hijosConAnualidad = Math.round(pos(p.hijosAlimentos));
+    if (pos(p.alimentos) && pos(p.hijosAlimentosDisc) >= 1) m.hijosConAnualidadDiscapacidad = Math.round(pos(p.hijosAlimentosDisc));
 
     m.alquilerViviendaPagos = pos(p.alquiler);
+    // Navarra: emancipación (art. 68 quinquies.A) solo con el abono anticipado pedido; titulares
+    // del contrato para repartir los 280 € al mes por vivienda
+    if (p.cobraEmancipa) m.cobraEmancipa = true;
+    if (pos(p.titularesAlquiler) >= 1) m.titularesAlquiler = Math.round(pos(p.titularesAlquiler));
+    if (p.complementoMinimos) m.pensionComplementoMinimos = true;
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
@@ -158,6 +166,7 @@
       if (h.compartida) m.convivenciaMeses = 0;      // custodia compartida: el mínimo se reparte (factor 0,5)
       for (const f of Object.keys(FLAGS_PERSONA)) if (h[camel(f)] === true) m[camel(f)] = true;
       if (m.adopcionInternacional) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
+      if (pos(h.anioAdopcion) > 1900) m.anioAdopcion = Math.round(pos(h.anioAdopcion));   // Navarra: año de inscripción
       for (const [c, v] of Object.entries(h.gastos || {})) if (pos(v) > 0) m[camel(c)] = pos(v);
       miembros.push(m);
     });
@@ -208,7 +217,9 @@
       planIndividual: n(ps.aportacionIndividual), planEmpresa: n(ps.contribucionEmpresarial),
       compensatoria: n(rd.pensionesCompensatorias), alimentos: n(rd.anualidadesAlimentosHijos),
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
-      colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes
+      colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
+      hijosAlimentos: n(m.hijosConAnualidad), hijosAlimentosDisc: n(m.hijosConAnualidadDiscapacidad),
+      cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -222,7 +233,8 @@
       if (x.revisado10Anios) p.catastralRevisado += n(x.valorCatastral); else p.catastralOtro += n(x.valorCatastral);
     }
     if (ac) {
-      p.actMetodo = ac.metodo === "objetiva" ? "objetiva" : ac.metodo === "directa_normal" ? "directa_normal" : "directa_simplificada";
+      p.actMetodo = ["objetiva", "directa_normal", "directa_especial"].includes(ac.metodo) ? ac.metodo : "directa_simplificada";
+      if (ac.metodo === "directa_especial") p.actTipoEspecial = ac.tipoEspecial || "general";
       if (p.actMetodo === "objetiva") p.actModulos = n(ac.rendimientoNetoModulos);
       else if (ac.ingresos != null) { p.actIngresos = n(ac.ingresos); p.actGastos = n(ac.gastos); }
       else { p.actIngresos = n(ac.rendimientoNetoPrevio); p.actGastos = 0; }
@@ -251,6 +263,7 @@
     e.gastos = gastosLibres(d1);
     e.hijos = ms.filter(m => m.rol === "descendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no",
       compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
+      ...(m.anioAdopcion != null ? { anioAdopcion: n(m.anioAdopcion) } : {}),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
@@ -486,7 +499,11 @@
   function tiposArrendamiento(regimen) {
     if (regimen === "foral_pais_vasco") return [["no_vivienda", "No es vivienda (local, garaje, temporada)"], ["vivienda_habitual", "Vivienda habitual del inquilino (bonificación 30 %)"],
       ["zona_tensionada", "Vivienda en zona tensionada (70 %)"], ["programas_publicos", "Vivienda en programas públicos de alquiler (70 %)"]];
-    if (regimen === "foral_navarra") return [["no_vivienda", "No es vivienda (local, garaje, temporada)"], ["general", "Vivienda habitual del inquilino"]];
+    // Navarra (art. 25.2): reducción solo con el contrato inscrito en el Registro de Contratos de
+    // Arrendamiento de Vivienda de Navarra
+    if (regimen === "foral_navarra") return [["no_vivienda", "No es vivienda (local, garaje, temporada)"],
+      ["general", "Vivienda sin contrato registrado o fuera de zona tensionada"], ["zona_tensionada", "Vivienda en zona tensionada con contrato registrado (50 %)"],
+      ["bolsa_publica", "A través de Nasuvinsa, la bolsa pública de alquiler (70 %)"], ["bolsa_publica_zona_tensionada", "Nasuvinsa en zona tensionada (90 %)"]];
     return [["no_vivienda", "No es vivienda (local, garaje, temporada)"], ["general", "Vivienda: reducción general del 50 %"],
       ["zona_tensionada_bajada", "Zona tensionada con rebaja de la renta (90 %)"], ["joven_o_admon", "Primer alquiler a joven de 18 a 35 años o a la Administración (70 %)"],
       ["rehabilitacion", "Vivienda rehabilitada en los dos años anteriores (60 %)"]];
@@ -499,6 +516,7 @@
     let h = `<h3 class="subtitulo-form">Trabajo o pensión</h3>
       ${importe(e, r + "salario", "Salario o pensión bruta anual", "Retribuciones dinerarias íntegras del certificado de retenciones de tu empresa o de la Seguridad Social.", { step: 100 })}
       ${casilla(e, r + "pension", "Es una pensión de jubilación de la Seguridad Social")}
+      ${reg === "foral_navarra" && p.pension ? casilla(e, r + "complementoMinimos", "La pensión lleva complemento a mínimos") : ""}
       <div class="campo"><label for="${idCampo(r + "ss")}">Cotizaciones a la Seguridad Social</label>
         <div class="con-sufijo"><input type="text" data-importe id="${idCampo(r + "ss")}" data-k="${r}ss" min="0" step="10" inputmode="decimal" value="${imp(ssVal)}" aria-describedby="${idCampo(r + "ss")}-ay"><span>€</span></div>
         <p class="ayuda" id="${idCampo(r + "ss")}-ay">${ssAuto ? `Estimadas con los tipos del trabajador de ${ej} (contrato indefinido). Cámbialas si las conoces: vienen en tu certificado de retenciones.`
@@ -531,22 +549,33 @@
           ${importe(e, k + "gastos", "IBI, comunidad, seguro y otros gastos", null, { step: 50 })}
           ${importe(e, k + "amortizacion", "Amortización", "3 % del valor de la construcción (sin el suelo).", { step: 50 })}</div></li>`;
     }).join("");
-    const conInm = (p.inmuebles || []).length || pos(p.catastralRevisado) || pos(p.catastralOtro);
-    h += desplegable(id + "-inm", "¿Tienes pisos o locales alquilados, o a tu disposición?", conInm, abiertos,
-      `<ul class="lista-items">${inms}</ul><button class="btn btn-sec btn-sm" type="button" data-anadir="${r}inmuebles">+ Añadir inmueble alquilado</button>
+    // Navarra no tiene imputación de rentas inmobiliarias (art. 53.a TR IRPF Navarra)
+    const sinImput = reg === "foral_navarra";
+    const conInm = (p.inmuebles || []).length || (!sinImput && (pos(p.catastralRevisado) || pos(p.catastralOtro)));
+    h += desplegable(id + "-inm", sinImput ? "¿Tienes pisos o locales alquilados?" : "¿Tienes pisos o locales alquilados, o a tu disposición?", conInm, abiertos,
+      `<ul class="lista-items">${inms}</ul><button class="btn btn-sec btn-sm" type="button" data-anadir="${r}inmuebles">+ Añadir inmueble alquilado</button>` +
+      (sinImput ? '<p class="ayuda">En Navarra los inmuebles vacíos o de segunda residencia no tributan: no hay imputación de rentas.</p>' : `
       <p class="gastos-titulo">Inmuebles a tu disposición (segunda residencia o vacíos)</p>
       <div class="rejilla2">${importe(e, r + "catastralRevisado", "Valor catastral revisado en los últimos diez años", "Tributa el 1,1 %.", { step: 1000 })}
         ${importe(e, r + "catastralOtro", "Valor catastral del resto", "Tributa el 2 %.", { step: 1000 })}</div>
-      <p class="ayuda">Viene en el recibo del IBI. Pon tu parte (según tu porcentaje de propiedad) y, si no estuvo vacío todo el año, la proporción de días.</p>`);
+      <p class="ayuda">Viene en el recibo del IBI. Pon tu parte (según tu porcentaje de propiedad) y, si no estuvo vacío todo el año, la proporción de días.</p>`));
 
     const conAct = p.actMetodo !== "no";
+    // Navarra (arts. 34 a 36 TR): sin módulos desde 2021 (los sustituye la directa especial), sin
+    // reducción por inicio de actividad y el 5 % de la directa simplificada sin tope
+    const nv = reg === "foral_navarra";
     let act = selector(e, r + "actMetodo", "Método de estimación", [["no", "No tengo actividad económica"], ["directa_simplificada", "Estimación directa simplificada"],
-      ["directa_normal", "Estimación directa normal"], ["objetiva", "Estimación objetiva (módulos)"]]);
-    if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal") {
+      ["directa_normal", "Estimación directa normal"], nv ? ["directa_especial", "Estimación directa especial"] : ["objetiva", "Estimación objetiva (módulos)"]]);
+    if (p.actMetodo === "directa_simplificada" || p.actMetodo === "directa_normal" || (nv && p.actMetodo === "directa_especial")) {
+      if (p.actMetodo === "directa_especial")
+        act += selector(e, r + "actTipoEspecial", "Tipo de actividad", [["general", "Otra actividad (10 %)"], ["agraria", "Agricultura, ganadería o forestal (35 %)"],
+          ["transporte_mercancias", "Transporte de mercancías por carretera (45 %)"]]);
       act += `<div class="rejilla2">${importe(e, r + "actIngresos", "Ingresos del año", null, { step: 100 })}
-        ${importe(e, r + "actGastos", "Gastos deducibles (incluida tu cuota de autónomo)", null, { step: 100 })}</div>` +
-        (p.actMetodo === "directa_simplificada" ? '<p class="ayuda">Restamos solos los gastos de difícil justificación (5 %, hasta 2.000 €).</p>' : "") +
-        casilla(e, r + "actInicio", "Empecé la actividad hace menos de dos años (reducción del 20 %)");
+        ${importe(e, r + "actGastos", p.actMetodo === "directa_especial" ? "Gastos deducibles, sin amortizaciones ni provisiones" : "Gastos deducibles (incluida tu cuota de autónomo)", null, { step: 100 })}</div>` +
+        (p.actMetodo === "directa_simplificada" ? (nv ? '<p class="ayuda">Restamos solos los gastos de difícil justificación (5 % del rendimiento neto).</p>'
+          : '<p class="ayuda">Restamos solos los gastos de difícil justificación (5 %, hasta 2.000 €).</p>') : "") +
+        (p.actMetodo === "directa_especial" ? '<p class="ayuda">Restamos solos el porcentaje de gastos de la estimación directa especial (art. 36.B).</p>' : "") +
+        (nv ? "" : casilla(e, r + "actInicio", "Empecé la actividad hace menos de dos años (reducción del 20 %)"));
     } else if (p.actMetodo === "objetiva") {
       act += importe(e, r + "actModulos", "Rendimiento neto de módulos", "El que resulta de los módulos de tu actividad (Orden de módulos del ejercicio).", { step: 100 });
     }
@@ -571,9 +600,16 @@
       `<div class="rejilla2">${importe(e, r + "planIndividual", reg === "foral_pais_vasco" ? "Tus aportaciones a planes de pensiones o EPSV" : "Tus aportaciones a planes de pensiones", null, { step: 100 })}
         ${importe(e, r + "planEmpresa", "Lo que aporta tu empresa a tu plan", "Viene en el certificado de retenciones; suma también como salario en especie.", { step: 100 })}</div>
       <div class="rejilla2">${importe(e, r + "compensatoria", "Pensión compensatoria a tu excónyuge", "Fijada por resolución judicial.", { step: 100 })}
-        ${importe(e, r + "alimentos", "Anualidades por alimentos a tus hijos", "Fijadas por resolución judicial.", { step: 100 })}</div>`);
+        ${importe(e, r + "alimentos", "Anualidades por alimentos a tus hijos", "Fijadas por resolución judicial.", { step: 100 })}</div>` +
+      (reg === "foral_navarra" && pos(p.alimentos) ? `<div class="rejilla2">${numero(e, r + "hijosAlimentos", "¿A cuántos hijos pagas pensión de alimentos?", 'min="1" max="10" step="1"')}
+        ${numero(e, r + "hijosAlimentosDisc", "De ellos, con discapacidad del 33 % o más", 'min="0" max="10" step="1"')}</div>` : ""));
 
     let viv = importe(e, r + "alquiler", `Alquiler de tu vivienda habitual pagado en ${ej}`, null, { step: 50 });
+    if (reg === "foral_navarra" && pos(p.alquiler) > 0) {
+      const ed = n(p.edad);
+      if (ed >= 23 && ed <= 35) viv += casilla(e, r + "cobraEmancipa", "Cobro la ayuda EmanciPA del Gobierno de Navarra (abono anticipado de la deducción por emancipación)");
+      viv += numero(e, r + "titularesAlquiler", "Personas que firman el contrato de alquiler", 'min="1" max="10" step="1"');
+    }
     if (reg === "comun") viv += importe(e, r + "hipoteca", "Hipoteca de tu vivienda habitual comprada antes de 2013", `Capital, intereses y seguros vinculados pagados en ${ej} (régimen transitorio).`, { step: 100 });
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +
@@ -595,6 +631,8 @@
           ${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
         ${casilla(e, k + "compartida", "Custodia compartida con su otro progenitor (fuera de tu unidad familiar)")}
         ${flagsPara(ctx, "h").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
+        ${ctx.regimen === "foral_navarra" ? numero(e, k + "anioAdopcion", "Si es adoptado, año de inscripción de la adopción", 'min="1990" max="2100" step="1"') +
+          (pos(x.anioAdopcion) > 1900 && !flagsPara(ctx, "h").includes("adopcion_internacional") ? casilla(e, k + "adopcionInternacional", "Adopción internacional") : "") : ""}
         ${importe(e, k + "rentas", "Sus rentas anuales, si tiene", "Con más de 8.000 € no da derecho al mínimo.", { step: 100 })}
         ${extras ? `<div class="item-gastos">${extras}</div>` : ""}</li>`;
     }).join("");

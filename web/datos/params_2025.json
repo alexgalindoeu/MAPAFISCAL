@@ -737,8 +737,8 @@
   },
   "minimo_familiar_deduccion": {
    "norma": "Art. 62.9.b) y c) DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Doce",
-   "fuente": "BOE-A-2024-1694 (texto literal del art. 62.9); Hacienda Foral de Navarra, Manual teórico Renta y Patrimonio 2025 (actualizado a 02-02-2026), apartados «Por mínimo personal» y «Por mínimo familiar» (IPREM de 8.400 € y ejemplo 4 del incremento por rentas)",
-   "estado": "provisional",
+   "fuente": "BOE-A-2024-1694 (texto literal del art. 62.9); Hacienda Foral de Navarra, Manual teórico Renta y Patrimonio 2025 (actualizado a 02-02-2026), apartados «Por mínimo personal» y «Por mínimo familiar» (IPREM de 8.400 € y ejemplo 4 del incremento por rentas); conjunta: art. 73.4 del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013)",
+   "estado": "confirmado",
    "edad_maxima_descendiente": 30,
    "incremento_rentas_descendientes": {
     "porcentaje_maximo": 40,
@@ -756,6 +756,8 @@
      "6+": 1286
     },
     "incremento_menor_3_anios": 644,
+    "adopcion_anios": 3,
+    "incremento_adopcion_internacional": 1170,
     "incremento_discapacidad_33_64": 674,
     "incremento_discapacidad_65_mas": 2360
    },
@@ -765,7 +767,8 @@
     "incremento_discapacidad_33_64": 674,
     "incremento_discapacidad_65_mas": 2360
    },
-   "limite_rentas_familiar": 8400
+   "limite_rentas_familiar": 8400,
+   "prorrateo_custodia_compartida": 0.5
   },
   "deduccion_trabajo_cuota": {
    "tramos": [
@@ -805,7 +808,7 @@
   },
   "deduccion_alquiler_vivienda": {
    "norma": "Art. 62.2 DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Nueve (efectos 2024)",
-   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2)",
+   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2); conjunta: art. 75.1.ª del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013) y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025, pág. 42 (el 10 % se mide sobre las rentas de la unidad familiar; ejemplo de Antonio y Laura, 900 €)",
    "estado": "confirmado",
    "general": {
     "porcentaje": 0.15,
@@ -817,26 +820,55 @@
     "edad_max": 30
    },
    "rentas_max": 30000,
+   "rentas_max_conjunta": 60000,
    "umbral_esfuerzo": 0.1
   },
+  "deduccion_donativos": {
+   "norma": "Art. 62.4 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 22/2023; arts. 15 a 17 DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo); arts. 64.1 y 75.2.ª TR IRPF Navarra",
+   "fuente": "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024: art. 16.1 «el 25 por ciento de las donaciones», art. 17, límite del art. 64.1 del TR); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 62.4, 64.1 («no podrán exceder del 25 por 100 de la base liquidable del sujeto pasivo») y 75.2.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones por donaciones», págs. 245 a 251, y pág. 43 (conjunta)",
+   "estado": "confirmado",
+   "porcentaje": 0.25,
+   "limite_base_liquidable_pct": 0.25
+  },
+  "deduccion_vivienda_transitoria": {
+   "norma": "DT 15.ª DFL 4/2008 (TR IRPF Navarra), redacción de la LF 23/2015 (efectos 1-1-2016), y art. 62.1.a) y g) en su redacción vigente a 31-12-2012",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): DT 15.ª («La base máxima de la deducción será de 7.000 euros anuales en tributación individual y de 15.000 euros anuales en el supuesto de tributación conjunta») y art. 62.1.a) y g) en la versión consolidada a 31-12-2012 (15 %; 18 % con dos o más hijos en la unidad familiar; 30 % para familias numerosas); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vivienda habitual», págs. 235 a 245 (familias monoparentales de la LF 5/2019 como las numerosas), y ejemplo de don Alfredo, pág. 43 (2.100 € en individual y 4.500 € en conjunta)",
+   "estado": "confirmado",
+   "porcentaje_general": 0.15,
+   "porcentaje_dos_hijos": 0.18,
+   "hijos_minimos": 2,
+   "porcentaje_familia_numerosa": 0.3,
+   "base_maxima_individual": 7000,
+   "base_maxima_conjunta": 15000,
+   "limite_bases_total_individual": 120000,
+   "limite_bases_total_conjunta": 240000
+  },
   "deduccion_emancipacion": {
-   "norma": "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024)",
-   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 '23 a 35 años inclusive ... 50 por 100 de la renta ... límite máximo de 280 euros mensuales'; A.3 'rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar'",
+   "norma": "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024); edad máxima de 2025 en la DA 67.ª.c)",
+   "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 «50 por 100 de la renta ... límite máximo de 280 euros mensuales»; A.3 «rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar»; BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025, DA 67.ª.c) (hasta 34 años en 2025); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 291 (alquiler de hasta 700 € al mes, rentas mínimas de 3.000 €, 280 € por vivienda repartidos entre los titulares, abono anticipado)",
    "estado": "provisional",
    "edad_min": 23,
-   "edad_max": 35,
+   "edad_max": 34,
    "porcentaje": 0.5,
-   "limite_mensual": 280,
+   "limite_mensual_vivienda": 280,
+   "alquiler_maximo_mensual": 700,
+   "rentas_min": 3000,
    "rentas_max_individual": 22000,
    "rentas_max_unidad_familiar": 33000
   },
   "deduccion_pension_jubilacion": {
    "norma": "Art. 68.B DFL 4/2008, redacción de la Ley Foral 20/2024, art. primero.Trece (efectos 2025)",
-   "fuente": "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre)",
+   "fuente": "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 10 y págs. 287 a 289 (cuantías mínimas de 2025 del RDL 1/2025)",
    "estado": "provisional",
    "umbral": 14490,
    "rentas_max_individual": 21619.59,
-   "rentas_max_unidad_familiar": 28980
+   "rentas_max_unidad_familiar": 28980,
+   "minimas": {
+    "jubilacion_65": 12241.6,
+    "jubilacion_65_conyuge_no_cargo": 11620,
+    "jubilacion_menor_65": 11452,
+    "jubilacion_menor_65_conyuge_no_cargo": 10824.8
+   }
   },
   "reduccion_prevision_social": {
    "norma": "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada",
@@ -862,15 +894,68 @@
    "ultimo_anio_anterior": 2020
   },
   "dt_abatimiento_pre1994": {
-   "norma": "DT TR IRPF Navarra (equivalente a la DT 9ª LIRPF)",
-   "estado": "provisional",
-   "limite_valor_transmision_acumulado": 400000,
-   "fecha_corte_adquisicion": "1994-12-31",
+   "norma": "DT 7.ª DFL 4/2008 (TR IRPF Navarra)",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), DT 7.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 170 a 174 (ejemplo de la pág. 172: inmueble comprado el 30-5-1992 por 40.000 € y vendido el 30-9-2025 por 300.000 €, ganancia sujeta de 222.069,79 €)",
+   "estado": "confirmado",
+   "limite_valor_transmision_acumulado": null,
+   "fecha_corte_adquisicion": "1994-12-30",
+   "fecha_corte_generacion": "2006-12-31",
+   "dias_inclusivos": true,
+   "redondeo_proporcion": 4,
+   "anios_no_sujecion": {
+    "inmuebles": 10,
+    "acciones_cotizadas": 5,
+    "resto": 8
+   },
    "coeficientes_por_anio_exceso": {
     "inmuebles": 0.1111,
     "acciones_cotizadas": 0.25,
     "resto": 0.1428
    }
+  },
+  "actividades": {
+   "norma": "Arts. 34 a 36 DFL 4/2008 (TR IRPF Navarra), redacción vigente en 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 34 a 36 en su versión de 2025 (art. 36.A.3, 36.B y 36.D); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Rendimientos de actividades empresariales y profesionales», pág. 135 y siguientes",
+   "estado": "confirmado",
+   "directa_simplificada": {
+    "reduccion": 0.05
+   },
+   "directa_especial": {
+    "general": 0.1,
+    "agraria": 0.35,
+    "transporte_mercancias": 0.45
+   }
+  },
+  "capital_inmobiliario": {
+   "norma": "Art. 25 DFL 4/2008 (TR IRPF Navarra), apartados 1 y 2, redacción vigente en 2025 (con el cambio de la LF 17/2025 en el 25.2, efectos 1-1-2025)",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 25 en sus versiones de 2025 y 2026 (BOE-A-2026-3910); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 95 a 99",
+   "estado": "confirmado",
+   "gastos_hasta_ingresos_por_inmueble": true,
+   "reduccion": {
+    "general": 0,
+    "zona_tensionada": 0.5,
+    "bolsa_publica": 0.7,
+    "bolsa_publica_zona_tensionada": 0.9
+   }
+  },
+  "imputacion_rentas_inmobiliarias": {
+   "norma": "Art. 53.a) DFL 4/2008 (TR IRPF Navarra); arts. 51, 52.4 y 52 bis",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), capítulo VII («Imputaciones de renta»)",
+   "estado": "confirmado",
+   "aplica": false
+  },
+  "tributacion_conjunta": {
+   "norma": "Arts. 73 y 75 DFL 4/2008 (TR IRPF Navarra): art. 73 en la redacción de la LF 23/2015 (apartados 2 y 4, efectos 1-1-2016) y de la LF 36/2022 (apartado 5); art. 75 en la redacción de la LF 30/2018 y de la LF 22/2023 (regla 4.ª, efectos 1-1-2024)",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): art. 73 en la versión en vigor desde el 31-12-2022 y art. 75 en la versión en vigor desde el 30-12-2023, sin cambios posteriores; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Tributación conjunta», págs. 40 a 44 («Cuota íntegra: se calculará para cada uno de los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de las cuotas individuales»)",
+   "estado": "confirmado",
+   "mayoria_edad": 18
+  },
+  "anualidades_alimentos_hijos": {
+   "norma": "Art. 59.3 DFL 4/2008 (TR IRPF Navarra), redacción vigente en 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 59.3 en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 219",
+   "estado": "confirmado",
+   "limite_por_hijo": 6000,
+   "limite_hijo_discapacidad": 8000
   }
  },
  "territorios": {

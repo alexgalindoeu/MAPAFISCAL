@@ -1594,6 +1594,236 @@ actualizado a 02-02-2026), 2026-09-26:
 - Tabla del mínimo personal del manual: 1.084 / 1.348 (65) / 1.669 (75) / 1.850 y 3.841
   (discapacidad) / 2.114, 2.435, 4.105, 4.426 (combinaciones): coincide con el motor.
 
+## Navarra 2025: familia numerosa, tributación conjunta, donativos y vivienda (2026-11-27)
+
+Fuentes oficiales: texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013, con la
+versión de cada artículo vigente en 2025), el texto consolidado del DFL 2/2023 de mecenazgo
+(BOE-A-2023-16401) y el *Manual teórico de la campaña de 2025* de la Hacienda Foral de Navarra
+(actualizado a 02-02-2026).
+
+### Familia numerosa
+
+Test `tests/testthat/test-navarra-deducciones.R`; caso `nc_familia_numerosa` del validador.
+
+- El art. 62 del TR en vigor en 2025 no tiene deducción por familia numerosa: sus apartados
+  son alquiler (2), actividades (3), donaciones (4), trabajo (5), cuotas sindicales (6),
+  partidos políticos (8), mínimos (9) y las de los apartados 10 a 14. El sumario de deducciones
+  de la cuota del manual (págs. 223 y 224) tampoco la recoge. La del art. 81 bis de la Ley
+  35/2006 es del régimen común y no se aplica a los residentes en Navarra.
+- Lo único que cambia con el título de familia numerosa es el porcentaje de la deducción
+  transitoria por vivienda (30 %, más abajo).
+- Comprobación: una pareja con un sueldo de 40.000 € y tres hijos de 10, 6 y 2 años paga lo
+  mismo con y sin familia numerosa, en individual y en conjunta. El bloque
+  `deduccion_familia_numerosa` pasa de `pendiente` a `no_aplica`.
+
+### Tributación conjunta
+
+Test `tests/testthat/test-navarra-conjunta.R`; casos `nc_conjunta_*` y
+`nc_alquiler_conjunta_manual` del validador. Arts. 73 y 75 del TR (texto consolidado del BOE:
+art. 73 vigente desde el 31-12-2022 y art. 75 desde el 30-12-2023, sin cambios en 2025) y manual
+de la Hacienda Foral, págs. 40 a 44. Hasta ahora el motor sumaba las rentas de la unidad y les
+aplicaba la tarifa, como en el régimen común; en Navarra no es así:
+
+- Cada sujeto pasivo (los cónyuges o la pareja estable y los hijos de la unidad) calcula su base
+  liquidable. Las generales negativas de unos se compensan con las positivas de los otros, por
+  orden de cuantía, de mayor a menor (art. 73.2).
+- La tarifa y el tipo del ahorro se aplican **por separado a cada uno** y la cuota íntegra de la
+  unidad es la suma de las cuotas individuales (art. 73.3; manual: «Se calculará para cada uno de
+  los miembros la cuota íntegra, siendo la cuota íntegra de la declaración conjunta la suma de
+  las cuotas individuales»).
+- Sobre esa suma se restan las deducciones que corresponderían a cada sujeto pasivo en
+  individual; el mínimo personal de cada hijo no puede exceder de su cuota íntegra individual
+  (art. 73.4: sin rentas, cero).
+- Límites propios: alquiler, 60.000 € de rentas de la unidad (art. 75.1.ª) y el 10 % medido
+  sobre las rentas de todos (manual, pág. 42); monoparental, +668 € (art. 75.4.ª, ya estaba).
+- No hay reducción por tributación conjunta en la base.
+
+Comprobación (escala del art. 59.1 sobre 28.095 €: 579,54 + 1.225,84 + 2.786,25 + 6.920 × 28 % =
+6.529,23 €):
+
+- **Dos sueldos de 30.000 €** (1.905 € de cotizaciones cada uno): cuota íntegra 2 × 6.529,23 =
+  **13.058,46 €** (antes, la escala sobre 56.190 €: 16.386,83 €). Cuota líquida 13.058,46 −
+  2 × 1.234 − 2 × 700 = **9.190,46 €**, la misma que en individual (2 × 4.595,23).
+- **Un sueldo de 30.000 € y el cónyuge sin rentas**: 6.529,23 − 1.234 − 1.234 − 700 =
+  **3.361,23 €** (el mínimo personal del cónyuge se resta de la cuota de la unidad).
+- **Hijo de 16 años con 5.000 € de trabajo**: su cuota es 579,54 + 542 × 22 % = 698,78 €, y la
+  de la unidad 6.529,23 + 698,78 = 7.228,01 €. Mínimos personales 1.234 + 1.234 + mín(1.234;
+  698,78); deducción por trabajo 700 + 698,78 (la del hijo, con el tope de la escala sobre sus
+  rendimientos); mínimo familiar 483 × (1,1976 + 1,40) / 2 = 627,32 € (incremento del 19,76 % =
+  40 − 50 × 8.095 / 20.000 para el padre y del 40 % para la madre). Cuota líquida
+  7.228,01 − 2.468 − 698,78 − 1.398,78 − 627,32 = **2.035,13 €**.
+- **Base negativa del cónyuge** (actividad con −5.000 €): 28.095 − 5.000 = 23.095 €; cuota
+  579,54 + 1.225,84 + 2.786,25 + 1.920 × 28 % = 5.129,23 €; líquida 5.129,23 − 2.468 − 700 =
+  **1.961,23 €**.
+- **Ejemplo del manual** (pág. 42): Antonio, con una pensión de invalidez absoluta exenta, y Laura,
+  con 41.000 € de rendimientos netos del trabajo, pagan 500 € al mes de alquiler a medias. En
+  conjunta cumplen el límite (41.000 ≤ 60.000) y el 10 % (6.000 > 4.100): **15 % de 6.000 =
+  900 €**. En individual Laura supera los 30.000 € y no deduce.
+- El bloque `minimo_familiar_deduccion` pasa a `confirmado`: el art. 73.4 confirma que en
+  conjunta cada progenitor aplica su parte con su propio incremento.
+- No modelado: la compensación entre miembros de los saldos negativos de incrementos de
+  patrimonio y de capital mobiliario (arts. 53.b y 54.2, con el límite del 25 %) y las bases
+  negativas de años anteriores (art. 74).
+
+### Donativos
+
+Test `tests/testthat/test-navarra-deducciones.R`; casos `nc_donativos*` del validador. Art. 62.4
+del TR (remite al DFL 2/2023), arts. 15 a 17 del DFL 2/2023 (BOE-A-2023-16401, consolidado a
+31-12-2024: «el 25 por ciento de las donaciones»), art. 64.1 («no podrán exceder del 25 por 100
+de la base liquidable del sujeto pasivo») y art. 75.2.ª (en conjunta, la suma de las bases
+liquidables de todos los miembros). Manual, págs. 43 y 245 a 251.
+
+- Donaciones a fundaciones, asociaciones de utilidad pública, ONG de desarrollo y demás entidades
+  del título I del DFL 2/2023 o de un régimen equivalente de otra administración (la Ley 49/2002):
+  **25 %**. El motor toma como base liquidable la general más la del ahorro.
+- Soltero con 30.000 € y 600 € donados: 25 % × 600 = **150 €**; cuota líquida 4.595,23 − 150 =
+  4.445,23 €.
+- 18.000 € de intereses y 10.000 € donados: base máxima 25 % × 18.000 = 4.500; deducción
+  25 % × 4.500 = **1.125 €**.
+- Conjunta, 30.000 € (1.905 € de cotizaciones) y 4.000 €, con 5.000 € donados por el segundo:
+  bases 28.095 + 4.000 = 32.095; base máxima 8.023,75 ≥ 5.000; deducción **1.250 €**. Cuota
+  íntegra 6.529,23 + 520 = 7.049,23; líquida 7.049,23 − 2.468 − (700 + 520) − 1.250 =
+  2.111,23 €. En individual, el segundo no tiene cuota de la que deducir.
+- No modelado: el mecenazgo social, medioambiental, deportivo y cultural (80 % de los primeros
+  250 € y 40 % del resto, con entidades y proyectos declarados por el Gobierno de Navarra) y las
+  demás deducciones que comparten el límite del 25 % (cuotas sindicales, partidos políticos,
+  renovables y vehículos eléctricos).
+
+### Vivienda habitual adquirida antes de 2013 (régimen transitorio)
+
+Test `tests/testthat/test-navarra-vivienda.R`; casos `nc_vivienda*` del validador. La deducción
+por inversión en vivienda habitual se suprimió en 2018, pero la DT 15.ª del TR (redacción de la
+LF 23/2015) la mantiene para las viviendas adquiridas o rehabilitadas antes del 1-1-2013 (y las
+obras o pagos iniciados antes), con las condiciones vigentes a 31-12-2012 y sin límite de rentas.
+Texto consolidado del BOE: DT 15.ª y art. 62.1 en su versión a 31-12-2012. Manual, págs. 43 y
+235 a 245. El motor usa el mismo dato que en régimen común (`vivienda_transitoria_pagos`:
+amortización, intereses y gastos del préstamo pagados en el año).
+
+- **15 %** de lo pagado (art. 62.1.a); **18 %** si la unidad familiar tiene dos o más hijos (los
+  menores de edad); **30 %** para la vivienda habitual de una familia numerosa a 31 de diciembre
+  (art. 62.1.g) o de una familia monoparental acreditada de la LF 5/2019 (manual). El porcentaje
+  es el mismo en individual que en conjunta.
+- Base máxima: **7.000 €** al año en individual y **15.000 €** en conjunta (DT 15.ª.2).
+- Soltero con 30.000 € y 9.000 € pagados: 15 % × 7.000 = **1.050 €**; cuota líquida
+  4.595,23 − 1.050 = 3.545,23 €. Con 4.000 € pagados: 600 €.
+- Pareja con dos hijos de 8 y 4 años: 18 % × 7.000 = **1.260 €** en la individual del que paga y
+  18 % × 9.000 = 1.620 € en conjunta. Si el segundo hijo tiene 20 años, 15 %.
+- Monoparental con título (un hijo): 30 % × 7.000 = 2.100 €.
+- **Ejemplo de don Alfredo** (manual, pág. 43): viudo con dos hijos menores, préstamo de 2010
+  con 12.500 € de amortización y 7.500 € de intereses en 2025. «En declaración separada de don
+  Alfredo 30% de 7.000€ = 2.100€ [...] En declaración conjunta 30% (por familia numerosa) de
+  15.000€ = 4.500€». El motor (con 60.000 € de sueldo para que haya cuota) da 2.100 € y
+  **4.500 €**.
+- Con poca cuota la deducción se queda en lo que queda de cuota (no es reembolsable).
+- No modelado: el límite de 120.000 € (240.000 € en conjunta) de bases de toda la vida, la
+  minoración por viviendas anteriores o por reinversión, la comprobación patrimonial (art. 65),
+  los porcentajes incrementados de las rehabilitaciones de 2009 a 2011 (DA 28.ª) y los regímenes
+  de las DT 17.ª y 24.ª (compras de 2013 a 2017, con límite de «suma de bases» de 24.000 a
+  30.000 €, o de 48.000 a 60.000 € en conjunta).
+
+## Navarra 2025: errores de la ficha del motor, tanda 1 (2026-12-02)
+
+Corrección de los errores E1 a E17 de la ficha de Navarra (`mapafiscal-coordinacion/motor/navarra.md`,
+§0). Fuentes: BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013) en sus versiones de 2025 y
+2026, y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026),
+con sus ejemplos como contraste. Tests: `tests/testthat/test-navarra-*.R`; casos `nc_*` de
+`tools/validar_js.R`.
+
+### Rentas: imputación, actividades, alquileres y DT 7.ª (E1 a E7)
+
+- **E1, imputación de rentas inmobiliarias.** No existe en Navarra (art. 53.a: las únicas
+  imputaciones son las de los arts. 51, 52.4 y 52 bis). Caso `nc_imputacion`: 100.000 € de valor
+  catastral sin revisar y 60.000 € revisado: **0 €** en la base (en régimen común serían
+  2.000 + 660 = 2.660 €).
+- **E2 a E4, actividades.** Sin reducción por inicio de actividad. Directa simplificada: el 5 %
+  del rendimiento neto positivo sin tope (art. 36.A.3): 30.000 → **28.500**; 60.000 → **57.000**
+  (en común, 58.000 por el tope de 2.000 €; caso `nc_act_simplificada`, con inicio de actividad que
+  no reduce nada). Directa especial (art. 36.B), que sustituye a la objetiva desde 2021: 10 %, 35 %
+  agrícola y 45 % transporte de mercancías: 20.000 → **18.000 / 13.000 / 11.000**. Los porcentajes
+  no se aplican a las subvenciones (art. 36.D): caso `nc_act_especial_agraria`, 20.000 con 2.000 de
+  subvención → 20.000 − 35 % × 18.000 = **13.700**. Si llega una actividad en módulos se calcula en
+  directa normal, con aviso.
+- **E5 y E6, alquiler de inmuebles (art. 25).** Los gastos de cada inmueble no pueden superar sus
+  ingresos (3.000 de ingresos y 4.000 de gastos → **0**, no −1.000). El neto positivo de una vivienda
+  se reduce un 50 % (zona tensionada), 70 % (Nasuvinsa) o 90 % (las dos cosas), con el contrato
+  inscrito en el Registro.
+  **Ejemplo de Olite** (manual, pág. 99): vivienda 7.200 − 5.841 = **1.359 €** y local
+  9.600 − 648 = **8.952 €**, sin reducción (caso `nc_inmuebles_olite_manual`: 10.311 €).
+  Caso `nc_inmuebles_reduccion`: 1.359 × 50 % = 679,50; (9.000 − 2.000) × 10 % = 700; local con
+  3.000 de ingresos y 4.000 de gastos = 0; total **1.379,50 €**.
+- **E7, DT 7.ª.** Corte de la generación a 31-12-2006, sin límite de 400.000 €; parte generada =
+  días de la adquisición al 31-12-2006 (los dos incluidos) / días de la adquisición a la venta,
+  redondeada a cuatro decimales; con más de 10 años (inmuebles), 5 (acciones cotizadas) u 8 (resto)
+  a 31-12-1996, esa parte no tributa.
+  **Ejemplo del manual** (pág. 172): comprado el 30-5-1992 por 40.000 y vendido el 30-9-2025 por
+  300.000. Ganancia 260.000; días 5.329 / 12.176 = 0,4377; generada hasta 2006: 113.802; años a
+  1996: 5, exceso 3, reducción 33,33 % = 37.930,21; **ganancia sujeta 222.069,79 €**.
+  Inmueble comprado el 10-6-1985 (12 años a 1996): la parte hasta 2006 (7.875 / 14.630 = 0,5383)
+  no tributa: 100.000 − 53.830 = 46.170 € (caso `nc_dt7_antiguo`; el del manual es `nc_dt7_manual`).
+
+### Emancipación, alquiler y pensiones de jubilación (E8 a E12)
+
+- **E8, edad de la emancipación.** De 23 a **34** años en 2025 (DA 67.ª.c; manual, pág. 291) y
+  hasta 35 desde 2026 (DA 67.ª.d). 34 años, 600 €/mes: 12 × min(300; 280) = **3.360 €**
+  (caso `nc_emancipacion_abono`); con 35 años en 2025, 0.
+- **E9, requisitos de la emancipación (art. 68 quinquies.A).** Solo si se ha pedido el abono
+  anticipado (casilla `cobra_emancipa`; sin ella, va por el art. 62.2: 26 años, 7.200 € de
+  alquiler, 20 % = 1.440 €); alquiler de hasta 700 €/mes (con 750 €/mes, 0); rentas de al menos
+  3.000 €; 280 € al mes **por vivienda**, repartidos entre los titulares del contrato; rentas de toda
+  la unidad familiar hasta 33.000 €. Caso `nc_emancipacion_pareja`: dos titulares, 650 €/mes en
+  total, rentas 15.000 + 15.000 = 30.000 ≤ 33.000: 12 × 280 / 2 = **1.680 €** para quien la cobra; el
+  otro aplica el art. 62.2 (3.900 × 20 % = 780 €). Con 20.000 € el segundo, 35.000 > 33.000: 0.
+- **E12, alquiler en conjunta (art. 62.2 y 75.1.ª).** El porcentaje y el tope son de cada sujeto
+  pasivo; el límite de 60.000 € y el 10 % se miden con las rentas de la unidad.
+  **Ejemplos del manual** (págs. 233 y 234):
+  1. 29.000 y 36.000, 45 años, 7.000 de alquiler a medias: conjunta 0 (65.000 > 60.000);
+     individual 15 % de 3.500 = **525** y 0 (36.000 > 30.000).
+  2. 28 y 31 años, 22.000 y 36.000, 18.000 a medias (caso `nc_alquiler_manual_233_2`): conjunta
+     min(20 % × 9.000; 1.600) + 15 % × 9.000 = 1.600 + 1.350 = **2.950**; individual **1.600** y 0.
+  3. 22.000 y 29.500, ella paga los 11.000: **1.500** en las dos modalidades.
+  4. Madre de 29 años con un hijo de 6, 45.000 €, 8.400 de alquiler (caso
+     `nc_alquiler_manual_234_4`): conjunta 45.000 ≤ 60.000, 20 % de 8.400 = 1.680 → **1.600**;
+     individual 0 (45.000 > 30.000).
+- **E10 y E11, pensión de jubilación (art. 68.B).** Sin complemento a mínimos (B.2), la pensión
+  tiene que superar la mínima (2025, RDL 1/2025 y manual, págs. 287 y 289: 12.241,60 € con 65 años
+  sin cónyuge; 11.620 € con cónyuge no a cargo; 11.452 € y 10.824,80 € por debajo de 65). El límite
+  de la unidad familiar (28.980 €) se mide con las rentas de todos sus miembros, también en
+  individual.
+  - 13.000 € a los 70, sin unidad familiar, con 8.000 € de intereses: 1.490 − (22.490 − 21.619,59) =
+    **619,59 €** (caso `nc_pension`).
+  - 11.000 € a los 70 sin complemento (por debajo de 12.241,60): **0** (caso `nc_pension_minima`).
+    Con complemento a mínimos (B.1) y 15.000 € de intereses: 14.490 − 11.000 = **3.490 €**, sin
+    límite de rentas en 2025 (caso `nc_pension_complemento`).
+  - 13.000 € y el cónyuge 16.000 €: 29.000 + 1.490 − 28.980 = 1.510 > 1.490 → **0** (el motor daba
+    1.490). Con 14.600 € el cónyuge: exceso 110 → **1.380 €** (caso `nc_pension_unidad_familiar`).
+
+### Unidad familiar, monoparental, custodia compartida, alimentos y adopción (E13 a E17)
+
+- **E13, sujetos pasivos en conjunta (art. 71).** Solo los cónyuges y los hijos menores de edad o
+  con curatela representativa. Caso `nc_conjunta_hijo_mayor`: 30.000 € del padre y un hijo de 22
+  años con 12.000 €: base de la conjunta **30.000 €** (antes, 42.000 €); con curatela, 42.000 €.
+- **E14, unidad monoparental (arts. 62.2, 71.1.c y 75.4.ª).** Exige hijos de la unidad (menores)
+  que convivan con el sujeto pasivo, sin custodia compartida. Madre de 45 años, 28.000 €, 6.000 € de
+  alquiler, conjunta: con un hijo de 10, 20 % = **1.200 €** y +668 € de mínimo personal; con un hijo
+  de 20 (caso `nc_monoparental_hijo_mayor`) o con custodia compartida (caso
+  `nc_monoparental_compartida`), 15 % = **900 €** y mínimo personal 1.084 + 150 = 1.234 €.
+- **E15, custodia compartida.** El mínimo por descendiente se prorratea con el otro progenitor
+  (art. 62.9; manual, pág. 228): un hijo de 10 años con 40.000 € de sueldo: 483 → **241,50 €**
+  (caso `nc_custodia_compartida`).
+- **E16, anualidades por alimentos (art. 59.3).** Si son menores que la base liquidable general,
+  la escala se aplica por separado a las anualidades (hasta 6.000 € por hijo, 8.000 € con
+  discapacidad) y al resto. **Ejemplo del manual** (pág. 219): base liquidable 36.000 €, 7.500 € a
+  dos hijos: escala(28.500) + escala(7.500) = 6.642,63 + 1.248,78 = **7.891,41 €** (caso
+  `nc_alimentos_manual_219`; sin la regla, escala(36.000) = 8.771,28 €). Base 30.000 € y 8.000 € a un
+  hijo, cuentan 6.000: 5.382,63 + 918,78 = **6.301,41 €** (antes, 7.062,63). Caso
+  `nc_alimentos_limite`: 30.000 € de rendimiento y 9.000 € a dos hijos, uno con discapacidad (tope
+  14.000): 4.547,88 + 1.578,78 = 6.126,66 €. Sin el número de hijos, el motor toma uno.
+- **E17, adopción (art. 62.9.b).** El incremento de 644 € (1.170 € si es internacional) se aplica
+  el año de la inscripción y los dos siguientes, sea cual sea la edad del hijo: internacional,
+  hijo único, inscrito en 2025: 483 + 1.170 = **1.653 €**; nacional inscrito en 2023: 483 + 644 =
+  **1.127 €**; inscrito en 2022: 483 € (con 60.000 € de sueldo, sin incremento por rentas). Caso
+  `nc_adopcion`, con dos hijos adoptados.
+
 ## Varios ejercicios (2026-09-27)
 
 Test `tests/testthat/test-ejercicios.R`; casos `ej2026_*` del validador.

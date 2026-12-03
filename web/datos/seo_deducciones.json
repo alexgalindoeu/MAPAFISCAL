@@ -2063,9 +2063,22 @@
      "incremento_discapacidad_33_64": 0.5,
      "incremento_discapacidad_65_mas": 1
     },
+    "deduccion_vivienda_transitoria": {
+     "norma": "DT 15.ª DFL 4/2008 (TR IRPF Navarra), redacción de la LF 23/2015 (efectos 1-1-2016), y art. 62.1.a) y g) en su redacción vigente a 31-12-2012",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): DT 15.ª («La base máxima de la deducción será de 7.000 euros anuales en tributación individual y de 15.000 euros anuales en el supuesto de tributación conjunta») y art. 62.1.a) y g) en la versión consolidada a 31-12-2012 (15 %; 18 % con dos o más hijos en la unidad familiar; 30 % para familias numerosas); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vivienda habitual», págs. 235 a 245 (familias monoparentales de la LF 5/2019 como las numerosas), y ejemplo de don Alfredo, pág. 43 (2.100 € en individual y 4.500 € en conjunta)",
+     "estado": "confirmado",
+     "porcentaje_general": 0.15,
+     "porcentaje_dos_hijos": 0.18,
+     "hijos_minimos": 2,
+     "porcentaje_familia_numerosa": 0.3,
+     "base_maxima_individual": 7000,
+     "base_maxima_conjunta": 15000,
+     "limite_bases_total_individual": 120000,
+     "limite_bases_total_conjunta": 240000
+    },
     "deduccion_alquiler_vivienda": {
      "norma": "Art. 62.2 DFL 4/2008 (TR IRPF Navarra), redacción de la Ley Foral 22/2023, art. primero.Nueve (efectos 2024)",
-     "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2)",
+     "fuente": "BOE-A-2024-1694 (Ley Foral 22/2023, de 26 de diciembre); BOE-A-2025-719 (LF 20/2024: sin cambios en el art. 62.2); conjunta: art. 75.1.ª del texto consolidado del DFL 4/2008 en el BOE (BON-n-2008-90013) y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025, pág. 42 (el 10 % se mide sobre las rentas de la unidad familiar; ejemplo de Antonio y Laura, 900 €)",
      "estado": "confirmado",
      "general": {
       "porcentaje": 0.15,
@@ -2077,7 +2090,15 @@
       "edad_max": 30
      },
      "rentas_max": 30000,
+     "rentas_max_conjunta": 60000,
      "umbral_esfuerzo": 0.1
+    },
+    "deduccion_donativos": {
+     "norma": "Art. 62.4 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 22/2023; arts. 15 a 17 DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo); arts. 64.1 y 75.2.ª TR IRPF Navarra",
+     "fuente": "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024: art. 16.1 «el 25 por ciento de las donaciones», art. 17, límite del art. 64.1 del TR); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), arts. 62.4, 64.1 («no podrán exceder del 25 por 100 de la base liquidable del sujeto pasivo») y 75.2.ª en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducciones por donaciones», págs. 245 a 251, y pág. 43 (conjunta)",
+     "estado": "confirmado",
+     "porcentaje": 0.25,
+     "limite_base_liquidable_pct": 0.25
     }
    }
   }

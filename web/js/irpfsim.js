@@ -130,6 +130,15 @@
       // ingresos íntegros de cada inmueble (art. 23.1.a.1.º LIRPF)
       const gfin = regimen === "comun" ? Math.min(num(im.gastosFinancieros), Math.max(0, ingresos)) : num(im.gastosFinancieros);
       let neto = ingresos - (num(im.gastosDeducibles) + gfin);
+      // Navarra (art. 25): gastos hasta los ingresos de cada inmueble y reducción del 50 / 70 / 90 %
+      // del neto positivo de una vivienda (R/03_rentas.R)
+      const ciNv = regimen === "foral_navarra" && P.navarra.capital_inmobiliario;
+      if (ciNv) {
+        if (ciNv.gastos_hasta_ingresos_por_inmueble) neto = Math.max(0, neto);
+        if (im.arrendamientoVivienda && neto > 0) neto = neto * (1 - num(ciNv.reduccion[im.tipoArrendamiento || "general"]));
+        total += neto;
+        continue;
+      }
       if (im.arrendamientoVivienda && neto > 0) {
         // porcentajes de params, como rn_capital_inmobiliario() en R; un tipo desconocido
         // toma el general
@@ -163,9 +172,21 @@
     };
   }
 
-  function rnActividades(pe, P) {
+  // Navarra (arts. 34 a 36): sin reducción por inicio; 5 % sin tope en directa simplificada;
+  // 10 / 35 / 45 % en directa especial; nada sobre las subvenciones; sin estimación objetiva
+  function rnActividadesNavarra(ac, an) {
+    const metodo = ac.metodo || "directa_normal";
+    const rnp = metodo === "objetiva" && ac.rendimientoNetoPrevio == null ? num(ac.rendimientoNetoModulos) : num(ac.rendimientoNetoPrevio);
+    const de = an.directa_especial || {};
+    const pct = metodo === "directa_simplificada" ? num(an.directa_simplificada && an.directa_simplificada.reduccion)
+      : metodo === "directa_especial" ? num(de[ac.tipoEspecial || "general"] != null ? de[ac.tipoEspecial || "general"] : de.general) : 0;
+    return rnp - pct * Math.max(0, rnp - num(ac.subvenciones));
+  }
+
+  function rnActividades(pe, P, regimen) {
     const ac = pe.actividades;
     if (!ac) return 0;
+    if (regimen === "foral_navarra" && P.navarra.actividades) return rnActividadesNavarra(ac, P.navarra.actividades);
     if (ac.metodo === "objetiva") return num(ac.rendimientoNetoModulos);
     let rnp = num(ac.rendimientoNetoPrevio);
     if (ac.metodo === "directa_simplificada") {
@@ -177,10 +198,12 @@
   }
 
   // un inmueble { valorCatastral, revisado10Anios } o una lista de ellos (se suman)
-  function imputacionInmobiliaria(pe, P) {
+  // Navarra no tiene imputación de rentas inmobiliarias (art. 53.a TR)
+  function imputacionInmobiliaria(pe, P, regimen) {
     const ii = pe.imputacionInmobiliaria;
     if (!ii) return 0;
-    if (Array.isArray(ii)) return ii.reduce((s, x) => s + imputacionInmobiliaria({ imputacionInmobiliaria: x }, P), 0);
+    if (regimen === "foral_navarra" && P.navarra.imputacion_rentas_inmobiliarias && P.navarra.imputacion_rentas_inmobiliarias.aplica === false) return 0;
+    if (Array.isArray(ii)) return ii.reduce((s, x) => s + imputacionInmobiliaria({ imputacionInmobiliaria: x }, P, regimen), 0);
     const tipo = ii.revisado10Anios ? P.estatal.imputacion_renta_inmobiliaria.tipo_revisado_10_anios
                                     : P.estatal.imputacion_renta_inmobiliaria.tipo_general;
     return num(ii.valorCatastral) * tipo;
@@ -196,13 +219,23 @@
     if (dt && el.fechaAdquisicion && new Date(el.fechaAdquisicion) <= new Date(dt.fecha_corte_adquisicion || "1994-12-31")) {
       // sin fecha de transmisión, el 31-12 del ejercicio de los parámetros (= el del hogar)
       const dTot = (new Date(el.fechaTransmision || (P.ejercicio + "-12-31")) - new Date(el.fechaAdquisicion)) / 86400000;
-      const dPre = (new Date("2006-01-20") - new Date(el.fechaAdquisicion)) / 86400000;
-      const fracPre = dTot > 0 ? Math.min(1, Math.max(0, dPre / dTot)) : 1;
+      // corte de la generación: 20-1-2006; en Navarra, 31-12-2006 con los dos días extremos y la
+      // proporción a cuatro decimales (DT 7.ª)
+      const dPre = Math.round((new Date(dt.fecha_corte_generacion || "2006-01-20") - new Date(el.fechaAdquisicion)) / 86400000) + (dt.dias_inclusivos ? 1 : 0);
+      let fracPre = dTot > 0 ? Math.min(1, Math.max(0, dPre / dTot)) : 1;
+      if (dt.redondeo_proporcion != null) fracPre = Math.round(fracPre * Math.pow(10, dt.redondeo_proporcion)) / Math.pow(10, dt.redondeo_proporcion);
       const gananciaPre = ganancia * fracPre;
       const anios = Math.ceil((new Date("1996-12-31") - new Date(el.fechaAdquisicion)) / (365.25 * 86400000));
       const exceso = Math.max(0, anios - 2);
       const coef = { inmueble: dt.coeficientes_por_anio_exceso.inmuebles, accion_cotizada: dt.coeficientes_por_anio_exceso.acciones_cotizadas }[el.tipoElemento] || dt.coeficientes_por_anio_exceso.resto;
-      ganancia -= Math.min(1, exceso * coef) * gananciaPre;
+      let pctRed = Math.min(1, exceso * coef);
+      // Navarra: más de 10 / 5 / 8 años a 31-12-1996 -> la parte generada hasta el corte no tributa
+      const ns = dt.anios_no_sujecion;
+      if (ns) {
+        const tope = { inmueble: ns.inmuebles, accion_cotizada: ns.acciones_cotizadas }[el.tipoElemento];
+        if (anios > (tope != null ? tope : ns.resto)) pctRed = 1;
+      }
+      ganancia -= pctRed * gananciaPre;
     }
     return { ahorro: ganancia, general: 0 };
   }
@@ -232,8 +265,8 @@
       trabajoPrevio += tPrevio;
       const ci = rnCapitalInmobiliario(pe, P, regimen);
       const cm = rnCapitalMobiliario(pe, P, regimen);
-      const ac = rnActividades(pe, P);
-      const im = imputacionInmobiliaria(pe, P);
+      const ac = rnActividades(pe, P, regimen);
+      const im = imputacionInmobiliaria(pe, P, regimen);
       capInmob += ci; capMobA += cm.ahorro; capMobG += cm.general; actividades += ac; imput += im;
       for (const el of (pe.ganancias || [])) {
         const gg = gananciaElemento(el, P, regimen);
@@ -1073,22 +1106,89 @@
     }, 0);
   }
 
+  // Compensación entre sujetos pasivos de la unidad familiar (art. 73.2): las bases liquidables
+  // generales negativas se restan de las positivas, por orden de cuantía, de mayor a menor.
+  function compensarBasesNegativasNavarra(blg) {
+    let negativo = -blg.reduce((s, x) => s + Math.min(0, x), 0);
+    const out = blg.map(x => Math.max(0, x));
+    const orden = out.map((x, i) => i).sort((a, b) => out[b] - out[a] || a - b);
+    for (const i of orden) {
+      if (negativo <= 0) break;
+      const q = Math.min(out[i], negativo);
+      out[i] -= q; negativo -= q;
+    }
+    return out;
+  }
+
+  // Hijos de la unidad familiar de Navarra (art. 71): menores de edad y mayores con curatela
+  // representativa (patria potestad prorrogada o rehabilitada)
+  function hijosUnidadFamiliarNavarra(hogar, J) {
+    const tc = J.tributacion_conjunta || {};
+    const edad = tc.mayoria_edad != null ? tc.mayoria_edad : 18;
+    return hogar.miembros.filter(m => m.rol === "descendiente" && (num(m.edad, 99) < edad || !!m.curatelaRepresentativa));
+  }
+  // unidad monoparental (arts. 62.2, 71.1.c y 75.4.ª): sin pareja, con hijos de la unidad que
+  // conviven con el sujeto pasivo (sin custodia compartida)
+  function monoparentalNavarra(hogar, J) {
+    if (hogar.tipoUnidadFamiliar !== "monoparental" || hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge").length > 1) return false;
+    const hijos = hijosUnidadFamiliarNavarra(hogar, J);
+    return hijos.length > 0 && hijos.every(d => d.convivenciaMeses == null || num(d.convivenciaMeses) >= 6);
+  }
+  // incremento por menores (art. 62.9.b): 644 € con menos de 3 años; en la adopción, el año de la
+  // inscripción y los dos siguientes (1.170 € si es internacional)
+  function incrementoMenorNavarra(d, dd, ejercicio) {
+    if (d.anioAdopcion != null) {
+      const k = num(ejercicio) - num(d.anioAdopcion);
+      if (k < 0 || k >= (dd.adopcion_anios != null ? dd.adopcion_anios : 3)) return 0;
+      return d.adopcionInternacional ? num(dd.incremento_adopcion_internacional) : num(dd.incremento_menor_3_anios);
+    }
+    return num(d.edad, 99) < 3 ? num(dd.incremento_menor_3_anios) : 0;
+  }
+  // anualidades por alimentos a los hijos (art. 59.3): 6.000 € por hijo, 8.000 € con discapacidad
+  function anualidadAlimentosNavarra(p, cfg) {
+    const a = num(p.reducciones && p.reducciones.anualidadesAlimentosHijos);
+    if (a <= 0 || !cfg) return 0;
+    const n = p.hijosConAnualidad != null ? num(p.hijosConAnualidad) : 1;
+    const nd = Math.min(n, num(p.hijosConAnualidadDiscapacidad));
+    return Math.min(a, cfg.limite_por_hijo * (n - nd) + cfg.limite_hijo_discapacidad * nd);
+  }
+  // pensión mínima de jubilación (art. 68.B.2): con 65 años o más, o menos; sin cónyuge o con
+  // cónyuge no a cargo
+  function pensionMinimaNavarra(p, conConyuge, m) {
+    if (!m) return 0;
+    return num(p.edad, 0) >= 65 ? (conConyuge ? m.jubilacion_65_conyuge_no_cargo : m.jubilacion_65)
+      : (conConyuge ? m.jubilacion_menor_65_conyuge_no_cargo : m.jubilacion_menor_65);
+  }
+
   function liquidarNavarraScope(hogar, P, modo, declaranteId) {
     const J = P.navarra;
+    // en conjunta, los declarantes y después los hijos, en el mismo orden que el motor R
+    // en conjunta, los cónyuges y los hijos de la unidad familiar (art. 71), como el motor R
     const personas = modo === "conjunta"
-      ? hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge" || m.rol === "descendiente")
+      ? hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge").concat(hijosUnidadFamiliarNavarra(hogar, J))
       : hogar.miembros.filter(m => m.id === declaranteId);
     const r = agregarRentas(personas, P, "foral_navarra");
-    // previsión social (art. 55.1.7.º) y, después, pensiones compensatorias (R/07_forales.R)
-    let bigNv = r.baseImponibleGeneral;
-    const redPsNv = Math.min(reduccionPrevisionNavarra(r.previsionPorPersona, J.reduccion_prevision_social), Math.max(0, bigNv));
-    bigNv -= redPsNv;
-    const redPcNv = Math.min(r.pensionesCompensatorias, Math.max(0, bigNv));
-    const blg = Math.max(0, bigNv - redPcNv);
-    const bla = r.baseImponibleAhorro;
-    const cig = aplicarEscala(blg, J.escala_general_foral);
-    const cia = aplicarEscala(bla, J.escala_ahorro_foral);
-    const cuotaIntegra = cig + cia;
+    // Bases liquidables de cada sujeto pasivo (art. 73.1): previsión social (art. 55.1.7.º) y,
+    // después, pensiones compensatorias, cada uno sobre su base imponible general (R/07_forales.R)
+    const bases = personas.map(p => {
+      const rp = agregarRentas([p], P, "foral_navarra");
+      const big = rp.baseImponibleGeneral;
+      const ps = Math.min(reduccionPrevisionNavarra(rp.previsionPorPersona, J.reduccion_prevision_social), Math.max(0, big));
+      const pc = Math.min(rp.pensionesCompensatorias, Math.max(0, big - ps));
+      return { blg: big - ps - pc, bla: rp.baseImponibleAhorro, ps, pc, anualidad: anualidadAlimentosNavarra(p, J.anualidades_alimentos_hijos) };
+    });
+    const redPsNv = bases.reduce((s, b) => s + b.ps, 0);
+    const redPcNv = bases.reduce((s, b) => s + b.pc, 0);
+    const blgI = compensarBasesNegativasNavarra(bases.map(b => b.blg));
+    const blaI = bases.map(b => b.bla);
+    const blg = blgI.reduce((s, x) => s + x, 0);
+    const bla = blaI.reduce((s, x) => s + x, 0);
+    // tarifa y tipo del ahorro por separado a cada sujeto pasivo; la cuota íntegra de la unidad
+    // familiar es la suma de las cuotas individuales (art. 73.3)
+    // anualidades por alimentos a los hijos (art. 59.3): escala por separado si son menores que la base
+    const escalaGeneralNv = (b, a) => a > 0 && a < b ? aplicarEscala(a, J.escala_general_foral) + aplicarEscala(b - a, J.escala_general_foral) : aplicarEscala(b, J.escala_general_foral);
+    const cuotaInd = personas.map((p, i) => escalaGeneralNv(blgI[i], bases[i].anualidad) + aplicarEscala(blaI[i], J.escala_ahorro_foral));
+    const cuotaIntegra = cuotaInd.reduce((s, x) => s + x, 0);
     let dedTrabajo = 0;
     for (const pe of personas) {
       const rnt = rnTrabajoPrevio(pe, P, "foral_navarra");
@@ -1103,7 +1203,7 @@
     let dedMin = 0;
     // rentas de cada sujeto pasivo: su base imponible (el motor no modela rentas exentas)
     const rentasSp = p => { const rr = agregarRentas([p], P, "foral_navarra"); return rr.baseImponibleGeneral + rr.baseImponibleAhorro; };
-    for (const c of contribsNv) {
+    const minimoPersonalDe = c => {
       let m = num(mp.importe_general);
       // incremento por rentas: por tramos lineales desde 2026 (LF 17/2025); hasta 2025, fijo bajo el umbral
       const rs = rentasSp(c);
@@ -1114,10 +1214,18 @@
       m += edad >= 75 ? num(mp.incremento_75) : edad >= 65 ? num(mp.incremento_65) : 0;
       if (c.discapacidad === "33_64") m += num(mp.incremento_discapacidad_33_64);
       if (c.discapacidad === "65_mas") m += num(mp.incremento_discapacidad_65_mas);
+      return m;
+    };
+    for (const c of contribsNv) {
+      let m = minimoPersonalDe(c);
       // unidad monoparental en tributación conjunta (art. 75.4.ª)
-      if (modo === "conjunta" && hogar.tipoUnidadFamiliar === "monoparental") m += num(mp.incremento_monoparental_conjunta);
+      if (modo === "conjunta" && monoparentalNavarra(hogar, J)) m += num(mp.incremento_monoparental_conjunta);
       dedMin += m;
     }
+    // en conjunta, mínimo personal de cada hijo de la unidad, hasta su cuota íntegra individual (art. 73.4)
+    if (modo === "conjunta") personas.forEach((p, i) => {
+      if (p.rol === "descendiente") dedMin += Math.min(minimoPersonalDe(p), cuotaInd[i]);
+    });
 
     // mínimo familiar — art. 62.9.b (prorrateo entre progenitores en individual)
     const mf = J.minimo_familiar_deduccion;
@@ -1136,11 +1244,13 @@
       descNv.forEach((d, i) => {
         const key = i < 5 ? String(i + 1) : "6+";
         let imp = num(mf.descendientes.importes[key] != null ? mf.descendientes.importes[key] : mf.descendientes.importes["6+"]);
-        if (num(d.edad, 99) < 3) imp += num(mf.descendientes.incremento_menor_3_anios);
+        imp += incrementoMenorNavarra(d, mf.descendientes, P.ejercicio);
         let disc = 0;
         if (d.discapacidad === "33_64") disc = num(mf.descendientes.incremento_discapacidad_33_64);
         if (d.discapacidad === "65_mas") disc = num(mf.descendientes.incremento_discapacidad_65_mas);
-        dedFam += imp * prorrNv * factorInc + disc * prorrNv;
+        // custodia compartida: se prorratea con el otro progenitor (art. 62.9)
+        const fc = d.convivenciaMeses != null && num(d.convivenciaMeses) < 6 ? (mf.prorrateo_custodia_compartida != null ? mf.prorrateo_custodia_compartida : 0.5) : 1;
+        dedFam += (imp * prorrNv * factorInc + disc * prorrNv) * fc;
       });
       hogar.miembros.filter(m => m.rol === "ascendiente" && num(m.rentasPropias) <= limR &&
         (num(m.edad, 0) >= 65 || (m.discapacidad && m.discapacidad !== "no"))).forEach(a => {
@@ -1154,53 +1264,102 @@
     const bit = r.baseImponibleGeneral + r.baseImponibleAhorro;
     const cuotaDisponible = Math.max(0, cuotaIntegra - dedMin - dedFam - dedTrabajo);
 
-    // alquiler (art. 62.2, cuota) y emancipación (art. 68 quinquies.A, cuota diferencial):
-    // incompatibles; se aplica la más favorable. Pagos propios del ámbito.
-    const alq = contribsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
-    const da = J.deduccion_alquiler_vivienda, de = J.deduccion_emancipacion;
-    let dedAlq = 0, dedEman = 0;
-    if (alq > 0 && da) {
-      const joven = contribsNv.some(p => num(p.edad, 99) < da.joven_o_monoparental.edad_max) || hogar.tipoUnidadFamiliar === "monoparental";
-      const cfg = joven ? da.joven_o_monoparental : da.general;
-      if (bit <= da.rentas_max && alq > da.umbral_esfuerzo * bit)
-        dedAlq = Math.min(alq * cfg.porcentaje, cfg.limite, cuotaDisponible);
-    }
-    if (alq > 0 && de) {
-      const edadOk = contribsNv.some(p => num(p.edad, 0) >= de.edad_min && num(p.edad, 0) <= de.edad_max);
-      const enUf = decsNv.length > 1 || hogar.miembros.some(m => m.rol === "descendiente");
-      const limR = enUf ? de.rentas_max_unidad_familiar : de.rentas_max_individual;
-      if (edadOk && bit <= limR) dedEman = Math.min(alq * de.porcentaje, 12 * de.limite_mensual);
-    }
-    if (dedEman > 0 && dedEman >= dedAlq) dedAlq = 0; else dedEman = 0;
+    // unidad familiar (art. 71): sus rentas miden los límites «de la unidad familiar» de los arts.
+    // 68 y 68 quinquies, también en individual (R/07_forales.R)
+    const hijosUf = hijosUnidadFamiliarNavarra(hogar, J);
+    const enUf = decsNv.length > 1 || hijosUf.length > 0;
+    const rentasUf = decsNv.concat(hijosUf).reduce((s, p) => s + rentasSp(p), 0);
 
-    // pensión de jubilación contributiva (art. 68.B, cuota diferencial): hasta 14.490 €
+    // emancipación (art. 68 quinquies.A, cuota diferencial): con el abono anticipado pedido, de 23 a
+    // 34 años (35 desde 2026), alquiler de hasta 700 €/mes, rentas de 3.000 a 22.000 € (33.000 € la
+    // unidad familiar): 50 % con 280 €/mes por vivienda, repartido entre los titulares
+    const de = J.deduccion_emancipacion;
+    let dedEman = 0;
+    const conEman = [];
+    const alqVivienda = decsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
+    if (de) for (const p of contribsNv) {
+      const pagos = num(p.alquilerViviendaPagos);
+      if (!p.cobraEmancipa || pagos <= 0) continue;
+      const e = num(p.edad, 0);
+      const mes = p.alquilerMensual != null ? num(p.alquilerMensual) : alqVivienda / 12;
+      const titulares = p.titularesAlquiler != null ? num(p.titularesAlquiler) : Math.max(1, decsNv.filter(q => num(q.alquilerViviendaPagos) > 0).length);
+      const rp = rentasSp(p);
+      const rentasOk = rp >= num(de.rentas_min) && (enUf ? rentasUf <= de.rentas_max_unidad_familiar : rp <= de.rentas_max_individual);
+      if (e < de.edad_min || e > de.edad_max || mes > (de.alquiler_maximo_mensual == null ? Infinity : de.alquiler_maximo_mensual) || !rentasOk) continue;
+      dedEman += 12 * Math.min(de.porcentaje * mes, de.limite_mensual_vivienda != null ? de.limite_mensual_vivienda : de.limite_mensual) / titulares;
+      conEman.push(p.id);
+    }
+
+    // alquiler (art. 62.2, cuota) por sujeto pasivo; en conjunta, 60.000 € y el 10 % sobre las
+    // rentas de la unidad familiar (art. 75.1.ª); quien cobra la emancipación no la aplica
+    const da = J.deduccion_alquiler_vivienda;
+    let dedAlq = 0;
+    const alq = contribsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
+    if (alq > 0 && da) {
+      const rentasMax = modo === "conjunta" && da.rentas_max_conjunta != null ? da.rentas_max_conjunta : da.rentas_max;
+      if (bit <= rentasMax && alq > da.umbral_esfuerzo * bit) for (const p of contribsNv) {
+        const pagos = num(p.alquilerViviendaPagos);
+        if (pagos <= 0 || conEman.includes(p.id)) continue;
+        const joven = num(p.edad, 99) < da.joven_o_monoparental.edad_max || monoparentalNavarra(hogar, J);
+        const cfg = joven ? da.joven_o_monoparental : da.general;
+        dedAlq += Math.min(pagos * cfg.porcentaje, cfg.limite);
+      }
+      dedAlq = Math.min(dedAlq, cuotaDisponible);
+    }
+
+    // pensiones de jubilación (art. 68.B, cuota diferencial): sin complemento a mínimos, la pensión
+    // tiene que superar la mínima; límite de la unidad familiar con las rentas de todos sus miembros
     const dp = J.deduccion_pension_jubilacion;
     let dedPen = 0;
     if (dp) for (const p of contribsNv) {
       const pen = num(p.trabajo && p.trabajo.dinerarias);
-      if (p.trabajo && p.trabajo.pensionJubilacion && pen > 0 && pen < dp.umbral) {
-        let d = dp.umbral - pen;
-        const lim = decsNv.length > 1 ? dp.rentas_max_unidad_familiar : dp.rentas_max_individual;
-        const exceso = (bit + d) - lim;
-        if (exceso > 0) d = Math.max(0, d - exceso);
-        dedPen += d;
-      }
+      if (!(p.trabajo && p.trabajo.pensionJubilacion) || pen <= 0 || pen >= dp.umbral) continue;
+      const comp = !!p.pensionComplementoMinimos;
+      if (!comp && pen <= pensionMinimaNavarra(p, decsNv.length > 1, dp.minimas)) continue;
+      const d = dp.umbral - pen;
+      const lim = enUf ? dp.rentas_max_unidad_familiar : (comp && !dp.limites_en_todos_los_casos ? Infinity : dp.rentas_max_individual);
+      const rentas = enUf ? rentasUf : rentasSp(p);
+      dedPen += Math.max(0, d - Math.max(0, rentas + d - lim));
     }
 
-    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq);
+    // donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 %; base hasta el 25 % de la base liquidable
+    // del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
+    // vivienda habitual adquirida antes de 2013 (DT 15.ª; art. 62.1.a y g a 31-12-2012): 15 %, 18 %
+    // con dos o más hijos menores, 30 % familia numerosa o monoparental acreditada; base hasta
+    // 7.000 € (15.000 € en conjunta)
+    const dv = J.deduccion_vivienda_transitoria;
+    let dedViv = 0;
+    const viv = personas.reduce((s, p) => s + num(p.viviendaTransitoriaPagos), 0);
+    if (viv > 0 && dv && dv.porcentaje_general != null) {
+      const hijosUf = hogar.miembros.filter(m => m.rol === "descendiente" && num(m.edad, 99) < 18).length;
+      const fnOMono = (hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") || (hogar.tituloMonoparental && hogar.tituloMonoparental !== "no");
+      const pct = fnOMono ? dv.porcentaje_familia_numerosa : hijosUf >= dv.hijos_minimos ? dv.porcentaje_dos_hijos : dv.porcentaje_general;
+      const baseMax = modo === "conjunta" ? dv.base_maxima_conjunta : dv.base_maxima_individual;
+      dedViv = Math.min(Math.min(viv, baseMax) * pct, Math.max(0, cuotaDisponible - dedAlq));
+    }
+
+    const dd = J.deduccion_donativos;
+    let dedDon = 0;
+    const donado = personas.reduce((s, p) => s + num(p.donativos), 0);
+    if (donado > 0 && dd && dd.porcentaje != null)
+      dedDon = Math.min(Math.min(donado, dd.limite_base_liquidable_pct * (blg + bla)) * dd.porcentaje, Math.max(0, cuotaDisponible - dedAlq - dedViv));
+
+    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedDon);
     const dedCd = dedEman + dedPen;
     const detCd = {};
     if (dedEman > 0) detCd.emancipacion = red2(dedEman);
     if (dedPen > 0) detCd.pensionJubilacion = red2(dedPen);
     const detAut = { minimoPersonal: red2(dedMin), minimoFamiliar: red2(dedFam), trabajo: red2(dedTrabajo) };
     if (dedAlq > 0) detAut.alquilerVivienda = red2(dedAlq);
+    if (dedViv > 0) detAut.viviendaTransitoria = red2(dedViv);
+    if (dedDon > 0) detAut.donativos = red2(dedDon);
     return {
       modo, regimen: "foral_navarra", componentesRenta: r,
       baseImponibleGeneral: r.baseImponibleGeneral, baseImponibleAhorro: r.baseImponibleAhorro,
       reduccionesBase: { previsionSocial: redPsNv, pensionesCompensatorias: redPcNv }, baseLiquidableGeneral: blg, baseLiquidableAhorro: bla,
       minimoPersonalFamiliar: { total: red2(dedMin + dedFam) },
       cuotaIntegraEstatal: 0, cuotaIntegraAutonomica: red2(cuotaIntegra), cuotaIntegraTotal: red2(cuotaIntegra),
-      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq), detalle: detAut },
+      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq + dedViv + dedDon), detalle: detAut },
       cuotaLiquidaEstatal: 0, cuotaLiquidaAutonomica: red2(cuotaLiquida), cuotaLiquidaTotal: red2(cuotaLiquida),
       deduccionRendimientosTrabajo: { total: 0, detalle: {} }, cuotaResultanteAutoliquidacion: red2(cuotaLiquida),   // DA 61.ª: solo régimen común
       retenciones: red2(r.retenciones), deduccionesCuotaDiferencial: { total: red2(dedCd), detalle: detCd },

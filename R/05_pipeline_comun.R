@@ -21,8 +21,8 @@ agregar_rentas <- function(personas, P, regimen) {
     trabajo_previo <- trabajo_previo + t$previo
     ci <- rn_capital_inmobiliario(pe, P, regimen)
     cm <- rn_capital_mobiliario(pe, P, regimen)
-    ac <- rn_actividades(pe, P)
-    im <- imputacion_inmobiliaria(pe, P)
+    ac <- rn_actividades(pe, P, regimen)
+    im <- imputacion_inmobiliaria(pe, P, regimen)
     cap_inmob <- cap_inmob + ci
     cap_mob_ahorro <- cap_mob_ahorro + cm$ahorro
     cap_mob_general <- cap_mob_general + cm$general
