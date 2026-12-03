@@ -2211,3 +2211,29 @@ desde la compra).
 | 2026 | 13.362 | 7.650 | 40.000 × 7.650 / 13.362 = 22.900,76 |
 
 En 2026 el resultado cambia: con la fecha fija salían 22.420,56 €.
+
+## Navarra, tanda 2 (2026-12-03)
+
+Deducciones de la cuota que faltaban en Navarra (2025; 2026 hereda). Fuente: BOE, texto
+consolidado del DFL 4/2008 (TR IRPF Navarra), y Hacienda Foral de Navarra, Manual teórico de
+la campaña de 2025. Tests en `tests/testthat/test-navarra-tanda2.R`; casos `nc_*` de la
+sección 15h y siguientes de `tools/validar_js.R`. En todos, sueldo sin cotizaciones: la base
+liquidable es el sueldo.
+
+### Grupo 1: cuidado de familiares, sindicatos, partidos y límite del 25 %
+
+- **Cuidado de familiares (art. 62.9.c; manual, págs. 231 y 232).** 75 % de las cuotas de
+  empleador por la persona empleada del hogar. Madre sola con un hijo de 5 años que paga
+  3.000 €: 0,75 × 3.000 = **2.250 €** (`nc_cuidado_monoparental`). En pareja con el hijo, la
+  mitad cada uno: **1.125 €** y **1.125 €**; en conjunta, **2.250 €**. Pareja sin hijos en la que
+  solo uno tiene 65 años o más (70 años): ese deduce el total, **2.250 €**, aunque pague el
+  otro, y el otro 0 (`nc_cuidado_pareja_mayor`). Con un hijo de 16 años y nadie mayor: 0.
+- **Cuotas sindicales (art. 62.6) y partidos (art. 62.8; manual, pág. 252).** 15 % con 600 € de
+  base. Sindicato 300 → **45 €**; 800 → 0,15 × 600 = **90 €**. Partidos 200 → **30 €**; 1.000 →
+  **90 €** (`nc_sindicato_partidos`: 90 + 30). Sin rendimientos del trabajo, sin deducción
+  sindical.
+- **Límite conjunto del 25 % (art. 64.1).** Base liquidable 20.000 €: cupo de bases 5.000 €.
+  Donación de 6.000 € y 600 € de sindicato: primero la del mayor porcentaje, la donación:
+  0,25 × 5.000 = **1.250 €**; el sindicato ya no cabe: 0 (`nc_limite25_donativos`). La norma no
+  fija el orden entre deducciones: el motor toma el más favorable. `nc_sindicato_pareja_conjunta`
+  comprueba la paridad R ↔ JS con dos sujetos pasivos y las dos modalidades.
