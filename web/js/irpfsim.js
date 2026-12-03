@@ -1338,13 +1338,45 @@
       dedViv = Math.min(Math.min(viv, baseMax) * pct, Math.max(0, cuotaDisponible - dedAlq));
     }
 
-    const dd = J.deduccion_donativos;
-    let dedDon = 0;
-    const donado = personas.reduce((s, p) => s + num(p.donativos), 0);
-    if (donado > 0 && dd && dd.porcentaje != null)
-      dedDon = Math.min(Math.min(donado, dd.limite_base_liquidable_pct * (blg + bla)) * dd.porcentaje, Math.max(0, cuotaDisponible - dedAlq - dedViv));
+    // cuidado de familiares (art. 62.9.c): 75 % de las cuotas de empleador de la persona empleada
+    // del hogar; en pareja, la mitad cada uno, o el total si solo uno cumple (R/07_forales.R)
+    const dc = J.deduccion_cuidado_familiares;
+    let dedCui = 0;
+    const pagadoCui = decsNv.reduce((s, p) => s + num(p.cuotasEmpleadaHogar), 0);
+    if (pagadoCui > 0 && dc && dc.porcentaje != null) {
+      const limRc = mf && mf.limite_rentas_familiar != null ? mf.limite_rentas_familiar : 8000;
+      const comunCui = hogar.miembros.some(m => m.rol === "descendiente" && num(m.edad, 99) < dc.edad_hijo_max) ||
+        hogar.miembros.some(m => m.rol === "ascendiente" && num(m.rentasPropias) <= limRc && (num(m.edad, 0) >= 65 || (m.discapacidad && m.discapacidad !== "no")));
+      const cumpleCui = p => comunCui || num(p.edad, 0) >= dc.edad_propia || p.discapacidad === dc.discapacidad_propia;
+      const nCui = decsNv.filter(cumpleCui).length;
+      if (nCui > 0) for (const p of contribsNv) if (cumpleCui(p)) dedCui += dc.porcentaje * pagadoCui / nCui;
+      dedCui = Math.min(dedCui, Math.max(0, cuotaDisponible - dedAlq - dedViv));
+    }
 
-    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedDon);
+    // bases con el límite conjunto del 25 % de la base liquidable (art. 64.1; 75.2.ª en conjunta):
+    // donaciones (62.4), cuotas sindicales (62.6) y partidos (62.8); primero las de mayor porcentaje
+    const b25 = [];
+    const add25 = (clave, base, pct) => { if (base > 0 && pct != null) b25.push({ clave, base, pct }); };
+    const dd = J.deduccion_donativos || {};
+    add25("donativos", personas.reduce((s, p) => s + num(p.donativos), 0), dd.porcentaje);
+    const ds = J.deduccion_cuotas_sindicales;
+    if (ds) add25("cuotasSindicales", personas.reduce((s, p) => s + (num(p.trabajo && p.trabajo.dinerarias) > 0 ? Math.min(num(p.cuotasSindicales), ds.base_maxima) : 0), 0), ds.porcentaje);
+    const dpp = J.deduccion_partidos;
+    if (dpp) add25("partidos", personas.reduce((s, p) => s + Math.min(num(p.cuotasPartidos), dpp.base_maxima), 0), dpp.porcentaje);
+    const ded25 = {};
+    if (b25.length) {
+      const lc = J.limite_conjunto_bases_25;
+      let cupo = (lc && lc.porcentaje_base_liquidable != null ? lc.porcentaje_base_liquidable : dd.limite_base_liquidable_pct) * (blg + bla);
+      let restoCuota = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedCui);
+      for (const x of b25.slice().sort((a, b) => b.pct - a.pct)) {
+        const b = Math.min(x.base, Math.max(0, cupo)); cupo -= b;
+        const d = Math.min(b * x.pct, restoCuota); restoCuota -= d;
+        ded25[x.clave] = (ded25[x.clave] || 0) + d;
+      }
+    }
+    const ded25Total = Object.values(ded25).reduce((s, v) => s + v, 0);
+
+    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedCui - ded25Total);
     const dedCd = dedEman + dedPen;
     const detCd = {};
     if (dedEman > 0) detCd.emancipacion = red2(dedEman);
@@ -1352,14 +1384,15 @@
     const detAut = { minimoPersonal: red2(dedMin), minimoFamiliar: red2(dedFam), trabajo: red2(dedTrabajo) };
     if (dedAlq > 0) detAut.alquilerVivienda = red2(dedAlq);
     if (dedViv > 0) detAut.viviendaTransitoria = red2(dedViv);
-    if (dedDon > 0) detAut.donativos = red2(dedDon);
+    if (dedCui > 0) detAut.cuidadoFamiliares = red2(dedCui);
+    for (const k of Object.keys(ded25)) if (ded25[k] > 0) detAut[k] = red2(ded25[k]);
     return {
       modo, regimen: "foral_navarra", componentesRenta: r,
       baseImponibleGeneral: r.baseImponibleGeneral, baseImponibleAhorro: r.baseImponibleAhorro,
       reduccionesBase: { previsionSocial: redPsNv, pensionesCompensatorias: redPcNv }, baseLiquidableGeneral: blg, baseLiquidableAhorro: bla,
       minimoPersonalFamiliar: { total: red2(dedMin + dedFam) },
       cuotaIntegraEstatal: 0, cuotaIntegraAutonomica: red2(cuotaIntegra), cuotaIntegraTotal: red2(cuotaIntegra),
-      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq + dedViv + dedDon), detalle: detAut },
+      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq + dedViv + dedCui + ded25Total), detalle: detAut },
       cuotaLiquidaEstatal: 0, cuotaLiquidaAutonomica: red2(cuotaLiquida), cuotaLiquidaTotal: red2(cuotaLiquida),
       deduccionRendimientosTrabajo: { total: 0, detalle: {} }, cuotaResultanteAutoliquidacion: red2(cuotaLiquida),   // DA 61.ª: solo régimen común
       retenciones: red2(r.retenciones), deduccionesCuotaDiferencial: { total: red2(dedCd), detalle: detCd },

@@ -248,6 +248,46 @@ deduccion_donativos:
   porcentaje: 0.25
   limite_base_liquidable_pct: 0.25
 
+# Límite conjunto del art. 64.1: la suma de las bases de las deducciones de los apartados 4, 6,
+# 8, 12, 13 y 14 del art. 62 (y del mecenazgo del DFL 2/2023) no puede pasar del 25 % de la base
+# liquidable del sujeto pasivo; en conjunta, de la suma de las de todos (art. 75.2.ª). La norma
+# no fija el orden entre ellas: el motor llena primero las de mayor porcentaje.
+limite_conjunto_bases_25:
+  norma: "Arts. 64.1 y 75.2.ª DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 64.1 en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas sindicales», pág. 252 («la suma de las bases de estas deducciones no podrá exceder del 25 por ciento de la base liquidable del sujeto pasivo»)"
+  estado: confirmado   # el orden entre las deducciones (mayor porcentaje primero) es una elección del motor
+  porcentaje_base_liquidable: 0.25
+
+# Cuotas sindicales (art. 62.6): 15 %, base de 600 € al año, solo con rendimientos del trabajo.
+deduccion_cuotas_sindicales:
+  norma: "Art. 62.6 DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.6; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas sindicales (art. 62.6 TRIRPF)», pág. 252 («el 15 por ciento de las cuotas sindicales»; «límite máximo de 600 euros anuales»; «Los sujetos pasivos obtengan rendimientos del trabajo»)"
+  estado: confirmado
+  porcentaje: 0.15
+  base_maxima: 600
+
+# Cuotas y aportaciones a partidos políticos (art. 62.8): 15 %, base de 600 € al año.
+deduccion_partidos:
+  norma: "Art. 62.8 DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.8; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas y aportaciones a partidos políticos (art. 62.8 TRIRPF)», pág. 252 («el 15 por ciento de las cuotas de afiliación y las aportaciones»; «límite máximo de 600 euros anuales»)"
+  estado: confirmado
+  porcentaje: 0.15
+  base_maxima: 600
+
+# Cuidado de familiares (art. 62.9.c): 75 % de las cotizaciones a cargo del empleador por la
+# persona empleada del hogar que cuida de hijos menores de 16 años, ascendientes o personas con
+# discapacidad con mínimo familiar, o del propio sujeto pasivo con 65 años o más o discapacidad
+# del 65 % o más. En pareja, la mitad cada uno; si solo uno cumple, el total. No modelados: los
+# suegros, hermanos o tíos convivientes y los familiares asistidos.
+deduccion_cuidado_familiares:
+  norma: "Art. 62.9.c) DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.9.c); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Por cuidado de descendientes, ascendientes, otros parientes y personas con discapacidad», págs. 231 y 232 («el 75 por ciento de las cantidades satisfechas ... por las cotizaciones a la Seguridad Social a cargo de la persona empleadora»; «Descendientes menores de 16 años»; «El propio sujeto pasivo si éste ha cumplido los 65 años o acredita una discapacidad igual o superior al 65%»; «cada uno de ellos por la mitad»)"
+  estado: confirmado
+  porcentaje: 0.75
+  edad_hijo_max: 16          # menores de 16 años
+  edad_propia: 65
+  discapacidad_propia: "65_mas"
+
 reduccion_prevision_social:
   norma: "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada"
   fuente: "BOE-A-2022-2067 (LF 19/2021, texto literal de la letra b´): «1.500 euros anuales. Este límite se incrementará en 8.500 euros, siempre que tal incremento provenga de contribuciones empresariales…»); BOE-A-2024-1694 (LF 22/2023); letra a´) (30 %, 50 % para mayores de 50 años): Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Límite fiscal de la reducción por estos conceptos (art. 55.1.7º TRIRPF)», pág. 209"

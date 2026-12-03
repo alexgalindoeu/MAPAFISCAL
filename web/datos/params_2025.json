@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-02",
+ "generado": "2026-12-03",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -829,6 +829,35 @@
    "estado": "confirmado",
    "porcentaje": 0.25,
    "limite_base_liquidable_pct": 0.25
+  },
+  "limite_conjunto_bases_25": {
+   "norma": "Arts. 64.1 y 75.2.ª DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 64.1 en su versión de 2025; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas sindicales», pág. 252 («la suma de las bases de estas deducciones no podrá exceder del 25 por ciento de la base liquidable del sujeto pasivo»)",
+   "estado": "confirmado",
+   "porcentaje_base_liquidable": 0.25
+  },
+  "deduccion_cuotas_sindicales": {
+   "norma": "Art. 62.6 DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.6; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas sindicales (art. 62.6 TRIRPF)», pág. 252 («el 15 por ciento de las cuotas sindicales»; «límite máximo de 600 euros anuales»; «Los sujetos pasivos obtengan rendimientos del trabajo»)",
+   "estado": "confirmado",
+   "porcentaje": 0.15,
+   "base_maxima": 600
+  },
+  "deduccion_partidos": {
+   "norma": "Art. 62.8 DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.8; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas y aportaciones a partidos políticos (art. 62.8 TRIRPF)», pág. 252 («el 15 por ciento de las cuotas de afiliación y las aportaciones»; «límite máximo de 600 euros anuales»)",
+   "estado": "confirmado",
+   "porcentaje": 0.15,
+   "base_maxima": 600
+  },
+  "deduccion_cuidado_familiares": {
+   "norma": "Art. 62.9.c) DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.9.c); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Por cuidado de descendientes, ascendientes, otros parientes y personas con discapacidad», págs. 231 y 232 («el 75 por ciento de las cantidades satisfechas ... por las cotizaciones a la Seguridad Social a cargo de la persona empleadora»; «Descendientes menores de 16 años»; «El propio sujeto pasivo si éste ha cumplido los 65 años o acredita una discapacidad igual o superior al 65%»; «cada uno de ellos por la mitad»)",
+   "estado": "confirmado",
+   "porcentaje": 0.75,
+   "edad_hijo_max": 16,
+   "edad_propia": 65,
+   "discapacidad_propia": "65_mas"
   },
   "deduccion_vivienda_transitoria": {
    "norma": "DT 15.ª DFL 4/2008 (TR IRPF Navarra), redacción de la LF 23/2015 (efectos 1-1-2016), y art. 62.1.a) y g) en su redacción vigente a 31-12-2012",

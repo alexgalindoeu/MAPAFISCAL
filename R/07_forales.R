@@ -393,13 +393,52 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     ded_viv <- min(min(viv, base_max) * pct, max(0, cuota_disponible - ded_alq))
   }
 
-  dd <- J$deduccion_donativos; ded_don <- 0
-  donado <- sum(vapply(personas, function(p) p$donativos %||% 0, numeric(1)))
-  if (donado > 0 && !is.null(dd$porcentaje))
-    ded_don <- min(min(donado, dd$limite_base_liquidable_pct * (blg + bla)) * dd$porcentaje,
-                   max(0, cuota_disponible - ded_alq - ded_viv))
+  # Cuidado de familiares (art. 62.9.c): 75 % de las cuotas de empleador pagadas a la Seguridad
+  # Social por la persona empleada del hogar que cuida de un hijo menor de 16 años, de un
+  # ascendiente o persona con discapacidad por los que se aplica el mínimo familiar, o del propio
+  # sujeto pasivo con 65 años o más o una discapacidad del 65 % o más. Sin tope ni límite de
+  # rentas. En pareja, la mitad cada uno; si solo uno cumple las condiciones, el total (manual,
+  # pág. 231). No modelados: suegros, hermanos o tíos convivientes.
+  dc <- J$deduccion_cuidado_familiares; ded_cui <- 0
+  pagado_cui <- sum(vapply(declarantes(hogar), function(p) p$cuotas_empleada_hogar %||% 0, numeric(1)))
+  if (pagado_cui > 0 && !is.null(dc$porcentaje)) {
+    comun_cui <- any(vapply(descendientes(hogar), function(d) (d$edad %||% 99) < dc$edad_hijo_max, logical(1))) ||
+      any(vapply(ascendientes(hogar), function(a) (a$rentas_propias %||% 0) <= (mf$limite_rentas_familiar %||% 8000) &&
+                   ((a$edad %||% 0) >= 65 || !identical(a$discapacidad %||% "no", "no")), logical(1)))
+    cumple_cui <- function(p) comun_cui || (p$edad %||% 0) >= dc$edad_propia || identical(p$discapacidad, dc$discapacidad_propia)
+    n_cui <- sum(vapply(declarantes(hogar), cumple_cui, logical(1)))
+    if (n_cui > 0) for (p in contribs_nv)
+      if (cumple_cui(p)) ded_cui <- ded_cui + dc$porcentaje * pagado_cui / n_cui
+    ded_cui <- min(ded_cui, max(0, cuota_disponible - ded_alq - ded_viv))
+  }
 
-  cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_don)
+  # Deducciones cuyas bases comparten el límite del 25 % de la base liquidable (art. 64.1; en
+  # conjunta, la suma de las de todos los miembros, art. 75.2.ª): donaciones (62.4), cuotas
+  # sindicales (62.6, solo con rendimientos del trabajo) y cuotas y aportaciones a partidos
+  # (62.8), con 600 € de base máxima por sujeto pasivo. La norma no fija el orden: se llenan
+  # primero las de mayor porcentaje (el más favorable; orden provisional).
+  b25 <- list()
+  add25 <- function(clave, base, pct) if (base > 0 && !is.null(pct)) b25[[length(b25) + 1]] <<- list(clave = clave, base = base, pct = pct)
+  dd <- J$deduccion_donativos
+  add25("donativos", sum(vapply(personas, function(p) p$donativos %||% 0, numeric(1))), dd$porcentaje)
+  ds <- J$deduccion_cuotas_sindicales
+  if (!is.null(ds)) add25("cuotas_sindicales", sum(vapply(personas, function(p)
+    if ((p$trabajo$dinerarias %||% 0) > 0) min(p$cuotas_sindicales %||% 0, ds$base_maxima) else 0, numeric(1))), ds$porcentaje)
+  dpp <- J$deduccion_partidos
+  if (!is.null(dpp)) add25("partidos", sum(vapply(personas, function(p) min(p$cuotas_partidos %||% 0, dpp$base_maxima), numeric(1))), dpp$porcentaje)
+  ded25 <- list()
+  if (length(b25)) {
+    cupo <- (J$limite_conjunto_bases_25$porcentaje_base_liquidable %||% dd$limite_base_liquidable_pct) * (blg + bla)
+    resto_cuota <- max(0, cuota_disponible - ded_alq - ded_viv - ded_cui)
+    for (x in b25[order(-vapply(b25, function(x) x$pct, numeric(1)))]) {
+      b <- min(x$base, max(0, cupo)); cupo <- cupo - b
+      d <- min(b * x$pct, resto_cuota); resto_cuota <- resto_cuota - d
+      ded25[[x$clave]] <- (ded25[[x$clave]] %||% 0) + d
+    }
+  }
+  ded_25 <- sum(vapply(ded25, identity, numeric(1)))
+
+  cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_cui - ded_25)
   ded_cd <- ded_eman + ded_pen
   cuota_diferencial <- cuota_liquida - rentas$retenciones - ded_cd
   tme <- if (bit > 0) cuota_liquida / bit else 0
@@ -409,7 +448,8 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   det_aut <- list(minimo_personal = red2(ded_min), minimo_familiar = red2(ded_fam), trabajo = red2(ded_trabajo))
   if (ded_alq > 0) det_aut$alquiler_vivienda <- red2(ded_alq)
   if (ded_viv > 0) det_aut$vivienda_transitoria <- red2(ded_viv)
-  if (ded_don > 0) det_aut$donativos <- red2(ded_don)
+  if (ded_cui > 0) det_aut$cuidado_familiares <- red2(ded_cui)
+  for (k in names(ded25)) if (ded25[[k]] > 0) det_aut[[k]] <- red2(ded25[[k]])
 
   list(
     modo = modo,
@@ -424,7 +464,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     cuota_integra_estatal = 0,
     cuota_integra_autonomica = red2(cuota_integra),
     cuota_integra_total = red2(cuota_integra),
-    deducciones_autonomicas = list(total = red2(ded_min + ded_fam + ded_trabajo + ded_alq + ded_viv + ded_don),
+    deducciones_autonomicas = list(total = red2(ded_min + ded_fam + ded_trabajo + ded_alq + ded_viv + ded_cui + ded_25),
       detalle = det_aut),
     deducciones_estatales = list(total_estatal = 0, total_autonomico = 0, detalle = list()),
     cuota_liquida_estatal = 0,

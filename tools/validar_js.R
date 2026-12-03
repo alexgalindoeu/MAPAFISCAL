@@ -1031,6 +1031,28 @@ add("nc_custodia_compartida", "ES-NC", "ninguna", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0)), persona("h1","descendiente",10, convivencia_meses=0)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0)), list(id="h1",rol="descendiente",edad=10, convivenciaMeses=0)))
 
+# 15h. Navarra, tanda 2: cuidado de familiares (62.9.c), cuotas sindicales (62.6), partidos (62.8)
+# y límite conjunto del 25 % (64.1)
+add("nc_cuidado_monoparental", "ES-NC", "monoparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), cuotas_empleada_hogar=3000), persona("h1","descendiente",5)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), cuotasEmpleadaHogar=3000), list(id="h1",rol="descendiente",edad=5)))
+add("nc_cuidado_pareja_mayor", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=30000, cotizaciones_ss=0)),
+         persona("d2","conyuge",50, trabajo=list(dinerarias=30000, cotizaciones_ss=0), cuotas_empleada_hogar=3000)),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=30000,cotizacionesSs=0)),
+         list(id="d2",rol="conyuge",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=0), cuotasEmpleadaHogar=3000)))
+add("nc_sindicato_partidos", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), cuotas_sindicales=800, cuotas_partidos=200)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), cuotasSindicales=800, cuotasPartidos=200)))
+add("nc_limite25_donativos", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=0), donativos=6000, cuotas_sindicales=600)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=0), donativos=6000, cuotasSindicales=600)))
+add("nc_sindicato_pareja_conjunta", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=9000, cotizaciones_ss=0), cuotas_sindicales=400),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=9000, cotizaciones_ss=0), cuotas_sindicales=400, cuotas_partidos=300)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=9000,cotizacionesSs=0), cuotasSindicales=400),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=9000,cotizacionesSs=0), cuotasSindicales=400, cuotasPartidos=300)))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

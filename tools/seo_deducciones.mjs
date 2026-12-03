@@ -66,7 +66,11 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "acogimiento_no_remunerado_mayores", "gastos_arrendamiento_viviendas", "arrendamiento_viviendas_vacias",
     "donativos_fundaciones_clubes_deportivos", "incremento_costes_financiacion_vivienda", "cambio_residencia_municipio_despoblacion",
     "adquisicion_vivienda_municipios_despoblacion", "intereses_prestamos_estudios", "adquisicion_vivienda_por_nacimiento",
-    "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x)]);
+    "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x),
+  // Navarra, tanda 2: en el motor, sin ficha ni página propia (de momento)
+  ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
+    "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
+    "deduccion_nacimiento_cuidado", "deduccion_eficiencia_edificio", "deduccion_vivienda_intermedia"].map(x => "ES-NC:" + x)]);
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción" };
 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
@@ -596,6 +600,7 @@ export function paginaDeducciones(codigo, t, generado, avisos, ejercicio = 2025)
     }
   } else {
     for (const [k, b] of Object.entries(t.bloques)) {
+      if (SIN_PAGINA.has(codigo + ":" + k)) continue;
       const r = fichaForal(k, b, codigo, t.regimen);
       if (r.error) { avisos.push(r.error); continue; }
       const slug = /href="https?:/.test(r.html) ? slugUnico(k) : null;

@@ -140,6 +140,8 @@
     if (p.cobraEmancipa) m.cobraEmancipa = true;
     if (pos(p.titularesAlquiler) >= 1) m.titularesAlquiler = Math.round(pos(p.titularesAlquiler));
     if (p.complementoMinimos) m.pensionComplementoMinimos = true;
+    // Navarra: cuotas sindicales (62.6), partidos (62.8) y cuidado de familiares (62.9.c)
+    for (const k of ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar"]) if (pos(p[k])) m[k] = pos(p[k]);
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
@@ -219,7 +221,8 @@
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
       colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
       hijosAlimentos: n(m.hijosConAnualidad), hijosAlimentosDisc: n(m.hijosConAnualidadDiscapacidad),
-      cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos
+      cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos,
+      cuotasSindicales: n(m.cuotasSindicales), cuotasPartidos: n(m.cuotasPartidos), cuotasEmpleadaHogar: n(m.cuotasEmpleadaHogar)
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -617,6 +620,13 @@
     if (reg === "comun") viv += importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
     h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos), abiertos, viv);
+    if (reg === "foral_navarra") {
+      const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar"];
+      h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,
+        `<div class="rejilla2">${importe(e, r + "cuotasSindicales", `Cuotas pagadas al sindicato en ${ej}`, "Deduces el 15 %, con 600 € de base, si cobras un sueldo o una pensión.")}
+          ${importe(e, r + "cuotasPartidos", `Cuotas o donaciones a partidos políticos en ${ej}`, "Deduces el 15 %, con 600 € de base.")}</div>` +
+        importe(e, r + "cuotasEmpleadaHogar", "Seguridad Social que pagas como empleador por quien cuida en casa a un menor de 16 años, a un mayor o a alguien con discapacidad", "Solo la parte del empleador, no la de la trabajadora. Deduces el 75 %; en pareja, la mitad cada uno.", { step: 50 }));
+    }
     return h;
   }
 
