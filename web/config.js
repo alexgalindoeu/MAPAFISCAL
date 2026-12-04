@@ -100,5 +100,5 @@ window.MAPAFISCAL_CONFIG = {
   // o "" para no cargarlo. Va con el Modo de consentimiento de Google en «denegado» por defecto:
   // sin cookies ni identificadores hasta que se acepte la analítica en el aviso de Google
   // («Privacidad y mensajes» de AdSense, con el Modo de consentimiento activado).
-  googleAnalytics: ""
+  googleAnalytics: "G-WYYTNDNPFM"
 };
