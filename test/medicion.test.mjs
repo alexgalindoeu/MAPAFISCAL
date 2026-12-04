@@ -145,3 +145,17 @@ test("la política de cookies y la de privacidad mencionan GoatCounter", () => {
     assert.match(readFileSync(new URL("../web/legal/" + p, import.meta.url), "utf8"), /GoatCounter/, p);
   }
 });
+
+test("Google Analytics: solo con un ID de medición válido y nunca en la demo", () => {
+  assert.equal(A.gaActiva({}), false);
+  assert.equal(A.gaActiva({ googleAnalytics: "" }), false);
+  assert.equal(A.gaActiva({ googleAnalytics: "UA-12345-1" }), false);
+  assert.equal(A.gaActiva({ googleAnalytics: "G-ABC123XYZ9" }), true);
+  assert.equal(A.gaActiva({ googleAnalytics: "G-ABC123XYZ9", demo: true }), false);
+});
+
+test("Google Analytics: arranca con el Modo de consentimiento en «denegado»", () => {
+  const src = readFileSync(new URL("../web/js/analitica.js", import.meta.url), "utf8");
+  assert.match(src, /gtag\("consent", "default", \{[^}]*analytics_storage: "denied"/);
+  assert.match(src, /send_page_view: false/);
+});

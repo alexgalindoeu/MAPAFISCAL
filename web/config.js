@@ -94,5 +94,11 @@ window.MAPAFISCAL_CONFIG = {
   // Analítica sin cookies (js/analitica.js): "goatcounter" o false. Solo páginas vistas y los
   // eventos del embudo, sin datos personales ni importes. La versión autónoma la apaga.
   analitica: "goatcounter",
-  goatcounterCodigo: "mapafiscal"   // https://mapafiscal.goatcounter.com
+  goatcounterCodigo: "mapafiscal",  // https://mapafiscal.goatcounter.com
+
+  // Google Analytics 4 (js/analitica.js), además de GoatCounter: ID de medición «G-XXXXXXXXXX»
+  // o "" para no cargarlo. Va con el Modo de consentimiento de Google en «denegado» por defecto:
+  // sin cookies ni identificadores hasta que se acepte la analítica en el aviso de Google
+  // («Privacidad y mensajes» de AdSense, con el Modo de consentimiento activado).
+  googleAnalytics: ""
 };

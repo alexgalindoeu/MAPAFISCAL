@@ -13,6 +13,11 @@
  * - Los demás scripts no dependen de este: avisan con el evento DOM «mapafiscal:medir»
  *   ({ detail: { evento } }) o con un elemento [data-medir="evento"] al pulsarlo.
  *
+ * Google Analytics 4 (opcional, `googleAnalytics: "G-…"` en config.js): se carga aparte de
+ * GoatCounter, con el Modo de consentimiento de Google en «denegado» por defecto (sin cookies ni
+ * identificadores hasta que se acepte en el aviso de Google). Recibe las mismas páginas vistas y
+ * eventos de la lista cerrada; la URL que se le manda es la misma ruta limpia (sin parámetros).
+ *
  * En Node (test/analitica.test.mjs) exporta la lógica pura.
  * ========================================================================== */
 (function () {
@@ -21,6 +26,11 @@
   const EVENTOS = ["calculo_iniciado", "calculo_completado", "resultado_compartido", "pdf_descargado", "registro", "suscripcion_iniciada", "carriles_uno", "carriles_dos"];
   const VISTA = /^[a-z0-9-]{1,40}$/;
 
+  // Google Analytics: solo con un ID de medición válido y fuera de la demo.
+  function gaActiva(cfg) {
+    cfg = cfg || {};
+    return !cfg.demo && /^G-[A-Z0-9]{4,15}$/.test(cfg.googleAnalytics || "");
+  }
   function activa(cfg) {
     cfg = cfg || {};
     return cfg.analitica === "goatcounter" && !cfg.demo && /^[a-z0-9-]{2,50}$/.test(cfg.goatcounterCodigo || "");
@@ -44,27 +54,57 @@
     } catch (e) { return ""; }
   }
 
-  const API = { EVENTOS, activa, rutaVista, datosEvento, referente };
+  const API = { EVENTOS, activa, gaActiva, rutaVista, datosEvento, referente };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
 
   // ==== navegador ==========================================================================
   const cfg = window.MAPAFISCAL_CONFIG || {};
-  if (!activa(cfg)) return;
+  const gc = activa(cfg), ga = gaActiva(cfg);
+  if (!gc && !ga) return;
 
+  // ---- GoatCounter (sin cookies)
   const cola = [];
   let listo = false;
-  function enviar(datos) {
+  function enviarGC(datos) {
+    if (!gc) return;
     if (listo && window.goatcounter && typeof window.goatcounter.count === "function") {
       try { window.goatcounter.count(datos); } catch (e) { /* la analítica nunca rompe la web */ }
     } else cola.push(datos);
   }
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = "https://" + cfg.goatcounterCodigo + ".goatcounter.com/count";
-  s.dataset.goatcounterSettings = JSON.stringify({ no_onload: true });
-  s.onload = () => { listo = true; cola.splice(0).forEach(enviar); };
-  document.head.appendChild(s);
+  if (gc) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = "https://" + cfg.goatcounterCodigo + ".goatcounter.com/count";
+    s.dataset.goatcounterSettings = JSON.stringify({ no_onload: true });
+    s.onload = () => { listo = true; cola.splice(0).forEach(enviarGC); };
+    document.head.appendChild(s);
+  }
+
+  // ---- Google Analytics 4, con el Modo de consentimiento en «denegado» por defecto
+  if (ga) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      analytics_storage: "denied", wait_for_update: 500
+    });
+    window.gtag("js", new Date());
+    // páginas vistas a mano (la web cambia de vista sin recargar) y sin parámetros en la URL
+    window.gtag("config", cfg.googleAnalytics, { send_page_view: false });
+    const g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.googleAnalytics);
+    document.head.appendChild(g);
+  }
+  function enviarGA(datos) {
+    if (!ga || typeof window.gtag !== "function") return;
+    try {
+      if (datos.event) window.gtag("event", datos.path);
+      else window.gtag("event", "page_view", { page_location: location.origin + datos.path, page_title: datos.title });
+    } catch (e) { /* la analítica nunca rompe la web */ }
+  }
+  function enviar(datos) { enviarGC(datos); enviarGA(datos); }
 
   // páginas vistas: la de entrada y cada cambio de vista (app.js puede avisar dos veces seguidas)
   let ultimaRuta = null, primera = true;
