@@ -116,6 +116,8 @@ params_web <- function(ejercicio) {
     deduccion_pension_viudedad = nv$deduccion_pension_viudedad,
     deduccion_nacimiento_cuidado = nv$deduccion_nacimiento_cuidado,
     deduccion_vivienda_transitoria = nv$deduccion_vivienda_transitoria,
+    deduccion_vivienda_intermedia = nv$deduccion_vivienda_intermedia,
+    deduccion_eficiencia_edificio = nv$deduccion_eficiencia_edificio,
     deduccion_emancipacion = nv$deduccion_emancipacion,
     deduccion_pension_jubilacion = nv$deduccion_pension_jubilacion,
     reduccion_prevision_social = nv$reduccion_prevision_social,

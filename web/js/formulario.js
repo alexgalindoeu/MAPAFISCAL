@@ -154,6 +154,9 @@
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
+    // Navarra: vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª) y eficiencia energética (DA 65.ª)
+    if (pos(p.viviendaIntermedia)) m.viviendaIntermediaPagos = pos(p.viviendaIntermedia);
+    if (pos(p.eficienciaEnergetica)) m.eficienciaEnergeticaPagos = pos(p.eficienciaEnergetica);
     if (p.colectivoEspecial) m.colectivoEspecialVivienda = true;
     m.donativos = pos(p.donativos);
     m.donativosRecurrentes = !!p.donativosRec;
@@ -207,7 +210,7 @@
   const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo",
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
-    "viviendaTransitoriaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
+    "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
     "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses"]);
   function personaDesdeMiembro(m) {
     const p = personaInicial(0);
@@ -237,7 +240,8 @@
       renSinEmisiones: (m.tipoRenovables || []).includes("sin_emisiones"), renBateria: (m.tipoRenovables || []).includes("bateria"),
       renCompartido: (m.tipoRenovables || []).includes("compartido"),
       compraVehiculoElectrico: n(m.compraVehiculoElectrico), ayudaVehiculo: n(m.ayudaVehiculo), vehiculoHibrido: !!m.vehiculoHibrido,
-      categoriaVehiculo: m.categoriaVehiculo || "m1_n1", instalacionRecarga: n(m.instalacionRecarga), potenciaRecarga: n(m.potenciaRecarga)
+      categoriaVehiculo: m.categoriaVehiculo || "m1_n1", instalacionRecarga: n(m.instalacionRecarga), potenciaRecarga: n(m.potenciaRecarga),
+      viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos)
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -632,12 +636,15 @@
       viv += numero(e, r + "titularesAlquiler", "Personas que firman el contrato de alquiler", 'min="1" max="10" step="1"');
     }
     if (reg === "comun") viv += importe(e, r + "hipoteca", "Hipoteca de tu vivienda habitual comprada antes de 2013", `Capital, intereses y seguros vinculados pagados en ${ej} (régimen transitorio).`, { step: 100 });
+    if (reg === "foral_navarra") viv += importe(e, r + "hipoteca", "Préstamo de tu vivienda habitual comprada antes de 2013", `Capital, intereses y seguros vinculados pagados en ${ej}: deduces el 15 % (18 % con dos hijos menores, 30 % familia numerosa o monoparental), con 7.000 € de base.`, { step: 100 }) +
+      importe(e, r + "viviendaIntermedia", "Préstamo de tu vivienda habitual comprada entre 2013 y 2017", "Mismos porcentajes, y la base de 7.000 € se comparte con la de antes de 2013. Solo si tus bases no llegan a 24.000 € (más con hijos o discapacidad).", { step: 100 }) +
+      importe(e, r + "eficienciaEnergetica", `Pagado en ${ej} por obras de eficiencia energética del edificio de tu vivienda`, "Con certificado de eficiencia energética antes de 2026: deduces el 60 %, con 5.000 € de base al año.", { step: 100 });
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +
       casilla(e, r + "colectivoEspecial", "Pertenezco a un colectivo con deducción mayor (discapacidad de al menos el 65 %, dependencia o víctima de violencia)");
     if (reg === "comun") viv += importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
-    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos), abiertos, viv);
+    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica), abiertos, viv);
     if (reg === "foral_navarra") {
       const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar", "mecenazgoNavarra", "inversionRenovables", "compraVehiculoElectrico", "instalacionRecarga"];
       h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,

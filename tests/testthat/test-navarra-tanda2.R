@@ -102,3 +102,27 @@ test_that("prestación por nacimiento y cuidado (68 quater): O20 y reducción po
   expect_equal(nac(45000, 6000), 1200)                                         # 25 − 10 × 15.000 / 30.000 = 20 %
   expect_null(nac(105000, 6000))                                               # llega a 0 en 105.000
 })
+
+test_that("vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª): límite de suma de bases y base compartida", {
+  vii <- function(int, ..., hijos = list()) det(liquidar(nc(c(list(persona("d1", "declarante", 45,
+    capital_mobiliario = list(intereses = int), vivienda_intermedia_pagos = 8000, ...)), hijos))))[["vivienda_intermedia"]]
+  expect_equal(vii(23900), 1050)                                               # 15 % de 7.000 (ficha §5.2)
+  expect_null(vii(24000))                                                      # tiene que ser INFERIOR a 24.000
+  expect_equal(vii(26000, hijos = list(persona("h1", "descendiente", 8))), 1050)   # 27.000 con un hijo
+  expect_equal(vii(26000, discapacidad = "33_64"), 1050)                       # 24.000 + 3.000 por discapacidad
+  # base de 7.000 compartida con la DT 15.ª: 5.000 antes de 2013 y 4.000 después
+  r <- det(liquidar(nc(list(persona("d1", "declarante", 45, capital_mobiliario = list(intereses = 20000),
+    vivienda_transitoria_pagos = 5000, vivienda_intermedia_pagos = 4000)))))
+  expect_equal(r[["vivienda_transitoria"]], 750)
+  expect_equal(r[["vivienda_intermedia"]], 300)
+})
+
+test_that("eficiencia energética del edificio (DA 65.ª): 60 % con 5.000 € de base, hasta la cuota líquida", {
+  efi <- function(s, pagos) det(liquidar(nc(list(persona("d1", "declarante", 45, trabajo = sueldo(s),
+                                                         eficiencia_energetica_pagos = pagos)))))[["eficiencia_edificio"]]
+  expect_equal(efi(40000, 8000), 3000)
+  expect_equal(efi(40000, 2000), 1200)
+  sin <- liquidar(nc(list(persona("d1", "declarante", 45, trabajo = sueldo(40000)))))
+  con <- liquidar(nc(list(persona("d1", "declarante", 45, trabajo = sueldo(40000), eficiencia_energetica_pagos = 8000))))
+  expect_equal(sin[["cuota_liquida_total"]] - con[["cuota_liquida_total"]], 3000)
+})

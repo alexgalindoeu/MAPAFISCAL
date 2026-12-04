@@ -1099,6 +1099,20 @@ add("nc_nacimiento_o20", "ES-NC", "ninguna", "no",
 add("nc_nacimiento_rentas_altas", "ES-NC", "ninguna", "no",
     list(persona("d1","declarante",35, trabajo=list(dinerarias=47000, cotizaciones_ss=0), prestacion_nacimiento=6000)),
     list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=47000,cotizacionesSs=0), prestacionNacimiento=6000)))
+add("nc_vivienda_intermedia", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=23900), vivienda_intermedia_pagos=8000)),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=23900), viviendaIntermediaPagos=8000)))
+add("nc_vivienda_intermedia_hijo_disc", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=28000), vivienda_intermedia_pagos=8000),
+         persona("h1","descendiente",8, discapacidad="33_64")),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=28000), viviendaIntermediaPagos=8000),
+         list(id="h1",rol="descendiente",edad=8, discapacidad="33_64")))
+add("nc_vivienda_base_compartida", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=20000), vivienda_transitoria_pagos=5000, vivienda_intermedia_pagos=4000)),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=20000), viviendaTransitoriaPagos=5000, viviendaIntermediaPagos=4000)))
+add("nc_eficiencia_edificio", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0), eficiencia_energetica_pagos=8000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0), eficienciaEnergeticaPagos=8000)))
 
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",

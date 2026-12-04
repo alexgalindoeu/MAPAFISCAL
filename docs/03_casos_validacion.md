@@ -2286,3 +2286,24 @@ primero las de mayor porcentaje.
     47.000 € (`nc_nacimiento_rentas_altas`): 25 − 10 × 17.000 / 30.000 = 19,33 % → 1.159,80 €.
   - Estado `provisional`: el tope de la base (prestación máxima de la Seguridad Social por
     hijo) no está cuantificado en el manual y no se aplica.
+
+### Grupo 4: vivienda comprada de 2013 a 2017 y eficiencia energética del edificio
+
+- **Vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª; manual, págs. 236 y 237).** Mismos
+  porcentajes que la DT 15.ª (15 / 18 / 30 %) y la misma base máxima (7.000 € en individual,
+  15.000 € en conjunta), compartida con ella. Solo si la suma de bases imponibles general y del
+  ahorro, menos las pensiones compensatorias, es **inferior** a 24.000 € (27.000 € con uno o dos
+  descendientes, 30.000 € con tres o más, familia numerosa o monoparental; el doble en conjunta).
+  - Intereses de 23.900 € y 8.000 € pagados: 15 % de 7.000 = **1.050 €** (`nc_vivienda_intermedia`).
+    Con 24.000 € justos: **0**.
+  - Un hijo de 8 años con discapacidad del 33 %: límite 27.000 + 1.500 = 28.500; con 28.000 € de
+    intereses, **1.050 €** (`nc_vivienda_intermedia_hijo_disc`).
+  - Base compartida: 5.000 € de la vivienda anterior a 2013 (15 % = 750 €) y 4.000 € de la de
+    2013-2017, que solo tiene 2.000 € de base libre: **300 €** (`nc_vivienda_base_compartida`).
+  - Estado `provisional`: no se modelan el límite de 120.000 / 240.000 € para el conjunto de
+    periodos ni la exigencia de vivienda protegida en las compras de 2016 y 2017.
+- **Eficiencia energética del edificio (DA 65.ª; manual, págs. 277 y 278).** 60 % de lo pagado,
+  con 5.000 € de base al año; se aplica detrás de la cuota líquida y hasta ella.
+  - Sueldo de 40.000 € y 8.000 € pagados: 0,60 × 5.000 = **3.000 €** (`nc_eficiencia_edificio`).
+  - Estado `provisional`: no se modelan la base acumulada de 15.000 €, el arrastre del exceso a
+    cuatro años ni la resta de subvenciones exentas.
