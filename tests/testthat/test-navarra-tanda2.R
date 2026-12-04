@@ -122,6 +122,7 @@ test_that("eficiencia energética del edificio (DA 65.ª): 60 % con 5.000 € de
                                                          eficiencia_energetica_pagos = pagos)))))[["eficiencia_edificio"]]
   expect_equal(efi(40000, 8000), 3000)
   expect_equal(efi(40000, 2000), 1200)
+  expect_equal(efi(40000, 4000), 2400)                                         # ficha §5.2
   sin <- liquidar(nc(list(persona("d1", "declarante", 45, trabajo = sueldo(40000)))))
   con <- liquidar(nc(list(persona("d1", "declarante", 45, trabajo = sueldo(40000), eficiencia_energetica_pagos = 8000))))
   expect_equal(sin[["cuota_liquida_total"]] - con[["cuota_liquida_total"]], 3000)
