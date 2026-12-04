@@ -1031,6 +1031,89 @@ add("nc_custodia_compartida", "ES-NC", "ninguna", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0)), persona("h1","descendiente",10, convivencia_meses=0)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0)), list(id="h1",rol="descendiente",edad=10, convivenciaMeses=0)))
 
+# 15h. Navarra, tanda 2: cuidado de familiares (62.9.c), cuotas sindicales (62.6), partidos (62.8)
+# y límite conjunto del 25 % (64.1)
+add("nc_cuidado_monoparental", "ES-NC", "monoparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), cuotas_empleada_hogar=3000), persona("h1","descendiente",5)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), cuotasEmpleadaHogar=3000), list(id="h1",rol="descendiente",edad=5)))
+add("nc_cuidado_pareja_mayor", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=30000, cotizaciones_ss=0)),
+         persona("d2","conyuge",50, trabajo=list(dinerarias=30000, cotizaciones_ss=0), cuotas_empleada_hogar=3000)),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=30000,cotizacionesSs=0)),
+         list(id="d2",rol="conyuge",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=0), cuotasEmpleadaHogar=3000)))
+add("nc_sindicato_partidos", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), cuotas_sindicales=800, cuotas_partidos=200)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), cuotasSindicales=800, cuotasPartidos=200)))
+add("nc_limite25_donativos", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=0), donativos=6000, cuotas_sindicales=600)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=0), donativos=6000, cuotasSindicales=600)))
+add("nc_sindicato_pareja_conjunta", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=9000, cotizaciones_ss=0), cuotas_sindicales=400),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=9000, cotizaciones_ss=0), cuotas_sindicales=400, cuotas_partidos=300)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=9000,cotizacionesSs=0), cuotasSindicales=400),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=9000,cotizacionesSs=0), cuotasSindicales=400, cuotasPartidos=300)))
+
+# 15i. Navarra, tanda 2: mecenazgo, renovables (62.12), vehículos (62.13) y recarga (62.14), con el
+# límite conjunto del 25 % (64.1)
+add("nc_mecenazgo", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), mecenazgo_navarra=400)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), mecenazgoNavarra=400)))
+add("nc_renovables_bateria", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=34000, cotizaciones_ss=0), inversion_renovables=8000, tipo_renovables=c("sin_emisiones","bateria"))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=34000,cotizacionesSs=0), inversionRenovables=8000, tipoRenovables=list("sin_emisiones","bateria"))))
+add("nc_vehiculo_rentas_bajas", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=0), compra_vehiculo_electrico=40000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=24000,cotizacionesSs=0), compraVehiculoElectrico=40000)))
+add("nc_vehiculo_hibrido_moto", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=60000, cotizaciones_ss=0), compra_vehiculo_electrico=12000, vehiculo_hibrido=TRUE,
+                 categoria_vehiculo="l3_l5", ayuda_vehiculo=1000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=60000,cotizacionesSs=0), compraVehiculoElectrico=12000, vehiculoHibrido=TRUE,
+              categoriaVehiculo="l3_l5", ayudaVehiculo=1000)))
+add("nc_vehiculo_pareja", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=0), compra_vehiculo_electrico=30000),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=25000,cotizacionesSs=0), compraVehiculoElectrico=30000),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0))))
+add("nc_recarga", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=0), instalacion_recarga=6000, potencia_recarga=11)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=0), instalacionRecarga=6000, potenciaRecarga=11)))
+add("nc_limite25_mecenazgo_vehiculo", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=0), mecenazgo_navarra=250, compra_vehiculo_electrico=30000)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=0), mecenazgoNavarra=250, compraVehiculoElectrico=30000)))
+
+# 15j. Navarra, tanda 2: viudedad (68.A) y prestación por nacimiento (68 quater); O20 y O25
+add("nc_viudedad_o25", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",55, trabajo=list(dinerarias=9275, cotizaciones_ss=0, pension_viudedad=TRUE), pension_complemento_minimos=TRUE)),
+    list(list(id="d1",rol="declarante",edad=55, trabajo=list(dinerarias=9275,cotizacionesSs=0, pensionViudedad=TRUE), pensionComplementoMinimos=TRUE)))
+add("nc_viudedad_limite", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",62, trabajo=list(dinerarias=13000, cotizaciones_ss=0, pension_viudedad=TRUE), capital_mobiliario=list(intereses=8000))),
+    list(list(id="d1",rol="declarante",edad=62, trabajo=list(dinerarias=13000,cotizacionesSs=0, pensionViudedad=TRUE), capitalMobiliario=list(intereses=8000))))
+add("nc_viudedad_sovi_pareja", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=7840, cotizaciones_ss=0, pension_viudedad=TRUE), pension_sovi=TRUE),
+         persona("d2","conyuge",68, trabajo=list(dinerarias=15000, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=7840,cotizacionesSs=0, pensionViudedad=TRUE), pensionSovi=TRUE),
+         list(id="d2",rol="conyuge",edad=68, trabajo=list(dinerarias=15000,cotizacionesSs=0))))
+add("nc_nacimiento_o20", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",32, trabajo=list(dinerarias=21360, cotizaciones_ss=0), prestacion_nacimiento=3360)),
+    list(list(id="d1",rol="declarante",edad=32, trabajo=list(dinerarias=21360,cotizacionesSs=0), prestacionNacimiento=3360)))
+add("nc_nacimiento_rentas_altas", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",35, trabajo=list(dinerarias=47000, cotizaciones_ss=0), prestacion_nacimiento=6000)),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=47000,cotizacionesSs=0), prestacionNacimiento=6000)))
+add("nc_vivienda_intermedia", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=23900), vivienda_intermedia_pagos=8000)),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=23900), viviendaIntermediaPagos=8000)))
+add("nc_vivienda_intermedia_hijo_disc", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=28000), vivienda_intermedia_pagos=8000),
+         persona("h1","descendiente",8, discapacidad="33_64")),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=28000), viviendaIntermediaPagos=8000),
+         list(id="h1",rol="descendiente",edad=8, discapacidad="33_64")))
+add("nc_vivienda_base_compartida", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=20000), vivienda_transitoria_pagos=5000, vivienda_intermedia_pagos=4000)),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=20000), viviendaTransitoriaPagos=5000, viviendaIntermediaPagos=4000)))
+add("nc_eficiencia_edificio", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0), eficiencia_energetica_pagos=8000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0), eficienciaEnergeticaPagos=8000)))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

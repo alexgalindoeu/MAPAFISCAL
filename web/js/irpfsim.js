@@ -1322,6 +1322,33 @@
       dedPen += Math.max(0, d - Math.max(0, rentas + d - lim));
     }
 
+    // pensiones de viudedad (art. 68.A, cuota diferencial): A.1 con complemento, sin límite de
+    // rentas; A.2 por encima de la mínima de su edad; A.3 SOVI (R/07_forales.R)
+    const dpv = J.deduccion_pension_viudedad;
+    let dedViu = 0;
+    if (dpv) for (const p of contribsNv) {
+      const pen = num(p.trabajo && p.trabajo.dinerarias);
+      if (!(p.trabajo && p.trabajo.pensionViudedad) || pen <= 0 || pen >= dpv.umbral) continue;
+      const comp = !!p.pensionComplementoMinimos, sovi = !!p.pensionSovi;
+      const e = num(p.edad, 0), m = dpv.minimas;
+      const minima = (e >= 65 || p.discapacidad === "65_mas") ? m.viudedad_65 : e >= 60 ? m.viudedad_60_64 : m.viudedad_menor_60;
+      if (!comp && !sovi && pen <= minima) continue;
+      const d = dpv.umbral - pen;
+      const lim = comp ? Infinity : enUf ? dpv.rentas_max_unidad_familiar : dpv.rentas_max_individual;
+      const rentas = enUf ? rentasUf : rentasSp(p);
+      dedViu += Math.max(0, d - Math.max(0, rentas + d - lim));
+    }
+
+    // prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial)
+    const dn = J.deduccion_nacimiento_cuidado;
+    let dedNac = 0;
+    if (dn) for (const p of contribsNv) {
+      const pr = num(p.prestacionNacimiento);
+      if (pr <= 0) continue;
+      const pct = red2(Math.max(0, dn.porcentaje - dn.coeficiente * Math.max(0, rentasSp(p) - dn.umbral) / dn.umbral));
+      dedNac += pr * pct / 100;
+    }
+
     // donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 %; base hasta el 25 % de la base liquidable
     // del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
     // vivienda habitual adquirida antes de 2013 (DT 15.ª; art. 62.1.a y g a 31-12-2012): 15 %, 18 %
@@ -1338,28 +1365,130 @@
       dedViv = Math.min(Math.min(viv, baseMax) * pct, Math.max(0, cuotaDisponible - dedAlq));
     }
 
-    const dd = J.deduccion_donativos;
-    let dedDon = 0;
-    const donado = personas.reduce((s, p) => s + num(p.donativos), 0);
-    if (donado > 0 && dd && dd.porcentaje != null)
-      dedDon = Math.min(Math.min(donado, dd.limite_base_liquidable_pct * (blg + bla)) * dd.porcentaje, Math.max(0, cuotaDisponible - dedAlq - dedViv));
+    // vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª): DT 15.ª con base máxima compartida y
+    // solo si la «suma de bases» es inferior al límite (R/07_forales.R)
+    const di = J.deduccion_vivienda_intermedia;
+    let dedVii = 0;
+    const vii = personas.reduce((s, p) => s + num(p.viviendaIntermediaPagos), 0);
+    if (vii > 0 && di && dv && dv.porcentaje_general != null) {
+      const hijosUfV = hogar.miembros.filter(m => m.rol === "descendiente" && num(m.edad, 99) < 18).length;
+      const fnMono = (hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") || (hogar.tituloMonoparental && hogar.tituloMonoparental !== "no");
+      const pctV = fnMono ? dv.porcentaje_familia_numerosa : hijosUfV >= dv.hijos_minimos ? dv.porcentaje_dos_hijos : dv.porcentaje_general;
+      const baseMaxV = modo === "conjunta" ? dv.base_maxima_conjunta : dv.base_maxima_individual;
+      const limDesc = mf && mf.limite_rentas_familiar != null ? mf.limite_rentas_familiar : 8000;
+      const edadMaxD = mf && mf.edad_maxima_descendiente != null ? mf.edad_maxima_descendiente : 30;
+      const descV = hogar.miembros.filter(m => m.rol === "descendiente" && num(m.rentasPropias) <= limDesc &&
+        (num(m.edad, 0) < edadMaxD || (m.discapacidad && m.discapacidad !== "no")));
+      const tabla = modo === "conjunta" ? di.limite_conjunta : di.limite_individual;
+      let limite = (fnMono || descV.length >= 3) ? tabla.tres_o_numerosa : descV.length >= 1 ? tabla.uno_dos_descendientes : tabla.general;
+      const spsV = modo === "conjunta" ? decsNv : contribsNv;
+      for (const p of spsV) limite += num((di.incremento_sujeto || {})[p.discapacidad || "no"]);
+      const incD = (di.incremento_descendiente || {})[modo === "conjunta" ? "conjunta" : "individual"] || {};
+      for (const d of descV) limite += num(incD[d.discapacidad || "no"]);
+      const sumaBases = bases.reduce((s, b, i) => s + blgI[i] + b.ps + blaI[i], 0);
+      if (sumaBases < limite) {
+        const baseRest = Math.max(0, baseMaxV - Math.min(viv, baseMaxV));
+        dedVii = Math.min(Math.min(vii, baseRest) * pctV, Math.max(0, cuotaDisponible - dedAlq - dedViv));
+      }
+    }
+    const dedViv15 = dedViv;
+    dedViv += dedVii;
 
-    const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedDon);
-    const dedCd = dedEman + dedPen;
+    // cuidado de familiares (art. 62.9.c): 75 % de las cuotas de empleador de la persona empleada
+    // del hogar; en pareja, la mitad cada uno, o el total si solo uno cumple (R/07_forales.R)
+    const dc = J.deduccion_cuidado_familiares;
+    let dedCui = 0;
+    const pagadoCui = decsNv.reduce((s, p) => s + num(p.cuotasEmpleadaHogar), 0);
+    if (pagadoCui > 0 && dc && dc.porcentaje != null) {
+      const limRc = mf && mf.limite_rentas_familiar != null ? mf.limite_rentas_familiar : 8000;
+      const comunCui = hogar.miembros.some(m => m.rol === "descendiente" && num(m.edad, 99) < dc.edad_hijo_max) ||
+        hogar.miembros.some(m => m.rol === "ascendiente" && num(m.rentasPropias) <= limRc && (num(m.edad, 0) >= 65 || (m.discapacidad && m.discapacidad !== "no")));
+      const cumpleCui = p => comunCui || num(p.edad, 0) >= dc.edad_propia || p.discapacidad === dc.discapacidad_propia;
+      const nCui = decsNv.filter(cumpleCui).length;
+      if (nCui > 0) for (const p of contribsNv) if (cumpleCui(p)) dedCui += dc.porcentaje * pagadoCui / nCui;
+      dedCui = Math.min(dedCui, Math.max(0, cuotaDisponible - dedAlq - dedViv));
+    }
+
+    // bases con el límite conjunto del 25 % de la base liquidable (art. 64.1; 75.2.ª en conjunta):
+    // donaciones (62.4), cuotas sindicales (62.6) y partidos (62.8); primero las de mayor porcentaje
+    const b25 = [];
+    const add25 = (clave, base, pct) => { if (base > 0 && pct != null) b25.push({ clave, base, pct }); };
+    const dd = J.deduccion_donativos || {};
+    add25("donativos", personas.reduce((s, p) => s + num(p.donativos), 0), dd.porcentaje);
+    const ds = J.deduccion_cuotas_sindicales;
+    if (ds) add25("cuotasSindicales", personas.reduce((s, p) => s + (num(p.trabajo && p.trabajo.dinerarias) > 0 ? Math.min(num(p.cuotasSindicales), ds.base_maxima) : 0), 0), ds.porcentaje);
+    const dpp = J.deduccion_partidos;
+    if (dpp) add25("partidos", personas.reduce((s, p) => s + Math.min(num(p.cuotasPartidos), dpp.base_maxima), 0), dpp.porcentaje);
+    // mecenazgo de Navarra (DFL 2/2023): 80 % de los primeros 250 € y 40 % del resto
+    const dm = J.deduccion_mecenazgo;
+    if (dm) {
+      add25("mecenazgo", personas.reduce((s, p) => s + Math.min(num(p.mecenazgoNavarra), dm.primer_tramo), 0), dm.pct_primer_tramo);
+      add25("mecenazgo", personas.reduce((s, p) => s + Math.max(0, num(p.mecenazgoNavarra) - dm.primer_tramo), 0), dm.pct_resto);
+    }
+    // renovables (62.12), vehículos (62.13) y puntos de recarga (62.14), por sujeto pasivo
+    const dr = J.deduccion_renovables, dv13 = J.deduccion_vehiculo, dk = J.deduccion_recarga;
+    for (const p of personas) {
+      const inv = Math.max(0, num(p.inversionRenovables) - num(p.ayudaRenovables));
+      if (dr && inv > 0)
+        add25("renovables", inv, Math.min(dr.maximo, dr.base + [].concat(p.tipoRenovables || []).reduce((s, t) => s + num(dr.incrementos[t]), 0)));
+      const precio = num(p.compraVehiculoElectrico);
+      if (dv13 && precio > 0) {
+        const bv = Math.max(0, Math.min(precio, dv13.bases[p.categoriaVehiculo || "m1_n1"]) - num(p.ayudaVehiculo));
+        const bajas = enUf ? rentasUf <= dv13.rentas_unidad : rentasSp(p) <= dv13.rentas_individual;
+        const pv = p.vehiculoHibrido ? (bajas ? dv13.hibrido_rentas : dv13.hibrido) : (bajas ? dv13.electrico_rentas : dv13.electrico);
+        add25("vehiculo", bv, pv);
+      }
+      const rec = num(p.instalacionRecarga);
+      if (dk && rec > 0) {
+        const kw = num(p.potenciaRecarga);
+        const pk = kw > dk.kw_alta ? dk.alta : kw >= dk.kw_media ? dk.media : dk.general;
+        const tope = kw <= dk.kw_alta ? dk.base_normal : kw <= dk.kw_50 ? dk.base_hasta_50kw : dk.base_mas_50kw;
+        add25("recarga", Math.min(rec, tope), pk);
+      }
+    }
+    const ded25 = {};
+    if (b25.length) {
+      const lc = J.limite_conjunto_bases_25;
+      let cupo = (lc && lc.porcentaje_base_liquidable != null ? lc.porcentaje_base_liquidable : dd.limite_base_liquidable_pct) * (blg + bla);
+      let restoCuota = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedCui);
+      for (const x of b25.slice().sort((a, b) => b.pct - a.pct)) {
+        const b = Math.min(x.base, Math.max(0, cupo)); cupo -= b;
+        const d = Math.min(b * x.pct, restoCuota); restoCuota -= d;
+        ded25[x.clave] = (ded25[x.clave] || 0) + d;
+      }
+    }
+    const ded25Total = Object.values(ded25).reduce((s, v) => s + v, 0);
+
+    let cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedCui - ded25Total);
+    // eficiencia energética del edificio (DA 65.ª, apdo. 3, en 2025): 60 %, base hasta 5.000 €;
+    // detrás de la cuota líquida y hasta ella (R/07_forales.R)
+    const de65 = J.deduccion_eficiencia_edificio;
+    let dedEfi = 0;
+    const efi = personas.reduce((s, p) => s + num(p.eficienciaEnergeticaPagos), 0);
+    if (efi > 0 && de65 && de65.porcentaje != null) {
+      dedEfi = Math.min(Math.min(efi, de65.base_maxima_anual) * de65.porcentaje, cuotaLiquida);
+      cuotaLiquida -= dedEfi;
+    }
+    const dedCd = dedEman + dedPen + dedViu + dedNac;
     const detCd = {};
     if (dedEman > 0) detCd.emancipacion = red2(dedEman);
     if (dedPen > 0) detCd.pensionJubilacion = red2(dedPen);
+    if (dedViu > 0) detCd.pensionViudedad = red2(dedViu);
+    if (dedNac > 0) detCd.nacimientoCuidado = red2(dedNac);
     const detAut = { minimoPersonal: red2(dedMin), minimoFamiliar: red2(dedFam), trabajo: red2(dedTrabajo) };
     if (dedAlq > 0) detAut.alquilerVivienda = red2(dedAlq);
-    if (dedViv > 0) detAut.viviendaTransitoria = red2(dedViv);
-    if (dedDon > 0) detAut.donativos = red2(dedDon);
+    if (dedViv15 > 0) detAut.viviendaTransitoria = red2(dedViv15);
+    if (dedVii > 0) detAut.viviendaIntermedia = red2(dedVii);
+    if (dedCui > 0) detAut.cuidadoFamiliares = red2(dedCui);
+    for (const k of Object.keys(ded25)) if (ded25[k] > 0) detAut[k] = red2(ded25[k]);
+    if (dedEfi > 0) detAut.eficienciaEdificio = red2(dedEfi);
     return {
       modo, regimen: "foral_navarra", componentesRenta: r,
       baseImponibleGeneral: r.baseImponibleGeneral, baseImponibleAhorro: r.baseImponibleAhorro,
       reduccionesBase: { previsionSocial: redPsNv, pensionesCompensatorias: redPcNv }, baseLiquidableGeneral: blg, baseLiquidableAhorro: bla,
       minimoPersonalFamiliar: { total: red2(dedMin + dedFam) },
       cuotaIntegraEstatal: 0, cuotaIntegraAutonomica: red2(cuotaIntegra), cuotaIntegraTotal: red2(cuotaIntegra),
-      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq + dedViv + dedDon), detalle: detAut },
+      deduccionesAutonomicas: { total: red2(dedMin + dedFam + dedTrabajo + dedAlq + dedViv + dedCui + ded25Total + dedEfi), detalle: detAut },
       cuotaLiquidaEstatal: 0, cuotaLiquidaAutonomica: red2(cuotaLiquida), cuotaLiquidaTotal: red2(cuotaLiquida),
       deduccionRendimientosTrabajo: { total: 0, detalle: {} }, cuotaResultanteAutoliquidacion: red2(cuotaLiquida),   // DA 61.ª: solo régimen común
       retenciones: red2(r.retenciones), deduccionesCuotaDiferencial: { total: red2(dedCd), detalle: detCd },

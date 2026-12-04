@@ -84,6 +84,7 @@
     m.trabajo = null;
     if (salario > 0 || especie > 0) {
       const t = { dinerarias: salario, cotizacionesSs: cotizaciones(p, ctx), pensionJubilacion: !!p.pension,
+        ...(p.pensionViudedad ? { pensionViudedad: true } : {}),
         otrosPagadores: Math.min(pos(p.otrosPagadores), salario) };
       if (especie) t.especie = especie;
       if (pos(p.otrosGastos)) t.otrosGastos = pos(p.otrosGastos);
@@ -140,9 +141,22 @@
     if (p.cobraEmancipa) m.cobraEmancipa = true;
     if (pos(p.titularesAlquiler) >= 1) m.titularesAlquiler = Math.round(pos(p.titularesAlquiler));
     if (p.complementoMinimos) m.pensionComplementoMinimos = true;
+    if (p.pensionSovi) m.pensionSovi = true;
+    if (pos(p.prestacionNacimiento)) m.prestacionNacimiento = pos(p.prestacionNacimiento);   // Navarra, art. 68 quater
+    // Navarra: cuotas sindicales (62.6), partidos (62.8) y cuidado de familiares (62.9.c)
+    for (const k of ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar"]) if (pos(p[k])) m[k] = pos(p[k]);
+    // Navarra: mecenazgo, renovables (62.12), vehículo eléctrico (62.13) y recarga (62.14)
+    for (const k of ["mecenazgoNavarra", "inversionRenovables", "ayudaRenovables", "compraVehiculoElectrico", "ayudaVehiculo", "instalacionRecarga", "potenciaRecarga"])
+      if (pos(p[k])) m[k] = pos(p[k]);
+    const tiposRen = [["renSinEmisiones", "sin_emisiones"], ["renBateria", "bateria"], ["renCompartido", "compartido"]].filter(([k]) => p[k]).map(([, t]) => t);
+    if (pos(p.inversionRenovables) && tiposRen.length) m.tipoRenovables = tiposRen;
+    if (pos(p.compraVehiculoElectrico)) { if (p.vehiculoHibrido) m.vehiculoHibrido = true; if (p.categoriaVehiculo && p.categoriaVehiculo !== "m1_n1") m.categoriaVehiculo = p.categoriaVehiculo; }
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
+    // Navarra: vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª) y eficiencia energética (DA 65.ª)
+    if (pos(p.viviendaIntermedia)) m.viviendaIntermediaPagos = pos(p.viviendaIntermedia);
+    if (pos(p.eficienciaEnergetica)) m.eficienciaEnergeticaPagos = pos(p.eficienciaEnergetica);
     if (p.colectivoEspecial) m.colectivoEspecialVivienda = true;
     m.donativos = pos(p.donativos);
     m.donativosRecurrentes = !!p.donativosRec;
@@ -196,7 +210,7 @@
   const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo",
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
-    "viviendaTransitoriaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
+    "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
     "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses"]);
   function personaDesdeMiembro(m) {
     const p = personaInicial(0);
@@ -206,7 +220,8 @@
       edad: m.edad != null ? m.edad : 40, discapacidad: m.discapacidad || "no",
       movilidadReducida: !!m.movilidadReducida, ayudaTerceros: !!m.ayudaTerceros,
       desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12,
-      salario: n(t.dinerarias), pension: !!t.pensionJubilacion, ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
+      salario: n(t.dinerarias), pension: !!t.pensionJubilacion, pensionViudedad: !!t.pensionViudedad, pensionSovi: !!m.pensionSovi,
+      prestacionNacimiento: n(m.prestacionNacimiento), ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
       otrosPagadores: n(t.otrosPagadores), especie: n(t.especie), otrosGastos: n(t.otrosGastos),
       movilidad: !!t.movilidadGeografica, activoDiscapacidad: !!t.trabajadorActivoDiscapacidad,
       irregularImporte: n(t.rendimientoIrregular && t.rendimientoIrregular.importe),
@@ -219,7 +234,14 @@
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
       colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
       hijosAlimentos: n(m.hijosConAnualidad), hijosAlimentosDisc: n(m.hijosConAnualidadDiscapacidad),
-      cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos
+      cobraEmancipa: !!m.cobraEmancipa, titularesAlquiler: n(m.titularesAlquiler), complementoMinimos: !!m.pensionComplementoMinimos,
+      cuotasSindicales: n(m.cuotasSindicales), cuotasPartidos: n(m.cuotasPartidos), cuotasEmpleadaHogar: n(m.cuotasEmpleadaHogar),
+      mecenazgoNavarra: n(m.mecenazgoNavarra), inversionRenovables: n(m.inversionRenovables), ayudaRenovables: n(m.ayudaRenovables),
+      renSinEmisiones: (m.tipoRenovables || []).includes("sin_emisiones"), renBateria: (m.tipoRenovables || []).includes("bateria"),
+      renCompartido: (m.tipoRenovables || []).includes("compartido"),
+      compraVehiculoElectrico: n(m.compraVehiculoElectrico), ayudaVehiculo: n(m.ayudaVehiculo), vehiculoHibrido: !!m.vehiculoHibrido,
+      categoriaVehiculo: m.categoriaVehiculo || "m1_n1", instalacionRecarga: n(m.instalacionRecarga), potenciaRecarga: n(m.potenciaRecarga),
+      viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos)
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -516,7 +538,10 @@
     let h = `<h3 class="subtitulo-form">Trabajo o pensión</h3>
       ${importe(e, r + "salario", "Salario o pensión bruta anual", "Retribuciones dinerarias íntegras del certificado de retenciones de tu empresa o de la Seguridad Social.", { step: 100 })}
       ${casilla(e, r + "pension", "Es una pensión de jubilación de la Seguridad Social")}
-      ${reg === "foral_navarra" && p.pension ? casilla(e, r + "complementoMinimos", "La pensión lleva complemento a mínimos") : ""}
+      ${reg === "foral_navarra" ? casilla(e, r + "pensionViudedad", "Es una pensión de viudedad") : ""}
+      ${reg === "foral_navarra" && (p.pension || p.pensionViudedad) ? casilla(e, r + "complementoMinimos", "La pensión lleva complemento a mínimos") : ""}
+      ${reg === "foral_navarra" && p.pensionViudedad ? casilla(e, r + "pensionSovi", "Es una pensión del SOVI") : ""}
+      ${reg === "foral_navarra" ? importe(e, r + "prestacionNacimiento", "Prestación por nacimiento y cuidado de menor cobrada", "Súmala también al salario: en Navarra tributa, y se deduce el 25 % (menos con rentas de más de 30.000 €).", { step: 100 }) : ""}
       <div class="campo"><label for="${idCampo(r + "ss")}">Cotizaciones a la Seguridad Social</label>
         <div class="con-sufijo"><input type="text" data-importe id="${idCampo(r + "ss")}" data-k="${r}ss" min="0" step="10" inputmode="decimal" value="${imp(ssVal)}" aria-describedby="${idCampo(r + "ss")}-ay"><span>€</span></div>
         <p class="ayuda" id="${idCampo(r + "ss")}-ay">${ssAuto ? `Estimadas con los tipos del trabajador de ${ej} (contrato indefinido). Cámbialas si las conoces: vienen en tu certificado de retenciones.`
@@ -611,12 +636,33 @@
       viv += numero(e, r + "titularesAlquiler", "Personas que firman el contrato de alquiler", 'min="1" max="10" step="1"');
     }
     if (reg === "comun") viv += importe(e, r + "hipoteca", "Hipoteca de tu vivienda habitual comprada antes de 2013", `Capital, intereses y seguros vinculados pagados en ${ej} (régimen transitorio).`, { step: 100 });
+    if (reg === "foral_navarra") viv += importe(e, r + "hipoteca", "Préstamo de tu vivienda habitual comprada antes de 2013", `Capital, intereses y seguros vinculados pagados en ${ej}: deduces el 15 % (18 % con dos hijos menores, 30 % familia numerosa o monoparental), con 7.000 € de base.`, { step: 100 }) +
+      importe(e, r + "viviendaIntermedia", "Préstamo de tu vivienda habitual comprada entre 2013 y 2017", "Mismos porcentajes, y la base de 7.000 € se comparte con la de antes de 2013. Solo si tus bases no llegan a 24.000 € (más con hijos o discapacidad).", { step: 100 }) +
+      importe(e, r + "eficienciaEnergetica", `Pagado en ${ej} por obras de eficiencia energética del edificio de tu vivienda`, "Con certificado de eficiencia energética antes de 2026: deduces el 60 %, con 5.000 € de base al año.", { step: 100 });
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +
       casilla(e, r + "colectivoEspecial", "Pertenezco a un colectivo con deducción mayor (discapacidad de al menos el 65 %, dependencia o víctima de violencia)");
     if (reg === "comun") viv += importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
-    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos), abiertos, viv);
+    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica), abiertos, viv);
+    if (reg === "foral_navarra") {
+      const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar", "mecenazgoNavarra", "inversionRenovables", "compraVehiculoElectrico", "instalacionRecarga"];
+      h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,
+        `<div class="rejilla2">${importe(e, r + "cuotasSindicales", `Cuotas pagadas al sindicato en ${ej}`, "Deduces el 15 %, con 600 € de base, si cobras un sueldo o una pensión.")}
+          ${importe(e, r + "cuotasPartidos", `Cuotas o donaciones a partidos políticos en ${ej}`, "Deduces el 15 %, con 600 € de base.")}</div>` +
+        importe(e, r + "cuotasEmpleadaHogar", "Seguridad Social que pagas como empleador por quien cuida en casa a un menor de 16 años, a un mayor o a alguien con discapacidad", "Solo la parte del empleador, no la de la trabajadora. Deduces el 75 %; en pareja, la mitad cada uno.", { step: 50 }) +
+        importe(e, r + "mecenazgoNavarra", "Donaciones de mecenazgo a proyectos o entidades reconocidos por el Gobierno de Navarra", "Cultura, social, deporte o medio ambiente: deduces el 80 % de los primeros 250 € y el 40 % del resto.") +
+        `<div class="rejilla2">${importe(e, r + "inversionRenovables", "Placas solares u otra instalación renovable para autoconsumo, con informe de Industria", null, { step: 100 })}
+          ${importe(e, r + "ayudaRenovables", "Ayuda pública exenta recibida para esa instalación", null, { step: 100 })}</div>` +
+        (pos(p.inversionRenovables) ? casilla(e, r + "renSinEmisiones", "Produce electricidad sin emisiones (fotovoltaica, eólica…)") + casilla(e, r + "renBateria", "Tiene batería de más de 2 kWh") +
+          casilla(e, r + "renCompartido", "Autoconsumo compartido o comunidad energética") : "") +
+        `<div class="rejilla2">${importe(e, r + "compraVehiculoElectrico", `Precio de un coche o moto eléctrico o híbrido enchufable nuevo comprado en ${ej}`, null, { step: 100 })}
+          ${importe(e, r + "ayudaVehiculo", "Ayuda pública exenta para comprarlo", null, { step: 100 })}</div>` +
+        (pos(p.compraVehiculoElectrico) ? casilla(e, r + "vehiculoHibrido", "Es híbrido enchufable (no eléctrico puro)") +
+          selector(e, r + "categoriaVehiculo", "Tipo de vehículo", [["m1_n1", "Turismo o furgoneta"], ["l1_l2", "Ciclomotor o triciclo"], ["l3_l5", "Moto"], ["l6_l7", "Cuadriciclo"]]) : "") +
+        `<div class="rejilla2">${importe(e, r + "instalacionRecarga", "Punto de recarga instalado, con informe de Industria", null, { step: 100 })}
+          ${numero(e, r + "potenciaRecarga", "Potencia del punto de recarga (kW)", 'min="0" step="0.1"')}</div>`);
+    }
     return h;
   }
 

@@ -202,6 +202,22 @@ const EJEMPLOS = [
     cifras: [
       ["Deducción por vivienda en conjunta (30 % de 15.000 €)", 4500, l => l.deduccionesAutonomicas.detalle.viviendaTransitoria]
     ]
+  },
+  {
+    caso: "nc_viudedad_o25", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de la deducción por pensiones de viudedad del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: menor de 60 años con complemento a mínimos (pensión mínima de 9.275 €)",
+    anclas: ["**O25** (manual, pág. 287)", "**5.215 €**"],
+    cifras: [
+      ["Deducción por pensión de viudedad (14.490 − 9.275)", 5215, l => l.deduccionesCuotaDiferencial.detalle.pensionViudedad]
+    ]
+  },
+  {
+    caso: "nc_nacimiento_o20", fuente: "Hacienda Foral de Navarra", modo: "individual",
+    titulo: "Ejemplo de la deducción por prestación de nacimiento y cuidado de menor del Manual teórico Renta y Patrimonio 2025 de la Hacienda Foral de Navarra: sueldo de 18.000 € y 3.360 € de prestación",
+    anclas: ["**O20** (manual, pág. 53)", "**840 €**"],
+    cifras: [
+      ["Deducción por prestación de nacimiento (25 % de 3.360 €)", 840, l => l.deduccionesCuotaDiferencial.detalle.nacimientoCuidado]
+    ]
   }
 ];
 function comprobarEjemplos(CASOS, PS, docs) {

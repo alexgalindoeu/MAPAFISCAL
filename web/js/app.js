@@ -289,7 +289,14 @@
     familiaNumerosa: "Deducción por familia numerosa", discapacidadFamiliaresCargo: "Deducción por familiares con discapacidad a cargo",
     alquilerVivienda: "Deducción por alquiler de vivienda habitual", adquisicionVivienda: "Deducción por adquisición de vivienda habitual",
     emancipacion: "Deducción por arrendamiento para emancipación", pensionJubilacion: "Deducción por pensiones de jubilación bajas",
-    viviendaTransitoria: "Deducción por inversión en vivienda habitual (régimen transitorio)", donativos: "Deducción por donativos (Ley 49/2002)"
+    viviendaTransitoria: "Deducción por inversión en vivienda habitual (régimen transitorio)", donativos: "Deducción por donativos (Ley 49/2002)",
+    cuidadoFamiliares: "Deducción por cuidado de familiares (cotizaciones de la persona empleada del hogar)",
+    cuotasSindicales: "Deducción por cuotas sindicales", partidos: "Deducción por cuotas y aportaciones a partidos políticos",
+    mecenazgo: "Deducción por mecenazgo (Navarra)", renovables: "Deducción por instalaciones de energías renovables",
+    vehiculo: "Deducción por vehículo eléctrico o híbrido enchufable", recarga: "Deducción por puntos de recarga",
+    pensionViudedad: "Deducción por pensiones de viudedad", nacimientoCuidado: "Deducción por prestación de nacimiento y cuidado de menor",
+    eficienciaEdificio: "Deducción por obras de eficiencia energética del edificio",
+    viviendaIntermedia: "Deducción por inversión en vivienda habitual (compras de 2013 a 2017)"
   };
   // bloque de params del que sale cada deducción estatal o foral (para citar su norma y su estado)
   const BLOQUE_DED = {
@@ -298,7 +305,11 @@
     emancipacion: "deduccion_emancipacion", pensionJubilacion: "deduccion_pension_jubilacion",
     viviendaTransitoria: "deduccion_vivienda_transitoria", donativos: "deduccion_donativos",
     maternidad: "deduccion_maternidad", familiaNumerosa: "deduccion_familia_numerosa_y_discapacidad_cargo",
-    discapacidadFamiliaresCargo: "deduccion_familia_numerosa_y_discapacidad_cargo"
+    discapacidadFamiliaresCargo: "deduccion_familia_numerosa_y_discapacidad_cargo",
+    cuidadoFamiliares: "deduccion_cuidado_familiares", cuotasSindicales: "deduccion_cuotas_sindicales", partidos: "deduccion_partidos",
+    mecenazgo: "deduccion_mecenazgo", renovables: "deduccion_renovables", vehiculo: "deduccion_vehiculo", recarga: "deduccion_recarga",
+    pensionViudedad: "deduccion_pension_viudedad", nacimientoCuidado: "deduccion_nacimiento_cuidado",
+    eficienciaEdificio: "deduccion_eficiencia_edificio", viviendaIntermedia: "deduccion_vivienda_intermedia"
   };
   function bloqueDed(reg, id) {
     const fuente = reg === "foral_navarra" ? P.navarra : reg === "foral_pais_vasco" ? P.foral_pv : P.estatal;

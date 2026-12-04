@@ -2211,3 +2211,99 @@ desde la compra).
 | 2026 | 13.362 | 7.650 | 40.000 × 7.650 / 13.362 = 22.900,76 |
 
 En 2026 el resultado cambia: con la fecha fija salían 22.420,56 €.
+
+## Navarra, tanda 2 (2026-12-03)
+
+Deducciones de la cuota que faltaban en Navarra (2025; 2026 hereda). Fuente: BOE, texto
+consolidado del DFL 4/2008 (TR IRPF Navarra), y Hacienda Foral de Navarra, Manual teórico de
+la campaña de 2025. Tests en `tests/testthat/test-navarra-tanda2.R`; casos `nc_*` de la
+sección 15h y siguientes de `tools/validar_js.R`. En todos, sueldo sin cotizaciones: la base
+liquidable es el sueldo.
+
+### Grupo 1: cuidado de familiares, sindicatos, partidos y límite del 25 %
+
+- **Cuidado de familiares (art. 62.9.c; manual, págs. 231 y 232).** 75 % de las cuotas de
+  empleador por la persona empleada del hogar. Madre sola con un hijo de 5 años que paga
+  3.000 €: 0,75 × 3.000 = **2.250 €** (`nc_cuidado_monoparental`). En pareja con el hijo, la
+  mitad cada uno: **1.125 €** y **1.125 €**; en conjunta, **2.250 €**. Pareja sin hijos en la que
+  solo uno tiene 65 años o más (70 años): ese deduce el total, **2.250 €**, aunque pague el
+  otro, y el otro 0 (`nc_cuidado_pareja_mayor`). Con un hijo de 16 años y nadie mayor: 0.
+- **Cuotas sindicales (art. 62.6) y partidos (art. 62.8; manual, pág. 252).** 15 % con 600 € de
+  base. Sindicato 300 → **45 €**; 800 → 0,15 × 600 = **90 €**. Partidos 200 → **30 €**; 1.000 →
+  **90 €** (`nc_sindicato_partidos`: 90 + 30). Sin rendimientos del trabajo, sin deducción
+  sindical.
+- **Límite conjunto del 25 % (art. 64.1).** Base liquidable 20.000 €: cupo de bases 5.000 €.
+  Donación de 6.000 € y 600 € de sindicato: primero la del mayor porcentaje, la donación:
+  0,25 × 5.000 = **1.250 €**; el sindicato ya no cabe: 0 (`nc_limite25_donativos`). La norma no
+  fija el orden entre deducciones: el motor toma el más favorable. `nc_sindicato_pareja_conjunta`
+  comprueba la paridad R ↔ JS con dos sujetos pasivos y las dos modalidades.
+
+### Grupo 2: mecenazgo, renovables, vehículos, recarga y límite del 25 %
+
+Todas estas bases comparten el cupo del 25 % de la base liquidable (art. 64.1); se llenan
+primero las de mayor porcentaje.
+
+- **Mecenazgo (DFL 2/2023; manual, págs. 251 y 252).** 400 € → 0,80 × 250 + 0,40 × 150 =
+  **260 €** (`nc_mecenazgo`); 100 € → **80 €**.
+- **Renovables (art. 62.12; manual, pág. 255).** Fotovoltaica con batería de 8.000 €: 15 + 10
+  (sin emisiones) + 10 (batería) = 35, con tope del 30 %. Base liquidable 34.000 € (cupo 8.500):
+  0,30 × 8.000 = **2.400 €** (`nc_renovables_bateria`). Con base liquidable 20.000 € (cupo
+  5.000): 0,30 × 5.000 = **1.500 €**. Sin incrementos: 0,15 × 8.000 = 1.200 €.
+- **Vehículos (art. 62.13; manual, págs. 256 y 257).** Eléctrico de 40.000 € (base máxima
+  35.000 €). Rentas de 40.000 €: 30 % y cupo de 10.000 €: **3.000 €**. Rentas de 24.000 €
+  (≤ 30.000): 35 % y cupo de 6.000 €: **2.100 €** (`nc_vehiculo_rentas_bajas`). Ciclomotor de
+  12.000 € (base máxima 5.000 €) con rentas de 29.000 €: 0,35 × 5.000 = **1.750 €**. Híbrido
+  enchufable de 40.000 € con 5.000 € de ayuda y rentas altas: 0,05 × (35.000 − 5.000) =
+  **1.500 €** (la ayuda se resta después del tope). En pareja, el límite de rentas es de 60.000 €
+  para la unidad familiar (`nc_vehiculo_pareja`: 25.000 + 30.000 = 55.000 → 35 %). El ejemplo de
+  la ficha usa rentas de 45.000 € con base liquidable de 40.000 € (rentas exentas); el motor no
+  modela las exentas y el test usa un sueldo de 40.000 €, con el mismo resultado.
+- **Recarga (art. 62.14; manual, pág. 257).** 1.500 € a 7,4 kW: 0,17 × 1.500 = **255 €**. 6.000 €
+  a 11 kW: 0,17 × 5.000 = **850 €** (`nc_recarga`). 1.000 € a 3,7 kW: 0,15 × 1.000 = 150 €.
+- **Límite del 25 % con mecenazgo y vehículo.** Base liquidable 20.000 € (cupo 5.000 €):
+  mecenazgo de 250 € al 80 % = **200 €**; el vehículo eléctrico (rentas de 20.000 €, 35 %) entra
+  con los 4.750 € que quedan: 0,35 × 4.750 = **1.662,50 €** (`nc_limite25_mecenazgo_vehiculo`).
+  La ficha lo calcula al 30 % (rentas de más de 30.000 €): 200 + 0,30 × 4.750 = 1.625 €.
+
+### Grupo 3: viudedad y prestación por nacimiento (cuota diferencial, reembolsables)
+
+- **Viudedad (art. 68.A; manual, págs. 286 y 287).** Diferencia hasta 14.490 €.
+  - **O25** (manual, pág. 287): viudedad con complemento a mínimos, menor de 60 años (mínima
+    9.275 €): 14.490 − 9.275 = **5.215 €** (`nc_viudedad_o25`). Con 60 a 64 años (11.452 €):
+    **3.038 €**.
+  - Sin complemento, 62 años y 11.000 € (por debajo de la mínima, 11.452 €): **0**.
+  - Sin complemento, 62 años, 13.000 € y 8.000 € de intereses: deducción 1.490 €; rentas
+    21.000 + 1.490 = 22.490, exceso sobre 21.619,59 = 870,41 → **619,59 €** (`nc_viudedad_limite`).
+  - SOVI de 7.840 € a los 70 años: 14.490 − 7.840 = **6.650 €**; sus rentas más la deducción
+    (14.490) no pasan del límite. En pareja (`nc_viudedad_sovi_pareja`), el límite es de
+    28.980 € para la unidad familiar: 7.840 + 15.000 + 6.650 = 29.490, exceso 510 → 6.140 €.
+  - Estado `provisional`: no se modelan los días parciales, la renta garantizada o el IMV, el
+    Impuesto sobre el Patrimonio ni la suma con otras pensiones.
+- **Prestación por nacimiento y cuidado de menor (art. 68 quater; manual, pág. 286).**
+  - **O20** (manual, pág. 53): sueldo de 18.000 € y 3.360 € de prestación (rentas 21.360 €):
+    0,25 × 3.360 = **840 €** (`nc_nacimiento_o20`).
+  - 6.000 € con rentas de 45.000 €: 25 − 10 × 15.000 / 30.000 = 20 % → **1.200 €**. Con
+    47.000 € (`nc_nacimiento_rentas_altas`): 25 − 10 × 17.000 / 30.000 = 19,33 % → 1.159,80 €.
+  - Estado `provisional`: el tope de la base (prestación máxima de la Seguridad Social por
+    hijo) no está cuantificado en el manual y no se aplica.
+
+### Grupo 4: vivienda comprada de 2013 a 2017 y eficiencia energética del edificio
+
+- **Vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª; manual, págs. 236 y 237).** Mismos
+  porcentajes que la DT 15.ª (15 / 18 / 30 %) y la misma base máxima (7.000 € en individual,
+  15.000 € en conjunta), compartida con ella. Solo si la suma de bases imponibles general y del
+  ahorro, menos las pensiones compensatorias, es **inferior** a 24.000 € (27.000 € con uno o dos
+  descendientes, 30.000 € con tres o más, familia numerosa o monoparental; el doble en conjunta).
+  - Intereses de 23.900 € y 8.000 € pagados: 15 % de 7.000 = **1.050 €** (`nc_vivienda_intermedia`).
+    Con 24.000 € justos: **0**.
+  - Un hijo de 8 años con discapacidad del 33 %: límite 27.000 + 1.500 = 28.500; con 28.000 € de
+    intereses, **1.050 €** (`nc_vivienda_intermedia_hijo_disc`).
+  - Base compartida: 5.000 € de la vivienda anterior a 2013 (15 % = 750 €) y 4.000 € de la de
+    2013-2017, que solo tiene 2.000 € de base libre: **300 €** (`nc_vivienda_base_compartida`).
+  - Estado `provisional`: no se modelan el límite de 120.000 / 240.000 € para el conjunto de
+    periodos ni la exigencia de vivienda protegida en las compras de 2016 y 2017.
+- **Eficiencia energética del edificio (DA 65.ª; manual, págs. 277 y 278).** 60 % de lo pagado,
+  con 5.000 € de base al año; se aplica detrás de la cuota líquida y hasta ella.
+  - Sueldo de 40.000 € y 8.000 € pagados: 0,60 × 5.000 = **3.000 €** (`nc_eficiencia_edificio`).
+  - Estado `provisional`: no se modelan la base acumulada de 15.000 €, el arrastre del exceso a
+    cuatro años ni la resta de subvenciones exentas.

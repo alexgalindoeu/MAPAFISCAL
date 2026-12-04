@@ -112,6 +112,8 @@ params_confirmados <- function(t) {
     # emancipación (provisional) es incompatible con la de alquiler: fuera
     P$jurisdiccion$deduccion_emancipacion <- NULL
     P$jurisdiccion$deduccion_pension_jubilacion <- NULL
+    P$jurisdiccion$deduccion_pension_viudedad <- NULL
+    P$jurisdiccion$deduccion_nacimiento_cuidado <- NULL
   }
   P
 }

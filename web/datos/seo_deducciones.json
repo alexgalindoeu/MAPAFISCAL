@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-02",
+ "generado": "2026-12-04",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -2099,6 +2099,83 @@
      "estado": "confirmado",
      "porcentaje": 0.25,
      "limite_base_liquidable_pct": 0.25
+    },
+    "deduccion_cuotas_sindicales": {
+     "norma": "Art. 62.6 DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.6; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas sindicales (art. 62.6 TRIRPF)», pág. 252 («el 15 por ciento de las cuotas sindicales»; «límite máximo de 600 euros anuales»; «Los sujetos pasivos obtengan rendimientos del trabajo»)",
+     "estado": "confirmado",
+     "porcentaje": 0.15,
+     "base_maxima": 600
+    },
+    "deduccion_partidos": {
+     "norma": "Art. 62.8 DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.8; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por cuotas y aportaciones a partidos políticos (art. 62.8 TRIRPF)», pág. 252 («el 15 por ciento de las cuotas de afiliación y las aportaciones»; «límite máximo de 600 euros anuales»)",
+     "estado": "confirmado",
+     "porcentaje": 0.15,
+     "base_maxima": 600
+    },
+    "deduccion_cuidado_familiares": {
+     "norma": "Art. 62.9.c) DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.9.c); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Por cuidado de descendientes, ascendientes, otros parientes y personas con discapacidad», págs. 231 y 232 («el 75 por ciento de las cantidades satisfechas ... por las cotizaciones a la Seguridad Social a cargo de la persona empleadora»; «Descendientes menores de 16 años»; «El propio sujeto pasivo si éste ha cumplido los 65 años o acredita una discapacidad igual o superior al 65%»; «cada uno de ellos por la mitad»)",
+     "estado": "confirmado",
+     "porcentaje": 0.75,
+     "edad_hijo_max": 16,
+     "edad_propia": 65,
+     "discapacidad_propia": "65_mas"
+    },
+    "deduccion_mecenazgo": {
+     "norma": "DFL 2/2023, de 24 de mayo (texto refundido del régimen tributario de las fundaciones y del mecenazgo), títulos del mecenazgo cultural, social, medioambiental y deportivo; art. 64.1 TR IRPF Navarra",
+     "fuente": "BOE-A-2023-16401 (texto consolidado del DFL 2/2023, actualizado al 31-12-2024); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Incentivos fiscales al mecenazgo», págs. 251 y 252 («el límite del 80 por ciento de los primeros 250 ... se aplicará a cada tipo de mecenazgo»; límite conjunto con las cuotas sindicales, los partidos y las inversiones en renovables, vehículos y recarga)",
+     "estado": "confirmado",
+     "primer_tramo": 250,
+     "pct_primer_tramo": 0.8,
+     "pct_resto": 0.4
+    },
+    "deduccion_renovables": {
+     "norma": "Art. 62.12 DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.12; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversiones en instalaciones de energías renovables (Art. 62.12 TRIRPF)», pág. 255 («el 15 por ciento»; «sin que en ningún caso supere el 30 por ciento»; 10 puntos sin emisiones y con batería de más de 2 kWh; 5 puntos por microrred, autoconsumo compartido o comunidad energética, comunidad de vecinos e instalación térmica conectada a calefacción o ACS)",
+     "estado": "confirmado",
+     "base": 0.15,
+     "maximo": 0.3,
+     "incrementos": {
+      "sin_emisiones": 0.1,
+      "bateria": 0.1,
+      "microrred": 0.05,
+      "compartido": 0.05,
+      "comunidad_vecinos": 0.05,
+      "termica_conectada": 0.05
+     }
+    },
+    "deduccion_vehiculo": {
+     "norma": "Art. 62.13 DFL 4/2008 (TR IRPF Navarra), redacción de la LF 20/2024 (sin bicicletas desde 2025)",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.13; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vehículos eléctricos o híbridos enchufables (Art. 62.13 TRIRPF)», págs. 256 y 257 («del 30 por ciento si son vehículos eléctricos y del 5 por ciento si son vehículos híbridos enchufables»; bases de 35.000, 5.000, 10.000 y 15.000 euros; «no superen 30.000 euros ... al 35 por ciento ... al 10 por ciento»; «60.000 euros»)",
+     "estado": "confirmado",
+     "electrico": 0.3,
+     "hibrido": 0.05,
+     "electrico_rentas": 0.35,
+     "hibrido_rentas": 0.1,
+     "rentas_individual": 30000,
+     "rentas_unidad": 60000,
+     "bases": {
+      "m1_n1": 35000,
+      "l1_l2": 5000,
+      "l3_l5": 10000,
+      "l6_l7": 15000
+     }
+    },
+    "deduccion_recarga": {
+     "norma": "Art. 62.14 DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+     "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 62.14; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en sistemas de recarga (Art. 62.14 TRIRPF)», pág. 257 (potencia «igual o superior a 7,4 kW e igual o inferior a 22 kW» y «superior a 22 kW»; «a) ... potencia normal: 5.000 euros. b) ... hasta 50 kW: 25.000 euros. c) ... más de 50 kW: 200.000 euros»)",
+     "estado": "confirmado",
+     "general": 0.15,
+     "media": 0.17,
+     "alta": 0.2,
+     "kw_media": 7.4,
+     "kw_alta": 22,
+     "kw_50": 50,
+     "base_normal": 5000,
+     "base_hasta_50kw": 25000,
+     "base_mas_50kw": 200000
     }
    }
   }

@@ -376,6 +376,38 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     ded_pen <- ded_pen + max(0, d - max(0, rentas_lim + d - lim))
   }
 
+  # Pensiones de viudedad (art. 68.A, cuota diferencial): la diferencia hasta 14.490 €. Con
+  # complemento a mínimos (A.1), sin límite de rentas; sin él (A.2), la pensión tiene que superar
+  # la mínima de su edad, y el SOVI (A.3) no la exige; en los dos, límite de 21.619,59 € (28.980 €
+  # las rentas de la unidad familiar), contando la deducción. No modelados: días parciales, renta
+  # garantizada o IMV, Impuesto sobre el Patrimonio y otras pensiones que se sumen a la de viudedad.
+  dpv <- J$deduccion_pension_viudedad; ded_viu <- 0
+  if (!is.null(dpv)) for (p in contribs_nv) {
+    tr <- p$trabajo
+    pen <- tr$dinerarias %||% 0
+    if (!isTRUE(tr$pension_viudedad) || pen <= 0 || pen >= dpv$umbral) next
+    comp <- isTRUE(p$pension_complemento_minimos); sovi <- isTRUE(p$pension_sovi)
+    e <- p$edad %||% 0; m <- dpv$minimas
+    minima <- if (e >= 65 || identical(p$discapacidad, "65_mas")) m$viudedad_65 else if (e >= 60) m$viudedad_60_64 else m$viudedad_menor_60
+    if (!comp && !sovi && pen <= minima) next
+    d <- dpv$umbral - pen
+    lim <- if (comp) Inf else if (en_uf) dpv$rentas_max_unidad_familiar else dpv$rentas_max_individual
+    rentas_lim <- if (en_uf) rentas_uf else rentas_sp(p)
+    ded_viu <- ded_viu + max(0, d - max(0, rentas_lim + d - lim))
+  }
+
+  # Prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial): 25 % con
+  # rentas de hasta 30.000 €; por encima, 25 − 10 × (rentas − 30.000) / 30.000 puntos. La
+  # prestación tributa como trabajo y va también en el sueldo. No modelado: el tope de la
+  # prestación máxima de la Seguridad Social por hijo (el manual no da la cifra).
+  dn <- J$deduccion_nacimiento_cuidado; ded_nac <- 0
+  if (!is.null(dn)) for (p in contribs_nv) {
+    pr <- p$prestacion_nacimiento %||% 0
+    if (pr <= 0) next
+    pct <- red2(max(0, dn$porcentaje - dn$coeficiente * max(0, rentas_sp(p) - dn$umbral) / dn$umbral))
+    ded_nac <- ded_nac + pr * pct / 100
+  }
+
   # Donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 % de lo donado; la base no pasa del 25 % de
   # la base liquidable del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
   # Vivienda habitual adquirida antes de 2013 (DT 15.ª y art. 62.1.a y g a 31-12-2012): 15 %,
@@ -393,23 +425,142 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     ded_viv <- min(min(viv, base_max) * pct, max(0, cuota_disponible - ded_alq))
   }
 
-  dd <- J$deduccion_donativos; ded_don <- 0
-  donado <- sum(vapply(personas, function(p) p$donativos %||% 0, numeric(1)))
-  if (donado > 0 && !is.null(dd$porcentaje))
-    ded_don <- min(min(donado, dd$limite_base_liquidable_pct * (blg + bla)) * dd$porcentaje,
-                   max(0, cuota_disponible - ded_alq - ded_viv))
+  # Vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª): los mismos porcentajes y la misma base
+  # máxima que la DT 15.ª (compartida con ella), solo si la «suma de bases» (bases imponibles
+  # general y del ahorro menos las pensiones compensatorias) es INFERIOR al límite, que depende
+  # de los descendientes y sube por cada sujeto pasivo o descendiente con discapacidad.
+  di <- J$deduccion_vivienda_intermedia; ded_vii <- 0
+  vii <- sum(vapply(personas, function(p) p$vivienda_intermedia_pagos %||% 0, numeric(1)))
+  if (vii > 0 && !is.null(di) && !is.null(dv$porcentaje_general)) {
+    hijos_uf_v <- length(Filter(function(d) (d$edad %||% 99) < 18, descendientes(hogar)))
+    fn_mono <- !identical(hogar$familia_numerosa %||% "no", "no") || !identical(hogar$titulo_monoparental %||% "no", "no")
+    pct_v <- if (fn_mono) dv$porcentaje_familia_numerosa
+             else if (hijos_uf_v >= dv$hijos_minimos) dv$porcentaje_dos_hijos else dv$porcentaje_general
+    base_max_v <- if (modo == "conjunta") dv$base_maxima_conjunta else dv$base_maxima_individual
+    lim_desc <- (mf$limite_rentas_familiar %||% 8000)
+    desc_v <- Filter(function(d) (d$rentas_propias %||% 0) <= lim_desc &&
+                       ((d$edad %||% 0) < (mf$edad_maxima_descendiente %||% 30) || !identical(d$discapacidad %||% "no", "no")),
+                     descendientes(hogar))
+    tabla <- if (modo == "conjunta") di$limite_conjunta else di$limite_individual
+    limite <- if (fn_mono || length(desc_v) >= 3) tabla$tres_o_numerosa
+              else if (length(desc_v) >= 1) tabla$uno_dos_descendientes else tabla$general
+    sps_v <- if (modo == "conjunta") declarantes(hogar) else contribs_nv
+    for (p in sps_v) limite <- limite + (di$incremento_sujeto[[p$discapacidad %||% "no"]] %||% 0)
+    inc_d <- if (modo == "conjunta") di$incremento_descendiente$conjunta else di$incremento_descendiente$individual
+    for (d in desc_v) limite <- limite + (inc_d[[d$discapacidad %||% "no"]] %||% 0)
+    suma_bases <- sum(vapply(seq_along(bases), function(i) blg_i[i] + bases[[i]]$ps + bla_i[i], numeric(1)))
+    if (suma_bases < limite) {
+      base_rest <- max(0, base_max_v - min(viv, base_max_v))
+      ded_vii <- min(min(vii, base_rest) * pct_v, max(0, cuota_disponible - ded_alq - ded_viv))
+    }
+  }
+  ded_viv15 <- ded_viv
+  ded_viv <- ded_viv + ded_vii
 
-  cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_don)
-  ded_cd <- ded_eman + ded_pen
+  # Cuidado de familiares (art. 62.9.c): 75 % de las cuotas de empleador pagadas a la Seguridad
+  # Social por la persona empleada del hogar que cuida de un hijo menor de 16 años, de un
+  # ascendiente o persona con discapacidad por los que se aplica el mínimo familiar, o del propio
+  # sujeto pasivo con 65 años o más o una discapacidad del 65 % o más. Sin tope ni límite de
+  # rentas. En pareja, la mitad cada uno; si solo uno cumple las condiciones, el total (manual,
+  # pág. 231). No modelados: suegros, hermanos o tíos convivientes.
+  dc <- J$deduccion_cuidado_familiares; ded_cui <- 0
+  pagado_cui <- sum(vapply(declarantes(hogar), function(p) p$cuotas_empleada_hogar %||% 0, numeric(1)))
+  if (pagado_cui > 0 && !is.null(dc$porcentaje)) {
+    comun_cui <- any(vapply(descendientes(hogar), function(d) (d$edad %||% 99) < dc$edad_hijo_max, logical(1))) ||
+      any(vapply(ascendientes(hogar), function(a) (a$rentas_propias %||% 0) <= (mf$limite_rentas_familiar %||% 8000) &&
+                   ((a$edad %||% 0) >= 65 || !identical(a$discapacidad %||% "no", "no")), logical(1)))
+    cumple_cui <- function(p) comun_cui || (p$edad %||% 0) >= dc$edad_propia || identical(p$discapacidad, dc$discapacidad_propia)
+    n_cui <- sum(vapply(declarantes(hogar), cumple_cui, logical(1)))
+    if (n_cui > 0) for (p in contribs_nv)
+      if (cumple_cui(p)) ded_cui <- ded_cui + dc$porcentaje * pagado_cui / n_cui
+    ded_cui <- min(ded_cui, max(0, cuota_disponible - ded_alq - ded_viv))
+  }
+
+  # Deducciones cuyas bases comparten el límite del 25 % de la base liquidable (art. 64.1; en
+  # conjunta, la suma de las de todos los miembros, art. 75.2.ª): donaciones (62.4), cuotas
+  # sindicales (62.6, solo con rendimientos del trabajo) y cuotas y aportaciones a partidos
+  # (62.8), con 600 € de base máxima por sujeto pasivo. La norma no fija el orden: se llenan
+  # primero las de mayor porcentaje (el más favorable; orden provisional).
+  b25 <- list()
+  add25 <- function(clave, base, pct) if (base > 0 && !is.null(pct)) b25[[length(b25) + 1]] <<- list(clave = clave, base = base, pct = pct)
+  dd <- J$deduccion_donativos
+  add25("donativos", sum(vapply(personas, function(p) p$donativos %||% 0, numeric(1))), dd$porcentaje)
+  ds <- J$deduccion_cuotas_sindicales
+  if (!is.null(ds)) add25("cuotas_sindicales", sum(vapply(personas, function(p)
+    if ((p$trabajo$dinerarias %||% 0) > 0) min(p$cuotas_sindicales %||% 0, ds$base_maxima) else 0, numeric(1))), ds$porcentaje)
+  dpp <- J$deduccion_partidos
+  if (!is.null(dpp)) add25("partidos", sum(vapply(personas, function(p) min(p$cuotas_partidos %||% 0, dpp$base_maxima), numeric(1))), dpp$porcentaje)
+  # Mecenazgo social, medioambiental, deportivo y cultural (DFL 2/2023): 80 % de los primeros
+  # 250 € y 40 % del resto (el motor trata lo donado como un solo tipo de mecenazgo)
+  dm <- J$deduccion_mecenazgo
+  if (!is.null(dm)) {
+    mec <- vapply(personas, function(p) p$mecenazgo_navarra %||% 0, numeric(1))
+    add25("mecenazgo", sum(pmin(mec, dm$primer_tramo)), dm$pct_primer_tramo)
+    add25("mecenazgo", sum(pmax(0, mec - dm$primer_tramo)), dm$pct_resto)
+  }
+  # Renovables (62.12), vehículos eléctricos o híbridos enchufables nuevos (62.13) y puntos de
+  # recarga (62.14), por sujeto pasivo; las subvenciones exentas se restan de la base (en los
+  # vehículos, después del tope de su categoría)
+  dr <- J$deduccion_renovables; dv13 <- J$deduccion_vehiculo; dk <- J$deduccion_recarga
+  for (p in personas) {
+    inv <- max(0, (p$inversion_renovables %||% 0) - (p$ayuda_renovables %||% 0))
+    if (!is.null(dr) && inv > 0)
+      add25("renovables", inv, min(dr$maximo, dr$base + sum(vapply(as.character(unlist(p$tipo_renovables)),
+                                                                  function(t) dr$incrementos[[t]] %||% 0, numeric(1)))))
+    precio <- p$compra_vehiculo_electrico %||% 0
+    if (!is.null(dv13) && precio > 0) {
+      bv <- max(0, min(precio, dv13$bases[[p$categoria_vehiculo %||% "m1_n1"]]) - (p$ayuda_vehiculo %||% 0))
+      bajas <- if (en_uf) rentas_uf <= dv13$rentas_unidad else rentas_sp(p) <= dv13$rentas_individual
+      pv <- if (isTRUE(p$vehiculo_hibrido)) (if (bajas) dv13$hibrido_rentas else dv13$hibrido)
+            else if (bajas) dv13$electrico_rentas else dv13$electrico
+      add25("vehiculo", bv, pv)
+    }
+    rec <- p$instalacion_recarga %||% 0
+    if (!is.null(dk) && rec > 0) {
+      kw <- p$potencia_recarga %||% 0
+      pk <- if (kw > dk$kw_alta) dk$alta else if (kw >= dk$kw_media) dk$media else dk$general
+      tope <- if (kw <= dk$kw_alta) dk$base_normal else if (kw <= dk$kw_50) dk$base_hasta_50kw else dk$base_mas_50kw
+      add25("recarga", min(rec, tope), pk)
+    }
+  }
+  ded25 <- list()
+  if (length(b25)) {
+    cupo <- (J$limite_conjunto_bases_25$porcentaje_base_liquidable %||% dd$limite_base_liquidable_pct) * (blg + bla)
+    resto_cuota <- max(0, cuota_disponible - ded_alq - ded_viv - ded_cui)
+    for (x in b25[order(-vapply(b25, function(x) x$pct, numeric(1)))]) {
+      b <- min(x$base, max(0, cupo)); cupo <- cupo - b
+      d <- min(b * x$pct, resto_cuota); resto_cuota <- resto_cuota - d
+      ded25[[x$clave]] <- (ded25[[x$clave]] %||% 0) + d
+    }
+  }
+  ded_25 <- sum(vapply(ded25, identity, numeric(1)))
+
+  cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_cui - ded_25)
+  # Eficiencia energética del edificio (DA 65.ª, apdo. 3, en 2025): 60 % de lo pagado por obras de
+  # mejora en el edificio residencial, base máxima de 5.000 € al año. El manual la sitúa detrás
+  # de la cuota líquida (pág. 277) sin decir si se devuelve: se aplica hasta la cuota líquida.
+  # No modelados: el límite acumulado de 15.000 € ni el arrastre del exceso a 4 años.
+  de65 <- J$deduccion_eficiencia_edificio; ded_efi <- 0
+  efi <- sum(vapply(personas, function(p) p$eficiencia_energetica_pagos %||% 0, numeric(1)))
+  if (efi > 0 && !is.null(de65$porcentaje)) {
+    ded_efi <- min(min(efi, de65$base_maxima_anual) * de65$porcentaje, cuota_liquida)
+    cuota_liquida <- cuota_liquida - ded_efi
+  }
+  ded_cd <- ded_eman + ded_pen + ded_viu + ded_nac
   cuota_diferencial <- cuota_liquida - rentas$retenciones - ded_cd
   tme <- if (bit > 0) cuota_liquida / bit else 0
   det_cd <- list()
   if (ded_eman > 0) det_cd$emancipacion <- red2(ded_eman)
   if (ded_pen > 0) det_cd$pension_jubilacion <- red2(ded_pen)
+  if (ded_viu > 0) det_cd$pension_viudedad <- red2(ded_viu)
+  if (ded_nac > 0) det_cd$nacimiento_cuidado <- red2(ded_nac)
   det_aut <- list(minimo_personal = red2(ded_min), minimo_familiar = red2(ded_fam), trabajo = red2(ded_trabajo))
   if (ded_alq > 0) det_aut$alquiler_vivienda <- red2(ded_alq)
-  if (ded_viv > 0) det_aut$vivienda_transitoria <- red2(ded_viv)
-  if (ded_don > 0) det_aut$donativos <- red2(ded_don)
+  if (ded_viv15 > 0) det_aut$vivienda_transitoria <- red2(ded_viv15)
+  if (ded_vii > 0) det_aut$vivienda_intermedia <- red2(ded_vii)
+  if (ded_cui > 0) det_aut$cuidado_familiares <- red2(ded_cui)
+  for (k in names(ded25)) if (ded25[[k]] > 0) det_aut[[k]] <- red2(ded25[[k]])
+  if (ded_efi > 0) det_aut$eficiencia_edificio <- red2(ded_efi)
 
   list(
     modo = modo,
@@ -424,7 +575,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     cuota_integra_estatal = 0,
     cuota_integra_autonomica = red2(cuota_integra),
     cuota_integra_total = red2(cuota_integra),
-    deducciones_autonomicas = list(total = red2(ded_min + ded_fam + ded_trabajo + ded_alq + ded_viv + ded_don),
+    deducciones_autonomicas = list(total = red2(ded_min + ded_fam + ded_trabajo + ded_alq + ded_viv + ded_cui + ded_25 + ded_efi),
       detalle = det_aut),
     deducciones_estatales = list(total_estatal = 0, total_autonomico = 0, detalle = list()),
     cuota_liquida_estatal = 0,
