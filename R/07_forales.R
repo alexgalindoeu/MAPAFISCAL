@@ -376,6 +376,38 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     ded_pen <- ded_pen + max(0, d - max(0, rentas_lim + d - lim))
   }
 
+  # Pensiones de viudedad (art. 68.A, cuota diferencial): la diferencia hasta 14.490 €. Con
+  # complemento a mínimos (A.1), sin límite de rentas; sin él (A.2), la pensión tiene que superar
+  # la mínima de su edad, y el SOVI (A.3) no la exige; en los dos, límite de 21.619,59 € (28.980 €
+  # las rentas de la unidad familiar), contando la deducción. No modelados: días parciales, renta
+  # garantizada o IMV, Impuesto sobre el Patrimonio y otras pensiones que se sumen a la de viudedad.
+  dpv <- J$deduccion_pension_viudedad; ded_viu <- 0
+  if (!is.null(dpv)) for (p in contribs_nv) {
+    tr <- p$trabajo
+    pen <- tr$dinerarias %||% 0
+    if (!isTRUE(tr$pension_viudedad) || pen <= 0 || pen >= dpv$umbral) next
+    comp <- isTRUE(p$pension_complemento_minimos); sovi <- isTRUE(p$pension_sovi)
+    e <- p$edad %||% 0; m <- dpv$minimas
+    minima <- if (e >= 65 || identical(p$discapacidad, "65_mas")) m$viudedad_65 else if (e >= 60) m$viudedad_60_64 else m$viudedad_menor_60
+    if (!comp && !sovi && pen <= minima) next
+    d <- dpv$umbral - pen
+    lim <- if (comp) Inf else if (en_uf) dpv$rentas_max_unidad_familiar else dpv$rentas_max_individual
+    rentas_lim <- if (en_uf) rentas_uf else rentas_sp(p)
+    ded_viu <- ded_viu + max(0, d - max(0, rentas_lim + d - lim))
+  }
+
+  # Prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial): 25 % con
+  # rentas de hasta 30.000 €; por encima, 25 − 10 × (rentas − 30.000) / 30.000 puntos. La
+  # prestación tributa como trabajo y va también en el sueldo. No modelado: el tope de la
+  # prestación máxima de la Seguridad Social por hijo (el manual no da la cifra).
+  dn <- J$deduccion_nacimiento_cuidado; ded_nac <- 0
+  if (!is.null(dn)) for (p in contribs_nv) {
+    pr <- p$prestacion_nacimiento %||% 0
+    if (pr <= 0) next
+    pct <- red2(max(0, dn$porcentaje - dn$coeficiente * max(0, rentas_sp(p) - dn$umbral) / dn$umbral))
+    ded_nac <- ded_nac + pr * pct / 100
+  }
+
   # Donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 % de lo donado; la base no pasa del 25 % de
   # la base liquidable del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
   # Vivienda habitual adquirida antes de 2013 (DT 15.ª y art. 62.1.a y g a 31-12-2012): 15 %,
@@ -472,12 +504,14 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   ded_25 <- sum(vapply(ded25, identity, numeric(1)))
 
   cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_cui - ded_25)
-  ded_cd <- ded_eman + ded_pen
+  ded_cd <- ded_eman + ded_pen + ded_viu + ded_nac
   cuota_diferencial <- cuota_liquida - rentas$retenciones - ded_cd
   tme <- if (bit > 0) cuota_liquida / bit else 0
   det_cd <- list()
   if (ded_eman > 0) det_cd$emancipacion <- red2(ded_eman)
   if (ded_pen > 0) det_cd$pension_jubilacion <- red2(ded_pen)
+  if (ded_viu > 0) det_cd$pension_viudedad <- red2(ded_viu)
+  if (ded_nac > 0) det_cd$nacimiento_cuidado <- red2(ded_nac)
   det_aut <- list(minimo_personal = red2(ded_min), minimo_familiar = red2(ded_fam), trabajo = red2(ded_trabajo))
   if (ded_alq > 0) det_aut$alquiler_vivienda <- red2(ded_alq)
   if (ded_viv > 0) det_aut$vivienda_transitoria <- red2(ded_viv)

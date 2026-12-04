@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-03",
+ "generado": "2026-12-04",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -912,6 +912,27 @@
    "base_normal": 5000,
    "base_hasta_50kw": 25000,
    "base_mas_50kw": 200000
+  },
+  "deduccion_pension_viudedad": {
+   "norma": "Art. 68.A DFL 4/2008, redacción de la Ley Foral 20/2024, art. primero.Trece (efectos 2025)",
+   "fuente": "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por pensiones de viudedad», págs. 286 y 287 (ejemplo: menor de 60 años con complemento, 14.490 − 9.275 = 5.215 €) y cuantías mínimas de 2025 del RDL 1/2025, pág. 287",
+   "estado": "provisional",
+   "umbral": 14490,
+   "rentas_max_individual": 21619.59,
+   "rentas_max_unidad_familiar": 28980,
+   "minimas": {
+    "viudedad_65": 12241.6,
+    "viudedad_60_64": 11452,
+    "viudedad_menor_60": 9275
+   }
+  },
+  "deduccion_nacimiento_cuidado": {
+   "norma": "Art. 68 quater DFL 4/2008 (TR IRPF Navarra), versión de 2025",
+   "fuente": "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 quater; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por prestaciones por nacimiento y cuidado de menor», pág. 286 («a) Con rentas hasta 30.000 ... 25%»; «b) Con rentas superiores a 30.000 ... 25% - 10 [(Rtas - 30.000) /30.000]»), y ejemplo de la pág. 53 (840 €)",
+   "estado": "provisional",
+   "porcentaje": 25,
+   "umbral": 30000,
+   "coeficiente": 10
   },
   "deduccion_vivienda_transitoria": {
    "norma": "DT 15.ª DFL 4/2008 (TR IRPF Navarra), redacción de la LF 23/2015 (efectos 1-1-2016), y art. 62.1.a) y g) en su redacción vigente a 31-12-2012",

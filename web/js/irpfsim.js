@@ -1322,6 +1322,33 @@
       dedPen += Math.max(0, d - Math.max(0, rentas + d - lim));
     }
 
+    // pensiones de viudedad (art. 68.A, cuota diferencial): A.1 con complemento, sin límite de
+    // rentas; A.2 por encima de la mínima de su edad; A.3 SOVI (R/07_forales.R)
+    const dpv = J.deduccion_pension_viudedad;
+    let dedViu = 0;
+    if (dpv) for (const p of contribsNv) {
+      const pen = num(p.trabajo && p.trabajo.dinerarias);
+      if (!(p.trabajo && p.trabajo.pensionViudedad) || pen <= 0 || pen >= dpv.umbral) continue;
+      const comp = !!p.pensionComplementoMinimos, sovi = !!p.pensionSovi;
+      const e = num(p.edad, 0), m = dpv.minimas;
+      const minima = (e >= 65 || p.discapacidad === "65_mas") ? m.viudedad_65 : e >= 60 ? m.viudedad_60_64 : m.viudedad_menor_60;
+      if (!comp && !sovi && pen <= minima) continue;
+      const d = dpv.umbral - pen;
+      const lim = comp ? Infinity : enUf ? dpv.rentas_max_unidad_familiar : dpv.rentas_max_individual;
+      const rentas = enUf ? rentasUf : rentasSp(p);
+      dedViu += Math.max(0, d - Math.max(0, rentas + d - lim));
+    }
+
+    // prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial)
+    const dn = J.deduccion_nacimiento_cuidado;
+    let dedNac = 0;
+    if (dn) for (const p of contribsNv) {
+      const pr = num(p.prestacionNacimiento);
+      if (pr <= 0) continue;
+      const pct = red2(Math.max(0, dn.porcentaje - dn.coeficiente * Math.max(0, rentasSp(p) - dn.umbral) / dn.umbral));
+      dedNac += pr * pct / 100;
+    }
+
     // donaciones (art. 62.4 y DFL 2/2023, art. 16): 25 %; base hasta el 25 % de la base liquidable
     // del ámbito (art. 64.1; en conjunta, la de toda la unidad, art. 75.2.ª)
     // vivienda habitual adquirida antes de 2013 (DT 15.ª; art. 62.1.a y g a 31-12-2012): 15 %, 18 %
@@ -1404,10 +1431,12 @@
     const ded25Total = Object.values(ded25).reduce((s, v) => s + v, 0);
 
     const cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedCui - ded25Total);
-    const dedCd = dedEman + dedPen;
+    const dedCd = dedEman + dedPen + dedViu + dedNac;
     const detCd = {};
     if (dedEman > 0) detCd.emancipacion = red2(dedEman);
     if (dedPen > 0) detCd.pensionJubilacion = red2(dedPen);
+    if (dedViu > 0) detCd.pensionViudedad = red2(dedViu);
+    if (dedNac > 0) detCd.nacimientoCuidado = red2(dedNac);
     const detAut = { minimoPersonal: red2(dedMin), minimoFamiliar: red2(dedFam), trabajo: red2(dedTrabajo) };
     if (dedAlq > 0) detAut.alquilerVivienda = red2(dedAlq);
     if (dedViv > 0) detAut.viviendaTransitoria = red2(dedViv);

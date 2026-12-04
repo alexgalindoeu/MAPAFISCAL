@@ -84,6 +84,7 @@
     m.trabajo = null;
     if (salario > 0 || especie > 0) {
       const t = { dinerarias: salario, cotizacionesSs: cotizaciones(p, ctx), pensionJubilacion: !!p.pension,
+        ...(p.pensionViudedad ? { pensionViudedad: true } : {}),
         otrosPagadores: Math.min(pos(p.otrosPagadores), salario) };
       if (especie) t.especie = especie;
       if (pos(p.otrosGastos)) t.otrosGastos = pos(p.otrosGastos);
@@ -140,6 +141,8 @@
     if (p.cobraEmancipa) m.cobraEmancipa = true;
     if (pos(p.titularesAlquiler) >= 1) m.titularesAlquiler = Math.round(pos(p.titularesAlquiler));
     if (p.complementoMinimos) m.pensionComplementoMinimos = true;
+    if (p.pensionSovi) m.pensionSovi = true;
+    if (pos(p.prestacionNacimiento)) m.prestacionNacimiento = pos(p.prestacionNacimiento);   // Navarra, art. 68 quater
     // Navarra: cuotas sindicales (62.6), partidos (62.8) y cuidado de familiares (62.9.c)
     for (const k of ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar"]) if (pos(p[k])) m[k] = pos(p[k]);
     // Navarra: mecenazgo, renovables (62.12), vehículo eléctrico (62.13) y recarga (62.14)
@@ -214,7 +217,8 @@
       edad: m.edad != null ? m.edad : 40, discapacidad: m.discapacidad || "no",
       movilidadReducida: !!m.movilidadReducida, ayudaTerceros: !!m.ayudaTerceros,
       desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12,
-      salario: n(t.dinerarias), pension: !!t.pensionJubilacion, ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
+      salario: n(t.dinerarias), pension: !!t.pensionJubilacion, pensionViudedad: !!t.pensionViudedad, pensionSovi: !!m.pensionSovi,
+      prestacionNacimiento: n(m.prestacionNacimiento), ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
       otrosPagadores: n(t.otrosPagadores), especie: n(t.especie), otrosGastos: n(t.otrosGastos),
       movilidad: !!t.movilidadGeografica, activoDiscapacidad: !!t.trabajadorActivoDiscapacidad,
       irregularImporte: n(t.rendimientoIrregular && t.rendimientoIrregular.importe),
@@ -530,7 +534,10 @@
     let h = `<h3 class="subtitulo-form">Trabajo o pensión</h3>
       ${importe(e, r + "salario", "Salario o pensión bruta anual", "Retribuciones dinerarias íntegras del certificado de retenciones de tu empresa o de la Seguridad Social.", { step: 100 })}
       ${casilla(e, r + "pension", "Es una pensión de jubilación de la Seguridad Social")}
-      ${reg === "foral_navarra" && p.pension ? casilla(e, r + "complementoMinimos", "La pensión lleva complemento a mínimos") : ""}
+      ${reg === "foral_navarra" ? casilla(e, r + "pensionViudedad", "Es una pensión de viudedad") : ""}
+      ${reg === "foral_navarra" && (p.pension || p.pensionViudedad) ? casilla(e, r + "complementoMinimos", "La pensión lleva complemento a mínimos") : ""}
+      ${reg === "foral_navarra" && p.pensionViudedad ? casilla(e, r + "pensionSovi", "Es una pensión del SOVI") : ""}
+      ${reg === "foral_navarra" ? importe(e, r + "prestacionNacimiento", "Prestación por nacimiento y cuidado de menor cobrada", "Súmala también al salario: en Navarra tributa, y se deduce el 25 % (menos con rentas de más de 30.000 €).", { step: 100 }) : ""}
       <div class="campo"><label for="${idCampo(r + "ss")}">Cotizaciones a la Seguridad Social</label>
         <div class="con-sufijo"><input type="text" data-importe id="${idCampo(r + "ss")}" data-k="${r}ss" min="0" step="10" inputmode="decimal" value="${imp(ssVal)}" aria-describedby="${idCampo(r + "ss")}-ay"><span>€</span></div>
         <p class="ayuda" id="${idCampo(r + "ss")}-ay">${ssAuto ? `Estimadas con los tipos del trabajador de ${ej} (contrato indefinido). Cámbialas si las conoces: vienen en tu certificado de retenciones.`

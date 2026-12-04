@@ -83,3 +83,22 @@ test_that("límite del 25 % con mecenazgo y vehículo: primero el mayor porcenta
   expect_equal(l[["mecenazgo"]], 200)
   expect_equal(l[["vehiculo"]], 1662.5)
 })
+
+test_that("viudedad (68.A): O25 y supuestos A.1 a A.3", {
+  viu <- function(edad, pen, ...) cd(liquidar(nc(list(persona("d1", "declarante", edad,
+    trabajo = list(dinerarias = pen, cotizaciones_ss = 0, pension_viudedad = TRUE), ...)))))[["pension_viudedad"]]
+  expect_equal(viu(55, 9275, pension_complemento_minimos = TRUE), 5215)       # O25, manual pág. 287
+  expect_equal(viu(62, 11452, pension_complemento_minimos = TRUE), 3038)
+  expect_null(viu(62, 11000))                                                  # A.2 por debajo de la mínima (11.452)
+  # A.2: 13.000 + 8.000 de intereses: 21.000 + 1.490 superan 21.619,59 en 870,41
+  expect_equal(viu(62, 13000, capital_mobiliario = list(intereses = 8000)), 619.59)
+  expect_equal(viu(70, 7840, pension_sovi = TRUE), 6650)                       # A.3 SOVI
+})
+
+test_that("prestación por nacimiento y cuidado (68 quater): O20 y reducción por rentas", {
+  nac <- function(s, pr) cd(liquidar(nc(list(persona("d1", "declarante", 32, trabajo = sueldo(s),
+                                                     prestacion_nacimiento = pr)))))[["nacimiento_cuidado"]]
+  expect_equal(nac(18000 + 3360, 3360), 840)                                   # O20, manual pág. 53
+  expect_equal(nac(45000, 6000), 1200)                                         # 25 − 10 × 15.000 / 30.000 = 20 %
+  expect_null(nac(105000, 6000))                                               # llega a 0 en 105.000
+})

@@ -353,6 +353,33 @@ deduccion_recarga:
   base_hasta_50kw: 25000
   base_mas_50kw: 200000
 
+# Pensiones de viudedad (art. 68.A, cuota diferencial, reembolsable): diferencia hasta 14.490 €.
+# A.1 con complemento a mínimos: sin límite de rentas. A.2 sin complemento: la pensión tiene que
+# superar la mínima de su edad. A.3 SOVI. En A.2 y A.3, límite de rentas de 21.619,59 € (28.980 €
+# las de toda la unidad familiar), contando la deducción. Ejemplo oficial: O25 (5.215 €).
+deduccion_pension_viudedad:
+  norma: "Art. 68.A DFL 4/2008, redacción de la Ley Foral 20/2024, art. primero.Trece (efectos 2025)"
+  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por pensiones de viudedad», págs. 286 y 287 (ejemplo: menor de 60 años con complemento, 14.490 − 9.275 = 5.215 €) y cuantías mínimas de 2025 del RDL 1/2025, pág. 287"
+  estado: provisional   # no modelados: días parciales, renta garantizada o IMV, Impuesto sobre el Patrimonio, suma con otras pensiones; rentas aproximadas por la base imponible
+  umbral: 14490
+  rentas_max_individual: 21619.59
+  rentas_max_unidad_familiar: 28980
+  minimas:
+    viudedad_65: 12241.60        # 65 años o más, o discapacidad del 65 % o más
+    viudedad_60_64: 11452
+    viudedad_menor_60: 9275
+
+# Prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial, reembolsable):
+# 25 % con rentas de hasta 30.000 €; por encima, 25 − 10 × (rentas − 30.000) / 30.000 puntos.
+# Las rentas incluyen la prestación y las exentas. Ejemplo oficial: O20 (840 €).
+deduccion_nacimiento_cuidado:
+  norma: "Art. 68 quater DFL 4/2008 (TR IRPF Navarra), versión de 2025"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 quater; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por prestaciones por nacimiento y cuidado de menor», pág. 286 («a) Con rentas hasta 30.000 ... 25%»; «b) Con rentas superiores a 30.000 ... 25% - 10 [(Rtas - 30.000) /30.000]»), y ejemplo de la pág. 53 (840 €)"
+  estado: provisional   # la base tiene como tope la prestación máxima de la Seguridad Social por hijo, que el manual no cuantifica: no se aplica
+  porcentaje: 25         # en puntos
+  umbral: 30000
+  coeficiente: 10
+
 reduccion_prevision_social:
   norma: "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada"
   fuente: "BOE-A-2022-2067 (LF 19/2021, texto literal de la letra b´): «1.500 euros anuales. Este límite se incrementará en 8.500 euros, siempre que tal incremento provenga de contribuciones empresariales…»); BOE-A-2024-1694 (LF 22/2023); letra a´) (30 %, 50 % para mayores de 50 años): Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Límite fiscal de la reducción por estos conceptos (art. 55.1.7º TRIRPF)», pág. 209"

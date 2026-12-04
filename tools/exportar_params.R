@@ -113,6 +113,8 @@ params_web <- function(ejercicio) {
     deduccion_renovables = nv$deduccion_renovables,
     deduccion_vehiculo = nv$deduccion_vehiculo,
     deduccion_recarga = nv$deduccion_recarga,
+    deduccion_pension_viudedad = nv$deduccion_pension_viudedad,
+    deduccion_nacimiento_cuidado = nv$deduccion_nacimiento_cuidado,
     deduccion_vivienda_transitoria = nv$deduccion_vivienda_transitoria,
     deduccion_emancipacion = nv$deduccion_emancipacion,
     deduccion_pension_jubilacion = nv$deduccion_pension_jubilacion,

@@ -1081,6 +1081,25 @@ add("nc_limite25_mecenazgo_vehiculo", "ES-NC", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=0), mecenazgo_navarra=250, compra_vehiculo_electrico=30000)),
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=0), mecenazgoNavarra=250, compraVehiculoElectrico=30000)))
 
+# 15j. Navarra, tanda 2: viudedad (68.A) y prestación por nacimiento (68 quater); O20 y O25
+add("nc_viudedad_o25", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",55, trabajo=list(dinerarias=9275, cotizaciones_ss=0, pension_viudedad=TRUE), pension_complemento_minimos=TRUE)),
+    list(list(id="d1",rol="declarante",edad=55, trabajo=list(dinerarias=9275,cotizacionesSs=0, pensionViudedad=TRUE), pensionComplementoMinimos=TRUE)))
+add("nc_viudedad_limite", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",62, trabajo=list(dinerarias=13000, cotizaciones_ss=0, pension_viudedad=TRUE), capital_mobiliario=list(intereses=8000))),
+    list(list(id="d1",rol="declarante",edad=62, trabajo=list(dinerarias=13000,cotizacionesSs=0, pensionViudedad=TRUE), capitalMobiliario=list(intereses=8000))))
+add("nc_viudedad_sovi_pareja", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=7840, cotizaciones_ss=0, pension_viudedad=TRUE), pension_sovi=TRUE),
+         persona("d2","conyuge",68, trabajo=list(dinerarias=15000, cotizaciones_ss=0))),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=7840,cotizacionesSs=0, pensionViudedad=TRUE), pensionSovi=TRUE),
+         list(id="d2",rol="conyuge",edad=68, trabajo=list(dinerarias=15000,cotizacionesSs=0))))
+add("nc_nacimiento_o20", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",32, trabajo=list(dinerarias=21360, cotizaciones_ss=0), prestacion_nacimiento=3360)),
+    list(list(id="d1",rol="declarante",edad=32, trabajo=list(dinerarias=21360,cotizacionesSs=0), prestacionNacimiento=3360)))
+add("nc_nacimiento_rentas_altas", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",35, trabajo=list(dinerarias=47000, cotizaciones_ss=0), prestacion_nacimiento=6000)),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=47000,cotizacionesSs=0), prestacionNacimiento=6000)))
+
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905),

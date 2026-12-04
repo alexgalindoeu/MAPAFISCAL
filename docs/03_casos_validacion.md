@@ -2264,3 +2264,25 @@ primero las de mayor porcentaje.
   mecenazgo de 250 € al 80 % = **200 €**; el vehículo eléctrico (rentas de 20.000 €, 35 %) entra
   con los 4.750 € que quedan: 0,35 × 4.750 = **1.662,50 €** (`nc_limite25_mecenazgo_vehiculo`).
   La ficha lo calcula al 30 % (rentas de más de 30.000 €): 200 + 0,30 × 4.750 = 1.625 €.
+
+### Grupo 3: viudedad y prestación por nacimiento (cuota diferencial, reembolsables)
+
+- **Viudedad (art. 68.A; manual, págs. 286 y 287).** Diferencia hasta 14.490 €.
+  - **O25** (manual, pág. 287): viudedad con complemento a mínimos, menor de 60 años (mínima
+    9.275 €): 14.490 − 9.275 = **5.215 €** (`nc_viudedad_o25`). Con 60 a 64 años (11.452 €):
+    **3.038 €**.
+  - Sin complemento, 62 años y 11.000 € (por debajo de la mínima, 11.452 €): **0**.
+  - Sin complemento, 62 años, 13.000 € y 8.000 € de intereses: deducción 1.490 €; rentas
+    21.000 + 1.490 = 22.490, exceso sobre 21.619,59 = 870,41 → **619,59 €** (`nc_viudedad_limite`).
+  - SOVI de 7.840 € a los 70 años: 14.490 − 7.840 = **6.650 €**; sus rentas más la deducción
+    (14.490) no pasan del límite. En pareja (`nc_viudedad_sovi_pareja`), el límite es de
+    28.980 € para la unidad familiar: 7.840 + 15.000 + 6.650 = 29.490, exceso 510 → 6.140 €.
+  - Estado `provisional`: no se modelan los días parciales, la renta garantizada o el IMV, el
+    Impuesto sobre el Patrimonio ni la suma con otras pensiones.
+- **Prestación por nacimiento y cuidado de menor (art. 68 quater; manual, pág. 286).**
+  - **O20** (manual, pág. 53): sueldo de 18.000 € y 3.360 € de prestación (rentas 21.360 €):
+    0,25 × 3.360 = **840 €** (`nc_nacimiento_o20`).
+  - 6.000 € con rentas de 45.000 €: 25 − 10 × 15.000 / 30.000 = 20 % → **1.200 €**. Con
+    47.000 € (`nc_nacimiento_rentas_altas`): 25 − 10 × 17.000 / 30.000 = 19,33 % → 1.159,80 €.
+  - Estado `provisional`: el tope de la base (prestación máxima de la Seguridad Social por
+    hijo) no está cuantificado en el manual y no se aplica.
