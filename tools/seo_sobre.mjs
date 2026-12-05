@@ -43,6 +43,7 @@ export function paginaSobre({ generado, paginas, territorios, comun, forales, de
   const ejercicios = ejerciciosPublicados();
   const herr = herramientasApp();
   const cfg = configWeb();
+  const gestor = cfg.planGestor !== false;   // plan Gestor oculto con planGestor: false
   const titulo = "Sobre Mapafiscal: qué es y cómo funciona";
   const descripcion = `Qué es Mapafiscal, qué calcula en los ${territorios} territorios fiscales, cómo comprobamos las cifras con ${n} casos al céntimo, cómo se financia y cómo se actualiza.`;
   const migas = [["Inicio", "/"], ["Sobre Mapafiscal", RUTA_SOBRE]];
@@ -57,8 +58,7 @@ export function paginaSobre({ generado, paginas, territorios, comun, forales, de
       <li><b>Trabajadores y pensionistas</b> que quieren saber su sueldo neto, si la renta les saldrá a pagar o a devolver, o qué les conviene antes de fin de año.</li>
       <li><b>Autónomos</b> que estiman el IRPF de su actividad en estimación directa.</li>
       <li><b>Quien piensa mudarse o cambiar de trabajo</b> y quiere comparar territorios u ofertas.</li>
-      <li><b>Asesores y gestorías</b>, que pueden guardar los casos de sus clientes con el plan Gestor.</li>
-      <li><b>Periodistas e investigadores</b>, que tienen el ranking anual del IRPF por comunidades con sus datos descargables.</li>
+${gestor ? "      <li><b>Asesores y gestorías</b>, que pueden guardar los casos de sus clientes con el plan Gestor.</li>\n" : ""}      <li><b>Periodistas e investigadores</b>, que tienen el ranking anual del IRPF por comunidades con sus datos descargables.</li>
     </ul>
   </div>
   <div class="tarjeta">
@@ -83,16 +83,15 @@ ${herr.map(h => `      <li><a href="/index.html#${esc(h.vista)}">${esc(h.titulo)
   </div>
   <div class="tarjeta">
     <h2 class="rotulo">Privacidad: tus datos no salen de tu navegador</h2>
-    <p>El cálculo se hace entero en tu dispositivo. No hace falta registrarse ni darnos tu nombre, tu DNI o tus datos fiscales, y los importes que escribes no se envían a ningún servidor. Solo se guarda algo si, con una cuenta, decides guardar un cálculo o un cliente. Contamos las visitas con una analítica sin cookies que no recibe tus datos ni tus importes. Lo explicamos en la <a href="/legal/privacidad.html">política de privacidad</a> y la <a href="/legal/cookies.html">política de cookies</a>.</p>
+    <p>El cálculo se hace entero en tu dispositivo. No hace falta registrarse ni darnos tu nombre, tu DNI o tus datos fiscales, y los importes que escribes no se envían a ningún servidor. Solo se guarda algo si, con una cuenta, decides guardar un cálculo${gestor ? " o un cliente" : ""}. Contamos las visitas con una analítica sin cookies que no recibe tus datos ni tus importes. Lo explicamos en la <a href="/legal/privacidad.html">política de privacidad</a> y la <a href="/legal/cookies.html">política de cookies</a>.</p>
   </div>
   <div class="tarjeta">
     <h2 class="rotulo">Cómo se financia</h2>
-    <p>La calculadora, los comparadores y las guías son y seguirán siendo gratis. Mapafiscal se mantiene con dos ingresos:</p>
+    <p>La calculadora, los comparadores y las guías son y seguirán siendo gratis. Mapafiscal se mantiene con:</p>
     <ul>
-      <li><b>Anuncios</b> de Google, señalados como tales y nunca dentro del formulario de cálculo. Quien tiene un plan de pago no los ve.</li>
-      <li><b>El plan Gestor</b>, una suscripción para asesores y gestorías que guardan los casos de sus clientes, con optimización por cliente e informes. Ver <a href="/index.html#planes">planes</a>.</li>
-    </ul>
-    <p>Ni los anunciantes ni los suscriptores influyen en los cálculos: las cifras salen siempre de la normativa.</p>
+      <li><b>Anuncios</b> de Google, señalados como tales y nunca dentro del formulario de cálculo.${gestor ? " Quien tiene un plan de pago no los ve." : ""}</li>
+${cfg.afiliados ? "      <li><b>Enlaces de afiliado</b> a productos de otras empresas (cuentas, planes de pensiones, hipotecas…), señalados como publicidad y siempre debajo del cálculo o del contenido. Si contratas desde ellos, Mapafiscal puede cobrar una comisión. <a href=\"/legal/aviso-legal.html#afiliados\">Más información</a>.</li>\n" : ""}${gestor ? "      <li><b>El plan Gestor</b>, una suscripción para asesores y gestorías que guardan los casos de sus clientes, con optimización por cliente e informes. Ver <a href=\"/index.html#planes\">planes</a>.</li>\n" : ""}    </ul>
+    <p>${gestor ? "Ni los anunciantes ni los suscriptores influyen" : "Los anunciantes no influyen"} en los cálculos: las cifras salen siempre de la normativa.</p>
   </div>
   <div class="tarjeta">
     <h2 class="rotulo">Cómo lo actualizamos cada año</h2>
@@ -129,8 +128,8 @@ export function paginaContacto({ generado }) {
       <li><b>Un error en un cálculo.</b> Dinos el territorio, el ejercicio y los datos que usaste, qué cifra esperabas y de dónde sale (el borrador de la renta, una norma, un ejemplo de la Agencia Tributaria). Debajo de cada resultado, el enlace «Comunicar un error» prepara el correo con los datos del cálculo. <a href="${asunto("Error en un cálculo")}">Escribir sobre un error</a></li>
       <li><b>Sugerencias.</b> Una herramienta que te falta, una deducción que no está o algo que no se entiende. <a href="${asunto("Sugerencia")}">Enviar una sugerencia</a></li>
       <li><b>Prensa y datos.</b> Para usar las cifras del <a href="/ranking-irpf-comunidades/">ranking anual del IRPF por comunidades</a> o pedir un cálculo concreto para un artículo. <a href="${asunto("Prensa y datos")}">Escribir sobre prensa o datos</a></li>
-      <li><b>Asesores y gestorías.</b> Dudas sobre el plan Gestor, la suscripción o la factura. <a href="${asunto("Asesores y plan Gestor")}">Escribir sobre el plan Gestor</a></li>
-    </ul>
+${cfg.planGestor !== false ? `      <li><b>Asesores y gestorías.</b> Dudas sobre el plan Gestor, la suscripción o la factura. <a href="${asunto("Asesores y plan Gestor")}">Escribir sobre el plan Gestor</a></li>
+` : ""}    </ul>
   </div>
   <div class="tarjeta">
     <h2 class="rotulo">Cuándo te responderemos</h2>

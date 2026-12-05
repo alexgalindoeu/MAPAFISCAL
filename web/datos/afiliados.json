@@ -1,0 +1,64 @@
+{
+  "nota": "Ofertas de afiliado de Mapafiscal (web/js/afiliados.js). Para encender una: pegar su enlace real en url, revisar textos y aviso con los que dé la entidad, poner activo: true y, la primera vez, afiliados: true en web/config.js. Las de ejemplo usan example.com y están apagadas. Sin datos del cálculo en la URL.",
+  "aportacion_plan": 1500,
+  "nota_bloque": "Si contratas desde estos enlaces, Mapafiscal puede cobrar una comisión. No cambia ningún cálculo ni la información de la web.",
+  "ofertas": [
+    {
+      "id": "plan-pensiones-ejemplo",
+      "categoria": "plan_pensiones",
+      "activo": false,
+      "anunciante": "Entidad de ejemplo",
+      "url": "https://example.com/plan-pensiones?ref=mapafiscal",
+      "titulo": "Plan de pensiones",
+      "texto": "Con {aportacion} más en un plan de pensiones, el IRPF de este cálculo bajaría {ahorro}.",
+      "texto_general": "Las aportaciones a planes de pensiones reducen la base del IRPF, con los límites de cada territorio.",
+      "boton": "Ver el plan",
+      "aviso": "Texto legal que facilite la entidad (rentabilidades pasadas, riesgos, comisiones).",
+      "reglas": { "marginal_min": 0.37, "ahorro_plan_min": 300 },
+      "zonas": ["calculadora", "planes-pensiones", "rescate"],
+      "prioridad": 30
+    },
+    {
+      "id": "gestoria-ejemplo",
+      "categoria": "gestoria",
+      "activo": false,
+      "anunciante": "Gestoría de ejemplo",
+      "url": "https://example.com/gestoria?ref=mapafiscal",
+      "titulo": "Que te hagan la renta",
+      "texto": "Una gestoría revisa tu declaración y la presenta por ti.",
+      "boton": "Ver la gestoría",
+      "aviso": "",
+      "reglas": { "regimen": ["comun"] },
+      "zonas": ["calculadora"],
+      "prioridad": 20
+    },
+    {
+      "id": "cuenta-nomina-ejemplo",
+      "categoria": "cuenta_nomina",
+      "activo": false,
+      "anunciante": "Banco de ejemplo",
+      "url": "https://example.com/cuenta-nomina?ref=mapafiscal",
+      "titulo": "Cuenta nómina sin comisiones",
+      "texto": "Cuenta sin comisiones al domiciliar la nómina.",
+      "boton": "Ver la cuenta",
+      "aviso": "Condiciones y remuneración según la entidad.",
+      "reglas": { "con_nomina": true, "neto_mensual_min": 700, "neto_mensual_max": 2500 },
+      "zonas": ["calculadora", "sueldo-neto", "comparar-sueldo"],
+      "prioridad": 10
+    },
+    {
+      "id": "broker-hipotecario-ejemplo",
+      "categoria": "broker_hipotecario",
+      "activo": false,
+      "anunciante": "Bróker de ejemplo",
+      "url": "https://example.com/hipoteca?ref=mapafiscal",
+      "titulo": "Comparar hipotecas",
+      "texto": "Un bróker hipotecario compara las ofertas de varios bancos por ti.",
+      "boton": "Comparar hipotecas",
+      "aviso": "Intermediario de crédito inmobiliario inscrito en el Banco de España (dato que facilite el bróker).",
+      "reglas": { "con_nomina": true, "neto_mensual_min": 1800 },
+      "zonas": ["calculadora", "vivienda"],
+      "prioridad": 15
+    }
+  ]
+}

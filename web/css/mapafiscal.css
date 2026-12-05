@@ -1437,3 +1437,16 @@ body.escribiendo .barra-movil, body.escribiendo .ir-resultado { display: none !i
   .pie-nav { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
   .pie-nav a { padding: 7px 0; }
 }
+
+/* ---- Enlaces de afiliado (js/afiliados.js): discretos, debajo del contenido ---- */
+.afiliados { display: grid; gap: 10px; }
+.afiliados[hidden] { display: none; }
+.afiliados-etiqueta { margin: 0; font-size: 11px; color: var(--tinta-3); text-transform: uppercase; letter-spacing: .04em; }
+.afiliados-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.afiliado { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--linea); }
+.afiliado:first-child { padding-top: 0; border-top: 0; }
+.afiliado-tit { margin: 0; font-weight: 600; text-wrap: balance; }
+.afiliado-anunciante { font-weight: 400; font-size: 13px; color: var(--tinta-3); }
+.afiliado-txt { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-2); }
+.afiliado-btn { justify-self: start; margin-top: 4px; }
+.afiliado-aviso, .afiliados-nota { margin: 0; font-size: 12px; line-height: 1.4; color: var(--tinta-3); }

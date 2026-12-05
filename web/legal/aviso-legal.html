@@ -82,6 +82,17 @@
   <h2 id="datos">8. Datos personales y cookies</h2>
   <p>Cómo tratamos los datos personales se explica en la <a href="privacidad.html">política de privacidad</a>. Lo que la web guarda en tu navegador se explica en la <a href="cookies.html">política de cookies</a>.<span data-con-anuncios hidden> La web muestra anuncios de Google a quien no tiene un plan de pago: Google y sus socios solo usan cookies de publicidad si lo aceptas en su aviso, y cómo hacerlo o desactivar los anuncios personalizados se explica en la <a href="cookies.html#publicidad">política de cookies</a>.</span></p>
 
+  <section data-con-afiliados hidden>
+  <h2 id="afiliados">Enlaces de afiliado</h2>
+  <p>Algunas páginas muestran, debajo del cálculo o al final del contenido, un bloque marcado como <b>«Publicidad · enlaces de afiliado»</b> con productos de otras empresas (por ejemplo, cuentas bancarias, planes de pensiones, hipotecas o gestorías). Si contratas desde uno de esos enlaces, Mapafiscal puede cobrar una comisión del anunciante.</p>
+  <ul>
+    <li>No cambia ningún cálculo ni ninguna información de la web, y no es una recomendación personalizada ni asesoramiento financiero.</li>
+    <li>La oferta se elige en tu navegador a partir del resultado del cálculo (por ejemplo, el territorio o el tipo marginal). Esos datos no se envían a nadie: el enlace no los lleva y las estadísticas solo cuentan qué oferta se ha visto o pulsado.</li>
+    <li>Las condiciones del producto son las del anunciante, que responde de ellas. Léelas en su web antes de contratar.</li>
+    <li>Quien tiene un plan de pago no ve estos enlaces.</li>
+  </ul>
+  </section>
+
   <h2 id="ley">9. Ley aplicable</h2>
   <p>Este aviso se rige por la legislación española. Cualquier controversia se resolverá en los juzgados y tribunales que correspondan según la ley. Si eres consumidor, serán los de tu domicilio.</p>
 </article>
@@ -100,6 +111,7 @@
   var cfg = window.MAPAFISCAL_CONFIG || {}, gratis = !cfg.informePago && !cfg.informeAnuncio;
   var ver = function (sel, si) { document.querySelectorAll(sel).forEach(function (el) { el.hidden = !si; }); };
   ver("[data-con-anuncios]", !!cfg.anuncios);
+  ver("[data-con-afiliados]", !!cfg.afiliados);
   ver("[data-informe-gratis]", gratis);
   ver("[data-informe-pago]", !gratis);
 })();

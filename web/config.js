@@ -12,6 +12,12 @@ window.MAPAFISCAL_CONFIG = {
   // y Perfil; «Suscribirme» siempre lleva a Stripe Checkout (si no está configurado, la
   // Edge Function responde con un aviso).
   pagosActivos: true,
+  // Plan Gestor (de pago). En false, la web es gratuita para todos (Alex, 04-12-2026): se ocultan
+  // Planes, «Mis clientes», «Guardar como cliente», «Suscribirme» y los avisos del plan a quien no
+  // lo tiene. Stripe, Supabase y el código siguen igual, para recuperarlo en el futuro; quien ya
+  // tiene plan sigue viendo sus clientes. Afecta también a js/ui.js, js/informe.js, js/cuentas.js
+  // y a la página «Sobre Mapafiscal» (tools/seo_sobre.mjs).
+  planGestor: false,
 
   // Precios mostrados en Planes. Tienen que coincidir con los de Stripe (lookup_key
   // gestor_semanal, gestor_mensual, gestor_anual). Orientativos hasta que se cierren.
@@ -74,6 +80,12 @@ window.MAPAFISCAL_CONFIG = {
   // 0 = sin prueba. Para probar a medias: 0.5 (anuncios.js reparte y GoatCounter mide).
   pruebaCarriles: 0,
 
+  // Enlaces de afiliado (js/afiliados.js; ofertas, reglas y zonas en datos/afiliados.json): un
+  // bloque «Publicidad · enlaces de afiliado» bajo el desglose de la calculadora y al final de
+  // algunas páginas fijas. Nunca para quien tiene plan de pago. En false no se pide nada.
+  // PARA ENCENDER: pegar los enlaces reales en datos/afiliados.json, `activo: true` en cada
+  // oferta y `afiliados: true` aquí (los textos legales se adaptan solos).
+  afiliados: false,
   // Informe completo en PDF (js/informe.js). Vías de desbloqueo (negocio/otros-ingresos.md §1):
   // plan de pago (siempre), pago único y anuncio bonificado. Aceptar cookies NO desbloquea.
   // Con los dos interruptores en false, el informe es gratis para quien tenga sesión iniciada
