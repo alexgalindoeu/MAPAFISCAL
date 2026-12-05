@@ -60,7 +60,7 @@
   <h3 id="visita">2.1. Visitar la web y usar la calculadora</h3>
   <p>Los datos que escribes en la calculadora (ingresos, situación familiar, gastos…) <b>se procesan solo en tu navegador</b>: no se envían a Mapafiscal ni se guardan en ningún sitio, salvo que, con el plan Gestor, decidas guardar un cliente (apartado 2.4).</p>
   <p>Como en cualquier web, para mostrarte las páginas tu navegador se conecta a los servidores que las sirven, que reciben técnicamente tu dirección IP, la página pedida y los datos de tu navegador. Son el alojamiento de la web (GitHub) y, en la calculadora, la red que distribuye la librería de la base de datos (jsDelivr) y la base de datos (Supabase), cuando la web comprueba si tienes la sesión iniciada. Las tipografías se sirven desde la propia web, sin pedirlas a terceros.<span data-con-anuncios hidden> Si no tienes un plan de pago, también los servidores de anuncios de Google (apartado 2.7).</span></p>
-  <p>Para saber cuánto se usa la web contamos, de forma agregada, las páginas vistas y algunos pasos de uso (por ejemplo, «cálculo completado» o «PDF descargado») con <b>GoatCounter</b>. No usa cookies ni guarda nada en tu navegador, no conserva tu dirección IP (solo el país, el navegador, el sistema, el idioma, el ancho de pantalla y la web de procedencia, en recuentos) y nunca recibe los datos ni los importes de la calculadora.</p>
+  <p>Para saber cuánto se usa la web contamos, de forma agregada, las páginas vistas y algunos pasos de uso (por ejemplo, «cálculo completado» o «PDF descargado»)<span data-con-afiliados hidden> y, en los enlaces de afiliado, qué oferta se ha visto o pulsado (nunca tus datos ni tus importes)</span> con <b>GoatCounter</b>. No usa cookies ni guarda nada en tu navegador, no conserva tu dirección IP (solo el país, el navegador, el sistema, el idioma, el ancho de pantalla y la web de procedencia, en recuentos) y nunca recibe los datos ni los importes de la calculadora.</p>
   <p data-google-analytics hidden>También usamos <b>Google Analytics</b> (Google Ireland Limited) para las mismas estadísticas. Funciona con el Modo de consentimiento de Google: sin tu consentimiento no instala cookies ni guarda identificadores; si aceptas la analítica en el aviso de Google, usa cookies propias de Analytics (ver la <a href="cookies.html#analitica-google">política de cookies</a>). Base legal: tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento desde «Configurar cookies». Google puede tratar los datos fuera del Espacio Económico Europeo con las garantías del Marco de Privacidad de Datos UE-EE. UU.</p>
   <dl class="legal-ficha">
     <dt>Finalidad</dt><dd>mostrarte la web y protegerla frente a abusos</dd>
@@ -107,7 +107,7 @@
   </dl>
 
   <h3 id="sin-perfiles">2.6. Lo que no hacemos</h3>
-  <p>No tomamos decisiones automatizadas que te produzcan efectos jurídicos: la calculadora hace una estimación que tú decides cómo usar. Mapafiscal no elabora perfiles, no vende ni cede datos y no te envía comunicaciones comerciales. Si algún día quisiéramos hacerlo, te pediríamos antes tu consentimiento.<span data-con-anuncios hidden> Lo que hacen Google y sus socios con las cookies de publicidad, si lo aceptas, se explica en el apartado siguiente.</span></p>
+  <p>No tomamos decisiones automatizadas que te produzcan efectos jurídicos: la calculadora hace una estimación que tú decides cómo usar. Mapafiscal no elabora perfiles, no vende ni cede datos y no te envía comunicaciones comerciales. Si algún día quisiéramos hacerlo, te pediríamos antes tu consentimiento.<span data-con-afiliados hidden> Los enlaces de afiliado se eligen en tu navegador con el resultado del cálculo, sin enviarlo ni guardarlo.</span><span data-con-anuncios hidden> Lo que hacen Google y sus socios con las cookies de publicidad, si lo aceptas, se explica en el apartado siguiente.</span></p>
 
   <section data-con-anuncios hidden>
   <h3 id="publicidad">2.7. Publicidad de Google (AdSense)</h3>
@@ -179,6 +179,8 @@
 (function () {
   var con = !!(window.MAPAFISCAL_CONFIG && window.MAPAFISCAL_CONFIG.anuncios);
   document.querySelectorAll("[data-con-anuncios]").forEach(function (el) { el.hidden = !con; });
+  var af = !!(window.MAPAFISCAL_CONFIG && window.MAPAFISCAL_CONFIG.afiliados);
+  document.querySelectorAll("[data-con-afiliados]").forEach(function (el) { el.hidden = !af; });
   var ga = /^G-[A-Z0-9]{4,15}$/.test((window.MAPAFISCAL_CONFIG || {}).googleAnalytics || "");
   document.querySelectorAll("[data-google-analytics]").forEach(function (el) { el.hidden = !ga; });
 })();

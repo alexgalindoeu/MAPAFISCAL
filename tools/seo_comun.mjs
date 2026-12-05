@@ -316,6 +316,30 @@ export function ponerHuecos(main) {
   return main;
 }
 
+// ---- enlaces de afiliado -----------------------------------------------------------
+// Zona de cada página fija para web/js/afiliados.js (ofertas en web/datos/afiliados.json).
+// Solo estas: nunca validación, metodología, legales, «Sobre», guías ni deducciones.
+export const ZONAS_AFILIADOS = [
+  [/^\/sueldo-neto\//, "sueldo-neto"], [/^\/comparar-sueldo\//, "comparar-sueldo"],
+  [/^\/irpf\/[a-z-]+\/planes-pensiones\/$/, "planes-pensiones"],
+  [/^\/rescate-plan-pensiones\//, "rescate"], [/^\/vivienda\//, "vivienda"]
+];
+export const zonaAfiliados = ruta => (ZONAS_AFILIADOS.find(([r]) => r.test(ruta)) || [])[1] || null;
+// Régimen del territorio de la ruta, si lo hay (para no ofrecer, p. ej., gestorías de régimen
+// común en una página foral).
+function regimenRuta(ruta) {
+  const seg = String(ruta).split("/");
+  const c = ORDEN_TERRITORIOS.find(k => seg.includes(SLUG[k]));
+  return !c ? null : c === "ES-NC" ? "foral_navarra" : /^ES-PV-/.test(c) ? "foral_pais_vasco" : "comun";
+}
+// Va fuera de <main>, debajo del contenido: un hueco vacío no cambia la fecha de la página.
+export function huecoAfiliados(ruta) {
+  const z = zonaAfiliados(ruta);
+  if (!z) return "";
+  const r = regimenRuta(ruta);
+  return `<aside class="contenedor afiliados-pagina" aria-label="Publicidad: enlaces de afiliado"><div class="afiliados" data-afiliados="${z}"${r ? ` data-regimen="${r}"` : ""} hidden></div></aside>\n`;
+}
+
 // ---- maqueta compartida ---------------------------------------------------------
 // Número de casos del validador R ↔ JS (tools/casos.json, los mismos que usa
 // tools/generar_validacion.mjs): la cifra del bloque de confianza no se escribe a mano.
@@ -405,7 +429,7 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
   <p class="migas">${breadcrumb}</p>
   ${main}
 </main>
-<aside class="contenedor pagina-seo-confianza" aria-label="Sobre estos cálculos">
+${huecoAfiliados(canonical)}<aside class="contenedor pagina-seo-confianza" aria-label="Sobre estos cálculos">
   ${bloqueConfianza(generado)}
 </aside>
 <footer class="pie">
@@ -420,6 +444,6 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
 <script src="/js/ui.js" defer></script>
 <script src="/config.js" defer></script>
 <script src="/js/analitica.js" defer></script>
-${anuncios ? '<script src="/js/anuncios.js" defer></script>\n' : ""}${main.includes("data-calculo-rapido") ? '<script src="/js/calculo-rapido.js" defer></script>\n' : ""}${scripts.map(j => `<script src="${j}" defer></script>\n`).join("")}</body>
+${anuncios ? '<script src="/js/anuncios.js" defer></script>\n' : ""}${main.includes("data-calculo-rapido") ? '<script src="/js/calculo-rapido.js" defer></script>\n' : ""}${zonaAfiliados(canonical) ? '<script src="/js/afiliados.js" defer></script>\n' : ""}${scripts.map(j => `<script src="${j}" defer></script>\n`).join("")}</body>
 </html>`;
 }

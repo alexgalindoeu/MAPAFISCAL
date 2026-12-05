@@ -225,7 +225,7 @@ try {
   });
 
   await prueba("informe con sesión y el pago único encendido: vuelve a pedir el pago", async () => {
-    const p = await abrir("/index.html#calculadora", { preparar: conSesion({ config: t => t.replace("informePago: false", "informePago: true") }) });
+    const p = await abrir("/index.html#calculadora", { preparar: conSesion({ config: t => t.replace("informePago: false", "informePago: true").replace("planGestor: false", "planGestor: true") }) });
     await abrirInforme(p);
     assert.equal(await p.locator('.inf-candado [data-inf="pago"]').count(), 1);
     assert.ok((await p.locator(".inf-candado").innerText()).includes("1,99 €"));
@@ -238,8 +238,24 @@ try {
     await p.context().close();
   });
 
-  await prueba("#planes con los pagos del informe apagados: el informe sale gratis con cuenta", async () => {
+  // Con el plan Gestor oculto (`planGestor: false`, lo publicado) #planes no existe: lleva al inicio.
+  await prueba("#planes con el plan Gestor oculto: lleva al inicio", async () => {
     const p = await abrir("/index.html#planes");
+    await p.waitForFunction(() => window.MapafiscalApp, null, { timeout: 5000 });
+    await p.waitForTimeout(300);
+    assert.equal(await p.locator("#planes .plan:visible").count(), 0, "no debería verse «Planes»");
+    assert.ok(await p.locator("#v-inicio").isVisible(), "debería verse el inicio");
+    assert.deepEqual(p.errores, []);
+    await p.context().close();
+  });
+
+  // La vista «Planes» se sigue probando con el plan Gestor encendido.
+  const conGestor = async ctx => ctx.route(base + "/config.js", async r => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, body: (await res.text()).replace("planGestor: false", "planGestor: true") });
+  });
+  await prueba("#planes (plan Gestor encendido) con los pagos del informe apagados: el informe sale gratis con cuenta", async () => {
+    const p = await abrir("/index.html#planes", { preparar: conGestor });
     await p.waitForSelector("#planes .plan");
     assert.ok((await p.locator("#planes .plan").first().innerText()).includes("Informe completo en PDF, con tu cuenta gratuita"));
     assert.equal(await p.locator("#planes-informe-gratis").innerText(), "Con cuenta gratuita");

@@ -103,8 +103,8 @@
       { titulo: "Cómo calculamos", texto: "El motor, las fuentes oficiales y lo que aún no cubrimos.", href: "#metodologia", icono: "calculadora" }
     ] },
     { grupo: "Profesionales", items: [
-      { titulo: "Mis clientes", texto: "Para asesores y gestorías: tu cartera guardada y siempre recalculada.", href: "#clientes", icono: "cartera", plan: true },
-      { titulo: "Planes", texto: "Gratis para particulares; plan Gestor para profesionales.", href: "#planes", icono: "cartera" }
+      { titulo: "Mis clientes", texto: "Para asesores y gestorías: tu cartera guardada y siempre recalculada.", href: "#clientes", icono: "cartera", plan: true, gestor: true },
+      { titulo: "Planes", texto: "Gratis para particulares; plan Gestor para profesionales.", href: "#planes", icono: "cartera", gestor: true }
     ] }
   ];
 
@@ -117,7 +117,9 @@
   }
 
   function htmlPanel(opc) {
-    const grupos = CATALOGO.map((g, i) => `
+    // Con `planGestor: false` (config.js) no salen «Mis clientes» ni «Planes».
+    const grupos = CATALOGO.map(g => ({ ...g, items: g.items.filter(it => !it.gestor || opc.gestor !== false) }))
+      .filter(g => g.items.length).map((g, i) => `
       <section class="panel-grupo" aria-labelledby="panel-g${i}"><h3 class="rotulo" id="panel-g${i}">${esc(g.grupo)}</h3><ul>${g.items.map(it => `
         <li><a class="panel-item" href="${esc(resolver(it.href, opc))}">${icono(it.icono)}<span class="panel-txt"><b>${esc(it.titulo)}${it.plan ? ' <span class="plan-chip">Gestor</span>' : ""}</b><span>${esc(it.texto)}</span></span></a></li>`).join("")}</ul></section>`).join("");
     return `<div class="panel-in">
@@ -212,7 +214,7 @@
       panel.className = "panel-todo";
       panel.id = "panel-todo";
       panel.setAttribute("aria-labelledby", "panel-todo-t");
-      panel.innerHTML = htmlPanel({ enApp, base });
+      panel.innerHTML = htmlPanel({ enApp, base, gestor: cfg.planGestor !== false });
       // marca la página o vista actual
       const aqui = enApp ? (location.hash || "#inicio") : location.pathname;
       for (const a of panel.querySelectorAll("a.panel-item")) {

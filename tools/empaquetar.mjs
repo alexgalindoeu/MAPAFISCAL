@@ -16,13 +16,15 @@ const jsonEmbebido =ruta => JSON.stringify(JSON.parse(leer(ruta))).replace(/<\//
 
 // La versión autónoma es siempre la demo: sin Supabase (ni supabase-js), sin pagos y sin
 // anuncios, aunque web/config.js esté configurado para producción.
-const FORZAR_DEMO = "window.MAPAFISCAL_CONFIG = Object.assign(window.MAPAFISCAL_CONFIG || {}, { demo: true, pagosActivos: false, anuncios: false, informePago: false, informeAnuncio: false, informeAnuncioUnidad: \"\", informeAfiliado: null, pdfEspera: 0, analitica: false, goatcounterCodigo: \"\", adsenseCliente: \"\", adsenseHuecoCalc: \"\", adsenseHuecoComparar: \"\", adsenseHuecoRailIzq: \"\", adsenseHuecoRailDer: \"\", adsenseHuecoColComparar: \"\", adsenseHuecoColEscenarios: \"\", adsenseHuecoColNeto: \"\", adsenseHuecoColPensiones: \"\", adsenseHuecoColRescate: \"\", adsenseHuecoColConjunta: \"\", adsenseHuecoColPagadores: \"\", adsenseHuecoColBruto: \"\", adsenseHuecoColDeducciones: \"\", adsenseHuecoColMovil: \"\" });\n";
+const FORZAR_DEMO = "window.MAPAFISCAL_CONFIG = Object.assign(window.MAPAFISCAL_CONFIG || {}, { demo: true, pagosActivos: false, anuncios: false, afiliados: false, informePago: false, informeAnuncio: false, informeAnuncioUnidad: \"\", informeAfiliado: null, pdfEspera: 0, analitica: false, goatcounterCodigo: \"\", adsenseCliente: \"\", adsenseHuecoCalc: \"\", adsenseHuecoComparar: \"\", adsenseHuecoRailIzq: \"\", adsenseHuecoRailDer: \"\", adsenseHuecoColComparar: \"\", adsenseHuecoColEscenarios: \"\", adsenseHuecoColNeto: \"\", adsenseHuecoColPensiones: \"\", adsenseHuecoColRescate: \"\", adsenseHuecoColConjunta: \"\", adsenseHuecoColPagadores: \"\", adsenseHuecoColBruto: \"\", adsenseHuecoColDeducciones: \"\", adsenseHuecoColMovil: \"\" });\n";
 const SUPABASE_JS = /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+"[^>]*><\/script>\n?/;
 // La demo nunca lleva anuncios.js: se quita entero (no se incrusta como irpfsim.js/app.js)
 // para que el HTML autónomo no contenga ni un rastro de "adsbygoogle" o "googlesyndication".
 const ANUNCIOS_JS = /<script src="js\/anuncios\.js"><\/script>\n?/;
 // Ni analítica: analitica.js (GoatCounter) se quita entero, igual que anuncios.js.
 const ANALITICA_JS = /<script src="js\/analitica\.js"><\/script>\n?/;
+// Ni enlaces de afiliado: afiliados.js (dentro de la plantilla de herramientas) se quita entero.
+const AFILIADOS_JS = /<script src="js\/afiliados\.js"><\/script>\r?\n?/;
 const ADSENSE_META =/<meta name="google-adsense-account"[^>]*>\n?/;
 // El anuncio bonificado del informe (GPT) tampoco va en la demo: se quita el bloque marcado.
 const ANUNCIO_BONIFICADO = /\/\*ANUNCIO-BONIFICADO\*\/[\s\S]*?\/\*\/ANUNCIO-BONIFICADO\*\/\n?/;
@@ -53,6 +55,8 @@ export function empaquetar() {
   html = html.replace(ANUNCIOS_JS, "");
   if (!ANALITICA_JS.test(html)) throw new Error("No se encuentra en index.html el <script> de analitica.js");
   html = html.replace(ANALITICA_JS, "");
+  if (!AFILIADOS_JS.test(html)) throw new Error("No se encuentra en index.html el <script> de afiliados.js");
+  html = html.replace(AFILIADOS_JS, "");
   if (!ADSENSE_META.test(html)) throw new Error("No se encuentra en index.html la <meta> de AdSense");
   html = html.replace(ADSENSE_META, "");
   // el favicon va incrustado como data: URI (el HTML autónomo no tiene favicon.svg al lado)

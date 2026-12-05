@@ -49,7 +49,7 @@
   function desbloqueo(e) {
     e = e || {};
     const cfg = e.cfg || {};
-    const pago = !!cfg.informePago, anuncio = !!cfg.informeAnuncio;
+    const pago = !!cfg.informePago, anuncio = !!cfg.informeAnuncio, gestor = cfg.planGestor !== false;
     const si = (via, banner) => ({ desbloqueado: true, via, banner, opciones: [] });
     if (e.usuario && e.plan && e.plan !== "gratis") return si("plan", false);
     if (pago && e.usuario && e.comprado) return si("pago", false);
@@ -58,12 +58,12 @@
     if (e.demo) return si("demo", true);
     if (!pago && !anuncio) {
       if (e.usuario) return si("registro", true);
-      return { desbloqueado: false, via: null, banner: true, opciones: ["acceso", "plan"] };
+      return { desbloqueado: false, via: null, banner: true, opciones: gestor ? ["acceso", "plan"] : ["acceso"] };
     }
     const opciones = [];
     if (anuncio) opciones.push("anuncio");
     if (pago) opciones.push("pago");
-    opciones.push("plan");
+    if (gestor) opciones.push("plan");
     return { desbloqueado: false, via: null, banner: true, opciones };
   }
 
@@ -300,7 +300,11 @@
     const filaD = d => `<tr class="${d.tipo}"><td>${esc(d.concepto)}</td><td class="cas">${d.casilla ? `<span class="cod">${d.casilla}</span>` : ""}</td><td class="imp">${d.importe < 0 ? "−" + eur(-d.importe) : eur(d.importe)}</td></tr>`;
     const banner = !o.banner ? "" : (o.afiliado && o.afiliado.enlace
       ? `<aside class="inf-banner"><span class="inf-banner-etq">Enlace patrocinado</span><a href="${esc(o.afiliado.enlace)}" rel="sponsored noopener">${o.afiliado.imagen ? `<img src="${esc(o.afiliado.imagen)}" alt="${esc(o.afiliado.texto || "")}">` : esc(o.afiliado.texto || o.afiliado.enlace)}</a></aside>`
-      : `<aside class="inf-banner">${LOGO}<div><b>Informe gratuito de Mapafiscal.</b> Con el plan Gestor tienes los informes de toda tu cartera de clientes, siempre recalculados y sin este aviso.
+      : o.gestor === false
+        // plan Gestor oculto (config.js): el banner propio solo invita a volver a la web
+        ? `<aside class="inf-banner">${LOGO}<div><b>Informe gratuito de Mapafiscal.</b> Calcula y compara tu IRPF en los 19 territorios, gratis y sin registro.
+          <a href="${esc(web)}">${esc(web.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></div></aside>`
+        : `<aside class="inf-banner">${LOGO}<div><b>Informe gratuito de Mapafiscal.</b> Con el plan Gestor tienes los informes de toda tu cartera de clientes, siempre recalculados y sin este aviso.
           <a href="${esc(web)}#planes">${esc(web.replace(/^https?:\/\//, "").replace(/\/$/, ""))}/#planes</a></div></aside>`);
     return `<article class="inf-doc">
   <header class="inf-cab">${LOGO}<div class="inf-cab-txt"><p class="inf-marca">Mapafiscal</p><h1>Informe de tu IRPF ${c.ejercicio}</h1>
@@ -450,7 +454,7 @@
     if (e.desbloqueado) {
       const fecha = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
       ultimoContenido = contenido(u.hogar, a.P());
-      cuerpo.innerHTML = html(ultimoContenido, { banner: e.banner, afiliado: CFG.informeAfiliado, fecha, web: CFG.webPublica || "https://mapafiscal.es/" });
+      cuerpo.innerHTML = html(ultimoContenido, { banner: e.banner, afiliado: CFG.informeAfiliado, fecha, web: CFG.webPublica || "https://mapafiscal.es/", gestor: CFG.planGestor !== false });
     } else cuerpo.innerHTML = candado(e);
     $("inf-cerrar").focus();
   }

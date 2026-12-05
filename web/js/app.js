@@ -6,6 +6,10 @@
 (async function () {
   "use strict";
   const CFG = window.MAPAFISCAL_CONFIG || {};
+  // Plan Gestor oculto (config.js `planGestor: false`): sin Planes ni «Mis clientes» en la vista
+  // general para quien no lo tiene. Stripe, Supabase y el código siguen igual, para el futuro.
+  const GESTOR = CFG.planGestor !== false;
+  const gestorVisible = () => GESTOR || tienePlan();
   const $ = id => document.getElementById(id);
   // Eventos del embudo para js/analitica.js (solo el nombre: sin datos personales ni importes).
   const medir = evento => document.dispatchEvent(new CustomEvent("mapafiscal:medir", { detail: { evento } }));
@@ -278,6 +282,19 @@
     if (reg === "comun") return irpfsim.tipoMarginal(b, P.estatal.escala_general_estatal) + irpfsim.tipoMarginal(b, T[terr].escala_general_autonomica);
     if (reg === "foral_pais_vasco") return irpfsim.tipoMarginal(b, P.foral_pv.escala_general_foral);
     return irpfsim.tipoMarginal(b, P.navarra.escala_general_foral);
+  }
+  // Lo que js/afiliados.js necesita del último cálculo para elegir ofertas. No sale del
+  // navegador: ni se guarda ni se envía (la analítica solo recibe el id de la oferta).
+  function perfilAfiliados() {
+    if (!ultima) return null;
+    const terr = selTerr.value, { hogar, liq } = ultima;
+    const ss = m => (m && m.trabajo ? m.trabajo.cotizacionesSs || 0 : 0);
+    const impr = (liq.deduccionesCuotaDiferencial && liq.deduccionesCuotaDiferencial.total) || 0;
+    const ingresos = FORM.ingresosBrutos(hogar);
+    const cot = hogar.miembros.reduce((s, m) => s + ss(m), 0);
+    return { territorio: terr, regimen: T[terr].regimen, marginal: tipoMarginal(liq, terr),
+      netoAnual: Math.max(0, ingresos - cot - Math.max(0, liq.cuotaResultanteAutoliquidacion - impr)),
+      conNomina: hogar.miembros.some(m => m.trabajo && (m.trabajo.dinerarias || 0) > 0), hogar, P };
   }
   function infoDeduccion(terr, id) {
     const l = (T[terr].deducciones_autonomicas && T[terr].deducciones_autonomicas.lista) || [];
@@ -806,7 +823,7 @@
     avisarAcceso("");
   }
   function pintarVentajas(conCalculos) {
-    $("acceso-ventajas").innerHTML = MC.ventajas({ calculos: conCalculos, ejercicios: EJERCICIOS.length, pagos: !!CFG.pagosActivos })
+    $("acceso-ventajas").innerHTML = MC.ventajas({ calculos: conCalculos, ejercicios: EJERCICIOS.length, pagos: !!CFG.pagosActivos && GESTOR })
       .map(v => `<li><b>${esc(v.t)}</b><span>${esc(v.d)}</span></li>`).join("");
   }
   function mostrarPaso(enviado) {
@@ -1106,7 +1123,7 @@
     const b = $("btn-guardar-calculo"), cli = $("btn-guardar-cliente");
     const ofrecer = !!(sb && sesion.calculosOk) && !tienePlan();
     b.hidden = !ofrecer;
-    cli.hidden = ofrecer;                     // sin plan, «Guardar como cliente» solo llevaba al candado
+    cli.hidden = ofrecer || !gestorVisible();                     // sin plan, «Guardar como cliente» solo llevaba al candado
     if (!ofrecer) return;
     const yaGuardado = ultima && guardadoHogar === JSON.stringify(ultima.hogar);
     b.classList.toggle("guardado", !!yaGuardado);
@@ -1516,16 +1533,16 @@
       : s && VIGENTES.has(s.estado) && s.termina_en ? "Has cancelado la renovación: mantienes el plan hasta esa fecha. Puedes reactivarla en «Gestionar suscripción»."
       : conPlan ? "Cambia de periodo o de tarjeta, descarga tus facturas o date de baja en «Gestionar suscripción»."
       : (textosInforme().gratis ? "Con tu cuenta gratuita ya puedes descargar el informe completo en PDF desde la calculadora. " : "")
-        + "Con el plan Gestor desbloqueas «Mis clientes»: tu cartera guardada, la optimización por cliente y los informes.";
-    const tSus = `<div class="tarjeta"><h2>Plan ${esc(PLAN_TXT[p.plan] || p.plan)}${s ? ` <span class="chip-estado ${estCls}">${esc(estTxt)}</span>` : ""}</h2>
+        + (GESTOR ? "Con el plan Gestor desbloqueas «Mis clientes»: tu cartera guardada, la optimización por cliente y los informes." : "");
+    const tSus = !GESTOR && !conPlan && !s ? "" : `<div class="tarjeta"><h2>Plan ${esc(PLAN_TXT[p.plan] || p.plan)}${s ? ` <span class="chip-estado ${estCls}">${esc(estTxt)}</span>` : ""}</h2>
       ${datos.length ? `<dl class="datos">${datos.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : ""}
       <p>${nota}</p>
-      <div class="perfil-acciones">${conPlan ? "" : '<a class="btn btn-pri" href="#planes">Ver planes</a>'}
+      <div class="perfil-acciones">${conPlan || !GESTOR ? "" : '<a class="btn btn-pri" href="#planes">Ver planes</a>'}
         ${s && CFG.pagosActivos ? `<button class="btn btn-sec" type="button" id="perfil-portal">${conPlan ? "Gestionar suscripción" : "Ver facturas"}</button>` : ""}</div></div>`;
 
     // clientes: solo si tiene plan o clientes guardados (si no, ya lo explica la tarjeta del plan)
     const n = conPlan ? sesion.clientes.length : sesion.ocultos, nTxt = `${n} ${n === 1 ? "cliente guardado" : "clientes guardados"}`;
-    const tCli = !conPlan && !n ? "" : `<div class="tarjeta"><h2>Mis clientes</h2><p>${conPlan ? (n ? `Tienes ${nTxt}.` : "Todavía no has guardado ningún cliente.")
+    const tCli = (!conPlan && !n) || !gestorVisible() ? "" : `<div class="tarjeta"><h2>Mis clientes</h2><p>${conPlan ? (n ? `Tienes ${nTxt}.` : "Todavía no has guardado ningún cliente.")
         : `Tienes ${nTxt}, ocultos hasta que reactives el plan Gestor.`}</p>
       <div class="perfil-acciones"><a class="btn btn-sec" href="#clientes">Ir a Mis clientes</a></div></div>`;
 
@@ -1729,7 +1746,7 @@
   function pintarTarjetas() {
     const H = herramientas();
     const dest = (CFG.destacados && CFG.destacados[new Date().getMonth()]) || "comparar";
-    const claves = Object.keys(H).sort((a, b) => (b === dest) - (a === dest));
+    const claves = Object.keys(H).filter(k => k !== "clientes" || gestorVisible()).sort((a, b) => (b === dest) - (a === dest));
     const icono = (window.MapafiscalUI && window.MapafiscalUI.icono) || (() => "");
     $("herramientas").innerHTML = claves.map(k => { const h = H[k]; return `
       <a class="herramienta" href="${esc(h.href)}">${icono(h.icono)}
@@ -1787,7 +1804,8 @@
   let vistaSel = null;           // vista elegida en esta sesión (no depende de poder tocar el hash)
   function vistaDeHash() {
     const h = location.hash.slice(1).split("?")[0];
-    if (h === "gestor") return "clientes";
+    if (h === "gestor") return gestorVisible() ? "clientes" : null;
+    if ((h === "planes" && !GESTOR) || (h === "clientes" && !gestorVisible())) return null;
     return VISTAS.includes(h) ? h : null;
   }
   function vistaActual() { return vistaSel || vistaDeHash() || "inicio"; }
@@ -1798,6 +1816,7 @@
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) { /* sin historial */ }
   const guardarScroll = () => { try { history.replaceState(Object.assign({}, history.state, { y: Math.round(window.scrollY) }), ""); } catch (e) { /* vista previa */ } };
   function irA(v) {
+    if ((v === "planes" && !GESTOR) || (v === "clientes" && !gestorVisible())) v = "inicio";
     vistaSel = v;
     try {
       if (vistaMostrada && vistaMostrada !== v) { guardarScroll(); history.pushState(null, "", "#" + v); }
@@ -1919,7 +1938,9 @@
     sesion: () => ({ usuario: !!sesion.usuario, plan: tienePlan() ? sesion.perfil.plan : "gratis" }),
     restaurar: async (hogar, ej) => { if (ej && ej !== ejercicioPedido && EJERCICIOS.includes(ej)) await cambiarEjercicio(ej); rellenarFormulario(hogar); },
     // js/escenarios.js (enlaces para compartir, deslizador y escenarios)
-    formulario: () => formulario, recalcular: () => recalcular()
+    formulario: () => formulario, recalcular: () => recalcular(),
+    // js/afiliados.js (ofertas según el cálculo, sin enviarlo a ningún sitio)
+    perfilAfiliados
   };
   document.dispatchEvent(new CustomEvent("mapafiscal:app"));
 
@@ -1939,6 +1960,7 @@
   pintarSelectoresEjercicio(false);
   pintarRotulosEjercicio();
   if (brutoDeHash() != null) formulario.estado.personas.d1.salario = brutoDeHash();
+  if (!GESTOR) $("btn-guardar-cliente").hidden = true;
   pintarHijos(); pintarGastosTerritorio(); recalcular(); marcarPestanaClientes(); mostrarVista({ moverFoco: Boolean(vistaDeHash()) });
   // volver con «atrás» desde otra página: a la misma altura que se dejó
   window.addEventListener("pagehide", guardarScroll);

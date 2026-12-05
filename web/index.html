@@ -207,8 +207,10 @@ descarga de los datos no empieza hasta que llega y se ejecuta app.js). La de los
         <ul class="palancas" id="res-palancas"></ul>
       </div>
 
+      <div class="tarjeta afiliados" id="afiliados-calc" role="complementary" aria-label="Publicidad: enlaces de afiliado" hidden></div>
+
       <p class="res-pie"><a href="#metodologia">Cómo calculamos</a> · <a href="validacion/">Cómo lo comprobamos</a></p>
-      <p class="res-pie ayuda-privacidad">El cálculo se hace en tu navegador: no lo enviamos a ningún servidor. Solo se guarda si, con tu cuenta, pulsas «Guarda este cálculo» o «Guardar como cliente». <a href="legal/privacidad.html">Privacidad</a></p>
+      <p class="res-pie ayuda-privacidad">El cálculo se hace en tu navegador: no lo enviamos a ningún servidor. Solo se guarda si, con tu cuenta, decides guardarlo. <a href="legal/privacidad.html">Privacidad</a></p>
 
       <div class="tarjeta anuncio anuncio-calc" id="anuncio-calc" hidden>
         <span class="anuncio-etiqueta">Anuncios</span>
@@ -377,7 +379,7 @@ descarga de los datos no empieza hasta que llega y se ejecuta app.js). La de los
       <h2 id="tus-datos">Tus datos</h2>
       <ul class="privacidad-datos">
         <li><b>En tu navegador.</b> Lo que escribes en la calculadora y en las herramientas se calcula en tu dispositivo: no se envía a Mapafiscal ni se guarda en ningún servidor. El informe en PDF también se genera en tu navegador.</li>
-        <li><b>En Supabase, solo si guardas.</b> Con cuenta, al pulsar «Guarda este cálculo» o «Guardar como cliente» se guardan en nuestra base de datos (Supabase, en la Unión Europea) los datos de ese cálculo, su resultado y el alias y las notas que escribas, junto con el correo de tu cuenta. Los borras cuando quieras desde tu perfil o desde «Mis clientes».</li>
+        <li><b>En Supabase, solo si guardas.</b> Con cuenta, al guardar un cálculo se guardan en nuestra base de datos (Supabase, en la Unión Europea) los datos de ese cálculo, su resultado y el alias y las notas que escribas, junto con el correo de tu cuenta. Los borras cuando quieras desde tu cuenta.</li>
         <li><b>En Stripe, solo si pagas.</b> Los pagos se hacen en las páginas de Stripe, que recoge tu tarjeta y tus datos de facturación. Mapafiscal no ve el número de tu tarjeta: solo guarda tu plan y el estado de la suscripción.</li>
       </ul>
       <p>Más detalle en la <a href="legal/privacidad.html">política de privacidad</a>.</p>
@@ -1316,6 +1318,7 @@ descargan ni se ejecutan antes. -->
 <script src="js/marginal.js" defer></script>
 <script src="js/deducciones.js" defer></script>
 <script src="js/escenarios.js" defer></script>
+<script src="js/afiliados.js" defer></script>
 </template>
 <script src="js/anuncios.js" defer></script>
 <script src="js/analitica.js" defer></script>

@@ -81,8 +81,9 @@
   <h2 id="terceros">3. Servicios de terceros</h2>
   <ul>
     <li><b>Al cargar la calculadora</b>, tu navegador descarga la librería de la base de datos de jsDelivr y pregunta a la base de datos (Supabase) si tienes la sesión iniciada. No instalan cookies, aunque reciben tu dirección IP para poder responderte (ver la <a href="privacidad.html#visita">política de privacidad</a>). Las tipografías se sirven desde la propia web.</li>
-    <li><b>Estadísticas de visitas:</b> contamos las páginas vistas y algunos pasos de uso (por ejemplo, «cálculo completado» o «PDF descargado») con <b>GoatCounter</b>, un servicio de analítica que no instala cookies ni guarda nada en tu navegador, no conserva tu dirección IP y no recibe los datos ni los importes que escribes en la calculadora. Por eso no necesita tu consentimiento (ver la <a href="privacidad.html#visita">política de privacidad</a>).</li>
+    <li><b>Estadísticas de visitas:</b> contamos las páginas vistas y algunos pasos de uso (por ejemplo, «cálculo completado» o «PDF descargado»)<span data-con-afiliados hidden> y, en los enlaces de afiliado, qué oferta se ha visto o pulsado (nunca tus datos ni tus importes)</span> con <b>GoatCounter</b>, un servicio de analítica que no instala cookies ni guarda nada en tu navegador, no conserva tu dirección IP y no recibe los datos ni los importes que escribes en la calculadora. Por eso no necesita tu consentimiento (ver la <a href="privacidad.html#visita">política de privacidad</a>).</li>
     <li><b>Si pagas o gestionas tu suscripción</b>, lo haces en páginas de Stripe (<code>checkout.stripe.com</code> y <code>billing.stripe.com</code>), que usan sus propias cookies, necesarias para el pago y la prevención del fraude. Las explica la <a href="https://stripe.com/es/legal/cookies-policy" rel="noopener">política de cookies de Stripe</a>.</li>
+    <li data-con-afiliados hidden><b>Enlaces de afiliado:</b> son enlaces normales a la web del anunciante; Mapafiscal no carga scripts ni píxeles de las redes de afiliación. Al pulsar uno sales de Mapafiscal, y la web del anunciante puede usar sus propias cookies (por ejemplo, para saber que llegas desde aquí), según su propia política.</li>
     <li><b>Si entras con Google</b>, lo haces en páginas de Google, con sus propias cookies. Las explica la <a href="https://policies.google.com/technologies/cookies?hl=es" rel="noopener">política de Google</a>.</li>
   </ul>
 
@@ -146,6 +147,7 @@
   var cfg = window.MAPAFISCAL_CONFIG || {}, con = !!cfg.anuncios;
   var ver = function (sel, si) { document.querySelectorAll(sel).forEach(function (el) { el.hidden = !si; }); };
   ver("[data-con-anuncios]", con);
+  ver("[data-con-afiliados]", !!cfg.afiliados);
   ver("[data-sin-anuncios]", !con);
   ver("[data-consentimiento-propio]", con && cfg.consentimiento === "propio");
   ver("[data-prueba-carriles]", con && Number(cfg.pruebaCarriles) > 0);

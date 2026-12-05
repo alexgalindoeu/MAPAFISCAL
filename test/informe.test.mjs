@@ -167,7 +167,16 @@ test("con la config real, la cuenta gratuita desbloquea el informe y sin sesión
   const cfg = window.MAPAFISCAL_CONFIG;
   assert.equal(I.gratisConCuenta(cfg), true);
   assert.equal(I.desbloqueo({ cfg, usuario: true, plan: "gratis" }).via, "registro");
-  assert.deepEqual(I.desbloqueo({ cfg }).opciones, ["acceso", "plan"]);
+  // con el plan Gestor oculto (planGestor: false) no se ofrece «plan»
+  assert.deepEqual(I.desbloqueo({ cfg }).opciones, cfg.planGestor === false ? ["acceso"] : ["acceso", "plan"]);
+  assert.deepEqual(I.desbloqueo({ cfg: { ...cfg, planGestor: true } }).opciones, ["acceso", "plan"]);
+});
+
+test("plan Gestor oculto: sin «plan» en el desbloqueo ni enlace a #planes en el banner", () => {
+  assert.deepEqual(I.desbloqueo({ cfg: { planGestor: false } }).opciones, ["acceso"]);
+  const window = {};
+  new Function("window", readFileSync(new URL("../web/config.js", import.meta.url), "utf8"))(window);
+  assert.equal(window.MAPAFISCAL_CONFIG.planGestor, false);
 });
 
 test("textos de Planes y preguntas frecuentes: el estático de index.html es el que pinta app.js", () => {
