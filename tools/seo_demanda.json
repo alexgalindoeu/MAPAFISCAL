@@ -1,0 +1,28 @@
+{
+  "nota": "Páginas de /sueldo-neto/ que siguen indexables (las demás llevan noindex, follow y no van al sitemap). Las usa tools/seo_sueldo_neto.mjs. Motivo: AdSense rechazó el sitio por «contenido de poco valor» (05-12-2026) y estas páginas de plantilla eran el 55 % de la web con el 3 % de los clics.",
+  "fuente": "Google Search Console, rendimiento por página de los últimos 3 meses, consultado el 05-12-2026",
+  "criterio": "al menos 1 clic o 10 impresiones; el índice /sueldo-neto/ siempre",
+  "sueldo_neto": [
+    "/sueldo-neto/",
+    "/sueldo-neto/16800/",
+    "/sueldo-neto/18000/",
+    "/sueldo-neto/20000/",
+    "/sueldo-neto/24000/",
+    "/sueldo-neto/33000/",
+    "/sueldo-neto/mensual/1800/",
+    "/sueldo-neto/21600/castilla-y-leon/",
+    "/sueldo-neto/21600/gipuzkoa/",
+    "/sueldo-neto/22000/araba-alava/",
+    "/sueldo-neto/22000/bizkaia/",
+    "/sueldo-neto/25200/bizkaia/",
+    "/sueldo-neto/30000/bizkaia/",
+    "/sueldo-neto/35000/madrid/",
+    "/sueldo-neto/40000/islas-baleares/",
+    "/sueldo-neto/42000/bizkaia/",
+    "/sueldo-neto/45000/araba-alava/",
+    "/sueldo-neto/45000/madrid/",
+    "/sueldo-neto/50000/madrid/",
+    "/sueldo-neto/60000/cataluna/",
+    "/sueldo-neto/80000/bizkaia/"
+  ]
+}

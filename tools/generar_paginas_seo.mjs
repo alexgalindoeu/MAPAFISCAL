@@ -499,7 +499,8 @@ export function generar({ conGit = false } = {}) {
   const glo = paginasGlosario({ comparativas, guias, generado: territorios.generado });
   for (const g of glo) pagina(g.ruta, g.html);
   const sn = paginasSueldoNeto(sueldoNeto, { conDeducciones, ejercicioDeducciones: deducciones.ejercicio, fichasDe, devuelve });
-  for (const p of sn) pagina(p.ruta, p.html);
+  // Solo las de tools/seo_demanda.json van al sitemap; el resto, con noindex (las escribe igual).
+  for (const p of sn) p.indexable ? pagina(p.ruta, p.html) : ficheros.set(p.ruta.slice(1) + "index.html", p.html);
   // «Sueldo al mes»: una sola página con la tabla de brutos entre 12 y 14 (motor JS)
   pagina(RUTA_SUELDO_MENSUAL, paginaSueldoMensual({ ejercicio: sueldoNeto.ejercicio, generado: sueldoNeto.generado }));
   for (const g of paginasRescate(territorios.generado)) pagina(g.ruta, g.html);
