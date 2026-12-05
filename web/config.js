@@ -34,7 +34,9 @@ window.MAPAFISCAL_CONFIG = {
   // falta. Nunca para quien tiene plan de pago. La versión autónoma (empaquetar.mjs) lo fuerza
   // a false. PARA ENCENDER: poner los data-ad-slot de abajo y `anuncios: true` en la misma PR
   // (la política de cookies se adapta sola: legal/cookies.html lee este fichero).
-  anuncios: true,
+  // En pausa desde el 05-12-2026: AdSense rechazó el sitio («contenido de poco valor») y no
+  // sirve anuncios; sin esto quedaban huecos vacíos. Se vuelve a true al aprobarlo.
+  anuncios: false,
   adsenseCliente: "ca-pub-3028486034839853",
 
   // Consentimiento en el EEE: "google" = CMP certificada de Google («Privacidad y mensajes»
