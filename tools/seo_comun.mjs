@@ -68,6 +68,8 @@ export const HERRAMIENTA = {
 // Mismo formato que web/js/app.js (miles/eur/pctMedio): así las cifras se ven igual en toda
 // la web, en vez de depender del redondeo de agrupación de Intl.NumberFormat con es-ES
 // (que en Node no agrupa los millares de 4 cifras, p. ej. "5550" en vez de "5.550").
+// Página que existe y se enlaza pero no se ofrece a Google: noindex, follow (y fuera del sitemap).
+export const noindex = html => html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // De HTML a texto plano (para el JSON-LD de las preguntas): sin etiquetas y con las entidades de
 // esc() deshechas, de modo que el texto del FAQPage es el mismo que se lee en la página.

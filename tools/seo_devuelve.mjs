@@ -7,7 +7,7 @@
 // =============================================================================
 import { vecinosGeograficos } from "./seo_sueldo_neto.mjs";
 import { conEn } from "./seo_deduccion_ficha.mjs";
-import { NOMBRE_CORTO, tituloQueQuepa, SLUG, ORDEN_TERRITORIOS, esc, euros, eurosExactos, layout, jsonLdMigas, jsonLdFaq, bloqueFaq, migasHtml } from "./seo_comun.mjs";
+import { noindex, NOMBRE_CORTO, tituloQueQuepa, SLUG, ORDEN_TERRITORIOS, esc, euros, eurosExactos, layout, jsonLdMigas, jsonLdFaq, bloqueFaq, migasHtml } from "./seo_comun.mjs";
 
 const HUB = "/cuanto-me-devuelve/";
 const CALC = "/index.html#calculadora";
@@ -77,8 +77,6 @@ export const SITUACIONES = {
 };
 
 const ruta = (sit, codigo) => `${HUB}${sit}/${codigo ? SLUG[codigo] + "/" : ""}`;
-// Sustituye la etiqueta robots de la maqueta (index, max-image-preview…) por noindex.
-const noindex = html => html.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
 
 function enlaceDeducciones(codigo, nombre, conDeducciones) {
   return conDeducciones.has(codigo)

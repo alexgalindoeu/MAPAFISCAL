@@ -25,13 +25,19 @@ test("seo_sueldo_neto.json coincide con irpfsim.sueldoNeto (R ↔ JS)", () => {
   assert.equal(D.sueldos["30000"].territorios["ES-MD"].neto, 23451.98);
 });
 
-test("páginas nacionales, mensuales y por territorio, en el sitemap", () => {
+test("se generan todas las páginas, pero solo las de seo_demanda.json van al sitemap", () => {
+  const demanda = require("../tools/seo_demanda.json").sueldo_neto;
+  const todas = [...ficheros.keys()].filter(r => r.startsWith("sueldo-neto/") && r.endsWith("index.html"));
+  assert.equal(todas.length, 1 + D.mensuales.length + Object.keys(D.sueldos).length + 19 * D.importes_territorio.length);
   const sn = urls.filter(u => u.startsWith("/sueldo-neto/"));
-  assert.equal(sn.length, 1 + D.mensuales.length + Object.keys(D.sueldos).length + 19 * D.importes_territorio.length);
-  assert.ok(sn.length <= 560);
+  assert.deepEqual([...sn].sort(), [...demanda].sort(), "sitemap = lista de demanda (y todas existen)");
   const mapa = ficheros.get("sitemap.xml");
-  for (const u of ["/sueldo-neto/", "/sueldo-neto/30000/", "/sueldo-neto/30000/bizkaia/", "/sueldo-neto/mensual/1800/"])
+  for (const u of ["/sueldo-neto/", "/sueldo-neto/30000/bizkaia/", "/sueldo-neto/mensual/1800/"])
     assert.ok(mapa.includes(`https://mapafiscal.es${u}</loc>`), u);
+  assert.ok(!mapa.includes("https://mapafiscal.es/sueldo-neto/30000/madrid/</loc>"));
+  assert.match(ficheros.get("sueldo-neto/30000/madrid/index.html"), /<meta name="robots" content="noindex, follow">/);
+  assert.match(ficheros.get("sueldo-neto/30000/bizkaia/index.html"), /<meta name="robots" content="index, follow/);
+  for (const r of todas) assert.equal(/content="noindex, follow"/.test(ficheros.get(r)), !demanda.includes("/" + r.replace(/index.html$/, "")), r);
   assert.match(ficheros.get("comparar-sueldo/index.html"), /href="\/sueldo-neto\/"/);
   assert.match(ficheros.get("irpf/index.html"), /href="\/sueldo-neto\/">Sueldo neto/, "enlace en el pie");
 });

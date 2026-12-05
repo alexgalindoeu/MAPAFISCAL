@@ -9,6 +9,9 @@
 //   /sueldo-neto/mensual/{importe-mes}/   «X brutos al mes», en 12 y en 14 pagas
 //
 // Aquí no se calcula ningún impuesto: solo se maquetan las cifras del motor.
+//
+// Solo las rutas de tools/seo_demanda.json (las que tienen búsquedas en Search Console) son
+// indexables; el resto existe y se enlaza, con noindex y fuera del sitemap.
 // =============================================================================
 // resta: sin signo si el importe redondeado es 0 (evita «−0 €»)
 const menos = n => (Math.round(Math.abs(n)) ? "−" : "") + euros(Math.abs(n));
@@ -17,7 +20,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
 import { conArticulo, conDe, conEn } from "./seo_deduccion_ficha.mjs";
-import { NOMBRE_CORTO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, esc, euros, pctMedio, pctTipo, layout, jsonLdMigas, jsonLdFaq, bloqueFaq, migasHtml, bloqueCalculoRapido } from "./seo_comun.mjs";
+import { noindex, NOMBRE_CORTO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, esc, euros, pctMedio, pctTipo, layout, jsonLdMigas, jsonLdFaq, bloqueFaq, migasHtml, bloqueCalculoRapido } from "./seo_comun.mjs";
+// Rutas indexables (Search Console): ver tools/seo_demanda.json.
+const INDEXABLES = new Set(JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "seo_demanda.json"), "utf8")).sueldo_neto);
 
 const FORAL = new Set(["ES-PV-BI", "ES-PV-SS", "ES-PV-VI", "ES-NC"]);
 
@@ -70,7 +75,7 @@ const ANCLAS_DED = [(n, a) => `deducciones autonómicas ${deN(n)}`, (n, a) => `q
 // conDeducciones: territorios con página /irpf/<territorio>/deducciones/.
 // fichasDe: código → fichas de deducción publicadas (con su `slug`); devuelve: datos de
 // web/datos/seo_devuelve.json, para enlazar solo las páginas «¿cuánto me devuelve?» con cifra.
-export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDeducciones = null, fichasDe = new Map(), devuelve = null } = {}) {
+export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDeducciones = null, fichasDe = new Map(), devuelve = null, indexables = INDEXABLES } = {}) {
   const EJ = d.ejercicio, gen = d.generado;
   const VECINOS = vecinosGeograficos();
   const det = (b, c) => d.detalle.territorios[String(b)][c];
@@ -501,5 +506,5 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     paginas.push({ ruta: rutaNac(b), html: paginaNacional(b, i) });
     if (conTerritorio.has(b)) ORDEN_TERRITORIOS.forEach((c, j) => paginas.push({ ruta: rutaTer(b, c), html: paginaTerritorio(b, c, j) }));
   });
-  return paginas;
+  return paginas.map(p => indexables.has(p.ruta) ? { ...p, indexable: true } : { ...p, html: noindex(p.html), indexable: false });
 }

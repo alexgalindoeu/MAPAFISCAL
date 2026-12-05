@@ -64,7 +64,7 @@ test("sitemap: cada URL lleva la fecha de su registro, sin marcas sin sustituir"
   const reg = JSON.parse(ficheros.get("datos/seo_fechas.json"));
   const sm = ficheros.get("sitemap.xml");
   const pares = [...sm.matchAll(/<loc>https:\/\/mapafiscal\.es([^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
-  assert.ok(pares.length > 700);
+  assert.ok(pares.length > 400); // el sueldo neto sin búsquedas va con noindex (tools/seo_demanda.json)
   for (const [, u, f] of pares) assert.equal(f, reg[u.slice(1) + "index.html"].fecha, u);
   assert.ok(new Set(pares.map(p => p[2])).size > 1, "todas las URLs con la misma fecha");
   for (const [r, h] of ficheros) assert.doesNotMatch(h, /@@FECHA_CONTENIDO/, r);
