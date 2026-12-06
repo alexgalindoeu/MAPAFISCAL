@@ -155,10 +155,12 @@ tributacion_conjunta:
 #     familia monoparental de la LF 5/2019 (manual). El porcentaje no depende de declarar en
 #     individual o en conjunta.
 #   - Base máxima: 7.000 € al año en individual y 15.000 € en conjunta (DT 15.ª.2).
-# No modelado: el límite de 120.000 € (240.000 € en conjunta) de bases de toda la vida, la
-# minoración por viviendas anteriores o por reinversión, la comprobación patrimonial (art. 65),
-# los porcentajes incrementados de las rehabilitaciones de 2009 a 2011 (DA 28.ª) y los regímenes
-# de las DT 17.ª y 24.ª (compras de 2013 a 2017, con límite de «suma de bases»).
+#   - Límite para el conjunto de los periodos impositivos: 120.000 € de bases (240.000 € la unidad
+#     familiar en conjunta), común con la DT 17.ª y 24.ª: el campo `vivienda_bases_previas` de cada
+#     sujeto pasivo recoge las bases que ya dedujo (el motor no tiene el histórico).
+# No modelado: la minoración por viviendas anteriores o por reinversión (va dentro de lo que el
+# hogar declara como pagos con derecho a deducción), la comprobación patrimonial (art. 65) y los
+# porcentajes incrementados de las rehabilitaciones de 2009 a 2011 (DA 28.ª).
 deduccion_vivienda_transitoria:
   norma: "DT 15.ª DFL 4/2008 (TR IRPF Navarra), redacción de la LF 23/2015 (efectos 1-1-2016), y art. 62.1.a) y g) en su redacción vigente a 31-12-2012"
   fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): DT 15.ª («La base máxima de la deducción será de 7.000 euros anuales en tributación individual y de 15.000 euros anuales en el supuesto de tributación conjunta») y art. 62.1.a) y g) en la versión consolidada a 31-12-2012 (15 %; 18 % con dos o más hijos en la unidad familiar; 30 % para familias numerosas); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vivienda habitual», págs. 235 a 245 (familias monoparentales de la LF 5/2019 como las numerosas), y ejemplo de don Alfredo, pág. 43 (2.100 € en individual y 4.500 € en conjunta)"
@@ -169,16 +171,23 @@ deduccion_vivienda_transitoria:
   porcentaje_familia_numerosa: 0.30      # también familias monoparentales acreditadas (LF 5/2019)
   base_maxima_individual: 7000
   base_maxima_conjunta: 15000
-  limite_bases_total_individual: 120000  # no se aplica: el motor no lleva el histórico de bases
-  limite_bases_total_conjunta: 240000
+  limite_bases_total_individual: 120000  # art. 62.1.c) a 31-12-2017, con `vivienda_bases_previas`
+  limite_bases_total_conjunta: 240000    # art. 75.2.ª a 31-12-2017
 
 # Vivienda comprada entre 2013 y 2017 (DT 17.ª y 24.ª): porcentajes y base máxima de la DT 15.ª
 # (compartida con ella), solo si la suma de bases imponibles general y del ahorro, menos las
-# pensiones compensatorias, es INFERIOR al límite. Campo: vivienda_intermedia_pagos.
+# pensiones compensatorias, es INFERIOR al límite. Campo: vivienda_intermedia_pagos. El límite de
+# 120.000 € / 240.000 € para el conjunto de los periodos es el de `deduccion_vivienda_transitoria`.
+# Las compras de 2016 y 2017 solo dan derecho si la vivienda es protegida (o en un municipio de
+# menos de 10.000 habitantes sin vivienda protegida, en 2017): es un requisito de los pagos que el
+# hogar declara en el campo, como el de vivienda habitual.
+# Nota: en el texto consolidado del BOE, la LF 36/2022 (art. 1.40) puso en el número de la DT 17.ª
+# el plazo de renuncia a la estimación directa especial de 2022; el manual de 2025 sigue aplicando
+# este régimen transitorio como DT 17.ª (pág. 235), con el texto de la versión de 2019 a 2022.
 deduccion_vivienda_intermedia:
-  norma: "DT 17.ª y 24.ª DFL 4/2008 (TR IRPF Navarra); art. 62.1 y art. 75.1.ª en su redacción vigente a 31-12-2017"
-  fuente: "Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vivienda habitual», págs. 236 y 237: «la suma de bases imponibles general y especial, minorada en su caso por las pensiones compensatorias [...] deberán ser inferiores a 48.000 con carácter general, 54.000 para unidades familiares con uno o dos descendientes [...] y 60.000 [...] (24.000, 27.000 y 30.000 en individual)»; «Estas cuantías se incrementarán en 3.000 por cada sujeto pasivo o por cada descendiente con derecho a deducción con un grado de discapacidad igual o superior al 33% e inferior al 65% o, en 7.000 [...] (en individual 1.500 y 3.500 por descendiente)»"
-  estado: provisional   # no modelados: el límite de 120.000/240.000 € para el conjunto de periodos ni la limitación a vivienda protegida de las compras de 2016 y 2017
+  norma: "DT 17.ª (versión en vigor del 1-1-2019 al 30-12-2022) y DT 24.ª DFL 4/2008 (TR IRPF Navarra); art. 62.1.a), c), g) y h) y art. 75.1.ª y 2.ª en su redacción vigente a 31-12-2017"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013): DT 17.ª en la versión publicada el 31-12-2018 («la suma de las bases del sujeto pasivo [...] deberá ser inferior a los importes establecidos en el artículo 62.1.h) en tributación individual y en el artículo 75.1.ª en el supuesto de tributación conjunta, ambos en su redacción vigente a 31 de diciembre de 2017»), DT 24.ª, art. 62.1 en la versión de 1-1-2017 (letra h: 24.000, 27.000 y 30.000 euros y los incrementos por discapacidad; letra c: 120.000 euros) y art. 75 en la misma versión (regla 1.ª: 48.000, 54.000 y 60.000 euros; regla 2.ª: 240.000 euros); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por inversión en vivienda habitual», págs. 236 y 237: «la suma de bases imponibles general y especial, minorada en su caso por las pensiones compensatorias [...] deberán ser inferiores a 48.000 con carácter general, 54.000 para unidades familiares con uno o dos descendientes [...] y 60.000 [...] (24.000, 27.000 y 30.000 en individual)»; «Estas cuantías se incrementarán en 3.000 por cada sujeto pasivo o por cada descendiente con derecho a deducción con un grado de discapacidad igual o superior al 33% e inferior al 65% o, en 7.000 [...] (en individual 1.500 y 3.500 por descendiente)»"
+  estado: confirmado
   limite_individual: { general: 24000, uno_dos_descendientes: 27000, tres_o_numerosa: 30000 }
   limite_conjunta: { general: 48000, uno_dos_descendientes: 54000, tres_o_numerosa: 60000 }
   incremento_sujeto: { "33_64": 3000, "65_mas": 7000 }
@@ -186,12 +195,16 @@ deduccion_vivienda_intermedia:
     individual: { "33_64": 1500, "65_mas": 3500 }
     conjunta: { "33_64": 3000, "65_mas": 7000 }
 
-# Obras de mejora de la eficiencia energética del edificio (DA 65.ª): 60 % de lo pagado en 2025,
-# base máxima de 5.000 € al año, detrás de la cuota líquida. Campo: eficiencia_energetica_pagos.
+# Obras de mejora de la eficiencia energética del edificio (DA 65.ª.3): 60 % de lo pagado, por
+# contribuyente. Campos: eficiencia_energetica_pagos (pagado en el año), eficiencia_energetica_
+# pendiente (pagos de años anteriores que no cupieron en la base anual: se arrastran 4 años),
+# eficiencia_energetica_base_previa (bases ya deducidas, para el tope acumulado de 15.000 €) y
+# ayuda_eficiencia_energetica (subvenciones exentas, que minoran la base después del tope anual,
+# como en el art. 64.4). Se resta de la cuota líquida con el mínimo de cero: no se devuelve.
 deduccion_eficiencia_edificio:
-  norma: "DA 65.ª DFL 4/2008 (TR IRPF Navarra), versión aplicable a 2025"
-  fuente: "Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por obras de mejora de la eficiencia energética de viviendas», págs. 277 y 278: «podrán deducir el 60 por ciento de las cantidades satisfechas»; «La base máxima de esta deducción será de 5.000 euros anuales»; certificado expedido antes de 1 de enero de 2026"
-  estado: provisional   # no modelados: base acumulada de 15.000 €, arrastre del exceso a 4 años y resta de subvenciones exentas; el manual no dice si se devuelve (se aplica hasta la cuota líquida)
+  norma: "DA 65.ª.3 y 4 DFL 4/2008 (TR IRPF Navarra), versión aplicable a 2025 (LF 36/2022 y LF 2/2024); art. 64.4"
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), DA 65.ª en la versión publicada el 14-03-2024 (apdo. 3: «el 60 por ciento de las cantidades satisfechas»; «La base máxima de esta deducción será de 5.000 euros anuales. Las cantidades satisfechas no deducidas por exceder de la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros»; apdo. 4: base según el art. 64.4) y art. 64.4 («En el caso de que para financiar la inversión se hayan concedido subvenciones que se consideren exentas del impuesto, estas minorarán la base de la deducción»); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 277 y 278 (límite de 15.000 € por contribuyente) y pág. 292 («CUOTA LÍQUIDA − OTRAS DEDUCCIONES (mínimo cero)»)"
+  estado: confirmado
   porcentaje: 0.60
   base_maxima_anual: 5000
   base_maxima_acumulada: 15000
@@ -218,25 +231,39 @@ deduccion_alquiler_vivienda:
 # art. 62.2, que quien la cobra no puede aplicar (en conjunta, el otro cónyuge sí).
 deduccion_emancipacion:
   norma: "Art. 68 quinquies.A DFL 4/2008, redacción de la Ley Foral 22/2023, art. primero.Quince (efectos 2024); edad máxima de 2025 en la DA 67.ª.c)"
-  fuente: "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 «50 por 100 de la renta ... límite máximo de 280 euros mensuales»; A.3 «rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar»; BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025, DA 67.ª.c) (hasta 34 años en 2025); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 291 (alquiler de hasta 700 € al mes, rentas mínimas de 3.000 €, 280 € por vivienda repartidos entre los titulares, abono anticipado)"
-  estado: provisional   # no modelados: rentas del último ejercicio con plazo de declaración vencido (el motor usa las del año), ahorro de hasta 5.000 €, bienes de hasta 90.000 €, no tener otra vivienda y arrendador no pariente
+  fuente: "BOE-A-2024-1694 (Ley Foral 22/2023): A.1 «50 por 100 de la renta ... límite máximo de 280 euros mensuales»; BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 quinquies en la versión publicada el 29-12-2023 (en vigor hasta el 31-12-2025): A.3 (rentas «expresados como parte general de la base imponible más rentas exentas»), C.1 (sin abono anticipado no hay derecho), C.2 (3.000 euros), C.3 y C.7 («dividiendo el cincuenta por cien de la renta mensual, o en su caso el límite de 250 euros, entre todos los titulares del contrato»); A.3 «rentas, incluidas las exentas, superiores a 22.000 euros ... o 33.000 euros conjuntamente con el resto de miembros de la unidad familiar»; BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 2025, DA 67.ª.c) (hasta 34 años en 2025); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 290 y 291 (alquiler de hasta 700 € al mes, límite de 280 € mensuales, rentas mínimas de 3.000 €, abono anticipado; la deducción es un «pago a cuenta» que se resta en la cuota diferencial)"
+  # Los requisitos del apartado C.3 (no tener otra vivienda, ahorro declarado de hasta 5.000 €,
+  # bienes de hasta 90.000 €, arrendador no pariente) los comprueba el departamento de vivienda al
+  # conceder el abono anticipado, sin el que no hay deducción (C.1): van en `cobra_emancipa`. Las
+  # rentas (A.3 y C.2) son la parte general de la base imponible más las exentas del ejercicio cuyo
+  # plazo de declaración había acabado al pedir el abono: `rentas_referencia_emancipa` de cada
+  # miembro; si falta, el motor toma la parte general de la base imponible del propio ejercicio.
+  # Las rentas exentas no se modelan (como en el resto de límites de rentas).
+  estado: confirmado
   edad_min: 23
   edad_max: 34
   porcentaje: 0.50
-  limite_mensual_vivienda: 280      # por vivienda, repartido entre los titulares del contrato
+  limite_mensual_vivienda: 280      # A.1
+  limite_mensual_reparto: 250       # C.7 en 2025: con varios titulares se divide el 50 % de la renta «o en su caso el límite de 250 euros» (la LF 17/2025 lo sube a 280 € desde 2026)
   alquiler_maximo_mensual: 700
   rentas_min: 3000
   rentas_max_individual: 22000
   rentas_max_unidad_familiar: 33000
 
 # Deducción por pensión de jubilación (sobre la cuota diferencial: reembolsable): diferencia hasta
-# 14.490 € (art. 68.B, redacción LF 20/2024). B.1, con complemento a mínimos: sin límite de rentas
-# sin unidad familiar; B.2, sin complemento: la pensión tiene que superar la mínima. Límite de
-# rentas: 21.619,59 € (28.980 € para el conjunto de la unidad familiar), contando la deducción.
+# 14.490 € (art. 68.B, redacción LF 20/2024). B.1, con complemento a mínimos: 14.490 € menos la
+# cuantía mínima de su clase (o la suma de las pensiones concurrentes), sin límite de rentas fuera
+# de una unidad familiar; B.2, sin complemento: la pensión tiene que superar la mínima de su clase;
+# B.3, SOVI: sin ese requisito. Límite de rentas: 21.619,59 € (28.980 € para el conjunto de la
+# unidad familiar), contando la deducción, y nadie obligado a declarar por el Impuesto sobre el
+# Patrimonio. Pensión de parte del año (`pension_dias`): se eleva al año y la deducción se
+# prorratea; días con renta garantizada o IMV (`dias_renta_garantizada`): sin deducción (B.4).
+# Campos del hogar: pension_complemento_minimos, pension_sovi, pension_conyuge_a_cargo,
+# obligado_patrimonio. Las rentas exentas no se modelan (rentas = base imponible).
 deduccion_pension_jubilacion:
   norma: "Art. 68.B DFL 4/2008, redacción de la Ley Foral 20/2024, art. primero.Trece (efectos 2025)"
-  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), pág. 10 y págs. 287 a 289 (cuantías mínimas de 2025 del RDL 1/2025)"
-  estado: provisional   # no modelados: viudedad (68.A), días parciales, renta garantizada o IMV y requisito de no declarar Patrimonio; rentas aproximadas por la base imponible; el cónyuge se supone no a cargo
+  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 en la versión publicada el 31-12-2024 (B.1 a B.4); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), págs. 288 a 290 (tabla «Pensiones mínimas de jubilación para el 2025»: deducción = 14.490 € − cuantía mínima de la clase); cuantías mínimas de 2025: BOE-A-2025-1560 (RDL 1/2025, anexo I)"
+  estado: confirmado
   umbral: 14490
   rentas_max_individual: 21619.59     # otras rentas + pensión + deducción; el exceso reduce la deducción
   rentas_max_unidad_familiar: 28980   # rentas de toda la unidad familiar, también en individual
@@ -245,6 +272,8 @@ deduccion_pension_jubilacion:
     jubilacion_65_conyuge_no_cargo: 11620.00
     jubilacion_menor_65: 11452.00
     jubilacion_menor_65_conyuge_no_cargo: 10824.80
+    jubilacion_65_conyuge_cargo: 15786.40         # por encima del umbral: no hay deducción
+    jubilacion_menor_65_conyuge_cargo: 15786.40
 
 # Navarra no tiene en 2025 una deducción por familia numerosa en la cuota (el art. 62.6 es la
 # de cuotas sindicales). Tampoco se aplica la del art. 81 bis de la Ley 35/2006, que es del
@@ -378,13 +407,16 @@ deduccion_recarga:
   base_mas_50kw: 200000
 
 # Pensiones de viudedad (art. 68.A, cuota diferencial, reembolsable): diferencia hasta 14.490 €.
-# A.1 con complemento a mínimos: sin límite de rentas. A.2 sin complemento: la pensión tiene que
-# superar la mínima de su edad. A.3 SOVI. En A.2 y A.3, límite de rentas de 21.619,59 € (28.980 €
-# las de toda la unidad familiar), contando la deducción. Ejemplo oficial: O25 (5.215 €).
+# A.1 con complemento a mínimos: 14.490 € menos la cuantía mínima de su clase, sin límite de rentas
+# ni requisito de Patrimonio. A.2 sin complemento: la pensión tiene que superar la mínima de su
+# clase. A.3 SOVI. En A.2 y A.3, límite de rentas de 21.619,59 € (28.980 € las de toda la unidad
+# familiar), contando la deducción, y nadie obligado a declarar por Patrimonio. Días parciales y
+# renta garantizada o IMV como en la jubilación (A.4). Con cargas familiares
+# (`pension_cargas_familiares`) la mínima supera el umbral. Ejemplo oficial: O25 (5.215 €).
 deduccion_pension_viudedad:
   norma: "Art. 68.A DFL 4/2008, redacción de la Ley Foral 20/2024, art. primero.Trece (efectos 2025)"
-  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por pensiones de viudedad», págs. 286 y 287 (ejemplo: menor de 60 años con complemento, 14.490 − 9.275 = 5.215 €) y cuantías mínimas de 2025 del RDL 1/2025, pág. 287"
-  estado: provisional   # no modelados: días parciales, renta garantizada o IMV, Impuesto sobre el Patrimonio, suma con otras pensiones; rentas aproximadas por la base imponible
+  fuente: "BOE-A-2025-719 (Ley Foral 20/2024, de 26 de diciembre); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 en la versión publicada el 31-12-2024 (A.1 a A.4); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por pensiones de viudedad», págs. 286 y 287 (ejemplo: menor de 60 años con complemento, 14.490 − 9.275 = 5.215 €; tabla «Pensiones mínimas de viudedad para el 2025»); cuantías mínimas de 2025: BOE-A-2025-1560 (RDL 1/2025, anexo I)"
+  estado: confirmado
   umbral: 14490
   rentas_max_individual: 21619.59
   rentas_max_unidad_familiar: 28980
@@ -392,28 +424,36 @@ deduccion_pension_viudedad:
     viudedad_65: 12241.60        # 65 años o más, o discapacidad del 65 % o más
     viudedad_60_64: 11452
     viudedad_menor_60: 9275
+    viudedad_cargas_familiares: 15786.40   # por encima del umbral: no hay deducción
 
 # Prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial, reembolsable):
 # 25 % con rentas de hasta 30.000 €; por encima, 25 − 10 × (rentas − 30.000) / 30.000 puntos.
 # Las rentas incluyen la prestación y las exentas. Ejemplo oficial: O20 (840 €).
 deduccion_nacimiento_cuidado:
   norma: "Art. 68 quater DFL 4/2008 (TR IRPF Navarra), versión de 2025"
-  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 quater; Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por prestaciones por nacimiento y cuidado de menor», pág. 286 («a) Con rentas hasta 30.000 ... 25%»; «b) Con rentas superiores a 30.000 ... 25% - 10 [(Rtas - 30.000) /30.000]»), y ejemplo de la pág. 53 (840 €)"
-  estado: provisional   # la base tiene como tope la prestación máxima de la Seguridad Social por hijo, que el manual no cuantifica: no se aplica
+  fuente: "BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 68 quater en la versión en vigor desde el 1-1-2020 (LF 29/2019, BOE-A-2020-450; apdos. 1, 2 y 4); Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Deducción por prestaciones por nacimiento y cuidado de menor», pág. 286 («a) Con rentas hasta 30.000 ... 25%»; «b) Con rentas superiores a 30.000 ... 25% - 10 [(Rtas - 30.000) /30.000]»), y ejemplo de la pág. 53 (840 €)"
+  # El tope de la base (apdo. 4: la prestación máxima que reconozca la Seguridad Social por hijo,
+  # prorrateado si se cobra en dos años) no se modela: una prestación de la Seguridad Social nunca
+  # lo supera. Solo podría importar en las de mutualidades alternativas o regímenes sustitutivos
+  # (apdo. 3), que el motor trata igual. Rentas: base imponible (sin las exentas).
+  estado: confirmado
   porcentaje: 25         # en puntos
   umbral: 30000
   coeficiente: 10
 
 reduccion_prevision_social:
   norma: "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada"
-  fuente: "BOE-A-2022-2067 (LF 19/2021, texto literal de la letra b´): «1.500 euros anuales. Este límite se incrementará en 8.500 euros, siempre que tal incremento provenga de contribuciones empresariales…»); BOE-A-2024-1694 (LF 22/2023); letra a´) (30 %, 50 % para mayores de 50 años): Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Límite fiscal de la reducción por estos conceptos (art. 55.1.7º TRIRPF)», pág. 209"
+  fuente: "BOE-A-2022-2067 (LF 19/2021, texto literal de la letra b´): «1.500 euros anuales. Este límite se incrementará en 8.500 euros, siempre que tal incremento provenga de contribuciones empresariales…»); BOE-A-2024-1694 (LF 22/2023); letra a´) (30 %, 50 % para mayores de 50 años): BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 55.1.7.º a) a´) («El 30 por 100 de la suma de los rendimientos netos del trabajo y de actividades empresariales y profesionales percibidos individualmente»; «mayores de cincuenta años [...] el 50 por 100»), cotejado el 06-12-2026, y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Límite fiscal de la reducción por estos conceptos (art. 55.1.7º TRIRPF)», pág. 209"
   # Por partícipe (también en conjunta): aportaciones + contribuciones empresariales hasta el
   # menor de a´) el 30 % de la suma de sus rendimientos netos del trabajo y de actividades
   # (50 % si tiene más de 50 años) y b´) 1.500 € más hasta 8.500 € de contribuciones
   # empresariales. Provisional porque no se modelan los supuestos siguientes. No
   # modelados: los 5.000 € de seguros colectivos de dependencia (letra b), los 4.250 € de
   # seguros colectivos que no incluyen a toda la plantilla, la aportación al cónyuge con
-  # rendimientos < 8.500 € (1.000 €, ordinal 9.º) y los excesos de años anteriores.
+  # rendimientos < 8.500 € (1.000 €, ordinal 9.º), los excesos de años anteriores (ordinal 8.º)
+  # y el cuadro de aportaciones del trabajador al mismo instrumento que cuentan para el incremento
+  # de 8.500 € (coeficientes 2,5 / 0,25 / 1). Las cifras y porcentajes sí están cotejados con el BOE
+  # (06-12-2026); sigue provisional por esos supuestos, que piden datos que el hogar no recoge.
   estado: provisional
   limite_general_abs: 1500
   incremento_contribucion_empresarial: 8500

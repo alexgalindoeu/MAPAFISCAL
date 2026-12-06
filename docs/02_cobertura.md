@@ -1,4 +1,4 @@
-# Cobertura del motor `irpfsim` — estado a 2026-09-25
+# Cobertura del motor `irpfsim` — estado a 2026-12-06 (Navarra)
 
 Leyenda: ✅ implementado y con parámetros verificados · 🟡 implementado con parámetros
 provisionales o parciales · ⛔ pendiente (hook presente, no calcula).
@@ -10,28 +10,28 @@ provisionales o parciales · ⛔ pendiente (hook presente, no calcula).
 | Escala general (tarifa) | ✅ | ✅ | ✅ |
 | Escala del ahorro | ✅ | ✅ (2025 y 2026) | ✅ |
 | Rendimientos del trabajo (art. 19: íntegro − gastos) | ✅ | ✅ | ✅ |
-| Reducción del trabajo | ✅ art. 20 (2025), cuantía sobre íntegro − gastos a) a e) | ✅ bonificación art. 23 | 🟡 usa art. 20 provisional |
+| Reducción del trabajo | ✅ art. 20 (2025), cuantía sobre íntegro − gastos a) a e) | ✅ bonificación art. 23 | — (no existe; deducción por trabajo en cuota, art. 62.5 ✅) |
 | Deducción por obtención de rendimientos del trabajo (DA 61.ª, Ley 5/2025) | ✅ importes y requisitos · 🟡 límite proporcional con otras rentas y en conjunta | — | — |
-| Capital inmobiliario + reducción arrendamiento | 🟡 (%s reforma vivienda por confirmar) | 🟡 modelo foral 20 % | 🟡 |
+| Capital inmobiliario + reducción arrendamiento | 🟡 (%s reforma vivienda por confirmar) | 🟡 modelo foral 20 % | ✅ art. 25 (gastos por inmueble y reducción 50/70/90 %) |
 | Capital mobiliario (ahorro/general) | ✅ | ✅ + exención 1.500 € art. 9.24 | ✅ |
 | Actividades — estimación directa (normal/simplificada) | ✅ | ✅ | ✅ |
 | Actividades — estimación objetiva (módulos) | ⛔ entra como `rendimiento_neto_modulos` exógeno | ⛔ | ⛔ |
 | Ganancias/pérdidas patrimoniales | ✅ | ✅ | ✅ |
-| Régimen transitorio DT 9ª (pre-1994) | ✅ | 🟡 (coef. iguales a estatal) | 🟡 |
-| Coeficientes de actualización de inmuebles | ✅ (suprimidos) | ⛔ tabla anual pendiente | ⛔ |
+| Régimen transitorio DT 9ª (pre-1994) | ✅ | 🟡 (coef. iguales a estatal) | ✅ DT 7.ª |
+| Coeficientes de actualización de inmuebles | ✅ (suprimidos) | ⛔ tabla anual pendiente | ✅ (no existen, art. 41) |
 | Integración y compensación (arts. 47–49) | ✅ (límites 25 %) | ✅ (reglas estatales) | ✅ (reglas estatales) |
-| Reducciones de base (previsión social, p. compensatorias) | ✅ previsión social por partícipe (1.500 € + 8.500 € empresariales, 30 % del rendimiento del art. 19; la contribución empresarial se imputa al íntegro del trabajo, art. 17.1.e) · 🟡 incremento de autónomos, coeficientes del plan de empleo, cónyuge | ✅ EPSV y planes por persona (5.000 € propios, 8.000 € empresa, tope conjunto) · 🟡 cónyuge, discapacidad, excesos | 🟡 art. 55.1.7.º (1.500 € + 8.500 €; 30 %/50 % provisional) |
-| Tributación individual vs. conjunta (elige la mínima) | ✅ | ✅ | 🟡 |
+| Reducciones de base (previsión social, p. compensatorias) | ✅ previsión social por partícipe (1.500 € + 8.500 € empresariales, 30 % del rendimiento del art. 19; la contribución empresarial se imputa al íntegro del trabajo, art. 17.1.e) · 🟡 incremento de autónomos, coeficientes del plan de empleo, cónyuge | ✅ EPSV y planes por persona (5.000 € propios, 8.000 € empresa, tope conjunto) · 🟡 cónyuge, discapacidad, excesos | 🟡 art. 55.1.7.º (1.500 € + 8.500 €; 30 %/50 % cotejado con el BOE) · faltan cónyuge, dependencia, excesos y coeficientes del plan de empleo |
+| Tributación individual vs. conjunta (elige la mínima) | ✅ | ✅ | ✅ arts. 73 y 75 (sin compensación entre miembros de saldos negativos del ahorro ni bases negativas de años anteriores) |
 | Mínimo personal y familiar | ✅ estatal (en base, con prorrateo art. 61) · ✅ importes autonómicos propios para el tramo autonómico (8 CCAA; Cataluña y Castilla y León mantienen los estatales) | ✅ (deducción de cuota) | ✅ personal + familiar (deducción de cuota, con prorrateo) |
-| Anualidades por alimentos a hijos (escala separada) | ✅ | ⛔ | ⛔ |
+| Anualidades por alimentos a hijos (escala separada) | ✅ | ⛔ | ✅ art. 59.3 |
 | Deducciones estatales de cuota (vivienda transit., donativos) | ✅ vivienda anterior a 2013 (7,5 % + 7,5 %, 9.040 € por declaración también en conjunta) y donativos Ley 49/2002 (80 / 40 / 45 %, base ≤ 10 % de la base liquidable) · 🟡 régimen especial del 9 % de Cataluña, otras fundaciones y partidos | — | — |
 | Deducciones autonómicas de cuota | 🟡 motor genérico dirigido por datos. **Las 15 CCAA de régimen común con catálogo cargado** (5–18 deducciones cada una, las de mayor incidencia), con reducción lineal por base (taper), variantes excluyentes y reparto entre progenitores en individual. Deducciones rurales / de despoblación cargadas en 9 CCAA (datos de municipio del hogar). Quedan pendientes las de inversión/donativos y algunas rurales ligadas al año de traslado | — | — |
-| Deducciones forales familiares/personales | — | ✅ Gipuzkoa · ✅ Bizkaia y Araba en minoración, descendientes, ascendientes y discapacidad · 🟡 resto en Bizkaia/Araba | ✅ mínimo personal y familiar, trabajo · 🟡 pensiones de jubilación (art. 68.B) · ⛔ familia numerosa |
-| Deducciones de vivienda/alquiler forales | — | ✅ | ✅ alquiler (art. 62.2) · 🟡 emancipación (art. 68 quinquies.A) · ⛔ adquisición (régimen transitorio) |
+| Deducciones forales familiares/personales | — | ✅ Gipuzkoa · ✅ Bizkaia y Araba en minoración, descendientes, ascendientes y discapacidad · 🟡 resto en Bizkaia/Araba | ✅ mínimo personal y familiar, trabajo, pensiones de jubilación y viudedad (art. 68), nacimiento (68 quater) · sin familia numerosa en cuota (no existe) |
+| Deducciones de vivienda/alquiler forales | — | ✅ | ✅ alquiler (62.2), emancipación (68 quinquies.A), vivienda DT 15.ª, 17.ª y 24.ª, eficiencia DA 65.ª |
 | Bonificación Ceuta/Melilla (art. 68.4, 60 %) | fuera de alcance (Ceuta y Melilla descartadas) | — | — |
 | Deducciones "impropias" (maternidad, familia numerosa) | 🟡 | — | — |
 | Cuota diferencial (retenciones como input) | ✅ | ✅ | ✅ |
-| Obligación de declarar (art. 96) | ✅ (simplificada del lado de «obligado») | ⛔ normativa foral | ⛔ normativa foral |
+| Obligación de declarar (art. 96) | ✅ (simplificada del lado de «obligado») | ⛔ normativa foral | ⛔ no modelada (regla del manual 2025, pág. 50: trabajo < 14.500 €, capital con retención ≤ 1.600 €; la interfaz solo explica el art. 96) |
 
 ## 2. Parámetros por jurisdicción (ejercicio 2025)
 

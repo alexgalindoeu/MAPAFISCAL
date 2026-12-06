@@ -1177,12 +1177,44 @@
     const nd = Math.min(n, num(p.hijosConAnualidadDiscapacidad));
     return Math.min(a, cfg.limite_por_hijo * (n - nd) + cfg.limite_hijo_discapacidad * nd);
   }
-  // pensión mínima de jubilación (art. 68.B.2): con 65 años o más, o menos; sin cónyuge o con
-  // cónyuge no a cargo
+  // cuantía mínima de la clase de pensión de jubilación (art. 68.B): con 65 años o más, o menos;
+  // sin cónyuge, con cónyuge no a cargo o con cónyuge a cargo (R/07_forales.R)
   function pensionMinimaNavarra(p, conConyuge, m) {
     if (!m) return 0;
-    return num(p.edad, 0) >= 65 ? (conConyuge ? m.jubilacion_65_conyuge_no_cargo : m.jubilacion_65)
+    const may = num(p.edad, 0) >= 65;
+    if (p.pensionConyugeACargo) {
+      const v = may ? m.jubilacion_65_conyuge_cargo : m.jubilacion_menor_65_conyuge_cargo;
+      return v == null ? Infinity : v;
+    }
+    return may ? (conConyuge ? m.jubilacion_65_conyuge_no_cargo : m.jubilacion_65)
       : (conConyuge ? m.jubilacion_menor_65_conyuge_no_cargo : m.jubilacion_menor_65);
+  }
+  // cuantía mínima de la clase de pensión de viudedad (art. 68.A)
+  function pensionMinimaViudedadNavarra(p, m) {
+    if (!m) return 0;
+    const e = num(p.edad, 0);
+    if (p.pensionCargasFamiliares) return m.viudedad_cargas_familiares == null ? Infinity : m.viudedad_cargas_familiares;
+    return (e >= 65 || p.discapacidad === "65_mas") ? m.viudedad_65 : e >= 60 ? m.viudedad_60_64 : m.viudedad_menor_60;
+  }
+  const diasEjercicio = ej => { const a = Math.trunc(num(ej)); return (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0 ? 366 : 365; };
+  // deducción por pensión de viudedad o de jubilación (art. 68.A y B; 68.C desde 2026): ver
+  // deduccion_pension_navarra en R/07_forales.R
+  function deduccionPensionNavarra(p, cfg, minima, diasEj, enUf, rentasLim, obligadoPat, limiteB1) {
+    const pen = num(p.trabajo && p.trabajo.dinerarias);
+    const dias = Math.min(diasEj, p.pensionDias != null ? num(p.pensionDias) : diasEj);
+    if (pen <= 0 || dias <= 0) return 0;
+    const penAnual = pen * diasEj / dias;
+    const comp = !!p.pensionComplementoMinimos, sovi = !!p.pensionSovi;
+    const base = comp ? Math.max(penAnual, minima) : penAnual;
+    if (!comp && !sovi && penAnual <= minima) return 0;
+    if (base >= cfg.umbral) return 0;
+    const diasRg = Math.min(dias, num(p.diasRentaGarantizada));
+    const d = (cfg.umbral - base) * (dias - diasRg) / diasEj;
+    const conLimite = !!cfg.limites_en_todos_los_casos || !comp || (limiteB1 && enUf);
+    if (!conLimite) return d;
+    if (obligadoPat) return 0;
+    const lim = enUf ? cfg.rentas_max_unidad_familiar : cfg.rentas_max_individual;
+    return Math.max(0, d - Math.max(0, rentasLim + d - lim));
   }
 
   function liquidarNavarraScope(hogar, P, modo, declaranteId) {
@@ -1298,20 +1330,25 @@
     // emancipación (art. 68 quinquies.A, cuota diferencial): con el abono anticipado pedido, de 23 a
     // 34 años (35 desde 2026), alquiler de hasta 700 €/mes, rentas de 3.000 a 22.000 € (33.000 € la
     // unidad familiar): 50 % con 280 €/mes por vivienda, repartido entre los titulares
+    // las rentas: parte general de la base imponible del ejercicio de referencia
+    // (rentasReferenciaEmancipa) o, si no se da, del propio; con varios titulares se divide el
+    // límite del C.7 (250 € en 2025, 280 € desde 2026)
     const de = J.deduccion_emancipacion;
     let dedEman = 0;
     const conEman = [];
     const alqVivienda = decsNv.reduce((s, p) => s + num(p.alquilerViviendaPagos), 0);
+    const rentasEman = q => q.rentasReferenciaEmancipa != null ? num(q.rentasReferenciaEmancipa) : agregarRentas([q], P, "foral_navarra").baseImponibleGeneral;
     if (de) for (const p of contribsNv) {
       const pagos = num(p.alquilerViviendaPagos);
       if (!p.cobraEmancipa || pagos <= 0) continue;
       const e = num(p.edad, 0);
       const mes = p.alquilerMensual != null ? num(p.alquilerMensual) : alqVivienda / 12;
       const titulares = p.titularesAlquiler != null ? num(p.titularesAlquiler) : Math.max(1, decsNv.filter(q => num(q.alquilerViviendaPagos) > 0).length);
-      const rp = rentasSp(p);
-      const rentasOk = rp >= num(de.rentas_min) && (enUf ? rentasUf <= de.rentas_max_unidad_familiar : rp <= de.rentas_max_individual);
+      const rp = rentasEman(p);
+      const rentasOk = rp >= num(de.rentas_min) && (enUf ? decsNv.concat(hijosUf).reduce((s, q) => s + rentasEman(q), 0) <= de.rentas_max_unidad_familiar : rp <= de.rentas_max_individual);
       if (e < de.edad_min || e > de.edad_max || mes > (de.alquiler_maximo_mensual == null ? Infinity : de.alquiler_maximo_mensual) || !rentasOk) continue;
-      dedEman += 12 * Math.min(de.porcentaje * mes, de.limite_mensual_vivienda != null ? de.limite_mensual_vivienda : de.limite_mensual) / titulares;
+      const limMes = titulares > 1 && de.limite_mensual_reparto != null ? de.limite_mensual_reparto : de.limite_mensual_vivienda;
+      dedEman += 12 * Math.min(de.porcentaje * mes, limMes) / titulares;
       conEman.push(p.id);
     }
 
@@ -1334,34 +1371,24 @@
 
     // pensiones de jubilación (art. 68.B, cuota diferencial): sin complemento a mínimos, la pensión
     // tiene que superar la mínima; límite de la unidad familiar con las rentas de todos sus miembros
+    const diasEj = diasEjercicio(P.ejercicio);
+    const obligadoPat = p => enUf ? decsNv.concat(hijosUf).some(q => !!q.obligadoPatrimonio) : !!p.obligadoPatrimonio;
     const dp = J.deduccion_pension_jubilacion;
     let dedPen = 0;
     if (dp) for (const p of contribsNv) {
-      const pen = num(p.trabajo && p.trabajo.dinerarias);
-      if (!(p.trabajo && p.trabajo.pensionJubilacion) || pen <= 0 || pen >= dp.umbral) continue;
-      const comp = !!p.pensionComplementoMinimos;
-      if (!comp && pen <= pensionMinimaNavarra(p, decsNv.length > 1, dp.minimas)) continue;
-      const d = dp.umbral - pen;
-      const lim = enUf ? dp.rentas_max_unidad_familiar : (comp && !dp.limites_en_todos_los_casos ? Infinity : dp.rentas_max_individual);
-      const rentas = enUf ? rentasUf : rentasSp(p);
-      dedPen += Math.max(0, d - Math.max(0, rentas + d - lim));
+      if (!(p.trabajo && p.trabajo.pensionJubilacion)) continue;
+      const minima = p.pensionSovi ? 0 : pensionMinimaNavarra(p, decsNv.length > 1, dp.minimas);
+      dedPen += deduccionPensionNavarra(p, dp, minima, diasEj, enUf, enUf ? rentasUf : rentasSp(p), obligadoPat(p), true);
     }
 
     // pensiones de viudedad (art. 68.A, cuota diferencial): A.1 con complemento, sin límite de
-    // rentas; A.2 por encima de la mínima de su edad; A.3 SOVI (R/07_forales.R)
+    // rentas en 2025; A.2 por encima de la mínima de su clase; A.3 SOVI (R/07_forales.R)
     const dpv = J.deduccion_pension_viudedad;
     let dedViu = 0;
     if (dpv) for (const p of contribsNv) {
-      const pen = num(p.trabajo && p.trabajo.dinerarias);
-      if (!(p.trabajo && p.trabajo.pensionViudedad) || pen <= 0 || pen >= dpv.umbral) continue;
-      const comp = !!p.pensionComplementoMinimos, sovi = !!p.pensionSovi;
-      const e = num(p.edad, 0), m = dpv.minimas;
-      const minima = (e >= 65 || p.discapacidad === "65_mas") ? m.viudedad_65 : e >= 60 ? m.viudedad_60_64 : m.viudedad_menor_60;
-      if (!comp && !sovi && pen <= minima) continue;
-      const d = dpv.umbral - pen;
-      const lim = comp ? Infinity : enUf ? dpv.rentas_max_unidad_familiar : dpv.rentas_max_individual;
-      const rentas = enUf ? rentasUf : rentasSp(p);
-      dedViu += Math.max(0, d - Math.max(0, rentas + d - lim));
+      if (!(p.trabajo && p.trabajo.pensionViudedad)) continue;
+      const minima = p.pensionSovi ? 0 : pensionMinimaViudedadNavarra(p, dpv.minimas);
+      dedViu += deduccionPensionNavarra(p, dpv, minima, diasEj, enUf, enUf ? rentasUf : rentasSp(p), obligadoPat(p), false);
     }
 
     // prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial)
@@ -1379,9 +1406,14 @@
     // vivienda habitual adquirida antes de 2013 (DT 15.ª; art. 62.1.a y g a 31-12-2012): 15 %, 18 %
     // con dos o más hijos menores, 30 % familia numerosa o monoparental acreditada; base hasta
     // 7.000 € (15.000 € en conjunta)
+    // límite para el conjunto de los periodos (art. 62.1.c y 75.2.ª a 31-12-2017): 120.000 €
+    // (240.000 € en conjunta) menos las bases ya deducidas (viviendaBasesPrevias)
     const dv = J.deduccion_vivienda_transitoria;
     let dedViv = 0;
-    const viv = personas.reduce((s, p) => s + num(p.viviendaTransitoriaPagos), 0);
+    const spsViv = modo === "conjunta" ? decsNv : contribsNv;
+    const limTotalViv = dv ? (modo === "conjunta" ? dv.limite_bases_total_conjunta : dv.limite_bases_total_individual) : null;
+    const huecoViv = Math.max(0, (limTotalViv == null ? Infinity : limTotalViv) - spsViv.reduce((s, p) => s + num(p.viviendaBasesPrevias), 0));
+    const viv = Math.min(huecoViv, personas.reduce((s, p) => s + num(p.viviendaTransitoriaPagos), 0));
     if (viv > 0 && dv && dv.porcentaje_general != null) {
       const hijosUf = hogar.miembros.filter(m => m.rol === "descendiente" && num(m.edad, 99) < 18).length;
       const fnOMono = (hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") || (hogar.tituloMonoparental && hogar.tituloMonoparental !== "no");
@@ -1412,7 +1444,7 @@
       for (const d of descV) limite += num(incD[d.discapacidad || "no"]);
       const sumaBases = bases.reduce((s, b, i) => s + blgI[i] + b.ps + blaI[i], 0);
       if (sumaBases < limite) {
-        const baseRest = Math.max(0, baseMaxV - Math.min(viv, baseMaxV));
+        const baseRest = Math.max(0, Math.min(baseMaxV, huecoViv) - Math.min(viv, baseMaxV));
         dedVii = Math.min(Math.min(vii, baseRest) * pctV, Math.max(0, cuotaDisponible - dedAlq - dedViv));
       }
     }
@@ -1485,13 +1517,20 @@
     const ded25Total = Object.values(ded25).reduce((s, v) => s + v, 0);
 
     let cuotaLiquida = Math.max(0, cuotaDisponible - dedAlq - dedViv - dedCui - ded25Total);
-    // eficiencia energética del edificio (DA 65.ª, apdo. 3, en 2025): 60 %, base hasta 5.000 €;
-    // detrás de la cuota líquida y hasta ella (R/07_forales.R)
+    // eficiencia energética del edificio (DA 65.ª, apdo. 3, en 2025): 60 %, por contribuyente;
+    // pagado en el año más lo pendiente de años anteriores, hasta 5.000 €, menos subvenciones
+    // exentas, sin pasar de 15.000 € acumulados; hasta la cuota líquida (R/07_forales.R)
     const de65 = J.deduccion_eficiencia_edificio;
     let dedEfi = 0;
-    const efi = personas.reduce((s, p) => s + num(p.eficienciaEnergeticaPagos), 0);
-    if (efi > 0 && de65 && de65.porcentaje != null) {
-      dedEfi = Math.min(Math.min(efi, de65.base_maxima_anual) * de65.porcentaje, cuotaLiquida);
+    if (de65 && de65.porcentaje != null) {
+      const acumEfi = de65.base_maxima_acumulada == null ? Infinity : de65.base_maxima_acumulada;
+      const baseEfi = personas.reduce((s, p) => {
+        const pagado = num(p.eficienciaEnergeticaPagos) + num(p.eficienciaEnergeticaPendiente);
+        if (pagado <= 0) return s;
+        const b = Math.max(0, Math.min(pagado, de65.base_maxima_anual) - num(p.ayudaEficienciaEnergetica));
+        return s + Math.min(b, Math.max(0, acumEfi - num(p.eficienciaEnergeticaBasePrevia)));
+      }, 0);
+      dedEfi = Math.min(baseEfi * de65.porcentaje, cuotaLiquida);
       cuotaLiquida -= dedEfi;
     }
     const dedCd = dedEman + dedPen + dedViu + dedNac;

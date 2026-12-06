@@ -1168,6 +1168,63 @@ add("nc_vivienda_base_compartida", "ES-NC", "ninguna", "no",
 add("nc_eficiencia_edificio", "ES-NC", "ninguna", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0), eficiencia_energetica_pagos=8000)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0), eficienciaEnergeticaPagos=8000)))
+# Navarra: cierre de provisionales (2026-12-06)
+add("nc_vivienda_bases_previas", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, capital_mobiliario=list(intereses=20000), vivienda_transitoria_pagos=5000, vivienda_intermedia_pagos=4000, vivienda_bases_previas=117000)),
+    list(list(id="d1",rol="declarante",edad=45, capitalMobiliario=list(intereses=20000), viviendaTransitoriaPagos=5000, viviendaIntermediaPagos=4000, viviendaBasesPrevias=117000)))
+add("nc_vivienda_bases_previas_conj", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=0), vivienda_transitoria_pagos=5000, vivienda_bases_previas=119000),
+         persona("d2","conyuge",45, trabajo=list(dinerarias=30000, cotizaciones_ss=0), vivienda_bases_previas=119000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=0), viviendaTransitoriaPagos=5000, viviendaBasesPrevias=119000),
+         list(id="d2",rol="conyuge",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=0), viviendaBasesPrevias=119000)))
+add("nc_eficiencia_arrastre", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=0), eficiencia_energetica_pagos=3000,
+                 eficiencia_energetica_pendiente=4000, ayuda_eficiencia_energetica=500, eficiencia_energetica_base_previa=11000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=0), eficienciaEnergeticaPagos=3000,
+              eficienciaEnergeticaPendiente=4000, ayudaEficienciaEnergetica=500, eficienciaEnergeticaBasePrevia=11000)))
+add("nc_emancipa_referencia", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",26, trabajo=list(dinerarias=25000, cotizaciones_ss=0), capital_mobiliario=list(intereses=5000),
+                 alquiler_vivienda_pagos=7200, cobra_emancipa=TRUE, rentas_referencia_emancipa=20000)),
+    list(list(id="d1",rol="declarante",edad=26, trabajo=list(dinerarias=25000,cotizacionesSs=0), capitalMobiliario=list(intereses=5000),
+              alquilerViviendaPagos=7200, cobraEmancipa=TRUE, rentasReferenciaEmancipa=20000)))
+add("nc_emancipa_dos_titulares", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",26, trabajo=list(dinerarias=15000, cotizaciones_ss=0), alquiler_vivienda_pagos=3900, cobra_emancipa=TRUE,
+                 alquiler_mensual=650, titulares_alquiler=2)),
+    list(list(id="d1",rol="declarante",edad=26, trabajo=list(dinerarias=15000,cotizacionesSs=0), alquilerViviendaPagos=3900, cobraEmancipa=TRUE,
+              alquilerMensual=650, titularesAlquiler=2)))
+add("nc_emancipa_dos_titulares_2026", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",26, trabajo=list(dinerarias=15000, cotizaciones_ss=0), alquiler_vivienda_pagos=3900, cobra_emancipa=TRUE,
+                 alquiler_mensual=650, titulares_alquiler=2)),
+    list(list(id="d1",rol="declarante",edad=26, trabajo=list(dinerarias=15000,cotizacionesSs=0), alquilerViviendaPagos=3900, cobraEmancipa=TRUE,
+              alquilerMensual=650, titularesAlquiler=2)), ejercicio = 2026)
+add("nc_jubilacion_dias_rg", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=6000, cotizaciones_ss=0, pension_jubilacion=TRUE), pension_complemento_minimos=TRUE,
+                 pension_dias=182, dias_renta_garantizada=30)),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=6000,cotizacionesSs=0, pensionJubilacion=TRUE), pensionComplementoMinimos=TRUE,
+              pensionDias=182, diasRentaGarantizada=30)))
+add("nc_jubilacion_sovi", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=7840, cotizaciones_ss=0, pension_jubilacion=TRUE), pension_sovi=TRUE)),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=7840,cotizacionesSs=0, pensionJubilacion=TRUE), pensionSovi=TRUE)))
+add("nc_jubilacion_patrimonio_uf", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=12241.60, cotizaciones_ss=0, pension_jubilacion=TRUE), pension_complemento_minimos=TRUE),
+         persona("d2","conyuge",68, trabajo=list(dinerarias=8000, cotizaciones_ss=0), obligado_patrimonio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=12241.60,cotizacionesSs=0, pensionJubilacion=TRUE), pensionComplementoMinimos=TRUE),
+         list(id="d2",rol="conyuge",edad=68, trabajo=list(dinerarias=8000,cotizacionesSs=0), obligadoPatrimonio=TRUE)))
+add("nc_jubilacion_conyuge_cargo", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",70, trabajo=list(dinerarias=14000, cotizaciones_ss=0, pension_jubilacion=TRUE), pension_conyuge_a_cargo=TRUE),
+         persona("d2","conyuge",68)),
+    list(list(id="d1",rol="declarante",edad=70, trabajo=list(dinerarias=14000,cotizacionesSs=0, pensionJubilacion=TRUE), pensionConyugeACargo=TRUE),
+         list(id="d2",rol="conyuge",edad=68)))
+add("nc_viudedad_2026_limite", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",55, trabajo=list(dinerarias=9931.60, cotizaciones_ss=0, pension_viudedad=TRUE), pension_complemento_minimos=TRUE,
+                 capital_mobiliario=list(intereses=10000))),
+    list(list(id="d1",rol="declarante",edad=55, trabajo=list(dinerarias=9931.60,cotizacionesSs=0, pensionViudedad=TRUE), pensionComplementoMinimos=TRUE,
+              capitalMobiliario=list(intereses=10000))), ejercicio = 2026)
+add("nc_viudedad_cargas", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",55, trabajo=list(dinerarias=9275, cotizaciones_ss=0, pension_viudedad=TRUE), pension_complemento_minimos=TRUE,
+                 pension_cargas_familiares=TRUE)),
+    list(list(id="d1",rol="declarante",edad=55, trabajo=list(dinerarias=9275,cotizacionesSs=0, pensionViudedad=TRUE), pensionComplementoMinimos=TRUE,
+              pensionCargasFamiliares=TRUE)))
 
 # 16. Varios ejercicios: 2026 en el País Vasco (tarifa general deflactada, escala del ahorro nueva)
 add("ej2026_pv_bi", "ES-PV-BI", "ninguna", "no",
