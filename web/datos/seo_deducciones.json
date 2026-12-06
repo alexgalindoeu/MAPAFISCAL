@@ -488,6 +488,133 @@
        "grupo": "nacimiento_rural_ar"
       }
      ]
+    },
+    {
+     "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/donaciones-finalidad-ecologica-investi-desarrollo-tecnico.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 110-6 DL 1/2005 Aragón"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_ecologicas_i_d_i",
+       "norma": "Art. 110-6 DL 1/2005 Aragón",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_ecologicos_investigacion_ar",
+       "porcentaje": 0.2,
+       "limite_pct_cuota_autonomica": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/inversion-acciones-entidades-cotizan-mercado-bursatil.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 110-8 DL 1/2005 Aragón"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_mab",
+       "norma": "Art. 110-8 DL 1/2005 Aragón",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_mab",
+       "porcentaje": 0.2,
+       "limite": 10000
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en entidades de la economía social",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/inversion-entidades-economia-social.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 110-19 DL 1/2005 Aragón"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_economia_social",
+       "norma": "Art. 110-19 DL 1/2005 Aragón",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_economia_social",
+       "porcentaje": 0.2,
+       "limite": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "ES-IB": {
+   "territorio": "ES-IB",
+   "nombre": "Illes Balears",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/donaciones-determinadas-entidades-destinadas-investigacion.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 5 DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_i_d_i",
+       "norma": "Art. 5 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_investigacion",
+       "porcentaje": 0.25,
+       "limite_pct_cuota_autonomica": 0.15
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/donaciones-entidades-objeto-fomento-lengua-catalana.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 5 quater DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_lengua_catalana",
+       "norma": "Art. 5 quater DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_lengua_catalana",
+       "porcentaje": 0.15,
+       "limite_pct_cuota_autonomica": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones a entidades del tercer sector",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/donaciones-entidades-tercer-sector.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 5 quinquies DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_tercer_sector",
+       "norma": "Art. 5 quinquies DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_tercer_sector",
+       "porcentaje": 0.25,
+       "base_maxima": 165
+      }
+     ]
     }
    ]
   },
@@ -615,6 +742,182 @@
        "suma_bases": "imponibles",
        "base_max_individual": 46455,
        "base_max_conjunta": 61770
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones con finalidad ecológica",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/donaciones-finalidad-ecologica.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 3 DL 1/2009 Canarias"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_ecologicas",
+       "norma": "Art. 3 DL 1/2009 Canarias",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_ecologicos",
+       "porcentaje": 0.1,
+       "limite": 150,
+       "limite_pct_cuota_autonomica": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/donaciones-rehabilitacion-conservacion-patrimonio-historico-canarias.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4 DL 1/2009 Canarias"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_patrimonio_historico",
+       "norma": "Art. 4 DL 1/2009 Canarias",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_patrimonio_cultural",
+       "porcentaje": 0.2,
+       "limite": 150,
+       "limite_pct_cuota_autonomica": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/inversion-adquisicion-acciones-participaciones-sociales.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 9 DL 1/2009 Canarias"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_adquisicion_acciones",
+       "norma": "Art. 9 DL 1/2009 Canarias",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.2,
+       "limite": 4000
+      }
+     ]
+    }
+   ]
+  },
+  "ES-CB": {
+   "territorio": "ES-CB",
+   "nombre": "Cantabria",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/inversion-adquisicion-acciones-particip-nuevas-reciente.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.6 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_entidades_nueva_creacion",
+       "norma": "Art. 2.6 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.15,
+       "limite": 1000
+      }
+     ]
+    }
+   ]
+  },
+  "ES-CM": {
+   "territorio": "ES-CM",
+   "nombre": "Castilla-La Mancha",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/cantidades-donadas-cooperacion-internacional-desarrollo.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 10 Ley 8/2013 Castilla-La Mancha"
+     ],
+     "supuestos": [
+      {
+       "id": "donativos_cooperacion_social",
+       "norma": "Art. 10 Ley 8/2013 Castilla-La Mancha",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_cooperacion_social_cm",
+       "porcentaje": 0.15,
+       "base_max_pct_base_liquidable": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/donaciones-finalidad-investigacion-desarrollo-cientifico.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 11 Ley 8/2013 Castilla-La Mancha"
+     ],
+     "supuestos": [
+      {
+       "id": "donativos_i_d_i",
+       "norma": "Art. 11 Ley 8/2013 Castilla-La Mancha",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_investigacion",
+       "porcentaje": 0.15,
+       "limite_pct_cuota_autonomica": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/inversion-adquisicion-acciones-participaciones.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 12 sexies Ley 8/2013 Castilla-La Mancha"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_sociedades_mercantiles",
+       "norma": "Art. 12 sexies Ley 8/2013 Castilla-La Mancha",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.2,
+       "limite": 4000
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en entidades de la economía social",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/inversion-entidades-economia-social.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 12 septies Ley 8/2013 Castilla-La Mancha"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_economia_social",
+       "norma": "Art. 12 septies Ley 8/2013 Castilla-La Mancha",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_economia_social",
+       "porcentaje": 0.2,
+       "limite": 4000
       }
      ]
     }
@@ -866,6 +1169,92 @@
        "limite": 3000
       }
      ]
+    },
+    {
+     "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/pago-intereses-prestamos.html",
+     "boe": [
+      "BOE-A-2024-6951"
+     ],
+     "normas": [
+      "Art. 612-5 DL 1/2024"
+     ],
+     "supuestos": [
+      {
+       "id": "intereses_prestamos_master_doctorado",
+       "norma": "Art. 612-5 DL 1/2024",
+       "tipo": "porcentaje_campo",
+       "campo": "intereses_prestamo_master_agaur",
+       "porcentaje": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/donaciones-determinadas-entidades-beneficio.html",
+     "boe": [
+      "BOE-A-2024-6951"
+     ],
+     "normas": [
+      "Art. 612-8 DL 1/2024"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_medio_ambiente_patrimonio_natural",
+       "norma": "Art. 612-8 DL 1/2024",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_ecologicos",
+       "porcentaje": 0.15,
+       "limite_pct_cuota_autonomica": 0.05
+      }
+     ]
+    }
+   ]
+  },
+  "ES-EX": {
+   "territorio": "ES-EX",
+   "nombre": "Extremadura",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/inversion-adquisicion-acciones-participaciones-sociales.html",
+     "boe": [
+      "BOE-A-2018-8159"
+     ],
+     "normas": [
+      "Art. 11 DL 1/2018 Extremadura"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_acciones_constitucion_ampliacion",
+       "norma": "Art. 11 DL 1/2018 Extremadura",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.2,
+       "limite": 4000
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/donaciones-dinero-entidades-culturales-artisticas-deportistas.html",
+     "boe": [
+      "BOE-A-2018-8159"
+     ],
+     "normas": [
+      "Art. 11 quinquies DL 1/2018 Extremadura"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_culturales_deportistas",
+       "norma": "Art. 11 quinquies DL 1/2018 Extremadura",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_cultura_deporte",
+       "porcentaje": 0.2,
+       "limite": 500
+      }
+     ]
     }
    ]
   },
@@ -1012,6 +1401,46 @@
        "suma_bases": "imponibles",
        "base_max_por_miembro_uf": 30000,
        "miembros_uf_hijos_edad_max": 24
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html",
+     "boe": [
+      "BOE-A-2011-18161"
+     ],
+     "normas": [
+      "Art. 5.Ocho DL 1/2011 Galicia"
+     ],
+     "supuestos": [
+      {
+       "id": "nuevas_tecnologias_gallegos",
+       "norma": "Art. 5.Ocho DL 1/2011 Galicia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_alta_internet",
+       "porcentaje": 0.3,
+       "limite": 100
+      }
+     ]
+    },
+    {
+     "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/donaciones-finalidad-investigacion-desarrollo-cientifico.html",
+     "boe": [
+      "BOE-A-2011-18161"
+     ],
+     "normas": [
+      "Art. 5.Doce DL 1/2011 Galicia"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_i_d_i",
+       "norma": "Art. 5.Doce DL 1/2011 Galicia",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_investigacion",
+       "porcentaje": 0.25,
+       "limite_pct_cuota_autonomica": 0.1
       }
      ]
     }
@@ -1848,6 +2277,221 @@
        "base_max_conjunta": 39999.99,
        "base_ahorro_max": 1800,
        "grupo": "alquiler_mc"
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/inversion-adquisicion-acciones-participaciones-sociales.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Seis DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_entidades_nueva_creacion",
+       "norma": "Art. 1.Seis DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.2,
+       "limite": 4000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de enseñanza de idiomas",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-ensenanza-idiomas.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Diecisiete DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_ensenanza_idiomas",
+       "norma": "Art. 1.Diecisiete DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_idiomas",
+       "porcentaje": 0.15,
+       "limite": 300,
+       "suma_bases": "imponibles",
+       "base_max_individual": 24999.99,
+       "base_max_conjunta": 39999.99
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de acceso a Internet",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-acceso-internet.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Dieciocho DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_acceso_internet",
+       "norma": "Art. 1.Dieciocho DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_alta_internet",
+       "porcentaje": 0.3,
+       "limite": 300,
+       "municipio_hab_max": 14999
+      }
+     ]
+    },
+    {
+     "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/cristales-graduados-lentes-contacto-soluciones-limpieza.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Veintiuno DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "cristales_graduados_lentes",
+       "norma": "Art. 1.Veintiuno DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_gafas_hijos",
+       "porcentaje": 0.3,
+       "limite": 100
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos asociados a las Enfermedades Raras",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-enfermedades-raras.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Veintitrés DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "enfermedades_raras",
+       "norma": "Art. 1.Veintitrés DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_enfermedades_raras",
+       "porcentaje": 1,
+       "limite": 300
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en entidades de economía social",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/inversion-entidades-economia-social.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Veinticuatro DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_economia_social",
+       "norma": "Art. 1.Veinticuatro DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_economia_social",
+       "porcentaje": 0.2,
+       "limite": 4000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos veterinarios",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-veterinarios.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Veinticinco DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_veterinarios",
+       "norma": "Art. 1.Veinticinco DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_veterinarios",
+       "porcentaje": 0.3,
+       "limite": 100,
+       "suma_bases": "imponibles",
+       "base_max_individual": 25000,
+       "base_max_conjunta": 40000
+      }
+     ]
+    }
+   ]
+  },
+  "ES-RI": {
+   "territorio": "ES-RI",
+   "nombre": "La Rioja",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/donaciones-irrevocables-puras-simples-materia-mecenazgo.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.14 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "donaciones_mecenazgo",
+       "norma": "Art. 32.14 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_mecenazgo",
+       "porcentaje": 0.15,
+       "limite": 500,
+       "limite_pct_cuota_autonomica": 0.3
+      }
+     ]
+    },
+    {
+     "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cantidades-invest-conserv-restaur-rehab-historico.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.15 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "conservacion_patrimonio_historico",
+       "norma": "Art. 32.15 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_patrimonio_historico_propio",
+       "porcentaje": 0.15,
+       "limite": 500
+      }
+     ]
+    },
+    {
+     "titulo": "Destinada a los enfermos de ELA",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/destinada-enfermos-ela.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.18 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "enfermos_ela",
+       "norma": "Art. 32.18 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_ela",
+       "porcentaje": 0.5,
+       "limite": 2000
       }
      ]
     }

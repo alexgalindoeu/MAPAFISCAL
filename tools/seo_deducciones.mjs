@@ -63,6 +63,8 @@ const UNIDAD = { viviendas_vacias_arrendadas: "vivienda que llevaba al menos un 
   personas_acogidas_mayores_65: "persona mayor de 65 años (sin parentesco hasta el tercer grado) acogida sin contraprestación ni ayudas más de 183 días del año" };
 // deducciones que salen en la página del territorio pero sin página propia (decisión: no crear más páginas)
 // «territorio:id»: el mismo id puede tener página en otro territorio
+// territorios sin página de deducciones (decisión: no crear más páginas)
+const SIN_PAGINA_TERRITORIO = new Set(["ES-CM", "ES-IB"]);
 const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:familias_enfermedad_celiaca", "ES-AN:gastos_veterinarios",
   // Andalucía al 100 % (2026-12-06): confirmadas con el BOE, salen en la página de Andalucía sin página propia
   ...["arrendamiento_vivienda_habitual", "familia_numerosa_general", "familia_monoparental", "contribuyente_discapacidad",
@@ -73,6 +75,8 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "donativos_fundaciones_clubes_deportivos", "incremento_costes_financiacion_vivienda", "cambio_residencia_municipio_despoblacion",
     "adquisicion_vivienda_municipios_despoblacion", "intereses_prestamos_estudios", "adquisicion_vivienda_por_nacimiento",
     "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x),
+  // pendientes cargados en modo rápido (2026-12-06): en la lista del territorio, sin página propia
+  "ES-AR:donaciones_ecologicas_i_d_i", "ES-AR:inversion_mab", "ES-AR:inversion_economia_social", "ES-AS:certificacion_forestal_sostenible", "ES-AS:vehiculos_electricos", "ES-AS:gastos_vitales_hasta_25", "ES-AS:gastos_vitales_26_30", "ES-AS:gastos_vitales_31_35", "ES-AS:inversion_entidades_nueva_creacion", "ES-AS:enfermedad_celiaca", "ES-IB:donaciones_i_d_i", "ES-IB:donaciones_lengua_catalana", "ES-IB:donaciones_tercer_sector", "ES-CN:donaciones_ecologicas", "ES-CN:donaciones_patrimonio_historico", "ES-CN:donaciones_cultura_deporte_investigacion", "ES-CN:inversion_adquisicion_acciones", "ES-CN:contribuyente_discapacidad", "ES-CN:contribuyente_mayor_65", "ES-CB:obras_mejora", "ES-CB:donativos_fundaciones", "ES-CB:donativos_fondo_cantabria_coopera", "ES-CB:inversion_entidades_nueva_creacion", "ES-CB:economia_social", "ES-CM:donativos_cooperacion_social", "ES-CM:donativos_i_d_i", "ES-CM:donativos_patrimonio_cultural", "ES-CM:inversion_sociedades_mercantiles", "ES-CM:inversion_economia_social", "ES-CL:fomento_emprendimiento", "ES-CL:donaciones_fundaciones_cyl", "ES-CL:donaciones_i_d_i", "ES-CL:movilidad_sostenible", "ES-CT:intereses_prestamos_master_doctorado", "ES-CT:donaciones_medio_ambiente_patrimonio_natural", "ES-EX:inversion_acciones_constitucion_ampliacion", "ES-EX:donaciones_culturales_deportistas", "ES-GA:nuevas_tecnologias_gallegos", "ES-GA:inversion_acciones_nuevas_entidades", "ES-GA:donaciones_i_d_i", "ES-MC:donativos_patrimonio_cultural", "ES-MC:donativos_investigacion_biosanitaria", "ES-MC:inversion_entidades_nueva_creacion", "ES-MC:gastos_ensenanza_idiomas", "ES-MC:gastos_acceso_internet", "ES-MC:cristales_graduados_lentes", "ES-MC:practica_deporte", "ES-MC:practica_deporte_mayores_65", "ES-MC:enfermedades_raras", "ES-MC:inversion_economia_social", "ES-MC:gastos_veterinarios", "ES-RI:vehiculos_electricos", "ES-RI:donaciones_mecenazgo", "ES-RI:conservacion_patrimonio_historico", "ES-RI:enfermos_ela", "ES-RI:cuotas_organizaciones_agrarias", "ES-VC:inversion_entidades_nueva_creacion", "ES-VC:gastos_salud_enfermedades_raras", "ES-VC:gastos_salud_bucodental", "ES-VC:gastos_salud_mental", "ES-VC:gastos_salud_lentes",
   // deducciones de familia compartidas (2026-12-06): en la lista del territorio, sin página propia
   "ES-AR:adopcion_internacional", "ES-AS:adopcion_internacional", "ES-AS:acogimiento_familiar_menores",
   "ES-AS:acogimiento_no_remunerado_mayores_65", "ES-CN:acogimiento_menores", "ES-CB:acogimiento_familiar_menores",
@@ -639,7 +643,7 @@ export function paginaDeducciones(codigo, t, generado, avisos, ejercicio = 2025)
       fichas.push({ ...conEnlace, slug, clave: k, bloque: b });
     }
   }
-  if (!fichas.length) return null;
+  if (!fichas.length || SIN_PAGINA_TERRITORIO.has(codigo)) return null;
 
   const comun = t.regimen === "comun";
   if (comun) return paginaDeduccionesComun(codigo, t, fichas, generado, ejercicio);

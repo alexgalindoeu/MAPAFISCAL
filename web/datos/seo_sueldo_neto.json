@@ -6766,6 +6766,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -6819,7 +6840,30 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -6904,6 +6948,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -6931,7 +6996,16 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -6957,7 +7031,37 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -7071,6 +7175,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -7098,7 +7216,23 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -7177,6 +7311,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -7583,6 +7731,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -7610,7 +7827,30 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -8069,6 +8309,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -8122,7 +8383,30 @@
      "mas_1000": {
       "irpf": 472.17,
       "neto": 16170.83
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -8207,6 +8491,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -8234,7 +8539,16 @@
      "mas_1000": {
       "irpf": 436.86,
       "neto": 16206.14
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -8260,7 +8574,37 @@
      "mas_1000": {
       "irpf": 486.11,
       "neto": 16156.89
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -8374,6 +8718,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -8401,7 +8759,23 @@
      "mas_1000": {
       "irpf": 399.92,
       "neto": 16243.08
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -8480,6 +8854,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -8886,6 +9274,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -8913,7 +9370,30 @@
      "mas_1000": {
       "irpf": 412.23,
       "neto": 16230.77
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -9372,6 +9852,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -9425,7 +9926,30 @@
      "mas_1000": {
       "irpf": 1367.21,
       "neto": 16397.79
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -9510,6 +10034,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -9537,7 +10082,16 @@
      "mas_1000": {
       "irpf": 1261.2,
       "neto": 16503.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -9563,7 +10117,37 @@
      "mas_1000": {
       "irpf": 1354.5,
       "neto": 16410.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -9677,6 +10261,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -9704,7 +10302,23 @@
      "mas_1000": {
       "irpf": 1210.01,
       "neto": 16554.99
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -9783,6 +10397,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -10189,6 +10817,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -10216,7 +10913,30 @@
      "mas_1000": {
       "irpf": 1236.23,
       "neto": 16528.77
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -10675,6 +11395,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -10728,7 +11469,30 @@
      "mas_1000": {
       "irpf": 2507.32,
       "neto": 17127.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -10813,6 +11577,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -10840,7 +11625,16 @@
      "mas_1000": {
       "irpf": 2391.3,
       "neto": 17243.7
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -10866,7 +11660,37 @@
      "mas_1000": {
       "irpf": 2524.62,
       "neto": 17110.38
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -10980,6 +11804,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -11007,7 +11845,23 @@
      "mas_1000": {
       "irpf": 2290.09,
       "neto": 17344.91
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -11086,6 +11940,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11492,6 +12360,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -11519,7 +12456,30 @@
      "mas_1000": {
       "irpf": 2350.32,
       "neto": 17284.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -11978,6 +12938,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -12031,7 +13012,30 @@
      "mas_1000": {
       "irpf": 2771.63,
       "neto": 17798.37
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -12116,6 +13120,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -12143,7 +13168,16 @@
      "mas_1000": {
       "irpf": 2635.85,
       "neto": 17934.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -12169,7 +13203,37 @@
      "mas_1000": {
       "irpf": 2779.8,
       "neto": 17790.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -12283,6 +13347,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -12310,7 +13388,23 @@
      "mas_1000": {
       "irpf": 2521.35,
       "neto": 18048.65
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -12389,6 +13483,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -12795,6 +13903,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -12822,7 +13999,30 @@
      "mas_1000": {
       "irpf": 2590.62,
       "neto": 17979.38
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -13281,6 +14481,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -13334,7 +14555,30 @@
      "mas_1000": {
       "irpf": 2918.89,
       "neto": 18212.11
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -13419,6 +14663,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -13446,7 +14711,16 @@
      "mas_1000": {
       "irpf": 2764.88,
       "neto": 18366.12
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -13472,7 +14746,37 @@
      "mas_1000": {
       "irpf": 2914.44,
       "neto": 18216.56
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -13586,6 +14890,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -13613,7 +14931,23 @@
      "mas_1000": {
       "irpf": 2643.37,
       "neto": 18487.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -13692,6 +15026,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -14098,6 +15446,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -14125,7 +15542,30 @@
      "mas_1000": {
       "irpf": 2717.41,
       "neto": 18413.59
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -14584,6 +16024,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14637,7 +16098,30 @@
      "mas_1000": {
       "irpf": 3017.06,
       "neto": 18487.94
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -14722,6 +16206,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14749,7 +16254,16 @@
      "mas_1000": {
       "irpf": 2850.9,
       "neto": 18654.1
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -14775,7 +16289,37 @@
      "mas_1000": {
       "irpf": 3004.2,
       "neto": 18500.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -14889,6 +16433,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14916,7 +16474,23 @@
      "mas_1000": {
       "irpf": 2724.71,
       "neto": 18780.29
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -14995,6 +16569,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -15401,6 +16989,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -15428,7 +17085,30 @@
      "mas_1000": {
       "irpf": 2801.93,
       "neto": 18703.07
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -15887,6 +17567,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -15940,7 +17641,30 @@
      "mas_1000": {
       "irpf": 3543.19,
       "neto": 19831.81
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -16025,6 +17749,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -16052,7 +17797,16 @@
      "mas_1000": {
       "irpf": 3329.38,
       "neto": 20045.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -16078,7 +17832,37 @@
      "mas_1000": {
       "irpf": 3523.5,
       "neto": 19851.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -16192,6 +17976,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -16219,7 +18017,23 @@
      "mas_1000": {
       "irpf": 3240.13,
       "neto": 20134.87
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -16298,6 +18112,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16704,6 +18532,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -16731,7 +18628,30 @@
      "mas_1000": {
       "irpf": 3295.05,
       "neto": 20079.95
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -17190,6 +19110,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -17243,7 +19184,30 @@
      "mas_1000": {
       "irpf": 3816.68,
       "neto": 20493.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -17328,6 +19292,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -17355,7 +19340,16 @@
      "mas_1000": {
       "irpf": 3605.2,
       "neto": 20704.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -17381,7 +19375,37 @@
      "mas_1000": {
       "irpf": 3804,
       "neto": 20506
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -17495,6 +19519,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -17522,7 +19560,23 @@
      "mas_1000": {
       "irpf": 3529.98,
       "neto": 20780.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -17601,6 +19655,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -18007,6 +20075,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -18034,7 +20171,30 @@
      "mas_1000": {
       "irpf": 3562.46,
       "neto": 20747.54
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -18493,6 +20653,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -18546,7 +20727,30 @@
      "mas_1000": {
       "irpf": 3871.37,
       "neto": 20625.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -18631,6 +20835,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -18658,7 +20883,16 @@
      "mas_1000": {
       "irpf": 3660.37,
       "neto": 20836.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -18684,7 +20918,37 @@
      "mas_1000": {
       "irpf": 3860.1,
       "neto": 20636.9
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -18798,6 +21062,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -18825,7 +21103,23 @@
      "mas_1000": {
       "irpf": 3587.95,
       "neto": 20909.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -18904,6 +21198,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -19310,6 +21618,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -19337,7 +21714,30 @@
      "mas_1000": {
       "irpf": 3615.94,
       "neto": 20881.06
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -19796,6 +22196,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -19849,7 +22270,30 @@
      "mas_1000": {
       "irpf": 4090.16,
       "neto": 21154.84
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -19934,6 +22378,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -19961,7 +22426,16 @@
      "mas_1000": {
       "irpf": 3881.03,
       "neto": 21363.97
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -19987,7 +22461,37 @@
      "mas_1000": {
       "irpf": 4084.5,
       "neto": 21160.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -20101,6 +22605,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -20128,7 +22646,23 @@
      "mas_1000": {
       "irpf": 3819.83,
       "neto": 21425.17
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -20207,6 +22741,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -20613,6 +23161,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -20640,7 +23257,30 @@
      "mas_1000": {
       "irpf": 3829.87,
       "neto": 21415.13
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -21099,6 +23739,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -21152,7 +23813,30 @@
      "mas_1000": {
       "irpf": 4637.14,
       "neto": 22477.86
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -21237,6 +23921,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -21264,7 +23969,16 @@
      "mas_1000": {
       "irpf": 4432.68,
       "neto": 22682.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -21290,7 +24004,37 @@
      "mas_1000": {
       "irpf": 4645.5,
       "neto": 22469.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -21404,6 +24148,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -21431,7 +24189,23 @@
      "mas_1000": {
       "irpf": 4413.25,
       "neto": 22701.75
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -21510,6 +24284,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -21916,6 +24704,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -21943,7 +24800,30 @@
      "mas_1000": {
       "irpf": 4364.69,
       "neto": 22750.31
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -22402,6 +25282,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -22455,7 +25356,30 @@
      "mas_1000": {
       "irpf": 5184.11,
       "neto": 23800.89
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -22540,6 +25464,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -22567,7 +25512,16 @@
      "mas_1000": {
       "irpf": 4984.33,
       "neto": 24000.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -22593,7 +25547,37 @@
      "mas_1000": {
       "irpf": 5206.5,
       "neto": 23778.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -22707,6 +25691,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -22734,7 +25732,23 @@
      "mas_1000": {
       "irpf": 5021,
       "neto": 23964
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -22813,6 +25827,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -23219,6 +26247,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -23246,7 +26343,30 @@
      "mas_1000": {
       "irpf": 4899.51,
       "neto": 24085.49
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -23705,6 +26825,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -23758,7 +26899,30 @@
      "mas_1000": {
       "irpf": 5731.09,
       "neto": 25123.91
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -23843,6 +27007,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -23870,7 +27055,16 @@
      "mas_1000": {
       "irpf": 5535.98,
       "neto": 25319.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -23896,7 +27090,37 @@
      "mas_1000": {
       "irpf": 5767.5,
       "neto": 25087.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -24010,6 +27234,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -24037,7 +27275,23 @@
      "mas_1000": {
       "irpf": 5628.75,
       "neto": 25226.25
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -24116,6 +27370,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24522,6 +27790,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -24549,7 +27886,30 @@
      "mas_1000": {
       "irpf": 5434.33,
       "neto": 25420.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -25008,6 +28368,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25061,7 +28442,30 @@
      "mas_1000": {
       "irpf": 6605.5,
       "neto": 27054.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -25146,6 +28550,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25173,7 +28598,16 @@
      "mas_1000": {
       "irpf": 6363.45,
       "neto": 27296.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -25199,7 +28633,37 @@
      "mas_1000": {
       "irpf": 6609,
       "neto": 27051
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -25313,6 +28777,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25340,7 +28818,23 @@
      "mas_1000": {
       "irpf": 6540.38,
       "neto": 27119.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -25419,6 +28913,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -25825,6 +29333,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -25852,7 +29429,30 @@
      "mas_1000": {
       "irpf": 6236.56,
       "neto": 27423.44
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -26311,6 +29911,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -26364,7 +29985,30 @@
      "mas_1000": {
       "irpf": 6909.38,
       "neto": 27685.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -26449,6 +30093,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -26476,7 +30141,16 @@
      "mas_1000": {
       "irpf": 6639.28,
       "neto": 27955.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -26502,7 +30176,37 @@
      "mas_1000": {
       "irpf": 6889.5,
       "neto": 27705.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -26616,6 +30320,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -26643,7 +30361,23 @@
      "mas_1000": {
       "irpf": 6844.25,
       "neto": 27750.75
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -26722,6 +30456,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27128,6 +30876,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -27155,7 +30972,30 @@
      "mas_1000": {
       "irpf": 6503.97,
       "neto": 28091.03
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -27614,6 +31454,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -27667,7 +31528,30 @@
      "mas_1000": {
       "irpf": 8164.6,
       "neto": 30170.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -27752,6 +31636,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -27779,7 +31684,16 @@
      "mas_1000": {
       "irpf": 7822.03,
       "neto": 30512.97
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -27805,7 +31719,37 @@
      "mas_1000": {
       "irpf": 8090.95,
       "neto": 30244.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -27919,6 +31863,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -27946,7 +31904,23 @@
      "mas_1000": {
       "irpf": 8139.2,
       "neto": 30195.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -28025,6 +31999,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -28431,6 +32419,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -28458,7 +32515,30 @@
      "mas_1000": {
       "irpf": 7661.01,
       "neto": 30673.99
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -28917,6 +32997,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -28970,7 +33071,30 @@
      "mas_1000": {
       "irpf": 8837.8,
       "neto": 31367.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -29055,6 +33179,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -29082,7 +33227,16 @@
      "mas_1000": {
       "irpf": 8504.58,
       "neto": 31700.42
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -29108,7 +33262,37 @@
      "mas_1000": {
       "irpf": 8782.85,
       "neto": 31422.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -29222,6 +33406,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -29249,7 +33447,23 @@
      "mas_1000": {
       "irpf": 8877.85,
       "neto": 31327.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -29328,6 +33542,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -29734,6 +33962,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -29761,7 +34058,30 @@
      "mas_1000": {
       "irpf": 8339.82,
       "neto": 31865.18
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -30220,6 +34540,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -30273,7 +34614,30 @@
      "mas_1000": {
       "irpf": 9847.6,
       "neto": 33162.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -30358,6 +34722,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -30385,7 +34770,16 @@
      "mas_1000": {
       "irpf": 9528.4,
       "neto": 33481.6
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -30411,7 +34805,37 @@
      "mas_1000": {
       "irpf": 9820.7,
       "neto": 33189.3
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -30525,6 +34949,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -30552,7 +34990,23 @@
      "mas_1000": {
       "irpf": 9985.83,
       "neto": 33024.17
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -30631,6 +35085,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -31037,6 +35505,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -31064,7 +35601,30 @@
      "mas_1000": {
       "irpf": 9363.08,
       "neto": 33646.92
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -31523,6 +36083,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31576,7 +36157,30 @@
      "mas_1000": {
       "irpf": 11530.6,
       "neto": 36154.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -31661,6 +36265,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31688,7 +36313,16 @@
      "mas_1000": {
       "irpf": 11234.78,
       "neto": 36450.22
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -31714,7 +36348,37 @@
      "mas_1000": {
       "irpf": 11550.45,
       "neto": 36134.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -31828,6 +36492,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31855,7 +36533,23 @@
      "mas_1000": {
       "irpf": 11832.45,
       "neto": 35852.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -31934,6 +36628,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -32340,6 +37048,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -32367,7 +37144,30 @@
      "mas_1000": {
       "irpf": 11083.48,
       "neto": 36601.52
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -32826,6 +37626,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -32879,7 +37700,30 @@
      "mas_1000": {
       "irpf": 15002.13,
       "neto": 42032.87
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -32964,6 +37808,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -32991,7 +37856,16 @@
      "mas_1000": {
       "irpf": 14647.53,
       "neto": 42387.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -33017,7 +37891,37 @@
      "mas_1000": {
       "irpf": 15009.95,
       "neto": 42025.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -33131,6 +38035,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -33158,7 +38076,23 @@
      "mas_1000": {
       "irpf": 15525.7,
       "neto": 41509.3
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -33237,6 +38171,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -33643,6 +38591,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -33670,7 +38687,30 @@
      "mas_1000": {
       "irpf": 14559.53,
       "neto": 42475.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -34129,6 +39169,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -34182,7 +39243,30 @@
      "mas_1000": {
       "irpf": 18939.72,
       "neto": 48062.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -34267,6 +39351,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -34294,7 +39399,16 @@
      "mas_1000": {
       "irpf": 18710.53,
       "neto": 48291.21
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -34320,7 +39434,37 @@
      "mas_1000": {
       "irpf": 19097.78,
       "neto": 47903.96
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -34434,6 +39578,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -34461,7 +39619,23 @@
      "mas_1000": {
       "irpf": 19787.68,
       "neto": 47214.06
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -34540,6 +39714,20 @@
          "por_miembro": 30000,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -34946,6 +40134,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -34973,7 +40230,30 @@
      "mas_1000": {
       "irpf": 18772.22,
       "neto": 48229.52
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -35432,6 +40712,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -35485,7 +40786,30 @@
      "mas_1000": {
       "irpf": 23217.98,
       "neto": 53762.76
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -35570,6 +40894,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -35597,7 +40942,16 @@
      "mas_1000": {
       "irpf": 23201.08,
       "neto": 53779.66
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -35623,7 +40977,37 @@
      "mas_1000": {
       "irpf": 23588.33,
       "neto": 53392.41
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -35737,6 +41121,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -35764,7 +41162,23 @@
      "mas_1000": {
       "irpf": 24378.02,
       "neto": 52602.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -35843,6 +41257,20 @@
          "por_miembro": 30000,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -36249,6 +41677,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -36276,7 +41773,30 @@
      "mas_1000": {
       "irpf": 23462.35,
       "neto": 53518.39
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -36735,6 +42255,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -36788,7 +42329,30 @@
      "mas_1000": {
       "irpf": 32097.54,
       "neto": 64838.45
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -36873,6 +42437,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -36900,7 +42485,16 @@
      "mas_1000": {
       "irpf": 32279.67,
       "neto": 64656.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -36926,7 +42520,37 @@
      "mas_1000": {
       "irpf": 32568.2,
       "neto": 64367.79
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -37040,6 +42664,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -37067,7 +42705,23 @@
      "mas_1000": {
       "irpf": 33631.11,
       "neto": 63304.88
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -37146,6 +42800,20 @@
          "por_miembro": 30000,
          "miembros": 4
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -37552,6 +43220,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -37579,7 +43316,30 @@
      "mas_1000": {
       "irpf": 32841.32,
       "neto": 64094.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
