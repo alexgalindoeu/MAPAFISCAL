@@ -506,10 +506,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "familia_numerosa_general",
+      "titulo": "Por familia numerosa"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 200,
      "35000": 0,
      "60000": 0
     }
@@ -1874,7 +1877,10 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "discapacidad_contribuyente",
+      "titulo": "Por discapacidad del contribuyente"
+     }
     ],
     "ahorro": {
      "20000": 2059.81,

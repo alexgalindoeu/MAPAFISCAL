@@ -91,6 +91,9 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
     "deduccion_nacimiento_cuidado", "deduccion_eficiencia_edificio", "deduccion_vivienda_intermedia",
     "deduccion_emancipacion", "deduccion_pension_jubilacion"].map(x => "ES-NC:" + x)]);
+// territorios sin página de deducciones (decisión: no crear más páginas), aunque ya tengan
+// deducciones confirmadas publicables
+const TERRITORIO_SIN_PAGINA = new Set(["ES-CM"]);
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción",
   familia_numerosa_general: "la deducción por familia numerosa", familia_numerosa_especial: "la deducción por familia numerosa" };
 // excluye_hijos_con: hijos que van por otra deducción, incompatible con esta
@@ -123,6 +126,7 @@ const conQuien = de => ({ contribuyente: "el contribuyente", contribuyente_o_des
 
 function etiquetaBase(d) {
   if (d.base_gate === "menos_minimo") return "la base imponible total menos el mínimo personal y familiar";
+  if (d.base_gate === "menos_minimo_descendientes") return "la base imponible total menos el mínimo por descendientes";
   if (d.base_gate === "menos_minimo_contribuyente_descendientes") return "la base imponible total menos el mínimo del contribuyente y el mínimo por descendientes";
   if (d.base_gate === "general_menos_minimo") return "la base imponible general menos el mínimo personal y familiar";
   if (d.suma_bases === "imponibles") return "la suma de las bases imponibles general y del ahorro";
@@ -206,7 +210,8 @@ function cuanto(d) {
       return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]}${d.base_maxima != null ? ` (con una base máxima de ${eur(d.base_maxima)})` : ""}${lim}${d.limite_por_hijo_adicional != null ? ` más ${eur(d.limite_por_hijo_adicional)} por cada hijo a partir del segundo` : ""}${d.limite_pct_cuota_autonomica != null ? `, sin superar el ${pctTipo(d.limite_pct_cuota_autonomica)} de la cuota íntegra autonómica` : ""}`;
     case "porcentaje_campo_hijo":
       if (!CAMPO[d.campo]) return null;
-      return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]} de cada hijo${d.edad_hijo_max != null ? ` de ${d.edad_hijo_max} años o menos` : ""}${d.limite != null ? `, con un máximo de ${eur(d.limite)} por hijo` : ""}`;
+      if (d.edad_hijo_min != null && d.edad_hijo_min !== d.edad_hijo_max) return null;
+      return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]} de cada hijo${d.edad_hijo_min != null && d.edad_hijo_min === d.edad_hijo_max ? ` que cumple ${d.edad_hijo_max} años en el año` : d.edad_hijo_max != null ? ` de ${d.edad_hijo_max} años o menos` : ""}${d.limite != null ? `, con un máximo de ${eur(d.limite)} por hijo` : ""}`;
     case "porcentaje_campos_hijo": {
       const partes = Object.entries(d.campos).map(([k, p]) => CAMPO[k] ? `${pctTipo(p)} de ${CAMPO[k]}` : null);
       if (partes.includes(null)) return null;
@@ -622,6 +627,7 @@ const nombreFaq = titulo => /^(Por|Para) /.test(titulo) ? "deducción " + titulo
 
 // ---- página ---------------------------------------------------------------------------
 export function paginaDeducciones(codigo, t, generado, avisos, ejercicio = 2025) {
+  if (TERRITORIO_SIN_PAGINA.has(codigo)) return null;
   const slug = SLUG[codigo], nombre = t.nombre;
   const fichas = [], usados = new Set();
   const base = `/irpf/${SLUG[codigo]}/deducciones/`;

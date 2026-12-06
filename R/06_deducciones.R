@@ -140,7 +140,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
                                     cuota_integra_autonomica = NA_real_, minimo = 0,
                                     declarante_id = NULL, minimo_autonomico = minimo,
                                     minimo_contrib_desc = minimo,
-                                    deducciones_estatales_autonomicas = 0) {
+                                    deducciones_estatales_autonomicas = 0,
+                                    minimo_desc = NULL) {
   da <- P$jurisdiccion$deducciones_autonomicas
   if (is.null(da) || identical(da$estado, "pendiente") ||
       !length(da$lista %||% list())) {
@@ -166,6 +167,9 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # 0511 − 0513; Aragón, arts. 110-2 y 110-5)
     if (identical(g(d, "base_gate"), "menos_minimo_contribuyente_descendientes"))
       return(max(0, base_imp - minimo_contrib_desc))
+    # base imponible − mínimo por descendientes (0435 + 0460 − 0514; Castilla-La Mancha, art. 9)
+    if (identical(g(d, "base_gate"), "menos_minimo_descendientes"))
+      return(max(0, base_imp - (minimo_desc %||% 0)))
     # base imponible GENERAL − mínimo personal y familiar (0435 − 0519; Murcia, art. 1.Trece)
     if (identical(g(d, "base_gate"), "general_menos_minimo")) return(max(0, base_imp - base_ahorro - minimo))
     if (identical(g(d, "suma_bases"), "imponibles")) return(base_imp)
@@ -488,6 +492,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     } else if (identical(tipo, "porcentaje_campo_hijo")) {
       for (h in desc) {
         if (!is.null(g(d,"edad_hijo_max")) && (h$edad %||% 99) > g(d,"edad_hijo_max")) next
+        # `edad_hijo_min`: el año en que el hijo cumple esa edad (Castilla-La Mancha, art. 3 bis.3)
+        if (!is.null(g(d,"edad_hijo_min")) && (h$edad %||% 99) < g(d,"edad_hijo_min")) next
         v <- (h[[campo]] %||% 0) * porc
         if (!is.null(lim)) v <- min(v, lim)
         val <- val + v

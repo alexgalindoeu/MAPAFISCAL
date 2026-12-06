@@ -620,6 +620,173 @@
     }
    ]
   },
+  "ES-CM": {
+   "territorio": "ES-CM",
+   "nombre": "Castilla-La Mancha",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por familia numerosa",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 2 Ley 8/2013 CLM",
+      "Art. 2.2 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_numerosa_general",
+       "norma": "Art. 2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_familia_numerosa": true,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "familia_numerosa_especial",
+       "norma": "Art. 2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_familia_numerosa": "especial",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "familia_numerosa_discapacidad",
+       "norma": "Art. 2.2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 100,
+       "requiere_familia_numerosa": true,
+       "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "familia_numerosa_especial_discapacidad",
+       "norma": "Art. 2.2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 400,
+       "requiere_familia_numerosa": "especial",
+       "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por familia monoparental",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-monoparental.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 2 bis Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_monoparental",
+       "norma": "Art. 2 bis Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_monoparental": true,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de guardería",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-guarderia.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 3 bis Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_guarderia",
+       "norma": "Art. 3 bis Ley 8/2013 CLM",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 500,
+       "edad_hijo_max": 2,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "gastos_guarderia_3_anios",
+       "norma": "Art. 3 bis Ley 8/2013 CLM",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 250,
+       "edad_hijo_min": 3,
+       "edad_hijo_max": 3,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por discapacidad del contribuyente",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-contribuyente.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 4 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "discapacidad_contribuyente",
+       "norma": "Art. 4 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 300,
+       "requiere_discapacidad_grado": "65_mas",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/arrendamiento-vivienda-habitual-menores-36-anos.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 9 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual_joven",
+       "norma": "Art. 9 Ley 8/2013 CLM",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.15,
+       "limite": 500,
+       "edad_max": 36,
+       "base_gate": "menos_minimo_descendientes",
+       "base_max_individual": 12500,
+       "base_max_conjunta": 25000
+      }
+     ]
+    }
+   ]
+  },
   "ES-CL": {
    "territorio": "ES-CL",
    "nombre": "Castilla y León",

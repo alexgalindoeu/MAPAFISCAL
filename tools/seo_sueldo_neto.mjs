@@ -241,7 +241,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     <h2 class="rotulo">Deducciones ${esc(conDe(nom))} a las que llegas con ${esc(euros(b))}</h2>
     <p>${esc(resumen)} El resto de requisitos (hijos, alquiler, gastos…) está en la ficha de cada una.</p>
     <ul class="lista-enlaces">${items.map(x => x.html).join("")}</ul>
-    <p class="ayuda">Límites de la renta ${esc(d.detalle.ejercicio_deducciones)}, con la base que calcula el motor para ${esc(euros(b))} brutos sin otras rentas: en individual, sin hijos; en conjunta, con un hijo y sin pareja (familia monoparental), la unidad familiar más pequeña que puede declarar en conjunta. Los hijos no cambian la base imponible, pero sí el mínimo personal y familiar: en las que lo restan, la base que cuenta baja y el margen crece. Solo se listan las deducciones confirmadas con fuente oficial; <a href="/irpf/${SLUG[c]}/deducciones/">todas las deducciones ${esc(conDe(nom))}</a>.</p>
+    <p class="ayuda">Límites de la renta ${esc(d.detalle.ejercicio_deducciones)}, con la base que calcula el motor para ${esc(euros(b))} brutos sin otras rentas: en individual, sin hijos; en conjunta, con un hijo y sin pareja (familia monoparental), la unidad familiar más pequeña que puede declarar en conjunta. Los hijos no cambian la base imponible, pero sí el mínimo personal y familiar: en las que lo restan, la base que cuenta baja y el margen crece. Solo se listan las deducciones confirmadas con fuente oficial${conDeducciones.has(c) ? `; <a href="/irpf/${SLUG[c]}/deducciones/">todas las deducciones ${esc(conDe(nom))}</a>` : ""}.</p>
   </div>`;
     }
 

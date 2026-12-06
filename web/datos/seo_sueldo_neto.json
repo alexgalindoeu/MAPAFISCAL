@@ -6957,7 +6957,94 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 12500,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -8431,7 +8518,94 @@
      "mas_1000": {
       "irpf": 486.11,
       "neto": 16156.89
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 12500,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -9905,7 +10079,94 @@
      "mas_1000": {
       "irpf": 1354.5,
       "neto": 16410.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 12500,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -11379,7 +11640,94 @@
      "mas_1000": {
       "irpf": 2524.62,
       "neto": 17110.38
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -12853,7 +13201,94 @@
      "mas_1000": {
       "irpf": 2779.8,
       "neto": 17790.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -14327,7 +14762,94 @@
      "mas_1000": {
       "irpf": 2914.44,
       "neto": 18216.56
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -15801,7 +16323,94 @@
      "mas_1000": {
       "irpf": 3004.2,
       "neto": 18500.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -17275,7 +17884,94 @@
      "mas_1000": {
       "irpf": 3523.5,
       "neto": 19851.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -18749,7 +19445,94 @@
      "mas_1000": {
       "irpf": 3804,
       "neto": 20506
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -20223,7 +21006,94 @@
      "mas_1000": {
       "irpf": 3860.1,
       "neto": 20636.9
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -21697,7 +22567,94 @@
      "mas_1000": {
       "irpf": 4084.5,
       "neto": 21160.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -23171,7 +24128,94 @@
      "mas_1000": {
       "irpf": 4645.5,
       "neto": 22469.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -24645,7 +25689,94 @@
      "mas_1000": {
       "irpf": 5206.5,
       "neto": 23778.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 25000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -26119,7 +27250,94 @@
      "mas_1000": {
       "irpf": 5767.5,
       "neto": 25087.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -27593,7 +28811,94 @@
      "mas_1000": {
       "irpf": 6609,
       "neto": 27051
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -29067,7 +30372,94 @@
      "mas_1000": {
       "irpf": 6889.5,
       "neto": 27705.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -30541,7 +31933,94 @@
      "mas_1000": {
       "irpf": 8090.95,
       "neto": 30244.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -32015,7 +33494,94 @@
      "mas_1000": {
       "irpf": 8782.85,
       "neto": 31422.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -33489,7 +35055,94 @@
      "mas_1000": {
       "irpf": 9820.7,
       "neto": 33189.3
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -34963,7 +36616,94 @@
      "mas_1000": {
       "irpf": 11550.45,
       "neto": 36134.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -36437,7 +38177,94 @@
      "mas_1000": {
       "irpf": 15009.95,
       "neto": 42025.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -37911,7 +39738,94 @@
      "mas_1000": {
       "irpf": 19097.78,
       "neto": 47903.96
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -39385,7 +41299,94 @@
      "mas_1000": {
       "irpf": 23588.33,
       "neto": 53392.41
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -40859,7 +42860,94 @@
      "mas_1000": {
       "irpf": 32568.2,
       "neto": 64367.79
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 12500,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 25000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {

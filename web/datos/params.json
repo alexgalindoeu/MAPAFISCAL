@@ -2504,6 +2504,7 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 1 Ley 8/2013 CLM",
+      "fuente": "Arts. 1 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html)",
       "estado": "provisional",
       "tipo": "fija_por_hijo_nacido",
       "importe": 100,
@@ -2516,6 +2517,8 @@
      {
       "id": "familia_numerosa_general",
       "norma": "Art. 2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
       "tipo": "fija",
       "importe": 200,
       "requiere_familia_numerosa": true,
@@ -2526,6 +2529,8 @@
      {
       "id": "familia_numerosa_especial",
       "norma": "Art. 2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
       "tipo": "fija",
       "importe": 200,
       "requiere_familia_numerosa": "especial",
@@ -2534,8 +2539,36 @@
       "base_max_conjunta": 36000
      },
      {
+      "id": "familia_numerosa_discapacidad",
+      "norma": "Art. 2.2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
+      "tipo": "fija",
+      "importe": 100,
+      "requiere_familia_numerosa": true,
+      "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
+      "id": "familia_numerosa_especial_discapacidad",
+      "norma": "Art. 2.2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
+      "tipo": "fija",
+      "importe": 400,
+      "requiere_familia_numerosa": "especial",
+      "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
       "id": "familia_monoparental",
       "norma": "Art. 2 bis Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 bis y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia monoparental» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-monoparental.html)",
       "tipo": "fija",
       "importe": 200,
       "requiere_monoparental": true,
@@ -2546,6 +2579,8 @@
      {
       "id": "gastos_guarderia",
       "norma": "Art. 3 bis Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 3 bis y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por gastos de guardería» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-guarderia.html)",
       "tipo": "porcentaje_campo_hijo",
       "campo": "gastos_guarderia",
       "porcentaje": 0.3,
@@ -2556,8 +2591,25 @@
       "base_max_conjunta": 36000
      },
      {
+      "id": "gastos_guarderia_3_anios",
+      "norma": "Art. 3 bis Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 3 bis y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por gastos de guardería» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-guarderia.html)",
+      "tipo": "porcentaje_campo_hijo",
+      "campo": "gastos_guarderia",
+      "porcentaje": 0.3,
+      "limite": 250,
+      "edad_hijo_min": 3,
+      "edad_hijo_max": 3,
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
       "id": "discapacidad_contribuyente",
       "norma": "Art. 4 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 4 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por discapacidad del contribuyente» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-contribuyente.html)",
       "tipo": "fija",
       "importe": 300,
       "requiere_discapacidad_grado": "65_mas",
@@ -2568,6 +2620,7 @@
      {
       "id": "contribuyente_mayor_75",
       "norma": "Art. 6.1 Ley 8/2013 CLM",
+      "fuente": "Arts. 6.1, 6.3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Para contribuyentes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/contribuyentes-mayores-75-anos.html)",
       "estado": "provisional",
       "tipo": "fija",
       "importe": 150,
@@ -2579,10 +2632,12 @@
      {
       "id": "cuidado_ascendientes_75",
       "norma": "Art. 6.2 Ley 8/2013 CLM",
+      "fuente": "Arts. 6.2, 6.3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por el cuidado de ascendientes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/cuidado-ascendientes-mayores-75-anos.html)",
       "estado": "provisional",
       "tipo": "fija_por_ascendiente",
       "importe": 150,
       "edad_ascendiente_min": 75,
+      "ascendiente_discapacidad": false,
       "base_max_individual": 27000,
       "suma_bases": "imponibles",
       "base_max_conjunta": 36000
@@ -2590,18 +2645,21 @@
      {
       "id": "arrendamiento_vivienda_habitual_joven",
       "norma": "Art. 9 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 9 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por arrendamiento de vivienda habitual por menores de 36 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/arrendamiento-vivienda-habitual-menores-36-anos.html)",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
       "porcentaje": 0.15,
       "limite": 500,
       "edad_max": 36,
-      "base_max_individual": 27000,
-      "suma_bases": "imponibles",
-      "base_max_conjunta": 36000
+      "base_gate": "menos_minimo_descendientes",
+      "base_max_individual": 12500,
+      "base_max_conjunta": 25000
      },
      {
       "id": "residencia_zona_rural_menos_2000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
+      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.15,
@@ -2612,6 +2670,7 @@
      {
       "id": "residencia_zona_rural_2000_5000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
+      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,

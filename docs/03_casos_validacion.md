@@ -2449,3 +2449,32 @@ Tests en `test-ded-cyl.R`:
 
 `cl_cuidado_hijos` (validador): el segundo caso con 34 años y 4.000 € de alquiler: escuela infantil 1.320 € y alquiler de jóvenes 20 % de 4.000 = 800 → 459 €.
 
+
+## Castilla-La Mancha: cotejo con el Manual 2025 (2026-12-06)
+
+Cotejadas con la Ley 8/2013 consolidada a 31-12-2025 (BOE-A-2014-1368) y con los apartados
+del Manual Práctico Renta 2025. Correcciones (tests en `test-ded-clm.R`):
+
+- **Familia numerosa (art. 2.2):** 300 € (general) y 900 € (especial) si algún cónyuge o
+  descendiente con mínimo tiene discapacidad ≥ 65 %: incrementos de 100 y 500 €
+  (`familia_numerosa_discapacidad`, `familia_numerosa_especial_discapacidad`).
+- **Guardería (art. 3 bis.3):** el año en que el hijo cumple 3 años, 30 % con límite de 250 €
+  (`gastos_guarderia_3_anios`, puerta nueva `edad_hijo_min` en `porcentaje_campo_hijo`).
+- **Alquiler de menores de 36 (art. 9.3.b):** el límite es la base imponible general y del
+  ahorro menos el mínimo por descendientes ≤ 12.500 € (25.000 € en conjunta), no el de
+  27.000 / 36.000 € del art. 13.2 (puerta nueva `base_gate: menos_minimo_descendientes`).
+- **Cuidado de ascendientes mayores de 75 (art. 6.2):** el ascendiente cuenta solo por la
+  edad (`ascendiente_discapacidad: false`), no por discapacidad.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 20.000 €, 3 hijos, familia numerosa general / especial | 200 / 400 | 200 € / 400 € |
+| Igual con un hijo con discapacidad ≥ 65 % | 200 + 100 / 400 + 500 | 300 € / 900 € |
+| Hijo de 3 años con 2.000 € de guardería | 30 % = 600 → límite del año en que cumple 3 | 250 € |
+| Soltero de 30 años, 14.000 €, 6.000 € de alquiler | base ≤ 12.500; 15 % = 900 → límite | 500 € |
+| Igual con 20.000 € | 20.000 − 1.270 − 2.000 = 16.730 > 12.500 | 0 € |
+
+`cm_fn_alquiler` (validador): monoparental de 34 años, 16.000 € de trabajo, 5.000 € de
+alquiler, familia numerosa especial con un hijo de 3 años con discapacidad ≥ 65 % y 1.000 €
+de guardería: familia numerosa 900 €, monoparental 200 €, guardería 30 % de 1.000 = 300 →
+250 €, alquiler (5.913 − 9.100 < 12.500) 15 % de 5.000 = 750 → 500 €.
