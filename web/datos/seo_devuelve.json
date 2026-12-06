@@ -166,12 +166,15 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "nacimiento_adopcion",
+      "titulo": "Por nacimiento o adopción de hijos"
+     }
     ],
     "ahorro": {
-     "20000": 962,
-     "35000": 962,
-     "60000": 962
+     "20000": 1972,
+     "35000": 1972,
+     "60000": 1972
     }
    },
    "ES-CT": {
@@ -1889,11 +1892,14 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "contribuyente_discapacidad_menor_65_grado_65",
+      "titulo": "Por contribuyentes con discapacidad"
+     }
     ],
     "ahorro": {
      "20000": 2025.31,
-     "35000": 2500.5,
+     "35000": 2800.5,
      "60000": 2500.5
     }
    },
@@ -2239,10 +2245,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual_joven",
+      "titulo": "Por arrendamiento de vivienda habitual por jóvenes"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 459,
      "35000": 0,
      "60000": 0
     }

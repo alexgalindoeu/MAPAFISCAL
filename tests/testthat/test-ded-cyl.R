@@ -31,15 +31,36 @@ test_that("CyL: deducción por discapacidad del contribuyente según edad y grad
   expect_null(mk(70, "65_mas", 45000)$contribuyente_discapacidad_65_grado_65)
 })
 
-test_that("CyL: cuidado de hijos — empleada de hogar (30 %/322) y escuela infantil (100 %/1.320)", {
-  d1 <- persona("d1","declarante",38, trabajo=list(dinerarias=35000, cotizaciones_ss=2223))
-  d1$gastos_empleada_hogar <- 2000
-  d1$gastos_escuela_infantil_cyl <- 3000
-  h <- nuevo_hogar("v","ES-CL", list(d1, persona("h1","descendiente",2)),
-                   tipo_unidad_familiar="monoparental")
-  d <- liquidar(h)$deducciones_autonomicas$detalle
-  expect_equal(d$cuidado_hijos_empleada_hogar, min(0.30*2000, 322))   # 322
-  expect_equal(d$cuidado_hijos_escuela_infantil, min(3000, 1320))     # 1320
+test_that("CyL: cuidado de hijos — empleada de hogar (30 %/322) o escuela infantil (100 %/1.320), a elegir", {
+  mk <- function(renta, empleada = 0, escuela = 0, edad_hijo = 2) {
+    d1 <- persona("d1","declarante",38, trabajo=list(dinerarias=renta, cotizaciones_ss=round(renta*0.0635)))
+    d1$gastos_empleada_hogar <- empleada
+    d1$gastos_escuela_infantil_cyl <- escuela
+    h <- nuevo_hogar("v","ES-CL", list(d1, persona("h1","descendiente",edad_hijo)),
+                     tipo_unidad_familiar="monoparental")
+    liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  }
+  # 18.000 €: base imponible ≈ 14.857 − mínimo (5.550 + 2.400 + 2.800 menor de 3) < 18.900
+  expect_equal(mk(18000, empleada = 2000)$cuidado_hijos_empleada_hogar, min(0.30*2000, 322))   # 322
+  # art. 5.1 «podrán optar»: con los dos gastos se aplica solo la mayor (escuela, 1.320)
+  d <- mk(18000, empleada = 2000, escuela = 3000)
+  expect_equal(d$cuidado_hijos_escuela_infantil, 1320)
+  expect_null(d$cuidado_hijos_empleada_hogar)
+  # art. 10.1: base imponible − mínimo > 18.900 en individual -> no aplica (35.000 €: 30.777 − 10.750 = 20.027)
+  expect_null(mk(35000, empleada = 2000)$cuidado_hijos_empleada_hogar)
+  # hijo de 4 años o más -> no aplica
+  expect_null(mk(18000, empleada = 2000, edad_hijo = 4)$cuidado_hijos_empleada_hogar)
+})
+
+test_that("CyL: alquiler de jóvenes (20 %/459) con el límite del art. 10.1", {
+  mk <- function(renta) {
+    d1 <- persona("d1","declarante",30, trabajo=list(dinerarias=renta, cotizaciones_ss=round(renta*0.0635)))
+    d1$alquiler_vivienda_pagos <- 6000
+    liquidar(nuevo_hogar("v","ES-CL", list(d1)))$deducciones_autonomicas$detalle
+  }
+  expect_equal(mk(20000)$arrendamiento_vivienda_habitual_joven, 459)   # 20 % de 6.000 = 1.200 -> 459
+  # 30.000 €: base imponible 26.095 − mínimo 5.550 = 20.545 > 18.900 -> no aplica
+  expect_null(mk(30000)$arrendamiento_vivienda_habitual_joven)
 })
 
 test_that("CyL: familia numerosa según el número de descendientes (art. 3)", {

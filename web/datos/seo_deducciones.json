@@ -626,6 +626,44 @@
    "regimen": "comun",
    "fichas": [
     {
+     "titulo": "Por nacimiento o adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4 DL 1/2013 CyL",
+      "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 4 DL 1/2013 CyL",
+       "grupo": "nacimiento_cyl",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 1010,
+        "2": 1475,
+        "3+": 2351
+       }
+      },
+      {
+       "id": "nacimiento_adopcion_medio_rural",
+       "norma": "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 1420,
+        "2": 2070,
+        "3+": 3300
+       },
+       "municipio_hab_max": 5000,
+       "grupo": "nacimiento_cyl"
+      }
+     ]
+    },
+    {
      "titulo": "Por familia numerosa",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/familia-numerosa.html",
      "boe": [
@@ -675,6 +713,99 @@
        "importe": 600,
        "requiere_familia_numerosa": true,
        "requiere_discapacidad_65_de": "declarantes_o_descendientes"
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 7.4 y 10.1 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual_joven",
+       "norma": "Art. 7.4 y 10.1 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 459,
+       "edad_max": 36,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuotas-seguridad-social-empleados-hogar.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 5.2 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "cuotas_ss_empleada_hogar",
+       "norma": "Art. 5.2 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.15,
+       "limite": 300,
+       "descendiente_edad_max": 3,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Por contribuyentes con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 6 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "contribuyente_discapacidad_65_grado_33",
+       "norma": "Art. 6 DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 300,
+       "requiere_discapacidad_grado": "33_64",
+       "edad_min": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      },
+      {
+       "id": "contribuyente_discapacidad_65_grado_65",
+       "norma": "Art. 6 DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 656,
+       "requiere_discapacidad_grado": "65_mas",
+       "edad_min": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      },
+      {
+       "id": "contribuyente_discapacidad_menor_65_grado_65",
+       "norma": "Art. 6 DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 300,
+       "requiere_discapacidad_grado": "65_mas",
+       "edad_max": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
       }
      ]
     }

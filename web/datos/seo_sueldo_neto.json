@@ -6986,10 +6986,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 0,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 0,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 0,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -8402,10 +8460,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 2363.24,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 2363.24,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 2363.24,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -9818,10 +9934,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 5449.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 3049.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 5449.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 3049.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 5449.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 3049.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -11234,10 +11408,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 9964.41,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7564.41,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 9964.41,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7564.41,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 9964.41,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7564.41,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -12650,10 +12882,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 11965.74,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 9565.74,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 11965.74,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 9565.74,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 11965.74,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 9565.74,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -14066,10 +14356,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 12650.32,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10250.32,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 12650.32,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10250.32,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 12650.32,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10250.32,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -15482,10 +15830,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 13024.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10624.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 13024.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10624.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 13024.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10624.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -16898,10 +17304,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 14894.8,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12494.8,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 14894.8,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12494.8,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 14894.8,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12494.8,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -18314,10 +18778,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 15830,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13430,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 15830,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13430,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 15830,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13430,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -19730,10 +20252,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16017.04,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13617.04,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16017.04,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13617.04,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16017.04,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13617.04,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -21146,10 +21726,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16765.2,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14365.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16765.2,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14365.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16765.2,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14365.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -22562,10 +23200,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 18635.6,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16235.6,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 18635.6,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16235.6,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 18635.6,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16235.6,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -23978,10 +24674,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 20506,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18106,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 20506,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18106,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 20506,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18106,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -25394,10 +26148,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 22376.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19976.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 22376.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19976.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 22376.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19976.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -26810,10 +27622,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 25182,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22782,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 25182,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22782,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 25182,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22782,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -28226,10 +29096,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 26117.2,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23717.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 26117.2,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23717.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 26117.2,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23717.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -29642,10 +30570,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 29858,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27458,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 29858,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27458,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 29858,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27458,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -31058,10 +32044,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 31728.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29328.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 31728.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29328.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 31728.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29328.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -32474,10 +33518,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 34534,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32134,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 34534,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32134,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 34534,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32134,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -33890,10 +34992,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 39210,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36810,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 39210,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36810,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 39210,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36810,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -35306,10 +36466,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 48630.74,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46230.74,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 48630.74,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46230.74,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 48630.74,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46230.74,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -36722,10 +37940,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 58614.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56214.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 58614.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56214.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 58614.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56214.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -38138,10 +39414,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 68597.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66197.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 68597.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66197.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 68597.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66197.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -39554,10 +40888,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 88561.38,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86161.38,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 88561.38,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86161.38,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 88561.38,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86161.38,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]

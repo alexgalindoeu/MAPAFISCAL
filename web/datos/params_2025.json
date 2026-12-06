@@ -2664,6 +2664,8 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 4 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 4.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html)",
       "grupo": "nacimiento_cyl",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
@@ -2726,32 +2728,55 @@
      },
      {
       "id": "arrendamiento_vivienda_habitual_joven",
-      "norma": "Art. 7.4 DL 1/2013 CyL",
+      "norma": "Art. 7.4 y 10.1 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 7.4, 7.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por arrendamiento de vivienda habitual por jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html)",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
       "porcentaje": 0.2,
       "limite": 459,
-      "edad_max": 36
+      "edad_max": 36,
+      "base_gate": "menos_minimo",
+      "base_max_individual": 18900,
+      "base_max_conjunta": 31500
      },
      {
       "id": "cuidado_hijos_empleada_hogar",
-      "norma": "Art. 5.1 DL 1/2013 CyL",
+      "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 5.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html)",
+      "grupo": "cuidado_hijos_cyl",
       "tipo": "porcentaje_campo",
       "campo": "gastos_empleada_hogar",
       "porcentaje": 0.3,
-      "limite": 322
+      "limite": 322,
+      "descendiente_edad_max": 3,
+      "requiere_progenitores_trabajan": true,
+      "base_gate": "menos_minimo",
+      "base_max_individual": 18900,
+      "base_max_conjunta": 31500
      },
      {
       "id": "cuidado_hijos_escuela_infantil",
-      "norma": "Art. 5.1 DL 1/2013 CyL",
+      "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
+      "fuente": "Arts. 5.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html)",
+      "estado": "provisional",
+      "grupo": "cuidado_hijos_cyl",
       "tipo": "porcentaje_campo",
       "campo": "gastos_escuela_infantil_cyl",
       "porcentaje": 1,
-      "limite": 1320
+      "limite": 1320,
+      "descendiente_edad_max": 3,
+      "requiere_progenitores_trabajan": true,
+      "base_gate": "menos_minimo",
+      "base_max_individual": 18900,
+      "base_max_conjunta": 31500
      },
      {
       "id": "cuotas_ss_empleada_hogar",
       "norma": "Art. 5.2 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 5.2 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuotas a la Seguridad Social de empleados del hogar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuotas-seguridad-social-empleados-hogar.html)",
       "tipo": "porcentaje_campo",
       "campo": "cuotas_ss_empleada_hogar",
       "porcentaje": 0.15,
@@ -2764,6 +2789,8 @@
      {
       "id": "contribuyente_discapacidad_65_grado_33",
       "norma": "Art. 6 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)",
       "tipo": "fija",
       "importe": 300,
       "requiere_discapacidad_grado": "33_64",
@@ -2775,6 +2802,8 @@
      {
       "id": "contribuyente_discapacidad_65_grado_65",
       "norma": "Art. 6 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)",
       "tipo": "fija",
       "importe": 656,
       "requiere_discapacidad_grado": "65_mas",
@@ -2786,6 +2815,8 @@
      {
       "id": "contribuyente_discapacidad_menor_65_grado_65",
       "norma": "Art. 6 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)",
       "tipo": "fija",
       "importe": 300,
       "requiere_discapacidad_grado": "65_mas",
@@ -2797,6 +2828,8 @@
      {
       "id": "nacimiento_adopcion_medio_rural",
       "norma": "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)",
+      "estado": "confirmado",
+      "fuente": "Arts. 4.1 a 3 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
       "importes_por_orden": {

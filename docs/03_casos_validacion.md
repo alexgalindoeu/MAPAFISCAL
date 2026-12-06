@@ -202,9 +202,9 @@ Codificadas en `tests/testthat/test-ded-cyl.R`. 8 deducciones (de ~18).
 |---|---|
 | Nacimiento o adopción (4) | 1.010 / 1.475 / 2.351 € por orden (🟡 importes del medio rural más altos, no modelados). Solo año del nacimiento |
 | Familia numerosa (3) | **600 €** en general; **1.500 €** con 4 descendientes; **2.500 €** con 5, más **1.000 €** por cada descendiente desde el sexto (`hijos_desde_orden: 6`); **+600 €** si algún cónyuge o descendiente tiene discapacidad ≥ 65 % (`requiere_discapacidad_65_de`). Sin límite de renta; prorrateo |
-| Alquiler vivienda habitual jóvenes (7.4) | 20 %, límite 459 €, ≤ 35 años |
-| Cuidado de hijos — empleada de hogar (5.1) | 30 %, límite 322 € |
-| Cuidado de hijos — escuela infantil de la Comunidad (5.1) | 100 %, límite 1.320 € |
+| Alquiler vivienda habitual jóvenes (7.4) | 20 %, límite 459 €, ≤ 35 años, *(base − mínimo) ≤ 18.900 / 31.500* (art. 10.1) |
+| Cuidado de hijos — empleada de hogar (5.1) | 30 %, límite 322 €; hijo < 4 años, progenitores que trabajan, *(base − mínimo) ≤ 18.900 / 31.500*; a elegir con la de escuela infantil (`grupo`) |
+| Cuidado de hijos — escuela infantil de la Comunidad (5.1) | 100 %, límite 1.320 €; mismos requisitos (🟡 no resta el incremento estatal por guardería del art. 81.2 LIRPF) |
 | Cuotas SS de empleada de hogar (5.2) | 15 %, límite 300 €, con hijo < 4 años, *(base − mínimo) ≤ 18.900 / 31.500* |
 | Discapacidad del contribuyente ≥ 65 años, grado 33-64 % (6) | 300 €, *(base − mínimo) ≤ 18.900 / 31.500* |
 | Discapacidad del contribuyente ≥ 65 años, grado ≥ 65 % (6) | 656 € |
@@ -2423,3 +2423,29 @@ Tests: `tests/testthat/test-ded-<comunidad>.R`; casos R ↔ JS: `fam_*` en `tool
   unidad familiar (el contribuyente, su cónyuge y quienes dan el mínimo por descendientes o
   ascendientes). Declarante y un hijo celíacos: en individual 2 × 250 / 2 = **250 €** cada uno;
   en conjunta **500 €**.
+
+## Castilla y León: cotejo con el Manual 2025 (2026-12-06)
+
+Cotejadas con el DL 1/2013 (texto consolidado en boe.es, BOCL-h-2013-90254) y con los
+apartados del Manual Práctico Renta 2025. Dos correcciones:
+
+- **Alquiler de jóvenes (art. 7.4):** le faltaba el límite común del art. 10.1 (base
+  imponible total menos el mínimo personal y familiar ≤ 18.900 € en individual, 31.500 € en
+  conjunta).
+- **Cuidado de hijos menores (art. 5.1):** el contribuyente «podrá optar» por una de las dos
+  modalidades (ahora `grupo: cuidado_hijos_cyl`, se aplica la mayor) y faltaban los requisitos
+  de hijo con mínimo menor de 4 años, progenitores con actividad y el límite del art. 10.1.
+
+Tests en `test-ded-cyl.R`:
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 18.000 € de trabajo, hijo de 2 años, 2.000 € a la empleada de hogar (individual) | (14.857 − 10.750) ≤ 18.900; 30 % de 2.000 = 600 → límite | 322 € |
+| Igual, con 2.000 € de empleada y 3.000 € de escuela infantil | se elige la mayor: 100 % de 3.000 → límite | 1.320 € (empleada: 0) |
+| Igual con 35.000 € de trabajo | 30.777 − 10.750 = 20.027 > 18.900 | 0 € |
+| Igual con hijo de 4 años | no hay hijo menor de 4 años | 0 € |
+| Soltero de 30 años, 20.000 € de trabajo, 6.000 € de alquiler | 20 % de 6.000 = 1.200 → límite | 459 € |
+| Igual con 30.000 € | 26.095 − 5.550 = 20.545 > 18.900 | 0 € |
+
+`cl_cuidado_hijos` (validador): el segundo caso con 34 años y 4.000 € de alquiler: escuela infantil 1.320 € y alquiler de jóvenes 20 % de 4.000 = 800 → 459 €.
+
