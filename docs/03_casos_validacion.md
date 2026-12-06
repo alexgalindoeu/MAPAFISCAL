@@ -2350,3 +2350,42 @@ Base imponible = sueldo − cotizaciones − 2.000 € de otros gastos (art. 19.
   (art. 17.3) (`an_conyuge_discapacidad`). Si el cónyuge cobra 16.000 € de dos pagadores (el
   segundo, 3.000 € > 1.500 €), está obligado a declarar (límite de 15.876 €): **0**
   (`an_conyuge_discapacidad_declara`).
+
+## Navarra: cierre de provisionales (2026-12-06)
+
+Fuentes: texto consolidado del DFL 4/2008 en el BOE (art. 68 en la versión de 31-12-2024 y la de
+LF 17/2025; art. 68 quinquies en la versión de 29-12-2023; DA 65.ª; DT 17.ª en la versión de
+2019; art. 62.1 y 75 a 31-12-2017), manual teórico de la campaña de 2025 de Hacienda Foral y las
+cuantías mínimas de pensiones de 2025 (RDL 1/2025, BOE-A-2025-1560) y 2026 (RDL 3/2026,
+BOE-A-2026-2548). Tests: `tests/testthat/test-navarra-cierre.R`; casos `nc_*` nuevos en
+`tools/validar_js.R`.
+
+**Vivienda, límite de 120.000 € de bases (art. 62.1.c).** Intereses 20.000; DT 15.ª 5.000;
+intermedia 4.000; bases previas 117.000. Hueco 120.000 − 117.000 = 3.000 → DT 15.ª: 15 % ×
+3.000 = **450**; la intermedia ya no cabe (0). Solo intermedia (intereses 23.900, previas
+118.500): 15 % × 1.500 = **225**. Conjunta (30.000 + 30.000; previas 119.000 cada uno):
+hueco 240.000 − 238.000 = 2.000 → **300**.
+
+**Eficiencia energética (DA 65.ª.3).** Pagos 3.000 + pendiente de años anteriores 4.000 = 7.000
+→ tope anual 5.000 → 60 % = **3.000**. Pagos 8.000 y subvención exenta 1.000: (5.000 − 1.000) ×
+60 % = **2.400**. Pagos 8.000 y bases previas 13.000: quedan 2.000 → **1.200**. Conjunta, 6.000
+cada uno: 5.000 + 5.000 → **6.000**.
+
+**Emancipación (68 quinquies).** Rentas = parte general de la base imponible: sueldo 18.000 +
+intereses 10.000 → 18.000 ≤ 22.000 → 12 × min(300, 280) = **3.360**. Con 25.000 este año pero
+20.000 en el ejercicio de referencia: **3.360**; con 23.000 de referencia: 0. Dos titulares,
+650 €/mes: 50 % = 325 > límite del C.7; en 2025 el límite que se divide es 250 → 125 × 12 =
+**1.500**; en 2026, 280 → **1.680**. Con 400 €/mes: 200 / 2 × 12 = **1.200**.
+
+**Jubilación (68.B).** Con complemento a mínimos la deducción es 14.490 − mínima de la clase
+(12.241,60, 65 años o más sin cónyuge) = **2.248,40** (antes el motor restaba la pensión
+declarada). 6.000 cobrados en 182 días: se eleva a 12.032,97 < mínima → base 12.241,60;
+2.248,40 × 182 / 365 = **1.121,12**. Todo el año con 73 días de renta garantizada: 2.248,40 ×
+292 / 365 = **1.798,72**. B.2 con Patrimonio: 0. SOVI de vejez 7.840: 14.490 − 7.840 = **6.650**.
+2026: 15.400 − 13.106,80 = **2.293,20**; en 2026 con Patrimonio: 0 (norma general C.1).
+Cónyuge a cargo: mínima 15.786,40 > 14.490 → 0.
+
+**Viudedad (68.A).** Con cargas familiares: mínima 15.786,40 > 14.490 → 0. 2026, menor de 60 con
+complemento: 15.400 − 9.931,60 = **5.468,40**; con 10.000 € de intereses: 19.931,60 + 5.468,40 −
+21.619,59 = 3.780,41 de exceso → **1.687,99**. En 2025 el A.1 no tiene límite: **5.215** con los
+mismos intereses.

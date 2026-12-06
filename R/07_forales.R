@@ -320,9 +320,16 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   # Emancipación (art. 68 quinquies.A, cuota diferencial): solo quien ha pedido el abono
   # anticipado (EmanciPA), de 23 a 34 años en 2025 (35 desde 2026), con un alquiler de hasta
   # 700 €/mes y rentas de 3.000 € a 22.000 € (33.000 € las de toda la unidad familiar): el 50 %
-  # del alquiler con un máximo de 280 €/mes por vivienda, repartido entre los titulares del contrato.
+  # del alquiler con un máximo de 280 €/mes. Con varios titulares del contrato, el 50 % de la
+  # renta, o el límite del C.7 (250 € en 2025, 280 € desde 2026), se divide entre todos ellos.
+  # Las rentas son la parte general de la base imponible (A.3 y C.2) del ejercicio cuyo plazo de
+  # declaración había acabado al pedir el abono: `rentas_referencia_emancipa` de cada miembro, o,
+  # si no se da, la del propio ejercicio. Los requisitos del C.3 (otra vivienda, ahorro, bienes,
+  # parentesco con el arrendador) los comprueba el departamento de vivienda al conceder el abono:
+  # van en `cobra_emancipa`.
   de <- J$deduccion_emancipacion; ded_eman <- 0; con_eman <- character()
   alq_vivienda <- sum(vapply(declarantes(hogar), function(p) p$alquiler_vivienda_pagos %||% 0, numeric(1)))
+  rentas_eman <- function(q) q$rentas_referencia_emancipa %||% agregar_rentas(list(q), P, regimen)$base_imponible_general
   if (!is.null(de)) for (p in contribs_nv) {
     pagos <- p$alquiler_vivienda_pagos %||% 0
     if (!isTRUE(p$cobra_emancipa) || pagos <= 0) next
@@ -330,11 +337,13 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     mes <- p$alquiler_mensual %||% (alq_vivienda / 12)
     titulares <- p$titulares_alquiler %||%
       max(1, sum(vapply(declarantes(hogar), function(q) (q$alquiler_vivienda_pagos %||% 0) > 0, logical(1))))
-    rp <- rentas_sp(p)
+    rp <- rentas_eman(p)
     rentas_ok <- rp >= (de$rentas_min %||% 0) &&
-      (if (en_uf) rentas_uf <= de$rentas_max_unidad_familiar else rp <= de$rentas_max_individual)
+      (if (en_uf) sum(vapply(c(declarantes(hogar), hijos_uf), rentas_eman, numeric(1))) <= de$rentas_max_unidad_familiar
+       else rp <= de$rentas_max_individual)
     if (e < de$edad_min || e > de$edad_max || mes > (de$alquiler_maximo_mensual %||% Inf) || !rentas_ok) next
-    ded_eman <- ded_eman + 12 * min(de$porcentaje * mes, de$limite_mensual_vivienda %||% de$limite_mensual) / titulares
+    lim_mes <- if (titulares > 1) de$limite_mensual_reparto %||% de$limite_mensual_vivienda else de$limite_mensual_vivienda
+    ded_eman <- ded_eman + 12 * min(de$porcentaje * mes, lim_mes) / titulares
     con_eman <- c(con_eman, p$id)
   }
 
@@ -362,44 +371,36 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   # de rentas es el de la unidad familiar (28.980 €) si el pensionista forma parte de una, medido
   # con las rentas de todos sus miembros también en individual; si no, 21.619,59 € (en 2025, no
   # para la pensión con complemento a mínimos, B.1). Lo que lo supera reduce la deducción.
+  # Normas comunes y cálculo en `deduccion_pension_navarra`.
+  dias_ej <- dias_ejercicio(P$meta$ejercicio)
+  obligado_pat <- function(p) if (en_uf)
+    any(vapply(c(declarantes(hogar), hijos_uf), function(q) isTRUE(q$obligado_patrimonio), logical(1)))
+    else isTRUE(p$obligado_patrimonio)
   dp <- J$deduccion_pension_jubilacion; ded_pen <- 0
   if (!is.null(dp)) for (p in contribs_nv) {
-    tr <- p$trabajo
-    pen <- tr$dinerarias %||% 0
-    if (!isTRUE(tr$pension_jubilacion) || pen <= 0 || pen >= dp$umbral) next
-    comp <- isTRUE(p$pension_complemento_minimos)
-    if (!comp && pen <= pension_minima_navarra(p, length(declarantes(hogar)) > 1, dp$minimas)) next
-    d <- dp$umbral - pen
-    lim <- if (en_uf) dp$rentas_max_unidad_familiar
-           else if (comp && !isTRUE(dp$limites_en_todos_los_casos)) Inf else dp$rentas_max_individual
-    rentas_lim <- if (en_uf) rentas_uf else rentas_sp(p)
-    ded_pen <- ded_pen + max(0, d - max(0, rentas_lim + d - lim))
+    if (!isTRUE(p$trabajo$pension_jubilacion)) next
+    minima <- if (isTRUE(p$pension_sovi)) 0 else pension_minima_navarra(p, length(declarantes(hogar)) > 1, dp$minimas)
+    ded_pen <- ded_pen + deduccion_pension_navarra(p, dp, minima, dias_ej, en_uf,
+                                                   if (en_uf) rentas_uf else rentas_sp(p), obligado_pat(p), TRUE)
   }
 
-  # Pensiones de viudedad (art. 68.A, cuota diferencial): la diferencia hasta 14.490 €. Con
-  # complemento a mínimos (A.1), sin límite de rentas; sin él (A.2), la pensión tiene que superar
-  # la mínima de su edad, y el SOVI (A.3) no la exige; en los dos, límite de 21.619,59 € (28.980 €
-  # las rentas de la unidad familiar), contando la deducción. No modelados: días parciales, renta
-  # garantizada o IMV, Impuesto sobre el Patrimonio y otras pensiones que se sumen a la de viudedad.
+  # Pensiones de viudedad (art. 68.A, cuota diferencial): la diferencia hasta 14.490 € (15.400 €
+  # desde 2026). Con complemento a mínimos (A.1), sin límite de rentas en 2025; sin él (A.2), la
+  # pensión tiene que superar la mínima de su clase, y el SOVI (A.3) no la exige; en los dos,
+  # límite de 21.619,59 € (28.980 € las rentas de la unidad familiar), contando la deducción.
   dpv <- J$deduccion_pension_viudedad; ded_viu <- 0
   if (!is.null(dpv)) for (p in contribs_nv) {
-    tr <- p$trabajo
-    pen <- tr$dinerarias %||% 0
-    if (!isTRUE(tr$pension_viudedad) || pen <= 0 || pen >= dpv$umbral) next
-    comp <- isTRUE(p$pension_complemento_minimos); sovi <- isTRUE(p$pension_sovi)
-    e <- p$edad %||% 0; m <- dpv$minimas
-    minima <- if (e >= 65 || identical(p$discapacidad, "65_mas")) m$viudedad_65 else if (e >= 60) m$viudedad_60_64 else m$viudedad_menor_60
-    if (!comp && !sovi && pen <= minima) next
-    d <- dpv$umbral - pen
-    lim <- if (comp) Inf else if (en_uf) dpv$rentas_max_unidad_familiar else dpv$rentas_max_individual
-    rentas_lim <- if (en_uf) rentas_uf else rentas_sp(p)
-    ded_viu <- ded_viu + max(0, d - max(0, rentas_lim + d - lim))
+    if (!isTRUE(p$trabajo$pension_viudedad)) next
+    minima <- if (isTRUE(p$pension_sovi)) 0 else pension_minima_viudedad_navarra(p, dpv$minimas)
+    ded_viu <- ded_viu + deduccion_pension_navarra(p, dpv, minima, dias_ej, en_uf,
+                                                   if (en_uf) rentas_uf else rentas_sp(p), obligado_pat(p), FALSE)
   }
 
   # Prestación por nacimiento y cuidado de menor (art. 68 quater, cuota diferencial): 25 % con
   # rentas de hasta 30.000 €; por encima, 25 − 10 × (rentas − 30.000) / 30.000 puntos. La
-  # prestación tributa como trabajo y va también en el sueldo. No modelado: el tope de la
-  # prestación máxima de la Seguridad Social por hijo (el manual no da la cifra).
+  # prestación tributa como trabajo y va también en el sueldo. El tope de la base (68 quater.4: la
+  # prestación máxima de la Seguridad Social por hijo) no se modela: una prestación de la
+  # Seguridad Social no puede superarlo; solo importaría en las de mutualidades alternativas.
   dn <- J$deduccion_nacimiento_cuidado; ded_nac <- 0
   if (!is.null(dn)) for (p in contribs_nv) {
     pr <- p$prestacion_nacimiento %||% 0
@@ -413,8 +414,16 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   # Vivienda habitual adquirida antes de 2013 (DT 15.ª y art. 62.1.a y g a 31-12-2012): 15 %,
   # 18 % con dos o más hijos en la unidad familiar, 30 % para familias numerosas o monoparentales
   # acreditadas; base hasta 7.000 € (15.000 € en conjunta). Pagos del ámbito.
+  # Límite para el conjunto de los periodos impositivos (art. 62.1.c y 75.2.ª, redacción a
+  # 31-12-2017): las bases ya deducidas en años anteriores (`vivienda_bases_previas` de cada sujeto
+  # pasivo) y las de este año no pueden pasar de 120.000 € (240.000 € la unidad familiar en
+  # conjunta). Vale para los dos regímenes transitorios a la vez.
   dv <- J$deduccion_vivienda_transitoria; ded_viv <- 0
-  viv <- sum(vapply(personas, function(p) p$vivienda_transitoria_pagos %||% 0, numeric(1)))
+  sps_viv <- if (modo == "conjunta") declarantes(hogar) else contribs_nv
+  lim_total_viv <- if (modo == "conjunta") dv$limite_bases_total_conjunta else dv$limite_bases_total_individual
+  hueco_viv <- max(0, (lim_total_viv %||% Inf) -
+                     sum(vapply(sps_viv, function(p) p$vivienda_bases_previas %||% 0, numeric(1))))
+  viv <- min(hueco_viv, sum(vapply(personas, function(p) p$vivienda_transitoria_pagos %||% 0, numeric(1))))
   if (viv > 0 && !is.null(dv$porcentaje_general)) {
     # hijos de la unidad familiar (art. 71): los menores de edad
     hijos_uf <- length(Filter(function(d) (d$edad %||% 99) < 18, descendientes(hogar)))
@@ -450,7 +459,7 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
     for (d in desc_v) limite <- limite + (inc_d[[d$discapacidad %||% "no"]] %||% 0)
     suma_bases <- sum(vapply(seq_along(bases), function(i) blg_i[i] + bases[[i]]$ps + bla_i[i], numeric(1)))
     if (suma_bases < limite) {
-      base_rest <- max(0, base_max_v - min(viv, base_max_v))
+      base_rest <- max(0, min(base_max_v, hueco_viv) - min(viv, base_max_v))
       ded_vii <- min(min(vii, base_rest) * pct_v, max(0, cuota_disponible - ded_alq - ded_viv))
     }
   }
@@ -537,13 +546,21 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
 
   cuota_liquida <- max(0, cuota_disponible - ded_alq - ded_viv - ded_cui - ded_25)
   # Eficiencia energética del edificio (DA 65.ª, apdo. 3, en 2025): 60 % de lo pagado por obras de
-  # mejora en el edificio residencial, base máxima de 5.000 € al año. El manual la sitúa detrás
-  # de la cuota líquida (pág. 277) sin decir si se devuelve: se aplica hasta la cuota líquida.
-  # No modelados: el límite acumulado de 15.000 € ni el arrastre del exceso a 4 años.
+  # mejora en el edificio residencial, por contribuyente: lo pagado en el año más lo que quedó sin
+  # deducir de años anteriores por pasar de la base anual (`eficiencia_energetica_pendiente`),
+  # hasta 5.000 €, menos las subvenciones exentas (`ayuda_eficiencia_energetica`, art. 64.4), y sin
+  # que la base acumulada pase de 15.000 € (`eficiencia_energetica_base_previa`: bases deducidas en
+  # años anteriores). Es de las «otras deducciones» que se restan de la cuota líquida con el mínimo
+  # de cero (manual, pág. 292): no se devuelve.
   de65 <- J$deduccion_eficiencia_edificio; ded_efi <- 0
-  efi <- sum(vapply(personas, function(p) p$eficiencia_energetica_pagos %||% 0, numeric(1)))
-  if (efi > 0 && !is.null(de65$porcentaje)) {
-    ded_efi <- min(min(efi, de65$base_maxima_anual) * de65$porcentaje, cuota_liquida)
+  if (!is.null(de65$porcentaje)) {
+    base_efi <- sum(vapply(personas, function(p) {
+      pagado <- (p$eficiencia_energetica_pagos %||% 0) + (p$eficiencia_energetica_pendiente %||% 0)
+      if (pagado <= 0) return(0)
+      b <- max(0, min(pagado, de65$base_maxima_anual) - (p$ayuda_eficiencia_energetica %||% 0))
+      min(b, max(0, (de65$base_maxima_acumulada %||% Inf) - (p$eficiencia_energetica_base_previa %||% 0)))
+    }, numeric(1)))
+    ded_efi <- min(base_efi * de65$porcentaje, cuota_liquida)
     cuota_liquida <- cuota_liquida - ded_efi
   }
   ded_cd <- ded_eman + ded_pen + ded_viu + ded_nac
@@ -691,10 +708,62 @@ anualidad_alimentos_navarra <- function(p, cfg) {
   min(a, cfg$limite_por_hijo * (n - nd) + cfg$limite_hijo_discapacidad * nd)
 }
 
-# Pensión mínima de jubilación con la que se compara el art. 68.B.2: con 65 años o más, o menos;
-# sin cónyuge o con cónyuge no a cargo (con cónyuge a cargo la mínima supera el umbral).
+# Cuantía mínima de la clase de pensión de jubilación (art. 68.B): con 65 años o más, o menos;
+# sin cónyuge, con cónyuge no a cargo o con cónyuge a cargo (`pension_conyuge_a_cargo`).
 pension_minima_navarra <- function(p, con_conyuge, m) {
   if (is.null(m)) return(0)
-  if ((p$edad %||% 0) >= 65) (if (con_conyuge) m$jubilacion_65_conyuge_no_cargo else m$jubilacion_65)
+  may <- (p$edad %||% 0) >= 65
+  if (isTRUE(p$pension_conyuge_a_cargo))
+    return((if (may) m$jubilacion_65_conyuge_cargo else m$jubilacion_menor_65_conyuge_cargo) %||% Inf)
+  if (may) (if (con_conyuge) m$jubilacion_65_conyuge_no_cargo else m$jubilacion_65)
   else (if (con_conyuge) m$jubilacion_menor_65_conyuge_no_cargo else m$jubilacion_menor_65)
+}
+
+# Cuantía mínima de la clase de pensión de viudedad (art. 68.A): con cargas familiares
+# (`pension_cargas_familiares`), con 65 años o más o discapacidad del 65 % o más, de 60 a 64 o
+# menos de 60.
+pension_minima_viudedad_navarra <- function(p, m) {
+  if (is.null(m)) return(0)
+  e <- p$edad %||% 0
+  if (isTRUE(p$pension_cargas_familiares)) return(m$viudedad_cargas_familiares %||% Inf)
+  if (e >= 65 || identical(p$discapacidad, "65_mas")) m$viudedad_65 else if (e >= 60) m$viudedad_60_64 else m$viudedad_menor_60
+}
+
+# Días del ejercicio (366 en los bisiestos).
+dias_ejercicio <- function(ejercicio) {
+  a <- as.integer(ejercicio)
+  if ((a %% 4 == 0 && a %% 100 != 0) || a %% 400 == 0) 366 else 365
+}
+
+# Deducción por pensión de viudedad o de jubilación de Navarra (art. 68.A y B; desde 2026, con las
+# normas generales del 68.C) para el sujeto pasivo `p`. `pen` es lo cobrado en el año por todas sus
+# pensiones (la concurrente se suma), con el complemento por maternidad o de brecha de género.
+#   - con complemento a mínimos (A.1, B.1): la diferencia entre el umbral y la cuantía mínima de su
+#     clase (o la suma de las pensiones, si es mayor);
+#   - sin complemento (A.2, B.2): solo si la pensión supera la mínima de su clase; SOVI (A.3, B.3):
+#     sin ese requisito. En los dos, la diferencia entre el umbral y la pensión.
+#   - Pensión de parte del año (`pension_dias`): se eleva al año y la deducción se prorratea por los
+#     días con derecho a cobrarla; los días con renta garantizada o ingreso mínimo vital
+#     (`dias_renta_garantizada`, que se suponen dentro de esos días) no dan deducción.
+#   - Límite de rentas: las del sujeto pasivo (o, si forma parte de una unidad familiar, las de toda
+#     ella), con la pensión y la propia deducción, no pueden pasar del límite; el exceso reduce la
+#     deducción. Con él, el requisito de que nadie esté obligado a declarar por el Impuesto sobre el
+#     Patrimonio (`obligado_patrimonio`). En 2025 no se aplican al A.1, y al B.1 solo en unidad
+#     familiar; desde 2026, a todos (`limites_en_todos_los_casos`).
+deduccion_pension_navarra <- function(p, cfg, minima, dias_ej, en_uf, rentas_lim, obligado_pat, limite_b1) {
+  pen <- p$trabajo$dinerarias %||% 0
+  dias <- min(dias_ej, p$pension_dias %||% dias_ej)
+  if (pen <= 0 || dias <= 0) return(0)
+  pen_anual <- pen * dias_ej / dias
+  comp <- isTRUE(p$pension_complemento_minimos); sovi <- isTRUE(p$pension_sovi)
+  base <- if (comp) max(pen_anual, minima) else pen_anual
+  if (!comp && !sovi && pen_anual <= minima) return(0)
+  if (base >= cfg$umbral) return(0)
+  dias_rg <- min(dias, p$dias_renta_garantizada %||% 0)
+  d <- (cfg$umbral - base) * (dias - dias_rg) / dias_ej
+  con_limite <- isTRUE(cfg$limites_en_todos_los_casos) || !comp || (limite_b1 && en_uf)
+  if (!con_limite) return(d)
+  if (obligado_pat) return(0)
+  lim <- if (en_uf) cfg$rentas_max_unidad_familiar else cfg$rentas_max_individual
+  max(0, d - max(0, rentas_lim + d - lim))
 }
