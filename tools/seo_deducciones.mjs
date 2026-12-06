@@ -93,7 +93,7 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "deduccion_emancipacion", "deduccion_pension_jubilacion"].map(x => "ES-NC:" + x)]);
 // territorios sin página de deducciones (decisión: no crear más páginas), aunque ya tengan
 // deducciones confirmadas publicables
-const TERRITORIO_SIN_PAGINA = new Set(["ES-CM"]);
+const TERRITORIO_SIN_PAGINA = new Set(["ES-CM", "ES-EX"]);
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción",
   familia_numerosa_general: "la deducción por familia numerosa", familia_numerosa_especial: "la deducción por familia numerosa" };
 // excluye_hijos_con: hijos que van por otra deducción, incompatible con esta
@@ -110,7 +110,7 @@ const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_ga
   "prorratea_desempleo"]);
 for (const k of ["solo_hijos_con", "incremento_ambos_progenitores", "campo_del_hogar", "multiple_solo_primer_anio", "dependencia_vale",
   "familiar_dependencia", "base_max_pct_base_liquidable", "gasto_solo_de_quien_cumple"]) INTERNAS.add(k);
-const EXPLICADAS = new Set(["base_max_unidad_familiar", "requiere_flag_contribuyente", "aplicar_al_final", "requiere_familia_numerosa", "familia_numerosa_categoria", "requiere_familia_numerosa_reciente",
+const EXPLICADAS = new Set(["requiere_parto_multiple", "base_max_municipio", "base_max_unidad_familiar", "requiere_flag_contribuyente", "aplicar_al_final", "requiere_familia_numerosa", "familia_numerosa_categoria", "requiere_familia_numerosa_reciente",
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
@@ -244,6 +244,7 @@ function requisitos(d) {
   else if (fc === "no") r.push("No ser familia numerosa");
   else if (fc != null) return null;
   if (d.requiere_familia_numerosa_reciente) r.push("Haber obtenido el título de familia numerosa con efectos desde el 1 de enero de 2023: se aplica el año en que se obtiene y los dos siguientes");
+  if (d.requiere_parto_multiple) r.push("Que se trate de un parto o una adopción múltiple");
   if (d.requiere_monoparental) r.push("Ser familia monoparental");
   if (d.requiere_titulo_monoparental) r.push(`Tener el título de familia monoparental de categoría ${d.requiere_titulo_monoparental}`);
   if (d.requiere_discapacidad_grado != null) {
@@ -296,6 +297,10 @@ function requisitos(d) {
     else if (ri && rc) r.push(`Que ${base} ${ri} en tributación individual (en conjunta, que ${rc.replace(/^sea /, "sea ")})`);
     else if (ri) r.push(`Que ${base} ${ri} en tributación individual`);
     else r.push(`Que ${base} ${rc} en tributación conjunta`);
+  }
+  if (d.base_max_municipio) {
+    const m = d.base_max_municipio;
+    r.push(`Si se reside en un municipio de menos de ${miles(String(m.hab_max + 1))} habitantes, el límite sube a ${eur(m.individual)} en tributación individual y ${eur(m.conjunta)} en conjunta${m.sin_limite_familia_numerosa ? ", y no hay límite para la familia numerosa" : ""}`);
   }
   if (d.base_max_unidad_familiar != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_unidad_familiar)}`);
   if (d.base_max_por_miembro_uf != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_por_miembro_uf)} por cada miembro de la unidad familiar`);

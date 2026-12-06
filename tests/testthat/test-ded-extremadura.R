@@ -76,3 +76,26 @@ test_that("Extremadura: acogimiento de menores 250 € por menor, a partes igual
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_menores, 125)
   expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_menores, 250)
 })
+
+test_that("Extremadura: límites de renta del art. 12 bis y de los arts. 6 y 9 (cotejo con el Manual 2025)", {
+  mat <- function(renta, municipio = NULL, fn = "no") {
+    hijos <- lapply(1:3, function(i) persona(paste0("h", i), "descendiente", 5 + 2 * i))
+    h <- nuevo_hogar("v","ES-EX", c(list(persona("d1","declarante",40,
+      trabajo=list(dinerarias=renta, cotizaciones_ss=round(renta*0.0635)))), hijos),
+      tipo_unidad_familiar="monoparental", familia_numerosa=fn, municipio_habitantes=municipio)
+    liquidar(h, modo="individual")$deducciones_autonomicas$detalle$material_escolar
+  }
+  # 23.000 €: base imponible 23.000 − 1.461 − 2.000 = 19.539 > 19.000 -> no aplica en general
+  expect_null(mat(23000))
+  # en un municipio de menos de 3.000 habitantes el límite es 28.000: 3 hijos de 7, 9 y 11 años -> 45 €
+  expect_equal(mat(23000, municipio = 1500), 45)
+  # 40.000 € en municipio pequeño: sin familia numerosa no aplica; con familia numerosa no hay límite
+  expect_null(mat(40000, municipio = 1500))
+  expect_equal(mat(40000, municipio = 1500, fn = "general"), 45)
+
+  # Alquiler (art. 9): límite de 28.000 € de bases imponibles: 25.000 € de trabajo -> aplica
+  p <- persona("d1","declarante",30, trabajo=list(dinerarias=25000, cotizaciones_ss=1588))
+  p$alquiler_vivienda_pagos <- 3000
+  d <- liquidar(nuevo_hogar("v","ES-EX", list(p)))$deducciones_autonomicas$detalle
+  expect_equal(d$arrendamiento_vivienda_habitual, 900)   # 30 % de 3.000
+})

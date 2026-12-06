@@ -793,6 +793,13 @@ add("cm_fn_alquiler", "ES-CM", "monoparental", "especial",
               alquilerViviendaPagos=5000),
          list(id="h1",rol="descendiente",edad=3, discapacidad="65_mas", gastosGuarderia=1000),
          list(id="h2",rol="descendiente",edad=5), list(id="h3",rol="descendiente",edad=7)))
+# Extremadura, art. 12 bis: municipio < 3.000 hab. y familia numerosa -> sin límite de renta
+add("ex_rural_fn", "ES-EX", "monoparental", "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)),
+         persona("h1","descendiente",7), persona("h2","descendiente",9), persona("h3","descendiente",11)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=40000,cotizacionesSs=2540)),
+         list(id="h1",rol="descendiente",edad=7), list(id="h2",rol="descendiente",edad=9),
+         list(id="h3",rol="descendiente",edad=11)), municipio = 1500)
 add("cm_rural", "ES-CM", "ninguna", "no",
     list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
     list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),

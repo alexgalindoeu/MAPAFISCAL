@@ -3203,68 +3203,113 @@
      {
       "id": "arrendamiento_vivienda_habitual",
       "norma": "Art. 9 DL 1/2018 Extremadura",
+      "fuente": "Arts. 9, 12 bis y 13 DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/arrendamiento-vivienda-habitual.html)",
       "estado": "provisional",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
       "porcentaje": 0.3,
       "limite": 1000,
       "edad_max": 36,
-      "base_max_individual": 19000,
-      "base_max_conjunta": 24000
+      "suma_bases": "imponibles",
+      "base_max_individual": 28000,
+      "base_max_conjunta": 45000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      }
      },
      {
       "id": "material_escolar",
       "norma": "Art. 10 DL 1/2018 Extremadura",
+      "estado": "confirmado",
+      "fuente": "Arts. 10 y 12 bis DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por la compra de material escolar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/compra-material-escolar.html)",
       "tipo": "fija_por_hijo",
       "importe": 15,
       "edad_hijo_min": 6,
       "edad_hijo_max": 15,
+      "suma_bases": "imponibles",
       "base_max_individual": 19000,
       "base_max_conjunta": 24000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      },
       "prorratea_progenitores": true
      },
      {
       "id": "partos_multiples",
       "norma": "Art. 3 DL 1/2018 Extremadura",
+      "estado": "confirmado",
+      "fuente": "Arts. 3 y 12 bis DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por partos múltiples» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/partos-multiples.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
       "importe": 300,
       "importe_multiple": 0,
       "requiere_parto_multiple": true,
+      "suma_bases": "imponibles",
       "base_max_individual": 19000,
       "base_max_conjunta": 24000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      },
       "prorratea_progenitores": true
      },
      {
       "id": "cuidado_hijos_menores_14",
       "norma": "Art. 6 DL 1/2018 Extremadura",
+      "fuente": "Arts. 6 y 12 bis DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por cuidado de hijos menores de hasta 14 años inclusive» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/cuidado-hijos-menores-hasta-14-inclusive.html)",
       "estado": "provisional",
       "tipo": "porcentaje_campo",
       "campo": "gastos_cuidado_hijos",
       "porcentaje": 0.1,
       "limite": 400,
       "descendiente_edad_max": 14,
-      "base_max_individual": 19000,
-      "base_max_conjunta": 24000
+      "requiere_progenitores_trabajan": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 28000,
+      "base_max_conjunta": 45000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      }
      },
      {
       "id": "cuidado_familiares_discapacidad",
       "norma": "Art. 5 DL 1/2018 Extremadura",
+      "fuente": "Arts. 5, 12 bis y 13 DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por cuidado de familiares con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/cuidado-familiares-discapacidad.html)",
       "estado": "provisional",
       "tipo": "fija",
       "importe": 150,
       "requiere_familiar_discapacidad_65": true,
+      "suma_bases": "imponibles",
       "base_max_individual": 19000,
-      "base_max_conjunta": 24000
+      "base_max_conjunta": 24000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      }
      },
      {
       "id": "residencia_municipios_menos_3000",
       "norma": "Art. 11 ter DL 1/2018 Extremadura",
+      "fuente": "Arts. 11 ter DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por residir habitualmente en municipios y entidades locales menores de Extremadura con población inferior a 3.000 habitantes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/residir-habitualmente-municipios-menos-3000-habitantes.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.15,
       "sobre_cuota_integra": true,
       "municipio_hab_max": 2999,
+      "suma_bases": "imponibles",
       "base_max_individual": 28000,
       "base_max_conjunta": 45000
      },

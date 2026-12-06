@@ -1167,6 +1167,74 @@
     }
    ]
   },
+  "ES-EX": {
+   "territorio": "ES-EX",
+   "nombre": "Extremadura",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por la compra de material escolar",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/compra-material-escolar.html",
+     "boe": [
+      "BOE-A-2018-8159"
+     ],
+     "normas": [
+      "Art. 10 DL 1/2018 Extremadura"
+     ],
+     "supuestos": [
+      {
+       "id": "material_escolar",
+       "norma": "Art. 10 DL 1/2018 Extremadura",
+       "tipo": "fija_por_hijo",
+       "importe": 15,
+       "edad_hijo_min": 6,
+       "edad_hijo_max": 15,
+       "suma_bases": "imponibles",
+       "base_max_individual": 19000,
+       "base_max_conjunta": 24000,
+       "base_max_municipio": {
+        "hab_max": 2999,
+        "individual": 28000,
+        "conjunta": 45000,
+        "sin_limite_familia_numerosa": true
+       },
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por partos múltiples",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/partos-multiples.html",
+     "boe": [
+      "BOE-A-2018-8159"
+     ],
+     "normas": [
+      "Art. 3 DL 1/2018 Extremadura"
+     ],
+     "supuestos": [
+      {
+       "id": "partos_multiples",
+       "norma": "Art. 3 DL 1/2018 Extremadura",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importe": 300,
+       "importe_multiple": 0,
+       "requiere_parto_multiple": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 19000,
+       "base_max_conjunta": 24000,
+       "base_max_municipio": {
+        "hab_max": 2999,
+        "individual": 28000,
+        "conjunta": 45000,
+        "sin_limite_familia_numerosa": true
+       },
+       "prorratea_progenitores": true
+      }
+     ]
+    }
+   ]
+  },
   "ES-GA": {
    "territorio": "ES-GA",
    "nombre": "Galicia",

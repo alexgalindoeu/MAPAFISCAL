@@ -2478,3 +2478,26 @@ del Manual Práctico Renta 2025. Correcciones (tests en `test-ded-clm.R`):
 alquiler, familia numerosa especial con un hijo de 3 años con discapacidad ≥ 65 % y 1.000 €
 de guardería: familia numerosa 900 €, monoparental 200 €, guardería 30 % de 1.000 = 300 →
 250 €, alquiler (5.913 − 9.100 < 12.500) 15 % de 5.000 = 750 → 500 €.
+
+## Extremadura: cotejo con el Manual 2025 (2026-12-06)
+
+Cotejadas con el Manual Práctico Renta 2025 (importes de 2025; el DL 1/2018 consolidado,
+BOE-A-2018-8159, ya muestra la redacción de la Ley 2/2026, con efectos desde 2026).
+Correcciones (tests en `test-ded-extremadura.R`):
+
+- Los límites de renta son sobre la **suma de bases imponibles** general y del ahorro
+  (casillas 0435 + 0460), no sobre las liquidables (`suma_bases: imponibles`).
+- **Art. 12 bis:** en municipios de menos de 3.000 habitantes el límite sube a 28.000 /
+  45.000 € y no hay ninguno para la familia numerosa (puerta nueva `base_max_municipio`).
+- **Alquiler (art. 9) y cuidado de hijos (art. 6):** su límite es 28.000 / 45.000 € (no
+  19.000 / 24.000); el cuidado de hijos exige que ambos progenitores trabajen.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 23.000 €, 3 hijos de 7, 9 y 11 años, material escolar | 23.000 − 1.461 − 2.000 = 19.539 > 19.000 | 0 € |
+| Igual en un municipio de 1.500 habitantes | 19.539 ≤ 28.000; 3 × 15 | 45 € |
+| 40.000 € en el municipio pequeño, sin / con familia numerosa | > 28.000 / sin límite | 0 € / 45 € |
+| Soltero de 30 años, 25.000 €, 3.000 € de alquiler | ≤ 28.000; 30 % de 3.000 | 900 € |
+
+`ex_rural_fn` (validador): el caso de 40.000 € con familia numerosa en un municipio de
+1.500 habitantes (material escolar 45 €).
