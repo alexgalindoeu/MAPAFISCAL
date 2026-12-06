@@ -103,8 +103,10 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #   requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, 11 bis)
 #   requiere_familiar_gastos_asistencia: alguno de ellos genera además el mínimo por gastos de
 #     asistencia (ayuda de terceros, movilidad reducida o grado >= 65 %) (Andalucía, art. 18.3)
-#   requiere_flag_contribuyente: <campo>: circunstancia sí/no de la persona (p. ej.
-#     alta_censo_primera_vez), junto con los demás requisitos personales
+#   requiere_flag_contribuyente: <campo> o [<campo>, ...]: circunstancia(s) sí/no de la persona
+#     (p. ej. alta_censo_primera_vez), junto con los demás requisitos personales; con una lista,
+#     tienen que darse todas
+#   base_gate: "menos_minimo_descendientes" -> base imponible − mínimo por descendientes (CLM, art. 9)
 #   dependencia_vale (con requiere_discapacidad_contribuyente): también vale un grado de
 #     dependencia reconocido (`dependencia`); familiar_dependencia (con
 #     requiere_familiar_discapacidad_conviviente): también el familiar > 65 años con dependencia
@@ -140,7 +142,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
                                     cuota_integra_autonomica = NA_real_, minimo = 0,
                                     declarante_id = NULL, minimo_autonomico = minimo,
                                     minimo_contrib_desc = minimo,
-                                    deducciones_estatales_autonomicas = 0) {
+                                    deducciones_estatales_autonomicas = 0,
+                                    minimo_descendientes = 0) {
   da <- P$jurisdiccion$deducciones_autonomicas
   if (is.null(da) || identical(da$estado, "pendiente") ||
       !length(da$lista %||% list())) {
@@ -166,6 +169,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # 0511 − 0513; Aragón, arts. 110-2 y 110-5)
     if (identical(g(d, "base_gate"), "menos_minimo_contribuyente_descendientes"))
       return(max(0, base_imp - minimo_contrib_desc))
+    # base imponible − mínimo por descendientes (0435 + 0460 − 0513; Castilla-La Mancha, arts. 9 a
+    # 9 quinquies Ley 8/2013)
+    if (identical(g(d, "base_gate"), "menos_minimo_descendientes"))
+      return(max(0, base_imp - minimo_descendientes))
     # base imponible GENERAL − mínimo personal y familiar (0435 − 0519; Murcia, art. 1.Trece)
     if (identical(g(d, "base_gate"), "general_menos_minimo")) return(max(0, base_imp - base_ahorro - minimo))
     if (identical(g(d, "suma_bases"), "imponibles")) return(base_imp)
@@ -213,8 +220,9 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     }
     if (isTRUE(g(d,"requiere_discapacidad_contribuyente")) && !disc &&
         !(isTRUE(g(d,"dependencia_vale")) && isTRUE(p$dependencia))) return(FALSE)
-    rfc <- g(d, "requiere_flag_contribuyente")
-    if (!is.null(rfc) && !isTRUE(p[[rfc]])) return(FALSE)
+    # una circunstancia o una lista de ellas (todas a la vez, p. ej. [primera_vivienda,
+    # vivienda_protegida] en Extremadura, art. 8)
+    for (rfc in unlist(g(d, "requiere_flag_contribuyente"))) if (!isTRUE(p[[rfc]])) return(FALSE)
     # `requiere_trabajo_o_actividad`: la persona obtiene rendimientos del trabajo (también
     # pensiones) o de actividades económicas (Aragón, art. 110-14)
     if (isTRUE(g(d,"requiere_trabajo_o_actividad")) && is.null(p$trabajo) && is.null(p$actividades)) return(FALSE)

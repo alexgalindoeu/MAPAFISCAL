@@ -378,7 +378,7 @@
     return mejor < 0 ? 0 : ipo[mejor + "+"];
   }
 
-  function deduccionesAutonomicas(hogar, terr, P, modo, baseTotal, cuotaIntegraAut, minimo, declaranteId, baseImponible, minimoAut, baseImponibleAhorro, minimoContribDesc, dedEstAut) {
+  function deduccionesAutonomicas(hogar, terr, P, modo, baseTotal, cuotaIntegraAut, minimo, declaranteId, baseImponible, minimoAut, baseImponibleAhorro, minimoContribDesc, dedEstAut, minimoDesc) {
     minimo = minimo || 0;
     // suma de bases imponibles (0435 + 0460) y mínimo del gravamen autonómico (0520): los usan
     // `suma_bases: imponibles` y `base_gate: menos_minimo` (base imponible − mínimo autonómico)
@@ -389,6 +389,8 @@
     const baseAhorro = num(baseImponibleAhorro);
     const basePuerta = d => d.base_gate === "menos_minimo" ? Math.max(0, baseImp - minAut)
       : d.base_gate === "menos_minimo_contribuyente_descendientes" ? Math.max(0, baseImp - num(minimoContribDesc != null ? minimoContribDesc : minimo))
+      // base imponible − mínimo por descendientes (Castilla-La Mancha, arts. 9 a 9 quinquies)
+      : d.base_gate === "menos_minimo_descendientes" ? Math.max(0, baseImp - num(minimoDesc))
       : d.base_gate === "general_menos_minimo" ? Math.max(0, baseImp - baseAhorro - num(minimo))
       : (d.suma_bases === "imponibles" ? baseImp : baseTotal);
     const da = terr.deducciones_autonomicas;
@@ -423,7 +425,8 @@
       }
       if (d.requiere_discapacidad_contribuyente && !disc && !(d.dependencia_vale && p.dependencia === true)) return false;
       // requiere_flag_contribuyente: circunstancia sí/no de la persona
-      if (d.requiere_flag_contribuyente != null && p[camelize(d.requiere_flag_contribuyente)] !== true) return false;
+      // una o varias (lista: todas a la vez)
+      if (d.requiere_flag_contribuyente != null && [].concat(d.requiere_flag_contribuyente).some(f => p[camelize(f)] !== true)) return false;
       if (d.requiere_trabajo_o_actividad && !p.trabajo && !p.actividades) return false;
       // requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, art. 11 bis.4.c)
       if (d.requiere_actividad_o_prestacion && !p.trabajo && !p.actividades && !p.desempleado) return false;
@@ -918,7 +921,7 @@
     const dedEst = deduccionesEstatales(personas, P, blg + bla);
     const dedAut = deduccionesAutonomicas(hogar, terr, P, modo, blg + bla, cuotaIntegraAutonomica, mpf.total, declaranteId,
       r.baseImponibleGeneral + r.baseImponibleAhorro, minimoAut, r.baseImponibleAhorro, mpf.contribuyente + mpf.descendientes,
-      dedEst.totalAutonomico);
+      dedEst.totalAutonomico, mpf.descendientes);
     let clEst = Math.max(0, cuotaIntegraEstatal - dedEst.totalEstatal);
     let clAut = Math.max(0, cuotaIntegraAutonomica - dedAut.total - dedEst.totalAutonomico);
 
