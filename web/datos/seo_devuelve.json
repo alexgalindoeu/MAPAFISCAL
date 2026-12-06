@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-04",
+ "generado": "2026-12-06",
  "salarios": [
   20000,
   35000,
@@ -389,10 +389,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "familia_numerosa_general",
+      "titulo": "Para familia numerosa"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 200,
      "35000": 0,
      "60000": 0
     }
@@ -1404,10 +1407,13 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "contribuyente_discapacidad",
+      "titulo": "Para contribuyentes con discapacidad"
+     }
     ],
     "ahorro": {
-     "20000": 582.35,
+     "20000": 732.35,
      "35000": 582.35,
      "60000": 582.35
     }
@@ -1751,7 +1757,10 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "contribuyente_discapacidad",
+      "titulo": "Para contribuyentes con discapacidad"
+     }
     ],
     "ahorro": {
      "20000": 2023.26,
@@ -2098,10 +2107,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual",
+      "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 993.35,
      "35000": 0,
      "60000": 0
     }

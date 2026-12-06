@@ -54,13 +54,18 @@ const FLAG = { enfermedad_celiaca: "enfermedad celíaca diagnosticada" };
 const HIJO_CON = { acogimiento_familiar: "menor en acogimiento familiar durante más de 183 días del año", adopcion_internacional: "hijo adoptado en el año en adopción internacional" };
 const CONTRIBUYENTE_CON = {
   alta_censo_primera_vez: "Que se dé de alta por primera vez en el censo de empresarios, profesionales y retenedores en el año, y se mantenga al menos un año",
-  cambio_residencia_despoblacion: "Que traslade su residencia habitual, con menos de 35 años, a un municipio de menos de 2.500 habitantes, comprando o alquilando la vivienda, y la mantenga ese año y los tres siguientes"
+  cambio_residencia_despoblacion: "Que traslade su residencia habitual, con menos de 35 años, a un municipio de menos de 2.500 habitantes, comprando o alquilando la vivienda, y la mantenga ese año y los tres siguientes",
+  victima_violencia_terrorismo: "Que el contribuyente tenga la consideración de víctima de violencia doméstica o de terrorismo",
+  vivienda_protegida: "Que la vivienda tenga la calificación de protegida"
 };
 const UNIDAD = { viviendas_vacias_arrendadas: "vivienda que llevaba al menos un año vacía y se alquila con un contrato de tres años o más, en el año del contrato (en proporción a la titularidad)",
   personas_acogidas_mayores: "persona mayor de 65 años (sin parentesco hasta el cuarto grado) o con discapacidad de al menos el 33 % acogida sin contraprestación más de 183 días del año" };
 // deducciones que salen en la página del territorio pero sin página propia (decisión: no crear más páginas)
 // «territorio:id»: el mismo id puede tener página en otro territorio
 const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:familias_enfermedad_celiaca", "ES-AN:gastos_veterinarios",
+  // Andalucía al 100 % (2026-12-06): confirmadas con el BOE, salen en la página de Andalucía sin página propia
+  ...["arrendamiento_vivienda_habitual", "familia_numerosa_general", "familia_monoparental", "contribuyente_discapacidad",
+    "gastos_educativos_idiomas_informatica", "adopcion_internacional", "conyuge_pareja_discapacidad"].map(x => "ES-AN:" + x),
   ...["cuidado_ascendientes", "cuidado_hijos_menores_3_empleada_hogar",
     "familias_dos_descendientes_ingresos_reducidos", "intereses_prestamo_vivienda_jovenes", "adopcion_internacional", "acogimiento_familiar_menores",
     "acogimiento_no_remunerado_mayores", "gastos_arrendamiento_viviendas", "arrendamiento_viviendas_vacias",
@@ -93,7 +98,8 @@ const EXPLICADAS = new Set(["base_max_unidad_familiar", "requiere_flag_contribuy
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
   "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
   "requiere_familiar_gastos_asistencia", "requiere_familiar_discapacidad_conviviente", "requiere_actividad_o_prestacion", "flag", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
-  "base_max_progenitores_descendientes", "excluye_hijos_con", "incompatible_con"]);
+  "base_max_progenitores_descendientes", "excluye_hijos_con", "incompatible_con", "edad_min_alt",
+  "requiere_conyuge_discapacidad_65_no_declarante"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -235,7 +241,11 @@ function requisitos(d) {
     const q = conQuien(d.requiere_discapacidad_65_de); if (!q) return null;
     r.push(`Que ${q} tenga un grado de discapacidad igual o superior al 65 %`);
   }
-  if (d.edad_max != null) r.push(`Que el contribuyente tenga menos de ${d.edad_max} años`);
+  // edad_min_alt: también vale tener esa edad o más (Andalucía, art. 10.1: menores de 35 o mayores de 65)
+  if (d.edad_max != null && d.edad_min_alt != null) r.push(`Que el contribuyente tenga menos de ${d.edad_max} años o ${d.edad_min_alt} o más`);
+  else if (d.edad_max != null) r.push(`Que el contribuyente tenga menos de ${d.edad_max} años`);
+  if (d.requiere_conyuge_discapacidad_65_no_declarante)
+    r.push("Que el cónyuge o la pareja de hecho inscrita tenga un grado de discapacidad igual o superior al 65 % y no presente declaración individual");
   if (d.edad_min != null) r.push(`Que el contribuyente tenga ${d.edad_min} años o más`);
   if (d.descendientes_min != null || d.descendientes_max != null) {
     const a = d.descendientes_min, b = d.descendientes_max;

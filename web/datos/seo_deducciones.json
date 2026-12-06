@@ -51,6 +51,174 @@
      ]
     },
     {
+     "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/cantidades-invertidas-alquiler-vivienda-habitual.html",
+     "boe": [
+      "BOE-A-2026-945",
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 10.1 Ley 5/2021",
+      "Art. 10.2 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual",
+       "norma": "Art. 10.1 Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.15,
+       "limite": 1200,
+       "grupo": "alquiler_an",
+       "edad_max": 35,
+       "edad_min_alt": 65,
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_victimas",
+       "norma": "Art. 10.1 Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.15,
+       "limite": 1200,
+       "grupo": "alquiler_an",
+       "requiere_flag_contribuyente": "victima_violencia_terrorismo",
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_discapacidad",
+       "norma": "Art. 10.2 Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.15,
+       "limite": 1500,
+       "grupo": "alquiler_an",
+       "requiere_discapacidad_contribuyente": true,
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      }
+     ]
+    },
+    {
+     "titulo": "Para familia numerosa",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/familia-numerosa.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 14 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_numerosa_general",
+       "norma": "Art. 14 Ley 5/2021",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_familia_numerosa": true,
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      },
+      {
+       "id": "familia_numerosa_especial",
+       "norma": "Art. 14 Ley 5/2021",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_familia_numerosa": "especial",
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      }
+     ]
+    },
+    {
+     "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/padre-madre-familia-monoparental-ascendientes-anos.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 13 Ley 5/2021",
+      "Art. 13.2 y 13.3 Ley 5/2021 (incremento)"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_monoparental",
+       "norma": "Art. 13 Ley 5/2021",
+       "tipo": "fija",
+       "importe": 100,
+       "requiere_monoparental": true,
+       "base_max_individual": 80000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 100000
+      },
+      {
+       "id": "familia_monoparental_ascendientes_75",
+       "norma": "Art. 13.2 y 13.3 Ley 5/2021 (incremento)",
+       "tipo": "fija_por_ascendiente",
+       "importe": 100,
+       "edad_ascendiente_min": 75,
+       "ascendiente_discapacidad": false,
+       "requiere_minimo_ascendiente": true,
+       "requiere_monoparental": true,
+       "base_max_individual": 80000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 100000
+      }
+     ]
+    },
+    {
+     "titulo": "Para contribuyentes con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/contribuyentes-discapacidad.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 16 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "contribuyente_discapacidad",
+       "norma": "Art. 16 Ley 5/2021",
+       "tipo": "fija",
+       "importe": 150,
+       "requiere_discapacidad_contribuyente": true,
+       "grupo": "discapacidad_an",
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos educativos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/gastos-educativos.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 15 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_educativos_idiomas_informatica",
+       "norma": "Art. 15 Ley 5/2021",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_idiomas_informatica",
+       "porcentaje": 0.15,
+       "limite": 150,
+       "base_max_individual": 80000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 100000
+      }
+     ]
+    },
+    {
      "titulo": "Por ayuda doméstica",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/ayuda-domestica.html",
      "boe": [
@@ -177,6 +345,52 @@
        "base_max_individual": 80000,
        "suma_bases": "imponibles",
        "base_max_conjunta": 100000
+      }
+     ]
+    },
+    {
+     "titulo": "Por adopción de hijos en el ámbito internacional",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/adopcion-hijos-ambito-internacional.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Arts. 12 y 11.5 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "adopcion_internacional",
+       "norma": "Arts. 12 y 11.5 Ley 5/2021",
+       "tipo": "fija_por_hijo",
+       "solo_hijos_con": "adopcion_internacional",
+       "importe": 600,
+       "prorratea_progenitores": true,
+       "base_max_individual": 80000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 100000
+      }
+     ]
+    },
+    {
+     "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/contribuyentes-conyuges-parejas-hecho-discapacidad.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 17 Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "conyuge_pareja_discapacidad",
+       "norma": "Art. 17 Ley 5/2021",
+       "tipo": "fija",
+       "importe": 100,
+       "requiere_conyuge_discapacidad_65_no_declarante": true,
+       "grupo": "discapacidad_an",
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
       }
      ]
     }
