@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-04",
+ "generado": "2026-12-06",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -25,7 +25,12 @@
        "importe_multiple": 200,
        "multiple_por_hijo": true,
        "anios_ventana": 1,
-       "grupo": "nacimiento_an"
+       "grupo": "nacimiento_an",
+       "excluye_hijos_con": "adopcion_internacional",
+       "incompatible_con": [
+        "familia_numerosa_general",
+        "familia_numerosa_especial"
+       ]
       },
       {
        "id": "nacimiento_adopcion_despoblacion",
@@ -36,7 +41,12 @@
        "multiple_por_hijo": true,
        "anios_ventana": 1,
        "requiere_zona_despoblada": true,
-       "grupo": "nacimiento_an"
+       "grupo": "nacimiento_an",
+       "excluye_hijos_con": "adopcion_internacional",
+       "incompatible_con": [
+        "familia_numerosa_general",
+        "familia_numerosa_especial"
+       ]
       }
      ]
     },

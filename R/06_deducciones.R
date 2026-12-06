@@ -108,6 +108,11 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #   dependencia_vale (con requiere_discapacidad_contribuyente): también vale un grado de
 #     dependencia reconocido (`dependencia`); familiar_dependencia (con
 #     requiere_familiar_discapacidad_conviviente): también el familiar > 65 años con dependencia
+#   excluye_hijos_con: <campo> (fija_por_hijo_nacido): esos hijos no cuentan (tienen otra
+#     deducción incompatible, p. ej. adopcion_internacional en Andalucía, art. 11.5)
+#   incompatible_con: [ids]: se aplica esta o las de la lista, la opción de mayor importe
+#   requiere_conyuge_discapacidad_65_no_declarante: cónyuge con discapacidad >= 65 % que no
+#     declara (en individual, no obligado a declarar) (Andalucía, art. 17)
 #   solo_hijos_con: <campo> (fija_por_hijo): solo los descendientes con esa circunstancia (p. ej.
 #     acogimiento_familiar); importes_por_orden e incremento_ambos_progenitores
 #   multiple_solo_primer_anio (fija_por_hijo_nacido): el incremento por parto múltiple, solo el
@@ -296,6 +301,20 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # `base_max_progenitores_descendientes`: suma de bases imponibles de los progenitores y de
     # los descendientes con mínimo (Madrid, art. 14); `descendientes_con_minimo_min`: número
     # mínimo de descendientes que generan el mínimo por descendientes
+    # `requiere_conyuge_discapacidad_65_no_declarante`: cónyuge o pareja con discapacidad >= 65 %
+    # que no presenta declaración individual (Andalucía, art. 17). En conjunta basta con que uno
+    # de los dos la tenga; en individual, el otro declarante la tiene y no declara, lo que el
+    # motor aproxima como «no obligado a declarar» (art. 96 LIRPF, R/14_obligacion.R).
+    if (isTRUE(g(d, "requiere_conyuge_discapacidad_65_no_declarante"))) {
+      d65 <- function(p) identical(p$discapacidad %||% "no", "65_mas")
+      if (length(decs) < 2) return(FALSE)
+      if (es_conj) { if (!any(vapply(decs, d65, logical(1)))) return(FALSE) }
+      else {
+        otros <- Filter(function(p) !((p$id %||% "") %in% ids_ambito), decs)
+        if (!any(vapply(otros, function(p) d65(p) && !isTRUE(obligacion_declarar_persona(p, P)$obligado),
+                        logical(1)))) return(FALSE)
+      }
+    }
     bpd <- g(d, "base_max_progenitores_descendientes")
     if (!is.null(bpd) && base_progenitores_descendientes() > bpd) return(FALSE)
     dcm <- g(d, "descendientes_con_minimo_min")
@@ -500,6 +519,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       es_nacido <- function(h) {
         # el menor en acogimiento familiar no es un hijo nacido o adoptado
         if (isTRUE(h$acogimiento_familiar) && !isTRUE(g(d, "incluye_acogidos"))) return(FALSE)
+        # `excluye_hijos_con: <campo>`: ese hijo no cuenta aquí porque tiene su propia deducción,
+        # incompatible con esta (Andalucía, art. 11.5: adopción internacional del art. 12)
+        exh <- g(d, "excluye_hijos_con")
+        if (!is.null(exh) && isTRUE(h[[exh]])) return(FALSE)
         if (desde > 1) return(!isTRUE(h$nacido_en_ejercicio) && (h$edad %||% 99) >= desde - 1 &&
                                 (h$edad %||% 99) <= ventana - 1)
         (h$edad %||% 99) <= ventana - 1 || isTRUE(h$nacido_en_ejercicio)
@@ -620,10 +643,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     }
     if (prorratea(d) && ind_compartido) val <- val / n_prog
     if (val > 0) cand[[length(cand) + 1]] <- list(id = g(d,"id") %||% "ded", val = val,
-                                                  grupo = g(d, "grupo"))
+                                                  grupo = g(d, "grupo"),
+                                                  incompatible_con = g(d, "incompatible_con"))
   }
 
-  total <- 0; det <- list()
+  sel <- list()
   for (k in seq_along(cand)) {
     cc <- cand[[k]]
     if (!is.null(cc$grupo)) {
@@ -631,6 +655,23 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       mejor <- which.max(vapply(rivales, function(x) x$val, numeric(1)))
       if (!identical(rivales[[mejor]]$id, cc$id)) next
     }
+    sel[[length(sel) + 1]] <- cc
+  }
+  # `incompatible_con: [ids]`: o se aplica esta deducción o las de la lista, la opción de mayor
+  # importe (Andalucía, art. 11.5: nacimiento frente a familia numerosa del art. 14); empate: esta
+  quitar <- character(0)
+  for (cc in sel) {
+    inc <- unlist(cc$incompatible_con)
+    if (is.null(inc) || cc$id %in% quitar) next
+    otras <- Filter(function(x) x$id %in% inc && !(x$id %in% quitar), sel)
+    if (!length(otras)) next
+    if (cc$val >= sum(vapply(otras, function(x) x$val, numeric(1))))
+      quitar <- c(quitar, vapply(otras, function(x) x$id, character(1)))
+    else quitar <- c(quitar, cc$id)
+  }
+  total <- 0; det <- list()
+  for (cc in sel) {
+    if (cc$id %in% quitar) next
     det[[cc$id]] <- red2(cc$val); total <- total + cc$val
   }
 

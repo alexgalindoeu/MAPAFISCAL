@@ -164,7 +164,10 @@ test("plantillas: el formulario pide cada dato según el régimen", () => {
 
 test("circunstancias personales: la celiaquía (Andalucía) llega al motor y vuelve al formulario", () => {
   const T = P.territorios;
-  assert.deepEqual(F.camposTerritorio(T["ES-AN"], {}).persona, ["enfermedad_celiaca"]);
+  // Andalucía también pregunta si es víctima (alquiler, art. 10.1), si el hijo es de adopción
+  // internacional (art. 12) y si la vivienda es protegida (art. 9)
+  assert.deepEqual(F.camposTerritorio(T["ES-AN"], {}).persona,
+    ["victima_violencia_terrorismo", "enfermedad_celiaca", "adopcion_internacional", "vivienda_protegida"]);
   assert.deepEqual(F.camposTerritorio(T["ES-AR"], {}).persona, []);
   const e = F.estadoInicial();
   e.territorio = "ES-AN"; e.pareja = "si";

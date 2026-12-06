@@ -289,3 +289,97 @@ test_that("Andalucía: gastos veterinarios 30 %, límite 100 € por contribuyen
   l0 <- liquidar(nuevo_hogar("v","ES-AN", list(d1, d2), tipo_unidad_familiar="biparental"), modo="individual")
   expect_equal(l0$cuota_liquida_autonomica - l$cuota_liquida_autonomica, 160)
 })
+
+# ---- Catálogo completo (arts. 9, 10.1 víctimas, 11.5, 12, 17, 20, 21 y 22 Ley 5/2021) ----------
+ded_an <- function(miembros, modo = "individual", ...) {
+  liquidar(nuevo_hogar("v", "ES-AN", miembros, ...), modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Andalucía: alquiler de víctimas de violencia o terrorismo con cualquier edad (art. 10.1)", {
+  d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=22000, cotizaciones_ss=1397))
+  d1$alquiler_vivienda_pagos <- 6000
+  expect_null(ded_an(list(d1))$arrendamiento_vivienda_habitual)          # 45 años: no
+  d1$victima_violencia_terrorismo <- TRUE
+  det <- ded_an(list(d1))
+  expect_equal(det$arrendamiento_vivienda_habitual_victimas, 900)          # 15 % de 6.000
+})
+
+test_that("Andalucía: nacimiento incompatible con familia numerosa; se queda la mayor (art. 11.5)", {
+  hijos <- list(persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+                persona("h2","descendiente",4), persona("h3","descendiente",7))
+  d1 <- persona("d1","declarante",36, trabajo=list(dinerarias=20000, cotizaciones_ss=1270))
+  # FN general (200) frente a nacimiento (200): empate, se aplica la de nacimiento
+  det <- ded_an(c(list(d1), hijos), tipo_unidad_familiar="monoparental", familia_numerosa="general")
+  expect_equal(det$nacimiento_adopcion, 200)
+  expect_null(det$familia_numerosa_general)
+  # FN especial (200 + 200) frente a nacimiento (200): gana la de familia numerosa
+  det <- ded_an(c(list(d1), hijos), tipo_unidad_familiar="monoparental", familia_numerosa="especial")
+  expect_null(det$nacimiento_adopcion)
+  expect_equal(det$familia_numerosa_general, 200)
+  expect_equal(det$familia_numerosa_especial, 200)
+})
+
+test_that("Andalucía: adopción internacional 600 € por hijo, sin la de nacimiento por ese hijo (arts. 11.5 y 12)", {
+  d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=40000, cotizaciones_ss=2540))
+  hi <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); hi$adopcion_internacional <- TRUE
+  hn <- persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)
+  det <- ded_an(list(d1, hi, hn), tipo_unidad_familiar="monoparental")
+  expect_equal(det$adopcion_internacional, 600)   # por h1
+  expect_equal(det$nacimiento_adopcion, 200)      # solo por h2
+  # pareja en individual: a partes iguales
+  d2 <- persona("d2","conyuge",39, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))
+  det <- ded_an(list(d1, d2, hi), tipo_unidad_familiar="biparental")
+  expect_equal(det$adopcion_internacional, 300)
+  expect_null(det$nacimiento_adopcion)
+})
+
+test_that("Andalucía: vivienda habitual protegida o de menores de 35 años, 6 % con base 9.040 € (art. 9)", {
+  viv <- function(edad, pagos, protegida = FALSE, sueldo = 24000) {
+    d1 <- persona("d1","declarante",edad, trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635)))
+    d1$pagos_vivienda_habitual_an <- pagos
+    if (protegida) d1$vivienda_protegida <- TRUE
+    ded_an(list(d1))
+  }
+  expect_equal(viv(30, 6000)$inversion_vivienda_jovenes, 360)          # 6 % de 6.000
+  expect_equal(viv(30, 12000)$inversion_vivienda_jovenes, 542.4)       # base máxima 9.040
+  expect_null(viv(40, 6000)$inversion_vivienda_jovenes)                # 40 años y no protegida
+  expect_equal(viv(40, 6000, TRUE)$inversion_vivienda_protegida, 360)  # protegida, cualquier edad
+  # 30.000 € de trabajo: base imponible 30.000 − 1.905 − 2.000 = 26.095 > 25.000 -> no
+  expect_null(viv(30, 6000, sueldo = 30000)$inversion_vivienda_jovenes)
+})
+
+test_that("Andalucía: cónyuge con discapacidad >= 65 % que no declara, 100 € (art. 17)", {
+  d1 <- persona("d1","declarante",50, trabajo=list(dinerarias=22000, cotizaciones_ss=1397))
+  d2 <- persona("d2","conyuge",50, discapacidad="65_mas")
+  # individual: el cónyuge sin rentas no está obligado a declarar -> 100 €
+  det <- ded_an(list(d1, d2), modo = "individual", tipo_unidad_familiar="biparental")
+  expect_equal(det$conyuge_pareja_discapacidad, 100)
+  # conjunta: el cónyuge también es contribuyente y aplica la del art. 16 (150 €), que excluye
+  # la del art. 17 (art. 17.3)
+  det <- ded_an(list(d1, d2), modo = "conjunta", tipo_unidad_familiar="biparental")
+  expect_equal(det$contribuyente_discapacidad, 150)
+  expect_null(det$conyuge_pareja_discapacidad)
+  # con 16.000 € de dos pagadores (el segundo, 3.000 € > 1.500 €) está obligado a declarar
+  # (art. 96.3 LIRPF: límite de 15.876 €): no
+  d2b <- persona("d2","conyuge",50, discapacidad="65_mas",
+                 trabajo=list(dinerarias=16000, cotizaciones_ss=1016, otros_pagadores=3000))
+  expect_null(ded_an(list(d1, d2b), tipo_unidad_familiar="biparental")$conyuge_pareja_discapacidad)
+  # quien aplica la suya por discapacidad (150 €, art. 16) no aplica esta (art. 17.3)
+  d1d <- persona("d1","declarante",50, discapacidad="33_64", trabajo=list(dinerarias=22000, cotizaciones_ss=1397))
+  det <- ded_an(list(d1d, d2), modo = "individual", tipo_unidad_familiar="biparental")
+  expect_equal(det$contribuyente_discapacidad, 150)
+  expect_null(det$conyuge_pareja_discapacidad)
+})
+
+test_that("Andalucía: defensa jurídica laboral, donativos ecológicos e inversión en sociedades (arts. 20, 21 y 22)", {
+  d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=60000, cotizaciones_ss=3810))
+  d1$gastos_defensa_juridica_laboral <- 350
+  d1$donativos_ecologicos_an <- 800
+  d1$inversion_nueva_creacion_an <- 30000
+  d1$inversion_universidades_an <- 10000
+  det <- ded_an(list(d1))
+  expect_equal(det$defensa_juridica_laboral, 200)                 # 100 % de 350 -> tope 200
+  expect_equal(det$donativos_ecologicos, 80)                      # 10 % de 800
+  expect_equal(det$inversion_sociedades_nueva_creacion, 4000)     # 20 % de 30.000 = 6.000 -> 4.000
+  expect_equal(det$inversion_sociedades_universidades, 5000)      # 50 % de 10.000
+})

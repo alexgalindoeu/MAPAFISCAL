@@ -68,9 +68,9 @@ territorios:
         - { hasta: 60000,  tipo: 0.185 }
         - { hasta: .inf,   tipo: 0.225 }
     deducciones_autonomicas:
-      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo total ~17; 13 implementadas.
+      # Ley 5/2021 de Tributos Cedidos de Andalucía. Catálogo completo de 2025 (arts. 9 a 22 quater).
       estado: cargado
-      fuente: "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía"
+      fuente: "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 9-22 quater; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía"
       lista:
         # Nacimiento o adopción (art. 11): 200 €/hijo, o 400 €/hijo si el contribuyente reside en
         # un municipio con problemas de despoblación (< 3.000 hab., lista anual de la Consejería;
@@ -78,8 +78,9 @@ territorios:
         # dos variantes forman el `grupo: nacimiento_an` (se aplica la mayor). El incremento de
         # parto/adopción/acogimiento múltiple (200 €) es POR CADA HIJO nacido en el parto múltiple
         # (`multiple_por_hijo: true`), no una sola vez por el hogar.
-        # 🟡 Incompatible «en todo caso» con la deducción «Para familia numerosa» (no modelado: un
-        # hogar que además es familia numerosa podría acumular las dos en el motor).
+        # Incompatible con la de familia numerosa (art. 14) y con la de adopción internacional (art. 12)
+        # (art. 11.5): el hijo adoptado en el extranjero va solo por el art. 12 (`excluye_hijos_con`)
+        # y, frente a la de familia numerosa, se aplica la opción de mayor importe (`incompatible_con`).
         - id: nacimiento_adopcion
           norma: "Art. 11 Ley 5/2021"
           estado: confirmado
@@ -90,6 +91,8 @@ territorios:
           multiple_por_hijo: true
           anios_ventana: 1
           grupo: nacimiento_an
+          excluye_hijos_con: adopcion_internacional   # art. 11.5: ese hijo va por el art. 12
+          incompatible_con: [familia_numerosa_general, familia_numerosa_especial]   # art. 11.5 frente al art. 14
         - id: nacimiento_adopcion_despoblacion
           norma: "Art. 11 Ley 5/2021"
           estado: confirmado
@@ -101,6 +104,8 @@ territorios:
           anios_ventana: 1
           requiere_zona_despoblada: true
           grupo: nacimiento_an
+          excluye_hijos_con: adopcion_internacional   # art. 11.5: ese hijo va por el art. 12
+          incompatible_con: [familia_numerosa_general, familia_numerosa_especial]   # art. 11.5 frente al art. 14
         - id: arrendamiento_vivienda_habitual
           norma: "Art. 10.1 Ley 5/2021"
           tipo: porcentaje_campo
@@ -110,6 +115,22 @@ territorios:
           grupo: alquiler_an
           edad_max: 35
           edad_min_alt: 65      # también aplican >65, víctimas de violencia/terrorismo y personas con discapacidad
+          base_max_individual: 25000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 30000
+        # Art. 10.1: también las víctimas de violencia doméstica o de terrorismo, con cualquier edad.
+        # «Mayores de 65 años» = 65 cumplidos a 31 de diciembre (`edad_min_alt: 65`), criterio de la
+        # AEAT para la edad en el IRPF (el mínimo por edad, art. 57 LIRPF).
+        - id: arrendamiento_vivienda_habitual_victimas
+          norma: "Art. 10.1 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 10.1 Ley 5/2021, redacción de la DF 9.ª.1 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.15
+          limite: 1200
+          grupo: alquiler_an
+          requiere_flag_contribuyente: victima_violencia_terrorismo
           base_max_individual: 25000
           suma_bases: imponibles       # casillas 0435 + 0460
           base_max_conjunta: 30000
@@ -168,6 +189,7 @@ territorios:
           tipo: fija
           importe: 150
           requiere_discapacidad_contribuyente: true   # grado >= 33 %
+          grupo: discapacidad_an       # art. 17.3: excluye la del cónyuge con discapacidad
           base_max_individual: 25000
           suma_bases: imponibles       # casillas 0435 + 0460
           base_max_conjunta: 30000
@@ -271,13 +293,105 @@ territorios:
           base_max_individual: 80000
           suma_bases: imponibles       # casillas 0435 + 0460
           base_max_conjunta: 100000
-      pendientes:
-        - inversion_vivienda_protegida_jovenes
-        - adopcion_internacional
-        - conyuge_pareja_discapacidad          # 100 € — requiere flag de cónyuge no declarante con discapacidad >= 65 %
-        - inversion_sociedades_nueva_creacion
-        - defensa_juridica_laboral
-        - donativos_ecologicos
+        # Adopción internacional (art. 12): 600 € por hijo, el año en que se inscribe la adopción en
+        # el Registro Civil; a partes iguales entre los dos contribuyentes con derecho. Incompatible
+        # con la de nacimiento por ese hijo (art. 11.5).
+        - id: adopcion_internacional
+          norma: "Arts. 12 y 11.5 Ley 5/2021"
+          estado: confirmado
+          fuente: "Arts. 11.5 y 12 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: fija_por_hijo
+          solo_hijos_con: adopcion_internacional
+          importe: 600
+          prorratea_progenitores: true
+          base_max_individual: 80000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 100000
+        # Inversión en vivienda habitual protegida o de menores de 35 años (art. 9): 6 % de lo pagado
+        # en el año por la compra o rehabilitación (con la hipoteca: amortización, intereses y gastos),
+        # base máxima 9.040 € anuales; compatible con el tramo autonómico de la deducción estatal
+        # transitoria. En conjunta basta con que la edad la cumpla uno de los cónyuges. `provisional`:
+        # la ley no limita la fecha de compra (solo remite a la norma estatal de 2012 para la base y
+        # el límite) y no se ha podido contrastar con el Manual de la AEAT; base máxima por declaración.
+        - id: inversion_vivienda_jovenes
+          norma: "Art. 9.1.b) Ley 5/2021"
+          estado: provisional
+          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: pagos_vivienda_habitual_an
+          porcentaje: 0.06
+          base_maxima: 9040
+          edad_max: 35
+          grupo: vivienda_an
+          base_max_individual: 25000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 30000
+        - id: inversion_vivienda_protegida
+          norma: "Art. 9.1.a) Ley 5/2021"
+          estado: provisional
+          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: pagos_vivienda_habitual_an
+          porcentaje: 0.06
+          base_maxima: 9040
+          requiere_flag_contribuyente: vivienda_protegida
+          grupo: vivienda_an
+          base_max_individual: 25000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 30000
+        # Cónyuge o pareja de hecho con discapacidad >= 65 % que no declara (art. 17): 100 €; no la
+        # aplica quien aplica la del art. 16 (`grupo: discapacidad_an`, se queda la mayor, 150 €).
+        - id: conyuge_pareja_discapacidad
+          norma: "Art. 17 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 17 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: fija
+          importe: 100
+          requiere_conyuge_discapacidad_65_no_declarante: true
+          grupo: discapacidad_an
+          base_max_individual: 25000
+          suma_bases: imponibles       # casillas 0435 + 0460
+          base_max_conjunta: 30000
+        # Defensa jurídica en juicios laborales (art. 21): lo pagado por despido, extinción del
+        # contrato o reclamación de cantidades, hasta 200 €. Sin límite de renta.
+        - id: defensa_juridica_laboral
+          norma: "Art. 21 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 21 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: gastos_defensa_juridica_laboral
+          porcentaje: 1.0
+          limite: 200
+        # Donativos con finalidad ecológica (art. 22): 10 %, límite 150 €. Solo a entidades públicas
+        # andaluzas de medio ambiente o a entidades de la Ley 49/2002 dedicadas en exclusiva a ello e
+        # inscritas en Andalucía. Compatible con la deducción estatal por donativos.
+        - id: donativos_ecologicos
+          norma: "Art. 22 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 22 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: donativos_ecologicos_an
+          porcentaje: 0.10
+          limite: 150
+        # Inversión en acciones o participaciones de sociedades nuevas o que amplían capital (art. 20):
+        # 20 %, límite 4.000 €; 50 %, límite 12.000 €, si las crean o participan universidades o
+        # centros de investigación. El campo es la inversión que ya cumple los requisitos del art. 20.3.
+        - id: inversion_sociedades_nueva_creacion
+          norma: "Art. 20.1-3 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 20 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion_an
+          porcentaje: 0.20
+          limite: 4000
+        - id: inversion_sociedades_universidades
+          norma: "Art. 20.4 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 20 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          tipo: porcentaje_campo
+          campo: inversion_universidades_an
+          porcentaje: 0.50
+          limite: 12000
 
   ES-AR:
     nombre: "Aragón"

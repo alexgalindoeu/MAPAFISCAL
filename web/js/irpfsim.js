@@ -475,6 +475,14 @@
       // límite de la UF por miembro (Madrid, art. 18.2): declarantes + descendientes < 18
       if (d.base_max_por_miembro_uf != null &&
           bUf > d.base_max_por_miembro_uf * (decsUf.length + desc.filter(h => num(h.edad, 99) <= eUf).length)) return false;
+      // requiere_conyuge_discapacidad_65_no_declarante (Andalucía, art. 17): en conjunta, uno de
+      // los dos con discapacidad >= 65 %; en individual, el otro declarante, no obligado a declarar
+      if (d.requiere_conyuge_discapacidad_65_no_declarante) {
+        const d65 = p => (p.discapacidad || "no") === "65_mas";
+        if (decs.length < 2) return false;
+        if (esConj) { if (!decs.some(d65)) return false; }
+        else if (!decs.some(p => !idsAmbito.has(p.id) && d65(p) && !obligacionDeclararPersona(p, P).obligado)) return false;
+      }
       // base_max_progenitores_descendientes / descendientes_con_minimo_min (Madrid, art. 14)
       if (d.base_max_progenitores_descendientes != null && baseProgenitoresDescendientes() > d.base_max_progenitores_descendientes) return false;
       if (d.descendientes_con_minimo_min != null && descendientesConMinimo().length < d.descendientes_con_minimo_min) return false;
@@ -612,7 +620,9 @@
       } else if (d.tipo === "fija_por_hijo_nacido") {
         const ventana = num(d.anios_ventana, 1), desde = num(d.anios_ventana_desde, 1);
         // anios_ventana_desde: la ventana empieza en el N-ésimo ejercicio (edad >= N − 1)
-        const esNacido = h => (h.acogimientoFamiliar === true && !d.incluye_acogidos) ? false : desde > 1
+        // excluye_hijos_con: ese hijo tiene otra deducción incompatible (Andalucía, art. 11.5)
+        const esNacido = h => (h.acogimientoFamiliar === true && !d.incluye_acogidos) ? false
+          : (d.excluye_hijos_con != null && h[camelize(d.excluye_hijos_con)] === true) ? false : desde > 1
           ? (!h.nacidoEnEjercicio && num(h.edad, 99) >= desde - 1 && num(h.edad, 99) <= ventana - 1)
           : (num(h.edad, 99) <= ventana - 1 || h.nacidoEnEjercicio);
         // duplica_hijo_discapacidad: x2 por hijo con discapacidad >= 33 %
@@ -691,10 +701,10 @@
         if (grupoFd.some(cumple)) val *= num(fd.factor, 2);
       }
       if (prorratea(d) && indCompartido) val /= nProg;
-      if (val > 0) cand.push({ id: d.id || "ded", val, grupo: d.grupo });
+      if (val > 0) cand.push({ id: d.id || "ded", val, grupo: d.grupo, incompatibleCon: d.incompatible_con });
     }
     // variantes excluyentes: por `grupo`, solo la de mayor importe
-    let total = 0; const detalle = {};
+    const sel = [];
     for (const c of cand) {
       if (c.grupo != null) {
         const rivales = cand.filter(x => x.grupo === c.grupo);
@@ -702,6 +712,21 @@
         for (const x of rivales) if (x.val > mejor.val) mejor = x;
         if (mejor.id !== c.id) continue;
       }
+      sel.push(c);
+    }
+    // incompatible_con: esta deducción o las de la lista, la opción de mayor importe (empate: esta)
+    const quitar = new Set();
+    for (const c of sel) {
+      const inc = [].concat(c.incompatibleCon || []);
+      if (!inc.length || quitar.has(c.id)) continue;
+      const otras = sel.filter(x => inc.includes(x.id) && !quitar.has(x.id));
+      if (!otras.length) continue;
+      if (c.val >= otras.reduce((s, x) => s + x.val, 0)) otras.forEach(x => quitar.add(x.id));
+      else quitar.add(c.id);
+    }
+    let total = 0; const detalle = {};
+    for (const c of sel) {
+      if (quitar.has(c.id)) continue;
       detalle[c.id] = red2(c.val); total += c.val;
     }
     // 2ª pasada: % de la cuota íntegra autonómica (minorada por defecto; completa con sobre_cuota_integra)
