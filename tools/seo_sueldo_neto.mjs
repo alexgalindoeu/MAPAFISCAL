@@ -212,7 +212,8 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
 
     // 4) Deducciones autonómicas publicadas que dejan entrar por renta con este sueldo
     let deducciones = "", dedResumen = null;
-    if (D.renta && D.renta.length) {
+    // solo en los territorios con página de deducciones (a la que enlaza el bloque)
+    if (D.renta && D.renta.length && conDeducciones.has(c)) {
       const fichas = fichasDe.get(c) || [];
       const items = D.renta.map(x => {
         const ficha = fichas.find(y => y.titulo === x.titulo);
