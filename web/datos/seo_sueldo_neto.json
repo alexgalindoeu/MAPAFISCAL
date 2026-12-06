@@ -6879,7 +6879,132 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -8342,7 +8467,132 @@
      "mas_1000": {
       "irpf": 472.17,
       "neto": 16170.83
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -9805,7 +10055,132 @@
      "mas_1000": {
       "irpf": 1367.21,
       "neto": 16397.79
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -11268,7 +11643,132 @@
      "mas_1000": {
       "irpf": 2507.32,
       "neto": 17127.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -12731,7 +13231,132 @@
      "mas_1000": {
       "irpf": 2771.63,
       "neto": 17798.37
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -14194,7 +14819,132 @@
      "mas_1000": {
       "irpf": 2918.89,
       "neto": 18212.11
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -15657,7 +16407,132 @@
      "mas_1000": {
       "irpf": 3017.06,
       "neto": 18487.94
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -17120,7 +17995,132 @@
      "mas_1000": {
       "irpf": 3543.19,
       "neto": 19831.81
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -18583,7 +19583,132 @@
      "mas_1000": {
       "irpf": 3816.68,
       "neto": 20493.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -20046,7 +21171,132 @@
      "mas_1000": {
       "irpf": 3871.37,
       "neto": 20625.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -21509,7 +22759,132 @@
      "mas_1000": {
       "irpf": 4090.16,
       "neto": 21154.84
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -22972,7 +24347,132 @@
      "mas_1000": {
       "irpf": 4637.14,
       "neto": 22477.86
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -24435,7 +25935,132 @@
      "mas_1000": {
       "irpf": 5184.11,
       "neto": 23800.89
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -25898,7 +27523,132 @@
      "mas_1000": {
       "irpf": 5731.09,
       "neto": 25123.91
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -27361,7 +29111,132 @@
      "mas_1000": {
       "irpf": 6605.5,
       "neto": 27054.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -28824,7 +30699,132 @@
      "mas_1000": {
       "irpf": 6909.38,
       "neto": 27685.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -30287,7 +32287,132 @@
      "mas_1000": {
       "irpf": 8164.6,
       "neto": 30170.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -31750,7 +33875,132 @@
      "mas_1000": {
       "irpf": 8837.8,
       "neto": 31367.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -33213,7 +35463,132 @@
      "mas_1000": {
       "irpf": 9847.6,
       "neto": 33162.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -34676,7 +37051,132 @@
      "mas_1000": {
       "irpf": 11530.6,
       "neto": 36154.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -36139,7 +38639,132 @@
      "mas_1000": {
       "irpf": 15002.13,
       "neto": 42032.87
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -37602,7 +40227,132 @@
      "mas_1000": {
       "irpf": 18939.72,
       "neto": 48062.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 63360,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -39065,7 +41815,132 @@
      "mas_1000": {
       "irpf": 23217.98,
       "neto": 53762.76
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 63360,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -40528,7 +43403,132 @@
      "mas_1000": {
       "irpf": 32097.54,
       "neto": 64838.45
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 84480,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 63360,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {

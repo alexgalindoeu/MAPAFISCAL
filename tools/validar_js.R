@@ -1450,6 +1450,24 @@ add("ri_monoparental_pequeno_municipio", "ES-RI", "monoparental", "no",
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=1500),
          list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)),
     despoblada = TRUE, parto_multiple = TRUE)
+# Illes Balears: familia numerosa especial (límites de 42.900 / 68.640 €) con alquiler al 20 %,
+# libros a 350 €/hijo, conciliación al 50 % y nacimiento del 4.º hijo (1.400 €); el otro
+# progenitor supera 52.800 € pero no el límite de familia numerosa del nacimiento (63.360 €)
+add("ib_fn_especial", "ES-IB", "biparental", "especial",
+    list({d <- persona("d1","declarante",38, trabajo=list(dinerarias=38000, cotizaciones_ss=2413), alquiler_vivienda_pagos=7000);
+          d$gastos_conciliacion_menores <- 2400; d},
+         persona("d2","conyuge",39, trabajo=list(dinerarias=62000, cotizaciones_ss=3937)),
+         {h <- persona("h1","descendiente",10); h$gastos_libros_texto <- 400; h},
+         {h <- persona("h2","descendiente",8); h$gastos_libros_texto <- 300; h},
+         persona("h3","descendiente",4),
+         persona("h4","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=38000,cotizacionesSs=2413), alquilerViviendaPagos=7000,
+              gastosConciliacionMenores=2400),
+         list(id="d2",rol="conyuge",edad=39, trabajo=list(dinerarias=62000,cotizacionesSs=3937)),
+         list(id="h1",rol="descendiente",edad=10, gastosLibrosTexto=400),
+         list(id="h2",rol="descendiente",edad=8, gastosLibrosTexto=300),
+         list(id="h3",rol="descendiente",edad=4),
+         list(id="h4",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
 
 out <- lapply(casos, function(c) list(
   js = c$js,

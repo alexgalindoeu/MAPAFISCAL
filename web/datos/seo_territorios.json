@@ -319,9 +319,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 5,
-    "provisionales": 4,
-    "pendientes": 16
+    "modeladas": 24,
+    "provisionales": 7,
+    "pendientes": 18
    }
   },
   "ES-CN": {

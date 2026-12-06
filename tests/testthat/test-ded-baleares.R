@@ -9,21 +9,24 @@ test_that("Balears: nacimiento por orden del hijo (800/1000/1200), límite 52.80
   # el recién nacido es el 2.º hijo -> 1.000 €
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$nacimiento, 1000)
 
-  # por encima de 52.800 € -> no aplica (no se modela la regla del 50 %)
+  # por encima de 52.800 € -> el 50 % (art. 6 ter): 800 / 2 = 400 €
   h2 <- nuevo_hogar("v","ES-IB", list(persona("d1","declarante",40,
     trabajo=list(dinerarias=70000, cotizaciones_ss=4445)),
     persona("h1","descendiente",0, nacido_en_ejercicio=TRUE)))
-  expect_null(liquidar(h2, modo="individual")$deducciones_autonomicas$detalle$nacimiento)
+  d2 <- liquidar(h2, modo="individual")$deducciones_autonomicas$detalle
+  expect_null(d2[["nacimiento"]])
+  expect_equal(d2[["nacimiento_50"]], 400)
 })
 
-test_that("Balears: libros de texto 100 %, límite 220 €/hijo (base <= 33.000)", {
+test_that("Balears: libros de texto 100 %, límite 220 €/hijo o 350 € (monoparental con 2 hijos)", {
   h1 <- persona("h1","descendiente",8);  h1$gastos_libros_texto <- 300
   h2 <- persona("h2","descendiente",12); h2$gastos_libros_texto <- 150
   h <- nuevo_hogar("v","ES-IB", list(persona("d1","declarante",42,
     trabajo=list(dinerarias=24000, cotizaciones_ss=1524)), h1, h2),
     tipo_unidad_familiar="monoparental")
-  # 300 -> 220 ; 150 -> 150 ; total 370
-  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$libros_texto, 370)
+  # monoparental con dos hijos: límite de 350 €/hijo (art. 4.4) -> 300 + 150 = 450 (con el
+  # general de 220 €/hijo serían 370)
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle[["libros_texto_monoparental"]], 450)
 })
 
 test_that("Balears: aprendizaje extraescolar de idiomas 15 %, límite 110 €/hijo", {
@@ -56,4 +59,24 @@ test_that("Balears: arrendamiento de vivienda habitual 15 %, límite 530 € (< 
     trabajo=list(dinerarias=24000, cotizaciones_ss=1524), alquiler_vivienda_pagos=5000)))
   # 15 % de 5000 = 750 -> topado a 530
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 530)
+})
+
+test_that("Balears: cotejo 2025 — 4.º hijo 1.400 €, alquiler al 20 % (menor de 30) y límite de familia numerosa", {
+  h <- nuevo_hogar("v","ES-IB", list(persona("d1","declarante",38, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("h1","descendiente",9), persona("h2","descendiente",7), persona("h3","descendiente",4),
+    persona("h4","descendiente",0, nacido_en_ejercicio=TRUE)), tipo_unidad_familiar="monoparental", familia_numerosa="general")
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle[["nacimiento"]], 1400)
+  joven <- nuevo_hogar("v","ES-IB", list(persona("d1","declarante",28,
+    trabajo=list(dinerarias=26000, cotizaciones_ss=1651), alquiler_vivienda_pagos=6000)))
+  expect_equal(liquidar(joven)$deducciones_autonomicas$detalle[["arrendamiento_vivienda_habitual_menores_30"]], 650)  # 20 % de 6.000 = 1.200 -> 650
+  # 65 años trabajando: ya no aplica (exige no ejercer actividad; no modelado -> fuera)
+  mayor <- nuevo_hogar("v","ES-IB", list(persona("d1","declarante",66,
+    trabajo=list(dinerarias=26000, cotizaciones_ss=1651), alquiler_vivienda_pagos=6000)))
+  expect_length(liquidar(mayor)$deducciones_autonomicas$detalle, 0)
+  # familia numerosa general con base imponible de ~35.000 €: entra por el límite de 39.600 €
+  fn <- nuevo_hogar("v","ES-IB", list(persona("d1","declarante",40,
+    trabajo=list(dinerarias=39500, cotizaciones_ss=2508), alquiler_vivienda_pagos=3000),
+    persona("h1","descendiente",5), persona("h2","descendiente",8), persona("h3","descendiente",11)),
+    tipo_unidad_familiar="monoparental", familia_numerosa="general")
+  expect_equal(liquidar(fn, modo="individual")$deducciones_autonomicas$detalle[["arrendamiento_vivienda_habitual_fn_general"]], 600)
 })

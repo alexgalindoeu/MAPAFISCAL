@@ -595,6 +595,297 @@
     }
    ]
   },
+  "ES-IB": {
+   "territorio": "ES-IB",
+   "nombre": "Illes Balears",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 3 bis DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.15,
+       "limite": 530,
+       "edad_max": 36,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_menores_30",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "edad_max": 30,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_discapacidad",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "requiere_discapacidad_contribuyente": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_fn_general",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "familia_numerosa_categoria": "general",
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_fn_especial",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "familia_numerosa_categoria": "especial",
+       "suma_bases": "imponibles",
+       "base_max_individual": 42900,
+       "base_max_conjunta": 68640,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_monoparental",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "requiere_monoparental": true,
+       "descendientes_min": 2,
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "arrendamiento_ib"
+      }
+     ]
+    },
+    {
+     "titulo": "Por nacimiento",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 6 ter DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 800,
+        "2": 1000,
+        "3": 1200,
+        "4+": 1400
+       },
+       "suma_bases": "imponibles",
+       "base_max_individual": 52800,
+       "base_max_conjunta": 84480,
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      },
+      {
+       "id": "nacimiento_familia_numerosa",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 800,
+        "2": 1000,
+        "3": 1200,
+        "4+": 1400
+       },
+       "requiere_familia_numerosa": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 63360,
+       "base_max_conjunta": 101376,
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      },
+      {
+       "id": "nacimiento_monoparental_2_hijos",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 800,
+        "2": 1000,
+        "3": 1200,
+        "4+": 1400
+       },
+       "requiere_monoparental": true,
+       "descendientes_min": 2,
+       "suma_bases": "imponibles",
+       "base_max_individual": 63360,
+       "base_max_conjunta": 101376,
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      },
+      {
+       "id": "nacimiento_50",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 400,
+        "2": 500,
+        "3": 600,
+        "4+": 700
+       },
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de adquisición de libros de texto ",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 4 DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "libros_texto",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 220,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_menores_30",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "edad_max": 30,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_discapacidad",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "requiere_discapacidad_contribuyente": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_fn_general",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "familia_numerosa_categoria": "general",
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_fn_especial",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "familia_numerosa_categoria": "especial",
+       "suma_bases": "imponibles",
+       "base_max_individual": 42900,
+       "base_max_conjunta": 68640,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_monoparental",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "requiere_monoparental": true,
+       "descendientes_min": 2,
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "libros_ib"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-aprendizaje-extraescolar-idiomas-extranjeros.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 4 bis DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "aprendizaje_idiomas_extranjeros",
+       "norma": "Art. 4 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_idiomas_extranjeros",
+       "porcentaje": 0.15,
+       "limite": 110,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800
+      }
+     ]
+    }
+   ]
+  },
   "ES-CN": {
    "territorio": "ES-CN",
    "nombre": "Canarias",

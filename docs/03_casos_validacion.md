@@ -2498,3 +2498,27 @@ tributación conjunta).
   **1.470 €**, escuela 20 % × 1.500 = **300 €**, alquiler 20 % × 4.500 = 900 → **400 €**,
   internet 40 % × 400 = **160 €**, luz y gas 25 % × 900 = **225 €** y 0-3 en pequeño municipio
   2 × 1.200 = **2.400 €**.
+
+### Illes Balears (DL 1/2014)
+
+Importes del Manual de 2025 (la Ley 4/2026 sube, por ejemplo, los de nacimiento para 2026: no
+aplicados). Límites sobre la base imponible total (0435 + 0460). Cada deducción con importes
+incrementados va como variantes de un `grupo` (se aplica la mayor):
+
+- **Arrendamiento (art. 3 bis).** 15 % con 530 € (menores de 36); 20 % con 650 € (menores de 30,
+  discapacidad ≥ 33 %, familia numerosa, monoparental con 2+ hijos). Límites 33.000 / 52.800 €;
+  39.600 / 63.360 € (familia numerosa general o monoparental con 2+ hijos); 42.900 / 68.640 €
+  (especial). Ya no se aplica a mayores de 65 que trabajan (la norma exige que no ejerzan
+  actividad; el dato no está en el formulario). Menor de 30 con 6.000 € de alquiler: 20 % =
+  1.200 → **650 €**.
+- **Nacimiento (art. 6 ter).** 800 / 1.000 / 1.200 / **1.400 €** (4.º y siguientes, antes 1.200 €);
+  límites 52.800 / 84.480 € (63.360 / 101.376 € familia numerosa o monoparental con 2+ hijos) y,
+  por encima, **el 50 %**: sueldo de 70.000 € con un hijo nacido, 800 / 2 = **400 €** (antes 0).
+- **Libros de texto (art. 4).** 220 € por hijo, o 350 € con las mismas circunstancias que el
+  alquiler: monoparental con dos hijos y 300 + 150 € de libros → **450 €** (antes 370 €).
+- **Conciliación (art. 6 bis).** 40 % con 660 €, o 50 % con 900 € (menores de 36, discapacidad,
+  familia numerosa, monoparental con 2+ hijos); exige rendimientos del trabajo o de actividades.
+- **Caso R ↔ JS `ib_fn_especial`.** Pareja con título de familia numerosa especial y cuatro hijos
+  (uno nacido en el año), sueldos de 38.000 y 62.000 €, en individual: alquiler 20 % × 7.000 →
+  **650 €**, libros (400 → 350) + 300 = 650 / 2 = **325 €**, conciliación 50 % × 2.400 → **900 €**
+  y nacimiento del 4.º hijo 1.400 / 2 = **700 €** por progenitor.

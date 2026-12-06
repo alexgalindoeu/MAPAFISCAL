@@ -94,12 +94,19 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "nacimiento",
+      "titulo": "Por nacimiento"
+     },
+     {
+      "id": "nacimiento_50",
+      "titulo": "Por nacimiento"
+     }
     ],
     "ahorro": {
-     "20000": 962,
-     "35000": 962,
-     "60000": 962
+     "20000": 1762,
+     "35000": 1762,
+     "60000": 1362
     }
    },
    "ES-CN": {
@@ -2173,11 +2180,14 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual",
+      "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears"
+     }
     ],
     "ahorro": {
-     "20000": 0,
-     "35000": 0,
+     "20000": 530,
+     "35000": 530,
      "60000": 0
     }
    },
