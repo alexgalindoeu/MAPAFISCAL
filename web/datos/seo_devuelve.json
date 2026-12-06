@@ -1392,7 +1392,7 @@
     "territorio": "ES-PV-VI",
     "nombre": "Araba/Álava",
     "regimen": "foral_pais_vasco",
-    "publicable": false,
+    "publicable": true,
     "piezas": [
      "deduccion_edad"
     ],
@@ -1400,7 +1400,11 @@
     "deducciones_autonomicas": [
 
     ],
-    "ahorro": null
+    "ahorro": {
+     "20000": 385,
+     "35000": 8.55,
+     "60000": 0
+    }
    },
    "ES-NC": {
     "territorio": "ES-NC",

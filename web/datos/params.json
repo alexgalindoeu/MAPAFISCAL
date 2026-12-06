@@ -415,8 +415,8 @@
    }
   ],
   "bonificacion_trabajo": {
-   "norma": "Art. 23 NF 13/2013 y equivalentes",
-   "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
+   "norma": "Art. 23 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba",
+   "fuente": "Gipuzkoa: NF 1/2025, de 9 de mayo, art. 13.Dos, nueva redacción del art. 23 NF 3/2014, efectos 1-1-2025 (BOG 15-05-2025); DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 2.6 (art. 23 NF 33/2013: mismos importes, tramos e incrementos del 100 % y del 250 %)",
    "estado": "confirmado",
    "umbral_pleno": 14800,
    "importe_pleno": 8000,
@@ -455,8 +455,8 @@
    "importe_araba": 1615
   },
   "exencion_dividendos": {
-   "norma": "Art. 9.24 NF 13/2013 Bizkaia (y equivalentes forales)",
-   "fuente": "NF 13/2013 art. 9.24",
+   "norma": "Art. 9.24 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba",
+   "fuente": "Bizkaia: NF 13/2013, art. 9.24 / Gipuzkoa: NF 3/2014, art. 9.24, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3: «con el límite de 1.500 euros anuales») / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 1.7, rentas exentas, n.º 24 (dividendos de las letras a) y b) del art. 34, con el límite de 1.500 € anuales)",
    "estado": "confirmado",
    "importe": 1500
   },
@@ -609,6 +609,27 @@
      "fuente": "BOB 30-12-2023; Hacienda Foral de Bizkaia, ficha KA-01510 (columna «2024 y 2025»: 888 / 1.268 / 1.521 / 1.897)",
      "estado": "confirmado",
      "grado_75_40_puntos_o_gran_dependencia": 1935
+    },
+    "bonificacion_trabajo": {
+     "estado": "provisional"
+    },
+    "reduccion_tributacion_conjunta": {
+     "estado": "confirmado"
+    },
+    "deduccion_anualidades_alimentos_hijos": {
+     "estado": "provisional"
+    },
+    "deduccion_ascendientes": {
+     "estado": "confirmado"
+    },
+    "deduccion_edad": {
+     "estado": "confirmado"
+    },
+    "deduccion_viudedad": {
+     "estado": "provisional"
+    },
+    "deduccion_patrimonio_protegido": {
+     "estado": "provisional"
     },
     "capital_inmobiliario": {
      "estado": "provisional"
