@@ -81,3 +81,13 @@ test_that("Canarias: monoparental y guardería con el límite de renta de 46.455
   expect_null(d$familia_monoparental)
   expect_null(d$gastos_custodia_guarderias)
 })
+
+test_that("Canarias: acogimiento de menores 330 € por menor, a partes iguales en individual (art. 11 bis)", {
+  h <- nuevo_hogar("v","ES-CN", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",44, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
+    persona("h1","descendiente",6, acogimiento_familiar=TRUE), persona("h2","descendiente",11, acogimiento_familiar=TRUE)),
+    tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_menores, 330)
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_menores, 660)
+})

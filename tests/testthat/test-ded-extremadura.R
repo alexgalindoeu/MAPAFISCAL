@@ -67,3 +67,12 @@ test_that("Extremadura: arrendamiento de vivienda habitual (30 %, límite 1.000 
   # 30 % de 6.000 = 1.800 -> 1.000
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 1000)
 })
+
+test_that("Extremadura: acogimiento de menores 250 € por menor, a partes iguales en individual (art. 4)", {
+  h <- nuevo_hogar("v","ES-EX", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",44, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
+    persona("h1","descendiente",8, acogimiento_familiar=TRUE)), tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_menores, 125)
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_menores, 250)
+})

@@ -47,3 +47,15 @@ test_that("CLM: contribuyente > 75 (150 €) y cuidado de ascendiente > 75 (150 
     trabajo=list(dinerarias=18000, cotizaciones_ss=0))))
   expect_null(liquidar(h2)$deducciones_autonomicas$detalle$contribuyente_mayor_75)
 })
+
+test_that("CLM: acogimiento de menores 500/600 € y de mayores 600 €, con límite de 12.500 € (arts. 7 y 8)", {
+  h <- function(s) nuevo_hogar("v","ES-CM", list(persona("d1","declarante",50,
+    trabajo=list(dinerarias=s, cotizaciones_ss=round(s * 0.0635)), personas_acogidas_mayores = 1),
+    persona("h1","descendiente",4, acogimiento_familiar=TRUE), persona("h2","descendiente",12, acogimiento_familiar=TRUE)),
+    tipo_unidad_familiar="monoparental")
+  d <- liquidar(h(15000), modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$acogimiento_familiar_menores, 1100)          # 500 + 600
+  expect_equal(d$acogimiento_no_remunerado_mayores_65, 600)
+  d2 <- liquidar(h(20000), modo = "individual")$deducciones_autonomicas$detalle   # bases imponibles 15.570,05 > 12.500
+  expect_null(d2$acogimiento_familiar_menores); expect_null(d2$acogimiento_no_remunerado_mayores_65)
+})

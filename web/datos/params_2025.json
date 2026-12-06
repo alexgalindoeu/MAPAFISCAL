@@ -1666,11 +1666,20 @@
       },
       "municipio_hab_max": 9999,
       "grupo": "nacimiento_rural_ar"
+     },
+     {
+      "id": "adopcion_internacional",
+      "norma": "Art. 110-4 DL 1/2005 Aragón",
+      "estado": "provisional",
+      "fuente": "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "adopcion_internacional",
+      "importe": 600,
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
      "nacimiento_adopcion_hijo_discapacidad",
-     "adopcion_internacional",
      "libros_texto_material_escolar",
      "clases_apoyo_refuerzo",
      "adquisicion_rehabilitacion_vivienda_nucleos_rurales",
@@ -1832,15 +1841,47 @@
        "3+": 300
       },
       "requiere_zona_despoblada": true
+     },
+     {
+      "id": "adopcion_internacional",
+      "norma": "Art. 9 DL 2/2014 Asturias",
+      "estado": "confirmado",
+      "fuente": "Art. 9 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "adopcion_internacional",
+      "importe": 1500,
+      "prorratea_progenitores": true
+     },
+     {
+      "id": "acogimiento_familiar_menores",
+      "norma": "Art. 13 DL 2/2014 Asturias",
+      "estado": "confirmado",
+      "fuente": "Art. 13 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importe": 500,
+      "prorratea_progenitores": true
+     },
+     {
+      "id": "acogimiento_no_remunerado_mayores_65",
+      "norma": "Art. 3 DL 2/2014 Asturias",
+      "estado": "confirmado",
+      "fuente": "Art. 3 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_unidad",
+      "campo": "personas_acogidas_mayores_65",
+      "campo_del_hogar": true,
+      "importe": 500,
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 26000,
+      "base_max_conjunta": 37000
      }
     ],
     "pendientes": [
      "libros_texto_material_escolar",
-     "acogimiento_no_remunerado_mayores_65",
      "adquisicion_adecuacion_vivienda_discapacidad",
      "inversion_vivienda_protegida",
-     "adopcion_internacional",
-     "acogimiento_familiar_menores",
      "certificacion_forestal_sostenible",
      "autonomos_concejos_despoblamiento",
      "transporte_publico_concejos_despoblamiento",
@@ -2176,6 +2217,17 @@
       "suma_bases": "imponibles",
       "base_max_individual": 46455,
       "base_max_conjunta": 61770
+     },
+     {
+      "id": "acogimiento_menores",
+      "norma": "Art. 11 bis DL 1/2009 Canarias",
+      "estado": "provisional",
+      "fuente": "Art. 11 bis TR de tributos cedidos de Canarias (DL 1/2009, de 21 de abril), versión consolidada del BOE (BOC-j-2009-90008, https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231), vigente en 2025 (redacción de la DF 10.ª.7 de la Ley 5/2024, BOE-A-2025-4913) y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importe": 330,
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
@@ -2183,7 +2235,6 @@
      "contribuyentes_discapacidad_mayores_65",
      "gastos_estudios_educacion_superior_fuera_isla",
      "traslado_residencia_otra_isla",
-     "acogimiento_menores",
      "donaciones (varias)",
      "inversion_adquisicion_acciones"
     ]
@@ -2350,13 +2401,30 @@
       "limite_conjunta": 1200,
       "requiere_zona_despoblada": true,
       "grupo": "arrendamiento_cb"
+     },
+     {
+      "id": "acogimiento_familiar_menores",
+      "norma": "Art. 2.5 DL 62/2008 Cantabria",
+      "estado": "confirmado",
+      "fuente": "Art. 2.5 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), versión consolidada del BOE (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231), vigente en 2025 (redacción de la Ley 11/2022, BOE-A-2023-3297) y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importes_por_orden": {
+       "1": 240,
+       "2": 240,
+       "3": 240,
+       "4": 240,
+       "5": 240,
+       "6+": 0
+      },
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
      "cuidado_familiares",
      "obras_mejora",
      "donativos_fundaciones_cantabria_coopera",
-     "acogimiento_familiar_menores",
      "inversion_entidades_nueva_creacion",
      "ayuda_domestica",
      "traslado_residencia_despoblamiento",
@@ -2515,13 +2583,42 @@
       "requiere_zona_despoblada": true,
       "municipio_hab_min": 2000,
       "municipio_hab_max": 4999
+     },
+     {
+      "id": "acogimiento_familiar_menores",
+      "norma": "Art. 7 Ley 8/2013 Castilla-La Mancha",
+      "estado": "confirmado",
+      "fuente": "Art. 7 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, versión consolidada del BOE (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231), vigente en 2025 (redacción de la Ley 1/2023, BOE-A-2023-5959) y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importes_por_orden": {
+       "1": 500,
+       "2+": 600
+      },
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 12500,
+      "base_max_conjunta": 25000
+     },
+     {
+      "id": "acogimiento_no_remunerado_mayores_65",
+      "norma": "Art. 8 Ley 8/2013 Castilla-La Mancha",
+      "estado": "confirmado",
+      "fuente": "Art. 8 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, versión consolidada del BOE (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_unidad",
+      "campo": "personas_acogidas_mayores",
+      "campo_del_hogar": true,
+      "importe": 600,
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 12500,
+      "base_max_conjunta": 25000
      }
     ],
     "pendientes": [
      "libros_texto_idiomas_educacion",
      "discapacidad_ascendientes_descendientes",
-     "acogimiento_familiar_menores",
-     "acogimiento_no_remunerado_mayores_65",
      "arrendamiento_familias_numerosas",
      "arrendamiento_familias_monoparentales",
      "arrendamiento_personas_discapacidad",
@@ -3042,12 +3139,22 @@
       "municipio_hab_max": 2999,
       "base_max_individual": 28000,
       "base_max_conjunta": 45000
+     },
+     {
+      "id": "acogimiento_menores",
+      "norma": "Art. 4 DL 1/2018 Extremadura",
+      "estado": "confirmado",
+      "fuente": "Art. 4 TR de tributos cedidos de Extremadura (DL 1/2018, de 10 de abril), versión consolidada del BOE (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importe": 250,
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
      "trabajo_dependiente",
      "contribuyentes_viudos",
-     "acogimiento_menores",
      "vivienda_habitual_jovenes_victimas_terrorismo",
      "arrendadores_viviendas_vacias",
      "rehabilitacion_viviendas_rurales_alquiler",
@@ -3340,10 +3447,20 @@
       "suma_bases": "imponibles",
       "base_max_por_miembro_uf": 30000,
       "miembros_uf_hijos_edad_max": 24
+     },
+     {
+      "id": "acogimiento_menores",
+      "norma": "Art. 5.Cuatro DL 1/2011 Galicia",
+      "estado": "confirmado",
+      "fuente": "Art. 5.Cuatro TR de tributos cedidos de Galicia (DL 1/2011, de 28 de julio), versión consolidada del BOE (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231), vigente en 2025 (redacción de la Ley 10/2023, BOE-A-2024-2777) y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importe": 300,
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
-     "acogimiento_menores",
      "contribuyentes_discapacidad_65_ayuda_terceros",
      "nuevas_tecnologias_gallegos",
      "inversion_acciones_nuevas_entidades",
@@ -4037,13 +4154,23 @@
       "base_max_conjunta": 39999.99,
       "base_ahorro_max": 1800,
       "grupo": "alquiler_mc"
+     },
+     {
+      "id": "acogimiento_no_remunerado_mayores",
+      "norma": "Art. 1.Doce DL 1/2010 Murcia",
+      "estado": "confirmado",
+      "fuente": "Art. 1.Doce TR de tributos cedidos de la Región de Murcia (DL 1/2010, de 5 de noviembre), versión consolidada del BOE (BOE-A-2011-10542, https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_unidad",
+      "campo": "personas_acogidas_mayores",
+      "campo_del_hogar": true,
+      "importe": 600,
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
      "inversion_vivienda_habitual_jovenes",
      "mujeres_trabajadoras",
      "conciliacion_cuidado_ascendientes",
-     "acogimiento_no_remunerado_mayores",
      "adquisicion_vivienda_familias_numerosas",
      "donativos_patrimonio_cultural",
      "donativos_investigacion_biosanitaria",
@@ -4177,11 +4304,30 @@
       "importe": 1200,
       "edad_hijo_max": 2,
       "requiere_zona_despoblada": true
+     },
+     {
+      "id": "acogimiento_familiar_menor",
+      "norma": "Art. 32.4 Ley 10/2017 La Rioja",
+      "estado": "confirmado",
+      "fuente": "Art. 32.4 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "acogimiento_familiar",
+      "edad_hijo_max": 17,
+      "importe": 300,
+      "prorratea_progenitores": true
+     },
+     {
+      "id": "enfermedad_celiaca",
+      "norma": "Art. 32.20 Ley 10/2017 La Rioja",
+      "estado": "confirmado",
+      "fuente": "Art. 32.20 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025, añadido por el art. 1.4 de la Ley 9/2025, de 29 de diciembre (BOE-A-2026-991), con efectos desde el 1-1-2025 (DF única.2)",
+      "tipo": "fija_por_persona_flag",
+      "flag": "enfermedad_celiaca",
+      "importe": 250
      }
     ],
     "pendientes": [
      "adquisicion_construccion_rehabilitacion_vivienda_pequenos_municipios",
-     "acogimiento_familiar_menor",
      "hijo_0_3_traslado_pequenos_municipios",
      "vehiculos_electricos",
      "fijacion_poblacion_medio_rural",
@@ -4195,7 +4341,6 @@
      "conservacion_patrimonio_historico",
      "enfermos_ela",
      "cuotas_organizaciones_agrarias",
-     "enfermedad_celiaca",
      "paliar_subida_intereses_prestamos_vivienda"
     ]
    },
