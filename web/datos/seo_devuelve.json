@@ -653,10 +653,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "familia_numerosa_general",
+      "titulo": "Por familia numerosa o monoparental"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 330,
      "35000": 0,
      "60000": 0
     }
@@ -2374,10 +2377,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual_joven",
+      "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 950,
      "35000": 0,
      "60000": 0
     }

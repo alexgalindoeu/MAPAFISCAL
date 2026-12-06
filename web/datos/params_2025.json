@@ -4411,7 +4411,8 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997 (red. Ley 5/2025)",
-      "fuente": "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231), redacción de la Ley 5/2025 (BOE-A-2025-11959); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
       "importes_por_orden": {
@@ -4434,7 +4435,8 @@
      {
       "id": "nacimiento_adopcion_antes_2025",
       "norma": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción anterior a la Ley 5/2025",
-      "fuente": "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html), apartado A",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2024 aplicable a los nacidos o adoptados antes de 2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html), apartado A",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana_desde": 2,
       "anios_ventana": 3,
@@ -4455,6 +4457,8 @@
      {
       "id": "familia_numerosa_general",
       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por familia numerosa o monoparental» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/familia-numerosa-monoparental.html)",
       "grupo": "fn_monoparental_vc",
       "tipo": "fija",
       "importe": 330,
@@ -4474,6 +4478,8 @@
      {
       "id": "familia_numerosa_especial",
       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por familia numerosa o monoparental» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/familia-numerosa-monoparental.html)",
       "grupo": "fn_monoparental_vc",
       "tipo": "fija",
       "importe": 660,
@@ -4535,6 +4541,8 @@
      {
       "id": "custodia_guarderias",
       "norma": "Art. 4.Uno.e), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.e), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-destinadas-custodia-no-ocasional-guarderias.html)",
       "tipo": "porcentaje_campo_hijo",
       "campo": "gastos_guarderia",
       "porcentaje": 0.15,
@@ -4556,6 +4564,8 @@
      {
       "id": "contribuyente_discapacidad_65",
       "norma": "Art. 4.Uno.g), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.g), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-discapacidad-grado-igual-superior.html)",
       "tipo": "fija",
       "importe": 197,
       "requiere_discapacidad_contribuyente": true,
@@ -4597,6 +4607,8 @@
      {
       "id": "arrendamiento_vivienda_habitual",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -4616,6 +4628,8 @@
      {
       "id": "arrendamiento_vivienda_habitual_joven",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -4636,6 +4650,8 @@
      {
       "id": "arrendamiento_vivienda_habitual_discapacidad",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -4656,6 +4672,8 @@
      {
       "id": "arrendamiento_vivienda_habitual_joven_discapacidad",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -4700,6 +4718,8 @@
      {
       "id": "abonos_culturales",
       "norma": "Art. 4.Uno.x) Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.x) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades destinadas a abonos culturales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-destinadas-abonos-culturales.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_abonos_culturales",
       "porcentaje": 0.21,
@@ -4819,6 +4839,7 @@
      {
       "id": "dos_o_mas_descendientes",
       "norma": "Art. 4.Uno.t) Ley 13/1997",
+      "fuente": "Art. 4.Uno.t) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con dos o más descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
@@ -4830,6 +4851,8 @@
      {
       "id": "residencia_municipio_despoblamiento",
       "norma": "Art. 4.Uno.aa) y Seis Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.aa) y Seis Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por residir habitualmente en un municipio en riesgo de despoblamiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/residir-habitualmente-municipio-riesgo-despoblamiento.html)",
       "tipo": "fija",
       "importe": 330,
       "requiere_zona_despoblada": true

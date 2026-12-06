@@ -45,6 +45,7 @@ export const CAMPO = {
   donativos_lengua_catalana: "los donativos a entidades que fomentan el uso de la lengua catalana o de la occitana",
   donativos_investigacion: "los donativos a entidades que fomentan la investigación científica y la innovación tecnológica",
   inversion_cooperativas_cat: "las aportaciones de capital a cooperativas agrarias o de vivienda",
+  gastos_abonos_culturales: "la compra de abonos culturales de empresas o instituciones adheridas al convenio del Abono Cultural Valenciano",
   gastos_guarderia: "los gastos de custodia en guarderías o centros de educación infantil autorizados",
   gastos_estudios_no_superiores: "los gastos de estudios no superiores (libros de texto, material didáctico, transporte, uniforme y comedor escolar)"
 };
@@ -79,6 +80,9 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
   "ES-CM:acogimiento_familiar_menores", "ES-CM:acogimiento_no_remunerado_mayores_65", "ES-EX:acogimiento_menores",
   "ES-GA:acogimiento_menores", "ES-MC:acogimiento_no_remunerado_mayores", "ES-RI:acogimiento_familiar_menor",
   "ES-RI:enfermedad_celiaca",
+  // Comunitat Valenciana (2026-12-06): confirmadas con el BOE y el Manual, en la lista del territorio sin página propia
+  ...["familia_numerosa_general", "custodia_guarderias", "contribuyente_discapacidad_65", "arrendamiento_vivienda_habitual",
+    "abonos_culturales", "residencia_municipio_despoblamiento"].map(x => "ES-VC:" + x),
   // Navarra, tanda 2: en el motor, sin ficha ni página propia (de momento)
   ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
