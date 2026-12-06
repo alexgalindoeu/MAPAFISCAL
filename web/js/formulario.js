@@ -405,7 +405,12 @@
     inversion_laborales_cooperativas_md: "Inversión en sociedades laborales o cooperativas",
     inversion_universidades_md: "Inversión en empresas de universidades o centros de investigación",
     inversion_mab: "Inversión en empresas en expansión del mercado alternativo bursátil",
-    inversion_nuevo_residente_md: "Inversiones al trasladarte a Madrid desde el extranjero (sin residir en España los cinco años anteriores)"
+    inversion_nuevo_residente_md: "Inversiones al trasladarte a Madrid desde el extranjero (sin residir en España los cinco años anteriores)",
+    pagos_vivienda_habitual_an: "Compra o rehabilitación de tu vivienda habitual, si tienes menos de 35 años o es vivienda protegida: lo pagado este año (con la hipoteca: capital, intereses y gastos)",
+    gastos_defensa_juridica_laboral: "Abogado en un juicio laboral (despido, fin de contrato o reclamación de cantidades)",
+    donativos_ecologicos_an: "Donativos a entidades de defensa del medio ambiente inscritas en Andalucía",
+    inversion_nueva_creacion_an: "Inversión en acciones de empresas andaluzas nuevas o que amplían capital",
+    inversion_universidades_an: "Inversión en empresas creadas o participadas por universidades o centros de investigación"
   };
   // campos que se cuentan por unidades, no en euros
   const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores"]);
@@ -413,7 +418,8 @@
   const POCO_FRECUENTES = new Set(["exceso_intereses_hipoteca_euribor", "viviendas_vacias_arrendadas", "personas_acogidas_mayores",
     "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
     "precio_adquisicion_vivienda_despoblacion", "inversion_nueva_creacion_md", "inversion_laborales_cooperativas_md",
-    "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md"]);
+    "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",
+    "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
   // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
   // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios
@@ -424,11 +430,13 @@
     adopcion_internacional: "Adoptado este año en adopción internacional",
     alta_censo_primera_vez: "Alta por primera vez como autónomo este año (censo de Hacienda), menos de 35 años",
     cambio_residencia_despoblacion: "Traslado, este año o el anterior y con menos de 35 años, a un municipio de menos de 2.500 habitantes",
-    convive_hermano_dependiente: "Convive con un hermano con discapacidad, o mayor de 65 años y dependiente, con rentas de hasta 8.000 €"
+    convive_hermano_dependiente: "Convive con un hermano con discapacidad, o mayor de 65 años y dependiente, con rentas de hasta 8.000 €",
+    victima_violencia_terrorismo: "Víctima de violencia doméstica o de terrorismo (con reconocimiento oficial)",
+    vivienda_protegida: "La vivienda habitual que compras o rehabilitas tiene la calificación de protegida"
   };
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
   const FLAG_DE = { acogimiento_familiar: "h", adopcion_internacional: "h", alta_censo_primera_vez: "d",
-    cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d" };
+    cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d", victima_violencia_terrorismo: "d", vivienda_protegida: "d" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 

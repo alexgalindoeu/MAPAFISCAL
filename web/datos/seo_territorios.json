@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-04",
+ "generado": "2026-12-06",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -64,9 +64,9 @@
     }
    },
    "deducciones": {
-    "modeladas": 17,
-    "provisionales": 0,
-    "pendientes": 6
+    "modeladas": 26,
+    "provisionales": 2,
+    "pendientes": 0
    }
   },
   "ES-AR": {

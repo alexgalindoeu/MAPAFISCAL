@@ -1,6 +1,6 @@
 {
  "ejercicio": 2026,
- "generado": "2026-12-04",
+ "generado": "2026-12-06",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -1163,7 +1163,7 @@
    "bonificacion_residencia": null,
    "deducciones_autonomicas": {
     "estado": "cargado",
-    "fuente": "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 10-22 bis; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía",
+    "fuente": "Ley 5/2021 de Tributos Cedidos de Andalucía, arts. 9-22 quater; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Andalucía",
     "lista": [
      {
       "id": "nacimiento_adopcion",
@@ -1175,7 +1175,12 @@
       "importe_multiple": 200,
       "multiple_por_hijo": true,
       "anios_ventana": 1,
-      "grupo": "nacimiento_an"
+      "grupo": "nacimiento_an",
+      "excluye_hijos_con": "adopcion_internacional",
+      "incompatible_con": [
+       "familia_numerosa_general",
+       "familia_numerosa_especial"
+      ]
      },
      {
       "id": "nacimiento_adopcion_despoblacion",
@@ -1188,7 +1193,12 @@
       "multiple_por_hijo": true,
       "anios_ventana": 1,
       "requiere_zona_despoblada": true,
-      "grupo": "nacimiento_an"
+      "grupo": "nacimiento_an",
+      "excluye_hijos_con": "adopcion_internacional",
+      "incompatible_con": [
+       "familia_numerosa_general",
+       "familia_numerosa_especial"
+      ]
      },
      {
       "id": "arrendamiento_vivienda_habitual",
@@ -1200,6 +1210,21 @@
       "grupo": "alquiler_an",
       "edad_max": 35,
       "edad_min_alt": 65,
+      "base_max_individual": 25000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 30000
+     },
+     {
+      "id": "arrendamiento_vivienda_habitual_victimas",
+      "norma": "Art. 10.1 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 10.1 Ley 5/2021, redacción de la DF 9.ª.1 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "alquiler_vivienda_pagos",
+      "porcentaje": 0.15,
+      "limite": 1200,
+      "grupo": "alquiler_an",
+      "requiere_flag_contribuyente": "victima_violencia_terrorismo",
       "base_max_individual": 25000,
       "suma_bases": "imponibles",
       "base_max_conjunta": 30000
@@ -1270,6 +1295,7 @@
       "tipo": "fija",
       "importe": 150,
       "requiere_discapacidad_contribuyente": true,
+      "grupo": "discapacidad_an",
       "base_max_individual": 25000,
       "suma_bases": "imponibles",
       "base_max_conjunta": 30000
@@ -1364,15 +1390,103 @@
       "base_max_individual": 80000,
       "suma_bases": "imponibles",
       "base_max_conjunta": 100000
+     },
+     {
+      "id": "adopcion_internacional",
+      "norma": "Arts. 12 y 11.5 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Arts. 11.5 y 12 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "fija_por_hijo",
+      "solo_hijos_con": "adopcion_internacional",
+      "importe": 600,
+      "prorratea_progenitores": true,
+      "base_max_individual": 80000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 100000
+     },
+     {
+      "id": "inversion_vivienda_jovenes",
+      "norma": "Art. 9.1.b) Ley 5/2021",
+      "estado": "provisional",
+      "fuente": "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "pagos_vivienda_habitual_an",
+      "porcentaje": 0.06,
+      "base_maxima": 9040,
+      "edad_max": 35,
+      "grupo": "vivienda_an",
+      "base_max_individual": 25000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 30000
+     },
+     {
+      "id": "inversion_vivienda_protegida",
+      "norma": "Art. 9.1.a) Ley 5/2021",
+      "estado": "provisional",
+      "fuente": "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "pagos_vivienda_habitual_an",
+      "porcentaje": 0.06,
+      "base_maxima": 9040,
+      "requiere_flag_contribuyente": "vivienda_protegida",
+      "grupo": "vivienda_an",
+      "base_max_individual": 25000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 30000
+     },
+     {
+      "id": "conyuge_pareja_discapacidad",
+      "norma": "Art. 17 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 17 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "fija",
+      "importe": 100,
+      "requiere_conyuge_discapacidad_65_no_declarante": true,
+      "grupo": "discapacidad_an",
+      "base_max_individual": 25000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 30000
+     },
+     {
+      "id": "defensa_juridica_laboral",
+      "norma": "Art. 21 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 21 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "gastos_defensa_juridica_laboral",
+      "porcentaje": 1,
+      "limite": 200
+     },
+     {
+      "id": "donativos_ecologicos",
+      "norma": "Art. 22 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 22 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "donativos_ecologicos_an",
+      "porcentaje": 0.1,
+      "limite": 150
+     },
+     {
+      "id": "inversion_sociedades_nueva_creacion",
+      "norma": "Art. 20.1-3 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 20 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_nueva_creacion_an",
+      "porcentaje": 0.2,
+      "limite": 4000
+     },
+     {
+      "id": "inversion_sociedades_universidades",
+      "norma": "Art. 20.4 Ley 5/2021",
+      "estado": "confirmado",
+      "fuente": "Art. 20 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_universidades_an",
+      "porcentaje": 0.5,
+      "limite": 12000
      }
-    ],
-    "pendientes": [
-     "inversion_vivienda_protegida_jovenes",
-     "adopcion_internacional",
-     "conyuge_pareja_discapacidad",
-     "inversion_sociedades_nueva_creacion",
-     "defensa_juridica_laboral",
-     "donativos_ecologicos"
     ]
    },
    "minimo_autonomico": {

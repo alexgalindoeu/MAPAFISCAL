@@ -2307,3 +2307,46 @@ primero las de mayor porcentaje.
   - Sueldo de 40.000 € y 8.000 € pagados: 0,60 × 5.000 = **3.000 €** (`nc_eficiencia_edificio`).
   - Estado `provisional`: no se modelan la base acumulada de 15.000 €, el arrastre del exceso a
     cuatro años ni la resta de subvenciones exentas.
+
+## Andalucía al 100 % (2026-12-06)
+
+Deducciones autonómicas de Andalucía que faltaban (2025; 2026 hereda: el texto consolidado de la
+Ley 5/2021 no cambia del 31-12-2025 a hoy en los arts. 9 a 22 quater). Fuente: BOE, texto
+consolidado de la Ley 5/2021 de Tributos Cedidos (`BOE-A-2021-17915`, versión `p=20251231`).
+La sede de la AEAT no responde desde la red de la sesión: sin contraste con el Manual. Tests en
+`tests/testthat/test-ded-andalucia.R`; casos `an_*` de la sección 5n0a de `tools/validar_js.R`.
+Base imponible = sueldo − cotizaciones − 2.000 € de otros gastos (art. 19.2.f LIRPF).
+
+- **Alquiler de víctimas de violencia doméstica o de terrorismo (art. 10.1).** Con cualquier
+  edad. 45 años, 22.000 € de sueldo y 1.397 € de cotizaciones: base 18.603 € (≤ 25.000). 15 % de
+  6.000 € de alquiler = **900 €** (límite 1.200 €) (`an_victima_varias`). Sin la condición de
+  víctima, con 45 años: 0. «Mayores de 65 años» se lee como 65 cumplidos, igual que el mínimo
+  por edad (art. 57 LIRPF).
+- **Defensa jurídica laboral (art. 21).** El 100 % de lo pagado, hasta 200 €: 350 € → **200 €**.
+- **Donativos ecológicos (art. 22).** 10 %, límite 150 €: 800 € → **80 €**.
+- **Inversión en sociedades (art. 20).** 20 % con 4.000 € de límite: 30.000 € → 6.000 → **4.000 €**.
+  Si la crean o participan universidades o centros de investigación, 50 % con 12.000 €: 10.000 €
+  → **5.000 €**. Las cuatro en el mismo caso (`an_victima_varias`).
+- **Vivienda habitual protegida o de menores de 35 años (art. 9).** 6 % de lo pagado en el año,
+  con 9.040 € de base máxima; suma de bases imponibles ≤ 25.000 / 30.000 €.
+  - 30 años, 24.000 € de sueldo, 12.000 € pagados: 0,06 × 9.040 = **542,40 €** (`an_vivienda_joven`).
+  - 40 años, vivienda protegida, 6.000 €: 0,06 × 6.000 = **360 €** (`an_vivienda_protegida`).
+  - 40 años sin vivienda protegida: 0. Con 30.000 € de sueldo (base 26.095 €): 0.
+  - Estado `provisional`: la ley no limita la fecha de compra y la base máxima se aplica por
+    declaración; falta contrastarlo con el Manual de la AEAT.
+- **Nacimiento frente a familia numerosa (art. 11.5).** Son incompatibles: se aplica la opción
+  de mayor importe. Madre sola con un recién nacido y dos hijos más, 20.000 € de sueldo:
+  nacimiento 200 € frente a familia numerosa especial 200 + 200 = 400 € → **400 €** de familia
+  numerosa, sin la de nacimiento (`an_nacimiento_fn_especial`). Con familia numerosa general,
+  200 frente a 200: empate, se aplica la de nacimiento, **200 €**.
+- **Adopción internacional (art. 12).** 600 € por hijo, a partes iguales entre los dos
+  progenitores; ese hijo no da además la de nacimiento (art. 11.5). Pareja con un hijo adoptado
+  en el extranjero y otro nacido en el año: en individual, **300 €** de adopción y **100 €** de
+  nacimiento cada uno; en conjunta, **600 €** y **200 €** (`an_adopcion_internacional`).
+- **Cónyuge o pareja con discapacidad ≥ 65 % que no declara (art. 17).** 100 €, base ≤ 25.000 /
+  30.000 €. Sueldo de 22.000 € (base 18.603 €) y cónyuge sin rentas con discapacidad del 65 %:
+  en individual, **100 €** (el cónyuge no está obligado a declarar, art. 96 LIRPF); en conjunta
+  el cónyuge también es contribuyente y se aplica la del art. 16, **150 €**, que excluye esta
+  (art. 17.3) (`an_conyuge_discapacidad`). Si el cónyuge cobra 16.000 € de dos pagadores (el
+  segundo, 3.000 € > 1.500 €), está obligado a declarar (límite de 15.876 €): **0**
+  (`an_conyuge_discapacidad_declara`).

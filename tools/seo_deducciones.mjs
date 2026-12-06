@@ -71,7 +71,10 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
   ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
     "deduccion_nacimiento_cuidado", "deduccion_eficiencia_edificio", "deduccion_vivienda_intermedia"].map(x => "ES-NC:" + x)]);
-const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción" };
+const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción",
+  familia_numerosa_general: "la deducción por familia numerosa", familia_numerosa_especial: "la deducción por familia numerosa" };
+// excluye_hijos_con: hijos que van por otra deducción, incompatible con esta
+const HIJOS_EXCLUIDOS = { adopcion_internacional: "Los hijos adoptados en adopción internacional no cuentan aquí: tienen su propia deducción, incompatible con esta." };
 
 // Claves que no hace falta explicar (internas) o que se explican junto con otra.
 const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_gate", "prorratea_progenitores",
@@ -90,7 +93,7 @@ const EXPLICADAS = new Set(["base_max_unidad_familiar", "requiere_flag_contribuy
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
   "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
   "requiere_familiar_gastos_asistencia", "requiere_familiar_discapacidad_conviviente", "requiere_actividad_o_prestacion", "flag", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
-  "base_max_progenitores_descendientes"]);
+  "base_max_progenitores_descendientes", "excluye_hijos_con", "incompatible_con"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -290,6 +293,15 @@ function notas(d) {
   if (d.descendientes_sin_deduccion) {
     const q = DEDUCCION_POR_ID[d.descendientes_sin_deduccion]; if (!q) return null;
     n.push(`No cuentan los hijos por los que se aplica ${q}.`);
+  }
+  if (d.excluye_hijos_con) {
+    const q = HIJOS_EXCLUIDOS[d.excluye_hijos_con]; if (!q) return null;
+    n.push(q);
+  }
+  if (d.incompatible_con) {
+    const qs = [...new Set([].concat(d.incompatible_con).map(id => DEDUCCION_POR_ID[id]))];
+    if (qs.includes(undefined)) return null;
+    n.push(`Es incompatible con ${qs.join(" y con ")}: se aplica la que dé más deducción.`);
   }
   return n;
 }

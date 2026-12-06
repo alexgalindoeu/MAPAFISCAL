@@ -291,6 +291,61 @@ add("an_ascendiente", "ES-AN", "monoparental", "no",
          list(id="h1",rol="descendiente",edad=10, gastosIdiomasInformatica=1500),
          list(id="a1",rol="ascendiente",edad=80, rentasPropias=0)))
 
+# 5n0a. Andalucía al 100 % (arts. 9, 10.1 víctimas, 11.5, 12, 17, 20, 21 y 22 Ley 5/2021)
+# a) víctima de 45 años con alquiler + vivienda de menor de 35 no (45 años) + defensa jurídica,
+#    donativos ecológicos e inversión en sociedades
+add("an_victima_varias", "ES-AN", "ninguna", "no",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=22000, cotizaciones_ss=1397));
+          d$alquiler_vivienda_pagos <- 6000; d$victima_violencia_terrorismo <- TRUE
+          d$gastos_defensa_juridica_laboral <- 350; d$donativos_ecologicos_an <- 800
+          d$inversion_nueva_creacion_an <- 30000; d$inversion_universidades_an <- 10000; d}),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=22000,cotizacionesSs=1397),
+              alquilerViviendaPagos=6000, victimaViolenciaTerrorismo=TRUE, gastosDefensaJuridicaLaboral=350,
+              donativosEcologicosAn=800, inversionNuevaCreacionAn=30000, inversionUniversidadesAn=10000)))
+# b) vivienda: joven de 30 con 12.000 € (base 9.040) y protegida con 40 años
+add("an_vivienda_joven", "ES-AN", "ninguna", "no",
+    list({d <- persona("d1","declarante",30, trabajo=list(dinerarias=24000, cotizaciones_ss=1524));
+          d$pagos_vivienda_habitual_an <- 12000; d}),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=24000,cotizacionesSs=1524),
+              pagosViviendaHabitualAn=12000)))
+add("an_vivienda_protegida", "ES-AN", "ninguna", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=1524));
+          d$pagos_vivienda_habitual_an <- 6000; d$vivienda_protegida <- TRUE; d}),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=24000,cotizacionesSs=1524),
+              pagosViviendaHabitualAn=6000, viviendaProtegida=TRUE)))
+# c) nacimiento frente a familia numerosa especial (gana la FN) y adopción internacional (600 €,
+#    sin la de nacimiento por ese hijo)
+add("an_nacimiento_fn_especial", "ES-AN", "monoparental", "especial",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",4), persona("h3","descendiente",7)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=20000,cotizacionesSs=1270)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=4), list(id="h3",rol="descendiente",edad=7)))
+add("an_adopcion_internacional", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)),
+         persona("d2","conyuge",39, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$adopcion_internacional <- TRUE; h},
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=40000,cotizacionesSs=2540)),
+         list(id="d2",rol="conyuge",edad=39, trabajo=list(dinerarias=30000,cotizacionesSs=1905)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, adopcionInternacional=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
+# d) cónyuge con discapacidad >= 65 % sin rentas (individual: 100 €; conjunta: art. 16, 150 €)
+#    y cónyuge obligado a declarar (dos pagadores, 16.000 €)
+add("an_conyuge_discapacidad", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",50, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)),
+         persona("d2","conyuge",50, discapacidad="65_mas")),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=22000,cotizacionesSs=1397)),
+         list(id="d2",rol="conyuge",edad=50, discapacidad="65_mas")))
+add("an_conyuge_discapacidad_declara", "ES-AN", "biparental", "no",
+    list(persona("d1","declarante",50, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)),
+         persona("d2","conyuge",50, discapacidad="65_mas",
+                 trabajo=list(dinerarias=16000, cotizaciones_ss=1016, otros_pagadores=3000))),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=22000,cotizacionesSs=1397)),
+         list(id="d2",rol="conyuge",edad=50, discapacidad="65_mas",
+              trabajo=list(dinerarias=16000,cotizacionesSs=1016, otrosPagadores=3000))))
+
 # 5n0b. Andalucía (cotejo #16) — el incremento por ascendiente solo cuenta al de > 75 con
 # derecho al mínimo (no al de 70 con discapacidad ni al de 81 con 9.000 € de rentas) +
 # ayuda doméstica, supuesto a) (hijo y rendimientos del trabajo)

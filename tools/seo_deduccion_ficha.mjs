@@ -131,7 +131,9 @@ const CLAVES_FAMILIAR = new Set(["id", "norma", "estado", "fuente", "tipo", "imp
   "importes_por_orden", "anios_ventana", "grupo", "prorratea_progenitores", "suma_bases", "base_max_individual", "base_max_conjunta",
   "edad_hijo_min", "edad_hijo_max", "campo", "porcentaje", "limite", "requiere_monoparental", "familia_numerosa_categoria",
   "base_gate", "base_max_por_miembro_uf", "miembros_uf_hijos_edad_max", "descendiente_edad_max", "requiere_progenitores_trabajan",
-  "factor_discapacidad", "duplica_hijo_discapacidad", "campos", "limite_si_campo", "primer_ciclo"]);
+  "factor_discapacidad", "duplica_hijo_discapacidad", "campos", "limite_si_campo", "primer_ciclo",
+  // el ejemplo (un hijo nacido, sin familia numerosa ni adopción internacional) no las activa
+  "excluye_hijos_con", "incompatible_con"]);
 const TIPOS_FAMILIAR = ["fija_por_hijo_nacido", "fija_por_hijo", "porcentaje_campo_hijo", "porcentaje_campo", "porcentaje_campos_hijo"];
 export function ejemploFamiliar(codigo, ficha, P) {
   if (!P) return null;
