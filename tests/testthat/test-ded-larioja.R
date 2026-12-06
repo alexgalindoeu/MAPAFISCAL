@@ -66,3 +66,14 @@ test_that("La Rioja: acogimiento familiar 300 € y enfermedad celíaca 250 € 
   d2 <- liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle
   expect_equal(d2$acogimiento_familiar_menor, 300); expect_equal(d2$enfermedad_celiaca, 500)
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("La Rioja: inversión en vivienda habitual de menores de 36 (art. 32.11)", {
+  h <- nuevo_hogar("v", "ES-RI", list(pv("d1", "declarante", 30, 20000, 1271, pagos_adquisicion_vivienda_habitual = 10000)))
+  expect_equal(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_habitual_jovenes_36, 1350)
+  h <- nuevo_hogar("v", "ES-RI", list(pv("d1", "declarante", 30, 30000, 1905, pagos_adquisicion_vivienda_habitual = 10000)))
+  expect_null(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_habitual_jovenes_36)
+})

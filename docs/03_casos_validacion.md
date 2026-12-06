@@ -2423,3 +2423,27 @@ Tests: `tests/testthat/test-ded-<comunidad>.R`; casos R ↔ JS: `fam_*` en `tool
   unidad familiar (el contribuyente, su cónyuge y quienes dan el mínimo por descendientes o
   ascendientes). Declarante y un hijo celíacos: en individual 2 × 250 / 2 = **250 €** cada uno;
   en conjunta **500 €**.
+
+## Deducciones de vivienda compartidas (2026-12-06)
+
+Compra o intereses de la vivienda de jóvenes y alquiler por colectivos, cargados del texto consolidado
+del BOE en su versión de 2025 (fuente y artículo en cada entrada de `params/2025/autonomico.yaml`).
+Un declarante soltero con rendimientos del trabajo; las bases son las que da el motor. Tests en
+`tests/testthat/test-ded-{clm,murcia,larioja,extremadura,valenciana,baleares,asturias}.R`; casos
+`viv_*` en `tools/validar_js.R`.
+
+| Caso | Datos | Cálculo a mano | Deducción |
+|---|---|---|---|
+| CLM, art. 9 quáter | 40 años, 18.000 € brutos, 1 hijo, monoparental, alquiler 5.000 € | base imponible 11.063,75 − mínimo por descendientes 2.400 = 8.663,75 <= 12.500; 15 % × 5.000 = 750 → límite 500; la de familia monoparental (200 €) es incompatible (art. 13.3.b) y es menor | 500,00 |
+| CLM, art. 9.2.a | 30 años, 14.000 €, municipio de 2.000 hab., alquiler 4.000 € | 20 % × 4.000 = 800 → límite 612 (frente a 500 € del 9.1: se aplica la mayor, art. 13.3.f) | 612,00 |
+| CLM, art. 12.b | 35 años, 30.000 €, intereses 800 € (hipoteca variable, primera vivienda) | base imponible 26.095: entre 12.500 y 27.000 → 100 % de 800 con límite 100 | 100,00 |
+| Murcia, art. 1.Uno | 38 años, 30.000 €, vivienda nueva, pagos 8.000 € | base 26.095 < 40.000; 5 % × min(8.000; 9.040) = 400 → límite 300 | 300,00 |
+| Murcia, art. 1.Quince | familia numerosa especial, pagos 7.000 € | 15 % × min(7.000; 5.000) | 750,00 |
+| La Rioja, art. 32.11 | 30 años, 20.000 €, pagos 10.000 € | base liquidable 15.567,91 <= 18.030; 15 % × min(10.000; 9.000) | 1.350,00 |
+| Extremadura, art. 8.4 | 30 años, 24.000 €, municipio de 1.500 hab., primera vivienda, pagos sin intereses 6.000 € | base 20.476 <= 28.000 (art. 12 bis); 5 % × 6.000 | 300,00 |
+| Extremadura, art. 11 quater | mismo hogar, intereses 1.200 € | 25 % × min(1.200; 1.000) | 250,00 |
+| Extremadura, art. 8.5 | víctima del terrorismo de 50 años, 15.000 €, vivienda protegida, pagos 12.000 € | base 4.745 <= 19.000; 3 % × min(12.000; 9.040) | 271,20 |
+| Extremadura 2026, arts. 8.4 y 12 bis.a | familia numerosa en municipio de 1.500 hab., 60.000 € | sin límite de renta: 10 % × 6.000; intereses 25 % × 1.000 | 600,00 y 250,00 |
+| C. Valenciana, letras k y ñ | 30 años, 32.000 €, primera vivienda, pagos sin intereses 10.000 €, alquiler por traslado 3.000 € | base liquidable 27.967: factor 1 − 967 / 3.000 = 0,677667; k: 5 % × 10.000 × factor = 338,83; ñ: 10 % × 3.000 = 300 → límite 224 × factor = 151,80 | 338,83 y 151,80 |
+| Illes Balears, art. 4 quinquies | 35 años, 30.000 €, alquiler por traslado a otra isla 4.000 € | base 26.095 <= 33.000; 15 % × 4.000 = 600 → límite 440 | 440,00 |
+| Asturias, art. 6 | vivienda protegida, pagos 7.000 € | año de la compra: hasta 5.000; años siguientes: hasta 1.000 | 5.000,00 / 1.000,00 |

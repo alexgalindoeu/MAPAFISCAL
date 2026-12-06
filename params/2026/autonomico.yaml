@@ -84,6 +84,51 @@ territorios:
           requiere_trabajo_o_actividad: true
 
   ES-EX:
+    deducciones_autonomicas:
+      # Ley 2/2026 (efectos 2026): art. 8 al 6 % (vivienda protegida con precio máximo legal) o al 10 %
+      # (municipios de menos de 3.000 habitantes); límite de renta 30.000 / 55.000 € en los arts. 8 y
+      # 11 quater; el art. 12 bis ya solo quita el límite a la familia numerosa y al progenitor sin
+      # pareja con dos hijos de esos municipios, y ahora también para el art. 11 quater.
+      lista_cambiar:
+        vivienda_habitual_jovenes: { porcentaje: 0.06, base_max_individual: 30000, base_max_conjunta: 55000 }
+        vivienda_habitual_jovenes_municipio_pequeno: { porcentaje: 0.10, base_max_individual: 30000, base_max_conjunta: 55000 }
+        vivienda_habitual_jovenes_municipio_pequeno_familia_numerosa: { porcentaje: 0.10 }
+        vivienda_habitual_jovenes_municipio_pequeno_monoparental: { porcentaje: 0.10 }
+        vivienda_habitual_victimas_terrorismo: { porcentaje: 0.06, base_max_individual: 30000, base_max_conjunta: 55000 }
+        vivienda_habitual_victimas_terrorismo_municipio_pequeno: { porcentaje: 0.10, base_max_individual: 30000, base_max_conjunta: 55000 }
+        intereses_financiacion_vivienda_jovenes: { base_max_individual: 30000, base_max_conjunta: 55000, grupo: intereses_ex }
+      lista_anadir:
+        - id: intereses_financiacion_vivienda_jovenes_familia_numerosa
+          norma: "Arts. 11 quater y 12 bis.a) DL 1/2018 Extremadura"
+          estado: confirmado
+          fuente: "Arts. 8, 11 quater y 12 bis DL 1/2018 de Extremadura en la redacción de la DF 2.ª (apartados 7, 11 y 15) de la Ley 2/2026, de 3 de agosto (BOE-A-2026-17839), con efectos desde el 1-1-2026 (DF 7.ª); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20260804)"
+          tipo: porcentaje_campo
+          campo: intereses_hipoteca_vivienda_habitual
+          requiere_flag_contribuyente: primera_vivienda
+          porcentaje: 0.25
+          base_maxima: 1000
+          edad_max: 36
+          gasto_solo_de_quien_cumple: true
+          municipio_hab_max: 2999
+          grupo: intereses_ex
+          requiere_familia_numerosa: true
+          prorratea_progenitores: false
+        - id: intereses_financiacion_vivienda_jovenes_monoparental
+          norma: "Arts. 11 quater y 12 bis.b) DL 1/2018 Extremadura"
+          estado: confirmado
+          fuente: "Arts. 8, 11 quater y 12 bis DL 1/2018 de Extremadura en la redacción de la DF 2.ª (apartados 7, 11 y 15) de la Ley 2/2026, de 3 de agosto (BOE-A-2026-17839), con efectos desde el 1-1-2026 (DF 7.ª); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20260804)"
+          tipo: porcentaje_campo
+          campo: intereses_hipoteca_vivienda_habitual
+          requiere_flag_contribuyente: primera_vivienda
+          porcentaje: 0.25
+          base_maxima: 1000
+          edad_max: 36
+          gasto_solo_de_quien_cumple: true
+          municipio_hab_max: 2999
+          grupo: intereses_ex
+          requiere_monoparental: true
+          descendientes_min: 2
+          prorratea_progenitores: false
     escala_general_autonomica:
       norma: "Art. 1 TR tributos cedidos de Extremadura (DL 1/2018), en la redacción de la DF 2.ª.Uno de la Ley 2/2026, de 3 de agosto, de Presupuestos Generales de Extremadura para 2026 (efectos desde el 1-1-2026, DF 7.ª)"
       fuente: "DOE núm. 149, de 4-8-2026; BOE-A-2026-17839 (BOE 17-8-2026), DF 2.ª.Uno y DF 7.ª; SGFAL, Tributación Autonómica. Medidas 2026, cap. II, tabla 3"

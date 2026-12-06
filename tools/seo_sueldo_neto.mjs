@@ -57,6 +57,7 @@ const BASE_RENTA = {
   liquidable: "base liquidable", imponible: "base imponible",
   imponible_menos_minimo: "base imponible menos el mínimo personal y familiar",
   imponible_menos_minimo_contribuyente_descendientes: "base imponible menos el mínimo del contribuyente y por descendientes",
+  imponible_menos_minimo_descendientes: "base imponible menos el mínimo por descendientes",
   general_menos_minimo: "base imponible general menos el mínimo personal y familiar"
 };
 // «te pasas por…», «entras, con … de margen» o «entras, pero el importe se reduce…»
