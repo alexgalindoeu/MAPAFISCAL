@@ -1671,7 +1671,7 @@
       "id": "adopcion_internacional",
       "norma": "Art. 110-4 DL 1/2005 Aragón",
       "estado": "provisional",
-      "fuente": "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026",
+      "fuente": "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026; AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por adopción internacional de niños» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/adopcion-internacional-ninos.html)",
       "tipo": "fija_por_hijo",
       "solo_hijos_con": "adopcion_internacional",
       "importe": 600,

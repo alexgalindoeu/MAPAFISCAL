@@ -429,7 +429,10 @@ territorios:
       estado: cargado
       fuente: "TR tributos cedidos de Aragón (DL 1/2005), art. 110 (arts. 110-2/3/4/5/14/17); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Aragón"
       lista:
-        # Cotejado (11-2026) con el Manual Práctico de Renta 2025 de la AEAT, parte 2, Aragón.
+        # Cotejado (11-2026 y de nuevo 12-2026) con el Manual Práctico de Renta 2025 de la AEAT,
+        # parte 2, Aragón. No se pasan a `confirmado`: el flag `zona_despoblada` del motor es el
+        # Rango X (residencia_municipios_despoblacion), y la fiscalidad diferenciada alcanza a los
+        # rangos VIII a X con ISDT < 100, así que no se puede modelar con él sin equivocarse.
         # Tercer hijo, dependientes y guardería siguen `provisional` SOLO porque tienen una
         # cuantía mayor en el régimen de fiscalidad diferenciada (asentamientos rurales de rangos
         # VIII a X con ISDT < 100; arts. 160-1 y 160-2), que el motor no modela: el régimen
@@ -542,7 +545,7 @@ territorios:
         - id: adopcion_internacional
           norma: "Art. 110-4 DL 1/2005 Aragón"
           estado: provisional   # fiscalidad diferenciada (+20 %: 720 €, arts. 160-1 y 160-2.3) no modelada
-          fuente: "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026"
+          fuente: "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026; AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por adopción internacional de niños» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/adopcion-internacional-ninos.html)"
           tipo: fija_por_hijo
           solo_hijos_con: adopcion_internacional
           importe: 600
