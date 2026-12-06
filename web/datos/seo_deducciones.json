@@ -491,6 +491,110 @@
     }
    ]
   },
+  "ES-AS": {
+   "territorio": "ES-AS",
+   "nombre": "Principado de Asturias",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/partos-multiples-dos-adopciones-constituidas-fecha.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 10 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "partos_multiples",
+       "norma": "Art. 10 DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importe": 1000,
+       "importe_multiple": 0,
+       "requiere_parto_multiple": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/cuidado-descendientes-adoptados-hasta-25-edad.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 duodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_descendientes_hasta_25",
+       "norma": "Art. 14 duodecies DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo",
+       "importe": 600,
+       "edad_hijo_max": 25,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/emancipacion-jovenes-hasta-35-anos-edad.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 terdecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "emancipacion_jovenes_35",
+       "norma": "Art. 14 terdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_emancipacion",
+       "porcentaje": 1,
+       "limite": 1000,
+       "edad_max": 36,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000
+      }
+     ]
+    },
+    {
+     "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/nacimiento-adopcion-segundo-sucesivos-hijos-demografica.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 quater DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_concejos_despoblamiento",
+       "norma": "Art. 14 quater DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 0,
+        "2": 300,
+        "3+": 300
+       },
+       "requiere_zona_despoblada": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
+       "prorratea_progenitores": true
+      }
+     ]
+    }
+   ]
+  },
   "ES-CN": {
    "territorio": "ES-CN",
    "nombre": "Canarias",

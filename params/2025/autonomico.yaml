@@ -585,94 +585,210 @@ territorios:
         - { hasta: 175000,   tipo: 0.25 }
         - { hasta: .inf,     tipo: 0.26 }
     deducciones_autonomicas:
-      # TR de tributos cedidos de Asturias (DL 2/2014), arts. 7-14 terdecies.
-      # Las variantes incrementadas para concejos en riesgo de despoblamiento
-      # NO se modelan (dependen del concejo de residencia).
+      # TR de tributos cedidos de Asturias (DL 2/2014), arts. 7-14 terdecies. Las variantes para
+      # concejos en riesgo de despoblamiento van con `requiere_zona_despoblada` (salvo la de
+      # gastos de 0 a 3 años).
       estado: cargado
-      fuente: "TR tributos cedidos de Asturias (DL 2/2014), arts. 7, 10, 11, 12, 14 bis, 14 duodecies y 14 terdecies; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Principado de Asturias"
+      fuente: "TR tributos cedidos de Asturias (DL 2/2014), arts. 3, 7, 9, 10, 11, 12, 13, 14 bis, 14 quater, 14 duodecies y 14 terdecies; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Principado de Asturias"
       lista:
+        # Cotejado (12-2026) con el BOE consolidado (DL 2/2014, BOE-A-2015-945, a 31-12-2025) y con el
+        # Manual Práctico de Renta 2025 de la AEAT, parte 2, Principado de Asturias. Los límites de
+        # renta de estas deducciones son sobre la base imponible: suma de las bases imponibles general
+        # y del ahorro (0435 + 0460), de ahí `suma_bases: imponibles`.
+        # Familias numerosas (art. 11): 1.000 € (general) o 2.000 € (especial: 1.000 + 1.000 de la
+        # segunda entrada); a partes iguales entre los contribuyentes con derecho que declaran por
+        # separado. Sin límite de renta, salvo la familia equiparada (abajo).
         - id: familia_numerosa_general
           norma: "Art. 11 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 11.1 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html)"
           tipo: fija
           importe: 1000
           requiere_familia_numerosa: true
+          grupo: familia_numerosa_as
         - id: familia_numerosa_especial
           norma: "Art. 11 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 11.1.b TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html)"
           tipo: fija
           importe: 1000        # 2.000 total en especial; 1.000 adicional
           requiere_familia_numerosa: especial
+        # Art. 11.1, párrafo 2.º: se equiparan a familia numerosa general las familias de uno o dos
+        # ascendientes con dos hijos, comunes o no, si la base imponible no supera 35.000 € (individual)
+        # o 45.000 € (conjunta). En el `grupo` de la general (un hogar con título y dos hijos no la
+        # cobra dos veces).
+        - id: familia_numerosa_equiparada
+          norma: "Art. 11.1 DL 2/2014 Asturias"
+          estado: provisional   # «hijos» de la Ley 40/2003 (menores de 21, de 25 si estudian, o con discapacidad) aproximados por los descendientes del hogar
+          fuente: "Art. 11.1, párrafo segundo, TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html)"
+          tipo: fija
+          importe: 1000
+          descendientes_min: 2
+          descendientes_max: 2
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: familia_numerosa_as
+        # Familias monoparentales (art. 12): 500 €; base imponible (más anualidades por alimentos
+        # exentas) <= 45.000 €. No aplica con custodia compartida.
         - id: familias_monoparentales
           norma: "Art. 12 DL 2/2014 Asturias"
-          estado: provisional   # no aplicable en custodia compartida (no modelado)
+          estado: provisional   # descendientes del art. 12.2 (menores, o mayores con discapacidad, con rentas <= 8.000 €) aproximados por los del hogar; custodia compartida no modelada
+          fuente: "Art. 12 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias monoparentales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-monoparentales.html)"
           tipo: fija
           importe: 500
           requiere_monoparental: true
           descendientes_min: 1
+          suma_bases: imponibles
           base_max_individual: 45000
           base_max_conjunta: 45000
+        # Partos múltiples o dos o más adopciones en la misma fecha (art. 10): 1.000 € por hijo; a
+        # partes iguales si los progenitores declaran por separado. Sin límite de renta.
         - id: partos_multiples
           norma: "Art. 10 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 10 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por partos múltiples o por dos o más adopciones constituidas en la misma fecha» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/partos-multiples-dos-adopciones-constituidas-fecha.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importe: 1000          # por cada hijo nacido/adoptado en el parto/adopción múltiple
           importe_multiple: 0
           requiere_parto_multiple: true
           prorratea_progenitores: true
+        # Gastos en centros de 0 a 3 años (art. 14 bis): 15 % con 500 € por descendiente; base
+        # imponible <= 26.000 / 37.000 €. Incompatible, por descendiente, con la del art. 14
+        # duodecies (600 € por descendiente, límite de 35.000 / 45.000 €): como esa siempre es
+        # mayor (600 > 500) y su límite de renta más alto, comparar los totales da el mismo
+        # resultado que elegir hijo a hijo.
         - id: gastos_descendientes_0_3
           norma: "Art. 14 bis DL 2/2014 Asturias"
-          estado: provisional   # la variante del 30 %/1.000 € (concejos en riesgo de despoblamiento) y la minoración por ayudas del Principado no se modelan
+          estado: provisional   # la variante del 30 %/1.000 € (concejos en riesgo de despoblamiento), la minoración por ayudas del Principado y el prorrateo por meses del año en que cumple 3 no se modelan
+          fuente: "Art. 14 bis TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos de descendientes en centros de cero a tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.15
           limite: 500
           edad_hijo_max: 2
+          suma_bases: imponibles
           base_max_individual: 26000
           base_max_conjunta: 37000
+          incompatible_con: [cuidado_descendientes_hasta_25]   # art. 14 duodecies.5
+        # Cuidado de descendientes de hasta 25 años (art. 14 duodecies): 600 € por descendiente que
+        # genera el mínimo por descendientes; base imponible <= 35.000 / 45.000 €; a partes iguales
+        # entre los contribuyentes con derecho. No se modela el prorrateo por meses del año en que
+        # el descendiente cumple 26.
         - id: cuidado_descendientes_hasta_25
           norma: "Art. 14 duodecies DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 14 duodecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por el cuidado de descendientes o adoptados de hasta 25 años de edad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/cuidado-descendientes-adoptados-hasta-25-edad.html)"
           tipo: fija_por_hijo
           importe: 600
           edad_hijo_max: 25
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
           prorratea_progenitores: true
+        # Emancipación de jóvenes de hasta 35 años (art. 14 terdecies): 100 % de los gastos
+        # vinculados a la primera emancipación (mobiliario, transporte, alquiler o compra de la
+        # vivienda), hasta 1.000 €; base imponible <= 35.000 / 45.000 €. El Manual la admite también
+        # el año en que se cumplen 36 si la emancipación y los gastos son anteriores (no modelado).
         - id: emancipacion_jovenes_35
           norma: "Art. 14 terdecies DL 2/2014 Asturias"
-          estado: provisional   # gastos vinculados a la emancipación (mobiliario, transporte, alquiler/compra); se toma el campo gastos_emancipacion
+          estado: confirmado
+          fuente: "Art. 14 terdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por emancipación de jóvenes de hasta 35 años de edad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/emancipacion-jovenes-hasta-35-anos-edad.html)"
           tipo: porcentaje_campo
           campo: gastos_emancipacion
           porcentaje: 1.00
           limite: 1000
           edad_max: 36
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+        # Arrendamiento de vivienda habitual (art. 7): 10 % con 500 €, o 30 % con 1.500 € para
+        # jóvenes de hasta 35 años (también el año en que se cumplen 36, según el Manual), familias
+        # numerosas, familias monoparentales, mujeres víctimas de violencia de género (no modelado:
+        # ver `pendientes`) y residentes en concejos en riesgo de despoblamiento; base imponible
+        # <= 35.000 / 45.000 € en todos los casos. Variantes del `grupo: arrendamiento_as` (la mayor).
         - id: arrendamiento_vivienda_habitual_joven
-          norma: "Art. 7 DL 2/2014 Asturias"
-          estado: provisional   # 30 %/1.500 € para < 36 años, familia numerosa, monoparental o víctima de violencia de género; aquí solo por edad
+          norma: "Art. 7.3 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.3 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.30
           limite: 1500
-          edad_max: 36
+          edad_max: 37          # hasta 35 años y el año en que se cumplen 36 (Manual)
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+          grupo: arrendamiento_as
+        - id: arrendamiento_vivienda_habitual_familia_numerosa
+          norma: "Art. 7.3 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.3 y 7.5 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.30
+          limite: 1500
+          requiere_familia_numerosa: true
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: arrendamiento_as
+        - id: arrendamiento_vivienda_habitual_monoparental
+          norma: "Art. 7.3 DL 2/2014 Asturias"
+          estado: provisional   # familia monoparental del art. 12 aproximada como en `familias_monoparentales`
+          fuente: "Art. 7.3 y 7.6 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.30
+          limite: 1500
+          requiere_monoparental: true
+          descendientes_min: 1
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: arrendamiento_as
         - id: arrendamiento_vivienda_habitual_general
-          norma: "Art. 7 DL 2/2014 Asturias"
+          norma: "Art. 7.1 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.1 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.10
           limite: 500
-          edad_min: 36
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+          grupo: arrendamiento_as
         # --- condicionadas al municipio de residencia ---
+        - id: arrendamiento_concejos_despoblamiento
+          norma: "Art. 7.2 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.2 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.30
+          limite: 1500
+          requiere_zona_despoblada: true   # concejos en riesgo de despoblamiento o crisis demográfica (Decreto 83/2025)
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: arrendamiento_as
+        # Nacimiento o adopción del segundo hijo y sucesivos en concejos en riesgo de despoblamiento
+        # (art. 14 quater): 300 € por hijo; base imponible <= 35.000 / 45.000 €; hijos comunes en
+        # individual, a partes iguales (aunque uno de los dos supere el límite de renta).
         - id: nacimiento_concejos_despoblamiento
           norma: "Art. 14 quater DL 2/2014 Asturias"
-          estado: provisional   # el Manual no detalla el reparto entre progenitores convivientes; se aplica el reparto general
+          estado: confirmado
+          fuente: "Art. 14 quater TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/nacimiento-adopcion-segundo-sucesivos-hijos-demografica.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importes_por_orden: { "1": 0, "2": 300, "3+": 300 }   # segundo hijo y sucesivos
           requiere_zona_despoblada: true   # concejos en riesgo de despoblamiento o crisis demográfica (Decreto 83/2025)
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          prorratea_progenitores: true
         # Adopción internacional (art. 9): 1.500 € por hijo adoptado en el periodo (el de la
         # inscripción en el Registro Civil) que convive con el declarante; a partes iguales entre
         # los contribuyentes con derecho que declaran por separado. Sin límite de renta.
@@ -716,6 +832,7 @@ territorios:
           base_max_conjunta: 37000
       pendientes:
         - libros_texto_material_escolar          # tabla de límites por tramo de base (no modelada)
+        - arrendamiento_vivienda_victimas_violencia_genero   # art. 7.3: 30 %/1.500 €; necesita el dato «víctima de violencia de género»
         - adquisicion_adecuacion_vivienda_discapacidad
         - inversion_vivienda_protegida
         - certificacion_forestal_sostenible

@@ -6793,7 +6793,67 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -8096,7 +8156,67 @@
      "mas_1000": {
       "irpf": 411.53,
       "neto": 16231.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -9399,7 +9519,67 @@
      "mas_1000": {
       "irpf": 1270.05,
       "neto": 16494.95
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -10702,7 +10882,67 @@
      "mas_1000": {
       "irpf": 2440.17,
       "neto": 17194.83
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -12005,7 +12245,67 @@
      "mas_1000": {
       "irpf": 2712.61,
       "neto": 17857.39
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -13308,7 +13608,67 @@
      "mas_1000": {
       "irpf": 2858.47,
       "neto": 18272.53
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -14611,7 +14971,67 @@
      "mas_1000": {
       "irpf": 2955.71,
       "neto": 18549.29
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -15914,7 +16334,67 @@
      "mas_1000": {
       "irpf": 3477.16,
       "neto": 19897.84
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -17217,7 +17697,67 @@
      "mas_1000": {
       "irpf": 3748.31,
       "neto": 20561.69
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -18520,7 +19060,67 @@
      "mas_1000": {
       "irpf": 3802.54,
       "neto": 20694.46
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -19823,7 +20423,67 @@
      "mas_1000": {
       "irpf": 4019.46,
       "neto": 21225.54
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -21126,7 +21786,67 @@
      "mas_1000": {
       "irpf": 4561.76,
       "neto": 22553.24
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -22422,14 +23142,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1657.51,
-      "neto": 26392.49,
+      "irpf": 1468.5,
+      "neto": 26581.5,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 5104.06,
       "neto": 23880.94
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -23715,8 +24495,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2062.31,
-      "neto": 27857.69,
+      "irpf": 1936.5,
+      "neto": 27983.5,
       "modo": "conjunta"
      },
      "pareja": {
@@ -23725,14 +24505,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 2199.81,
-      "neto": 27720.19,
+      "irpf": 1749,
+      "neto": 28171,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 5646.36,
       "neto": 25208.64
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -25018,8 +25858,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2875.76,
-      "neto": 29849.24,
+      "irpf": 2357.25,
+      "neto": 30367.75,
       "modo": "conjunta"
      },
      "pareja": {
@@ -25028,14 +25868,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 3013.26,
-      "neto": 29711.74,
+      "irpf": 2169.75,
+      "neto": 30555.25,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 6459.81,
       "neto": 27200.19
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -26321,8 +27221,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 3146.91,
-      "neto": 30513.09,
+      "irpf": 2497.5,
+      "neto": 31162.5,
       "modo": "conjunta"
      },
      "pareja": {
@@ -26331,14 +27231,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 3284.41,
-      "neto": 30375.59,
+      "irpf": 2310,
+      "neto": 31350,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 6730.96,
       "neto": 27864.04
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -27624,8 +28584,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 4244.13,
-      "neto": 33155.87,
+      "irpf": 3244.13,
+      "neto": 34155.87,
       "modo": "conjunta"
      },
      "pareja": {
@@ -27634,14 +28594,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 4369.01,
-      "neto": 33030.99,
+      "irpf": 3369.01,
+      "neto": 34030.99,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 8028.33,
       "neto": 30306.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -28927,8 +29947,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 4883.67,
-      "neto": 34386.33,
+      "irpf": 3883.67,
+      "neto": 35386.33,
       "modo": "conjunta"
      },
      "pareja": {
@@ -28937,14 +29957,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 4956.17,
-      "neto": 34313.83,
+      "irpf": 3956.17,
+      "neto": 35313.83,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 8733.32,
       "neto": 31471.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -30230,8 +31310,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 5938.36,
-      "neto": 36136.64,
+      "irpf": 4938.36,
+      "neto": 37136.64,
       "modo": "conjunta"
      },
      "pareja": {
@@ -30240,14 +31320,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 5967.11,
-      "neto": 36107.89,
+      "irpf": 4967.11,
+      "neto": 37107.89,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 9790.8,
       "neto": 33219.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -31533,8 +32673,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 7700.83,
-      "neto": 39049.17,
+      "irpf": 6700.83,
+      "neto": 40049.17,
       "modo": "conjunta"
      },
      "pareja": {
@@ -31543,14 +32683,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 7729.58,
-      "neto": 39020.42,
+      "irpf": 6729.58,
+      "neto": 40020.42,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 11553.28,
       "neto": 36131.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -32853,7 +34053,67 @@
      "mas_1000": {
       "irpf": 15115.67,
       "neto": 41919.33
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -34156,7 +35416,67 @@
      "mas_1000": {
       "irpf": 19302.43,
       "neto": 47699.31
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -35459,7 +36779,67 @@
      "mas_1000": {
       "irpf": 23743,
       "neto": 53237.74
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -36762,7 +38142,67 @@
      "mas_1000": {
       "irpf": 32846.26,
       "neto": 64089.73
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {

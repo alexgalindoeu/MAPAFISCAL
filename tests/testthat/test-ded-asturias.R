@@ -28,13 +28,38 @@ test_that("Asturias: partos múltiples 1.000 € por hijo, solo si parto múltip
   expect_null(liquidar(h2, modo="individual")$deducciones_autonomicas$detalle$partos_multiples)
 })
 
-test_that("Asturias: gastos de descendientes en centros de 0 a 3 años (15 %, límite 500 €)", {
+test_that("Asturias: 0 a 3 años (15 %, límite 500 €), incompatible con la de hasta 25 años (600 €)", {
   h1 <- persona("h1","descendiente",1); h1$gastos_guarderia <- 4000
   h <- nuevo_hogar("v","ES-AS", list(persona("d1","declarante",35,
     trabajo=list(dinerarias=22000, cotizaciones_ss=1397)), h1),
     tipo_unidad_familiar="monoparental")
-  # 15 % de 4.000 = 600 -> topado a 500
-  expect_equal(liquidar(h)$deducciones_autonomicas$detalle$gastos_descendientes_0_3, 500)
+  # 15 % de 4.000 = 600 -> topado a 500; pero el art. 14 duodecies da 600 por el mismo hijo y
+  # son incompatibles (art. 14 duodecies.5): se queda la de 600
+  det <- liquidar(h)$deducciones_autonomicas$detalle
+  expect_null(det$gastos_descendientes_0_3)
+  expect_equal(det$cuidado_descendientes_hasta_25, 600)
+})
+
+test_that("Asturias: familia equiparada a numerosa (uno o dos ascendientes con dos hijos, art. 11.1)", {
+  dos <- function(sueldo, fn = "no") nuevo_hogar("v","ES-AS", list(persona("d1","declarante",40,
+    trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635))),
+    persona("h1","descendiente",8), persona("h2","descendiente",12)),
+    tipo_unidad_familiar="monoparental", familia_numerosa=fn)
+  expect_equal(liquidar(dos(30000))$deducciones_autonomicas$detalle$familia_numerosa_equiparada, 1000)
+  expect_null(liquidar(dos(60000))$deducciones_autonomicas$detalle$familia_numerosa_equiparada)   # base > 35.000
+  # con título de familia numerosa general: 1.000 € una sola vez (mismo grupo)
+  d <- liquidar(dos(30000, "general"))$deducciones_autonomicas$detalle
+  expect_equal(d$familia_numerosa_general, 1000)
+  expect_null(d$familia_numerosa_equiparada)
+})
+
+test_that("Asturias: nacimiento del 2.º hijo en concejo en riesgo de despoblamiento, con límite de renta", {
+  h <- function(sueldo) nuevo_hogar("v","ES-AS", list(persona("d1","declarante",34,
+    trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635))),
+    persona("h1","descendiente",4), persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    tipo_unidad_familiar="monoparental", zona_despoblada=TRUE)
+  expect_equal(liquidar(h(30000))$deducciones_autonomicas$detalle$nacimiento_concejos_despoblamiento, 300)
+  expect_null(liquidar(h(55000))$deducciones_autonomicas$detalle$nacimiento_concejos_despoblamiento)   # base > 45.000 (conjunta) y > 35.000
 })
 
 test_that("Asturias: cuidado de descendientes de hasta 25 años (600 € por descendiente)", {
@@ -70,6 +95,16 @@ test_that("Asturias: arrendamiento — 30 %/1.500 hasta 35 años, 10 %/500 a par
   dm <- liquidar(mayor)$deducciones_autonomicas$detalle
   expect_equal(dm$arrendamiento_vivienda_habitual_general, 500)     # 10 % de 6.000 = 600 -> 500
   expect_null(dm$arrendamiento_vivienda_habitual_joven)
+  # 36 años: el año en que se cumplen 36 todavía va al 30 % (Manual); familia numerosa, al 30 %
+  d36 <- liquidar(nuevo_hogar("v","ES-AS", list(persona("d1","declarante",36,
+    trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=6000))))$deducciones_autonomicas$detalle
+  expect_equal(d36$arrendamiento_vivienda_habitual_joven, 1500)
+  fn <- liquidar(nuevo_hogar("v","ES-AS", list(persona("d1","declarante",45,
+    trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000),
+    persona("h1","descendiente",5), persona("h2","descendiente",7), persona("h3","descendiente",9)),
+    tipo_unidad_familiar="monoparental", familia_numerosa="general"))$deducciones_autonomicas$detalle
+  expect_equal(fn$arrendamiento_vivienda_habitual_familia_numerosa %||% fn$arrendamiento_vivienda_habitual_monoparental, 1200)  # 30 % de 4.000
+  expect_null(fn$arrendamiento_vivienda_habitual_general)
 })
 
 test_that("Asturias: adopción internacional 1.500 € y acogimiento de menores 500 € (arts. 9 y 13)", {

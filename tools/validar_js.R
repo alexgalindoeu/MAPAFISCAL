@@ -1418,6 +1418,18 @@ add("fam_ri_acogimiento_celiaca", "ES-RI", "biparental", "no",
     fam_r(list(enfermedad_celiaca=TRUE), c(acog_r, list(persona("h3","descendiente",9, enfermedad_celiaca=TRUE)))),
     fam_js(list(enfermedadCeliaca=TRUE), c(acog_js, list(list(id="h3",rol="descendiente",edad=9, enfermedadCeliaca=TRUE)))))
 
+# Cotejo con el BOE y el Manual 2025 (AS, CB, RI, IB, AR; docs/03, «Cotejo de deducciones de
+# Asturias, Cantabria, La Rioja, Illes Balears y Aragón»)
+# Asturias: familia equiparada a numerosa + alquiler al 30 % (monoparental) + 2.º hijo en concejo
+# en riesgo de despoblamiento; la de 0-3 años cede ante la de hasta 25 (incompatibles)
+add("as_equiparada_alquiler_concejo", "ES-AS", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=28000, cotizaciones_ss=1778), alquiler_vivienda_pagos=4800),
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$gastos_guarderia <- 2000; h},
+         persona("h2","descendiente",6)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=28000,cotizacionesSs=1778), alquilerViviendaPagos=4800),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=2000),
+         list(id="h2",rol="descendiente",edad=6)), despoblada = TRUE)
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
