@@ -133,6 +133,11 @@ comun:
 overrides:
   ES-PV-BI:
     fuente: "NF 7/2025, de Presupuestos de Bizkaia para 2026 (BOB 30-12-2025), arts. 48 a 54"
+    # La NF 7/2025 confirma en Bizkaia la conjunta (art. 48), los ascendientes (art. 52) y la edad
+    # (art. 54) de 2026, que en 2025 quedan provisionales (ver params/2025).
+    reduccion_tributacion_conjunta: { estado: confirmado }
+    deduccion_ascendientes: { estado: confirmado }
+    deduccion_edad: { estado: confirmado }
     deduccion_discapacidad:
       norma: "Art. 82.1 NF 13/2013 Bizkaia (redacción del art. 53 de la NF 7/2025)"
       grado_75_40_puntos_o_gran_dependencia: 1935   # Gipuzkoa: 2.040
