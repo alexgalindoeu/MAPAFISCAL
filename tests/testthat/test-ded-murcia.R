@@ -108,3 +108,21 @@ test_that("Murcia: material escolar, límite de 33.000 € para familias numeros
   d0 <- liquidar(mk("no"), modo="individual")$deducciones_autonomicas$detalle
   expect_null(d0[["material_escolar_libros"]])
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("Murcia: vivienda nueva de menores de 41 (1.Uno) y de familias numerosas (1.Quince)", {
+  h <- nuevo_hogar("v", "ES-MC", list(pv("d1", "declarante", 38, 30000, 1905, pagos_adquisicion_vivienda_habitual = 8000,
+                                         vivienda_nueva_construccion = TRUE)))
+  expect_equal(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_habitual_jovenes, 300)
+  h$miembros[[1]]$edad <- 41
+  expect_null(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_habitual_jovenes)
+  h <- nuevo_hogar("v", "ES-MC", list(pv("d1", "declarante", 45, 40000, 2540, pagos_nueva_vivienda_familia_numerosa = 7000),
+                                      persona("h1", "descendiente", 8), persona("h2", "descendiente", 5)),
+                   tipo_unidad_familiar = "monoparental", familia_numerosa = "especial")
+  d <- liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$adquisicion_vivienda_familias_numerosas_especial, 750)   # 15 % de 5.000
+  expect_null(d[["adquisicion_vivienda_familias_numerosas"]])
+})

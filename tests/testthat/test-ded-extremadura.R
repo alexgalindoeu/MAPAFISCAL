@@ -67,3 +67,31 @@ test_that("Extremadura: arrendamiento de vivienda habitual (30 %, límite 1.000 
   # 30 % de 6.000 = 1.800 -> 1.000
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 1000)
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("Extremadura: primera vivienda de jóvenes y víctimas del terrorismo (art. 8) e intereses (art. 11 quater)", {
+  h <- nuevo_hogar("v", "ES-EX", list(pv("d1", "declarante", 30, 24000, 1524, pagos_adquisicion_vivienda_sin_intereses = 6000,
+                                         intereses_hipoteca_vivienda_habitual = 1200, primera_vivienda = TRUE)),
+                   municipio_habitantes = 1500)
+  d <- liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$vivienda_habitual_jovenes_municipio_pequeno, 300)   # 5 % de 6.000
+  expect_equal(d$intereses_financiacion_vivienda_jovenes, 250)       # 25 % de 1.000
+  h <- nuevo_hogar("v", "ES-EX", list(pv("d1", "declarante", 50, 15000, 953, pagos_adquisicion_vivienda_sin_intereses = 12000,
+                                         primera_vivienda = TRUE, vivienda_protegida = TRUE, victima_terrorismo = TRUE)))
+  expect_equal(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$vivienda_habitual_victimas_terrorismo, 271.2)
+  h$miembros[[1]]$victima_terrorismo <- FALSE      # con 50 años y sin ser víctima, no
+  expect_length(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle, 0)
+})
+
+test_that("Extremadura 2026 (Ley 2/2026): art. 8 al 10 % en municipios pequeños e intereses sin límite para la familia numerosa", {
+  h <- nuevo_hogar("v", "ES-EX", list(pv("d1", "declarante", 30, 60000, 3810, pagos_adquisicion_vivienda_sin_intereses = 6000,
+                                         intereses_hipoteca_vivienda_habitual = 1200, primera_vivienda = TRUE),
+                                      persona("h1", "descendiente", 8), persona("h2", "descendiente", 5), persona("h3", "descendiente", 3)),
+                   ejercicio = 2026, municipio_habitantes = 1500, familia_numerosa = "general", tipo_unidad_familiar = "monoparental")
+  d <- liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$vivienda_habitual_jovenes_municipio_pequeno_familia_numerosa, 600)   # 10 % de 6.000
+  expect_equal(d$intereses_financiacion_vivienda_jovenes_familia_numerosa, 250)
+})

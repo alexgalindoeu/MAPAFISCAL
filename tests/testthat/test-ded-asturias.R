@@ -71,3 +71,16 @@ test_that("Asturias: arrendamiento — 30 %/1.500 hasta 35 años, 10 %/500 a par
   expect_equal(dm$arrendamiento_vivienda_habitual_general, 500)     # 10 % de 6.000 = 600 -> 500
   expect_null(dm$arrendamiento_vivienda_habitual_joven)
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("Asturias: vivienda habitual protegida (art. 6): 5.000 € el año de la compra, 1.000 € después", {
+  mk <- function(compra) nuevo_hogar("v", "ES-AS", list(pv("d1", "declarante", 40, 30000, 1905,
+    pagos_adquisicion_vivienda_habitual = 7000, vivienda_protegida = TRUE, compra_vivienda_en_ejercicio = compra)))
+  d <- liquidar(mk(TRUE), modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$inversion_vivienda_protegida, 5000)
+  expect_null(d$inversion_vivienda_protegida_ejercicios_siguientes)
+  expect_equal(liquidar(mk(FALSE), modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_protegida_ejercicios_siguientes, 1000)
+})

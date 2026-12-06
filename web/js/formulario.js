@@ -410,7 +410,12 @@
     gastos_defensa_juridica_laboral: "Abogado en un juicio laboral (despido, fin de contrato o reclamación de cantidades)",
     donativos_ecologicos_an: "Donativos a entidades de defensa del medio ambiente inscritas en Andalucía",
     inversion_nueva_creacion_an: "Inversión en acciones de empresas andaluzas nuevas o que amplían capital",
-    inversion_universidades_an: "Inversión en empresas creadas o participadas por universidades o centros de investigación"
+    inversion_universidades_an: "Inversión en empresas creadas o participadas por universidades o centros de investigación",
+    pagos_adquisicion_vivienda_habitual: "Compra o rehabilitación de tu vivienda habitual: lo pagado este año (entrada, cuotas de la hipoteca con sus intereses y gastos)",
+    pagos_adquisicion_vivienda_sin_intereses: "Compra de tu vivienda habitual: lo pagado este año sin contar los intereses (entrada, capital de la hipoteca y gastos)",
+    pagos_nueva_vivienda_familia_numerosa: "Familia numerosa: compra de una vivienda habitual más grande (10 % más de superficie) o ampliación, en los 5 años siguientes a serlo o a nacer o adoptar un hijo: lo pagado este año",
+    alquiler_traslado_actividad_vc: "Alquiler de una vivienda por trabajar en otro municipio, a más de 50 km de donde vivías (si no lo paga la empresa)",
+    alquiler_traslado_isla_ib: "Alquiler de una vivienda por traslado temporal de tu empresa a otra isla (hasta 3 años)"
   };
   // campos que se cuentan por unidades, no en euros
   const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores"]);
@@ -419,7 +424,8 @@
     "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
     "precio_adquisicion_vivienda_despoblacion", "inversion_nueva_creacion_md", "inversion_laborales_cooperativas_md",
     "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",
-    "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an"]);
+    "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an",
+    "pagos_nueva_vivienda_familia_numerosa", "alquiler_traslado_actividad_vc", "alquiler_traslado_isla_ib"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
   // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
   // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios
@@ -432,11 +438,17 @@
     cambio_residencia_despoblacion: "Traslado, este año o el anterior y con menos de 35 años, a un municipio de menos de 2.500 habitantes",
     convive_hermano_dependiente: "Convive con un hermano con discapacidad, o mayor de 65 años y dependiente, con rentas de hasta 8.000 €",
     victima_violencia_terrorismo: "Víctima de violencia doméstica o de terrorismo (con reconocimiento oficial)",
-    vivienda_protegida: "La vivienda habitual que compras o rehabilitas tiene la calificación de protegida"
+    vivienda_protegida: "La vivienda habitual que compras o rehabilitas tiene la calificación de protegida",
+    primera_vivienda: "La vivienda habitual que compras es tu primera vivienda (no has tenido antes la mitad o más de otra)",
+    vivienda_nueva_construccion: "Compras una vivienda nueva (primera venta en los 3 años siguientes a la obra nueva) o rehabilitas la tuya",
+    compra_vivienda_en_ejercicio: "Has comprado o rehabilitado la vivienda habitual este año",
+    hipoteca_interes_variable: "La hipoteca de tu vivienda habitual es a tipo variable",
+    victima_terrorismo: "Víctima del terrorismo, o cónyuge o hijo que convivía con ella (con reconocimiento oficial)"
   };
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
   const FLAG_DE = { acogimiento_familiar: "h", adopcion_internacional: "h", alta_censo_primera_vez: "d",
-    cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d", victima_violencia_terrorismo: "d", vivienda_protegida: "d" };
+    cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d", victima_violencia_terrorismo: "d", vivienda_protegida: "d",
+    primera_vivienda: "d", vivienda_nueva_construccion: "d", compra_vivienda_en_ejercicio: "d", hipoteca_interes_variable: "d", victima_terrorismo: "d" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 

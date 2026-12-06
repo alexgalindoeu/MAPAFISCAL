@@ -57,3 +57,12 @@ test_that("Balears: arrendamiento de vivienda habitual 15 %, límite 530 € (< 
   # 15 % de 5000 = 750 -> topado a 530
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 530)
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("Illes Balears: alquiler por traslado laboral a otra isla (art. 4 quinquies)", {
+  h <- nuevo_hogar("v", "ES-IB", list(pv("d1", "declarante", 35, 30000, 1905, alquiler_traslado_isla_ib = 4000)))
+  expect_equal(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$arrendamiento_traslado_laboral, 440)
+})

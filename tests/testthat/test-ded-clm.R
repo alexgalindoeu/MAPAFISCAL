@@ -47,3 +47,34 @@ test_that("CLM: contribuyente > 75 (150 €) y cuidado de ascendiente > 75 (150 
     trabajo=list(dinerarias=18000, cotizaciones_ss=0))))
   expect_null(liquidar(h2)$deducciones_autonomicas$detalle$contribuyente_mayor_75)
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("CLM: alquiler por colectivos (arts. 9 a 9 quinquies) e intereses de la primera vivienda (art. 12)", {
+  # monoparental: 15 % de 5.000 = 750 -> 500; gana a la de familia monoparental (200 €, art. 13.3.b)
+  h <- nuevo_hogar("v", "ES-CM", list(pv("d1", "declarante", 40, 18000, 1143, alquiler_vivienda_pagos = 5000),
+                                      persona("h1", "descendiente", 8)), tipo_unidad_familiar = "monoparental")
+  d <- liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$arrendamiento_familias_monoparentales, 500)
+  expect_null(d$familia_monoparental)
+  # joven en municipio de 2.000 habitantes: 20 % de 4.000 = 800 -> 612 (la de 500 € queda fuera por el grupo)
+  h <- nuevo_hogar("v", "ES-CM", list(pv("d1", "declarante", 30, 14000, 889, alquiler_vivienda_pagos = 4000)),
+                   municipio_habitantes = 2000)
+  d <- liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$arrendamiento_vivienda_habitual_joven_municipio_pequeno, 612)
+  expect_null(d[["arrendamiento_vivienda_habitual_joven"]])
+  # base imponible − mínimo por descendientes > 12.500 -> sin deducción por alquiler
+  h <- nuevo_hogar("v", "ES-CM", list(pv("d1", "declarante", 30, 30000, 1905, alquiler_vivienda_pagos = 4000)))
+  expect_null(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual_joven)
+  # intereses (hipoteca variable, primera vivienda): base 26.095 -> límite de 100 €
+  h <- nuevo_hogar("v", "ES-CM", list(pv("d1", "declarante", 35, 30000, 1905, intereses_hipoteca_vivienda_habitual = 800,
+                                         primera_vivienda = TRUE, hipoteca_interes_variable = TRUE)))
+  d <- liquidar(h, modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$intereses_primera_vivienda_40_renta_media, 100)
+  expect_null(d[["intereses_primera_vivienda_40"]])
+  # sin hipoteca variable: no aplica (las dos circunstancias a la vez)
+  h$miembros[[1]]$hipoteca_interes_variable <- FALSE
+  expect_null(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$intereses_primera_vivienda_40_renta_media)
+})

@@ -215,3 +215,18 @@ test_that("C. Valenciana ad): deporte y actividades saludables (30/50/100 %, 150
   expect_equal(ded(40, 63000, 400), 75.01)             # base 56.999,50: 150 · (1 − 2.999,50/6.000)
   expect_equal(ded(40, 70000, 400), 0)                 # base 63.555 > 60.000
 })
+
+# --- Deducciones de vivienda compartidas (2026-12-06), ver docs/03_casos_validacion.md ---
+pv <- function(id, rol, edad, b, cot, ...) { p <- persona(id, rol, edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  x <- list(...); for (k in names(x)) p[[k]] <- x[[k]]; p }
+
+test_that("C. Valenciana: primera vivienda de menores de 36 (k) y alquiler por trabajo en otro municipio (ñ)", {
+  mk <- function(b, cot) nuevo_hogar("v", "ES-VC", list(pv("d1", "declarante", 30, b, cot,
+    pagos_adquisicion_vivienda_sin_intereses = 10000, primera_vivienda = TRUE, alquiler_traslado_actividad_vc = 3000)))
+  d <- liquidar(mk(28000, 1779), modo = "individual")$deducciones_autonomicas$detalle
+  expect_equal(d$primera_adquisicion_vivienda_35, 500)
+  expect_equal(d$arrendamiento_actividad_distinto_municipio, 224)
+  d <- liquidar(mk(32000, 2033), modo = "individual")$deducciones_autonomicas$detalle   # base 27.967: reducción lineal
+  expect_equal(d$primera_adquisicion_vivienda_35, 338.83)
+  expect_equal(d$arrendamiento_actividad_distinto_municipio, 151.80)
+})

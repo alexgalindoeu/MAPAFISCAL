@@ -1334,6 +1334,44 @@ for (ej in c(2025, 2026)) for (t in c("ES-MD", "ES-PV-SS", "ES-NC")) {
       ejercicio = ej)
 }
 
+# 22. Deducciones de vivienda compartidas (2026-12-06): CLM, Murcia, La Rioja, Extremadura, C. Valenciana,
+#     Illes Balears y Asturias (base_gate menos_minimo_descendientes y varias circunstancias a la vez)
+add("viv_cm_alquiler_mono", "ES-CM", "monoparental", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=18000, cotizaciones_ss=1143)); d$alquiler_vivienda_pagos <- 5000; d}, persona("h1","descendiente",8)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=18000,cotizacionesSs=1143), alquilerViviendaPagos=5000), list(id="h1",rol="descendiente",edad=8)))
+add("viv_cm_alquiler_joven_municipio", "ES-CM", "ninguna", "no",
+    list({d <- persona("d1","declarante",30, trabajo=list(dinerarias=14000, cotizaciones_ss=889)); d$alquiler_vivienda_pagos <- 4000; d}),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=14000,cotizacionesSs=889), alquilerViviendaPagos=4000)), municipio = 2000)
+add("viv_cm_intereses", "ES-CM", "ninguna", "no",
+    list({d <- persona("d1","declarante",35, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d$intereses_hipoteca_vivienda_habitual <- 800; d$primera_vivienda <- TRUE; d$hipoteca_interes_variable <- TRUE; d}),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=30000,cotizacionesSs=1905), interesesHipotecaViviendaHabitual=800, primeraVivienda=TRUE, hipotecaInteresVariable=TRUE)))
+add("viv_mc_joven", "ES-MC", "ninguna", "no",
+    list({d <- persona("d1","declarante",38, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d$pagos_adquisicion_vivienda_habitual <- 8000; d$vivienda_nueva_construccion <- TRUE; d}),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=30000,cotizacionesSs=1905), pagosAdquisicionViviendaHabitual=8000, viviendaNuevaConstruccion=TRUE)))
+add("viv_ri_joven", "ES-RI", "ninguna", "no",
+    list({d <- persona("d1","declarante",30, trabajo=list(dinerarias=20000, cotizaciones_ss=1271)); d$pagos_adquisicion_vivienda_habitual <- 10000; d}),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=20000,cotizacionesSs=1271), pagosAdquisicionViviendaHabitual=10000)))
+add("viv_ex_municipio", "ES-EX", "ninguna", "no",
+    list({d <- persona("d1","declarante",30, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)); d$pagos_adquisicion_vivienda_sin_intereses <- 6000; d$intereses_hipoteca_vivienda_habitual <- 1200; d$primera_vivienda <- TRUE; d}),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=24000,cotizacionesSs=1524), pagosAdquisicionViviendaSinIntereses=6000, interesesHipotecaViviendaHabitual=1200, primeraVivienda=TRUE)), municipio = 1500)
+add("viv_ex_victima", "ES-EX", "ninguna", "no",
+    list({d <- persona("d1","declarante",50, trabajo=list(dinerarias=15000, cotizaciones_ss=953)); d$pagos_adquisicion_vivienda_sin_intereses <- 12000; d$primera_vivienda <- TRUE; d$vivienda_protegida <- TRUE; d$victima_terrorismo <- TRUE; d}),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=15000,cotizacionesSs=953), pagosAdquisicionViviendaSinIntereses=12000, primeraVivienda=TRUE, viviendaProtegida=TRUE, victimaTerrorismo=TRUE)))
+add("viv_vc_taper", "ES-VC", "ninguna", "no",
+    list({d <- persona("d1","declarante",30, trabajo=list(dinerarias=32000, cotizaciones_ss=2033)); d$pagos_adquisicion_vivienda_sin_intereses <- 10000; d$primera_vivienda <- TRUE; d$alquiler_traslado_actividad_vc <- 3000; d}),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=32000,cotizacionesSs=2033), pagosAdquisicionViviendaSinIntereses=10000, primeraVivienda=TRUE, alquilerTrasladoActividadVc=3000)))
+add("viv_ib_traslado", "ES-IB", "ninguna", "no",
+    list({d <- persona("d1","declarante",35, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d$alquiler_traslado_isla_ib <- 4000; d}),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerTrasladoIslaIb=4000)))
+add("viv_as_protegida", "ES-AS", "ninguna", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d$pagos_adquisicion_vivienda_habitual <- 7000; d$vivienda_protegida <- TRUE; d$compra_vivienda_en_ejercicio <- TRUE; d}),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), pagosAdquisicionViviendaHabitual=7000, viviendaProtegida=TRUE, compraViviendaEnEjercicio=TRUE)))
+add("viv_mc_fn_especial", "ES-MC", "monoparental", "especial",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)); d$pagos_nueva_vivienda_familia_numerosa <- 7000; d},
+         persona("h1","descendiente",8), persona("h2","descendiente",5)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=2540), pagosNuevaViviendaFamiliaNumerosa=7000),
+         list(id="h1",rol="descendiente",edad=8), list(id="h2",rol="descendiente",edad=5)))
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
