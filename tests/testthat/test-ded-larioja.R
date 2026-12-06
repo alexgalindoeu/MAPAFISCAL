@@ -53,3 +53,16 @@ test_that("La Rioja: fomento del ejercicio físico (30 %, límite 300 €)", {
   h <- nuevo_hogar("v","ES-RI", list(d1))
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$fomentar_ejercicio_fisico, 300)
 })
+
+test_that("La Rioja: acogimiento familiar 300 € y enfermedad celíaca 250 € por persona (art. 32.4 y 32.20)", {
+  h <- nuevo_hogar("v","ES-RI", list(
+    persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), enfermedad_celiaca=TRUE),
+    persona("d2","conyuge",39, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
+    persona("h1","descendiente",6, enfermedad_celiaca=TRUE), persona("h2","descendiente",10, acogimiento_familiar=TRUE)),
+    tipo_unidad_familiar="biparental")
+  d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  expect_equal(d$acogimiento_familiar_menor, 150)        # 300 / 2
+  expect_equal(d$enfermedad_celiaca, 250)                # 2 personas x 250 / 2
+  d2 <- liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle
+  expect_equal(d2$acogimiento_familiar_menor, 300); expect_equal(d2$enfermedad_celiaca, 500)
+})

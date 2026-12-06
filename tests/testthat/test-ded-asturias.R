@@ -71,3 +71,27 @@ test_that("Asturias: arrendamiento — 30 %/1.500 hasta 35 años, 10 %/500 a par
   expect_equal(dm$arrendamiento_vivienda_habitual_general, 500)     # 10 % de 6.000 = 600 -> 500
   expect_null(dm$arrendamiento_vivienda_habitual_joven)
 })
+
+test_that("Asturias: adopción internacional 1.500 € y acogimiento de menores 500 € (arts. 9 y 13)", {
+  h <- nuevo_hogar("v","ES-AS", list(
+    persona("d1","declarante",41, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)),
+    persona("d2","conyuge",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("h1","descendiente",3, adopcion_internacional=TRUE, nacido_en_ejercicio=TRUE),
+    persona("h2","descendiente",9, acogimiento_familiar=TRUE)), tipo_unidad_familiar="biparental")
+  d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  expect_equal(d$adopcion_internacional, 750)          # 1.500 / 2
+  expect_equal(d$acogimiento_familiar_menores, 250)    # 500 / 2
+  d2 <- liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle
+  expect_equal(d2$adopcion_internacional, 1500); expect_equal(d2$acogimiento_familiar_menores, 500)
+})
+
+test_that("Asturias: acogimiento no remunerado de mayores de 65 años, 500 € con límite de base (art. 3)", {
+  h <- function(s) nuevo_hogar("v","ES-AS", list(persona("d1","declarante",55,
+    trabajo=list(dinerarias=s, cotizaciones_ss=round(s * 0.0635)), personas_acogidas_mayores_65 = 1)))
+  expect_equal(liquidar(h(25000))$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores_65, 500)
+  expect_null(liquidar(h(32000))$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores_65)   # base > 26.000
+  # el campo de Madrid, CLM y Murcia (mayores o con discapacidad) no cuenta en Asturias
+  h2 <- nuevo_hogar("v","ES-AS", list(persona("d1","declarante",55,
+    trabajo=list(dinerarias=25000, cotizaciones_ss=1588), personas_acogidas_mayores = 1)))
+  expect_null(liquidar(h2)$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores_65)
+})

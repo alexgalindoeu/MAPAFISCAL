@@ -2389,3 +2389,37 @@ Cónyuge a cargo: mínima 15.786,40 > 14.490 → 0.
 complemento: 15.400 − 9.931,60 = **5.468,40**; con 10.000 € de intereses: 19.931,60 + 5.468,40 −
 21.619,59 = 3.780,41 de exceso → **1.687,99**. En 2025 el A.1 no tiene límite: **5.215** con los
 mismos intereses.
+
+## Deducciones de familia compartidas (2026-12-06)
+
+Acogimiento de menores, acogimiento de mayores, adopción internacional y enfermedad celíaca en
+varias comunidades, con las piezas que ya usaban Madrid y Andalucía (`fija_por_hijo` con
+`solo_hijos_con`, `fija_por_unidad`, `fija_por_persona_flag`). Texto consolidado del BOE, vigente
+en 2025 y sin cambios en 2026. En individual con dos progenitores, a partes iguales.
+Tests: `tests/testthat/test-ded-<comunidad>.R`; casos R ↔ JS: `fam_*` en `tools/validar_js.R`.
+
+- **Acogimiento de menores.** Importe por cada menor con `acogimiento_familiar`:
+  Asturias 500 € (art. 13), Canarias 330 € (art. 11 bis; `provisional`, sin el prorrateo por días),
+  Extremadura 250 € (art. 4), Galicia 300 € (art. 5.Cuatro) y La Rioja 300 € (art. 32.4). Pareja
+  con dos menores acogidos en Canarias: en individual 2 × 330 / 2 = **330 €** cada uno; en
+  conjunta **660 €**. Extremadura con uno: **125 €** / **250 €**.
+- **Cantabria (art. 2.5).** 240 € por menor con un máximo de 1.200 €: dos menores, **480 €**;
+  seis, 6 × 240 = 1.440 → **1.200 €**.
+- **Castilla-La Mancha (arts. 7 y 8).** Menores: 500 € el primero y 600 € los siguientes; mayores
+  de 65 o con discapacidad acogidos: 600 € por persona. Bases imponibles ≤ 12.500 / 25.000 €.
+  Madre sola con dos menores acogidos y una persona mayor acogida, sueldo de 15.000 €, en
+  individual: 500 + 600 = **1.100 €** y **600 €**. Con 20.000 € la base imponible es 15.570,05 €
+  > 12.500 €: **0**.
+- **Acogimiento de mayores.** Murcia (art. 1.Doce) 600 € por persona mayor de 65 o con
+  discapacidad (`personas_acogidas_mayores`): pareja, en individual **300 €** cada uno; en
+  conjunta **600 €**. Asturias (art. 3) 500 € solo por mayores de 65 sin parentesco hasta el
+  tercer grado (campo propio `personas_acogidas_mayores_65`), bases imponibles ≤ 26.000 /
+  37.000 €: sueldo de 25.000 € → **500 €**; 32.000 € → **0**.
+- **Adopción internacional.** Aragón 600 € (art. 110-4; `provisional` por la fiscalidad
+  diferenciada) y Asturias 1.500 € (art. 9), compatibles con la de nacimiento. Pareja asturiana
+  con un hijo adoptado en el extranjero y un menor acogido: en individual **750 €** + **250 €**;
+  en conjunta **1.500 €** + **500 €**.
+- **Enfermedad celíaca en La Rioja (art. 32.20, desde el 1-1-2025).** 250 € por persona de la
+  unidad familiar (el contribuyente, su cónyuge y quienes dan el mínimo por descendientes o
+  ascendientes). Declarante y un hijo celíacos: en individual 2 × 250 / 2 = **250 €** cada uno;
+  en conjunta **500 €**.

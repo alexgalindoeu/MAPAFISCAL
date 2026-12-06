@@ -58,3 +58,12 @@ test_that("Cantabria: arrendamiento de vivienda habitual (10 %, límite 300 €,
     trabajo=list(dinerarias=25000, cotizaciones_ss=1587), alquiler_vivienda_pagos=5000)))
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 300)
 })
+
+test_that("Cantabria: acogimiento familiar 240 € por menor con tope de 1.200 € (art. 2.5)", {
+  h <- function(n) nuevo_hogar("v","ES-CB", c(list(persona("d1","declarante",45,
+    trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
+    lapply(seq_len(n), function(i) persona(paste0("h", i), "descendiente", 5 + i, acogimiento_familiar = TRUE))),
+    tipo_unidad_familiar="monoparental")
+  expect_equal(liquidar(h(2))$deducciones_autonomicas$detalle$acogimiento_familiar_menores, 480)
+  expect_equal(liquidar(h(6))$deducciones_autonomicas$detalle$acogimiento_familiar_menores, 1200)   # 6 x 240 = 1.440 -> 1.200
+})

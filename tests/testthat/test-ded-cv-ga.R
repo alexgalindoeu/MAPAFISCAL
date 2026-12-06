@@ -181,3 +181,10 @@ test_that("Galicia: nacimiento duplicado con hijo con discapacidad >= 33 % (5.Do
     tipo_unidad_familiar="monoparental")
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion_renta_baja, 720)
 })
+
+test_that("Galicia: acogimiento de menores 300 € por menor (art. 5.Cuatro)", {
+  h <- nuevo_hogar("v","ES-GA", list(persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("h1","descendiente",8, acogimiento_familiar=TRUE), persona("h2","descendiente",15, acogimiento_familiar=TRUE)),
+    tipo_unidad_familiar="monoparental")
+  expect_equal(liquidar(h)$deducciones_autonomicas$detalle$acogimiento_menores, 600)
+})

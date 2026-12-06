@@ -399,6 +399,7 @@
     gastos_arrendador_vivienda: "Si alquilas una vivienda: reparaciones, contrato, seguros y certificado energético",
     viviendas_vacias_arrendadas: "Viviendas que llevaban un año vacías y alquilaste este año (si tienes una parte, pon la parte: 0,5)",
     personas_acogidas_mayores: "Personas mayores de 65 años o con discapacidad que acoges sin cobrar (no familiares si son mayores)",
+    personas_acogidas_mayores_65: "Personas mayores de 65 años que acoges sin cobrar ni ayudas (sin parentesco hasta el tercer grado)",
     precio_adquisicion_vivienda_nacimiento: "Precio de la vivienda comprada desde 2023 en los tres años siguientes a nacer o adoptar un hijo (con gastos e impuestos)",
     precio_adquisicion_vivienda_despoblacion: "Precio de la vivienda comprada desde 2024, con menos de 35 años, en un municipio de menos de 2.500 habitantes",
     inversion_nueva_creacion_md: "Inversión en acciones de empresas nuevas o recientes de Madrid",
@@ -413,9 +414,9 @@
     inversion_universidades_an: "Inversión en empresas creadas o participadas por universidades o centros de investigación"
   };
   // campos que se cuentan por unidades, no en euros
-  const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores"]);
+  const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
   // campos poco frecuentes: se agrupan en un desplegable para no alargar el paso de gastos
-  const POCO_FRECUENTES = new Set(["exceso_intereses_hipoteca_euribor", "viviendas_vacias_arrendadas", "personas_acogidas_mayores",
+  const POCO_FRECUENTES = new Set(["exceso_intereses_hipoteca_euribor", "viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65",
     "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
     "precio_adquisicion_vivienda_despoblacion", "inversion_nueva_creacion_md", "inversion_laborales_cooperativas_md",
     "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",

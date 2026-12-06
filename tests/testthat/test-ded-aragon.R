@@ -116,3 +116,14 @@ test_that("Aragón: residencia en asentamientos de Rango X, no con base del ahor
   expect_equal(liquidar(mk(1000))$deducciones_autonomicas$detalle$residencia_municipios_despoblacion, 600)
   expect_null(liquidar(mk(5000))$deducciones_autonomicas$detalle$residencia_municipios_despoblacion)
 })
+
+test_that("Aragón: adopción internacional 600 € por hijo, a partes iguales y compatible con la de nacimiento (art. 110-4)", {
+  hijo <- persona("h1","descendiente",2, adopcion_internacional = TRUE, nacido_en_ejercicio = TRUE)
+  h <- nuevo_hogar("v","ES-AR", list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)), hijo),
+    tipo_unidad_familiar="monoparental")
+  expect_equal(liquidar(h)$deducciones_autonomicas$detalle$adopcion_internacional, 600)
+  h2 <- nuevo_hogar("v","ES-AR", list(persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)),
+    persona("d2","conyuge",39, trabajo=list(dinerarias=25000, cotizaciones_ss=1588)), hijo), tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(h2, modo="individual")$deducciones_autonomicas$detalle$adopcion_internacional, 300)
+  expect_equal(liquidar(h2, modo="conjunta")$deducciones_autonomicas$detalle$adopcion_internacional, 600)
+})

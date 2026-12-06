@@ -1391,6 +1391,33 @@ for (ej in c(2025, 2026)) for (t in c("ES-MD", "ES-PV-SS", "ES-NC")) {
       ejercicio = ej)
 }
 
+# 22. Deducciones de familia compartidas (2026-12-06): acogimiento de menores y de mayores,
+#     adopción internacional y enfermedad celíaca (docs/03, «Deducciones de familia compartidas»)
+fam_r <- function(extra_d1 = list(), hijos) c(list(
+  do.call(persona, c(list("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)), extra_d1)),
+  persona("d2","conyuge",44, trabajo=list(dinerarias=14000, cotizaciones_ss=889))), hijos)
+fam_js <- function(extra_d1 = list(), hijos) c(list(
+  c(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905)), extra_d1),
+  list(id="d2",rol="conyuge",edad=44, trabajo=list(dinerarias=14000,cotizacionesSs=889))), hijos)
+acog_r <- list(persona("h1","descendiente",6, acogimiento_familiar=TRUE), persona("h2","descendiente",12, acogimiento_familiar=TRUE))
+acog_js <- list(list(id="h1",rol="descendiente",edad=6, acogimientoFamiliar=TRUE), list(id="h2",rol="descendiente",edad=12, acogimientoFamiliar=TRUE))
+for (t in c("ES-CN", "ES-CB", "ES-EX", "ES-GA"))
+  add(paste0("fam_acogimiento_", t), t, "biparental", "no", fam_r(hijos = acog_r), fam_js(hijos = acog_js))
+add("fam_ar_adopcion_internacional", "ES-AR", "biparental", "no",
+    fam_r(hijos = list(persona("h1","descendiente",2, adopcion_internacional=TRUE, nacido_en_ejercicio=TRUE))),
+    fam_js(hijos = list(list(id="h1",rol="descendiente",edad=2, adopcionInternacional=TRUE, nacidoEnEjercicio=TRUE))))
+add("fam_as_adopcion_acogimiento", "ES-AS", "biparental", "no",
+    fam_r(list(personas_acogidas_mayores_65=1), c(acog_r, list(persona("h3","descendiente",3, adopcion_internacional=TRUE, nacido_en_ejercicio=TRUE)))),
+    fam_js(list(personasAcogidasMayores65=1), c(acog_js, list(list(id="h3",rol="descendiente",edad=3, adopcionInternacional=TRUE, nacidoEnEjercicio=TRUE)))))
+add("fam_cm_acogimientos", "ES-CM", "monoparental", "no",
+    c(list(persona("d1","declarante",50, trabajo=list(dinerarias=27000, cotizaciones_ss=1715), personas_acogidas_mayores=1)), acog_r),
+    c(list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=27000,cotizacionesSs=1715), personasAcogidasMayores=1)), acog_js))
+add("fam_mc_acogimiento_mayores", "ES-MC", "biparental", "no",
+    fam_r(list(personas_acogidas_mayores=1), list()), fam_js(list(personasAcogidasMayores=1), list()))
+add("fam_ri_acogimiento_celiaca", "ES-RI", "biparental", "no",
+    fam_r(list(enfermedad_celiaca=TRUE), c(acog_r, list(persona("h3","descendiente",9, enfermedad_celiaca=TRUE)))),
+    fam_js(list(enfermedadCeliaca=TRUE), c(acog_js, list(list(id="h3",rol="descendiente",edad=9, enfermedadCeliaca=TRUE)))))
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
