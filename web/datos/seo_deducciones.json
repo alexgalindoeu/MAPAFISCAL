@@ -724,6 +724,102 @@
     }
    ]
   },
+  "ES-CB": {
+   "territorio": "ES-CB",
+   "nombre": "Cantabria",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por nacimiento o adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/nacimiento-adopcion-hijos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.10 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 2.10 DL 62/2008 Cantabria",
+       "tipo": "fija_por_hijo_nacido",
+       "importe": 1400,
+       "anios_ventana": 2,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Para familias monoparentales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/familias-monoparentales.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.9 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "familias_monoparentales",
+       "norma": "Art. 2.9 DL 62/2008 Cantabria",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_monoparental": true,
+       "descendientes_min": 1,
+       "descendientes_edad_max_cuenta": 17,
+       "base_gate": "liquidable_menos_minimo",
+       "base_max_individual": 31484.99,
+       "base_max_conjunta": 31484.99
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de guardería",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.8 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_guarderia",
+       "grupo": "guarderia_cb",
+       "norma": "Art. 2.8 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.15,
+       "limite": 300,
+       "edad_hijo_max": 2
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia-contribytes-residencia-municipios-despoblamiento.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.11.2 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "guarderia_municipio_despoblamiento",
+       "norma": "Art. 2.11.2 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 600,
+       "edad_hijo_max": 2,
+       "requiere_zona_despoblada": true,
+       "grupo": "guarderia_cb"
+      }
+     ]
+    }
+   ]
+  },
   "ES-CL": {
    "territorio": "ES-CL",
    "nombre": "Castilla y León",

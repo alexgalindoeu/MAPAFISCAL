@@ -73,6 +73,7 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     suma_bases: "imponibles" -> las puertas y el taper usan la suma de bases imponibles
 #       general y del ahorro (0435 + 0460) en vez de la de bases liquidables (por defecto);
 #     base_gate: "menos_minimo" -> base imponible − mínimo del gravamen autonómico (0520)
+#     base_gate: "liquidable_menos_minimo" -> base liquidable − ese mínimo (0500 + 0510 − 0520)
 #     base_gate: "general_menos_minimo" -> base imponible general − mínimo (0435 − 0519);
 #     base_ahorro_max: tope de la base imponible del ahorro; limite_por_hijo_adicional
 #     gasto_solo_de_quien_cumple (porcentaje_campo): solo el gasto del declarante que cumple
@@ -162,6 +163,9 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   base_ahorro <- rentas$base_imponible_ahorro %||% 0
   base_puerta <- function(d) {
     if (identical(g(d, "base_gate"), "menos_minimo")) return(max(0, base_imp - minimo_autonomico))
+    # base LIQUIDABLE (general + ahorro) − mínimo del gravamen autonómico (0500 + 0510 − 0520;
+    # Cantabria, art. 2 DL 62/2008)
+    if (identical(g(d, "base_gate"), "liquidable_menos_minimo")) return(max(0, base_ind - minimo_autonomico))
     # base imponible − (mínimo del contribuyente + mínimo por descendientes) (0435 + 0460 −
     # 0511 − 0513; Aragón, arts. 110-2 y 110-5)
     if (identical(g(d, "base_gate"), "menos_minimo_contribuyente_descendientes"))

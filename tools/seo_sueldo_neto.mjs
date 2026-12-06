@@ -56,6 +56,7 @@ export function vecinosGeograficos(mapa = JSON.parse(readFileSync(join(dirname(f
 const BASE_RENTA = {
   liquidable: "base liquidable", imponible: "base imponible",
   imponible_menos_minimo: "base imponible menos el mínimo personal y familiar",
+  liquidable_menos_minimo: "base liquidable menos el mínimo personal y familiar",
   imponible_menos_minimo_contribuyente_descendientes: "base imponible menos el mínimo del contribuyente y por descendientes",
   general_menos_minimo: "base imponible general menos el mínimo personal y familiar"
 };

@@ -387,7 +387,9 @@
     // base_gate: general_menos_minimo -> base imponible general − mínimo personal y familiar
     // (casillas 0435 − 0519; Murcia, art. 1.Trece); base_ahorro_max: tope de la base del ahorro
     const baseAhorro = num(baseImponibleAhorro);
+    // base_gate: liquidable_menos_minimo -> base liquidable − mínimo autonómico (0500 + 0510 − 0520; Cantabria)
     const basePuerta = d => d.base_gate === "menos_minimo" ? Math.max(0, baseImp - minAut)
+      : d.base_gate === "liquidable_menos_minimo" ? Math.max(0, num(baseTotal) - minAut)
       : d.base_gate === "menos_minimo_contribuyente_descendientes" ? Math.max(0, baseImp - num(minimoContribDesc != null ? minimoContribDesc : minimo))
       : d.base_gate === "general_menos_minimo" ? Math.max(0, baseImp - baseAhorro - num(minimo))
       : (d.suma_bases === "imponibles" ? baseImp : baseTotal);

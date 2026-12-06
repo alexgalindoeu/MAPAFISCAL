@@ -1100,80 +1100,111 @@ territorios:
         - { hasta: 90000,  tipo: 0.225 }
         - { hasta: .inf,   tipo: 0.245 }
     deducciones_autonomicas:
-      # TR de la Ley de Medidas Fiscales de Cantabria (DL 62/2008), art. 2. Los límites
-      # de renta se aplican sobre BASE LIQUIDABLE − mínimo personal y familiar
-      # (base_gate: menos_minimo). Las deducciones condicionadas a municipio en riesgo
-      # de despoblamiento NO se modelan.
+      # TR de la Ley de Medidas Fiscales de Cantabria (DL 62/2008), art. 2. Cotejado (12-2026) con
+      # la redacción del art. 2 vigente en 2025 (la de la Ley 3/2024, BOE consolidado a 30-12-2024;
+      # la Ley 5/2026 cambió después los apartados 1.a, 7 y 10) y con el Manual Práctico de Renta
+      # 2025 de la AEAT. Los límites de renta (enfermedad, monoparentales) son sobre la BASE
+      # LIQUIDABLE (0500 + 0510) menos el mínimo personal y familiar (0520): `base_gate:
+      # liquidable_menos_minimo`, y «inferior a» (de ahí los ,99).
       estado: cargado
-      fuente: "TR Medidas Fiscales de Cantabria (DL 62/2008), art. 2 (apartados 1, 7, 8, 9, 10 y 13); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Cantabria"
+      fuente: "TR Medidas Fiscales de Cantabria (DL 62/2008), art. 2 (apartados 1, 5, 7, 8, 9, 10, 11 y 13); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Cantabria"
       lista:
+        # Nacimiento o adopción (art. 2.10): 1.400 € por hijo nacido o adoptado desde el 1-1-2024,
+        # el año del nacimiento y los dos siguientes; en individual, por mitad. En 2025 solo caben
+        # los nacidos en 2024 y 2025 (ventana de 2 años; en 2026, de 3: params/2026).
         - id: nacimiento_adopcion
           norma: "Art. 2.10 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.10 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
-          importe: 1400            # nacidos desde 1-1-2024; año + 2 siguientes
-          anios_ventana: 3
+          importe: 1400
+          anios_ventana: 2         # nacidos desde el 1-1-2024: en 2025, los de 2024 y 2025
           prorratea_progenitores: true
+        # Familias monoparentales (art. 2.9): 200 €; base liquidable − mínimo < 31.485 €. Cuentan
+        # los hijos menores de edad (no se modelan los mayores con la capacidad modificada
+        # judicialmente o con curatela representativa).
         - id: familias_monoparentales
           norma: "Art. 2.9 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.9 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Para familias monoparentales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/familias-monoparentales.html)"
           tipo: fija
           importe: 200
           requiere_monoparental: true
           descendientes_min: 1
-          base_gate: menos_minimo
-          base_max_individual: 31485
-          base_max_conjunta: 31485
+          descendientes_edad_max_cuenta: 17
+          base_gate: liquidable_menos_minimo
+          base_max_individual: 31484.99
+          base_max_conjunta: 31484.99
+        # Guardería (art. 2.8): 15 % con 300 € por hijo menor de 3 años; sin límite de renta.
+        # Incompatible con la de municipios en riesgo de despoblamiento (11.2): `grupo`.
         - id: gastos_guarderia
           grupo: guarderia_cb             # general o municipio en riesgo de despoblamiento: la mayor
           norma: "Art. 2.8 DL 62/2008 Cantabria"
-          estado: provisional     # límite de renta sin cotejar
+          estado: confirmado
+          fuente: "Art. 2.8 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de guardería» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.15
           limite: 300
           edad_hijo_max: 2
+        # Gastos de enfermedad (art. 2.7): 10 % con 500 € (individual) o 700 € (conjunta); base
+        # liquidable − mínimo < 22.946 / 31.485 €.
         - id: gastos_enfermedad
           norma: "Art. 2.7 DL 62/2008 Cantabria"
-          estado: provisional     # incremento de 100 € por discapacidad >= 65 % no modelado
+          estado: provisional     # el incremento del límite en 100 € por contribuyente con discapacidad >= 65 % no se modela
+          fuente: "Art. 2.7 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de enfermedad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-enfermedad.html)"
           tipo: porcentaje_campo
           campo: gastos_enfermedad
           porcentaje: 0.10
           limite: 500
-          base_gate: menos_minimo
-          base_max_individual: 22946
-          base_max_conjunta: 31485
+          limite_conjunta: 700
+          base_gate: liquidable_menos_minimo
+          base_max_individual: 22945.99
+          base_max_conjunta: 31484.99
         - id: gastos_educacion_libros
           norma: "Art. 2.13 DL 62/2008 Cantabria"
           estado: provisional     # solo el 100 % de libros de texto; el 15 % de idiomas extraescolares y el límite conjunto de 200 €/unidad familiar con ambas partidas no se modelan
+          fuente: "Art. 2.13 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de educación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-educacion.html)"
           tipo: porcentaje_campo
           campo: gastos_libros_texto
           porcentaje: 1.00
           limite: 200
           prorratea_progenitores: true
+        # Arrendamiento de vivienda habitual (art. 2.1, redacción de 2025): 10 % con 300 €
+        # (individual) o 600 € (conjunta, si uno de los dos cumple); menores de 36 años, de 65 o
+        # más, o con discapacidad >= 65 %; el alquiler tiene que superar el 10 % de la renta del
+        # contribuyente (aquí, de la suma de bases imponibles). SIN límite de renta: el de 22.946 /
+        # 31.485 € que llevaba el motor no está en la norma.
         - id: arrendamiento_vivienda_habitual
           grupo: arrendamiento_cb         # general o municipio en riesgo de despoblamiento: la mayor
           norma: "Art. 2.1 DL 62/2008 Cantabria"
-          estado: provisional     # límite de renta exacto por confirmar
+          estado: provisional     # la exención de edad es por discapacidad >= 65 %; el motor la da con cualquier grado
+          fuente: "Art. 2.1 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-vivienda-habitual-jovenes-mayores-discapacidad.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.10
           limite: 300
+          limite_conjunta: 600
           edad_max: 36
           edad_min_alt: 65
-          base_gate: menos_minimo
-          base_max_individual: 22946
-          base_max_conjunta: 31485
+          pagos_min_pct_base_imponible: 0.10
         # --- condicionadas al municipio de residencia (Orden PRE/1/2025, BOC 03-01-2025) ---
         - id: residencia_municipio_despoblamiento
           norma: "Art. 2.11.5 DL 62/2008 Cantabria"
           estado: provisional   # en conjunta la ley la da a cada contribuyente que cumpla (aquí una vez)
+          fuente: "Art. 2.11.5 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por residencia habitual en un municipio afectado por riesgo de despoblamiento en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/residencia-habitual-municipio-afectado-riesgo-despoblamiento.html)"
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.20
           limite: 500
           sobre_cuota_integra: true
           edad_max: 40                     # menor de 40 años
           requiere_zona_despoblada: true
+        # Guardería en municipio en riesgo de despoblamiento (art. 2.11.2): 30 % con 600 € por hijo
+        # menor de 3 años; sin límite de renta.
         - id: guarderia_municipio_despoblamiento
           norma: "Art. 2.11.2 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.11.2 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia-contribytes-residencia-municipios-despoblamiento.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.30
@@ -1181,8 +1212,13 @@ territorios:
           edad_hijo_max: 2
           requiere_zona_despoblada: true
           grupo: guarderia_cb
+        # Arrendamiento en municipio en riesgo de despoblamiento (art. 2.11.1): 20 % con 600 €
+        # (individual) o 1.200 € (conjunta); sin requisito de edad ni de renta; incompatible con
+        # la del art. 2.1 por la misma vivienda (`grupo`).
         - id: arrendamiento_municipio_despoblamiento
           norma: "Art. 2.11.1 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.11.1 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por arrendamiento de vivienda situada en municipios afectados por riesgo de despoblamiento en Cantabria que constituya o vaya a constituir la vivienda habitual del arrendatario (deducción para el arrendatario)» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-viviendas-situadas-municipios-afectados-despoblamiento.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.20

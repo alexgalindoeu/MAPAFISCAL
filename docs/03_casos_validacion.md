@@ -2455,3 +2455,26 @@ Todos los límites de renta son sobre la base imponible (0435 + 0460): `suma_bas
   año (2.000 € de guardería) y otro de 6 años: equiparada **1.000 €**, monoparental **500 €**,
   hasta 25 años 2 × 600 = **1.200 €** (la de 0 a 3, 300 €, cede), alquiler 30 % × 4.800 =
   **1.440 €** y nacimiento del segundo hijo **300 €**: 4.440 €.
+
+### Cantabria (DL 62/2008)
+
+Redacción del art. 2 vigente en 2025 (la Ley 5/2026 cambió después los apartados 1.a, 7 y 10).
+Los límites de renta son sobre la **base liquidable** (0500 + 0510) menos el mínimo personal y
+familiar (0520): nueva puerta `base_gate: liquidable_menos_minimo` (R y JS); antes se usaba la
+base imponible menos el mínimo, que no tiene en cuenta las reducciones (planes de pensiones,
+tributación conjunta).
+
+- **Nacimiento o adopción (art. 2.10).** 1.400 € por hijo nacido desde el 1-1-2024, el año y los
+  dos siguientes: en 2025 solo los nacidos en 2024 y 2025 (ventana de 2 años; en 2026, de 3). Un
+  hijo de 2 años en 2025 (nacido en 2023): **0**.
+- **Enfermedad (art. 2.7).** Límite de 500 € en individual y **700 €** en conjunta (faltaba el de
+  conjunta): 10 % de 8.000 = 800 → **700 €**.
+- **Arrendamiento (art. 2.1).** 10 % con 300 € (600 € en conjunta), menores de 36, de 65 o más o
+  con discapacidad ≥ 65 %, si el alquiler supera el 10 % de la renta; **sin límite de renta** (el
+  de 22.946 / 31.485 € no está en la norma). Sueldo de 40.000 € (base 35.460 €): con 5.000 € de
+  alquiler, **300 €**; con 3.000 € (no llega a 3.546 €), **0**.
+- **Caso R ↔ JS `cb_liquidable_menos_minimo`.** Monoparental de 30 años, sueldo de 46.000 €,
+  4.000 € al plan de pensiones, un hijo de 5 años, 6.000 € de alquiler; en conjunta la base
+  liquidable es 37.429 € y el mínimo autonómico 7.950 €: 29.479 € < 31.485 € → monoparental
+  **200 €** (con la base imponible no entraba); alquiler 10 % × 6.000 = **600 €** (límite de
+  conjunta).

@@ -6991,7 +6991,47 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 0,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -8354,7 +8394,47 @@
      "mas_1000": {
       "irpf": 436.86,
       "neto": 16206.14
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 2363.24,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -9717,7 +9797,47 @@
      "mas_1000": {
       "irpf": 1261.2,
       "neto": 16503.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 5449.4,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 899.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -11080,7 +11200,47 @@
      "mas_1000": {
       "irpf": 2391.3,
       "neto": 17243.7
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 9964.41,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5414.41,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -12443,7 +12603,47 @@
      "mas_1000": {
       "irpf": 2635.85,
       "neto": 17934.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 11965.74,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7415.74,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -13806,7 +14006,47 @@
      "mas_1000": {
       "irpf": 2764.88,
       "neto": 18366.12
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 12650.32,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8100.32,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -15169,7 +15409,47 @@
      "mas_1000": {
       "irpf": 2850.9,
       "neto": 18654.1
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 13024.4,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8474.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -16532,7 +16812,47 @@
      "mas_1000": {
       "irpf": 3329.38,
       "neto": 20045.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 14894.8,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10344.8,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -17895,7 +18215,47 @@
      "mas_1000": {
       "irpf": 3605.2,
       "neto": 20704.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 15830,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 11280,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -19258,7 +19618,47 @@
      "mas_1000": {
       "irpf": 3660.37,
       "neto": 20836.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 16017.04,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 11467.04,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -20621,7 +21021,47 @@
      "mas_1000": {
       "irpf": 3881.03,
       "neto": 21363.97
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 16765.2,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12215.2,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -21984,7 +22424,47 @@
      "mas_1000": {
       "irpf": 4432.68,
       "neto": 22682.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 18635.6,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14085.6,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -23347,7 +23827,47 @@
      "mas_1000": {
       "irpf": 4984.33,
       "neto": 24000.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 20506,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15956,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -24710,7 +25230,47 @@
      "mas_1000": {
       "irpf": 5535.98,
       "neto": 25319.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 22376.4,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17826.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -26073,7 +26633,47 @@
      "mas_1000": {
       "irpf": 6363.45,
       "neto": 27296.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 25182,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20632,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -27436,7 +28036,47 @@
      "mas_1000": {
       "irpf": 6639.28,
       "neto": 27955.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 26117.2,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.2,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -28799,7 +29439,47 @@
      "mas_1000": {
       "irpf": 7822.03,
       "neto": 30512.97
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 29858,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 25308,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -30162,7 +30842,47 @@
      "mas_1000": {
       "irpf": 8504.58,
       "neto": 31700.42
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 31728.4,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27178.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -31503,8 +32223,8 @@
     },
     "ES-CB": {
      "hijo1": {
-      "irpf": 7970.38,
-      "neto": 34104.62,
+      "irpf": 7770.38,
+      "neto": 34304.62,
       "modo": "conjunta"
      },
      "hijos2": {
@@ -31525,7 +32245,47 @@
      "mas_1000": {
       "irpf": 9528.4,
       "neto": 33481.6
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 34534,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29984,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -32888,7 +33648,47 @@
      "mas_1000": {
       "irpf": 11234.78,
       "neto": 36450.22
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 39210,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 34660,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -34251,7 +35051,47 @@
      "mas_1000": {
       "irpf": 14647.53,
       "neto": 42387.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 48630.74,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44080.74,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -35614,7 +36454,47 @@
      "mas_1000": {
       "irpf": 18710.53,
       "neto": 48291.21
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 58614.7,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54064.7,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -36977,7 +37857,47 @@
      "mas_1000": {
       "irpf": 23201.08,
       "neto": 53779.66
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 68597.7,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64047.7,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -38340,7 +39260,47 @@
      "mas_1000": {
       "irpf": 32279.67,
       "neto": 64656.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 88561.38,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 84011.38,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {

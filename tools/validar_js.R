@@ -1429,6 +1429,15 @@ add("as_equiparada_alquiler_concejo", "ES-AS", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=28000,cotizacionesSs=1778), alquilerViviendaPagos=4800),
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=2000),
          list(id="h2",rol="descendiente",edad=6)), despoblada = TRUE)
+# Cantabria: monoparental con el límite sobre base LIQUIDABLE − mínimo (el plan de pensiones la
+# deja por debajo de 31.485 €) y alquiler de joven sin límite de renta (supera el 10 % de la renta)
+add("cb_liquidable_menos_minimo", "ES-CB", "monoparental", "no",
+    list(persona("d1","declarante",30, trabajo=list(dinerarias=46000, cotizaciones_ss=2921),
+                 prevision_social=list(aportacion_individual=4000), alquiler_vivienda_pagos=6000),
+         persona("h1","descendiente",5)),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=46000,cotizacionesSs=2921),
+              previsionSocial=list(aportacionIndividual=4000), alquilerViviendaPagos=6000),
+         list(id="h1",rol="descendiente",edad=5)))
 
 out <- lapply(casos, function(c) list(
   js = c$js,

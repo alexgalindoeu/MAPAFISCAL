@@ -133,12 +133,15 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "nacimiento_adopcion",
+      "titulo": "Por nacimiento o adopción de hijos"
+     }
     ],
     "ahorro": {
-     "20000": 936,
-     "35000": 936,
-     "60000": 936
+     "20000": 2325.9,
+     "35000": 2336,
+     "60000": 2336
     }
    },
    "ES-CM": {
