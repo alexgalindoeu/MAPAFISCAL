@@ -33,10 +33,11 @@ test_that("emancipación (23-34 años en 2025, con el abono pedido): 50 % hasta 
 })
 
 test_that("pensión de jubilación contributiva: complemento hasta 14.490 € con límite de rentas", {
-  # 12.000 € con complemento a mínimos (68.B.1); sin él no llega a la mínima (12.241,60 €)
+  # con complemento a mínimos (68.B.1) la deducción es 14.490 − cuantía mínima de su clase
+  # (12.241,60 €, 65 años o más sin cónyuge) = 2.248,40, aunque declare 12.000 € (manual, pág. 289)
   p1 <- persona("d1", "declarante", 70, pension_complemento_minimos = TRUE, trabajo = list(dinerarias = 12000, cotizaciones_ss = 0,
                                                         pension_jubilacion = TRUE))
-  expect_equal(ded(nc(list(p1)))$deducciones_cuota_diferencial$detalle$pension_jubilacion, 2490)
+  expect_equal(ded(nc(list(p1)))$deducciones_cuota_diferencial$detalle$pension_jubilacion, 2248.40)
   # con 8.000 € de intereses: rentas 21.000 + deducción 1.490 superan 21.619,59 en 870,41
   p2 <- persona("d1", "declarante", 70, trabajo = list(dinerarias = 13000, cotizaciones_ss = 0,
                                                         pension_jubilacion = TRUE),

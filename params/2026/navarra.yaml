@@ -53,13 +53,33 @@ deduccion_trabajo_cuota:
 
 deduccion_pension_jubilacion:
   norma: "Art. 68.B y C DFL 4/2008 (TR IRPF Navarra), en la redacción del art. primero.Dieciséis de la LF 17/2025 (efectos 1-1-2026)"
-  fuente: "BOE-A-2026-3910 (LF 17/2025, art. primero.Dieciséis)"
-  estado: provisional   # mismas simplificaciones que en 2025 (complementos a mínimos, Patrimonio, rentas por la base imponible)
+  fuente: "BOE-A-2026-3910 (LF 17/2025, art. primero.Dieciséis): 15.400 euros; C.1 «Para poder practicar las deducciones de este artículo, será preciso que el sujeto pasivo no esté obligado a presentar declaración por el Impuesto sobre el Patrimonio y, además, no haya percibido [...] otras rentas que, sumadas a las pensiones percibidas y a la propia deducción, supongan una cantidad total superior a 21.619,59 euros» (30.800 euros la unidad familiar); C.2 y C.3 (días y renta garantizada o IMV); cuantías mínimas de 2026: BOE-A-2026-2548 (Real Decreto-ley 3/2026, de 3 de febrero, anexo I; convalidado, BOE-A-2026-4668)"
+  estado: confirmado
   umbral: 15400                       # antes, 14.490 €
   rentas_max_individual: 21619.59     # sin cambios
   rentas_max_unidad_familiar: 30800   # antes, 28.980 €
-  limites_en_todos_los_casos: true    # nueva letra C: el límite de rentas también para B.1 (con complemento a mínimos)
-  # minimas: se heredan las de 2025; las cuantías mínimas de 2026 no se han comprobado (provisional)
+  limites_en_todos_los_casos: true    # nueva letra C: límite de rentas y Patrimonio también con complemento a mínimos
+  minimas:                            # cuantías mínimas de 2026 (RDL 3/2026, anexo I)
+    jubilacion_65: 13106.80
+    jubilacion_65_conyuge_no_cargo: 12441.80
+    jubilacion_menor_65: 12262.60
+    jubilacion_menor_65_conyuge_no_cargo: 11590.60
+    jubilacion_65_conyuge_cargo: 17592.40
+    jubilacion_menor_65_conyuge_cargo: 17592.40
+
+deduccion_pension_viudedad:
+  norma: "Art. 68.A y C DFL 4/2008 (TR IRPF Navarra), en la redacción del art. primero.Dieciséis de la LF 17/2025 (efectos 1-1-2026)"
+  fuente: "BOE-A-2026-3910 (LF 17/2025, art. primero.Dieciséis): A.1 a A.3 con 15.400 euros y las normas generales de la letra C (límite de rentas de 21.619,59 euros, 30.800 euros la unidad familiar, y Patrimonio, también para la pensión con complemento a mínimos); cuantías mínimas de 2026: BOE-A-2026-2548 (Real Decreto-ley 3/2026, anexo I)"
+  estado: confirmado
+  umbral: 15400
+  rentas_max_individual: 21619.59
+  rentas_max_unidad_familiar: 30800
+  limites_en_todos_los_casos: true
+  minimas:
+    viudedad_65: 13106.80
+    viudedad_60_64: 12262.60
+    viudedad_menor_60: 9931.60
+    viudedad_cargas_familiares: 17592.40
 
 # Emancipación: hasta los 35 años desde 2026 (DA 67.ª.d); el reparto entre titulares con 280 €
 # (art. 68 quinquies.C.7, LF 17/2025).
@@ -67,3 +87,4 @@ deduccion_emancipacion:
   norma: "Art. 68 quinquies.A y C.7 y DA 67.ª.d) DFL 4/2008, redacción de la LF 17/2025 (efectos 1-1-2026)"
   fuente: "BOE-A-2026-3910 (LF 17/2025); BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), versión de 31-12-2025"
   edad_max: 35
+  limite_mensual_reparto: 280   # C.7 en la redacción del art. primero.Diecisiete de la LF 17/2025
