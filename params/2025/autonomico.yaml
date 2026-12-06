@@ -84,7 +84,7 @@ territorios:
         - id: nacimiento_adopcion
           norma: "Art. 11 Ley 5/2021"
           estado: confirmado
-          fuente: "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)"
+          fuente: "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)"
           tipo: fija_por_hijo_nacido
           importe: 200
           importe_multiple: 200
@@ -96,7 +96,7 @@ territorios:
         - id: nacimiento_adopcion_despoblacion
           norma: "Art. 11 Ley 5/2021"
           estado: confirmado
-          fuente: "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); art. 8 (municipios con problemas de despoblación); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)"
+          fuente: "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); art. 8 (municipios con problemas de despoblación); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)"
           tipo: fija_por_hijo_nacido
           importe: 400
           importe_multiple: 200
@@ -322,9 +322,12 @@ territorios:
         # Inversión en vivienda habitual protegida o de menores de 35 años (art. 9): 6 % de lo pagado
         # en el año por la compra o rehabilitación (con la hipoteca: amortización, intereses y gastos),
         # base máxima 9.040 € anuales; compatible con el tramo autonómico de la deducción estatal
-        # transitoria. En conjunta basta con que la edad la cumpla uno de los cónyuges. `provisional`:
-        # la ley no limita la fecha de compra (solo remite a la norma estatal de 2012 para la base y
-        # el límite) y no se ha podido contrastar con el Manual de la AEAT; base máxima por declaración.
+        # transitoria. En conjunta basta con que la edad la cumpla uno de los cónyuges. Cotejado con el
+        # Manual 2025 (2026-12-06): 6 %, base máxima de 9.040 €, menor de 35 años o vivienda
+        # protegida y 25.000 / 30.000 € de bases imponibles coinciden, y el Manual no limita la fecha
+        # de compra (vale para compras posteriores a 2013). Sigue `provisional` solo por la base
+        # máxima en conjunta: el motor aplica 9.040 € por declaración y el Manual remite a la norma
+        # estatal de 2012 sin decir si es por contribuyente; no verificado con fuente oficial.
         - id: inversion_vivienda_jovenes
           norma: "Art. 9.1.b) Ley 5/2021"
           estado: provisional

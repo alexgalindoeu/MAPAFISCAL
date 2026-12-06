@@ -228,7 +228,8 @@ FUENTE_PRIMARIA <- "BOE-A-|Manual Pr[aá]ctico|agenciatributaria|BOG|BOB|BOTHA|B
 
 titulo_aeat <- function(fuente) {
   m <- regmatches(fuente, regexpr("«[^»]+»", fuente))
-  if (length(m)) substr(m, 2, nchar(m) - 1) else NA_character_
+  # sin el punto final con que la AEAT titula algún apartado («… de menores.»)
+  if (length(m)) sub("\\.$", "", substr(m, 2, nchar(m) - 1)) else NA_character_
 }
 url_aeat <- function(fuente) {
   m <- regmatches(fuente, regexpr("https://sede\\.agenciatributaria\\.gob\\.es/[^ )]+", fuente))
