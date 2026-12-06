@@ -1655,7 +1655,9 @@ territorios:
           porcentaje: 0.30
           limite_pct_cuota_autonomica: 0.10
         # Provisional: el 50 % para sociedades creadas o participadas por universidades o centros
-        # de investigación (mismo límite de 12.000 €) no se distingue; solo se aplica el 40 %.
+        # de investigación (mismo límite de 12.000 €) no se distingue; solo se aplica el 40 %. El
+        # Manual 2025 (cotejado 2026-12-06) confirma 40 % / 12.000 € y que en conjunta el límite es
+        # por contribuyente (el motor aplica uno por declaración).
         - id: inversion_angel_inversor
           norma: "Art. 612-9 DL 1/2024"
           estado: provisional
