@@ -83,6 +83,9 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
   // Comunitat Valenciana (2026-12-06): confirmadas con el BOE y el Manual, en la lista del territorio sin página propia
   ...["familia_numerosa_general", "custodia_guarderias", "contribuyente_discapacidad_65", "arrendamiento_vivienda_habitual",
     "abonos_culturales", "residencia_municipio_despoblamiento"].map(x => "ES-VC:" + x),
+  // Castilla y León (2026-12-06): confirmadas con el Manual, en la lista del territorio sin página propia
+  ...["nacimiento_adopcion", "arrendamiento_vivienda_habitual_joven", "cuotas_ss_empleada_hogar",
+    "contribuyente_discapacidad_65_grado_33"].map(x => "ES-CL:" + x),
   // Navarra, tanda 2: en el motor, sin ficha ni página propia (de momento)
   ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
@@ -239,8 +242,9 @@ function requisitos(d) {
   if (d.requiere_monoparental) r.push("Ser familia monoparental");
   if (d.requiere_titulo_monoparental) r.push(`Tener el título de familia monoparental de categoría ${d.requiere_titulo_monoparental}`);
   if (d.requiere_discapacidad_grado != null) {
-    if (d.requiere_discapacidad_grado !== "65_mas") return null;
-    r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 65 %");
+    if (d.requiere_discapacidad_grado === "33_64") r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 33 % e inferior al 65 %");
+    else if (d.requiere_discapacidad_grado === "65_mas") r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 65 %");
+    else return null;
   }
   if (d.requiere_discapacidad_contribuyente) r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 33 %" + (d.dependencia_vale ? " o un grado de dependencia reconocido" : ""));
   if (d.requiere_flag_contribuyente != null) {
