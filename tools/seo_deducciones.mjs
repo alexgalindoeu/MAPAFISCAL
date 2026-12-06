@@ -57,7 +57,8 @@ const CONTRIBUYENTE_CON = {
   cambio_residencia_despoblacion: "Que traslade su residencia habitual, con menos de 35 años, a un municipio de menos de 2.500 habitantes, comprando o alquilando la vivienda, y la mantenga ese año y los tres siguientes"
 };
 const UNIDAD = { viviendas_vacias_arrendadas: "vivienda que llevaba al menos un año vacía y se alquila con un contrato de tres años o más, en el año del contrato (en proporción a la titularidad)",
-  personas_acogidas_mayores: "persona mayor de 65 años (sin parentesco hasta el cuarto grado) o con discapacidad de al menos el 33 % acogida sin contraprestación más de 183 días del año" };
+  personas_acogidas_mayores: "persona mayor de 65 años (sin parentesco hasta el cuarto grado) o con discapacidad de al menos el 33 % acogida sin contraprestación más de 183 días del año",
+  personas_acogidas_mayores_65: "persona mayor de 65 años (sin parentesco hasta el tercer grado) acogida sin contraprestación ni ayudas más de 183 días del año" };
 // deducciones que salen en la página del territorio pero sin página propia (decisión: no crear más páginas)
 // «territorio:id»: el mismo id puede tener página en otro territorio
 const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:familias_enfermedad_celiaca", "ES-AN:gastos_veterinarios",
@@ -67,6 +68,12 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "donativos_fundaciones_clubes_deportivos", "incremento_costes_financiacion_vivienda", "cambio_residencia_municipio_despoblacion",
     "adquisicion_vivienda_municipios_despoblacion", "intereses_prestamos_estudios", "adquisicion_vivienda_por_nacimiento",
     "inversion_entidades_nueva_creacion", "autoempleo_jovenes", "inversion_mab", "nuevos_contribuyentes_extranjero"].map(x => "ES-MD:" + x),
+  // deducciones de familia compartidas (2026-12-06): en la lista del territorio, sin página propia
+  "ES-AR:adopcion_internacional", "ES-AS:adopcion_internacional", "ES-AS:acogimiento_familiar_menores",
+  "ES-AS:acogimiento_no_remunerado_mayores_65", "ES-CN:acogimiento_menores", "ES-CB:acogimiento_familiar_menores",
+  "ES-CM:acogimiento_familiar_menores", "ES-CM:acogimiento_no_remunerado_mayores_65", "ES-EX:acogimiento_menores",
+  "ES-GA:acogimiento_menores", "ES-MC:acogimiento_no_remunerado_mayores", "ES-RI:acogimiento_familiar_menor",
+  "ES-RI:enfermedad_celiaca",
   // Navarra, tanda 2: en el motor, sin ficha ni página propia (de momento)
   ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",

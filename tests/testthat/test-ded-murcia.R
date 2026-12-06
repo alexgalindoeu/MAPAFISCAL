@@ -108,3 +108,11 @@ test_that("Murcia: material escolar, límite de 33.000 € para familias numeros
   d0 <- liquidar(mk("no"), modo="individual")$deducciones_autonomicas$detalle
   expect_null(d0[["material_escolar_libros"]])
 })
+
+test_that("Murcia: acogimiento no remunerado de mayores o con discapacidad 600 €, repartido en individual (art. 1.Doce)", {
+  h <- nuevo_hogar("v","ES-MC", list(
+    persona("d1","declarante",55, trabajo=list(dinerarias=40000, cotizaciones_ss=2540), personas_acogidas_mayores = 1),
+    persona("d2","conyuge",54, trabajo=list(dinerarias=20000, cotizaciones_ss=1270))), tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores, 300)
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores, 600)
+})
