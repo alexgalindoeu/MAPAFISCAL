@@ -2739,70 +2739,194 @@ territorios:
         - { hasta: 120000, tipo: 0.245 }
         - { hasta: .inf,   tipo: 0.27 }
     deducciones_autonomicas:
-      # Ley 10/2017 de La Rioja, art. 32. Muchas deducciones de La Rioja están
-      # condicionadas a residir en un "pequeño municipio" (lista oficial) — esas
-      # variantes (porcentajes/límites incrementados) NO se modelan.
+      # Ley 10/2017 de La Rioja, art. 32. Cotejado (12-2026) con el BOE consolidado y con el Manual
+      # Práctico de Renta 2025 de la AEAT. Límite de renta de las deducciones para jóvenes y de
+      # 0 a 3 años: base liquidable GENERAL (0500) <= 18.030 / 30.050 € y base liquidable del
+      # ahorro (0510) <= 1.800 € (`base_gate: liquidable_general`, `base_ahorro_max`). Las variantes
+      # de los «pequeños municipios» del anexo van con `requiere_zona_despoblada`.
       estado: cargado
-      fuente: "Ley 10/2017 de La Rioja, art. 32 (apartados 1, 6, 9, 10, 12 y 17); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / La Rioja"
+      fuente: "Ley 10/2017 de La Rioja, art. 32 (apartados 1, 4, 5, 6, 9, 10, 12, 17 y 20); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / La Rioja"
       lista:
+        # Nacimiento o adopción (art. 32.1): 600 / 750 / 900 € (1.º, 2.º, 3.º y siguientes) y 60 €
+        # más por cada hijo de un parto o adopción múltiple; en individual, a partes iguales. El
+        # orden cuenta todos los hijos del contribuyente (aquí, los descendientes del hogar).
         - id: nacimiento_adopcion
           norma: "Art. 32.1 Ley 10/2017 La Rioja"
-          estado: provisional   # +60 €/hijo en nacimientos/adopciones múltiples no modelado
+          estado: confirmado
+          fuente: "Art. 32.1 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por nacimiento y adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importes_por_orden: { "1": 600, "2": 750, "3+": 900 }
+          importe_multiple: 60
+          multiple_por_hijo: true
           prorratea_progenitores: true
+        # Hijos de 0 a 3 años en escuelas infantiles de La Rioja (art. 32.6): 20 % del gasto no
+        # subvencionado, con 600 € por hijo; con límite de renta (antes no lo llevaba).
         - id: hijo_0_3_escuelas_infantiles
           norma: "Art. 32.6 Ley 10/2017 La Rioja"
-          estado: provisional   # límite de renta sin cotejar
+          estado: confirmado
+          fuente: "Art. 32.6 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por cada hijo de 0 a 3 años en escuelas infantiles o centros de educación infantil de cualquier municipio de La Rioja» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/hijo-0-3-anos-escuelas-inf.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.20
           limite: 600
           edad_hijo_max: 2
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+        # Arrendamiento de vivienda habitual por menores de 36 años (art. 32.12): 10 % con 300 € por
+        # contrato, o 20 % con 400 € si la vivienda está en un pequeño municipio (`grupo`).
         - id: arrendamiento_vivienda_habitual_joven
           norma: "Art. 32.12 Ley 10/2017 La Rioja"
-          estado: provisional   # variante del 20 %/400 € para pequeños municipios no modelada
+          estado: confirmado
+          fuente: "Art. 32.12 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/arrendamiento-vivienda-habitual-menores-36-anos.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.10
           limite: 300
           edad_max: 36
+          base_gate: liquidable_general
           base_max_individual: 18030
           base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: arrendamiento_ri
+        - id: arrendamiento_vivienda_habitual_joven_pequenos_municipios
+          norma: "Art. 32.12 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.12 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/arrendamiento-vivienda-habitual-menores-36-anos.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.20
+          limite: 400
+          edad_max: 36
+          requiere_zona_despoblada: true   # pequeños municipios del anexo
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: arrendamiento_ri
+        # Acceso a Internet de jóvenes emancipados (art. 32.9): 30 % del gasto del contrato de alta
+        # suscrito en el año (sin tope en euros), o 40 % si el joven forma una familia monoparental
+        # o reside en un pequeño municipio (`grupo`). Una vez por vivienda y contribuyente.
         - id: acceso_internet_jovenes_emancipados
           norma: "Art. 32.9 Ley 10/2017 La Rioja"
-          estado: provisional   # variante del 40 % (jóvenes de pequeños municipios / primer contrato) y el límite máximo no cotejados
+          estado: confirmado
+          fuente: "Art. 32.9 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por acceso a Internet para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html)"
           tipo: porcentaje_campo
           campo: gastos_internet
           porcentaje: 0.30
           edad_max: 36
+          base_gate: liquidable_general
           base_max_individual: 18030
           base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: internet_ri
+        - id: acceso_internet_jovenes_pequenos_municipios
+          norma: "Art. 32.9 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.9 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por acceso a Internet para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_internet
+          porcentaje: 0.40
+          edad_max: 36
+          requiere_zona_despoblada: true   # pequeños municipios del anexo
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: internet_ri
+        - id: acceso_internet_jovenes_monoparentales
+          norma: "Art. 32.9 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.9 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por acceso a Internet para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_internet
+          porcentaje: 0.40
+          edad_max: 36
+          requiere_monoparental: true      # unidad familiar monoparental del art. 82.1.2.º LIRPF
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: internet_ri
+        # Suministro de luz y gas de jóvenes emancipados (art. 32.10): 15 % del gasto de los
+        # contratos de alta suscritos en el año (sin tope en euros); 20 % en pequeños municipios;
+        # 25 % para jóvenes con familia monoparental (`grupo`).
         - id: suministro_luz_gas_emancipados
           norma: "Art. 32.10 Ley 10/2017 La Rioja"
-          estado: provisional   # variante del 20 % para pequeños municipios y el límite máximo no cotejados
+          estado: confirmado
+          fuente: "Art. 32.10 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por suministro de luz y gas de uso doméstico para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html)"
           tipo: porcentaje_campo
           campo: gastos_luz_gas
           porcentaje: 0.15
           edad_max: 36
+          base_gate: liquidable_general
           base_max_individual: 18030
           base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: luz_gas_ri
+        - id: suministro_luz_gas_emancipados_pequenos_municipios
+          norma: "Art. 32.10 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.10 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por suministro de luz y gas de uso doméstico para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_luz_gas
+          porcentaje: 0.20
+          edad_max: 36
+          requiere_zona_despoblada: true   # pequeños municipios del anexo
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: luz_gas_ri
+        - id: suministro_luz_gas_emancipados_monoparentales
+          norma: "Art. 32.10 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.10 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por suministro de luz y gas de uso doméstico para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_luz_gas
+          porcentaje: 0.25
+          edad_max: 36
+          requiere_monoparental: true      # unidad familiar monoparental del art. 82.1.2.º LIRPF
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: luz_gas_ri
+        # Ejercicio físico y práctica deportiva (art. 32.17): 30 % de los gastos del contribuyente,
+        # su cónyuge y quienes le dan el mínimo, con 300 €; sin límite de renta. 100 % para los
+        # mayores de 65 y las personas con discapacidad >= 33 % (`grupo`).
         - id: fomentar_ejercicio_fisico
           norma: "Art. 32.17 Ley 10/2017 La Rioja"
-          estado: provisional   # 100 % para mayores de 65 o discapacidad >= 33 % no modelado
+          estado: confirmado
+          fuente: "Art. 32.17 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Para fomentar el ejercicio físico y la práctica deportiva» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/fomentar-ejercicio-fisico-practica-deportiva.html)"
           tipo: porcentaje_campo
           campo: gastos_deporte
           porcentaje: 0.30
           limite: 300
+          grupo: deporte_ri
+        - id: fomentar_ejercicio_fisico_mayores_discapacidad
+          norma: "Art. 32.17 Ley 10/2017 La Rioja"
+          estado: provisional   # el 100 % se aplica a todo el gasto declarado si el declarante tiene 65 años o más o discapacidad, no solo al de esa persona
+          fuente: "Art. 32.17 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Para fomentar el ejercicio físico y la práctica deportiva» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/fomentar-ejercicio-fisico-practica-deportiva.html)"
+          tipo: porcentaje_campo
+          campo: gastos_deporte
+          porcentaje: 1.00
+          limite: 300
+          edad_max: 0             # con edad_min_alt: solo >= 65 años o con discapacidad (>= 33 %)
+          edad_min_alt: 65
+          grupo: deporte_ri
         # --- condicionadas al municipio de residencia (pequeños municipios del anexo) ---
         - id: hijo_0_3_pequenos_municipios
           norma: "Art. 32.5 Ley 10/2017 La Rioja"
           estado: provisional   # 100 €/mes: se computan 12 meses por hijo menor de 3 años (sin prorrateo mensual por nacimientos, cumpleaños o traslados)
+          fuente: "Art. 32.5 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por cada hijo de 0 a 3 años de contribuyentes que tengan su residencia o trasladen la misma a pequeños municipios de La Rioja en el periodo impositivo y la mantengan durante un plazo de al menos 3 años consecutivos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/hijo-0-3-anos-residentes-municipios.html)"
           tipo: fija_por_hijo
           importe: 1200
           edad_hijo_max: 2
           requiere_zona_despoblada: true
+          prorratea_progenitores: true
         # Acogimiento familiar (art. 32.4): 300 € por menor en acogimiento de urgencia, temporal o
         # permanente, o guarda con fines de adopción, formalizado en La Rioja, con 183 días o más de
         # convivencia; no si se adopta en el año. En individual, el 50 % cada contribuyente con

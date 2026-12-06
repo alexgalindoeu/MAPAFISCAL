@@ -74,6 +74,7 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #       general y del ahorro (0435 + 0460) en vez de la de bases liquidables (por defecto);
 #     base_gate: "menos_minimo" -> base imponible − mínimo del gravamen autonómico (0520)
 #     base_gate: "liquidable_menos_minimo" -> base liquidable − ese mínimo (0500 + 0510 − 0520)
+#     base_gate: "liquidable_general" -> base liquidable general (0500): la total menos la del ahorro
 #     base_gate: "general_menos_minimo" -> base imponible general − mínimo (0435 − 0519);
 #     base_ahorro_max: tope de la base imponible del ahorro; limite_por_hijo_adicional
 #     gasto_solo_de_quien_cumple (porcentaje_campo): solo el gasto del declarante que cumple
@@ -166,6 +167,9 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # base LIQUIDABLE (general + ahorro) − mínimo del gravamen autonómico (0500 + 0510 − 0520;
     # Cantabria, art. 2 DL 62/2008)
     if (identical(g(d, "base_gate"), "liquidable_menos_minimo")) return(max(0, base_ind - minimo_autonomico))
+    # base liquidable GENERAL (0500), aproximada como la liquidable total menos la base del ahorro
+    # (La Rioja, art. 32: «base liquidable general sometida a tributación según el art. 50»)
+    if (identical(g(d, "base_gate"), "liquidable_general")) return(max(0, base_ind - base_ahorro))
     # base imponible − (mínimo del contribuyente + mínimo por descendientes) (0435 + 0460 −
     # 0511 − 0513; Aragón, arts. 110-2 y 110-5)
     if (identical(g(d, "base_gate"), "menos_minimo_contribuyente_descendientes"))
@@ -541,6 +545,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         for (k in seq_along(desc)) if (es_nacido(desc[[ord[k]]])) {
           val <- val + importe_por_orden(ipo, k) * f_hijo(desc[[ord[k]]])
         }
+        # con importes por orden, el incremento por parto múltiple solo si se fija
+        # `importe_multiple` (La Rioja, art. 32.1: 60 € más por cada hijo)
+        im_o <- g(d, "importe_multiple")
+        if (!is.null(im_o) && isTRUE(hogar$parto_multiple))
+          val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im_o * length(nacidos) else im_o
       } else {
         imp_h <- if (es_conj && !is.null(g(d,"importe_conjunta"))) g(d,"importe_conjunta") else (g(d,"importe") %||% 0)
         val <- sum(vapply(nacidos, function(h) imp_h * f_hijo(h), numeric(1)))

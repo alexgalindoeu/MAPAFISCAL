@@ -120,6 +120,7 @@ const conQuien = de => ({ contribuyente: "el contribuyente", contribuyente_o_des
 function etiquetaBase(d) {
   if (d.base_gate === "menos_minimo") return "la base imponible total menos el mínimo personal y familiar";
   if (d.base_gate === "menos_minimo_contribuyente_descendientes") return "la base imponible total menos el mínimo del contribuyente y el mínimo por descendientes";
+  if (d.base_gate === "liquidable_general") return "la base liquidable general";
   if (d.base_gate === "liquidable_menos_minimo") return "la base liquidable total menos el mínimo personal y familiar";
   if (d.base_gate === "general_menos_minimo") return "la base imponible general menos el mínimo personal y familiar";
   if (d.suma_bases === "imponibles") return "la suma de las bases imponibles general y del ahorro";

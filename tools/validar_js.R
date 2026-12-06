@@ -1438,6 +1438,18 @@ add("cb_liquidable_menos_minimo", "ES-CB", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=46000,cotizacionesSs=2921),
               previsionSocial=list(aportacionIndividual=4000), alquilerViviendaPagos=6000),
          list(id="h1",rol="descendiente",edad=5)))
+# La Rioja: joven monoparental en pequeño municipio — parto múltiple (+60 € por hijo), 0-3 en
+# escuela infantil (base liquidable general <= 18.030 €), alquiler 20 %, internet 40 %, luz y gas 25 %
+add("ri_monoparental_pequeno_municipio", "ES-RI", "monoparental", "no",
+    list({d <- persona("d1","declarante",31, trabajo=list(dinerarias=17500, cotizaciones_ss=1111), alquiler_vivienda_pagos=4500);
+          d$gastos_internet <- 400; d$gastos_luz_gas <- 900; d},
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$gastos_guarderia <- 1500; h},
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=31, trabajo=list(dinerarias=17500,cotizacionesSs=1111), alquilerViviendaPagos=4500,
+              gastosInternet=400, gastosLuzGas=900),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=1500),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)),
+    despoblada = TRUE, parto_multiple = TRUE)
 
 out <- lapply(casos, function(c) list(
   js = c$js,

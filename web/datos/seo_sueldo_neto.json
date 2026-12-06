@@ -7710,7 +7710,67 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 4726,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 4726,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 4726,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -9113,7 +9173,67 @@
      "mas_1000": {
       "irpf": 412.23,
       "neto": 16230.77
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 7913.24,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 7913.24,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 7913.24,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -10516,7 +10636,67 @@
      "mas_1000": {
       "irpf": 1236.23,
       "neto": 16528.77
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 10999.4,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 10999.4,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 10999.4,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -11919,7 +12099,67 @@
      "mas_1000": {
       "irpf": 2350.32,
       "neto": 17284.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 15514.41,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 15514.41,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 15514.41,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -13322,7 +13562,67 @@
      "mas_1000": {
       "irpf": 2590.62,
       "neto": 17979.38
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 17515.74,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 17515.74,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 17515.74,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -14725,7 +15025,67 @@
      "mas_1000": {
       "irpf": 2717.41,
       "neto": 18413.59
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18200.32,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18200.32,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18200.32,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -16128,7 +16488,67 @@
      "mas_1000": {
       "irpf": 2801.93,
       "neto": 18703.07
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18574.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18574.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18574.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -17531,7 +17951,67 @@
      "mas_1000": {
       "irpf": 3295.05,
       "neto": 20079.95
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 20444.8,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 20444.8,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 20444.8,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -18934,7 +19414,67 @@
      "mas_1000": {
       "irpf": 3562.46,
       "neto": 20747.54
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21380,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21380,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21380,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -20337,7 +20877,67 @@
      "mas_1000": {
       "irpf": 3615.94,
       "neto": 20881.06
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21567.04,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21567.04,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21567.04,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -21740,7 +22340,67 @@
      "mas_1000": {
       "irpf": 3829.87,
       "neto": 21415.13
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 22315.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 22315.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 22315.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -23143,7 +23803,67 @@
      "mas_1000": {
       "irpf": 4364.69,
       "neto": 22750.31
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 24185.6,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 24185.6,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 24185.6,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -24546,7 +25266,67 @@
      "mas_1000": {
       "irpf": 4899.51,
       "neto": 24085.49
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 26056,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 26056,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 26056,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -25949,7 +26729,67 @@
      "mas_1000": {
       "irpf": 5434.33,
       "neto": 25420.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 27926.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 27926.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 27926.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -27352,7 +28192,67 @@
      "mas_1000": {
       "irpf": 6236.56,
       "neto": 27423.44
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 30732,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 30732,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 30732,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -28755,7 +29655,67 @@
      "mas_1000": {
       "irpf": 6503.97,
       "neto": 28091.03
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 31667.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 31667.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 31667.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -30158,7 +31118,67 @@
      "mas_1000": {
       "irpf": 7661.01,
       "neto": 30673.99
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 35408,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 35408,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 35408,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -31561,7 +32581,67 @@
      "mas_1000": {
       "irpf": 8339.82,
       "neto": 31865.18
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 37278.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 37278.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 37278.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -32964,7 +34044,67 @@
      "mas_1000": {
       "irpf": 9363.08,
       "neto": 33646.92
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 40084,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 40084,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 40084,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -34367,7 +35507,67 @@
      "mas_1000": {
       "irpf": 11083.48,
       "neto": 36601.52
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 44760,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 44760,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 44760,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -35770,7 +36970,67 @@
      "mas_1000": {
       "irpf": 14559.53,
       "neto": 42475.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 54180.74,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 54180.74,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 54180.74,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -37173,7 +38433,67 @@
      "mas_1000": {
       "irpf": 18772.22,
       "neto": 48229.52
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 64164.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 64164.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 64164.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -38576,7 +39896,67 @@
      "mas_1000": {
       "irpf": 23462.35,
       "neto": 53518.39
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 74147.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 74147.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 74147.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -39979,7 +41359,67 @@
      "mas_1000": {
       "irpf": 32841.32,
       "neto": 64094.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 94111.38,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 94111.38,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 94111.38,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {

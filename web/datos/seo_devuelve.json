@@ -289,12 +289,15 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "nacimiento_adopcion",
+      "titulo": "Por nacimiento y adopción de hijos"
+     }
     ],
     "ahorro": {
-     "20000": 910,
-     "35000": 910,
-     "60000": 910
+     "20000": 1510,
+     "35000": 1510,
+     "60000": 1510
     }
    },
    "ES-VC": {
@@ -2362,10 +2365,13 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual_joven",
+      "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años"
+     }
     ],
     "ahorro": {
-     "20000": 0,
+     "20000": 300,
      "35000": 0,
      "60000": 0
     }

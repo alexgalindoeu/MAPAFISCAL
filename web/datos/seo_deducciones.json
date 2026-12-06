@@ -2053,6 +2053,186 @@
     }
    ]
   },
+  "ES-RI": {
+   "territorio": "ES-RI",
+   "nombre": "La Rioja",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por nacimiento y adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/nacimiento-adopcion-hijos.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.1 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 32.1 Ley 10/2017 La Rioja",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 600,
+        "2": 750,
+        "3+": 900
+       },
+       "importe_multiple": 60,
+       "multiple_por_hijo": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/arrendamiento-vivienda-habitual-menores-36-anos.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.12 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual_joven",
+       "norma": "Art. 32.12 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.1,
+       "limite": 300,
+       "edad_max": 36,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "arrendamiento_ri"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_joven_pequenos_municipios",
+       "norma": "Art. 32.12 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 400,
+       "edad_max": 36,
+       "requiere_zona_despoblada": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "arrendamiento_ri"
+      }
+     ]
+    },
+    {
+     "titulo": "Por acceso a Internet para los jóvenes emancipados",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.9 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "acceso_internet_jovenes_emancipados",
+       "norma": "Art. 32.9 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_internet",
+       "porcentaje": 0.3,
+       "edad_max": 36,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "internet_ri"
+      },
+      {
+       "id": "acceso_internet_jovenes_pequenos_municipios",
+       "norma": "Art. 32.9 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_internet",
+       "porcentaje": 0.4,
+       "edad_max": 36,
+       "requiere_zona_despoblada": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "internet_ri"
+      },
+      {
+       "id": "acceso_internet_jovenes_monoparentales",
+       "norma": "Art. 32.9 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_internet",
+       "porcentaje": 0.4,
+       "edad_max": 36,
+       "requiere_monoparental": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "internet_ri"
+      }
+     ]
+    },
+    {
+     "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.10 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "suministro_luz_gas_emancipados",
+       "norma": "Art. 32.10 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_luz_gas",
+       "porcentaje": 0.15,
+       "edad_max": 36,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "luz_gas_ri"
+      },
+      {
+       "id": "suministro_luz_gas_emancipados_pequenos_municipios",
+       "norma": "Art. 32.10 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_luz_gas",
+       "porcentaje": 0.2,
+       "edad_max": 36,
+       "requiere_zona_despoblada": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "luz_gas_ri"
+      },
+      {
+       "id": "suministro_luz_gas_emancipados_monoparentales",
+       "norma": "Art. 32.10 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_luz_gas",
+       "porcentaje": 0.25,
+       "edad_max": 36,
+       "requiere_monoparental": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "luz_gas_ri"
+      }
+     ]
+    }
+   ]
+  },
   "ES-VC": {
    "territorio": "ES-VC",
    "nombre": "Comunitat Valenciana",

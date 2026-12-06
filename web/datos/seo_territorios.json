@@ -1012,8 +1012,8 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 9,
-    "provisionales": 7,
+    "modeladas": 15,
+    "provisionales": 2,
     "pendientes": 15
    }
   },

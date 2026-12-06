@@ -2478,3 +2478,23 @@ tributación conjunta).
   liquidable es 37.429 € y el mínimo autonómico 7.950 €: 29.479 € < 31.485 € → monoparental
   **200 €** (con la base imponible no entraba); alquiler 10 % × 6.000 = **600 €** (límite de
   conjunta).
+
+### La Rioja (Ley 10/2017)
+
+- **Límite de renta (arts. 32.6, 9, 10 y 12).** Base liquidable **general** (0500) ≤ 18.030 /
+  30.050 € y base liquidable del ahorro ≤ 1.800 €: nueva puerta `base_gate: liquidable_general`
+  (R y JS; la liquidable total menos la del ahorro). La de 0 a 3 años en escuelas infantiles
+  (32.6) no llevaba límite de renta: madre sola con sueldo de 18.000 € y 2.000 € de escuela,
+  20 % = **400 €**; con 26.000 €, **0**.
+- **Variantes de pequeños municipios y monoparentales.** Alquiler de menores de 36: 10 % con
+  300 €, o 20 % con 400 € en pequeño municipio. Internet: 30 %, o 40 % para jóvenes monoparentales
+  o en pequeño municipio. Luz y gas: 15 %, 20 % en pequeño municipio, 25 % para jóvenes
+  monoparentales. Se aplica la mayor (`grupo`).
+- **Parto múltiple (art. 32.1).** 60 € más por cada hijo: gemelos, primer y segundo hijo, 600 +
+  750 + 2 × 60 = **1.470 €** (el motor ya admite `importe_multiple` con `importes_por_orden`).
+- **Caso R ↔ JS `ri_monoparental_pequeno_municipio`.** Madre sola de 31 años en pequeño municipio,
+  sueldo de 17.500 € (base liquidable general 9.776,75 €), gemelos nacidos en el año (1.500 € de
+  escuela infantil), 4.500 € de alquiler, 400 € de internet y 900 € de luz y gas: nacimiento
+  **1.470 €**, escuela 20 % × 1.500 = **300 €**, alquiler 20 % × 4.500 = 900 → **400 €**,
+  internet 40 % × 400 = **160 €**, luz y gas 25 % × 900 = **225 €** y 0-3 en pequeño municipio
+  2 × 1.200 = **2.400 €**.

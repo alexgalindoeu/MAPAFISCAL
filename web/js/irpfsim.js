@@ -390,6 +390,7 @@
     // base_gate: liquidable_menos_minimo -> base liquidable − mínimo autonómico (0500 + 0510 − 0520; Cantabria)
     const basePuerta = d => d.base_gate === "menos_minimo" ? Math.max(0, baseImp - minAut)
       : d.base_gate === "liquidable_menos_minimo" ? Math.max(0, num(baseTotal) - minAut)
+      : d.base_gate === "liquidable_general" ? Math.max(0, num(baseTotal) - baseAhorro)   // 0500 (La Rioja)
       : d.base_gate === "menos_minimo_contribuyente_descendientes" ? Math.max(0, baseImp - num(minimoContribDesc != null ? minimoContribDesc : minimo))
       : d.base_gate === "general_menos_minimo" ? Math.max(0, baseImp - baseAhorro - num(minimo))
       : (d.suma_bases === "imponibles" ? baseImp : baseTotal);
@@ -633,6 +634,11 @@
           const ord = desc.slice().sort((a, b) => num(b.edad, 0) - num(a.edad, 0));
           val = 0;
           ord.forEach((h, k) => { if (esNacido(h)) val += num(importePorOrden(d.importes_por_orden, k + 1)) * fHijo(h); });
+          // incremento por parto múltiple solo si se fija importe_multiple (La Rioja, art. 32.1)
+          if (d.importe_multiple != null && hogar.partoMultiple) {
+            const nN = desc.filter(esNacido).length;
+            val += d.multiple_por_hijo ? num(d.importe_multiple) * nN : num(d.importe_multiple);
+          }
         } else {
           const impH = (esConj && d.importe_conjunta != null) ? d.importe_conjunta : num(d.importe);
           val = desc.filter(esNacido).reduce((s, h) => s + impH * fHijo(h), 0);

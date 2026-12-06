@@ -463,11 +463,13 @@ puerta_renta <- function(d, l) {
     else if (identical(d$base_gate, "menos_minimo_contribuyente_descendientes")) "imponible_menos_minimo_contribuyente_descendientes"
     else if (identical(d$base_gate, "general_menos_minimo")) "general_menos_minimo"
     else if (identical(d$base_gate, "liquidable_menos_minimo")) "liquidable_menos_minimo"
+    else if (identical(d$base_gate, "liquidable_general")) "liquidable_general"
     else if (identical(d$suma_bases, "imponibles")) "imponible" else "liquidable"
   valor <- switch(tipo,
     imponible_menos_minimo = max(0, bimp - l$minimo_personal_familiar_autonomico$total),
     imponible_menos_minimo_contribuyente_descendientes = max(0, bimp - m$contribuyente - m$descendientes),
     general_menos_minimo = max(0, l$base_imponible_general - m$total),
+    liquidable_general = l$base_liquidable_general,
     liquidable_menos_minimo = max(0, l$base_liquidable_general + l$base_liquidable_ahorro -
                                     l$minimo_personal_familiar_autonomico$total),
     imponible = bimp,
