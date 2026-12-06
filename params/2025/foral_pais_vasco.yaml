@@ -132,18 +132,32 @@ comun:
     importe: 1500
 
   capital_inmobiliario:
-    norma: "Art. 32 NF 13/2013 y equivalentes; NF 2/2025, 3/2025, 1/2025 (efectos 2025)"
-    fuente: "Bizkaia: Hacienda Foral de Bizkaia, preguntas frecuentes de bizkaia.eus sobre el arrendamiento de vivienda (normativa vigente desde el 01-01-2025): bonificación del 30 %, del 70 % en zona tensionada con renta limitada al índice de referencia y del 70 % en Bizigune, ASAP o programas similares"
-    # Provisional (24-11-2026): se retira la cita de un despacho (no oficial). La web de la
-    # Hacienda Foral de Bizkaia respalda el 30 % y los dos 70 %; falta la fuente oficial de
-    # Gipuzkoa y Araba y la del 20 % general (que la web de Bizkaia da como régimen hasta
-    # 2024). Las cifras no cambian hasta cotejar las tres normas forales.
-    estado: provisional
-    bonificacion_general: 0.20          # gasto/bonificación a tanto alzado sobre ingresos íntegros
+    norma: "Art. 32 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba, en la redacción de la revisión fiscal de 2025 (NF 2/2025 Bizkaia; NF 1/2025 Gipuzkoa, art. 3.Uno; NF 3/2025 Araba, art. 1.Dos), con efectos 1-1-2025"
+    fuente: "Bizkaia: Hacienda Foral de Bizkaia, preguntas frecuentes de bizkaia.eus sobre el arrendamiento de vivienda (normativa vigente desde el 01-01-2025): bonificación del 30 %, del 70 % en zona tensionada con renta limitada al índice de referencia y del 70 % en Bizigune, ASAP o programas similares / Gipuzkoa: NF 1/2025, de 9 de mayo, art. 3.Uno, nueva redacción del art. 32 NF 3/2014, apartados 1 a 4 (BOG 15-05-2025) / Araba: NF 3/2025, de 9 de abril, art. 1.Dos, nueva redacción del art. 32 NF 33/2013, apartados 1 a 3 (BOTHA n.º 44, 16-04-2025)"
+    # Confirmado (06-12-2026) con el texto del boletín de Gipuzkoa y Araba (los dos iguales):
+    #   - 30 % de los ingresos íntegros en el arrendamiento de vivienda del art. 2 LAU;
+    #   - 70 % si la vivienda está en zona tensionada y la renta se limita a los índices de
+    #     referencia, o si la persona arrendadora la limita voluntariamente a esos índices o a
+    #     los precios de intermediación pública;
+    #   - 70 % en Bizigune, ASAP y programas públicos similares;
+    #   - 20 % en las demás viviendas (las que no se arriendan como vivienda permanente, p. ej.
+    #     de temporada), si no hay actividad económica.
+    #   Solo son deducibles los intereses y demás gastos de financiación (y, en las de los
+    #   apartados del 30 % y del 70 % de zona tensionada, la prima del seguro de impago hasta
+    #   300 €, no modelada), y la suma de bonificación y gastos no puede dar un rendimiento neto
+    #   negativo por inmueble. En los demás inmuebles se deducen los gastos necesarios y la
+    #   amortización, con el mismo tope de cero por inmueble.
+    #   Bizkaia: la web de su Hacienda respalda el 30 % y los dos 70 %; el 20 % de las demás
+    #   viviendas y el tope de cero no se han podido cotejar con el BOB (ver override).
+    #   No modelados: los contratos anteriores al 9-5-1985 (50 % / 40 %) ni la deducción del
+    #   18 % por rehabilitar la vivienda arrendada (art. 87 bis).
+    estado: confirmado
+    bonificacion_general: 0.20          # demás viviendas (no arrendadas como vivienda permanente)
     bonificacion_vivienda_habitual: 0.30
     bonificacion_zona_tensionada: 0.70
     bonificacion_programas_publicos: 0.70
     deduce_gastos_financieros: true     # además de la bonificación, intereses reales
+    neto_no_negativo_por_inmueble: true
 
   coeficientes_actualizacion_inmuebles:
     norma: "Art. 45 NF 13/2013 y equivalentes + tabla anual (Norma Foral de Presupuestos)"
@@ -291,6 +305,13 @@ overrides:
       fuente: "BOB 30-12-2023; Hacienda Foral de Bizkaia, ficha KA-01510 (columna «2024 y 2025»: 888 / 1.268 / 1.521 / 1.897)"
       estado: confirmado
       grado_75_40_puntos_o_gran_dependencia: 1897   # Gipuzkoa: 2.040
+    capital_inmobiliario:
+      # Provisional: la Hacienda Foral de Bizkaia respalda en su web el 30 % y los dos 70 %, pero
+      # el texto del art. 32 de la NF 13/2013 en la redacción de la NF 2/2025 (BOB n.º 75,
+      # 22-04-2025) no se ha podido cotejar (bizkaia.eus no es accesible desde la sesión del
+      # 06-12-2026): faltan el 20 % de las demás viviendas y el tope de cero por inmueble, que se
+      # toman de Gipuzkoa y Araba.
+      estado: provisional
 
   ES-PV-SS:
     nombre: "Gipuzkoa"
@@ -329,4 +350,8 @@ overrides:
       grado_75_15_39_puntos_o_dependencia_severa: 1756.75
       grado_75_40_puntos_o_gran_dependencia: 2191.03
     minoracion_cuota: { estado: confirmado }
-    # Especialidad: bonificación 35 % arrendamiento en zona de despoblación (art. 32 NF 33/2013).
+    capital_inmobiliario:
+      # Art. 32.1 NF 33/2013 (NF 3/2025, art. 1.Dos; BOTHA n.º 44, 16-04-2025): el 30 % del
+      # arrendamiento de vivienda sube al 35 % si la vivienda está en las zonas o núcleos de la
+      # DA 34.ª (despoblación). No modelado: el hogar no dice si la vivienda arrendada está ahí.
+      bonificacion_vivienda_zona_despoblacion: 0.35

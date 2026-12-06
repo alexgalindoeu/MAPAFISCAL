@@ -2633,3 +2633,53 @@ caso de parto múltiple**. El motor sumaba 360 € una sola vez; ahora 300 + 60 
 (`multiple_por_hijo`). Test en `test-ded-cv-ga.R` y caso `ga_gemelos_renta_media`:
 monoparental con 60.000 € de trabajo y gemelos nacidos en el año, 60.000 − 3.810 − 2.000 −
 16.250 = 37.940 > 22.000 → 2 × 360 = **720 €** (sin el 20 % de municipio pequeño).
+## Forales vascos: fuentes propias y arrendador (2026-12-06)
+
+Tests en `tests/testthat/test-foral-arrendador.R`; casos `pv_arrendador_*` y `pv_edad*` en
+`tools/validar_js.R`.
+
+**Alquiler como arrendador (art. 32 de las NF del IRPF, redacción de 2025).** Cotejado con el
+boletín: NF 1/2025 de Gipuzkoa, art. 3.Uno (BOG 15-05-2025), y NF 3/2025 de Araba, art. 1.Dos
+(BOTHA n.º 44, 16-04-2025); el art. 32 no cambia en 2026 (la NF 21/2025 de Araba solo retoca la
+redacción del párrafo de gastos). Bonificación sobre los **ingresos íntegros** de cada inmueble:
+30 % en el arrendamiento de vivienda del art. 2 LAU; 70 % en zona tensionada con la renta
+limitada a los índices de referencia (o limitada voluntariamente) y en Bizigune, ASAP y
+programas públicos; 20 % en las demás viviendas. Solo se deducen los gastos de financiación, y
+**la suma de bonificación y gastos no puede dar un rendimiento neto negativo por inmueble**
+(tampoco en los demás inmuebles, con sus gastos necesarios). Antes el motor dejaba el neto
+negativo y, si los ingresos no cubrían todos los gastos, ni siquiera aplicaba la bonificación.
+Araba sube el 30 % al 35 % en las zonas de despoblación de la DA 34.ª (no modelado). Bizkaia:
+su Hacienda respalda en su web el 30 % y los dos 70 %; el texto del BOB (NF 2/2025) no se ha
+podido cotejar en esta sesión, así que su bloque queda `provisional`.
+
+Arrendador de 50 años, 28.000 € de sueldo y 1.778 € de cotizaciones, con cuatro inmuebles:
+
+| Inmueble | Cálculo | Rendimiento neto |
+|---|---|---:|
+| Vivienda LAU: 9.600 € de ingresos, 1.200 € de intereses, 900 € de otros gastos | 9.600 × 70 % − 1.200 (los 900 € no se deducen) | 5.520,00 |
+| Vivienda en zona tensionada: 3.000 € y 2.500 € de intereses | 3.000 × 30 % − 2.500 = −1.600 → 0 | 0,00 |
+| Otra vivienda (temporada): 4.000 € y 300 € de intereses | 4.000 × 80 % − 300 | 2.900,00 |
+| Local: 2.000 € y 3.000 € de gastos | 2.000 − 3.000 = −1.000 → 0 | 0,00 |
+| **Total** | | **8.420,00** |
+
+Trabajo: 28.000 − 1.778 = 26.222 > 23.000 → bonificación de 3.000 €; RNT 23.222. Base
+liquidable general 23.222 + 8.420 = 31.642 (igual en los tres territorios):
+
+| Ejercicio | Cuota íntegra | Minoración | Cuota líquida |
+|---|---|---:|---:|
+| 2025 | 17.720 × 23 % + 13.922 × 28 % = 7.973,76 | 1.583 | 6.390,76 |
+| 2026 | 18.080 × 23 % + 13.562 × 28 % = 7.955,76 | 1.615 | 6.340,76 |
+
+**Deducción por edad en Bizkaia y Araba.** Pensionista con 24.000 € de rendimientos del
+trabajo: bonificación de 3.000 € (diferencia > 23.000), base imponible 21.000 €, en el tramo
+decreciente de 20.000 a 30.000 €:
+
+| Ejercicio | Edad | Deducción | Cuota líquida |
+|---|---|---|---:|
+| 2025 | 70 | 385 − 0,0385 × 1.000 = 346,50 | 4.994 − 1.583 − 346,50 = 3.064,50 |
+| 2025 | 78 | 700 − 0,07 × 1.000 = 630,00 | 4.994 − 1.583 − 630 = 2.781,00 |
+| 2026 | 70 | 393 − 0,0393 × 1.000 = 353,70 | 4.976 − 1.615 − 353,70 = 3.007,30 |
+| 2026 | 78 | 714 − 0,0714 × 1.000 = 642,60 | 4.976 − 1.615 − 642,60 = 2.718,40 |
+
+(Cuota íntegra 2025: 17.720 × 23 % + 3.280 × 28 % = 4.994; 2026: 18.080 × 23 % + 2.920 × 28 % =
+4.976.)
