@@ -59,3 +59,24 @@ test_that("CLM: acogimiento de menores 500/600 € y de mayores 600 €, con lí
   d2 <- liquidar(h(20000), modo = "individual")$deducciones_autonomicas$detalle   # bases imponibles 15.570,05 > 12.500
   expect_null(d2$acogimiento_familiar_menores); expect_null(d2$acogimiento_no_remunerado_mayores_65)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_cm <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-CM", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Castilla-La Mancha: donativos, sociedades mercantiles y economía social (arts. 10, 11, 11 bis, 12 sexies y 12 septies) [modo rápido]", {
+  expect_equal(ded_rapido_cm(list(donativos_cooperacion_social_cm = 1000))$donativos_cooperacion_social, 150)
+  expect_equal(ded_rapido_cm(list(donativos_investigacion = 1000))$donativos_i_d_i, 150)
+  expect_equal(ded_rapido_cm(list(donativos_patrimonio_cultural = 1000))$donativos_patrimonio_cultural, 150)
+  expect_equal(ded_rapido_cm(list(inversion_nueva_creacion = 30000))$inversion_sociedades_mercantiles, 4000)
+  expect_equal(ded_rapido_cm(list(inversion_economia_social = 10000))$inversion_economia_social, 2000)
+})

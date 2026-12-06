@@ -411,7 +411,34 @@
     gastos_defensa_juridica_laboral: "Abogado en un juicio laboral (despido, fin de contrato o reclamación de cantidades)",
     donativos_ecologicos_an: "Donativos a entidades de defensa del medio ambiente inscritas en Andalucía",
     inversion_nueva_creacion_an: "Inversión en acciones de empresas andaluzas nuevas o que amplían capital",
-    inversion_universidades_an: "Inversión en empresas creadas o participadas por universidades o centros de investigación"
+    inversion_universidades_an: "Inversión en empresas creadas o participadas por universidades o centros de investigación",
+    donativos_ecologicos_investigacion_ar: "Donativos a entidades aragonesas de medio ambiente o de investigación científica",
+    inversion_economia_social: "Aportaciones para ser socio de cooperativas u otras entidades de economía social de tu comunidad",
+    inversion_nueva_creacion: "Inversión en acciones de empresas nuevas o que amplían capital, con sede en tu comunidad",
+    gastos_certificacion_forestal: "Certificación de gestión forestal sostenible de tus montes",
+    adquisicion_vehiculo_electrico: "Compra de un vehículo eléctrico o híbrido enchufable nuevo (lo pagado este año, sin ayudas)",
+    gastos_vitales_joven: "Gastos de vivienda, suministros, estudios, transporte, tecnología, deporte y cultura, si tienes 35 años o menos",
+    donativos_tercer_sector: "Donativos a entidades del tercer sector de acción social",
+    donativos_ecologicos: "Donativos a entidades de defensa del medio ambiente de tu comunidad",
+    donativos_patrimonio_cultural: "Donativos para conservar el patrimonio cultural o histórico de tu comunidad",
+    donativos_cultura_deporte: "Donativos a entidades culturales, deportivas o de investigación de tu comunidad (o patrocinio de deportistas)",
+    obras_mejora_vivienda_cb: "Obras de mejora en viviendas de tu propiedad en Cantabria (eficiencia, accesibilidad, instalaciones)",
+    donativos_fundaciones_cb: "Donativos a fundaciones de Cantabria o a asociaciones de apoyo a personas con discapacidad",
+    donativos_cantabria_coopera: "Donativos al Fondo Cantabria Coopera",
+    donativos_cooperacion_social_cm: "Donativos a entidades de cooperación internacional, lucha contra la pobreza o ayuda a personas con discapacidad",
+    donativos_fundaciones_cyl: "Donativos a fundaciones de Castilla y León o para su patrimonio histórico o natural",
+    intereses_prestamo_master_agaur: "Intereses de préstamos de la AGAUR para estudios de máster o doctorado",
+    gastos_alta_internet: "Internet de alta velocidad contratado este año por primera vez (alta y cuotas)",
+    donativos_mecenazgo: "Donativos a proyectos de mecenazgo de tu comunidad",
+    donativos_investigacion_biosanitaria: "Donativos para investigación biosanitaria",
+    gastos_gafas_hijos: "Gafas graduadas o lentillas de tus hijos menores de 12 años",
+    gastos_enfermedades_raras: "Tratamiento y cuidado de una enfermedad rara (tuya o de tu familia)",
+    gastos_patrimonio_historico_propio: "Obras de conservación en bienes del patrimonio histórico de tu propiedad",
+    gastos_ela: "Diagnóstico y tratamiento de la ELA (tuya o de tu familia)",
+    cuotas_organizacion_agraria: "Cuotas a una organización profesional agraria",
+    gastos_bucodental: "Dentista (tratamientos no estéticos)",
+    gastos_salud_mental: "Atención de salud mental (psicología, psiquiatría)",
+    gastos_gafas_lentillas: "Gafas graduadas, lentillas y líquidos de limpieza"
   };
   // campos que se cuentan por unidades, no en euros
   const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
@@ -420,7 +447,8 @@
     "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
     "precio_adquisicion_vivienda_despoblacion", "inversion_nueva_creacion_md", "inversion_laborales_cooperativas_md",
     "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",
-    "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an"]);
+    "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an",
+    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
   // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
   // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios

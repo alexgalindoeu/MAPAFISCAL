@@ -99,3 +99,21 @@ test_that("Cataluña: alquiler (art. 612-3), límite de 1.000 € en conjunta si
   d <- liquidar(h, modo = "conjunta")$deducciones_autonomicas$detalle
   expect_equal(d$arrendamiento_vivienda_habitual, 1000)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_ct <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-CT", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Cataluña: intereses de préstamos de máster y donaciones ambientales (arts. 612-5 y 612-8) [modo rápido]", {
+  expect_equal(ded_rapido_ct(list(intereses_prestamo_master_agaur = 800))$intereses_prestamos_master_doctorado, 800)
+  expect_equal(ded_rapido_ct(list(donativos_ecologicos = 1000))$donaciones_medio_ambiente_patrimonio_natural, 150)
+})

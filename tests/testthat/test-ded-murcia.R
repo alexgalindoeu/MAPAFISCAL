@@ -116,3 +116,32 @@ test_that("Murcia: acogimiento no remunerado de mayores o con discapacidad 600 �
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores, 300)
   expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_no_remunerado_mayores, 600)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_mc <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-MC", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Murcia: donativos, inversión, internet, gafas, deporte, enfermedades raras y veterinario (art. 1) [modo rápido]", {
+  expect_equal(ded_rapido_mc(list(donativos_mecenazgo = 1000))$donativos_patrimonio_cultural, 500)
+  expect_equal(ded_rapido_mc(list(donativos_investigacion_biosanitaria = 1000))$donativos_investigacion_biosanitaria, 500)
+  expect_equal(ded_rapido_mc(list(inversion_nueva_creacion = 10000))$inversion_entidades_nueva_creacion, 2000)
+  expect_equal(ded_rapido_mc(list(inversion_economia_social = 10000))$inversion_economia_social, 2000)
+  expect_equal(ded_rapido_mc(list(gastos_alta_internet = 600), municipio = 10000)$gastos_acceso_internet, 180)
+  expect_null(ded_rapido_mc(list(gastos_alta_internet = 600), municipio = 20000)$gastos_acceso_internet)
+  expect_equal(ded_rapido_mc(list(gastos_gafas_hijos = 500))$cristales_graduados_lentes, 100)
+  expect_equal(ded_rapido_mc(list(gastos_deporte = 400), bruto = 20000)$practica_deporte, 120)
+  expect_equal(ded_rapido_mc(list(gastos_deporte = 400), edad = 66, bruto = 20000)$practica_deporte_mayores_65, 150)
+  expect_null(ded_rapido_mc(list(gastos_deporte = 400), bruto = 40000)$practica_deporte)
+  expect_equal(ded_rapido_mc(list(gastos_enfermedades_raras = 500))$enfermedades_raras, 300)
+  expect_equal(ded_rapido_mc(list(gastos_veterinarios = 500), bruto = 20000)$gastos_veterinarios, 100)
+  expect_equal(ded_rapido_mc(list(), bruto = 20000, hijo = {h <- persona("h1", "descendiente", 10); h$gastos_idiomas <- 1000; h})$gastos_ensenanza_idiomas, 150)
+})

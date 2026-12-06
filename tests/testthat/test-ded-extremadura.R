@@ -76,3 +76,22 @@ test_that("Extremadura: acogimiento de menores 250 € por menor, a partes igual
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_menores, 125)
   expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_menores, 250)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_ex <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-EX", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Extremadura: inversión en sociedades y donaciones culturales (arts. 11 y 11 quinquies) [modo rápido]", {
+  expect_equal(ded_rapido_ex(list(inversion_nueva_creacion = 30000))$inversion_acciones_constitucion_ampliacion, 4000)
+  expect_equal(ded_rapido_ex(list(donativos_cultura_deporte = 1000))$donaciones_culturales_deportistas, 200)
+  expect_equal(ded_rapido_ex(list(donativos_cultura_deporte = 5000))$donaciones_culturales_deportistas, 500)
+})

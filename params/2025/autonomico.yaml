@@ -547,18 +547,40 @@ territorios:
           solo_hijos_con: adopcion_internacional
           importe: 600
           prorratea_progenitores: true
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: donaciones_ecologicas_i_d_i
+          norma: "Art. 110-6 DL 1/2005 Aragón"
+          estado: confirmado
+          fuente: "Art. 110-6 DL 1/2005 Aragón, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/donaciones-finalidad-ecologica-investi-desarrollo-tecnico.html)"
+          tipo: porcentaje_campo
+          campo: donativos_ecologicos_investigacion_ar
+          porcentaje: 0.2
+          limite_pct_cuota_autonomica: 0.1
+        - id: inversion_mab
+          norma: "Art. 110-8 DL 1/2005 Aragón"
+          estado: confirmado
+          fuente: "Art. 110-8 DL 1/2005 Aragón, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/inversion-acciones-entidades-cotizan-mercado-bursatil.html)"
+          tipo: porcentaje_campo
+          campo: inversion_mab
+          porcentaje: 0.2
+          limite: 10000
+        - id: inversion_economia_social
+          norma: "Art. 110-19 DL 1/2005 Aragón"
+          estado: confirmado
+          fuente: "Art. 110-19 DL 1/2005 Aragón, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por inversión en entidades de la economía social» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/inversion-entidades-economia-social.html)"
+          tipo: porcentaje_campo
+          campo: inversion_economia_social
+          porcentaje: 0.2
+          limite: 4000
       pendientes:
         - nacimiento_adopcion_hijo_discapacidad         # necesita marcar discapacidad del recién nacido
         - libros_texto_material_escolar                 # tabla de límites por tramo de base (no modelada)
         - clases_apoyo_refuerzo                         # tabla de límites por tramo de base (no modelada)
         - adquisicion_rehabilitacion_vivienda_nucleos_rurales   # condicionada a municipio
-        - arrendamiento_vivienda_social_arrendador
-        - donaciones_ecologicas_i_d_i
-        - vivienda_victimas_terrorismo
-        - inversion_entidades_nueva_creacion
-        - inversion_mab
-        - inversion_economia_social
-        - formacion_autonomia_menores_discapacidad
+        - arrendamiento_vivienda_social_arrendador      # deducción del arrendador sobre la cuota de esos rendimientos (no modelada)
+        - vivienda_victimas_terrorismo                  # normativa estatal de vivienda de 2012 (base y límite) no modelada
+        - inversion_entidades_nueva_creacion            # solo sobre lo que exceda la base estatal del art. 68.1 LIRPF (no modelado)
+        - formacion_autonomia_menores_discapacidad      # límites por tramos de base y familia numerosa
         - regimen_fiscalidad_diferenciada               # importes incrementados por municipio (no modelado)
 
   ES-AS:
@@ -714,20 +736,94 @@ territorios:
           suma_bases: imponibles
           base_max_individual: 26000
           base_max_conjunta: 37000
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: certificacion_forestal_sostenible
+          norma: "Art. 14 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 14 DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por certificación de la gestión forestal sostenible» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/certificacion-gestion-forestal-sostenible.html)"
+          tipo: porcentaje_campo
+          campo: gastos_certificacion_forestal
+          porcentaje: 0.3
+          limite: 1000
+        - id: vehiculos_electricos
+          norma: "Art. 14 undecies DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 14 undecies DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por adquisición de vehículos eléctricos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-vehiculos-electricos.html)"
+          tipo: porcentaje_campo
+          campo: adquisicion_vehiculo_electrico
+          porcentaje: 0.15
+          base_maxima: 50000
+        - id: gastos_vitales_hasta_25
+          norma: "Art. 14 sexdecies DL 2/2014 Asturias"
+          estado: provisional   # «base imponible» como suma de bases imponibles; tramos de edad 25 / 26-30 / 31-35 (la ley solapa los 30)
+          fuente: "Art. 14 sexdecies DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html)"
+          tipo: porcentaje_campo
+          campo: gastos_vitales_joven
+          porcentaje: 1.0
+          limite: 2000
+          edad_max: 25
+          gasto_solo_de_quien_cumple: true
+          suma_bases: imponibles
+          base_max_individual: 28000
+          base_max_conjunta: 28000
+          grupo: gastos_vitales_as
+        - id: gastos_vitales_26_30
+          norma: "Art. 14 sexdecies DL 2/2014 Asturias"
+          estado: provisional   # ver gastos_vitales_hasta_25
+          fuente: "Art. 14 sexdecies DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html)"
+          tipo: porcentaje_campo
+          campo: gastos_vitales_joven
+          porcentaje: 1.0
+          limite: 1500
+          edad_min: 26
+          edad_max: 30
+          gasto_solo_de_quien_cumple: true
+          suma_bases: imponibles
+          base_max_individual: 28000
+          base_max_conjunta: 28000
+          grupo: gastos_vitales_as
+        - id: gastos_vitales_31_35
+          norma: "Art. 14 sexdecies DL 2/2014 Asturias"
+          estado: provisional   # ver gastos_vitales_hasta_25
+          fuente: "Art. 14 sexdecies DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html)"
+          tipo: porcentaje_campo
+          campo: gastos_vitales_joven
+          porcentaje: 1.0
+          limite: 1000
+          edad_min: 31
+          edad_max: 35
+          gasto_solo_de_quien_cumple: true
+          suma_bases: imponibles
+          base_max_individual: 28000
+          base_max_conjunta: 28000
+          grupo: gastos_vitales_as
+        - id: inversion_entidades_nueva_creacion
+          norma: "Art. 14 octodecies DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 14 octodecies DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/inversion-adquisicion-acciones-participaciones-sociales-creacion.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.3
+          limite: 6000
+        - id: enfermedad_celiaca
+          norma: "Art. 14 novodecies DL 2/2014 Asturias"
+          estado: provisional   # «base imponible» tomada como suma de bases imponibles general y del ahorro
+          fuente: "Art. 14 novodecies DL 2/2014 Asturias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos derivados de la enfermedad celíaca diagnosticada» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-derivados-enfermedad-celiaca-diagnosticada.html)"
+          tipo: fija_por_persona_flag
+          flag: enfermedad_celiaca
+          importe: 100
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
       pendientes:
         - libros_texto_material_escolar          # tabla de límites por tramo de base (no modelada)
-        - adquisicion_adecuacion_vivienda_discapacidad
-        - inversion_vivienda_protegida
-        - certificacion_forestal_sostenible
+        - adquisicion_adecuacion_vivienda_discapacidad   # base y límite de la normativa de vivienda (no modelado)
+        - inversion_vivienda_protegida                   # importe por vivienda protegida con varios años (no modelado)
         - autonomos_concejos_despoblamiento                # condicionada a concejo
         - transporte_publico_concejos_despoblamiento       # condicionada a concejo
-        - gastos_formacion_i_d
-        - traslado_domicilio_fiscal_a_asturias
-        - vehiculos_electricos
-        - gastos_vitales_hasta_35
-        - fallecimiento_progenitor_accidente_laboral
-        - inversion_entidades_nueva_creacion
-        - enfermedad_celiaca
+        - gastos_formacion_i_d                            # requisitos de trabajo cualificado y traslado (no modelados)
+        - traslado_domicilio_fiscal_a_asturias            # datos de traslado y de varios años
+        - fallecimiento_progenitor_accidente_laboral      # necesita el dato del fallecimiento por accidente laboral
 
   ES-IB:
     nombre: "Illes Balears"
@@ -808,6 +904,31 @@ territorios:
           descendiente_edad_max: 5
           base_max_individual: 33000
           base_max_conjunta: 52800
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: donaciones_i_d_i
+          norma: "Art. 5 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 5 DL 1/2014 Illes Balears, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/donaciones-determinadas-entidades-destinadas-investigacion.html)"
+          tipo: porcentaje_campo
+          campo: donativos_investigacion
+          porcentaje: 0.25
+          limite_pct_cuota_autonomica: 0.15
+        - id: donaciones_lengua_catalana
+          norma: "Art. 5 quater DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 5 quater DL 1/2014 Illes Balears, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/donaciones-entidades-objeto-fomento-lengua-catalana.html)"
+          tipo: porcentaje_campo
+          campo: donativos_lengua_catalana
+          porcentaje: 0.15
+          limite_pct_cuota_autonomica: 0.1
+        - id: donaciones_tercer_sector
+          norma: "Art. 5 quinquies DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 5 quinquies DL 1/2014 Illes Balears, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por donaciones a entidades del tercer sector» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/donaciones-entidades-tercer-sector.html)"
+          tipo: porcentaje_campo
+          campo: donativos_tercer_sector
+          porcentaje: 0.25
+          base_maxima: 165
       pendientes:
         - inversiones_mejora_sostenibilidad_vivienda
         - estudios_educacion_superior_fuera_isla     # necesita el dato "estudia fuera de la isla"
@@ -818,11 +939,8 @@ territorios:
         - arrendador_vivienda_permanente_otros_gastos
         - arrendamiento_traslado_laboral
         - vivienda_ocupada_ilegalmente
-        - donaciones_i_d_i
-        - mecenazgo_cultural_deportivo
-        - donaciones_lengua_catalana
-        - donaciones_tercer_sector
-        - inversion_entidades_nueva_creacion
+        - mecenazgo_cultural_deportivo               # cesiones de uso, comodatos y convenios (no modelados)
+        - inversion_entidades_nueva_creacion         # se aplica en el año de la inversión y los dos siguientes; límite por inversor en conjunta
         - fomento_autoocupacion
         - plazas_dificil_cobertura
 
@@ -961,13 +1079,71 @@ territorios:
           edad_hijo_max: 17
           importe: 330
           prorratea_progenitores: true
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: donaciones_ecologicas
+          norma: "Art. 3 DL 1/2009 Canarias"
+          estado: confirmado
+          fuente: "Art. 3 DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por donaciones con finalidad ecológica» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/donaciones-finalidad-ecologica.html)"
+          tipo: porcentaje_campo
+          campo: donativos_ecologicos
+          porcentaje: 0.1
+          limite: 150
+          limite_pct_cuota_autonomica: 0.1
+        - id: donaciones_patrimonio_historico
+          norma: "Art. 4 DL 1/2009 Canarias"
+          estado: confirmado
+          fuente: "Art. 4 DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/donaciones-rehabilitacion-conservacion-patrimonio-historico-canarias.html)"
+          tipo: porcentaje_campo
+          campo: donativos_patrimonio_cultural
+          porcentaje: 0.2
+          limite: 150
+          limite_pct_cuota_autonomica: 0.1
+        - id: donaciones_cultura_deporte_investigacion
+          norma: "Art. 4 bis DL 1/2009 Canarias"
+          estado: provisional   # base máxima general de 50.000 €; la de 3.000 € (empresas culturales o científicas pequeñas) no se distingue
+          fuente: "Art. 4 bis DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por donaciones y aportaciones para fines culturales, deportivos, investigación o docencia» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/donaciones-fines-culturales-deportivos-investigacion-docencia.html)"
+          tipo: porcentaje_campo
+          campo: donativos_cultura_deporte
+          porcentaje: 0.15
+          base_maxima: 50000
+          limite_pct_cuota_autonomica: 0.05
+        # Solo el 20 % / 4.000 € general; el 30 % / 6.000 € (universidades, laborales y cooperativas) no se distingue.
+        - id: inversion_adquisicion_acciones
+          norma: "Art. 9 DL 1/2009 Canarias"
+          estado: confirmado
+          fuente: "Art. 9 DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/inversion-adquisicion-acciones-participaciones-sociales.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.2
+          limite: 4000
+        - id: contribuyente_discapacidad
+          norma: "Art. 11.1.a DL 1/2009 Canarias"
+          estado: provisional   # «rentas» como suma de bases imponibles, como el resto de deducciones de Canarias
+          fuente: "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)"
+          tipo: fija
+          importe: 400
+          requiere_discapacidad_contribuyente: true
+          por_declarante_en_conjunta: true
+          suma_bases: imponibles
+          base_max_individual: 46455
+          base_max_conjunta: 61770
+        - id: contribuyente_mayor_65
+          norma: "Art. 11.1.b DL 1/2009 Canarias"
+          estado: provisional   # «mayor de 65 años»: 65 cumplidos (criterio del mínimo por edad); rentas como suma de bases imponibles
+          fuente: "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)"
+          tipo: fija
+          importe: 160
+          edad_min: 65
+          por_declarante_en_conjunta: true
+          suma_bases: imponibles
+          base_max_individual: 46455
+          base_max_conjunta: 61770
       pendientes:
         - incremento_discapacidad_nacimiento   # art. 10: +600 € (1.º o 2.º hijo) / +1.100 € (3.º y siguientes) por hijo con discapacidad >= 65 %
-        - contribuyentes_discapacidad_mayores_65
         - gastos_estudios_educacion_superior_fuera_isla   # necesita flag "estudia fuera de la isla" -> 1.800/1.920 €
-        - traslado_residencia_otra_isla
-        - donaciones (varias)
-        - inversion_adquisicion_acciones
+        - traslado_residencia_otra_isla        # necesita el dato del traslado entre islas (dos años)
+        - donaciones_entidades_sin_animo_lucro # art. 4 ter: escala 20 % hasta 150 € y 15 % el resto (no modelada)
+        - inversion_universidades_cooperativas # art. 9.4-5: 30 % / 6.000 € (no se distingue del general)
 
   ES-CB:
     nombre: "Cantabria"
@@ -1087,16 +1263,55 @@ territorios:
           edad_hijo_max: 17
           importes_por_orden: { "1": 240, "2": 240, "3": 240, "4": 240, "5": 240, "6+": 0 }   # tope de 1.200 €
           prorratea_progenitores: true
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: obras_mejora
+          norma: "Art. 2.3 DL 62/2008 Cantabria"
+          estado: provisional   # sin el incremento de 500 € por discapacidad >= 65 % ni el arrastre a los dos años siguientes
+          fuente: "Art. 2.3 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por obras de mejora» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/obras-mejora.html)"
+          tipo: porcentaje_campo
+          campo: obras_mejora_vivienda_cb
+          porcentaje: 0.15
+          limite: 1000
+          limite_conjunta: 1500
+        - id: donativos_fundaciones
+          norma: "Art. 2.4 DL 62/2008 Cantabria"
+          estado: provisional   # el tope del 10 % de la base liquidable se aplica solo a esta base, sin sumar la de los donativos estatales
+          fuente: "Art. 2.4 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html)"
+          tipo: porcentaje_campo
+          campo: donativos_fundaciones_cb
+          porcentaje: 0.15
+          base_max_pct_base_liquidable: 0.1
+        - id: donativos_fondo_cantabria_coopera
+          norma: "Art. 2.4 DL 62/2008 Cantabria"
+          estado: provisional   # ver donativos_fundaciones
+          fuente: "Art. 2.4 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html)"
+          tipo: porcentaje_campo
+          campo: donativos_cantabria_coopera
+          porcentaje: 0.12
+          base_max_pct_base_liquidable: 0.1
+        - id: inversion_entidades_nueva_creacion
+          norma: "Art. 2.6 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.6 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/inversion-adquisicion-acciones-particip-nuevas-reciente.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.15
+          limite: 1000
+        - id: economia_social
+          norma: "Art. 2.12 DL 62/2008 Cantabria"
+          estado: provisional   # solo la inversión (20 %); las donaciones del 50 % y del 25 % no se modelan
+          fuente: "Art. 2.12 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por inversiones o donaciones a entidades de la Economía Social establecidas en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/inversiones-donaciones-entidades-economia-social.html)"
+          tipo: porcentaje_campo
+          campo: inversion_economia_social
+          porcentaje: 0.2
+          limite: 3000
       pendientes:
         - cuidado_familiares          # 100 €/familiar (desc. < 3, asc. > 70, o familiar con discapacidad >= 65 %) — por miembro y multicondición
-        - obras_mejora
-        - donativos_fundaciones_cantabria_coopera
-        - inversion_entidades_nueva_creacion
-        - ayuda_domestica
+        - ayuda_domestica             # requisitos alternativos (hijos y ambos trabajan, >= 75 años o discapacidad >= 65 %) no modelados
         - traslado_residencia_despoblamiento          # condicionada a municipio
-        - economia_social
-        - nuevos_contribuyentes_extranjero
-        - arrendamiento_viviendas_vacias
+        - nuevos_contribuyentes_extranjero            # datos de traslado y de varios años
+        - arrendamiento_viviendas_vacias              # 500 € por vivienda arrendada con renta <= 1.000 €/mes y hasta tres viviendas (no modelado)
+        - economia_social_donaciones                  # art. 2.12.b-c: donaciones del 50 % y 25 % con el límite conjunto de 3.000 €
 
   ES-CM:
     nombre: "Castilla-La Mancha"
@@ -1247,17 +1462,56 @@ territorios:
           suma_bases: imponibles
           base_max_individual: 12500
           base_max_conjunta: 25000
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: donativos_cooperacion_social
+          norma: "Art. 10 Ley 8/2013 Castilla-La Mancha"
+          estado: confirmado
+          fuente: "Art. 10 Ley 8/2013 Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/cantidades-donadas-cooperacion-internacional-desarrollo.html)"
+          tipo: porcentaje_campo
+          campo: donativos_cooperacion_social_cm
+          porcentaje: 0.15
+          base_max_pct_base_liquidable: 0.1
+        - id: donativos_i_d_i
+          norma: "Art. 11 Ley 8/2013 Castilla-La Mancha"
+          estado: confirmado
+          fuente: "Art. 11 Ley 8/2013 Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/donaciones-finalidad-investigacion-desarrollo-cientifico.html)"
+          tipo: porcentaje_campo
+          campo: donativos_investigacion
+          porcentaje: 0.15
+          limite_pct_cuota_autonomica: 0.1
+        - id: donativos_patrimonio_cultural
+          norma: "Art. 11 bis Ley 8/2013 Castilla-La Mancha"
+          estado: provisional   # solo donaciones dinerarias (apartados 2 y 3); las de bienes inventariados (apartado 1) no se distinguen
+          fuente: "Art. 11 bis Ley 8/2013 Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por donaciones de bienes culturales y contribuciones a favor de la conservación, reparación y restauración de bienes pertenecientes al patrimonio cultural de Castilla-La Mancha, y para fines culturales, incluidos en el plan de mecenazgo cultural de Castilla-La Mancha» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/donaciones-conservacion-restauracion-patrimonio-cultural.html)"
+          tipo: porcentaje_campo
+          campo: donativos_patrimonio_cultural
+          porcentaje: 0.15
+          base_max_pct_base_liquidable: 0.1
+        - id: inversion_sociedades_mercantiles
+          norma: "Art. 12 sexies Ley 8/2013 Castilla-La Mancha"
+          estado: confirmado
+          fuente: "Art. 12 sexies Ley 8/2013 Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades mercantiles» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/inversion-adquisicion-acciones-participaciones.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.2
+          limite: 4000
+        - id: inversion_economia_social
+          norma: "Art. 12 septies Ley 8/2013 Castilla-La Mancha"
+          estado: confirmado
+          fuente: "Art. 12 septies Ley 8/2013 Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por inversión en entidades de la economía social» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/inversion-entidades-economia-social.html)"
+          tipo: porcentaje_campo
+          campo: inversion_economia_social
+          porcentaje: 0.2
+          limite: 4000
       pendientes:
         - libros_texto_idiomas_educacion       # tabla de tramos de base
-        - discapacidad_ascendientes_descendientes
+        - discapacidad_ascendientes_descendientes   # 300 € por familiar con discapacidad >= 65 % (el tipo no filtra por grado)
         - arrendamiento_familias_numerosas
         - arrendamiento_familias_monoparentales
         - arrendamiento_personas_discapacidad
         - intereses_primera_vivienda_40
         - adquisicion_rehabilitacion_vivienda_rural
         - traslado_vivienda_habitual
-        - donativos_cooperacion_id_i_cultura
-        - inversion_sociedades_economia_social
 
   ES-CL:
     nombre: "Castilla y León"
@@ -1396,18 +1650,50 @@ territorios:
           importes_por_orden: { "1": 1420, "2": 2070, "3+": 3300 }
           municipio_hab_max: 5000
           grupo: nacimiento_cyl
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: fomento_emprendimiento
+          norma: "Art. 8 DL 1/2013 CyL"
+          estado: provisional   # no se aplica el tope de inversión computable por empleo creado (100.000/50.000 €)
+          fuente: "Art. 8 DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Para el fomento de emprendimiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-emprendimiento.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.2
+          limite: 10000
+        - id: donaciones_fundaciones_cyl
+          norma: "Art. 9.c-e DL 1/2013 CyL"
+          estado: provisional   # el tope del 10 % de la base liquidable es conjunto para las letras a-f; aquí se aplica a cada deducción por separado
+          fuente: "Art. 9.c-e DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)"
+          tipo: porcentaje_campo
+          campo: donativos_fundaciones_cyl
+          porcentaje: 0.15
+          base_max_pct_base_liquidable: 0.1
+          base_gate: menos_minimo
+          base_max_individual: 18900
+          base_max_conjunta: 31500
+        - id: donaciones_i_d_i
+          norma: "Art. 9.f DL 1/2013 CyL"
+          estado: provisional   # ver donaciones_fundaciones_cyl
+          fuente: "Art. 9.f DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)"
+          tipo: porcentaje_campo
+          campo: donativos_investigacion
+          porcentaje: 0.15
+          base_max_pct_base_liquidable: 0.1
+        - id: movilidad_sostenible
+          norma: "Art. 9.g DL 1/2013 CyL"
+          estado: provisional   # no se comprueba el precio máximo de 40.000 € ni se descuenta la deducción estatal de la DA 58.ª
+          fuente: "Art. 9.g DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Para el fomento de la movilidad sostenible» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html)"
+          tipo: porcentaje_campo
+          campo: adquisicion_vehiculo_electrico
+          porcentaje: 0.15
+          limite: 4000
       pendientes:
         - partos_adopciones_multiples          # 50/100 % de la deducción por nacimiento — acoplada
         - gastos_adopcion
         - vivienda_joven_rural                 # condicionada a municipio
         - rehabilitacion_subvencionada
         - rehabilitacion_medio_rural_alquiler
-        - fomento_emprendimiento
-        - donaciones_fundaciones_cyl
-        - donaciones_i_d_i
-        - movilidad_sostenible
         - vivienda_nueva_construccion
-        - recuperacion_patrimonio_historico_natural
+        - recuperacion_patrimonio_historico_natural   # art. 9.a-b: titulares de bienes BIC o Red Natura (muy raro; sin campo)
 
   ES-CT:
     nombre: "Cataluña"
@@ -1566,16 +1852,29 @@ territorios:
           campo: inversion_cooperativas_cat
           porcentaje: 0.20
           limite: 3000
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: intereses_prestamos_master_doctorado
+          norma: "Art. 612-5 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-5 DL 1/2024, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por el pago de intereses de préstamos para los estudios de máster y doctorado» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/pago-intereses-prestamos.html)"
+          tipo: porcentaje_campo
+          campo: intereses_prestamo_master_agaur
+          porcentaje: 1.0
+        - id: donaciones_medio_ambiente_patrimonio_natural
+          norma: "Art. 612-8 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-8 DL 1/2024, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/donaciones-determinadas-entidades-beneficio.html)"
+          tipo: porcentaje_campo
+          campo: donativos_ecologicos
+          porcentaje: 0.15
+          limite_pct_cuota_autonomica: 0.05
       pendientes:
         # Requieren campos de entrada no modelados por el motor:
         - viudedad_2023_2025                 # necesita "año de viudedad" + nº descendientes -> 150/300 €
         - alquiler_vivienda_victimas_violencia_machista  # necesita flag "víctima de violencia machista" -> 100 %/1.000 €
         - obligacion_declarar_dos_pagadores  # necesita flag ">1 pagador" y trabajo 15.876–22.000; deducción = cuota aut − cuota estatal
-        - intereses_prestamos_master_doctorado  # préstamos AGAUR; campo específico
         # Ya cubierta parcialmente por la deducción estatal transitoria por vivienda:
         - tramo_autonomico_inversion_vivienda_9pct  # el 7,5 % general lo aplica deduccion_vivienda_transitoria; el 9 % incrementado (adquisición < 30-07-2011, base − mínimo ≤ 30.000) queda pendiente
-        # Niche / falta de datos:
-        - donaciones_medio_ambiente_patrimonio_natural  # art. 612-8 — % por confirmar
 
   ES-EX:
     nombre: "Extremadura"
@@ -1670,16 +1969,31 @@ territorios:
           edad_hijo_max: 17
           importe: 250
           prorratea_progenitores: true
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: inversion_acciones_constitucion_ampliacion
+          norma: "Art. 11 DL 1/2018 Extremadura"
+          estado: confirmado
+          fuente: "Art. 11 DL 1/2018 Extremadura, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/inversion-adquisicion-acciones-participaciones-sociales.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.2
+          limite: 4000
+        - id: donaciones_culturales_deportistas
+          norma: "Art. 11 quinquies DL 1/2018 Extremadura"
+          estado: confirmado
+          fuente: "Art. 11 quinquies DL 1/2018 Extremadura, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/donaciones-dinero-entidades-culturales-artisticas-deportistas.html)"
+          tipo: porcentaje_campo
+          campo: donativos_cultura_deporte
+          porcentaje: 0.2
+          limite: 500
       pendientes:
         - trabajo_dependiente             # 75 €; exige trabajo íntegro <= 12.000 y resto de rentas <= 300 (puerta no modelada)
         - contribuyentes_viudos           # 100/200 €; necesita marcar el estado de viudedad
         - vivienda_habitual_jovenes_victimas_terrorismo
         - arrendadores_viviendas_vacias
         - rehabilitacion_viviendas_rurales_alquiler
-        - inversion_acciones_constitucion_ampliacion
         - vivienda_zonas_rurales           # condicionada a municipio
         - intereses_financiacion_vivienda_jovenes
-        - donaciones_culturales_deportistas
         - traslado_residencia_a_extremadura
         - ayudas_ela
 
@@ -1932,11 +2246,35 @@ territorios:
           edad_hijo_max: 17
           importe: 300
           prorratea_progenitores: true
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: nuevas_tecnologias_gallegos
+          norma: "Art. 5.Ocho DL 1/2011 Galicia"
+          estado: confirmado
+          fuente: "Art. 5.Ocho DL 1/2011 Galicia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/gastos-dirigidos-uso-nuevas-tecnologias-gallegos.html)"
+          tipo: porcentaje_campo
+          campo: gastos_alta_internet
+          porcentaje: 0.3
+          limite: 100
+        # Solo el 30 % / 6.000 € del apartado 1; el 15 % adicional (pymes innovadoras, IEBT, universidades) no se distingue.
+        - id: inversion_acciones_nuevas_entidades
+          norma: "Art. 5.Nueve DL 1/2011 Galicia"
+          estado: confirmado
+          fuente: "Art. 5.Nueve DL 1/2011 Galicia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/inversion-adquisicion-acciones-participaciones-sociales.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.3
+          limite: 6000
+        - id: donaciones_i_d_i
+          norma: "Art. 5.Doce DL 1/2011 Galicia"
+          estado: confirmado
+          fuente: "Art. 5.Doce DL 1/2011 Galicia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/donaciones-finalidad-investigacion-desarrollo-cientifico.html)"
+          tipo: porcentaje_campo
+          campo: donativos_investigacion
+          porcentaje: 0.25
+          limite_pct_cuota_autonomica: 0.1
       pendientes:
-        - contribuyentes_discapacidad_65_ayuda_terceros
-        - nuevas_tecnologias_gallegos
-        - inversion_acciones_nuevas_entidades         # varias variantes
-        - donaciones_i_d_i
+        - contribuyentes_discapacidad_65_ayuda_terceros   # necesita el dato de ayuda de terceras personas del contribuyente
+        - inversion_acciones_nuevas_entidades_financiacion   # 5.Diez (préstamos y garantías) y 5.Once (MAB, prorrateo en cuatro años)
         - instalaciones_climatizacion_acs
         - rehabilitacion_inmuebles_centros_historicos
         - eficiencia_energetica
@@ -2546,23 +2884,119 @@ territorios:
           campo_del_hogar: true
           importe: 600
           prorratea_progenitores: true
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: donativos_patrimonio_cultural
+          norma: "Art. 1.Dos.1 DL 1/2010 Murcia"
+          estado: provisional   # la base se minora en lo que ya sea base de la deducción estatal por donativos (el campo es lo donado que no se declara allí)
+          fuente: "Art. 1.Dos.1 DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por donativos para la protección del patrimonio cultural de la Región de Murcia o la promoción de actividades culturales, artísticas, sociales, científico-tecnológicas y medioambientales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/donativos-proteccion-patrimonio-cultural-activ-sociales.html)"
+          tipo: porcentaje_campo
+          campo: donativos_mecenazgo
+          porcentaje: 0.5
+        - id: donativos_investigacion_biosanitaria
+          norma: "Art. 1.Dos.2 DL 1/2010 Murcia"
+          estado: provisional   # ver donativos_patrimonio_cultural
+          fuente: "Art. 1.Dos.2 DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por donativos para la investigación biosanitaria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/donativos-investigacion-biosanitaria.html)"
+          tipo: porcentaje_campo
+          campo: donativos_investigacion_biosanitaria
+          porcentaje: 0.5
+        - id: inversion_entidades_nueva_creacion
+          norma: "Art. 1.Seis DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Seis DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/inversion-adquisicion-acciones-participaciones-sociales.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.2
+          limite: 4000
+        - id: gastos_ensenanza_idiomas
+          norma: "Art. 1.Diecisiete DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Diecisiete DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos de enseñanza de idiomas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-ensenanza-idiomas.html)"
+          tipo: porcentaje_campo_hijo
+          campo: gastos_idiomas
+          porcentaje: 0.15
+          limite: 300
+          suma_bases: imponibles
+          base_max_individual: 24999.99
+          base_max_conjunta: 39999.99
+        - id: gastos_acceso_internet
+          norma: "Art. 1.Dieciocho DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Dieciocho DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos de acceso a Internet» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-acceso-internet.html)"
+          tipo: porcentaje_campo
+          campo: gastos_alta_internet
+          porcentaje: 0.3
+          limite: 300
+          municipio_hab_max: 14999
+        - id: cristales_graduados_lentes
+          norma: "Art. 1.Veintiuno DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Veintiuno DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por cristales graduados, lentes de contacto y soluciones de limpieza» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/cristales-graduados-lentes-contacto-soluciones-limpieza.html)"
+          tipo: porcentaje_campo
+          campo: gastos_gafas_hijos
+          porcentaje: 0.3
+          limite: 100
+        - id: practica_deporte
+          norma: "Art. 1.Veintidós DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html)"
+          tipo: porcentaje_campo
+          campo: gastos_deporte
+          porcentaje: 0.3
+          limite: 150
+          suma_bases: imponibles
+          base_max_individual: 25000
+          base_max_conjunta: 40000
+          grupo: deporte_mc
+        - id: practica_deporte_mayores_65
+          norma: "Art. 1.Veintidós DL 1/2010 Murcia"
+          estado: provisional   # «mayores de 65 años»: 65 cumplidos (criterio del mínimo por edad)
+          fuente: "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html)"
+          tipo: porcentaje_campo
+          campo: gastos_deporte
+          porcentaje: 1.0
+          limite: 150
+          edad_min: 65
+          suma_bases: imponibles
+          base_max_individual: 25000
+          base_max_conjunta: 40000
+          grupo: deporte_mc
+        - id: enfermedades_raras
+          norma: "Art. 1.Veintitrés DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Veintitrés DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a las Enfermedades Raras» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-enfermedades-raras.html)"
+          tipo: porcentaje_campo
+          campo: gastos_enfermedades_raras
+          porcentaje: 1.0
+          limite: 300
+        - id: inversion_economia_social
+          norma: "Art. 1.Veinticuatro DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Veinticuatro DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por inversión en entidades de economía social» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/inversion-entidades-economia-social.html)"
+          tipo: porcentaje_campo
+          campo: inversion_economia_social
+          porcentaje: 0.2
+          limite: 4000
+        - id: gastos_veterinarios
+          norma: "Art. 1.Veinticinco DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Veinticinco DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos veterinarios» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-veterinarios.html)"
+          tipo: porcentaje_campo
+          campo: gastos_veterinarios
+          porcentaje: 0.3
+          limite: 100
+          suma_bases: imponibles
+          base_max_individual: 25000
+          base_max_conjunta: 40000
       pendientes:
         - inversion_vivienda_habitual_jovenes    # inversión, % sobre base — pendiente de catálogo de importes
-        - mujeres_trabajadoras
+        - mujeres_trabajadoras                   # importes por orden de hijo y por dependiente, proporcional a los días trabajados
         - conciliacion_cuidado_ascendientes      # Art. 1.Once.B
         - adquisicion_vivienda_familias_numerosas
-        - donativos_patrimonio_cultural
-        - donativos_investigacion_biosanitaria
+        - donativos_bienes_patrimonio_cultural   # art. 1.Dos.3: donaciones de bienes (valoración contable)
         - inversiones_ahorro_agua
-        - inversion_energias_renovables
-        - inversion_entidades_nueva_creacion
-        - gastos_ensenanza_idiomas
-        - gastos_acceso_internet
-        - vehiculos_electricos
-        - cristales_graduados_lentes
-        - practica_deporte
-        - enfermedades_raras
-        - gastos_veterinarios
+        - inversion_energias_renovables          # porcentajes por tramos
+        - inversion_mab
+        - vehiculos_electricos                   # porcentaje por tramos de base (30 / 22,5 / 15 %) y base por tipo de vehículo
 
   ES-RI:
     nombre: "La Rioja"
@@ -2674,21 +3108,59 @@ territorios:
           tipo: fija_por_persona_flag
           flag: enfermedad_celiaca
           importe: 250
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: vehiculos_electricos
+          norma: "Art. 32.7 Ley 10/2017 La Rioja"
+          estado: provisional   # no se comprueba el precio máximo de 50.000 € ni la categoría; las bicicletas eléctricas (225 €) no se distinguen
+          fuente: "Art. 32.7 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por adquisición de vehículos eléctricos nuevos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/adquisicion-vehiculos-electricos-nuevos.html)"
+          tipo: porcentaje_campo
+          campo: adquisicion_vehiculo_electrico
+          porcentaje: 0.15
+          limite: 300
+        # Letras a) y b) (15 %, límite conjunto de 500 €); las d) y e) (empresas culturales y autores) no se modelan.
+        - id: donaciones_mecenazgo
+          norma: "Art. 32.14 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.14 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por donaciones irrevocables, puras y simples en materia de mecenazgo» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/donaciones-irrevocables-puras-simples-materia-mecenazgo.html)"
+          tipo: porcentaje_campo
+          campo: donativos_mecenazgo
+          porcentaje: 0.15
+          limite: 500
+          limite_pct_cuota_autonomica: 0.3
+        - id: conservacion_patrimonio_historico
+          norma: "Art. 32.15 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.15 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cantidades-invest-conserv-restaur-rehab-historico.html)"
+          tipo: porcentaje_campo
+          campo: gastos_patrimonio_historico_propio
+          porcentaje: 0.15
+          limite: 500
+        - id: enfermos_ela
+          norma: "Art. 32.18 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.18 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Destinada a los enfermos de ELA» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/destinada-enfermos-ela.html)"
+          tipo: porcentaje_campo
+          campo: gastos_ela
+          porcentaje: 0.5
+          limite: 2000
+        - id: cuotas_organizaciones_agrarias
+          norma: "Art. 32.19 Ley 10/2017 La Rioja"
+          estado: provisional   # en conjunta el límite de 100 € es por contribuyente; el motor aplica uno solo
+          fuente: "Art. 32.19 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «De cuotas satisfechas a organizaciones profesionales agrarias» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cuotas-satisfechas-organizaciones-profesionales-agrarias.html)"
+          tipo: porcentaje_campo
+          campo: cuotas_organizacion_agraria
+          porcentaje: 1.0
+          limite: 100
       pendientes:
         - adquisicion_construccion_rehabilitacion_vivienda_pequenos_municipios   # municipio
         - hijo_0_3_traslado_pequenos_municipios                                  # municipio
-        - vehiculos_electricos
         - fijacion_poblacion_medio_rural                                         # municipio
         - inversion_vivienda_habitual_jovenes_36
-        - bicicletas
+        - bicicletas                       # 15 % con límite de 50 € por bicicleta y dos por unidad familiar (límite por vehículo no modelado)
         - obras_rehabilitacion_vivienda
         - adquisicion_construccion_vivienda_jovenes
         - segunda_vivienda_medio_rural                                           # municipio
         - obras_adecuacion_discapacidad
-        - donaciones_mecenazgo
-        - conservacion_patrimonio_historico
-        - enfermos_ela
-        - cuotas_organizaciones_agrarias
         - paliar_subida_intereses_prestamos_vivienda
 
   ES-VC:
@@ -3039,6 +3511,63 @@ territorios:
           requiere_zona_despoblada: true
           descendientes_min: 3
           descendientes_sin_deduccion: nacimiento_adopcion_antes_2025
+        # --- Pendientes cargados en modo rápido (2026-12-06) ---
+        - id: inversion_entidades_nueva_creacion
+          norma: "Art. 4.Uno.z) Ley 13/1997"
+          estado: provisional   # sin el arrastre a los tres años siguientes por insuficiencia de cuota
+          fuente: "Art. 4.Uno.z) Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por inversión en adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/inversion-adquisicion-acciones-participaciones-entidades.html)"
+          tipo: porcentaje_campo
+          campo: inversion_nueva_creacion
+          porcentaje: 0.3
+          limite: 6600
+        - id: gastos_salud_enfermedades_raras
+          norma: "Art. 4.Uno.ac).1 Ley 13/1997"
+          estado: provisional   # sin el límite de 150 € de familia numerosa o monoparental; redacción consolidada a 31-12-2025
+          fuente: "Art. 4.Uno.ac).1 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_enfermedades_raras
+          porcentaje: 1.0
+          limite: 100
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_bucodental
+          norma: "Art. 4.Uno.ac).3 Ley 13/1997"
+          estado: provisional   # en conjunta el límite es por contribuyente; el motor aplica uno solo; redacción consolidada a 31-12-2025
+          fuente: "Art. 4.Uno.ac).3 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_bucodental
+          porcentaje: 0.3
+          limite: 150
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_mental
+          norma: "Art. 4.Uno.ac).4 Ley 13/1997"
+          estado: provisional   # ver gastos_salud_bucodental
+          fuente: "Art. 4.Uno.ac).4 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_salud_mental
+          porcentaje: 0.3
+          limite: 150
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
+        - id: gastos_salud_lentes
+          norma: "Art. 4.Uno.ac).5 Ley 13/1997"
+          estado: provisional   # ver gastos_salud_bucodental
+          fuente: "Art. 4.Uno.ac).5 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          tipo: porcentaje_campo
+          campo: gastos_gafas_lentillas
+          porcentaje: 0.3
+          limite: 100
+          base_max_individual: 60000
+          base_max_conjunta: 78000
+          taper_individual: [54000, 60000]
+          taper_conjunta: [72000, 78000]
       pendientes:
         - nacimiento_adopcion_multiple
         - nacimiento_adopcion_discapacidad
@@ -3049,9 +3578,9 @@ territorios:
         - arrendamiento_actividad_distinto_municipio
         - autoconsumo_energia_renovable
         - obras_conservacion_mejora_vivienda
-        - donativos_ecologicos_patrimonio_lengua
+        - donativos_ecologicos_patrimonio_lengua  # escala 20 % hasta 250 € y 25 % el resto (no modelada)
         - incremento_costes_financiacion_vivienda
-        - gastos_salud
+        - gastos_salud_alzheimer_dano_cerebral   # art. 4.Uno.ac).2 (hasta 100/150 €)
         - "(~25 más)"
 
   # Ceuta (ES-CE) y Melilla (ES-ML) quedan fuera del alcance de la herramienta
