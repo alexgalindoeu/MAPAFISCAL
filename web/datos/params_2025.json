@@ -3377,10 +3377,13 @@
      {
       "id": "nacimiento_adopcion_renta_media",
       "norma": "Art. 5.Dos.1.a) DL 1/2011",
+      "fuente": "Art. 5.Dos.1 DL 1/2011, de 28 de julio, texto refundido de tributos cedidos de Galicia, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
+      "estado": "provisional",
       "importe": 300,
-      "importe_multiple": 360,
+      "importe_multiple": 60,
+      "multiple_por_hijo": true,
       "duplica_hijo_discapacidad": true,
       "base_gate": "menos_minimo",
       "base_min_individual": 22000.01,
@@ -3470,6 +3473,7 @@
      {
       "id": "familia_numerosa_especial_mas_2_hijos",
       "norma": "Art. 5.Tres.2.b) DL 1/2011",
+      "fuente": "Art. 5.Tres.2 DL 1/2011, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html)",
       "estado": "provisional",
       "tipo": "fija",
       "importe": 250,

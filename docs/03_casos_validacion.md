@@ -2501,3 +2501,12 @@ Correcciones (tests en `test-ded-extremadura.R`):
 
 `ex_rural_fn` (validador): el caso de 40.000 € con familia numerosa en un municipio de
 1.500 habitantes (material escolar 45 €).
+
+## Galicia: nacimiento con renta media en parto múltiple (2026-12-06)
+
+Art. 5.Dos.1 DL 1/2011 y Manual Práctico Renta 2025 («Por nacimiento o adopción de hijos»):
+con base imponible menos mínimo de 22.000,01 € o más, 300 € por hijo y **360 € por hijo en
+caso de parto múltiple**. El motor sumaba 360 € una sola vez; ahora 300 + 60 por cada hijo
+(`multiple_por_hijo`). Test en `test-ded-cv-ga.R` y caso `ga_gemelos_renta_media`:
+monoparental con 60.000 € de trabajo y gemelos nacidos en el año, 60.000 − 3.810 − 2.000 −
+16.250 = 37.940 > 22.000 → 2 × 360 = **720 €** (sin el 20 % de municipio pequeño).

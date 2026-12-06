@@ -800,6 +800,14 @@ add("ex_rural_fn", "ES-EX", "monoparental", "general",
     list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=40000,cotizacionesSs=2540)),
          list(id="h1",rol="descendiente",edad=7), list(id="h2",rol="descendiente",edad=9),
          list(id="h3",rol="descendiente",edad=11)), municipio = 1500)
+# Galicia, nacimiento con renta media y parto múltiple: 360 € por hijo (art. 5.Dos.1)
+add("ga_gemelos_renta_media", "ES-GA", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
 add("cm_rural", "ES-CM", "ninguna", "no",
     list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
     list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
