@@ -447,7 +447,7 @@
     const lista = (terr && terr.deducciones_autonomicas && terr.deducciones_autonomicas.lista) || [];
     const hogar = new Map(), hijo = new Map(), persona = new Set();
     for (const d of lista) {
-      for (const f of [d.solo_hijos_con, d.requiere_flag_contribuyente]) if (f && FLAGS_PERSONA[f]) persona.add(f);
+      for (const f of [d.solo_hijos_con].concat(d.requiere_flag_contribuyente)) if (f && FLAGS_PERSONA[f]) persona.add(f);
       if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
       if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
