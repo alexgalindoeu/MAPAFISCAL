@@ -6515,6 +6515,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -6564,6 +6649,40 @@
          "conjunta": {
           "valor": 4726,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -7699,6 +7818,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -7748,6 +7952,40 @@
          "conjunta": {
           "valor": 7913.24,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -8883,6 +9121,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -8932,6 +9255,40 @@
          "conjunta": {
           "valor": 10999.4,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -10067,6 +10424,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -10116,6 +10558,40 @@
          "conjunta": {
           "valor": 15514.41,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -11251,6 +11727,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -11300,6 +11861,40 @@
          "conjunta": {
           "valor": 17515.74,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -12435,6 +13030,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -12484,6 +13164,40 @@
          "conjunta": {
           "valor": 18200.32,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -13619,6 +14333,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -13668,6 +14467,40 @@
          "conjunta": {
           "valor": 18574.4,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -14803,6 +15636,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -14852,6 +15770,40 @@
          "conjunta": {
           "valor": 20444.8,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -15987,6 +16939,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -16036,6 +17073,40 @@
          "conjunta": {
           "valor": 21380,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -17171,6 +18242,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -17220,6 +18376,40 @@
          "conjunta": {
           "valor": 21567.04,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -18355,6 +19545,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -18404,6 +19679,40 @@
          "conjunta": {
           "valor": 22315.2,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -19539,6 +20848,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -19588,6 +20982,40 @@
          "conjunta": {
           "valor": 24185.6,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -20723,6 +22151,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -20772,6 +22285,40 @@
          "conjunta": {
           "valor": 26056,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -21907,6 +23454,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 30000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -21956,6 +23588,40 @@
          "conjunta": {
           "valor": 27926.4,
           "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 30000,
           "estado": "entra"
          }
         }
@@ -23091,6 +24757,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -23141,6 +24892,40 @@
           "valor": 30732,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -24275,6 +26060,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -24325,6 +26195,40 @@
           "valor": 31667.2,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -25459,6 +27363,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -25509,6 +27498,40 @@
           "valor": 35408,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -26643,6 +28666,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -26693,6 +28801,40 @@
           "valor": 37278.4,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -27827,6 +29969,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -27877,6 +30104,40 @@
           "valor": 40084,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -29011,6 +31272,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -29061,6 +31407,40 @@
           "valor": 44760,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -30195,6 +32575,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -30245,6 +32710,40 @@
           "valor": 54180.74,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -31379,6 +33878,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -31429,6 +34013,40 @@
           "valor": 64164.7,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -32563,6 +35181,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -32613,6 +35316,40 @@
           "valor": 74147.7,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 80000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]
@@ -33747,6 +36484,91 @@
        ]
       },
       {
+       "titulo": "Por cantidades invertidas en el alquiler de la vivienda habitual",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 80000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 30000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos educativos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 80000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ayuda doméstica",
        "sin_limite": true,
        "puertas": [
@@ -33797,6 +36619,40 @@
           "valor": 94111.38,
           "limite": 100000,
           "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por adopción de hijos en el ámbito internacional",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 80000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 100000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 30000,
+          "estado": "fuera"
          }
         }
        ]

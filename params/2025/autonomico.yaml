@@ -108,6 +108,8 @@ territorios:
           incompatible_con: [familia_numerosa_general, familia_numerosa_especial]   # art. 11.5 frente al art. 14
         - id: arrendamiento_vivienda_habitual
           norma: "Art. 10.1 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 10.1 Ley 5/2021, redacción de la DF 9.ª.1 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por cantidades invertidas en el alquiler de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/cantidades-invertidas-alquiler-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.15
@@ -124,7 +126,7 @@ territorios:
         - id: arrendamiento_vivienda_habitual_victimas
           norma: "Art. 10.1 Ley 5/2021"
           estado: confirmado
-          fuente: "Art. 10.1 Ley 5/2021, redacción de la DF 9.ª.1 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          fuente: "Art. 10.1 Ley 5/2021, redacción de la DF 9.ª.1 de la Ley 8/2025 con efectos desde el 1-1-2025 (DF 18.ª.b; BOE-A-2026-945), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por cantidades invertidas en el alquiler de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/cantidades-invertidas-alquiler-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.15
@@ -149,6 +151,8 @@ territorios:
           base_max_conjunta: 30000
         - id: familia_numerosa_general
           norma: "Art. 14 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 14 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/familia-numerosa.html)"
           tipo: fija
           importe: 200
           requiere_familia_numerosa: true
@@ -157,6 +161,8 @@ territorios:
           base_max_conjunta: 30000
         - id: familia_numerosa_especial
           norma: "Art. 14 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 14 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/familia-numerosa.html)"
           tipo: fija
           importe: 200          # 400 total en especial; 200 adicional sobre la general
           requiere_familia_numerosa: especial
@@ -165,6 +171,8 @@ territorios:
           base_max_conjunta: 30000
         - id: familia_monoparental
           norma: "Art. 13 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 13.1 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/padre-madre-familia-monoparental-ascendientes-anos.html)"
           tipo: fija
           importe: 100
           requiere_monoparental: true
@@ -186,6 +194,8 @@ territorios:
           base_max_conjunta: 100000
         - id: contribuyente_discapacidad
           norma: "Art. 16 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 16 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/contribuyentes-discapacidad.html)"
           tipo: fija
           importe: 150
           requiere_discapacidad_contribuyente: true   # grado >= 33 %
@@ -195,6 +205,8 @@ territorios:
           base_max_conjunta: 30000
         - id: gastos_educativos_idiomas_informatica
           norma: "Art. 15 Ley 5/2021"
+          estado: confirmado
+          fuente: "Art. 15 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por gastos educativos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/gastos-educativos.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_idiomas_informatica
           porcentaje: 0.15
@@ -299,7 +311,7 @@ territorios:
         - id: adopcion_internacional
           norma: "Arts. 12 y 11.5 Ley 5/2021"
           estado: confirmado
-          fuente: "Arts. 11.5 y 12 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          fuente: "Arts. 11.5 y 12 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por adopción de hijos en el ámbito internacional» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/adopcion-hijos-ambito-internacional.html)"
           tipo: fija_por_hijo
           solo_hijos_con: adopcion_internacional
           importe: 600
@@ -316,7 +328,7 @@ territorios:
         - id: inversion_vivienda_jovenes
           norma: "Art. 9.1.b) Ley 5/2021"
           estado: provisional
-          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html)"
           tipo: porcentaje_campo
           campo: pagos_vivienda_habitual_an
           porcentaje: 0.06
@@ -329,7 +341,7 @@ territorios:
         - id: inversion_vivienda_protegida
           norma: "Art. 9.1.a) Ley 5/2021"
           estado: provisional
-          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html)"
           tipo: porcentaje_campo
           campo: pagos_vivienda_habitual_an
           porcentaje: 0.06
@@ -344,7 +356,7 @@ territorios:
         - id: conyuge_pareja_discapacidad
           norma: "Art. 17 Ley 5/2021"
           estado: confirmado
-          fuente: "Art. 17 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231)"
+          fuente: "Art. 17 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Para contribuyentes con cónyuges o parejas de hecho con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/contribuyentes-conyuges-parejas-hecho-discapacidad.html)"
           tipo: fija
           importe: 100
           requiere_conyuge_discapacidad_65_no_declarante: true
