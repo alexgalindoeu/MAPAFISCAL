@@ -120,7 +120,11 @@ test("glosario: índice con DefinedTermSet y entre 25 y 35 términos", () => {
   assert.ok(n >= 25 && n <= 35, String(n));
   assert.equal(set.hasDefinedTerm.length, n);
   const sm = readFileSync(join(WEB, "sitemap.xml"), "utf8");
-  for (const { ruta } of GLOSARIO) assert.ok(sm.includes(`<loc>${urlDeRuta(ruta)}</loc>`), `${ruta} fuera del sitemap`);
+  // Glosario fuera de Google (07-12-2026): noindex y fuera del sitemap, pero las páginas existen.
+  for (const { ruta } of GLOSARIO) {
+    assert.ok(!sm.includes(`<loc>${urlDeRuta(ruta)}</loc>`), `${ruta} no debe estar en el sitemap`);
+    assert.match(readFileSync(join(WEB, ruta), "utf8"), /<meta name="robots" content="noindex, follow">/, ruta);
+  }
 });
 
 test("glosario: cada término lleva DefinedTerm, BreadcrumbList, norma y relacionados", () => {
