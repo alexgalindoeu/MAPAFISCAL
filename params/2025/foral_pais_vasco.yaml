@@ -161,9 +161,17 @@ comun:
 
   coeficientes_actualizacion_inmuebles:
     norma: "Art. 45 NF 13/2013 y equivalentes + tabla anual (Norma Foral de Presupuestos)"
-    estado: pendiente     # tabla de coeficientes por año de adquisición — POR LOCALIZAR (BOB/BOG/BOTHA 2025)
+    fuente: "Bizkaia: Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus), p. 3 / Gipuzkoa: DF Gipuzkoa, «Coeficientes de actualización 2025» (gipuzkoa.eus) / Araba: DF 27/2024, de 23 de diciembre, art. 1 (BOTHA n.º 147, 30-12-2024). La misma tabla en los tres territorios"
+    estado: confirmado    # informativo: el motor todavía no la usa
     aplica: true
-    tabla: {}
+    # "1994" = 1994 y anteriores; lo adquirido el 31-12-1994 lleva el coeficiente de 1995.
+    tabla: { "1994": 1.969, "1995": 2.091, "1996": 2.014, "1997": 1.969, "1998": 1.925,
+             "1999": 1.873, "2000": 1.809, "2001": 1.742, "2002": 1.680, "2003": 1.634,
+             "2004": 1.586, "2005": 1.536, "2006": 1.485, "2007": 1.444, "2008": 1.387,
+             "2009": 1.383, "2010": 1.360, "2011": 1.319, "2012": 1.290, "2013": 1.270,
+             "2014": 1.268, "2015": 1.268, "2016": 1.267, "2017": 1.243, "2018": 1.223,
+             "2019": 1.212, "2020": 1.212, "2021": 1.175, "2022": 1.088, "2023": 1.050,
+             "2024": 1.018, "2025": 1.000 }
 
   dt_abatimiento_pre1994:
     norma: "DT 1.ª NF 3/2014 Gipuzkoa, NF 33/2013 Araba y NF 13/2013 Bizkaia (elementos adquiridos antes del 31-12-1994)"
@@ -305,7 +313,9 @@ comun:
     # base al 30 % de la base liquidable (art. 90.2) y el porcentaje está en su NF 3/2004, sin
     # cotejar; Bizkaia, sin cotejar.
     estado: parcial
-    donativos_pct: pendiente          # Araba: 0,30; Gipuzkoa y Bizkaia sin cotejar
+    donativos_pct: 0.30               # Bizkaia y Araba: 30 % (45 % actividades prioritarias en Bizkaia); Gipuzkoa: 20 % general, 30 % prioritarias, 35 % mecenazgo cultural
+    donativos_pct_bizkaia: 0.30       # Hacienda Foral de Bizkaia, manual «Renta 2025», 2.5.1 (NF 4/2019); límite 35 % de la BI
+    donativos_pct_gipuzkoa: 0.20      # DF Gipuzkoa, Modelo 109 (2025), sección 14; base <= 30 % de la base liquidable (art. 90.2 NF 3/2014)
     donativos_pct_araba: 0.30
     cuotas_sindicales_pct: 0.20       # Gipuzkoa y Araba; Bizkaia sin cotejar
     doble_imposicion_dividendos: pendiente
@@ -345,9 +355,12 @@ overrides:
     deduccion_viudedad: *biz2025
     deduccion_patrimonio_protegido: *biz2025
     dt_abatimiento_pre1994:
-      # Provisional: el manual «Renta 2025» de Bizkaia remite a la regla 1.ª de la DT 1.ª (corte
-      # 31-12-1994 y 1-1-2007) pero no da los coeficientes por tipo de elemento; falta cotejarlos.
-      estado: provisional
+      # Cotejada (07-12-2026) con la DT 1.ª, apartado Uno, regla 1.ª, letras a) a e), del texto
+      # consolidado de la NF 13/2013 publicado por la DFB: 11,11 / 25 / 14,28 % por año de
+      # permanencia a 31-12-1996 que exceda de dos; no sujeta con más de 10 / 5 / 8 años; solo la
+      # parte generada antes del 1-1-2007, prorrateada por días. Igual que el bloque común.
+      estado: confirmado
+      fuente: "NF 13/2013 Bizkaia, DT 1.ª, apdo. Uno, regla 1.ª, texto consolidado de la Hacienda Foral de Bizkaia (bizkaia.eus, ca_13_2013.pdf)"
     capital_inmobiliario:
       # Cotejado (07-12-2026) con el manual «Renta 2025» de Bizkaia, cap. III: 30 % general, 70 %
       # en zona tensionada con renta limitada y en Bizigune/ASAP, 20 % en las demás viviendas,

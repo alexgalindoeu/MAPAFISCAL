@@ -40,9 +40,9 @@ test_that("Liquidación completa del arrendador (2025 y 2026)", {
   expect_equal(l26$cuota_liquida_total, 6340.76)   # − 1.615
 })
 
-test_that("Estado por territorio: Bizkaia provisional; Araba guarda el 35 % de despoblación", {
+test_that("Estado por territorio: Bizkaia confirmado (Renta 2025 de la DFB); Araba guarda el 35 % de despoblación", {
   expect_equal(cargar_parametros("ES-PV-SS", 2025)$jurisdiccion$capital_inmobiliario$estado, "confirmado")
-  expect_equal(cargar_parametros("ES-PV-BI", 2025)$jurisdiccion$capital_inmobiliario$estado, "provisional")
+  expect_equal(cargar_parametros("ES-PV-BI", 2025)$jurisdiccion$capital_inmobiliario$estado, "confirmado")
   expect_equal(cargar_parametros("ES-PV-VI", 2026)$jurisdiccion$capital_inmobiliario$bonificacion_vivienda_zona_despoblacion, 0.35)
 })
 

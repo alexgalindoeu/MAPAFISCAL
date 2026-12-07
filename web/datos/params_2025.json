@@ -573,10 +573,18 @@
    "limite": 300000
   },
   "dt_abatimiento_pre1994": {
-   "norma": "DT foral (equivalente a la DT 9ª LIRPF)",
-   "estado": "provisional",
-   "limite_valor_transmision_acumulado": 400000,
+   "norma": "DT 1.ª NF 3/2014 Gipuzkoa, NF 33/2013 Araba y NF 13/2013 Bizkaia (elementos adquiridos antes del 31-12-1994)",
+   "fuente": "Gipuzkoa: NF 3/2014, DT 1.ª, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 6.2.4",
+   "estado": "confirmado",
+   "limite_valor_transmision_acumulado": null,
    "fecha_corte_adquisicion": "1994-12-31",
+   "fecha_corte_generacion": "2006-12-31",
+   "dias_inclusivos": true,
+   "anios_no_sujecion": {
+    "inmuebles": 10,
+    "acciones_cotizadas": 5,
+    "resto": 8
+   },
    "coeficientes_por_anio_exceso": {
     "inmuebles": 0.1111,
     "acciones_cotizadas": 0.25,
@@ -595,28 +603,40 @@
      "grado_75_40_puntos_o_gran_dependencia": 1897
     },
     "bonificacion_trabajo": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
     },
     "reduccion_tributacion_conjunta": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
     },
     "deduccion_anualidades_alimentos_hijos": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
     },
     "deduccion_ascendientes": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
     },
     "deduccion_edad": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
     },
     "deduccion_viudedad": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
     },
     "deduccion_patrimonio_protegido": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "dt_abatimiento_pre1994": {
+     "estado": "confirmado",
+     "fuente": "NF 13/2013 Bizkaia, DT 1.ª, apdo. Uno, regla 1.ª, texto consolidado de la Hacienda Foral de Bizkaia (bizkaia.eus, ca_13_2013.pdf)"
     },
     "capital_inmobiliario": {
-     "estado": "provisional"
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. III, rendimientos del capital inmobiliario (art. 32 NF 13/2013 en la redacción de la NF 2/2025, BOB n.º 75, 22-04-2025)"
     }
    },
    "ES-PV-SS": {
