@@ -221,7 +221,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     dg <- g(d, "requiere_discapacidad_grado")
     if (!is.null(dg) && !identical(p$discapacidad %||% "no", dg)) return(FALSE)
     if (!is.null(g(d,"edad_max")) && !is.null(g(d,"edad_min_alt"))) {
-      if (edad >= g(d,"edad_max") && edad < g(d,"edad_min_alt") && !disc) return(FALSE)
+      # `exime_edad_discapacidad_grado`: solo ese grado exime de la edad (Cantabria, art. 2.1)
+      ge <- g(d, "exime_edad_discapacidad_grado")
+      disc_edad <- if (is.null(ge)) disc else identical(p$discapacidad %||% "no", ge)
+      if (edad >= g(d,"edad_max") && edad < g(d,"edad_min_alt") && !disc_edad) return(FALSE)
     } else {
       if (!is.null(g(d,"edad_max")) && edad >= g(d,"edad_max")) return(FALSE)
       if (!is.null(g(d,"edad_min")) && edad <  g(d,"edad_min")) return(FALSE)
@@ -459,6 +462,7 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   # Candidatos de la 1ª pasada; `grupo` agrupa variantes excluyentes de una misma
   # deducción (p. ej. alquiler general / joven / discapacidad): se aplica la mayor.
   cand <- list()
+  usado_comp <- list(); usado_base <- list()   # topes compartidos entre deducciones (ver abajo)
   for (d in da$lista) {
     if (isTRUE(g(d, "aplicar_al_final"))) next
     if (!pasa_puertas(d)) next
@@ -480,8 +484,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     } else if (identical(tipo, "porcentaje_campo")) {
       # gasto propio de las personas del ámbito; el que figura en hijos/ascendientes se
       # reparte entre los progenitores en individual
+      # `campos_adicionales`: otros campos que suman a la base (p. ej. lo no deducido de años
+      # anteriores por exceder el límite; Cantabria, art. 2.3)
+      campos_base <- c(campo, unlist(g(d, "campos_adicionales")))
       base <- sum(vapply(hogar$miembros, function(m) {
-        v <- m[[campo]] %||% 0
+        v <- sum(vapply(campos_base, function(cb) m[[cb]] %||% 0, numeric(1)))
         es_decl <- (m$rol %||% "") %in% c("declarante", "conyuge")
         # `gasto_solo_de_quien_cumple`: solo cuenta el gasto del declarante que cumple los
         # requisitos personales (p. ej. la edad; Madrid, art. 12: «será este contribuyente el
@@ -497,7 +504,23 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       if (!is.null(g(d,"base_maxima"))) base <- min(base, g(d,"base_maxima"))
       bpl <- g(d, "base_max_pct_base_liquidable")   # p. ej. donativos: 10 % de la base liquidable
       if (!is.null(bpl)) base <- min(base, bpl * base_total)
+      # `base_max_compartida: {clave, pct_base_liquidable, con_donativos_estatales}`: la suma de
+      # las bases de las deducciones con la misma clave (y, si se indica, la de los donativos
+      # estatales del art. 68.3 LIRPF) no pasa de ese % de la base liquidable (Cantabria, art. 2.4)
+      bmc <- g(d, "base_max_compartida")
+      if (!is.null(bmc)) {
+        est <- if (isTRUE(bmc$con_donativos_estatales))
+          sum(vapply(ambito, function(p) p$donativos %||% 0, numeric(1))) else 0
+        usado <- usado_base[[bmc$clave]] %||% 0
+        base <- min(base, max(0, bmc$pct_base_liquidable * base_total - est - usado))
+        usado_base[[bmc$clave]] <- usado + base
+      }
       val <- base * porc
+      # `incremento_limite_discapacidad_65`: el límite sube ese importe por cada contribuyente
+      # del ámbito con discapacidad >= 65 % (Cantabria, arts. 2.3 y 2.7)
+      ild <- g(d, "incremento_limite_discapacidad_65")
+      if (!is.null(ild) && !is.null(lim))
+        lim <- lim + ild * sum(vapply(ambito, function(p) identical(p$discapacidad %||% "no", "65_mas"), logical(1)))
       # `limite_por_hijo_adicional`: el límite sube ese importe por cada descendiente a partir
       # del segundo; en individual con dos progenitores el límite se reparte (Canarias, art. 7 bis)
       lpa <- g(d, "limite_por_hijo_adicional")
@@ -673,6 +696,15 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       }
       if (any(vapply(grupo_fd, cumple, logical(1)))) val <- val * (fd$factor %||% 2)
     }
+    # `limite_compartido: {clave, importe}`: la suma de las deducciones con la misma clave no
+    # pasa de ese importe (por unidad familiar; se reparte después si prorratea). Cantabria,
+    # arts. 2.12 (economía social, 3.000 €) y 2.13 (libros e idiomas, 200 €)
+    lc <- g(d, "limite_compartido")
+    if (!is.null(lc)) {
+      usado <- usado_comp[[lc$clave]] %||% 0
+      val <- min(val, max(0, lc$importe - usado))
+      usado_comp[[lc$clave]] <- usado + val
+    }
     if (prorratea(d) && ind_compartido) val <- val / n_prog
     if (val > 0) cand[[length(cand) + 1]] <- list(id = g(d,"id") %||% "ded", val = val,
                                                   grupo = g(d, "grupo"),
@@ -725,6 +757,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
            else base_cuota
       val <- b * (g(d,"porcentaje") %||% 0)
       lim <- if (es_conj && !is.null(g(d,"limite_conjunta"))) g(d,"limite_conjunta") else g(d,"limite")
+      # `por_declarante_en_conjunta`: en conjunta, un límite por cada contribuyente que cumpla
+      # (Cantabria, art. 2.11.5)
+      if (!is.null(lim) && isTRUE(g(d, "por_declarante_en_conjunta")) && es_conj)
+        lim <- lim * sum(vapply(ambito, function(p) pasa_personales(d, p), logical(1)))
       if (!is.null(lim)) val <- min(val, lim)
       val <- val * factor_taper(d)
       if (val > 0) { det[[g(d,"id") %||% "ded"]] <- red2(val); total <- total + val }

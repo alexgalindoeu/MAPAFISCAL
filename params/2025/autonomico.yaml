@@ -325,13 +325,14 @@ territorios:
         # transitoria. En conjunta basta con que la edad la cumpla uno de los cónyuges. Cotejado con el
         # Manual 2025 (2026-12-06): 6 %, base máxima de 9.040 €, menor de 35 años o vivienda
         # protegida y 25.000 / 30.000 € de bases imponibles coinciden, y el Manual no limita la fecha
-        # de compra (vale para compras posteriores a 2013). Sigue `provisional` solo por la base
-        # máxima en conjunta: el motor aplica 9.040 € por declaración y el Manual remite a la norma
-        # estatal de 2012 sin decir si es por contribuyente; no verificado con fuente oficial.
+        # de compra (vale para compras posteriores a 2013). Base máxima en conjunta (07-12-2026): el
+        # art. 9.3 remite a la norma estatal a 31-12-2012, y el Manual 2025 de la AEAT dice que los
+        # 9.040 € «se aplicará[n] en idéntica cuantía en tributación conjunta»: uno por declaración,
+        # como aplica el motor.
         - id: inversion_vivienda_jovenes
           norma: "Art. 9.1.b) Ley 5/2021"
-          estado: provisional
-          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html)"
+          estado: confirmado
+          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html); AEAT Manual Práctico Renta 2025, cap. 16, régimen transitorio de vivienda habitual, «Cantidades satisfechas con derecho a deducción y base máxima deducible» (9.040 €, «se aplicará en idéntica cuantía en tributación conjunta»); AEAT Manual Práctico Renta 2025, cap. 16, régimen transitorio de vivienda habitual, «Cantidades satisfechas con derecho a deducción y base máxima deducible» (9.040 €, «se aplicará en idéntica cuantía en tributación conjunta»)"
           tipo: porcentaje_campo
           campo: pagos_vivienda_habitual_an
           porcentaje: 0.06
@@ -343,8 +344,8 @@ territorios:
           base_max_conjunta: 30000
         - id: inversion_vivienda_protegida
           norma: "Art. 9.1.a) Ley 5/2021"
-          estado: provisional
-          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html)"
+          estado: confirmado
+          fuente: "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html); AEAT Manual Práctico Renta 2025, cap. 16, régimen transitorio de vivienda habitual, «Cantidades satisfechas con derecho a deducción y base máxima deducible» (9.040 €, «se aplicará en idéntica cuantía en tributación conjunta»)"
           tipo: porcentaje_campo
           campo: pagos_vivienda_habitual_an
           porcentaje: 0.06
@@ -865,7 +866,7 @@ territorios:
         # modelan el arrastre a tres ejercicios por falta de cuota ni el reparto del máximo entre cotitulares.
         - id: inversion_vivienda_protegida
           norma: "Art. 6 DL 2/2014 Asturias"
-          estado: provisional
+          estado: confirmado
           fuente: "Art. 6 DL 2/2014 del Principado de Asturias (BOE-A-2015-945), apartados 1 y 2 en la redacción del art. 39.1 de la Ley 5/2025, de 31 de diciembre (BOE-A-2026-2888), aplicable desde el 1-1-2025 (exposición de motivos, 17, y DF 3.ª); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231)"
           tipo: porcentaje_campo
           campo: pagos_adquisicion_vivienda_habitual
@@ -1665,7 +1666,8 @@ territorios:
         # liquidable − mínimo < 22.946 / 31.485 €.
         - id: gastos_enfermedad
           norma: "Art. 2.7 DL 62/2008 Cantabria"
-          estado: provisional     # el incremento del límite en 100 € por contribuyente con discapacidad >= 65 % no se modela
+          estado: confirmado      # 07-12-2026: con el incremento de 100 € por contribuyente con discapacidad >= 65 %
+          incremento_limite_discapacidad_65: 100
           fuente: "Art. 2.7 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de enfermedad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-enfermedad.html)"
           tipo: porcentaje_campo
           campo: gastos_enfermedad
@@ -1677,12 +1679,23 @@ territorios:
           base_max_conjunta: 31484.99
         - id: gastos_educacion_libros
           norma: "Art. 2.13 DL 62/2008 Cantabria"
-          estado: provisional     # solo el 100 % de libros de texto; el 15 % de idiomas extraescolares y el límite conjunto de 200 €/unidad familiar con ambas partidas no se modelan
+          estado: confirmado      # 07-12-2026: libros (100 %) e idiomas (15 %) con 200 € conjuntos por unidad familiar
           fuente: "Art. 2.13 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de educación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-educacion.html)"
           tipo: porcentaje_campo
           campo: gastos_libros_texto
           porcentaje: 1.00
           limite: 200
+          limite_compartido: { clave: educacion_cb, importe: 200 }   # «no podrá ser superior a 200 euros por unidad familiar»
+          prorratea_progenitores: true
+        - id: gastos_educacion_idiomas
+          norma: "Art. 2.13 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.13 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «El 15 por cien de las cantidades satisfechas [...] por la enseñanza de idiomas como actividad extraescolar»; AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de educación»"
+          tipo: porcentaje_campo
+          campo: gastos_idiomas_extraescolares_cb
+          porcentaje: 0.15
+          limite: 200
+          limite_compartido: { clave: educacion_cb, importe: 200 }
           prorratea_progenitores: true
         # Arrendamiento de vivienda habitual (art. 2.1, redacción de 2025): 10 % con 300 €
         # (individual) o 600 € (conjunta, si uno de los dos cumple); menores de 36 años, de 65 o
@@ -1692,7 +1705,8 @@ territorios:
         - id: arrendamiento_vivienda_habitual
           grupo: arrendamiento_cb         # general o municipio en riesgo de despoblamiento: la mayor
           norma: "Art. 2.1 DL 62/2008 Cantabria"
-          estado: provisional     # la exención de edad es por discapacidad >= 65 %; el motor la da con cualquier grado
+          estado: confirmado      # 07-12-2026: la exención de edad, solo con discapacidad >= 65 % (art. 2.1.a)
+          exime_edad_discapacidad_grado: "65_mas"
           fuente: "Art. 2.1 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-vivienda-habitual-jovenes-mayores-discapacidad.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
@@ -1705,7 +1719,8 @@ territorios:
         # --- condicionadas al municipio de residencia (Orden PRE/1/2025, BOC 03-01-2025) ---
         - id: residencia_municipio_despoblamiento
           norma: "Art. 2.11.5 DL 62/2008 Cantabria"
-          estado: provisional   # en conjunta la ley la da a cada contribuyente que cumpla (aquí una vez)
+          estado: confirmado    # 07-12-2026: en conjunta, un límite de 500 € por cada contribuyente que cumpla
+          por_declarante_en_conjunta: true   # «aplicable por cada uno de los contribuyentes que cumpla los requisitos»
           fuente: "Art. 2.11.5 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por residencia habitual en un municipio afectado por riesgo de despoblamiento en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/residencia-habitual-municipio-afectado-riesgo-despoblamiento.html)"
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.20
@@ -1757,7 +1772,9 @@ territorios:
         # --- Pendientes cargados en modo rápido (2026-12-06) ---
         - id: obras_mejora
           norma: "Art. 2.3 DL 62/2008 Cantabria"
-          estado: provisional   # sin el incremento de 500 € por discapacidad >= 65 % ni el arrastre a los dos años siguientes
+          estado: confirmado    # 07-12-2026: con +500 € por contribuyente con discapacidad >= 65 % y lo pendiente de 2023-2024
+          incremento_limite_discapacidad_65: 500
+          campos_adicionales: [obras_mejora_pendientes_cb]   # «podrán deducirse en los dos ejercicios siguientes»
           fuente: "Art. 2.3 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por obras de mejora» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/obras-mejora.html)"
           tipo: porcentaje_campo
           campo: obras_mejora_vivienda_cb
@@ -1766,20 +1783,20 @@ territorios:
           limite_conjunta: 1500
         - id: donativos_fundaciones
           norma: "Art. 2.4 DL 62/2008 Cantabria"
-          estado: provisional   # el tope del 10 % de la base liquidable se aplica solo a esta base, sin sumar la de los donativos estatales
+          estado: confirmado    # 07-12-2026: tope del 10 % de la base liquidable conjunto con las de los donativos estatales (art. 68.3 y 68.5 LIRPF)
           fuente: "Art. 2.4 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html)"
           tipo: porcentaje_campo
           campo: donativos_fundaciones_cb
           porcentaje: 0.15
-          base_max_pct_base_liquidable: 0.1
+          base_max_compartida: { clave: donativos_cb, pct_base_liquidable: 0.10, con_donativos_estatales: true }
         - id: donativos_fondo_cantabria_coopera
           norma: "Art. 2.4 DL 62/2008 Cantabria"
-          estado: provisional   # ver donativos_fundaciones
+          estado: confirmado    # ver donativos_fundaciones
           fuente: "Art. 2.4 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html)"
           tipo: porcentaje_campo
           campo: donativos_cantabria_coopera
           porcentaje: 0.12
-          base_max_pct_base_liquidable: 0.1
+          base_max_compartida: { clave: donativos_cb, pct_base_liquidable: 0.10, con_donativos_estatales: true }
         - id: inversion_entidades_nueva_creacion
           norma: "Art. 2.6 DL 62/2008 Cantabria"
           estado: confirmado
@@ -1790,19 +1807,40 @@ territorios:
           limite: 1000
         - id: economia_social
           norma: "Art. 2.12 DL 62/2008 Cantabria"
-          estado: provisional   # solo la inversión (20 %); las donaciones del 50 % y del 25 % no se modelan
+          estado: confirmado    # 07-12-2026: inversión (20 %) y donaciones (50 % y 25 %) con 3.000 € conjuntos
           fuente: "Art. 2.12 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por inversiones o donaciones a entidades de la Economía Social establecidas en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/inversiones-donaciones-entidades-economia-social.html)"
           tipo: porcentaje_campo
           campo: inversion_economia_social
           porcentaje: 0.2
           limite: 3000
+          limite_compartido: { clave: economia_social_cb, importe: 3000 }   # «tanto en tributación individual como en tributación conjunta»
+          prorratea_progenitores: false
+        - id: economia_social_donaciones_actividad
+          norma: "Art. 2.12.1.b) DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.12 DL 62/2008 Cantabria, redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «b) El 50 % de las cantidades donadas, con carácter irrevocable, a entidades que formen parte de la Economía social para el desarrollo de actividades económicas»; apdo. 2, límite conjunto de 3.000 €"
+          tipo: porcentaje_campo
+          campo: donaciones_economia_social_actividad_cb
+          porcentaje: 0.50
+          limite: 3000
+          limite_compartido: { clave: economia_social_cb, importe: 3000 }
+          prorratea_progenitores: false
+        - id: economia_social_donaciones_fomento
+          norma: "Art. 2.12.1.c) DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.12 DL 62/2008 Cantabria, redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «c) El 25 % de las cantidades donadas, con carácter irrevocable, a entidades que formen parte de la Economía social para la realización de actividades de fomento y difusión»; apdo. 2, límite conjunto de 3.000 €"
+          tipo: porcentaje_campo
+          campo: donaciones_economia_social_fomento_cb
+          porcentaje: 0.25
+          limite: 3000
+          limite_compartido: { clave: economia_social_cb, importe: 3000 }
+          prorratea_progenitores: false
       pendientes:
         - cuidado_familiares          # 100 €/familiar (desc. < 3, asc. > 70, o familiar con discapacidad >= 65 %) — por miembro y multicondición
         - ayuda_domestica             # requisitos alternativos (hijos y ambos trabajan, >= 75 años o discapacidad >= 65 %) no modelados
         - traslado_residencia_despoblamiento          # condicionada a municipio
         - nuevos_contribuyentes_extranjero            # datos de traslado y de varios años
         - arrendamiento_viviendas_vacias              # 500 € por vivienda arrendada con renta <= 1.000 €/mes y hasta tres viviendas (no modelado)
-        - economia_social_donaciones                  # art. 2.12.b-c: donaciones del 50 % y 25 % con el límite conjunto de 3.000 €
 
   ES-CM:
     nombre: "Castilla-La Mancha"

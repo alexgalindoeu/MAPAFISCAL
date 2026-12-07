@@ -1510,6 +1510,35 @@ add("cb_liquidable_menos_minimo", "ES-CB", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=46000,cotizacionesSs=2921),
               previsionSocial=list(aportacionIndividual=4000), alquilerViviendaPagos=6000),
          list(id="h1",rol="descendiente",edad=5)))
+# Cantabria (2026-12-07): alquiler a los 50 años con discapacidad del 33-64 % (no exime de la edad:
+# 0 €) y pareja en municipio en riesgo de despoblamiento (en conjunta, 500 € por cada menor de 40)
+add("cb_alquiler_disc_33", "ES-CB", "ninguna", "no",
+    list(persona("d1","declarante",50, discapacidad="33_64",
+                 trabajo=list(dinerarias=40000, cotizaciones_ss=2540), alquiler_vivienda_pagos=5000)),
+    list(list(id="d1",rol="declarante",edad=50, discapacidad="33_64",
+              trabajo=list(dinerarias=40000,cotizacionesSs=2540), alquilerViviendaPagos=5000)))
+add("cb_despoblamiento_pareja", "ES-CB", "biparental", "no",
+    list(persona("d1","declarante",30, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)),
+         persona("d2","declarante",35, trabajo=list(dinerarias=40000, cotizaciones_ss=2540))),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=40000,cotizacionesSs=2540)),
+         list(id="d2",rol="declarante",edad=35, trabajo=list(dinerarias=40000,cotizacionesSs=2540))),
+    despoblada = TRUE)
+# Cantabria: incrementos por discapacidad >= 65 % (enfermedad +100, obras +500), arrastre de obras,
+# libros + idiomas con 200 € conjuntos, economía social con 3.000 € conjuntos y donativos con el
+# 10 % de la base liquidable compartido con los estatales
+add("cb_extras_completos", "ES-CB", "ninguna", "no",
+    list(persona("d1","declarante",45, discapacidad="65_mas", donativos=500,
+                 trabajo=list(dinerarias=22000, cotizaciones_ss=1397),
+                 gastos_enfermedad=8000, obras_mejora_vivienda_cb=4000, obras_mejora_pendientes_cb=4000,
+                 gastos_libros_texto=150, gastos_idiomas_extraescolares_cb=1000,
+                 inversion_economia_social=10000, donaciones_economia_social_actividad_cb=4000,
+                 donaciones_economia_social_fomento_cb=1000, donativos_fundaciones_cb=1000)),
+    list(list(id="d1",rol="declarante",edad=45, discapacidad="65_mas", donativos=500,
+              trabajo=list(dinerarias=22000,cotizacionesSs=1397),
+              gastosEnfermedad=8000, obrasMejoraViviendaCb=4000, obrasMejoraPendientesCb=4000,
+              gastosLibrosTexto=150, gastosIdiomasExtraescolaresCb=1000,
+              inversionEconomiaSocial=10000, donacionesEconomiaSocialActividadCb=4000,
+              donacionesEconomiaSocialFomentoCb=1000, donativosFundacionesCb=1000)))
 # La Rioja: joven monoparental en pequeño municipio — parto múltiple (+60 € por hijo), 0-3 en
 # escuela infantil (base liquidable general <= 18.030 €), alquiler 20 %, internet 40 %, luz y gas 25 %
 add("ri_monoparental_pequeno_municipio", "ES-RI", "monoparental", "no",

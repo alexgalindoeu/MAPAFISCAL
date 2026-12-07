@@ -372,6 +372,45 @@
      ]
     },
     {
+     "titulo": "Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html",
+     "boe": [
+      "BOE-A-2021-17915"
+     ],
+     "normas": [
+      "Art. 9.1.b) Ley 5/2021",
+      "Art. 9.1.a) Ley 5/2021"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_vivienda_jovenes",
+       "norma": "Art. 9.1.b) Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_vivienda_habitual_an",
+       "porcentaje": 0.06,
+       "base_maxima": 9040,
+       "edad_max": 35,
+       "grupo": "vivienda_an",
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      },
+      {
+       "id": "inversion_vivienda_protegida",
+       "norma": "Art. 9.1.a) Ley 5/2021",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_vivienda_habitual_an",
+       "porcentaje": 0.06,
+       "base_maxima": 9040,
+       "requiere_flag_contribuyente": "vivienda_protegida",
+       "grupo": "vivienda_an",
+       "base_max_individual": 25000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 30000
+      }
+     ]
+    },
+    {
      "titulo": "Para contribuyentes con cónyuges o parejas de hecho con discapacidad",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/contribuyentes-conyuges-parejas-hecho-discapacidad.html",
      "boe": [
@@ -1246,6 +1285,130 @@
      ]
     },
     {
+     "titulo": "Por gastos de enfermedad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-enfermedad.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.7 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_enfermedad",
+       "norma": "Art. 2.7 DL 62/2008 Cantabria",
+       "incremento_limite_discapacidad_65": 100,
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_enfermedad",
+       "porcentaje": 0.1,
+       "limite": 500,
+       "limite_conjunta": 700,
+       "base_gate": "liquidable_menos_minimo",
+       "base_max_individual": 22945.99,
+       "base_max_conjunta": 31484.99
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de educación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-educacion.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.13 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_educacion_libros",
+       "norma": "Art. 2.13 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 200,
+       "limite_compartido": {
+        "clave": "educacion_cb",
+        "importe": 200
+       },
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "El 15 por cien de las cantidades satisfechas [...] por la enseñanza de idiomas como actividad extraescolar",
+     "url_aeat": null,
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.13 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_educacion_idiomas",
+       "norma": "Art. 2.13 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_idiomas_extraescolares_cb",
+       "porcentaje": 0.15,
+       "limite": 200,
+       "limite_compartido": {
+        "clave": "educacion_cb",
+        "importe": 200
+       },
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-vivienda-habitual-jovenes-mayores-discapacidad.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.1 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual",
+       "grupo": "arrendamiento_cb",
+       "norma": "Art. 2.1 DL 62/2008 Cantabria",
+       "exime_edad_discapacidad_grado": "65_mas",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.1,
+       "limite": 300,
+       "limite_conjunta": 600,
+       "edad_max": 36,
+       "edad_min_alt": 65,
+       "pagos_min_pct_base_imponible": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por residencia habitual en un municipio afectado por riesgo de despoblamiento en Cantabria",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/residencia-habitual-municipio-afectado-riesgo-despoblamiento.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.11.5 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "residencia_municipio_despoblamiento",
+       "norma": "Art. 2.11.5 DL 62/2008 Cantabria",
+       "por_declarante_en_conjunta": true,
+       "tipo": "porcentaje_cuota_autonomica",
+       "porcentaje": 0.2,
+       "limite": 500,
+       "sobre_cuota_integra": true,
+       "edad_max": 40,
+       "requiere_zona_despoblada": true
+      }
+     ]
+    },
+    {
      "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia-contribytes-residencia-municipios-despoblamiento.html",
      "boe": [
@@ -1265,6 +1428,88 @@
        "edad_hijo_max": 2,
        "requiere_zona_despoblada": true,
        "grupo": "guarderia_cb"
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda situada en municipios afectados por riesgo de despoblamiento en Cantabria que constituya o vaya a constituir la vivienda habitual del arrendatario (deducción para el arrendatario)",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-viviendas-situadas-municipios-afectados-despoblamiento.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.11.1 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_municipio_despoblamiento",
+       "norma": "Art. 2.11.1 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 600,
+       "limite_conjunta": 1200,
+       "requiere_zona_despoblada": true,
+       "grupo": "arrendamiento_cb"
+      }
+     ]
+    },
+    {
+     "titulo": "Por obras de mejora",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/obras-mejora.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.3 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "obras_mejora",
+       "norma": "Art. 2.3 DL 62/2008 Cantabria",
+       "incremento_limite_discapacidad_65": 500,
+       "campos_adicionales": "obras_mejora_pendientes_cb",
+       "tipo": "porcentaje_campo",
+       "campo": "obras_mejora_vivienda_cb",
+       "porcentaje": 0.15,
+       "limite": 1000,
+       "limite_conjunta": 1500
+      }
+     ]
+    },
+    {
+     "titulo": "Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.4 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "donativos_fundaciones",
+       "norma": "Art. 2.4 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_fundaciones_cb",
+       "porcentaje": 0.15,
+       "base_max_compartida": {
+        "clave": "donativos_cb",
+        "pct_base_liquidable": 0.1,
+        "con_donativos_estatales": true
+       }
+      },
+      {
+       "id": "donativos_fondo_cantabria_coopera",
+       "norma": "Art. 2.4 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo",
+       "campo": "donativos_cantabria_coopera",
+       "porcentaje": 0.12,
+       "base_max_compartida": {
+        "clave": "donativos_cb",
+        "pct_base_liquidable": 0.1,
+        "con_donativos_estatales": true
+       }
       }
      ]
     },

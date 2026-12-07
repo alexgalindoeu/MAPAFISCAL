@@ -428,6 +428,10 @@
     donativos_patrimonio_cultural: "Donativos para conservar el patrimonio cultural o histórico de tu comunidad",
     donativos_cultura_deporte: "Donativos a entidades culturales, deportivas o de investigación de tu comunidad (o patrocinio de deportistas)",
     obras_mejora_vivienda_cb: "Obras de mejora en viviendas de tu propiedad en Cantabria (eficiencia, accesibilidad, instalaciones)",
+    obras_mejora_pendientes_cb: "Obras de mejora pagadas en 2023 o 2024 que no pudiste deducir por pasar del límite",
+    gastos_idiomas_extraescolares_cb: "Clases de idiomas extraescolares de tus hijos en edad de enseñanza obligatoria (pagadas sin efectivo)",
+    donaciones_economia_social_actividad_cb: "Donaciones a cooperativas u otras entidades de economía social de Cantabria para su actividad",
+    donaciones_economia_social_fomento_cb: "Donaciones a entidades de economía social de Cantabria para fomentar y difundir la economía social",
     donativos_fundaciones_cb: "Donativos a fundaciones de Cantabria o a asociaciones de apoyo a personas con discapacidad",
     donativos_cantabria_coopera: "Donativos al Fondo Cantabria Coopera",
     donativos_cooperacion_social_cm: "Donativos a entidades de cooperación internacional, lucha contra la pobreza o ayuda a personas con discapacidad",
@@ -454,7 +458,7 @@
     "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",
     "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an",
     "pagos_nueva_vivienda_familia_numerosa", "alquiler_traslado_actividad_vc", "alquiler_traslado_isla_ib",
-    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria"]);
+    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "obras_mejora_pendientes_cb", "donaciones_economia_social_actividad_cb", "donaciones_economia_social_fomento_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
   // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
   // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios
@@ -501,7 +505,10 @@
       if (d.tipo === "porcentaje_campo_hijo") {
         const prev = hijo.get(d.campo), max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
         hijo.set(d.campo, prev == null ? max : Math.max(prev, max));
-      } else if (d.tipo === "porcentaje_campo" || d.tipo === "fija_por_unidad") hogar.set(d.campo, true);
+      } else if (d.tipo === "porcentaje_campo" || d.tipo === "fija_por_unidad") {
+        hogar.set(d.campo, true);
+        for (const c of (d.campos_adicionales || [])) hogar.set(c, true);   // p. ej. lo pendiente de años anteriores
+      }
     }
     if (opciones && opciones.menor3 && terr && terr.regimen === "comun" && !hogar.has("gastos_guarderia") && !hijo.has("gastos_guarderia"))
       hogar.set("gastos_guarderia", true);
