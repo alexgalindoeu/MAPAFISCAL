@@ -1472,8 +1472,8 @@
      {
       "id": "inversion_vivienda_jovenes",
       "norma": "Art. 9.1.b) Ley 5/2021",
-      "estado": "provisional",
-      "fuente": "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html); AEAT Manual Práctico Renta 2025, cap. 16, régimen transitorio de vivienda habitual, «Cantidades satisfechas con derecho a deducción y base máxima deducible» (9.040 €, «se aplicará en idéntica cuantía en tributación conjunta»); AEAT Manual Práctico Renta 2025, cap. 16, régimen transitorio de vivienda habitual, «Cantidades satisfechas con derecho a deducción y base máxima deducible» (9.040 €, «se aplicará en idéntica cuantía en tributación conjunta»)",
       "tipo": "porcentaje_campo",
       "campo": "pagos_vivienda_habitual_an",
       "porcentaje": 0.06,
@@ -1487,8 +1487,8 @@
      {
       "id": "inversion_vivienda_protegida",
       "norma": "Art. 9.1.a) Ley 5/2021",
-      "estado": "provisional",
-      "fuente": "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 9 Ley 5/2021, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por inversión en vivienda habitual que tenga la consideración de protegida y por las personas jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/inversion-vivienda-habitual-protegida-personas-jovenes.html); AEAT Manual Práctico Renta 2025, cap. 16, régimen transitorio de vivienda habitual, «Cantidades satisfechas con derecho a deducción y base máxima deducible» (9.040 €, «se aplicará en idéntica cuantía en tributación conjunta»)",
       "tipo": "porcentaje_campo",
       "campo": "pagos_vivienda_habitual_an",
       "porcentaje": 0.06,
@@ -2079,7 +2079,7 @@
      {
       "id": "inversion_vivienda_protegida",
       "norma": "Art. 6 DL 2/2014 Asturias",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 6 DL 2/2014 del Principado de Asturias (BOE-A-2015-945), apartados 1 y 2 en la redacción del art. 39.1 de la Ley 5/2025, de 31 de diciembre (BOE-A-2026-2888), aplicable desde el 1-1-2025 (exposición de motivos, 17, y DF 3.ª); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231)",
       "tipo": "porcentaje_campo",
       "campo": "pagos_adquisicion_vivienda_habitual",
@@ -3091,7 +3091,8 @@
      {
       "id": "gastos_enfermedad",
       "norma": "Art. 2.7 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
+      "incremento_limite_discapacidad_65": 100,
       "fuente": "Art. 2.7 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de enfermedad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-enfermedad.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_enfermedad",
@@ -3105,12 +3106,31 @@
      {
       "id": "gastos_educacion_libros",
       "norma": "Art. 2.13 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 2.13 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de educación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-educacion.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_libros_texto",
       "porcentaje": 1,
       "limite": 200,
+      "limite_compartido": {
+       "clave": "educacion_cb",
+       "importe": 200
+      },
+      "prorratea_progenitores": true
+     },
+     {
+      "id": "gastos_educacion_idiomas",
+      "norma": "Art. 2.13 DL 62/2008 Cantabria",
+      "estado": "confirmado",
+      "fuente": "Art. 2.13 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «El 15 por cien de las cantidades satisfechas [...] por la enseñanza de idiomas como actividad extraescolar»; AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de educación»",
+      "tipo": "porcentaje_campo",
+      "campo": "gastos_idiomas_extraescolares_cb",
+      "porcentaje": 0.15,
+      "limite": 200,
+      "limite_compartido": {
+       "clave": "educacion_cb",
+       "importe": 200
+      },
       "prorratea_progenitores": true
      },
      {
@@ -3118,6 +3138,7 @@
       "grupo": "arrendamiento_cb",
       "norma": "Art. 2.1 DL 62/2008 Cantabria",
       "estado": "provisional",
+      "exime_edad_discapacidad_grado": "65_mas",
       "fuente": "Art. 2.1 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-vivienda-habitual-jovenes-mayores-discapacidad.html)",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -3131,7 +3152,8 @@
      {
       "id": "residencia_municipio_despoblamiento",
       "norma": "Art. 2.11.5 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
+      "por_declarante_en_conjunta": true,
       "fuente": "Art. 2.11.5 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por residencia habitual en un municipio afectado por riesgo de despoblamiento en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/residencia-habitual-municipio-afectado-riesgo-despoblamiento.html)",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.2,
@@ -3187,7 +3209,9 @@
      {
       "id": "obras_mejora",
       "norma": "Art. 2.3 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
+      "incremento_limite_discapacidad_65": 500,
+      "campos_adicionales": "obras_mejora_pendientes_cb",
       "fuente": "Art. 2.3 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por obras de mejora» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/obras-mejora.html)",
       "tipo": "porcentaje_campo",
       "campo": "obras_mejora_vivienda_cb",
@@ -3198,22 +3222,30 @@
      {
       "id": "donativos_fundaciones",
       "norma": "Art. 2.4 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 2.4 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html)",
       "tipo": "porcentaje_campo",
       "campo": "donativos_fundaciones_cb",
       "porcentaje": 0.15,
-      "base_max_pct_base_liquidable": 0.1
+      "base_max_compartida": {
+       "clave": "donativos_cb",
+       "pct_base_liquidable": 0.1,
+       "con_donativos_estatales": true
+      }
      },
      {
       "id": "donativos_fondo_cantabria_coopera",
       "norma": "Art. 2.4 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 2.4 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por donativos a fundaciones o al Fondo Cantabria Coopera o a Asociaciones que persigan entre sus fines el apoyo a personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/donativos-fundaciones-fondo-cantabria-coopera-disc.html)",
       "tipo": "porcentaje_campo",
       "campo": "donativos_cantabria_coopera",
       "porcentaje": 0.12,
-      "base_max_pct_base_liquidable": 0.1
+      "base_max_compartida": {
+       "clave": "donativos_cb",
+       "pct_base_liquidable": 0.1,
+       "con_donativos_estatales": true
+      }
      },
      {
       "id": "inversion_entidades_nueva_creacion",
@@ -3228,12 +3260,47 @@
      {
       "id": "economia_social",
       "norma": "Art. 2.12 DL 62/2008 Cantabria",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 2.12 DL 62/2008 Cantabria, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por inversiones o donaciones a entidades de la Economía Social establecidas en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/inversiones-donaciones-entidades-economia-social.html)",
       "tipo": "porcentaje_campo",
       "campo": "inversion_economia_social",
       "porcentaje": 0.2,
-      "limite": 3000
+      "limite": 3000,
+      "limite_compartido": {
+       "clave": "economia_social_cb",
+       "importe": 3000
+      },
+      "prorratea_progenitores": false
+     },
+     {
+      "id": "economia_social_donaciones_actividad",
+      "norma": "Art. 2.12.1.b) DL 62/2008 Cantabria",
+      "estado": "confirmado",
+      "fuente": "Art. 2.12 DL 62/2008 Cantabria, redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «b) El 50 % de las cantidades donadas, con carácter irrevocable, a entidades que formen parte de la Economía social para el desarrollo de actividades económicas»; apdo. 2, límite conjunto de 3.000 €",
+      "tipo": "porcentaje_campo",
+      "campo": "donaciones_economia_social_actividad_cb",
+      "porcentaje": 0.5,
+      "limite": 3000,
+      "limite_compartido": {
+       "clave": "economia_social_cb",
+       "importe": 3000
+      },
+      "prorratea_progenitores": false
+     },
+     {
+      "id": "economia_social_donaciones_fomento",
+      "norma": "Art. 2.12.1.c) DL 62/2008 Cantabria",
+      "estado": "confirmado",
+      "fuente": "Art. 2.12 DL 62/2008 Cantabria, redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «c) El 25 % de las cantidades donadas, con carácter irrevocable, a entidades que formen parte de la Economía social para la realización de actividades de fomento y difusión»; apdo. 2, límite conjunto de 3.000 €",
+      "tipo": "porcentaje_campo",
+      "campo": "donaciones_economia_social_fomento_cb",
+      "porcentaje": 0.25,
+      "limite": 3000,
+      "limite_compartido": {
+       "clave": "economia_social_cb",
+       "importe": 3000
+      },
+      "prorratea_progenitores": false
      }
     ],
     "pendientes": [
@@ -3241,8 +3308,7 @@
      "ayuda_domestica",
      "traslado_residencia_despoblamiento",
      "nuevos_contribuyentes_extranjero",
-     "arrendamiento_viviendas_vacias",
-     "economia_social_donaciones"
+     "arrendamiento_viviendas_vacias"
     ]
    },
    "minimo_autonomico": null

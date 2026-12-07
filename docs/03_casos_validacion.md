@@ -2502,6 +2502,35 @@ tributación conjunta).
   liquidable es 37.429 € y el mínimo autonómico 7.950 €: 29.479 € < 31.485 € → monoparental
   **200 €** (con la base imponible no entraba); alquiler 10 % × 6.000 = **600 €** (límite de
   conjunta).
+- **Alquiler con discapacidad (art. 2.1.a, cotejo del 2026-12-07).** Solo una discapacidad
+  igual o superior al 65 % exime del requisito de edad (clave `exime_edad_discapacidad_grado`).
+  Caso R ↔ JS `cb_alquiler_disc_33`: 50 años, discapacidad del 33 al 64 %, sueldo de 40.000 € y
+  5.000 € de alquiler: no tiene menos de 36 ni 65 o más, y su grado no le exime → **0**. Con
+  un 65 % o más: 10 % × 5.000 = 500 → **300 €**.
+- **Municipio en riesgo de despoblamiento en conjunta (art. 2.11.5).** «La cuantía de la
+  deducción será aplicable por cada uno de los contribuyentes que cumpla los requisitos»: el
+  límite de 500 € va por cada contribuyente menor de 40 años (clave `por_declarante_en_conjunta`
+  en las de % de cuota). Caso R ↔ JS `cb_despoblamiento_pareja`: pareja de 30 y 35 años, 40.000 €
+  cada uno, en conjunta: 20 % de la cuota íntegra autonómica pasa de 1.000 € → **1.000 €**
+  (2 × 500). Si uno tiene 45 años: **500 €**.
+- **Extras de Cantabria (2026-12-07).** Claves nuevas del motor (R y JS):
+  `incremento_limite_discapacidad_65` (el límite sube por cada contribuyente con discapacidad
+  ≥ 65 %), `campos_adicionales` (otros campos que suman a la base), `limite_compartido: {clave,
+  importe}` (tope común de varias deducciones, por unidad familiar) y `base_max_compartida: {clave,
+  pct_base_liquidable, con_donativos_estatales}` (tope común de bases, con la de los donativos del
+  art. 68.3 LIRPF).
+  - Enfermedad (art. 2.7): 10 % × 8.000 = 800 → **500 €**; con discapacidad ≥ 65 %, **600 €**.
+  - Obras de mejora (art. 2.3): 15 % × (4.000 de 2025 + 4.000 pendientes de 2024) = 1.200 →
+    **1.000 €**; con discapacidad ≥ 65 % el límite es 1.500 → **1.200 €**.
+  - Libros e idiomas (art. 2.13): libros 100 % × 150 = **150 €**; idiomas 15 % × 1.000 = 150, pero
+    el tope conjunto es de 200 € → **50 €**.
+  - Economía social (art. 2.12): inversión 20 % × 10.000 = **2.000 €**; donaciones para la
+    actividad 50 % × 4.000 = 2.000 → quedan **1.000 €** hasta 3.000; las de fomento, **0**.
+  - Donativos (art. 2.4): la base autonómica más la de los donativos estatales no pasa del 10 % de
+    la base liquidable. Con 5.000 € de donativos estatales y base liquidable BL, la de 1.000 € a
+    fundaciones de Cantabria queda en 0,10 × BL − 5.000 y deduce el 15 % de eso.
+  - Caso R ↔ JS `cb_extras_completos`: todo lo anterior en una misma declaración (45 años,
+    discapacidad ≥ 65 %, sueldo de 22.000 € y 500 € de donativos estatales).
 
 ### La Rioja (Ley 10/2017)
 

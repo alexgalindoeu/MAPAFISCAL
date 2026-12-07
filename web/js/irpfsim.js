@@ -428,7 +428,9 @@
       const edad = num(p.edad, 40), disc = !!(p.discapacidad && p.discapacidad !== "no");
       if (d.requiere_discapacidad_grado != null && (p.discapacidad || "no") !== d.requiere_discapacidad_grado) return false;
       if (d.edad_max != null && d.edad_min_alt != null) {
-        if (edad >= d.edad_max && edad < d.edad_min_alt && !disc) return false;
+        // exime_edad_discapacidad_grado: solo ese grado exime de la edad (Cantabria, art. 2.1)
+        const discEdad = d.exime_edad_discapacidad_grado != null ? (p.discapacidad || "no") === d.exime_edad_discapacidad_grado : disc;
+        if (edad >= d.edad_max && edad < d.edad_min_alt && !discEdad) return false;
       } else {
         if (d.edad_max != null && edad >= d.edad_max) return false;
         if (d.edad_min != null && edad < d.edad_min) return false;
@@ -580,6 +582,7 @@
     };
 
     const cand = [];
+    const usadoComp = {}, usadoBase = {};   // topes compartidos entre deducciones (ver abajo)
     for (const d of da.lista) {
       if (d.aplicar_al_final) continue;
       if (!pasaPuertas(d)) continue;
@@ -596,8 +599,10 @@
       else if (d.tipo === "porcentaje_campo") {
         // gasto propio de las personas del ámbito; el de hijos/ascendientes se reparte en individual
         let base = 0;
+        // campos_adicionales: otros campos que suman a la base (lo no deducido de años anteriores; Cantabria, art. 2.3)
+        const camposBase = [d.campo, ...(d.campos_adicionales || [])];
         for (const m of hogar.miembros) {
-          const v = num(m[camelize(d.campo)]);
+          const v = camposBase.reduce((s, c) => s + num(m[camelize(c)]), 0);
           // gasto_solo_de_quien_cumple: solo el del declarante que cumple los requisitos personales (Madrid, art. 12)
           if (m.rol === "declarante" || m.rol === "conyuge") { if (idsAmbito.has(m.id) && (!d.gasto_solo_de_quien_cumple || pasaPersonales(d, m))) base += v; }
           else base += indCompartido ? v / nProg : v;
@@ -607,10 +612,23 @@
         if (d.base_maxima != null) base = Math.min(base, d.base_maxima);
         // base_max_pct_base_liquidable: p. ej. donativos, 10 % de la base liquidable
         if (d.base_max_pct_base_liquidable != null) base = Math.min(base, d.base_max_pct_base_liquidable * baseTotal);
+        // base_max_compartida: la suma de las bases con la misma clave (y la de los donativos estatales,
+        // si se indica) no pasa de ese % de la base liquidable (Cantabria, art. 2.4)
+        const bmc = d.base_max_compartida;
+        if (bmc != null) {
+          const est = bmc.con_donativos_estatales ? ambito.reduce((s, p) => s + num(p.donativos), 0) : 0;
+          const usado = num(usadoBase[bmc.clave]);
+          base = Math.min(base, Math.max(0, num(bmc.pct_base_liquidable) * baseTotal - est - usado));
+          usadoBase[bmc.clave] = usado + base;
+        }
         val = base * num(d.porcentaje);
         // limite_por_hijo_adicional: el límite sube por cada descendiente a partir del segundo;
         // en individual con dos progenitores se reparte (Canarias, art. 7 bis)
         let limC = lim;
+        // incremento_limite_discapacidad_65: el límite sube ese importe por cada contribuyente del ámbito
+        // con discapacidad >= 65 % (Cantabria, arts. 2.3 y 2.7)
+        if (d.incremento_limite_discapacidad_65 != null && limC != null)
+          limC += d.incremento_limite_discapacidad_65 * ambito.filter(p => p.discapacidad === "65_mas").length;
         if (d.limite_por_hijo_adicional != null && limC != null) {
           limC += Math.max(0, desc.length - 1) * d.limite_por_hijo_adicional;
           if (indCompartido) limC /= nProg;
@@ -728,6 +746,13 @@
         const cumple = p => { const di = p.discapacidad || "no"; return fd.grado === "65_mas" ? di === "65_mas" : di !== "no"; };
         if (grupoFd.some(cumple)) val *= num(fd.factor, 2);
       }
+      // limite_compartido: la suma de las deducciones con la misma clave no pasa de ese importe
+      // (por unidad familiar; se reparte después si prorratea). Cantabria, arts. 2.12 y 2.13
+      if (d.limite_compartido != null) {
+        const lc = d.limite_compartido, usado = num(usadoComp[lc.clave]);
+        val = Math.min(val, Math.max(0, num(lc.importe) - usado));
+        usadoComp[lc.clave] = usado + val;
+      }
       if (prorratea(d) && indCompartido) val /= nProg;
       if (val > 0) cand.push({ id: d.id || "ded", val, grupo: d.grupo, incompatibleCon: d.incompatible_con });
     }
@@ -769,7 +794,9 @@
           : d.sobre_cuota_liquida_autonomica ? Math.max(0, cuotaIntegraAut - total - num(dedEstAut))
           : baseCuota;
         let val = b * num(d.porcentaje);
-        const lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
+        let lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
+        // por_declarante_en_conjunta: en conjunta, un límite por cada contribuyente que cumpla (Cantabria, art. 2.11.5)
+        if (lim != null && d.por_declarante_en_conjunta && esConj) lim *= ambito.filter(p => pasaPersonales(d, p)).length;
         if (lim != null) val = Math.min(val, lim);
         val *= factorTaper(d);
         if (val > 0) { detalle[d.id || "ded"] = red2(val); total += val; }

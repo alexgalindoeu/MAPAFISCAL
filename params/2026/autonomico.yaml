@@ -90,6 +90,9 @@ territorios:
     deducciones_autonomicas:
       lista_cambiar:
         nacimiento_adopcion: { anios_ventana: 3 }
+        # Ley 5/2026 (BOC 30-04-2026) añade en el art. 2.1.a a los menores de 40 años con dos o
+        # más hijos; sin modelar todavía: no se hereda el «confirmado» de 2025.
+        arrendamiento_vivienda_habitual: { estado: provisional }
 
   ES-EX:
     deducciones_autonomicas:

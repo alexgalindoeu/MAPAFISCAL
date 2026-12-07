@@ -2243,12 +2243,15 @@
     ],
     "minimo_autonomico_propio": false,
     "deducciones_autonomicas": [
-
+     {
+      "id": "arrendamiento_vivienda_habitual",
+      "titulo": "Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad"
+     }
     ],
     "ahorro": {
-     "20000": 0,
-     "35000": 0,
-     "60000": 0
+     "20000": 300,
+     "35000": 300,
+     "60000": 300
     }
    },
    "ES-CM": {

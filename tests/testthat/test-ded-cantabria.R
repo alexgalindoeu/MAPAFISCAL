@@ -107,3 +107,55 @@ test_that("Cantabria: obras de mejora, donativos, nuevas entidades y economía s
   expect_equal(ded_rapido_cb(list(inversion_nueva_creacion = 10000))$inversion_entidades_nueva_creacion, 1000)
   expect_equal(ded_rapido_cb(list(inversion_economia_social = 10000))$economia_social, 2000)
 })
+
+# --- Cotejo de las provisionales (2026-12-07): ver docs/03_casos_validacion.md ---
+test_that("Cantabria: la exención de edad del alquiler es solo con discapacidad >= 65 % (art. 2.1)", {
+  alq <- function(disc) nuevo_hogar("cb_alq_disc", "ES-CB", list(persona("d1", "declarante", 50,
+    discapacidad = disc, trabajo = list(dinerarias = 40000, cotizaciones_ss = 2540),
+    alquiler_vivienda_pagos = 5000)))
+  expect_null(liquidar(alq("33_64"))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual)
+  expect_equal(liquidar(alq("65_mas"))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 300)
+})
+
+test_that("Cantabria: municipio en riesgo de despoblamiento, en conjunta un límite por contribuyente (art. 2.11.5)", {
+  par <- function(e2) nuevo_hogar("cb_desp_conj", "ES-CB", list(
+    persona("d1", "declarante", 30, trabajo = list(dinerarias = 40000, cotizaciones_ss = 2540)),
+    persona("d2", "declarante", e2, trabajo = list(dinerarias = 40000, cotizaciones_ss = 2540))),
+    tipo_unidad_familiar = "biparental", zona_despoblada = TRUE)
+  ded <- function(h) liquidar(h, modo = "conjunta")$deducciones_autonomicas$detalle$residencia_municipio_despoblamiento
+  expect_equal(ded(par(35)), 1000)   # los dos menores de 40: 2 × 500
+  expect_equal(ded(par(45)), 500)    # solo uno cumple la edad
+})
+
+test_that("Cantabria: incremento por discapacidad >= 65 % en enfermedad (+100) y obras (+500), y arrastre de obras (arts. 2.3 y 2.7)", {
+  expect_equal(ded_rapido_cb(list(gastos_enfermedad = 8000), bruto = 20000)$gastos_enfermedad, 500)
+  expect_equal(ded_rapido_cb(list(gastos_enfermedad = 8000), bruto = 20000, discapacidad = "65_mas")$gastos_enfermedad, 600)
+  # 15 % × (4.000 de 2025 + 4.000 pendientes de 2024) = 1.200 → 1.000; con discapacidad >= 65 %, 1.500
+  ob <- list(obras_mejora_vivienda_cb = 4000, obras_mejora_pendientes_cb = 4000)
+  expect_equal(ded_rapido_cb(ob)$obras_mejora, 1000)
+  expect_equal(ded_rapido_cb(ob, discapacidad = "65_mas")$obras_mejora, 1200)
+})
+
+test_that("Cantabria: libros (100 %) e idiomas (15 %) con 200 € conjuntos (art. 2.13)", {
+  det <- ded_rapido_cb(list(gastos_libros_texto = 150, gastos_idiomas_extraescolares_cb = 1000))
+  expect_equal(det$gastos_educacion_libros, 150)
+  expect_equal(det$gastos_educacion_idiomas, 50)     # 15 % × 1.000 = 150, pero quedan 50 del tope
+})
+
+test_that("Cantabria: economía social, inversión y donaciones con 3.000 € conjuntos (art. 2.12)", {
+  det <- ded_rapido_cb(list(inversion_economia_social = 10000, donaciones_economia_social_actividad_cb = 4000,
+                            donaciones_economia_social_fomento_cb = 1000))
+  expect_equal(det$economia_social, 2000)                           # 20 % × 10.000
+  expect_equal(det$economia_social_donaciones_actividad, 1000)      # 50 % × 4.000 = 2.000 → quedan 1.000
+  expect_null(det$economia_social_donaciones_fomento)               # tope agotado
+})
+
+test_that("Cantabria: el 10 % de la base liquidable de los donativos se comparte con los estatales (art. 2.4)", {
+  d <- persona("d1", "declarante", 40, trabajo = list(dinerarias = 60000, cotizaciones_ss = 3810))
+  d$donativos <- 5000; d$donativos_fundaciones_cb <- 1000
+  l <- liquidar(nuevo_hogar("cb_don", "ES-CB", list(d)))
+  bl <- l$base_liquidable_general + l$base_liquidable_ahorro
+  expect_equal(l$deducciones_autonomicas$detalle$donativos_fundaciones, round(0.15 * (0.10 * bl - 5000), 2))
+  d$donativos <- 0
+  expect_equal(liquidar(nuevo_hogar("cb_don0", "ES-CB", list(d)))$deducciones_autonomicas$detalle$donativos_fundaciones, 150)
+})
