@@ -3860,12 +3860,15 @@
      {
       "id": "donaciones_fundaciones_cyl",
       "norma": "Art. 9.c-e DL 1/2013 CyL",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 9.c-e DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)",
       "tipo": "porcentaje_campo",
       "campo": "donativos_fundaciones_cyl",
       "porcentaje": 0.15,
-      "base_max_pct_base_liquidable": 0.1,
+      "base_max_compartida": {
+       "clave": "donaciones_cyl",
+       "pct_base_liquidable": 0.1
+      },
       "base_gate": "menos_minimo",
       "base_max_individual": 18900,
       "base_max_conjunta": 31500
@@ -3873,12 +3876,15 @@
      {
       "id": "donaciones_i_d_i",
       "norma": "Art. 9.f DL 1/2013 CyL",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 9.f DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)",
       "tipo": "porcentaje_campo",
       "campo": "donativos_investigacion",
       "porcentaje": 0.15,
-      "base_max_pct_base_liquidable": 0.1
+      "base_max_compartida": {
+       "clave": "donaciones_cyl",
+       "pct_base_liquidable": 0.1
+      }
      },
      {
       "id": "movilidad_sostenible",

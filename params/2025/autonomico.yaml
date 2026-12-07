@@ -2385,23 +2385,23 @@ territorios:
           limite: 10000
         - id: donaciones_fundaciones_cyl
           norma: "Art. 9.c-e DL 1/2013 CyL"
-          estado: provisional   # el tope del 10 % de la base liquidable es conjunto para las letras a-f; aquí se aplica a cada deducción por separado
+          estado: confirmado    # 07-12-2026: tope del 10 % de la base liquidable conjunto para las letras a-f del art. 9 (art. 10.3.b)
           fuente: "Art. 9.c-e DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)"
           tipo: porcentaje_campo
           campo: donativos_fundaciones_cyl
           porcentaje: 0.15
-          base_max_pct_base_liquidable: 0.1
+          base_max_compartida: { clave: donaciones_cyl, pct_base_liquidable: 0.10 }
           base_gate: menos_minimo
           base_max_individual: 18900
           base_max_conjunta: 31500
         - id: donaciones_i_d_i
           norma: "Art. 9.f DL 1/2013 CyL"
-          estado: provisional   # ver donaciones_fundaciones_cyl
+          estado: confirmado    # ver donaciones_fundaciones_cyl
           fuente: "Art. 9.f DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)"
           tipo: porcentaje_campo
           campo: donativos_investigacion
           porcentaje: 0.15
-          base_max_pct_base_liquidable: 0.1
+          base_max_compartida: { clave: donaciones_cyl, pct_base_liquidable: 0.10 }
         - id: movilidad_sostenible
           norma: "Art. 9.g DL 1/2013 CyL"
           estado: provisional   # no se comprueba el precio máximo de 40.000 € ni se descuenta la deducción estatal de la DA 58.ª
