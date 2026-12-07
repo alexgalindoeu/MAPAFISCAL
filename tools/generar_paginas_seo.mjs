@@ -17,7 +17,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITIO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, NOMBRE_CORTO, esc, textoPlano, euros, eurosExactos, difEuros, pctMedio, pctTipo, notaDosTipos, tablaEscala, citaFuente, layout, jsonLdMigas, jsonLdFaq, jsonLdDataset, bloqueFaq, respuestaDirecta, bloqueCalculoRapido, migasHtml, tituloQueQuepa, fecharContenido, hashContenido, EJERCICIO } from "./seo_comun.mjs";
+import { SITIO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, NOMBRE_CORTO, esc, textoPlano, euros, eurosExactos, difEuros, pctMedio, pctTipo, notaDosTipos, tablaEscala, citaFuente, layout, jsonLdMigas, jsonLdFaq, jsonLdDataset, bloqueFaq, respuestaDirecta, bloqueCalculoRapido, migasHtml, tituloQueQuepa, fecharContenido, hashContenido, EJERCICIO, noindex } from "./seo_comun.mjs";
 import { robotsTxt, llmsTxt } from "./seo_ia.mjs";
 import { paginaDeducciones, CAMPO, conDe, conEn, conArticulo } from "./seo_deducciones.mjs";
 import { paginasFichasDeduccion, paramsDe } from "./seo_deduccion_ficha.mjs";
@@ -497,7 +497,9 @@ export function generar({ conGit = false } = {}) {
   const viv = paginasVivienda(guias);
   for (const v of viv) pagina(v.ruta, enlazarGlosario(v.html));
   const glo = paginasGlosario({ comparativas, guias, generado: territorios.generado });
-  for (const g of glo) pagina(g.ruta, g.html);
+  // Glosario fuera de Google (decisión de Alex, 07-12-2026: páginas cortas, «contenido de poco
+  // valor» para AdSense): noindex y fuera del sitemap. Se siguen escribiendo para los enlaces internos.
+  for (const g of glo) ficheros.set(g.ruta.slice(1) + "index.html", noindex(g.html));
   const sn = paginasSueldoNeto(sueldoNeto, { conDeducciones, ejercicioDeducciones: deducciones.ejercicio, fichasDe, devuelve });
   // Solo las de tools/seo_demanda.json van al sitemap; el resto, con noindex (las escribe igual).
   for (const p of sn) p.indexable ? pagina(p.ruta, p.html) : ficheros.set(p.ruta.slice(1) + "index.html", p.html);
