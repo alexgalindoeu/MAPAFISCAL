@@ -326,27 +326,35 @@ overrides:
       fuente: "BOB 30-12-2023; Hacienda Foral de Bizkaia, ficha KA-01510 (columna «2024 y 2025»: 888 / 1.268 / 1.521 / 1.897)"
       estado: confirmado
       grado_75_40_puntos_o_gran_dependencia: 1897   # Gipuzkoa: 2.040
-    # Provisionales en Bizkaia (06-12-2026): los importes del bloque común salen de Gipuzkoa y
-    # Araba; no se han podido cotejar con la NF 13/2013 ni con el BOB (bizkaia.eus y su boletín no
-    # son accesibles desde la sesión). En 2026 los confirma la NF 7/2025 donde la cita.
-    bonificacion_trabajo: { estado: provisional }
-    reduccion_tributacion_conjunta: { estado: provisional }
-    deduccion_anualidades_alimentos_hijos: { estado: provisional }
-    deduccion_ascendientes: { estado: provisional }
-    deduccion_edad: { estado: provisional }
-    deduccion_viudedad: { estado: provisional }
-    deduccion_patrimonio_protegido: { estado: provisional }
+    # Cotejados el 07-12-2026 con las publicaciones oficiales de la Hacienda Foral de Bizkaia para
+    # el ejercicio 2025: Gure Gida, SIAC ID-11331 «Deducciones de la cuota y otros datos de
+    # interés. Ejercicio 2025» (gidak.bizkaia.eus) y el manual «Renta 2025» (bizkaia.eus). Los
+    # importes coinciden con el bloque común: 4.800 € de tributación conjunta; alimentos al 15 %
+    # con los topes 200,40 / 248,10 / 417,90 / 494,10; 321 € por ascendiente; edad 385 / 700 €
+    # con el tramo de 20.000 a 30.000 € (0,0385 y 0,07) y 35.000 € en conjunta; viudedad 200 €
+    # (art. 83 quinquies, incompatible con la de edad); patrimonio protegido 30 % con 3.000 €;
+    # bonificación del trabajo 8.000 / 14.800 / 0,6098 / 23.000 / 3.000 y otras rentas > 7.500.
+    # El texto consolidado de la NF 13/2013 a 01-01-2026 lleva las cifras de 2026 (+2 %).
+    bonificacion_trabajo: &biz2025
+      estado: confirmado
+      fuente: "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    reduccion_tributacion_conjunta: *biz2025
+    deduccion_anualidades_alimentos_hijos: *biz2025
+    deduccion_ascendientes: *biz2025
+    deduccion_edad: *biz2025
+    deduccion_viudedad: *biz2025
+    deduccion_patrimonio_protegido: *biz2025
     dt_abatimiento_pre1994:
-      # Provisional: se aplica el régimen de la DT 1.ª de Gipuzkoa y Araba; la de la NF 13/2013
-      # no se ha podido cotejar.
+      # Provisional: el manual «Renta 2025» de Bizkaia remite a la regla 1.ª de la DT 1.ª (corte
+      # 31-12-1994 y 1-1-2007) pero no da los coeficientes por tipo de elemento; falta cotejarlos.
       estado: provisional
     capital_inmobiliario:
-      # Provisional: la Hacienda Foral de Bizkaia respalda en su web el 30 % y los dos 70 %, pero
-      # el texto del art. 32 de la NF 13/2013 en la redacción de la NF 2/2025 (BOB n.º 75,
-      # 22-04-2025) no se ha podido cotejar (bizkaia.eus no es accesible desde la sesión del
-      # 06-12-2026): faltan el 20 % de las demás viviendas y el tope de cero por inmueble, que se
-      # toman de Gipuzkoa y Araba.
-      estado: provisional
+      # Cotejado (07-12-2026) con el manual «Renta 2025» de Bizkaia, cap. III: 30 % general, 70 %
+      # en zona tensionada con renta limitada y en Bizigune/ASAP, 20 % en las demás viviendas,
+      # intereses deducibles y rendimiento neto no negativo por vivienda. El 50 % de los contratos
+      # anteriores al 09-05-1985 no está modelado.
+      estado: confirmado
+      fuente: "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. III, rendimientos del capital inmobiliario (art. 32 NF 13/2013 en la redacción de la NF 2/2025, BOB n.º 75, 22-04-2025)"
 
   ES-PV-SS:
     nombre: "Gipuzkoa"
