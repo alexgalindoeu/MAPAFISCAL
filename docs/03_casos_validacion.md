@@ -202,9 +202,9 @@ Codificadas en `tests/testthat/test-ded-cyl.R`. 8 deducciones (de ~18).
 |---|---|
 | Nacimiento o adopción (4) | 1.010 / 1.475 / 2.351 € por orden (🟡 importes del medio rural más altos, no modelados). Solo año del nacimiento |
 | Familia numerosa (3) | **600 €** en general; **1.500 €** con 4 descendientes; **2.500 €** con 5, más **1.000 €** por cada descendiente desde el sexto (`hijos_desde_orden: 6`); **+600 €** si algún cónyuge o descendiente tiene discapacidad ≥ 65 % (`requiere_discapacidad_65_de`). Sin límite de renta; prorrateo |
-| Alquiler vivienda habitual jóvenes (7.4) | 20 %, límite 459 €, ≤ 35 años |
-| Cuidado de hijos — empleada de hogar (5.1) | 30 %, límite 322 € |
-| Cuidado de hijos — escuela infantil de la Comunidad (5.1) | 100 %, límite 1.320 € |
+| Alquiler vivienda habitual jóvenes (7.4) | 20 %, límite 459 €, ≤ 35 años, *(base − mínimo) ≤ 18.900 / 31.500* (art. 10.1) |
+| Cuidado de hijos — empleada de hogar (5.1) | 30 %, límite 322 €; hijo < 4 años, progenitores que trabajan, *(base − mínimo) ≤ 18.900 / 31.500*; a elegir con la de escuela infantil (`grupo`) |
+| Cuidado de hijos — escuela infantil de la Comunidad (5.1) | 100 %, límite 1.320 €; mismos requisitos (🟡 no resta el incremento estatal por guardería del art. 81.2 LIRPF) |
 | Cuotas SS de empleada de hogar (5.2) | 15 %, límite 300 €, con hijo < 4 años, *(base − mínimo) ≤ 18.900 / 31.500* |
 | Discapacidad del contribuyente ≥ 65 años, grado 33-64 % (6) | 300 €, *(base − mínimo) ≤ 18.900 / 31.500* |
 | Discapacidad del contribuyente ≥ 65 años, grado ≥ 65 % (6) | 656 € |
@@ -2546,3 +2546,90 @@ incrementados va como variantes de un `grupo` (se aplica la mayor):
   (uno nacido en el año), sueldos de 38.000 y 62.000 €, en individual: alquiler 20 % × 7.000 →
   **650 €**, libros (400 → 350) + 300 = 650 / 2 = **325 €**, conciliación 50 % × 2.400 → **900 €**
   y nacimiento del 4.º hijo 1.400 / 2 = **700 €** por progenitor.
+
+## Castilla y León: cotejo con el Manual 2025 (2026-12-06)
+
+Cotejadas con el DL 1/2013 (texto consolidado en boe.es, BOCL-h-2013-90254) y con los
+apartados del Manual Práctico Renta 2025. Dos correcciones:
+
+- **Alquiler de jóvenes (art. 7.4):** le faltaba el límite común del art. 10.1 (base
+  imponible total menos el mínimo personal y familiar ≤ 18.900 € en individual, 31.500 € en
+  conjunta).
+- **Cuidado de hijos menores (art. 5.1):** el contribuyente «podrá optar» por una de las dos
+  modalidades (ahora `grupo: cuidado_hijos_cyl`, se aplica la mayor) y faltaban los requisitos
+  de hijo con mínimo menor de 4 años, progenitores con actividad y el límite del art. 10.1.
+
+Tests en `test-ded-cyl.R`:
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 18.000 € de trabajo, hijo de 2 años, 2.000 € a la empleada de hogar (individual) | (14.857 − 10.750) ≤ 18.900; 30 % de 2.000 = 600 → límite | 322 € |
+| Igual, con 2.000 € de empleada y 3.000 € de escuela infantil | se elige la mayor: 100 % de 3.000 → límite | 1.320 € (empleada: 0) |
+| Igual con 35.000 € de trabajo | 30.777 − 10.750 = 20.027 > 18.900 | 0 € |
+| Igual con hijo de 4 años | no hay hijo menor de 4 años | 0 € |
+| Soltero de 30 años, 20.000 € de trabajo, 6.000 € de alquiler | 20 % de 6.000 = 1.200 → límite | 459 € |
+| Igual con 30.000 € | 26.095 − 5.550 = 20.545 > 18.900 | 0 € |
+
+`cl_cuidado_hijos` (validador): el segundo caso con 34 años y 4.000 € de alquiler: escuela infantil 1.320 € y alquiler de jóvenes 20 % de 4.000 = 800 → 459 €.
+
+
+## Castilla-La Mancha: cotejo con el Manual 2025 (2026-12-06)
+
+Cotejadas con la Ley 8/2013 consolidada a 31-12-2025 (BOE-A-2014-1368) y con los apartados
+del Manual Práctico Renta 2025. Correcciones (tests en `test-ded-clm.R`):
+
+- **Familia numerosa (art. 2.2):** 300 € (general) y 900 € (especial) si algún cónyuge o
+  descendiente con mínimo tiene discapacidad ≥ 65 %: incrementos de 100 y 500 €
+  (`familia_numerosa_discapacidad`, `familia_numerosa_especial_discapacidad`).
+- **Guardería (art. 3 bis.3):** el año en que el hijo cumple 3 años, 30 % con límite de 250 €
+  (`gastos_guarderia_3_anios`, puerta nueva `edad_hijo_min` en `porcentaje_campo_hijo`).
+- **Alquiler de menores de 36 (art. 9.3.b):** el límite es la base imponible general y del
+  ahorro menos el mínimo por descendientes ≤ 12.500 € (25.000 € en conjunta), no el de
+  27.000 / 36.000 € del art. 13.2 (puerta nueva `base_gate: menos_minimo_descendientes`).
+- **Cuidado de ascendientes mayores de 75 (art. 6.2):** el ascendiente cuenta solo por la
+  edad (`ascendiente_discapacidad: false`), no por discapacidad.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 20.000 €, 3 hijos, familia numerosa general / especial | 200 / 400 | 200 € / 400 € |
+| Igual con un hijo con discapacidad ≥ 65 % | 200 + 100 / 400 + 500 | 300 € / 900 € |
+| Hijo de 3 años con 2.000 € de guardería | 30 % = 600 → límite del año en que cumple 3 | 250 € |
+| Soltero de 30 años, 14.000 €, 6.000 € de alquiler | base ≤ 12.500; 15 % = 900 → límite | 500 € |
+| Igual con 20.000 € | 20.000 − 1.270 − 2.000 = 16.730 > 12.500 | 0 € |
+
+`cm_fn_alquiler` (validador): monoparental de 34 años, 16.000 € de trabajo, 5.000 € de
+alquiler, familia numerosa especial con un hijo de 3 años con discapacidad ≥ 65 % y 1.000 €
+de guardería: familia numerosa 900 €, monoparental 200 €, guardería 30 % de 1.000 = 300 →
+250 €, alquiler (5.913 − 9.100 < 12.500) 15 % de 5.000 = 750 → 500 €.
+
+## Extremadura: cotejo con el Manual 2025 (2026-12-06)
+
+Cotejadas con el Manual Práctico Renta 2025 (importes de 2025; el DL 1/2018 consolidado,
+BOE-A-2018-8159, ya muestra la redacción de la Ley 2/2026, con efectos desde 2026).
+Correcciones (tests en `test-ded-extremadura.R`):
+
+- Los límites de renta son sobre la **suma de bases imponibles** general y del ahorro
+  (casillas 0435 + 0460), no sobre las liquidables (`suma_bases: imponibles`).
+- **Art. 12 bis:** en municipios de menos de 3.000 habitantes el límite sube a 28.000 /
+  45.000 € y no hay ninguno para la familia numerosa (puerta nueva `base_max_municipio`).
+- **Alquiler (art. 9) y cuidado de hijos (art. 6):** su límite es 28.000 / 45.000 € (no
+  19.000 / 24.000); el cuidado de hijos exige que ambos progenitores trabajen.
+
+| Caso | Cálculo | Deducción |
+|---|---|---|
+| Monoparental, 23.000 €, 3 hijos de 7, 9 y 11 años, material escolar | 23.000 − 1.461 − 2.000 = 19.539 > 19.000 | 0 € |
+| Igual en un municipio de 1.500 habitantes | 19.539 ≤ 28.000; 3 × 15 | 45 € |
+| 40.000 € en el municipio pequeño, sin / con familia numerosa | > 28.000 / sin límite | 0 € / 45 € |
+| Soltero de 30 años, 25.000 €, 3.000 € de alquiler | ≤ 28.000; 30 % de 3.000 | 900 € |
+
+`ex_rural_fn` (validador): el caso de 40.000 € con familia numerosa en un municipio de
+1.500 habitantes (material escolar 45 €).
+
+## Galicia: nacimiento con renta media en parto múltiple (2026-12-06)
+
+Art. 5.Dos.1 DL 1/2011 y Manual Práctico Renta 2025 («Por nacimiento o adopción de hijos»):
+con base imponible menos mínimo de 22.000,01 € o más, 300 € por hijo y **360 € por hijo en
+caso de parto múltiple**. El motor sumaba 360 € una sola vez; ahora 300 + 60 por cada hijo
+(`multiple_por_hijo`). Test en `test-ded-cv-ga.R` y caso `ga_gemelos_renta_media`:
+monoparental con 60.000 € de trabajo y gemelos nacidos en el año, 60.000 − 3.810 − 2.000 −
+16.250 = 37.940 > 22.000 → 2 × 360 = **720 €** (sin el 20 % de municipio pequeño).

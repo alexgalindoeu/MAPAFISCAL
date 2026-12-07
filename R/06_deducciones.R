@@ -299,8 +299,17 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     b <- base_puerta(d)
     # `base_ahorro_max`: la base imponible del ahorro no puede superar ese importe
     if (!is.null(g(d,"base_ahorro_max")) && base_ahorro > g(d,"base_ahorro_max")) return(FALSE)
-    if (!is.null(g(d,"base_max_individual")) && !es_conj && b > g(d,"base_max_individual")) return(FALSE)
-    if (!is.null(g(d,"base_max_conjunta"))   &&  es_conj && b > g(d,"base_max_conjunta"))   return(FALSE)
+    bmi <- g(d,"base_max_individual"); bmc <- g(d,"base_max_conjunta")
+    # `base_max_municipio`: límites más altos si se reside en un municipio pequeño, y ninguno
+    # para la familia numerosa si `sin_limite_familia_numerosa` (Extremadura, art. 12 bis)
+    bm <- g(d, "base_max_municipio")
+    if (!is.null(bm) && !is.null(hogar$municipio_habitantes) && hogar$municipio_habitantes <= bm$hab_max) {
+      if (isTRUE(bm$sin_limite_familia_numerosa) && !identical(hogar$familia_numerosa %||% "no", "no")) {
+        bmi <- NULL; bmc <- NULL
+      } else { bmi <- bm$individual; bmc <- bm$conjunta }
+    }
+    if (!is.null(bmi) && !es_conj && b > bmi) return(FALSE)
+    if (!is.null(bmc) &&  es_conj && b > bmc) return(FALSE)
     if (!is.null(g(d,"base_min_individual")) && !es_conj && b < g(d,"base_min_individual")) return(FALSE)
     if (!is.null(g(d,"base_min_conjunta"))   &&  es_conj && b < g(d,"base_min_conjunta"))   return(FALSE)
     e_uf <- g(d, "miembros_uf_hijos_edad_max") %||% 17   # Galicia (libros): hijos < 25 -> 24
@@ -504,6 +513,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     } else if (identical(tipo, "porcentaje_campo_hijo")) {
       for (h in desc) {
         if (!is.null(g(d,"edad_hijo_max")) && (h$edad %||% 99) > g(d,"edad_hijo_max")) next
+        # `edad_hijo_min`: el año en que el hijo cumple esa edad (Castilla-La Mancha, art. 3 bis.3)
+        if (!is.null(g(d,"edad_hijo_min")) && (h$edad %||% 99) < g(d,"edad_hijo_min")) next
         v <- (h[[campo]] %||% 0) * porc
         if (!is.null(lim)) v <- min(v, lim)
         val <- val + v

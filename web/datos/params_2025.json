@@ -1138,7 +1138,7 @@
       "id": "nacimiento_adopcion",
       "norma": "Art. 11 Ley 5/2021",
       "estado": "confirmado",
-      "fuente": "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)",
+      "fuente": "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)",
       "tipo": "fija_por_hijo_nacido",
       "importe": 200,
       "importe_multiple": 200,
@@ -1155,7 +1155,7 @@
       "id": "nacimiento_adopcion_despoblacion",
       "norma": "Art. 11 Ley 5/2021",
       "estado": "confirmado",
-      "fuente": "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); art. 8 (municipios con problemas de despoblación); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)",
+      "fuente": "Art. 11 Ley 5/2021, redacción vigente en 2025 (BOE-A-2021-17915); art. 8 (municipios con problemas de despoblación); AEAT Manual Práctico Renta 2025, Parte 2, Andalucía, «Por nacimiento, adopción de hijos o acogimiento familiar de menores.» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-andalucia/nacimiento-adopcion-acogimiento.html)",
       "tipo": "fija_por_hijo_nacido",
       "importe": 400,
       "importe_multiple": 200,
@@ -2939,6 +2939,7 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 1 Ley 8/2013 CLM",
+      "fuente": "Arts. 1 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html)",
       "estado": "provisional",
       "tipo": "fija_por_hijo_nacido",
       "importe": 100,
@@ -2951,6 +2952,8 @@
      {
       "id": "familia_numerosa_general",
       "norma": "Art. 2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
       "tipo": "fija",
       "importe": 200,
       "requiere_familia_numerosa": true,
@@ -2961,6 +2964,8 @@
      {
       "id": "familia_numerosa_especial",
       "norma": "Art. 2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
       "tipo": "fija",
       "importe": 200,
       "requiere_familia_numerosa": "especial",
@@ -2969,8 +2974,36 @@
       "base_max_conjunta": 36000
      },
      {
+      "id": "familia_numerosa_discapacidad",
+      "norma": "Art. 2.2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
+      "tipo": "fija",
+      "importe": 100,
+      "requiere_familia_numerosa": true,
+      "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
+      "id": "familia_numerosa_especial_discapacidad",
+      "norma": "Art. 2.2 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html)",
+      "tipo": "fija",
+      "importe": 400,
+      "requiere_familia_numerosa": "especial",
+      "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
       "id": "familia_monoparental",
       "norma": "Art. 2 bis Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 2 bis y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por familia monoparental» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-monoparental.html)",
       "tipo": "fija",
       "importe": 200,
       "requiere_monoparental": true,
@@ -2981,6 +3014,8 @@
      {
       "id": "gastos_guarderia",
       "norma": "Art. 3 bis Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 3 bis y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por gastos de guardería» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-guarderia.html)",
       "tipo": "porcentaje_campo_hijo",
       "campo": "gastos_guarderia",
       "porcentaje": 0.3,
@@ -2991,8 +3026,25 @@
       "base_max_conjunta": 36000
      },
      {
+      "id": "gastos_guarderia_3_anios",
+      "norma": "Art. 3 bis Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 3 bis y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por gastos de guardería» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-guarderia.html)",
+      "tipo": "porcentaje_campo_hijo",
+      "campo": "gastos_guarderia",
+      "porcentaje": 0.3,
+      "limite": 250,
+      "edad_hijo_min": 3,
+      "edad_hijo_max": 3,
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
       "id": "discapacidad_contribuyente",
       "norma": "Art. 4 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 4 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por discapacidad del contribuyente» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-contribuyente.html)",
       "tipo": "fija",
       "importe": 300,
       "requiere_discapacidad_grado": "65_mas",
@@ -3003,6 +3055,7 @@
      {
       "id": "contribuyente_mayor_75",
       "norma": "Art. 6.1 Ley 8/2013 CLM",
+      "fuente": "Arts. 6.1, 6.3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Para contribuyentes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/contribuyentes-mayores-75-anos.html)",
       "estado": "provisional",
       "tipo": "fija",
       "importe": 150,
@@ -3014,10 +3067,12 @@
      {
       "id": "cuidado_ascendientes_75",
       "norma": "Art. 6.2 Ley 8/2013 CLM",
+      "fuente": "Arts. 6.2, 6.3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por el cuidado de ascendientes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/cuidado-ascendientes-mayores-75-anos.html)",
       "estado": "provisional",
       "tipo": "fija_por_ascendiente",
       "importe": 150,
       "edad_ascendiente_min": 75,
+      "ascendiente_discapacidad": false,
       "base_max_individual": 27000,
       "suma_bases": "imponibles",
       "base_max_conjunta": 36000
@@ -3025,6 +3080,7 @@
      {
       "id": "residencia_zona_rural_menos_2000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
+      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.15,
@@ -3035,6 +3091,7 @@
      {
       "id": "residencia_zona_rural_2000_5000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
+      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
@@ -3243,6 +3300,8 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 4 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 4.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html)",
       "grupo": "nacimiento_cyl",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
@@ -3305,32 +3364,55 @@
      },
      {
       "id": "arrendamiento_vivienda_habitual_joven",
-      "norma": "Art. 7.4 DL 1/2013 CyL",
+      "norma": "Art. 7.4 y 10.1 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 7.4, 7.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por arrendamiento de vivienda habitual por jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html)",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
       "porcentaje": 0.2,
       "limite": 459,
-      "edad_max": 36
+      "edad_max": 36,
+      "base_gate": "menos_minimo",
+      "base_max_individual": 18900,
+      "base_max_conjunta": 31500
      },
      {
       "id": "cuidado_hijos_empleada_hogar",
-      "norma": "Art. 5.1 DL 1/2013 CyL",
+      "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 5.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html)",
+      "grupo": "cuidado_hijos_cyl",
       "tipo": "porcentaje_campo",
       "campo": "gastos_empleada_hogar",
       "porcentaje": 0.3,
-      "limite": 322
+      "limite": 322,
+      "descendiente_edad_max": 3,
+      "requiere_progenitores_trabajan": true,
+      "base_gate": "menos_minimo",
+      "base_max_individual": 18900,
+      "base_max_conjunta": 31500
      },
      {
       "id": "cuidado_hijos_escuela_infantil",
-      "norma": "Art. 5.1 DL 1/2013 CyL",
+      "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
+      "fuente": "Arts. 5.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html)",
+      "estado": "provisional",
+      "grupo": "cuidado_hijos_cyl",
       "tipo": "porcentaje_campo",
       "campo": "gastos_escuela_infantil_cyl",
       "porcentaje": 1,
-      "limite": 1320
+      "limite": 1320,
+      "descendiente_edad_max": 3,
+      "requiere_progenitores_trabajan": true,
+      "base_gate": "menos_minimo",
+      "base_max_individual": 18900,
+      "base_max_conjunta": 31500
      },
      {
       "id": "cuotas_ss_empleada_hogar",
       "norma": "Art. 5.2 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 5.2 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuotas a la Seguridad Social de empleados del hogar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuotas-seguridad-social-empleados-hogar.html)",
       "tipo": "porcentaje_campo",
       "campo": "cuotas_ss_empleada_hogar",
       "porcentaje": 0.15,
@@ -3343,6 +3425,8 @@
      {
       "id": "contribuyente_discapacidad_65_grado_33",
       "norma": "Art. 6 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)",
       "tipo": "fija",
       "importe": 300,
       "requiere_discapacidad_grado": "33_64",
@@ -3354,6 +3438,8 @@
      {
       "id": "contribuyente_discapacidad_65_grado_65",
       "norma": "Art. 6 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)",
       "tipo": "fija",
       "importe": 656,
       "requiere_discapacidad_grado": "65_mas",
@@ -3365,6 +3451,8 @@
      {
       "id": "contribuyente_discapacidad_menor_65_grado_65",
       "norma": "Art. 6 DL 1/2013 CyL",
+      "estado": "confirmado",
+      "fuente": "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)",
       "tipo": "fija",
       "importe": 300,
       "requiere_discapacidad_grado": "65_mas",
@@ -3376,6 +3464,8 @@
      {
       "id": "nacimiento_adopcion_medio_rural",
       "norma": "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)",
+      "estado": "confirmado",
+      "fuente": "Arts. 4.1 a 3 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
       "importes_por_orden": {
@@ -3654,68 +3744,113 @@
      {
       "id": "arrendamiento_vivienda_habitual",
       "norma": "Art. 9 DL 1/2018 Extremadura",
+      "fuente": "Arts. 9, 12 bis y 13 DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/arrendamiento-vivienda-habitual.html)",
       "estado": "provisional",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
       "porcentaje": 0.3,
       "limite": 1000,
       "edad_max": 36,
-      "base_max_individual": 19000,
-      "base_max_conjunta": 24000
+      "suma_bases": "imponibles",
+      "base_max_individual": 28000,
+      "base_max_conjunta": 45000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      }
      },
      {
       "id": "material_escolar",
       "norma": "Art. 10 DL 1/2018 Extremadura",
+      "estado": "confirmado",
+      "fuente": "Arts. 10 y 12 bis DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por la compra de material escolar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/compra-material-escolar.html)",
       "tipo": "fija_por_hijo",
       "importe": 15,
       "edad_hijo_min": 6,
       "edad_hijo_max": 15,
+      "suma_bases": "imponibles",
       "base_max_individual": 19000,
       "base_max_conjunta": 24000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      },
       "prorratea_progenitores": true
      },
      {
       "id": "partos_multiples",
       "norma": "Art. 3 DL 1/2018 Extremadura",
+      "estado": "confirmado",
+      "fuente": "Arts. 3 y 12 bis DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por partos múltiples» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/partos-multiples.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
       "importe": 300,
       "importe_multiple": 0,
       "requiere_parto_multiple": true,
+      "suma_bases": "imponibles",
       "base_max_individual": 19000,
       "base_max_conjunta": 24000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      },
       "prorratea_progenitores": true
      },
      {
       "id": "cuidado_hijos_menores_14",
       "norma": "Art. 6 DL 1/2018 Extremadura",
+      "fuente": "Arts. 6 y 12 bis DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por cuidado de hijos menores de hasta 14 años inclusive» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/cuidado-hijos-menores-hasta-14-inclusive.html)",
       "estado": "provisional",
       "tipo": "porcentaje_campo",
       "campo": "gastos_cuidado_hijos",
       "porcentaje": 0.1,
       "limite": 400,
       "descendiente_edad_max": 14,
-      "base_max_individual": 19000,
-      "base_max_conjunta": 24000
+      "requiere_progenitores_trabajan": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 28000,
+      "base_max_conjunta": 45000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      }
      },
      {
       "id": "cuidado_familiares_discapacidad",
       "norma": "Art. 5 DL 1/2018 Extremadura",
+      "fuente": "Arts. 5, 12 bis y 13 DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por cuidado de familiares con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/cuidado-familiares-discapacidad.html)",
       "estado": "provisional",
       "tipo": "fija",
       "importe": 150,
       "requiere_familiar_discapacidad_65": true,
+      "suma_bases": "imponibles",
       "base_max_individual": 19000,
-      "base_max_conjunta": 24000
+      "base_max_conjunta": 24000,
+      "base_max_municipio": {
+       "hab_max": 2999,
+       "individual": 28000,
+       "conjunta": 45000,
+       "sin_limite_familia_numerosa": true
+      }
      },
      {
       "id": "residencia_municipios_menos_3000",
       "norma": "Art. 11 ter DL 1/2018 Extremadura",
+      "fuente": "Arts. 11 ter DL 1/2018, de 10 de abril, texto refundido de tributos cedidos de Extremadura, redacción vigente en 2025, anterior a la Ley 2/2026 (BOE-A-2018-8159, https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Extremadura, «Por residir habitualmente en municipios y entidades locales menores de Extremadura con población inferior a 3.000 habitantes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/residir-habitualmente-municipios-menos-3000-habitantes.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.15,
       "sobre_cuota_integra": true,
       "municipio_hab_max": 2999,
+      "suma_bases": "imponibles",
       "base_max_individual": 28000,
       "base_max_conjunta": 45000
      },
@@ -3946,10 +4081,13 @@
      {
       "id": "nacimiento_adopcion_renta_media",
       "norma": "Art. 5.Dos.1.a) DL 1/2011",
+      "fuente": "Art. 5.Dos.1 DL 1/2011, de 28 de julio, texto refundido de tributos cedidos de Galicia, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
+      "estado": "provisional",
       "importe": 300,
-      "importe_multiple": 360,
+      "importe_multiple": 60,
+      "multiple_por_hijo": true,
       "duplica_hijo_discapacidad": true,
       "base_gate": "menos_minimo",
       "base_min_individual": 22000.01,
@@ -4039,6 +4177,7 @@
      {
       "id": "familia_numerosa_especial_mas_2_hijos",
       "norma": "Art. 5.Tres.2.b) DL 1/2011",
+      "fuente": "Art. 5.Tres.2 DL 1/2011, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por familia numerosa» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/familia-numerosa.html)",
       "estado": "provisional",
       "tipo": "fija",
       "importe": 250,
@@ -5292,7 +5431,8 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997 (red. Ley 5/2025)",
-      "fuente": "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231), redacción de la Ley 5/2025 (BOE-A-2025-11959); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html)",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana": 1,
       "importes_por_orden": {
@@ -5315,7 +5455,8 @@
      {
       "id": "nacimiento_adopcion_antes_2025",
       "norma": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción anterior a la Ley 5/2025",
-      "fuente": "AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html), apartado A",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2024 aplicable a los nacidos o adoptados antes de 2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por nacimiento, adopción, delegación de guarda con fines de adopción o acogimiento familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/nacimiento-adopcion-delegacion-guarda-acogimiento-familiar.html), apartado A",
       "tipo": "fija_por_hijo_nacido",
       "anios_ventana_desde": 2,
       "anios_ventana": 3,
@@ -5336,6 +5477,8 @@
      {
       "id": "familia_numerosa_general",
       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por familia numerosa o monoparental» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/familia-numerosa-monoparental.html)",
       "grupo": "fn_monoparental_vc",
       "tipo": "fija",
       "importe": 330,
@@ -5355,6 +5498,8 @@
      {
       "id": "familia_numerosa_especial",
       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por familia numerosa o monoparental» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/familia-numerosa-monoparental.html)",
       "grupo": "fn_monoparental_vc",
       "tipo": "fija",
       "importe": 660,
@@ -5416,6 +5561,8 @@
      {
       "id": "custodia_guarderias",
       "norma": "Art. 4.Uno.e), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.e), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-destinadas-custodia-no-ocasional-guarderias.html)",
       "tipo": "porcentaje_campo_hijo",
       "campo": "gastos_guarderia",
       "porcentaje": 0.15,
@@ -5437,6 +5584,8 @@
      {
       "id": "contribuyente_discapacidad_65",
       "norma": "Art. 4.Uno.g), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.g), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-discapacidad-grado-igual-superior.html)",
       "tipo": "fija",
       "importe": 197,
       "requiere_discapacidad_contribuyente": true,
@@ -5478,6 +5627,8 @@
      {
       "id": "arrendamiento_vivienda_habitual",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -5497,6 +5648,8 @@
      {
       "id": "arrendamiento_vivienda_habitual_joven",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -5517,6 +5670,8 @@
      {
       "id": "arrendamiento_vivienda_habitual_discapacidad",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -5537,6 +5692,8 @@
      {
       "id": "arrendamiento_vivienda_habitual_joven_discapacidad",
       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por arrendamiento o pago por la cesión en uso de la vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html)",
       "grupo": "arrendamiento_vc",
       "tipo": "porcentaje_campo",
       "campo": "alquiler_vivienda_pagos",
@@ -5581,6 +5738,8 @@
      {
       "id": "abonos_culturales",
       "norma": "Art. 4.Uno.x) Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.x) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades destinadas a abonos culturales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-destinadas-abonos-culturales.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_abonos_culturales",
       "porcentaje": 0.21,
@@ -5700,6 +5859,7 @@
      {
       "id": "dos_o_mas_descendientes",
       "norma": "Art. 4.Uno.t) Ley 13/1997",
+      "fuente": "Art. 4.Uno.t) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con dos o más descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html)",
       "estado": "provisional",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
@@ -5711,6 +5871,8 @@
      {
       "id": "residencia_municipio_despoblamiento",
       "norma": "Art. 4.Uno.aa) y Seis Ley 13/1997",
+      "estado": "confirmado",
+      "fuente": "Art. 4.Uno.aa) y Seis Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por residir habitualmente en un municipio en riesgo de despoblamiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/residir-habitualmente-municipio-riesgo-despoblamiento.html)",
       "tipo": "fija",
       "importe": 330,
       "requiere_zona_despoblada": true

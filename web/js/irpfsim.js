@@ -470,8 +470,16 @@
     const pasaPuertas = d => {
       const b = basePuerta(d);
       if (d.base_ahorro_max != null && baseAhorro > d.base_ahorro_max) return false;
-      if (d.base_max_individual != null && !esConj && b > d.base_max_individual) return false;
-      if (d.base_max_conjunta != null && esConj && b > d.base_max_conjunta) return false;
+      let bmi = d.base_max_individual, bmc = d.base_max_conjunta;
+      // base_max_municipio: límites más altos si se reside en un municipio pequeño, y ninguno
+      // para la familia numerosa si sin_limite_familia_numerosa (Extremadura, art. 12 bis)
+      const bm = d.base_max_municipio;
+      if (bm != null && hogar.municipioHabitantes != null && hogar.municipioHabitantes <= bm.hab_max) {
+        if (bm.sin_limite_familia_numerosa === true && hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") { bmi = null; bmc = null; }
+        else { bmi = bm.individual; bmc = bm.conjunta; }
+      }
+      if (bmi != null && !esConj && b > bmi) return false;
+      if (bmc != null && esConj && b > bmc) return false;
       if (d.base_min_individual != null && !esConj && b < d.base_min_individual) return false;
       if (d.base_min_conjunta != null && esConj && b < d.base_min_conjunta) return false;
       const eUf = num(d.miembros_uf_hijos_edad_max, 17);
@@ -606,6 +614,8 @@
       } else if (d.tipo === "porcentaje_campo_hijo") {
         for (const h of desc) {
           if (d.edad_hijo_max != null && num(h.edad, 99) > d.edad_hijo_max) continue;
+          // edad_hijo_min: el año en que el hijo cumple esa edad (Castilla-La Mancha, art. 3 bis.3)
+          if (d.edad_hijo_min != null && num(h.edad, 99) < d.edad_hijo_min) continue;
           let v = num(h[camelize(d.campo)]) * num(d.porcentaje);
           if (lim != null) v = Math.min(v, lim);
           val += v;

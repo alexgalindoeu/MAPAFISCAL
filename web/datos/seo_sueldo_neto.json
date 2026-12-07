@@ -7182,7 +7182,77 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -7211,10 +7281,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 0,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 0,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 0,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -7323,7 +7451,43 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -7924,7 +8088,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -7959,6 +8212,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -8770,7 +9047,77 @@
      "mas_1000": {
       "irpf": 486.11,
       "neto": 16156.89
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -8799,10 +9146,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 2363.24,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 2363.24,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 2363.24,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -8911,7 +9316,43 @@
      "mas_1000": {
       "irpf": 399.92,
       "neto": 16243.08
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -9512,7 +9953,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -9547,6 +10077,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -10358,7 +10912,77 @@
      "mas_1000": {
       "irpf": 1354.5,
       "neto": 16410.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -10387,10 +11011,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 5449.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 3049.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 5449.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 3049.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 5449.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 3049.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -10499,7 +11181,43 @@
      "mas_1000": {
       "irpf": 1210.01,
       "neto": 16554.99
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -11100,7 +11818,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -11135,6 +11942,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11946,7 +12777,77 @@
      "mas_1000": {
       "irpf": 2524.62,
       "neto": 17110.38
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -11975,10 +12876,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 9964.41,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7564.41,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 9964.41,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7564.41,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 9964.41,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7564.41,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -12087,7 +13046,43 @@
      "mas_1000": {
       "irpf": 2290.09,
       "neto": 17344.91
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -12688,7 +13683,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -12723,6 +13807,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13534,7 +14642,77 @@
      "mas_1000": {
       "irpf": 2779.8,
       "neto": 17790.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -13563,10 +14741,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 11965.74,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 9565.74,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 11965.74,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 9565.74,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 11965.74,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 9565.74,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -13675,7 +14911,43 @@
      "mas_1000": {
       "irpf": 2521.35,
       "neto": 18048.65
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -14276,7 +15548,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -14311,6 +15672,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -15122,7 +16507,77 @@
      "mas_1000": {
       "irpf": 2914.44,
       "neto": 18216.56
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -15151,10 +16606,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 12650.32,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10250.32,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 12650.32,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10250.32,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 12650.32,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10250.32,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -15263,7 +16776,43 @@
      "mas_1000": {
       "irpf": 2643.37,
       "neto": 18487.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -15864,7 +17413,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -15899,6 +17537,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16710,7 +18372,77 @@
      "mas_1000": {
       "irpf": 3004.2,
       "neto": 18500.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -16739,10 +18471,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 13024.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10624.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 13024.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10624.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 13024.4,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10624.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -16851,7 +18641,43 @@
      "mas_1000": {
       "irpf": 2724.71,
       "neto": 18780.29
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 19000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -17452,7 +19278,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -17487,6 +19402,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -18298,7 +20237,77 @@
      "mas_1000": {
       "irpf": 3523.5,
       "neto": 19851.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -18327,10 +20336,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 14894.8,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12494.8,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 14894.8,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12494.8,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 14894.8,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12494.8,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -18439,7 +20506,43 @@
      "mas_1000": {
       "irpf": 3240.13,
       "neto": 20134.87
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -19040,7 +21143,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -19075,6 +21267,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -19886,7 +22102,77 @@
      "mas_1000": {
       "irpf": 3804,
       "neto": 20506
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -19915,10 +22201,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 15830,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13430,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 15830,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13430,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 15830,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13430,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -20027,7 +22371,43 @@
      "mas_1000": {
       "irpf": 3529.98,
       "neto": 20780.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -20628,7 +23008,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -20663,6 +23132,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -21474,7 +23967,77 @@
      "mas_1000": {
       "irpf": 3860.1,
       "neto": 20636.9
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -21503,10 +24066,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16017.04,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13617.04,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16017.04,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13617.04,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16017.04,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13617.04,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -21615,7 +24236,43 @@
      "mas_1000": {
       "irpf": 3587.95,
       "neto": 20909.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -22216,7 +24873,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -22251,6 +24997,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -23062,7 +25832,77 @@
      "mas_1000": {
       "irpf": 4084.5,
       "neto": 21160.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -23091,10 +25931,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16765.2,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14365.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16765.2,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14365.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 16765.2,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14365.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -23203,7 +26101,43 @@
      "mas_1000": {
       "irpf": 3819.83,
       "neto": 21425.17
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 24000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -23804,7 +26738,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -23839,6 +26862,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24650,7 +27697,77 @@
      "mas_1000": {
       "irpf": 4645.5,
       "neto": 22469.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -24679,10 +27796,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 18635.6,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16235.6,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 18635.6,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16235.6,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 18635.6,
+         "limite": 18900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 16235.6,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -24769,13 +27944,13 @@
     },
     "ES-EX": {
      "hijo1": {
-      "irpf": 3014.18,
-      "neto": 23165.82,
+      "irpf": 3029.18,
+      "neto": 23150.82,
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2533.43,
-      "neto": 23646.57,
+      "irpf": 2563.43,
+      "neto": 23616.57,
       "modo": "conjunta"
      },
      "pareja": {
@@ -24784,14 +27959,50 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 2145.93,
-      "neto": 24034.07,
+      "irpf": 2175.93,
+      "neto": 24004.07,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 4413.25,
       "neto": 22701.75
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -25392,7 +28603,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -25427,6 +28727,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -26238,7 +29562,77 @@
      "mas_1000": {
       "irpf": 5206.5,
       "neto": 23778.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -26267,10 +29661,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 20506,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18106,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 20506,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18106,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 20506,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18106,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -26357,13 +29809,13 @@
     },
     "ES-EX": {
      "hijo1": {
-      "irpf": 3593.88,
-      "neto": 24456.12,
+      "irpf": 3608.88,
+      "neto": 24441.12,
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 3113.13,
-      "neto": 24936.87,
+      "irpf": 3143.13,
+      "neto": 24906.87,
       "modo": "conjunta"
      },
      "pareja": {
@@ -26372,14 +29824,50 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 2725.63,
-      "neto": 25324.37,
+      "irpf": 2755.63,
+      "neto": 25294.37,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 5021,
       "neto": 23964
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -26980,7 +30468,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -27015,6 +30592,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27826,7 +31427,77 @@
      "mas_1000": {
       "irpf": 5767.5,
       "neto": 25087.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -27855,10 +31526,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 22376.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19976.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 22376.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19976.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 22376.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19976.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -27967,7 +31696,43 @@
      "mas_1000": {
       "irpf": 5628.75,
       "neto": 25226.25
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -28568,7 +32333,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 30000,
+         "estado": "reducida",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 30000,
+         "estado": "reducida",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 30000,
+         "estado": "reducida",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 30000,
+         "estado": "reducida",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -28603,6 +32457,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -29414,7 +33292,77 @@
      "mas_1000": {
       "irpf": 6609,
       "neto": 27051
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -29443,10 +33391,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 25182,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22782,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 25182,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22782,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 25182,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22782,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -29555,7 +33561,43 @@
      "mas_1000": {
       "irpf": 6540.38,
       "neto": 27119.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -30156,7 +34198,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -30191,6 +34322,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -31002,7 +35157,77 @@
      "mas_1000": {
       "irpf": 6889.5,
       "neto": 27705.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -31031,10 +35256,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 26117.2,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23717.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 26117.2,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23717.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 26117.2,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23717.2,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -31143,7 +35426,43 @@
      "mas_1000": {
       "irpf": 6844.25,
       "neto": 27750.75
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -31744,7 +36063,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "reducida",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -31779,6 +36187,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -32590,7 +37022,77 @@
      "mas_1000": {
       "irpf": 8090.95,
       "neto": 30244.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -32619,10 +37121,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 29858,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27458,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 29858,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27458,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 29858,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27458,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -32731,7 +37291,43 @@
      "mas_1000": {
       "irpf": 8139.2,
       "neto": 30195.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -33332,7 +37928,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -33367,6 +38052,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -34178,7 +38887,77 @@
      "mas_1000": {
       "irpf": 8782.85,
       "neto": 31422.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -34207,10 +38986,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 31728.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29328.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 31728.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29328.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 31728.4,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29328.4,
+          "limite": 31500,
+          "estado": "entra"
+         }
+        }
        ]
       }
      ]
@@ -34319,7 +39156,43 @@
      "mas_1000": {
       "irpf": 8877.85,
       "neto": 31327.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -34920,7 +39793,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -34955,6 +39917,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -35766,7 +40752,77 @@
      "mas_1000": {
       "irpf": 9820.7,
       "neto": 33189.3
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -35795,10 +40851,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 34534,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32134,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 34534,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32134,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 34534,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32134,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -35907,7 +41021,43 @@
      "mas_1000": {
       "irpf": 9985.83,
       "neto": 33024.17
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -36508,7 +41658,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -36543,6 +41782,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -37354,7 +42617,77 @@
      "mas_1000": {
       "irpf": 11550.45,
       "neto": 36134.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -37383,10 +42716,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 39210,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36810,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 39210,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36810,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 39210,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36810,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -37495,7 +42886,43 @@
      "mas_1000": {
       "irpf": 11832.45,
       "neto": 35852.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -38096,7 +43523,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -38131,6 +43647,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 50000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 50000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -38942,7 +44482,77 @@
      "mas_1000": {
       "irpf": 15009.95,
       "neto": 42025.05
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -38971,10 +44581,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 48630.74,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46230.74,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 48630.74,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46230.74,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 48630.74,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46230.74,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -39083,7 +44751,43 @@
      "mas_1000": {
       "irpf": 15525.7,
       "neto": 41509.3
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -39684,7 +45388,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 58000,
+          "estado": "entra",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -39719,6 +45512,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 50000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 50000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -40530,7 +46347,77 @@
      "mas_1000": {
       "irpf": 19097.78,
       "neto": 47903.96
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -40559,10 +46446,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 58614.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56214.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 58614.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56214.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 58614.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56214.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -40671,7 +46616,43 @@
      "mas_1000": {
       "irpf": 19787.68,
       "neto": 47214.06
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -41272,7 +47253,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 58000,
+          "estado": "fuera",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -41307,6 +47377,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 50000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 50000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -42118,7 +48212,77 @@
      "mas_1000": {
       "irpf": 23588.33,
       "neto": 53392.41
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -42147,10 +48311,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 68597.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66197.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 68597.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66197.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 68597.7,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66197.7,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -42259,7 +48481,43 @@
      "mas_1000": {
       "irpf": 24378.02,
       "neto": 52602.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -42860,7 +49118,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 58000,
+          "estado": "fuera",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -42895,6 +49242,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 50000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 50000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -43706,7 +50077,77 @@
      "mas_1000": {
       "irpf": 32568.2,
       "neto": 64367.79
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por familia numerosa",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por familia monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por discapacidad del contribuyente",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CL": {
      "hijo1": {
@@ -43735,10 +50176,68 @@
      },
      "renta": [
       {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 88561.38,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86161.38,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 88561.38,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86161.38,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible_menos_minimo",
+         "valor": 88561.38,
+         "limite": 18900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86161.38,
+          "limite": 31500,
+          "estado": "fuera"
+         }
+        }
        ]
       }
      ]
@@ -43847,7 +50346,43 @@
      "mas_1000": {
       "irpf": 33631.11,
       "neto": 63304.88
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por la compra de material escolar",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por partos múltiples",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 19000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 24000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-GA": {
      "hijo1": {
@@ -44448,7 +50983,96 @@
      },
      "renta": [
       {
+       "titulo": "Por familia numerosa o monoparental",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        },
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "reduccion_desde": 31000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 58000,
+          "estado": "fuera",
+          "reduccion_desde": 54000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
        "sin_limite": false,
        "puertas": [
         {
@@ -44483,6 +51107,30 @@
           "reduccion_desde": 44000
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a abonos culturales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 50000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 50000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]

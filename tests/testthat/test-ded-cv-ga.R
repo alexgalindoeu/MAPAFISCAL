@@ -54,6 +54,14 @@ test_that("Galicia: nacimiento por orden e importe según (base − mínimo)", {
   dm <- liquidar(media, modo="individual")$deducciones_autonomicas$detalle
   expect_equal(dm$nacimiento_adopcion_renta_media, 300)
   expect_null(dm$nacimiento_adopcion_renta_baja)
+
+  # parto múltiple (gemelos) con renta media: 360 € por hijo (art. 5.Dos.1) = 720
+  # (60.000 €: 60.000 − 3.810 − 2.000 − mínimo 16.250 = 37.940 > 22.000)
+  gem <- nuevo_hogar("v","ES-GA", list(
+    persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
+    persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+    persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)), parto_multiple = TRUE)
+  expect_equal(liquidar(gem, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion_renta_media, 720)
 })
 
 test_that("Galicia: familias con dos hijos (250 €, exactamente 2 descendientes)", {
