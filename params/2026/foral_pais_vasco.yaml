@@ -34,6 +34,13 @@ meta:
 
 comun:
 
+  # La tabla de 2025 no vale para 2026 (Gipuzkoa, DF 27/2025, BOG 30-12-2025: 1994 y anteriores
+  # 2,030 … 2025 1,020); sin cotejar en los tres territorios: no se hereda.
+  coeficientes_actualizacion_inmuebles:
+    estado: pendiente
+    fuente: "POR COTEJAR: DF Gipuzkoa 27/2025 (BOG 30-12-2025) y equivalentes de Bizkaia y Araba para 2026"
+    tabla: ~
+
   escala_general_foral:
     norma: "Art. 75.1 NF 3/2014 Gipuzkoa (NF 6/2025, DF 1.ª.Dos), art. 75 NF 13/2013 Bizkaia (NF 7/2025, art. 49) y art. 75.1 NF 33/2013 Araba (NF 21/2025, art. 2.4.º.Cuatro)"
     fuente: "Bizkaia: NF 7/2025, de 29 de diciembre, de Presupuestos Generales de Bizkaia para 2026, art. 49 (BOB 30-12-2025) / Gipuzkoa: NF 6/2025, de 19 de diciembre, de Presupuestos Generales de Gipuzkoa para 2026, DF 1.ª.Dos (BOG n.º 250, 31-12-2025) / Araba: NF 21/2025, de 19 de diciembre, de medidas tributarias para 2026, art. 2.4.º.Cuatro (BOTHA n.º 147, 29-12-2025)"
@@ -133,6 +140,11 @@ comun:
 overrides:
   ES-PV-BI:
     fuente: "NF 7/2025, de Presupuestos de Bizkaia para 2026 (BOB 30-12-2025), arts. 48 a 54"
+    # La NF 7/2025 confirma en Bizkaia la conjunta (art. 48), los ascendientes (art. 52) y la edad
+    # (art. 54) de 2026, que en 2025 quedan provisionales (ver params/2025).
+    reduccion_tributacion_conjunta: { estado: confirmado }
+    deduccion_ascendientes: { estado: confirmado }
+    deduccion_edad: { estado: confirmado }
     deduccion_discapacidad:
       norma: "Art. 82.1 NF 13/2013 Bizkaia (redacción del art. 53 de la NF 7/2025)"
       grado_75_40_puntos_o_gran_dependencia: 1935   # Gipuzkoa: 2.040

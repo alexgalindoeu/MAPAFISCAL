@@ -415,8 +415,8 @@
    }
   ],
   "bonificacion_trabajo": {
-   "norma": "Art. 23 NF 13/2013 y equivalentes",
-   "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
+   "norma": "Art. 23 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba",
+   "fuente": "Gipuzkoa: NF 1/2025, de 9 de mayo, art. 13.Dos, nueva redacción del art. 23 NF 3/2014, efectos 1-1-2025 (BOG 15-05-2025); DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 2.6 (art. 23 NF 33/2013: mismos importes, tramos e incrementos del 100 % y del 250 %)",
    "estado": "confirmado",
    "umbral_pleno": 14800,
    "importe_pleno": 8000,
@@ -455,20 +455,21 @@
    "importe_araba": 1615
   },
   "exencion_dividendos": {
-   "norma": "Art. 9.24 NF 13/2013 Bizkaia (y equivalentes forales)",
-   "fuente": "NF 13/2013 art. 9.24",
+   "norma": "Art. 9.24 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba",
+   "fuente": "Bizkaia: NF 13/2013, art. 9.24 / Gipuzkoa: NF 3/2014, art. 9.24, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3: «con el límite de 1.500 euros anuales») / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 1.7, rentas exentas, n.º 24 (dividendos de las letras a) y b) del art. 34, con el límite de 1.500 € anuales)",
    "estado": "confirmado",
    "importe": 1500
   },
   "capital_inmobiliario": {
-   "norma": "Art. 32 NF 13/2013 y equivalentes; NF 2/2025, 3/2025, 1/2025 (efectos 2025)",
-   "fuente": "Bizkaia: Hacienda Foral de Bizkaia, preguntas frecuentes de bizkaia.eus sobre el arrendamiento de vivienda (normativa vigente desde el 01-01-2025): bonificación del 30 %, del 70 % en zona tensionada con renta limitada al índice de referencia y del 70 % en Bizigune, ASAP o programas similares",
-   "estado": "provisional",
+   "norma": "Art. 32 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba, en la redacción de la revisión fiscal de 2025 (NF 2/2025 Bizkaia; NF 1/2025 Gipuzkoa, art. 3.Uno; NF 3/2025 Araba, art. 1.Dos), con efectos 1-1-2025",
+   "fuente": "Bizkaia: Hacienda Foral de Bizkaia, preguntas frecuentes de bizkaia.eus sobre el arrendamiento de vivienda (normativa vigente desde el 01-01-2025): bonificación del 30 %, del 70 % en zona tensionada con renta limitada al índice de referencia y del 70 % en Bizigune, ASAP o programas similares / Gipuzkoa: NF 1/2025, de 9 de mayo, art. 3.Uno, nueva redacción del art. 32 NF 3/2014, apartados 1 a 4 (BOG 15-05-2025) / Araba: NF 3/2025, de 9 de abril, art. 1.Dos, nueva redacción del art. 32 NF 33/2013, apartados 1 a 3 (BOTHA n.º 44, 16-04-2025)",
+   "estado": "confirmado",
    "bonificacion_general": 0.2,
    "bonificacion_vivienda_habitual": 0.3,
    "bonificacion_zona_tensionada": 0.7,
    "bonificacion_programas_publicos": 0.7,
-   "deduce_gastos_financieros": true
+   "deduce_gastos_financieros": true,
+   "neto_no_negativo_por_inmueble": true
   },
   "deduccion_descendientes": {
    "norma": "Art. 79 NF 3/2014 Gipuzkoa y NF 13/2013 Bizkaia (redacción de 2026)",
@@ -588,10 +589,18 @@
    "limite": 300000
   },
   "dt_abatimiento_pre1994": {
-   "norma": "DT foral (equivalente a la DT 9ª LIRPF)",
-   "estado": "provisional",
-   "limite_valor_transmision_acumulado": 400000,
+   "norma": "DT 1.ª NF 3/2014 Gipuzkoa, NF 33/2013 Araba y NF 13/2013 Bizkaia (elementos adquiridos antes del 31-12-1994)",
+   "fuente": "Gipuzkoa: NF 3/2014, DT 1.ª, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 6.2.4",
+   "estado": "confirmado",
+   "limite_valor_transmision_acumulado": null,
    "fecha_corte_adquisicion": "1994-12-31",
+   "fecha_corte_generacion": "2006-12-31",
+   "dias_inclusivos": true,
+   "anios_no_sujecion": {
+    "inmuebles": 10,
+    "acciones_cotizadas": 5,
+    "resto": 8
+   },
    "coeficientes_por_anio_exceso": {
     "inmuebles": 0.1111,
     "acciones_cotizadas": 0.25,
@@ -608,6 +617,42 @@
      "fuente": "BOB 30-12-2023; Hacienda Foral de Bizkaia, ficha KA-01510 (columna «2024 y 2025»: 888 / 1.268 / 1.521 / 1.897)",
      "estado": "confirmado",
      "grado_75_40_puntos_o_gran_dependencia": 1935
+    },
+    "bonificacion_trabajo": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "reduccion_tributacion_conjunta": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "deduccion_anualidades_alimentos_hijos": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "deduccion_ascendientes": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "deduccion_edad": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "deduccion_viudedad": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "deduccion_patrimonio_protegido": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    },
+    "dt_abatimiento_pre1994": {
+     "estado": "confirmado",
+     "fuente": "NF 13/2013 Bizkaia, DT 1.ª, apdo. Uno, regla 1.ª, texto consolidado de la Hacienda Foral de Bizkaia (bizkaia.eus, ca_13_2013.pdf)"
+    },
+    "capital_inmobiliario": {
+     "estado": "confirmado",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. III, rendimientos del capital inmobiliario (art. 32 NF 13/2013 en la redacción de la NF 2/2025, BOB n.º 75, 22-04-2025)"
     }
    },
    "ES-PV-SS": {
@@ -661,6 +706,9 @@
     },
     "minoracion_cuota": {
      "estado": "confirmado"
+    },
+    "capital_inmobiliario": {
+     "bonificacion_vivienda_zona_despoblacion": 0.35
     }
    }
   }

@@ -1540,6 +1540,32 @@ add("ib_fn_especial", "ES-IB", "biparental", "especial",
          list(id="h2",rol="descendiente",edad=8, gastosLibrosTexto=300),
          list(id="h3",rol="descendiente",edad=4),
          list(id="h4",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
+# 23. Forales vascos: alquiler como arrendador (art. 32 de las NF, redacción de 2025: 30 / 70 /
+#     70 / 20 % sobre los ingresos íntegros y rendimiento neto nunca negativo por inmueble) en
+#     los tres territorios, y deducción por edad en Bizkaia y Araba (docs/03, «Forales vascos:
+#     fuentes propias y arrendador (2026-12-06)»)
+for (ej in c(2025, 2026)) for (t in c("ES-PV-BI", "ES-PV-SS", "ES-PV-VI")) {
+  add(paste0("pv_arrendador_", ej, "_", t), t, "ninguna", "no",
+      list(persona("d1","declarante",50, trabajo=list(dinerarias=28000, cotizaciones_ss=1778),
+        capital_inmobiliario=list(
+          list(ingresos=9600, gastos_financieros=1200, gastos_deducibles=900, arrendamiento_vivienda=TRUE),
+          list(ingresos=3000, gastos_financieros=2500, arrendamiento_vivienda=TRUE, tipo_arrendamiento="zona_tensionada"),
+          list(ingresos=4000, gastos_financieros=300, arrendamiento_vivienda=TRUE, tipo_arrendamiento="general"),
+          list(ingresos=2000, gastos_deducibles=3000)))),
+      list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=28000, cotizacionesSs=1778),
+        capitalInmobiliario=list(
+          list(ingresos=9600, gastosFinancieros=1200, gastosDeducibles=900, arrendamientoVivienda=TRUE),
+          list(ingresos=3000, gastosFinancieros=2500, arrendamientoVivienda=TRUE, tipoArrendamiento="zona_tensionada"),
+          list(ingresos=4000, gastosFinancieros=300, arrendamientoVivienda=TRUE, tipoArrendamiento="general"),
+          list(ingresos=2000, gastosDeducibles=3000)))),
+      ejercicio = ej)
+}
+for (ej in c(2025, 2026)) for (t in c("ES-PV-BI", "ES-PV-VI")) for (e in c(70, 78)) {
+  add(paste0("pv_edad", e, "_", ej, "_", t), t, "ninguna", "no",
+      list(persona("d1","declarante",e, trabajo=list(dinerarias=24000))),
+      list(list(id="d1",rol="declarante",edad=e, trabajo=list(dinerarias=24000))),
+      ejercicio = ej)
+}
 
 # 5r. Pendientes cargados en modo rápido (2026-12-06): donativos, inversión en empresas,
 #     vehículos, gastos de salud... un caso por comunidad (docs/03, sección del mismo nombre)
