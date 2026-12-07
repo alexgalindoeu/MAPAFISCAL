@@ -429,7 +429,10 @@ territorios:
       estado: cargado
       fuente: "TR tributos cedidos de Aragón (DL 1/2005), art. 110 (arts. 110-2/3/4/5/14/17); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Aragón"
       lista:
-        # Cotejado (11-2026) con el Manual Práctico de Renta 2025 de la AEAT, parte 2, Aragón.
+        # Cotejado (11-2026 y de nuevo 12-2026) con el Manual Práctico de Renta 2025 de la AEAT,
+        # parte 2, Aragón. No se pasan a `confirmado`: el flag `zona_despoblada` del motor es el
+        # Rango X (residencia_municipios_despoblacion), y la fiscalidad diferenciada alcanza a los
+        # rangos VIII a X con ISDT < 100, así que no se puede modelar con él sin equivocarse.
         # Tercer hijo, dependientes y guardería siguen `provisional` SOLO porque tienen una
         # cuantía mayor en el régimen de fiscalidad diferenciada (asentamientos rurales de rangos
         # VIII a X con ISDT < 100; arts. 160-1 y 160-2), que el motor no modela: el régimen
@@ -542,7 +545,7 @@ territorios:
         - id: adopcion_internacional
           norma: "Art. 110-4 DL 1/2005 Aragón"
           estado: provisional   # fiscalidad diferenciada (+20 %: 720 €, arts. 160-1 y 160-2.3) no modelada
-          fuente: "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026"
+          fuente: "Arts. 110-4, 160-1 y 160-2.3 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE (BOA-d-2005-90006, https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231), vigente en 2025 y sin cambios en 2026; AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por adopción internacional de niños» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/adopcion-internacional-ninos.html)"
           tipo: fija_por_hijo
           solo_hijos_con: adopcion_internacional
           importe: 600
@@ -585,94 +588,210 @@ territorios:
         - { hasta: 175000,   tipo: 0.25 }
         - { hasta: .inf,     tipo: 0.26 }
     deducciones_autonomicas:
-      # TR de tributos cedidos de Asturias (DL 2/2014), arts. 7-14 terdecies.
-      # Las variantes incrementadas para concejos en riesgo de despoblamiento
-      # NO se modelan (dependen del concejo de residencia).
+      # TR de tributos cedidos de Asturias (DL 2/2014), arts. 7-14 terdecies. Las variantes para
+      # concejos en riesgo de despoblamiento van con `requiere_zona_despoblada` (salvo la de
+      # gastos de 0 a 3 años).
       estado: cargado
-      fuente: "TR tributos cedidos de Asturias (DL 2/2014), arts. 7, 10, 11, 12, 14 bis, 14 duodecies y 14 terdecies; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Principado de Asturias"
+      fuente: "TR tributos cedidos de Asturias (DL 2/2014), arts. 3, 7, 9, 10, 11, 12, 13, 14 bis, 14 quater, 14 duodecies y 14 terdecies; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Principado de Asturias"
       lista:
+        # Cotejado (12-2026) con el BOE consolidado (DL 2/2014, BOE-A-2015-945, a 31-12-2025) y con el
+        # Manual Práctico de Renta 2025 de la AEAT, parte 2, Principado de Asturias. Los límites de
+        # renta de estas deducciones son sobre la base imponible: suma de las bases imponibles general
+        # y del ahorro (0435 + 0460), de ahí `suma_bases: imponibles`.
+        # Familias numerosas (art. 11): 1.000 € (general) o 2.000 € (especial: 1.000 + 1.000 de la
+        # segunda entrada); a partes iguales entre los contribuyentes con derecho que declaran por
+        # separado. Sin límite de renta, salvo la familia equiparada (abajo).
         - id: familia_numerosa_general
           norma: "Art. 11 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 11.1 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html)"
           tipo: fija
           importe: 1000
           requiere_familia_numerosa: true
+          grupo: familia_numerosa_as
         - id: familia_numerosa_especial
           norma: "Art. 11 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 11.1.b TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html)"
           tipo: fija
           importe: 1000        # 2.000 total en especial; 1.000 adicional
           requiere_familia_numerosa: especial
+        # Art. 11.1, párrafo 2.º: se equiparan a familia numerosa general las familias de uno o dos
+        # ascendientes con dos hijos, comunes o no, si la base imponible no supera 35.000 € (individual)
+        # o 45.000 € (conjunta). En el `grupo` de la general (un hogar con título y dos hijos no la
+        # cobra dos veces).
+        - id: familia_numerosa_equiparada
+          norma: "Art. 11.1 DL 2/2014 Asturias"
+          estado: provisional   # «hijos» de la Ley 40/2003 (menores de 21, de 25 si estudian, o con discapacidad) aproximados por los descendientes del hogar
+          fuente: "Art. 11.1, párrafo segundo, TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html)"
+          tipo: fija
+          importe: 1000
+          descendientes_min: 2
+          descendientes_max: 2
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: familia_numerosa_as
+        # Familias monoparentales (art. 12): 500 €; base imponible (más anualidades por alimentos
+        # exentas) <= 45.000 €. No aplica con custodia compartida.
         - id: familias_monoparentales
           norma: "Art. 12 DL 2/2014 Asturias"
-          estado: provisional   # no aplicable en custodia compartida (no modelado)
+          estado: provisional   # descendientes del art. 12.2 (menores, o mayores con discapacidad, con rentas <= 8.000 €) aproximados por los del hogar; custodia compartida no modelada
+          fuente: "Art. 12 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias monoparentales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-monoparentales.html)"
           tipo: fija
           importe: 500
           requiere_monoparental: true
           descendientes_min: 1
+          suma_bases: imponibles
           base_max_individual: 45000
           base_max_conjunta: 45000
+        # Partos múltiples o dos o más adopciones en la misma fecha (art. 10): 1.000 € por hijo; a
+        # partes iguales si los progenitores declaran por separado. Sin límite de renta.
         - id: partos_multiples
           norma: "Art. 10 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 10 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por partos múltiples o por dos o más adopciones constituidas en la misma fecha» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/partos-multiples-dos-adopciones-constituidas-fecha.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importe: 1000          # por cada hijo nacido/adoptado en el parto/adopción múltiple
           importe_multiple: 0
           requiere_parto_multiple: true
           prorratea_progenitores: true
+        # Gastos en centros de 0 a 3 años (art. 14 bis): 15 % con 500 € por descendiente; base
+        # imponible <= 26.000 / 37.000 €. Incompatible, por descendiente, con la del art. 14
+        # duodecies (600 € por descendiente, límite de 35.000 / 45.000 €): como esa siempre es
+        # mayor (600 > 500) y su límite de renta más alto, comparar los totales da el mismo
+        # resultado que elegir hijo a hijo.
         - id: gastos_descendientes_0_3
           norma: "Art. 14 bis DL 2/2014 Asturias"
-          estado: provisional   # la variante del 30 %/1.000 € (concejos en riesgo de despoblamiento) y la minoración por ayudas del Principado no se modelan
+          estado: provisional   # la variante del 30 %/1.000 € (concejos en riesgo de despoblamiento), la minoración por ayudas del Principado y el prorrateo por meses del año en que cumple 3 no se modelan
+          fuente: "Art. 14 bis TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos de descendientes en centros de cero a tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.15
           limite: 500
           edad_hijo_max: 2
+          suma_bases: imponibles
           base_max_individual: 26000
           base_max_conjunta: 37000
+          incompatible_con: [cuidado_descendientes_hasta_25]   # art. 14 duodecies.5
+        # Cuidado de descendientes de hasta 25 años (art. 14 duodecies): 600 € por descendiente que
+        # genera el mínimo por descendientes; base imponible <= 35.000 / 45.000 €; a partes iguales
+        # entre los contribuyentes con derecho. No se modela el prorrateo por meses del año en que
+        # el descendiente cumple 26.
         - id: cuidado_descendientes_hasta_25
           norma: "Art. 14 duodecies DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 14 duodecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por el cuidado de descendientes o adoptados de hasta 25 años de edad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/cuidado-descendientes-adoptados-hasta-25-edad.html)"
           tipo: fija_por_hijo
           importe: 600
           edad_hijo_max: 25
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
           prorratea_progenitores: true
+        # Emancipación de jóvenes de hasta 35 años (art. 14 terdecies): 100 % de los gastos
+        # vinculados a la primera emancipación (mobiliario, transporte, alquiler o compra de la
+        # vivienda), hasta 1.000 €; base imponible <= 35.000 / 45.000 €. El Manual la admite también
+        # el año en que se cumplen 36 si la emancipación y los gastos son anteriores (no modelado).
         - id: emancipacion_jovenes_35
           norma: "Art. 14 terdecies DL 2/2014 Asturias"
-          estado: provisional   # gastos vinculados a la emancipación (mobiliario, transporte, alquiler/compra); se toma el campo gastos_emancipacion
+          estado: confirmado
+          fuente: "Art. 14 terdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por emancipación de jóvenes de hasta 35 años de edad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/emancipacion-jovenes-hasta-35-anos-edad.html)"
           tipo: porcentaje_campo
           campo: gastos_emancipacion
           porcentaje: 1.00
           limite: 1000
           edad_max: 36
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+        # Arrendamiento de vivienda habitual (art. 7): 10 % con 500 €, o 30 % con 1.500 € para
+        # jóvenes de hasta 35 años (también el año en que se cumplen 36, según el Manual), familias
+        # numerosas, familias monoparentales, mujeres víctimas de violencia de género (no modelado:
+        # ver `pendientes`) y residentes en concejos en riesgo de despoblamiento; base imponible
+        # <= 35.000 / 45.000 € en todos los casos. Variantes del `grupo: arrendamiento_as` (la mayor).
         - id: arrendamiento_vivienda_habitual_joven
-          norma: "Art. 7 DL 2/2014 Asturias"
-          estado: provisional   # 30 %/1.500 € para < 36 años, familia numerosa, monoparental o víctima de violencia de género; aquí solo por edad
+          norma: "Art. 7.3 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.3 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.30
           limite: 1500
-          edad_max: 36
+          edad_max: 37          # hasta 35 años y el año en que se cumplen 36 (Manual)
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+          grupo: arrendamiento_as
+        - id: arrendamiento_vivienda_habitual_familia_numerosa
+          norma: "Art. 7.3 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.3 y 7.5 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.30
+          limite: 1500
+          requiere_familia_numerosa: true
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: arrendamiento_as
+        - id: arrendamiento_vivienda_habitual_monoparental
+          norma: "Art. 7.3 DL 2/2014 Asturias"
+          estado: provisional   # familia monoparental del art. 12 aproximada como en `familias_monoparentales`
+          fuente: "Art. 7.3 y 7.6 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.30
+          limite: 1500
+          requiere_monoparental: true
+          descendientes_min: 1
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: arrendamiento_as
         - id: arrendamiento_vivienda_habitual_general
-          norma: "Art. 7 DL 2/2014 Asturias"
+          norma: "Art. 7.1 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.1 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.10
           limite: 500
-          edad_min: 36
+          suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+          grupo: arrendamiento_as
         # --- condicionadas al municipio de residencia ---
+        - id: arrendamiento_concejos_despoblamiento
+          norma: "Art. 7.2 DL 2/2014 Asturias"
+          estado: confirmado
+          fuente: "Art. 7.2 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.30
+          limite: 1500
+          requiere_zona_despoblada: true   # concejos en riesgo de despoblamiento o crisis demográfica (Decreto 83/2025)
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          grupo: arrendamiento_as
+        # Nacimiento o adopción del segundo hijo y sucesivos en concejos en riesgo de despoblamiento
+        # (art. 14 quater): 300 € por hijo; base imponible <= 35.000 / 45.000 €; hijos comunes en
+        # individual, a partes iguales (aunque uno de los dos supere el límite de renta).
         - id: nacimiento_concejos_despoblamiento
           norma: "Art. 14 quater DL 2/2014 Asturias"
-          estado: provisional   # el Manual no detalla el reparto entre progenitores convivientes; se aplica el reparto general
+          estado: confirmado
+          fuente: "Art. 14 quater TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/nacimiento-adopcion-segundo-sucesivos-hijos-demografica.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importes_por_orden: { "1": 0, "2": 300, "3+": 300 }   # segundo hijo y sucesivos
           requiere_zona_despoblada: true   # concejos en riesgo de despoblamiento o crisis demográfica (Decreto 83/2025)
+          suma_bases: imponibles
+          base_max_individual: 35000
+          base_max_conjunta: 45000
+          prorratea_progenitores: true
         # Adopción internacional (art. 9): 1.500 € por hijo adoptado en el periodo (el de la
         # inscripción en el Registro Civil) que convive con el declarante; a partes iguales entre
         # los contribuyentes con derecho que declaran por separado. Sin límite de renta.
@@ -741,6 +860,7 @@ territorios:
           grupo: vivienda_protegida_as
       pendientes:
         - libros_texto_material_escolar          # tabla de límites por tramo de base (no modelada)
+        - arrendamiento_vivienda_victimas_violencia_genero   # art. 7.3: 30 %/1.500 €; necesita el dato «víctima de violencia de género»
         - adquisicion_adecuacion_vivienda_discapacidad
         - certificacion_forestal_sostenible
         - autonomos_concejos_despoblamiento                # condicionada a concejo
@@ -779,57 +899,258 @@ territorios:
         - { hasta: 175000, tipo: 0.2375 }
         - { hasta: .inf,   tipo: 0.2475 }
     deducciones_autonomicas:
-      # TR de tributos cedidos de les Illes Balears (DL 1/2014), arts. 3 bis - 6 ter.
-      # Límites de renta generales: 33.000 (ind.) / 52.800 (conj.); los importes
-      # incrementados para familias numerosas/monoparentales no se modelan.
+      # TR de tributos cedidos de les Illes Balears (DL 1/2014), arts. 3 bis - 6 ter. Cotejado (12-2026)
+      # con el Manual Práctico de Renta 2025 de la AEAT y el BOE consolidado (BOE-A-2014-6925; las
+      # Leyes 4/2026 y posteriores cambian importes para 2026, no aplicados aquí). Límites de renta
+      # sobre la base imponible total (0435 + 0460): 33.000 / 52.800 € en general, más altos para
+      # familias numerosas y monoparentales con dos o más hijos (variantes de cada `grupo`).
       estado: cargado
       fuente: "TR tributos cedidos de les Illes Balears (DL 1/2014), arts. 3 bis, 4, 4 bis, 6 bis y 6 ter; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Illes Balears"
       lista:
+        # Arrendamiento de vivienda habitual (art. 3 bis): 15 % con 530 € para menores de 36 años; 20 % con
+        # 650 € para menores de 30, contribuyentes con discapacidad >= 33 %, familias numerosas y
+        # monoparentales con dos o más hijos (`grupo`: la mayor). Bases imponibles <= 33.000 / 52.800 €
+        # (39.600 / 63.360 € familia numerosa general o monoparental con 2+ hijos; 42.900 / 68.640 €
+        # especial). No se modelan los mayores de 65 sin actividad laboral, el mínimo por discapacidad de
+        # ascendientes o descendientes ni los autónomos (ver `pendientes`).
         - id: arrendamiento_vivienda_habitual
           norma: "Art. 3 bis DL 1/2014 Illes Balears"
-          estado: provisional   # solo el 15 %/530 € (< 36 años o > 65 inactivo); la variante del 20 %/650 € (< 30, discapacidad, familia numerosa/monoparental, autónomo) no se modela
+          estado: confirmado
+          fuente: "Art. 3 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.15
           limite: 530
           edad_max: 36
-          edad_min_alt: 65
+          suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
+          grupo: arrendamiento_ib
+        - id: arrendamiento_vivienda_habitual_menores_30
+          norma: "Art. 3 bis DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 3 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.2
+          limite: 650
+          edad_max: 30
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
+          grupo: arrendamiento_ib
+        - id: arrendamiento_vivienda_habitual_discapacidad
+          norma: "Art. 3 bis DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 3 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.2
+          limite: 650
+          requiere_discapacidad_contribuyente: true
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
+          grupo: arrendamiento_ib
+        - id: arrendamiento_vivienda_habitual_fn_general
+          norma: "Art. 3 bis DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 3 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.2
+          limite: 650
+          familia_numerosa_categoria: general
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: arrendamiento_ib
+        - id: arrendamiento_vivienda_habitual_fn_especial
+          norma: "Art. 3 bis DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 3 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.2
+          limite: 650
+          familia_numerosa_categoria: especial
+          suma_bases: imponibles
+          base_max_individual: 42900
+          base_max_conjunta: 68640
+          grupo: arrendamiento_ib
+        - id: arrendamiento_vivienda_habitual_monoparental
+          norma: "Art. 3 bis DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 3 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.2
+          limite: 650
+          requiere_monoparental: true
+          descendientes_min: 2
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: arrendamiento_ib
+        # Nacimiento (art. 6 ter): 800 / 1.000 / 1.200 / 1.400 € (1.º, 2.º, 3.º, 4.º y siguientes, contando los
+        # hijos con mínimo por descendientes); bases imponibles <= 52.800 / 84.480 € (63.360 / 101.376 € familia
+        # numerosa o monoparental con 2+ hijos); por encima, el 50 %. En individual, a partes iguales.
         - id: nacimiento
           norma: "Art. 6 ter DL 1/2014 Illes Balears"
-          estado: provisional   # 4.º hijo y siguientes (1.400 €) no distinguidos del 3.º; la regla del 50 % al superar el límite y los límites de familia numerosa no se modelan
+          estado: confirmado
+          fuente: "Art. 6 ter TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por nacimiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
-          importes_por_orden: { "1": 800, "2": 1000, "3+": 1200 }
+          importes_por_orden: { "1": 800, "2": 1000, "3": 1200, "4+": 1400 }
+          suma_bases: imponibles
           base_max_individual: 52800
           base_max_conjunta: 84480
           prorratea_progenitores: true
+          grupo: nacimiento_ib
+        - id: nacimiento_familia_numerosa
+          norma: "Art. 6 ter DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 6 ter TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por nacimiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html)"
+          tipo: fija_por_hijo_nacido
+          anios_ventana: 1
+          importes_por_orden: { "1": 800, "2": 1000, "3": 1200, "4+": 1400 }
+          requiere_familia_numerosa: true
+          suma_bases: imponibles
+          base_max_individual: 63360
+          base_max_conjunta: 101376
+          prorratea_progenitores: true
+          grupo: nacimiento_ib
+        - id: nacimiento_monoparental_2_hijos
+          norma: "Art. 6 ter DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 6 ter TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por nacimiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html)"
+          tipo: fija_por_hijo_nacido
+          anios_ventana: 1
+          importes_por_orden: { "1": 800, "2": 1000, "3": 1200, "4+": 1400 }
+          requiere_monoparental: true
+          descendientes_min: 2
+          suma_bases: imponibles
+          base_max_individual: 63360
+          base_max_conjunta: 101376
+          prorratea_progenitores: true
+          grupo: nacimiento_ib
+        # el 50 % cuando se supera el límite de renta (la mayor del `grupo`)
+        - id: nacimiento_50
+          norma: "Art. 6 ter DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 6 ter TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por nacimiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html)"
+          tipo: fija_por_hijo_nacido
+          anios_ventana: 1
+          importes_por_orden: { "1": 400, "2": 500, "3": 600, "4+": 700 }
+          prorratea_progenitores: true
+          grupo: nacimiento_ib
+        # Libros de texto (art. 4): 100 % con 220 € por hijo, o 350 € para menores de 30, con discapacidad
+        # >= 33 %, familias numerosas o monoparentales con 2+ hijos; mismos límites de renta que el alquiler.
         - id: libros_texto
           norma: "Art. 4 DL 1/2014 Illes Balears"
-          estado: provisional   # límite incrementado a 350 €/hijo (< 30 años, discapacidad, familia numerosa, autónomo) no modelado
+          estado: confirmado
+          fuente: "Art. 4 TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de adquisición de libros de texto » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_libros_texto
-          porcentaje: 1.00
+          porcentaje: 1.0
           limite: 220
+          suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
+          grupo: libros_ib
+        - id: libros_texto_menores_30
+          norma: "Art. 4 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 4 TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de adquisición de libros de texto » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html)"
+          tipo: porcentaje_campo_hijo
+          campo: gastos_libros_texto
+          porcentaje: 1.0
+          limite: 350
+          edad_max: 30
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
+          grupo: libros_ib
+        - id: libros_texto_discapacidad
+          norma: "Art. 4 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 4 TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de adquisición de libros de texto » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html)"
+          tipo: porcentaje_campo_hijo
+          campo: gastos_libros_texto
+          porcentaje: 1.0
+          limite: 350
+          requiere_discapacidad_contribuyente: true
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
+          grupo: libros_ib
+        - id: libros_texto_fn_general
+          norma: "Art. 4 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 4 TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de adquisición de libros de texto » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html)"
+          tipo: porcentaje_campo_hijo
+          campo: gastos_libros_texto
+          porcentaje: 1.0
+          limite: 350
+          familia_numerosa_categoria: general
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: libros_ib
+        - id: libros_texto_fn_especial
+          norma: "Art. 4 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 4 TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de adquisición de libros de texto » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html)"
+          tipo: porcentaje_campo_hijo
+          campo: gastos_libros_texto
+          porcentaje: 1.0
+          limite: 350
+          familia_numerosa_categoria: especial
+          suma_bases: imponibles
+          base_max_individual: 42900
+          base_max_conjunta: 68640
+          grupo: libros_ib
+        - id: libros_texto_monoparental
+          norma: "Art. 4 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 4 TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de adquisición de libros de texto » (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html)"
+          tipo: porcentaje_campo_hijo
+          campo: gastos_libros_texto
+          porcentaje: 1.0
+          limite: 350
+          requiere_monoparental: true
+          descendientes_min: 2
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: libros_ib
+        # Idiomas extranjeros extraescolares (art. 4 bis): 15 % con 110 € por hijo; 33.000 / 52.800 €.
         - id: aprendizaje_idiomas_extranjeros
           norma: "Art. 4 bis DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 4 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos de aprendizaje extraescolar de idiomas extranjeros» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-aprendizaje-extraescolar-idiomas-extranjeros.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_idiomas_extranjeros
           porcentaje: 0.15
           limite: 110
+          suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
+        # Conciliación, menores de 6 años (art. 6 bis): 40 % con 660 €; 50 % con 900 € para menores de 36,
+        # con discapacidad >= 33 %, familias numerosas o monoparentales con 2+ hijos. Los contribuyentes
+        # tienen que obtener rendimientos del trabajo o de actividades. Límites de renta como el alquiler,
+        # pero 39.600 / 63.360 € para cualquier familia monoparental.
         - id: conciliacion_menores_6
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # solo el 40 %/660 € general; la variante del 50 %/900 € y el requisito de rendimientos del trabajo/actividad no se modelan
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
-          porcentaje: 0.40
-          limite: 660
           descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.4
+          limite: 660
+          suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
         # Alquiler por traslado temporal (hasta tres años) a otra isla con el mismo empleador (art. 4
@@ -846,7 +1167,101 @@ territorios:
           suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
+          grupo: conciliacion_ib
+        - id: conciliacion_menores_6_monoparental
+          norma: "Art. 6 bis DL 1/2014 Illes Balears"
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
+          tipo: porcentaje_campo
+          campo: gastos_conciliacion_menores
+          descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.4
+          limite: 660
+          requiere_monoparental: true
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: conciliacion_ib
+        - id: conciliacion_menores_6_menores_36
+          norma: "Art. 6 bis DL 1/2014 Illes Balears"
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
+          tipo: porcentaje_campo
+          campo: gastos_conciliacion_menores
+          descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.5
+          limite: 900
+          edad_max: 36
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
+          grupo: conciliacion_ib
+        - id: conciliacion_menores_6_discapacidad
+          norma: "Art. 6 bis DL 1/2014 Illes Balears"
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
+          tipo: porcentaje_campo
+          campo: gastos_conciliacion_menores
+          descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.5
+          limite: 900
+          requiere_discapacidad_contribuyente: true
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
+          grupo: conciliacion_ib
+        - id: conciliacion_menores_6_fn_general
+          norma: "Art. 6 bis DL 1/2014 Illes Balears"
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
+          tipo: porcentaje_campo
+          campo: gastos_conciliacion_menores
+          descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.5
+          limite: 900
+          familia_numerosa_categoria: general
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: conciliacion_ib
+        - id: conciliacion_menores_6_fn_especial
+          norma: "Art. 6 bis DL 1/2014 Illes Balears"
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
+          tipo: porcentaje_campo
+          campo: gastos_conciliacion_menores
+          descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.5
+          limite: 900
+          familia_numerosa_categoria: especial
+          suma_bases: imponibles
+          base_max_individual: 42900
+          base_max_conjunta: 68640
+          grupo: conciliacion_ib
+        - id: conciliacion_menores_6_monoparental_2_hijos
+          norma: "Art. 6 bis DL 1/2014 Illes Balears"
+          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
+          tipo: porcentaje_campo
+          campo: gastos_conciliacion_menores
+          descendiente_edad_max: 5
+          requiere_trabajo_o_actividad: true
+          porcentaje: 0.5
+          limite: 900
+          requiere_monoparental: true
+          descendientes_min: 2
+          suma_bases: imponibles
+          base_max_individual: 39600
+          base_max_conjunta: 63360
+          grupo: conciliacion_ib
       pendientes:
+        - arrendamiento_mayores_65_sin_actividad      # art. 3 bis.1: 15 %/530 €; necesita el dato «sin actividad laboral»
+        - incrementos_minimo_discapacidad_familiares_y_autonomos   # arts. 3 bis, 4 y 6 bis: 20 %/650 €, 350 €/hijo y 50 %/900 € también por mínimo por discapacidad de ascendientes o descendientes y por autónomos (183 días)
         - inversiones_mejora_sostenibilidad_vivienda
         - estudios_educacion_superior_fuera_isla     # necesita el dato "estudia fuera de la isla"
         - adopcion                                    # art. 6 quater, análoga a nacimiento
@@ -1020,80 +1435,111 @@ territorios:
         - { hasta: 90000,  tipo: 0.225 }
         - { hasta: .inf,   tipo: 0.245 }
     deducciones_autonomicas:
-      # TR de la Ley de Medidas Fiscales de Cantabria (DL 62/2008), art. 2. Los límites
-      # de renta se aplican sobre BASE LIQUIDABLE − mínimo personal y familiar
-      # (base_gate: menos_minimo). Las deducciones condicionadas a municipio en riesgo
-      # de despoblamiento NO se modelan.
+      # TR de la Ley de Medidas Fiscales de Cantabria (DL 62/2008), art. 2. Cotejado (12-2026) con
+      # la redacción del art. 2 vigente en 2025 (la de la Ley 3/2024, BOE consolidado a 30-12-2024;
+      # la Ley 5/2026 cambió después los apartados 1.a, 7 y 10) y con el Manual Práctico de Renta
+      # 2025 de la AEAT. Los límites de renta (enfermedad, monoparentales) son sobre la BASE
+      # LIQUIDABLE (0500 + 0510) menos el mínimo personal y familiar (0520): `base_gate:
+      # liquidable_menos_minimo`, y «inferior a» (de ahí los ,99).
       estado: cargado
-      fuente: "TR Medidas Fiscales de Cantabria (DL 62/2008), art. 2 (apartados 1, 7, 8, 9, 10 y 13); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Cantabria"
+      fuente: "TR Medidas Fiscales de Cantabria (DL 62/2008), art. 2 (apartados 1, 5, 7, 8, 9, 10, 11 y 13); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Cantabria"
       lista:
+        # Nacimiento o adopción (art. 2.10): 1.400 € por hijo nacido o adoptado desde el 1-1-2024,
+        # el año del nacimiento y los dos siguientes; en individual, por mitad. En 2025 solo caben
+        # los nacidos en 2024 y 2025 (ventana de 2 años; en 2026, de 3: params/2026).
         - id: nacimiento_adopcion
           norma: "Art. 2.10 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.10 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
-          importe: 1400            # nacidos desde 1-1-2024; año + 2 siguientes
-          anios_ventana: 3
+          importe: 1400
+          anios_ventana: 2         # nacidos desde el 1-1-2024: en 2025, los de 2024 y 2025
           prorratea_progenitores: true
+        # Familias monoparentales (art. 2.9): 200 €; base liquidable − mínimo < 31.485 €. Cuentan
+        # los hijos menores de edad (no se modelan los mayores con la capacidad modificada
+        # judicialmente o con curatela representativa).
         - id: familias_monoparentales
           norma: "Art. 2.9 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.9 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Para familias monoparentales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/familias-monoparentales.html)"
           tipo: fija
           importe: 200
           requiere_monoparental: true
           descendientes_min: 1
-          base_gate: menos_minimo
-          base_max_individual: 31485
-          base_max_conjunta: 31485
+          descendientes_edad_max_cuenta: 17
+          base_gate: liquidable_menos_minimo
+          base_max_individual: 31484.99
+          base_max_conjunta: 31484.99
+        # Guardería (art. 2.8): 15 % con 300 € por hijo menor de 3 años; sin límite de renta.
+        # Incompatible con la de municipios en riesgo de despoblamiento (11.2): `grupo`.
         - id: gastos_guarderia
           grupo: guarderia_cb             # general o municipio en riesgo de despoblamiento: la mayor
           norma: "Art. 2.8 DL 62/2008 Cantabria"
-          estado: provisional     # límite de renta sin cotejar
+          estado: confirmado
+          fuente: "Art. 2.8 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de guardería» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.15
           limite: 300
           edad_hijo_max: 2
+        # Gastos de enfermedad (art. 2.7): 10 % con 500 € (individual) o 700 € (conjunta); base
+        # liquidable − mínimo < 22.946 / 31.485 €.
         - id: gastos_enfermedad
           norma: "Art. 2.7 DL 62/2008 Cantabria"
-          estado: provisional     # incremento de 100 € por discapacidad >= 65 % no modelado
+          estado: provisional     # el incremento del límite en 100 € por contribuyente con discapacidad >= 65 % no se modela
+          fuente: "Art. 2.7 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de enfermedad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-enfermedad.html)"
           tipo: porcentaje_campo
           campo: gastos_enfermedad
           porcentaje: 0.10
           limite: 500
-          base_gate: menos_minimo
-          base_max_individual: 22946
-          base_max_conjunta: 31485
+          limite_conjunta: 700
+          base_gate: liquidable_menos_minimo
+          base_max_individual: 22945.99
+          base_max_conjunta: 31484.99
         - id: gastos_educacion_libros
           norma: "Art. 2.13 DL 62/2008 Cantabria"
           estado: provisional     # solo el 100 % de libros de texto; el 15 % de idiomas extraescolares y el límite conjunto de 200 €/unidad familiar con ambas partidas no se modelan
+          fuente: "Art. 2.13 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de educación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-educacion.html)"
           tipo: porcentaje_campo
           campo: gastos_libros_texto
           porcentaje: 1.00
           limite: 200
           prorratea_progenitores: true
+        # Arrendamiento de vivienda habitual (art. 2.1, redacción de 2025): 10 % con 300 €
+        # (individual) o 600 € (conjunta, si uno de los dos cumple); menores de 36 años, de 65 o
+        # más, o con discapacidad >= 65 %; el alquiler tiene que superar el 10 % de la renta del
+        # contribuyente (aquí, de la suma de bases imponibles). SIN límite de renta: el de 22.946 /
+        # 31.485 € que llevaba el motor no está en la norma.
         - id: arrendamiento_vivienda_habitual
           grupo: arrendamiento_cb         # general o municipio en riesgo de despoblamiento: la mayor
           norma: "Art. 2.1 DL 62/2008 Cantabria"
-          estado: provisional     # límite de renta exacto por confirmar
+          estado: provisional     # la exención de edad es por discapacidad >= 65 %; el motor la da con cualquier grado
+          fuente: "Art. 2.1 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por arrendamiento de vivienda habitual por jóvenes, mayores y personas con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-vivienda-habitual-jovenes-mayores-discapacidad.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.10
           limite: 300
+          limite_conjunta: 600
           edad_max: 36
           edad_min_alt: 65
-          base_gate: menos_minimo
-          base_max_individual: 22946
-          base_max_conjunta: 31485
+          pagos_min_pct_base_imponible: 0.10
         # --- condicionadas al municipio de residencia (Orden PRE/1/2025, BOC 03-01-2025) ---
         - id: residencia_municipio_despoblamiento
           norma: "Art. 2.11.5 DL 62/2008 Cantabria"
           estado: provisional   # en conjunta la ley la da a cada contribuyente que cumpla (aquí una vez)
+          fuente: "Art. 2.11.5 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por residencia habitual en un municipio afectado por riesgo de despoblamiento en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/residencia-habitual-municipio-afectado-riesgo-despoblamiento.html)"
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.20
           limite: 500
           sobre_cuota_integra: true
           edad_max: 40                     # menor de 40 años
           requiere_zona_despoblada: true
+        # Guardería en municipio en riesgo de despoblamiento (art. 2.11.2): 30 % con 600 € por hijo
+        # menor de 3 años; sin límite de renta.
         - id: guarderia_municipio_despoblamiento
           norma: "Art. 2.11.2 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.11.2 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia-contribytes-residencia-municipios-despoblamiento.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.30
@@ -1101,8 +1547,13 @@ territorios:
           edad_hijo_max: 2
           requiere_zona_despoblada: true
           grupo: guarderia_cb
+        # Arrendamiento en municipio en riesgo de despoblamiento (art. 2.11.1): 20 % con 600 €
+        # (individual) o 1.200 € (conjunta); sin requisito de edad ni de renta; incompatible con
+        # la del art. 2.1 por la misma vivienda (`grupo`).
         - id: arrendamiento_municipio_despoblamiento
           norma: "Art. 2.11.1 DL 62/2008 Cantabria"
+          estado: confirmado
+          fuente: "Art. 2.11.1 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230); AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por arrendamiento de vivienda situada en municipios afectados por riesgo de despoblamiento en Cantabria que constituya o vaya a constituir la vivienda habitual del arrendatario (deducción para el arrendatario)» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/arrendamiento-viviendas-situadas-municipios-afectados-despoblamiento.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.20
@@ -2883,70 +3334,194 @@ territorios:
         - { hasta: 120000, tipo: 0.245 }
         - { hasta: .inf,   tipo: 0.27 }
     deducciones_autonomicas:
-      # Ley 10/2017 de La Rioja, art. 32. Muchas deducciones de La Rioja están
-      # condicionadas a residir en un "pequeño municipio" (lista oficial) — esas
-      # variantes (porcentajes/límites incrementados) NO se modelan.
+      # Ley 10/2017 de La Rioja, art. 32. Cotejado (12-2026) con el BOE consolidado y con el Manual
+      # Práctico de Renta 2025 de la AEAT. Límite de renta de las deducciones para jóvenes y de
+      # 0 a 3 años: base liquidable GENERAL (0500) <= 18.030 / 30.050 € y base liquidable del
+      # ahorro (0510) <= 1.800 € (`base_gate: liquidable_general`, `base_ahorro_max`). Las variantes
+      # de los «pequeños municipios» del anexo van con `requiere_zona_despoblada`.
       estado: cargado
-      fuente: "Ley 10/2017 de La Rioja, art. 32 (apartados 1, 6, 9, 10, 12 y 17); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / La Rioja"
+      fuente: "Ley 10/2017 de La Rioja, art. 32 (apartados 1, 4, 5, 6, 9, 10, 12, 17 y 20); AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / La Rioja"
       lista:
+        # Nacimiento o adopción (art. 32.1): 600 / 750 / 900 € (1.º, 2.º, 3.º y siguientes) y 60 €
+        # más por cada hijo de un parto o adopción múltiple; en individual, a partes iguales. El
+        # orden cuenta todos los hijos del contribuyente (aquí, los descendientes del hogar).
         - id: nacimiento_adopcion
           norma: "Art. 32.1 Ley 10/2017 La Rioja"
-          estado: provisional   # +60 €/hijo en nacimientos/adopciones múltiples no modelado
+          estado: confirmado
+          fuente: "Art. 32.1 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por nacimiento y adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importes_por_orden: { "1": 600, "2": 750, "3+": 900 }
+          importe_multiple: 60
+          multiple_por_hijo: true
           prorratea_progenitores: true
+        # Hijos de 0 a 3 años en escuelas infantiles de La Rioja (art. 32.6): 20 % del gasto no
+        # subvencionado, con 600 € por hijo; con límite de renta (antes no lo llevaba).
         - id: hijo_0_3_escuelas_infantiles
           norma: "Art. 32.6 Ley 10/2017 La Rioja"
-          estado: provisional   # límite de renta sin cotejar
+          estado: confirmado
+          fuente: "Art. 32.6 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por cada hijo de 0 a 3 años en escuelas infantiles o centros de educación infantil de cualquier municipio de La Rioja» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/hijo-0-3-anos-escuelas-inf.html)"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.20
           limite: 600
           edad_hijo_max: 2
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+        # Arrendamiento de vivienda habitual por menores de 36 años (art. 32.12): 10 % con 300 € por
+        # contrato, o 20 % con 400 € si la vivienda está en un pequeño municipio (`grupo`).
         - id: arrendamiento_vivienda_habitual_joven
           norma: "Art. 32.12 Ley 10/2017 La Rioja"
-          estado: provisional   # variante del 20 %/400 € para pequeños municipios no modelada
+          estado: confirmado
+          fuente: "Art. 32.12 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/arrendamiento-vivienda-habitual-menores-36-anos.html)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.10
           limite: 300
           edad_max: 36
+          base_gate: liquidable_general
           base_max_individual: 18030
           base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: arrendamiento_ri
+        - id: arrendamiento_vivienda_habitual_joven_pequenos_municipios
+          norma: "Art. 32.12 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.12 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/arrendamiento-vivienda-habitual-menores-36-anos.html)"
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.20
+          limite: 400
+          edad_max: 36
+          requiere_zona_despoblada: true   # pequeños municipios del anexo
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: arrendamiento_ri
+        # Acceso a Internet de jóvenes emancipados (art. 32.9): 30 % del gasto del contrato de alta
+        # suscrito en el año (sin tope en euros), o 40 % si el joven forma una familia monoparental
+        # o reside en un pequeño municipio (`grupo`). Una vez por vivienda y contribuyente.
         - id: acceso_internet_jovenes_emancipados
           norma: "Art. 32.9 Ley 10/2017 La Rioja"
-          estado: provisional   # variante del 40 % (jóvenes de pequeños municipios / primer contrato) y el límite máximo no cotejados
+          estado: confirmado
+          fuente: "Art. 32.9 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por acceso a Internet para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html)"
           tipo: porcentaje_campo
           campo: gastos_internet
           porcentaje: 0.30
           edad_max: 36
+          base_gate: liquidable_general
           base_max_individual: 18030
           base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: internet_ri
+        - id: acceso_internet_jovenes_pequenos_municipios
+          norma: "Art. 32.9 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.9 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por acceso a Internet para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_internet
+          porcentaje: 0.40
+          edad_max: 36
+          requiere_zona_despoblada: true   # pequeños municipios del anexo
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: internet_ri
+        - id: acceso_internet_jovenes_monoparentales
+          norma: "Art. 32.9 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.9 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por acceso a Internet para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_internet
+          porcentaje: 0.40
+          edad_max: 36
+          requiere_monoparental: true      # unidad familiar monoparental del art. 82.1.2.º LIRPF
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: internet_ri
+        # Suministro de luz y gas de jóvenes emancipados (art. 32.10): 15 % del gasto de los
+        # contratos de alta suscritos en el año (sin tope en euros); 20 % en pequeños municipios;
+        # 25 % para jóvenes con familia monoparental (`grupo`).
         - id: suministro_luz_gas_emancipados
           norma: "Art. 32.10 Ley 10/2017 La Rioja"
-          estado: provisional   # variante del 20 % para pequeños municipios y el límite máximo no cotejados
+          estado: confirmado
+          fuente: "Art. 32.10 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por suministro de luz y gas de uso doméstico para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html)"
           tipo: porcentaje_campo
           campo: gastos_luz_gas
           porcentaje: 0.15
           edad_max: 36
+          base_gate: liquidable_general
           base_max_individual: 18030
           base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: luz_gas_ri
+        - id: suministro_luz_gas_emancipados_pequenos_municipios
+          norma: "Art. 32.10 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.10 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por suministro de luz y gas de uso doméstico para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_luz_gas
+          porcentaje: 0.20
+          edad_max: 36
+          requiere_zona_despoblada: true   # pequeños municipios del anexo
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: luz_gas_ri
+        - id: suministro_luz_gas_emancipados_monoparentales
+          norma: "Art. 32.10 Ley 10/2017 La Rioja"
+          estado: confirmado
+          fuente: "Art. 32.10 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por suministro de luz y gas de uso doméstico para los jóvenes emancipados» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html)"
+          tipo: porcentaje_campo
+          campo: gastos_luz_gas
+          porcentaje: 0.25
+          edad_max: 36
+          requiere_monoparental: true      # unidad familiar monoparental del art. 82.1.2.º LIRPF
+          base_gate: liquidable_general
+          base_max_individual: 18030
+          base_max_conjunta: 30050
+          base_ahorro_max: 1800
+          grupo: luz_gas_ri
+        # Ejercicio físico y práctica deportiva (art. 32.17): 30 % de los gastos del contribuyente,
+        # su cónyuge y quienes le dan el mínimo, con 300 €; sin límite de renta. 100 % para los
+        # mayores de 65 y las personas con discapacidad >= 33 % (`grupo`).
         - id: fomentar_ejercicio_fisico
           norma: "Art. 32.17 Ley 10/2017 La Rioja"
-          estado: provisional   # 100 % para mayores de 65 o discapacidad >= 33 % no modelado
+          estado: confirmado
+          fuente: "Art. 32.17 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Para fomentar el ejercicio físico y la práctica deportiva» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/fomentar-ejercicio-fisico-practica-deportiva.html)"
           tipo: porcentaje_campo
           campo: gastos_deporte
           porcentaje: 0.30
           limite: 300
+          grupo: deporte_ri
+        - id: fomentar_ejercicio_fisico_mayores_discapacidad
+          norma: "Art. 32.17 Ley 10/2017 La Rioja"
+          estado: provisional   # el 100 % se aplica a todo el gasto declarado si el declarante tiene 65 años o más o discapacidad, no solo al de esa persona
+          fuente: "Art. 32.17 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Para fomentar el ejercicio físico y la práctica deportiva» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/fomentar-ejercicio-fisico-practica-deportiva.html)"
+          tipo: porcentaje_campo
+          campo: gastos_deporte
+          porcentaje: 1.00
+          limite: 300
+          edad_max: 0             # con edad_min_alt: solo >= 65 años o con discapacidad (>= 33 %)
+          edad_min_alt: 65
+          grupo: deporte_ri
         # --- condicionadas al municipio de residencia (pequeños municipios del anexo) ---
         - id: hijo_0_3_pequenos_municipios
           norma: "Art. 32.5 Ley 10/2017 La Rioja"
           estado: provisional   # 100 €/mes: se computan 12 meses por hijo menor de 3 años (sin prorrateo mensual por nacimientos, cumpleaños o traslados)
+          fuente: "Art. 32.5 Ley 10/2017, de 27 de octubre, de impuestos propios y tributos cedidos de La Rioja, versión consolidada del BOE (BOE-A-2017-13750, https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «Por cada hijo de 0 a 3 años de contribuyentes que tengan su residencia o trasladen la misma a pequeños municipios de La Rioja en el periodo impositivo y la mantengan durante un plazo de al menos 3 años consecutivos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/hijo-0-3-anos-residentes-municipios.html)"
           tipo: fija_por_hijo
           importe: 1200
           edad_hijo_max: 2
           requiere_zona_despoblada: true
+          prorratea_progenitores: true
         # Acogimiento familiar (art. 32.4): 300 € por menor en acogimiento de urgencia, temporal o
         # permanente, o guarda con fines de adopción, formalizado en La Rioja, con 183 días o más de
         # convivencia; no si se adopta en el año. En individual, el 50 % cada contribuyente con

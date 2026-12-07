@@ -83,6 +83,14 @@ territorios:
           gasto_solo_de_quien_cumple: true
           requiere_trabajo_o_actividad: true
 
+  # Cantabria: nacimiento o adopción desde el 1-1-2024, el año y los dos siguientes; en 2026 ya
+  # caben los nacidos en 2024, 2025 y 2026 (en 2025, solo dos años). La Ley 5/2026, de 28 de
+  # abril (BOE-A-2026-10431), cambió los apartados 1.a, 7 y 10 del art. 2 DL 62/2008: sin cotejar.
+  ES-CB:
+    deducciones_autonomicas:
+      lista_cambiar:
+        nacimiento_adopcion: { anios_ventana: 3 }
+
   ES-EX:
     deducciones_autonomicas:
       # Ley 2/2026 (efectos 2026): art. 8 al 6 % (vivienda protegida con precio máximo legal) o al 10 %

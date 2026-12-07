@@ -84,6 +84,9 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
     "deduccion_nacimiento_cuidado", "deduccion_eficiencia_edificio", "deduccion_vivienda_intermedia",
     "deduccion_emancipacion", "deduccion_pension_jubilacion"].map(x => "ES-NC:" + x)]);
+// Territorios cuyas deducciones confirmadas (2026-12-06: cotejo de Asturias, Cantabria, La Rioja
+// e Illes Balears) aún no tienen página de deducciones: no se crea ni se enlaza (de momento).
+const TERRITORIO_SIN_PAGINA = new Set(["ES-AS", "ES-CB", "ES-RI", "ES-IB"]);
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción",
   familia_numerosa_general: "la deducción por familia numerosa", familia_numerosa_especial: "la deducción por familia numerosa" };
 // excluye_hijos_con: hijos que van por otra deducción, incompatible con esta
@@ -117,6 +120,8 @@ const conQuien = de => ({ contribuyente: "el contribuyente", contribuyente_o_des
 function etiquetaBase(d) {
   if (d.base_gate === "menos_minimo") return "la base imponible total menos el mínimo personal y familiar";
   if (d.base_gate === "menos_minimo_contribuyente_descendientes") return "la base imponible total menos el mínimo del contribuyente y el mínimo por descendientes";
+  if (d.base_gate === "liquidable_general") return "la base liquidable general";
+  if (d.base_gate === "liquidable_menos_minimo") return "la base liquidable total menos el mínimo personal y familiar";
   if (d.base_gate === "general_menos_minimo") return "la base imponible general menos el mínimo personal y familiar";
   if (d.suma_bases === "imponibles") return "la suma de las bases imponibles general y del ahorro";
   return "la suma de las bases liquidables general y del ahorro";
@@ -614,6 +619,7 @@ const nombreFaq = titulo => /^(Por|Para) /.test(titulo) ? "deducción " + titulo
 
 // ---- página ---------------------------------------------------------------------------
 export function paginaDeducciones(codigo, t, generado, avisos, ejercicio = 2025) {
+  if (TERRITORIO_SIN_PAGINA.has(codigo)) return null;
   const slug = SLUG[codigo], nombre = t.nombre;
   const fichas = [], usados = new Set();
   const base = `/irpf/${SLUG[codigo]}/deducciones/`;

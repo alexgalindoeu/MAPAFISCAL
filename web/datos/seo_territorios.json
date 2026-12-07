@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-06",
+ "generado": "2026-12-07",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -231,9 +231,9 @@
     }
    },
    "deducciones": {
-    "modeladas": 15,
-    "provisionales": 7,
-    "pendientes": 12
+    "modeladas": 19,
+    "provisionales": 6,
+    "pendientes": 13
    }
   },
   "ES-IB": {
@@ -319,9 +319,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 6,
-    "provisionales": 4,
-    "pendientes": 15
+    "modeladas": 25,
+    "provisionales": 7,
+    "pendientes": 17
    }
   },
   "ES-CN": {
@@ -471,7 +471,7 @@
    },
    "deducciones": {
     "modeladas": 10,
-    "provisionales": 5,
+    "provisionales": 4,
     "pendientes": 9
    }
   },
@@ -1012,8 +1012,8 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 10,
-    "provisionales": 7,
+    "modeladas": 16,
+    "provisionales": 2,
     "pendientes": 14
    }
   },

@@ -67,3 +67,22 @@ test_that("Cantabria: acogimiento familiar 240 € por menor con tope de 1.200 �
   expect_equal(liquidar(h(2))$deducciones_autonomicas$detalle$acogimiento_familiar_menores, 480)
   expect_equal(liquidar(h(6))$deducciones_autonomicas$detalle$acogimiento_familiar_menores, 1200)   # 6 x 240 = 1.440 -> 1.200
 })
+
+test_that("Cantabria: cotejo 2025 — ventana del nacimiento, límites de enfermedad y arrendamiento", {
+  # nacimiento: solo los nacidos desde el 1-1-2024 -> en 2025, 0 o 1 año; uno de 2 años no
+  h2a <- nuevo_hogar("v","ES-CB", list(persona("d1","declarante",34,
+    trabajo=list(dinerarias=25000, cotizaciones_ss=1587)),
+    persona("h1","descendiente",2)), tipo_unidad_familiar="monoparental")
+  expect_null(liquidar(h2a)$deducciones_autonomicas$detalle$nacimiento_adopcion)
+  # enfermedad en conjunta: límite de 700 € (10 % de 8.000 = 800 -> 700)
+  hc <- nuevo_hogar("v","ES-CB", list(
+    persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270), gastos_enfermedad=8000),
+    persona("d2","conyuge",40)), tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(hc, modo="conjunta")$deducciones_autonomicas$detalle$gastos_enfermedad, 700)
+  # arrendamiento: sin límite de renta (sueldo de 40.000 €), pero el alquiler tiene que superar
+  # el 10 % de la renta: 5.000 > 3.546 -> 300 €; 3.000 no lo supera -> nada
+  alq <- function(pagos) nuevo_hogar("v","ES-CB", list(persona("d1","declarante",30,
+    trabajo=list(dinerarias=40000, cotizaciones_ss=2540), alquiler_vivienda_pagos=pagos)))
+  expect_equal(liquidar(alq(5000))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 300)
+  expect_null(liquidar(alq(3000))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual)
+})

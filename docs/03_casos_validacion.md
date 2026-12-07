@@ -2447,3 +2447,102 @@ Un declarante soltero con rendimientos del trabajo; las bases son las que da el 
 | C. Valenciana, letras k y ñ | 30 años, 32.000 €, primera vivienda, pagos sin intereses 10.000 €, alquiler por traslado 3.000 € | base liquidable 27.967: factor 1 − 967 / 3.000 = 0,677667; k: 5 % × 10.000 × factor = 338,83; ñ: 10 % × 3.000 = 300 → límite 224 × factor = 151,80 | 338,83 y 151,80 |
 | Illes Balears, art. 4 quinquies | 35 años, 30.000 €, alquiler por traslado a otra isla 4.000 € | base 26.095 <= 33.000; 15 % × 4.000 = 600 → límite 440 | 440,00 |
 | Asturias, art. 6 | vivienda protegida, pagos 7.000 € | año de la compra: hasta 5.000; años siguientes: hasta 1.000 | 5.000,00 / 1.000,00 |
+
+## Cotejo de deducciones de Asturias, Cantabria, La Rioja, Illes Balears y Aragón (2026-12-06)
+
+Cada deducción de estas cinco comunidades cotejada con el texto consolidado del BOE a 31-12-2025
+y con el Manual Práctico de Renta 2025 de la AEAT (parte 2). Tests:
+`tests/testthat/test-ded-<comunidad>.R`; casos R ↔ JS: los que siguen al comentario «Cotejo con
+el BOE y el Manual 2025» en `tools/validar_js.R`.
+
+### Asturias (DL 2/2014)
+
+Todos los límites de renta son sobre la base imponible (0435 + 0460): `suma_bases: imponibles`.
+
+- **Gastos de 0 a 3 años (art. 14 bis) frente a cuidado de descendientes hasta 25 (art. 14
+  duodecies).** Son incompatibles por descendiente. La de 0 a 3 da como mucho 500 € por hijo
+  (base ≤ 26.000 / 37.000 €) y la de hasta 25 da 600 € por hijo (base ≤ 35.000 / 45.000 €):
+  siempre gana la segunda. Madre sola, sueldo de 22.000 €, un hijo de 1 año con 4.000 € de
+  guardería: 15 % × 4.000 = 600 → 500 €, frente a **600 €**: se aplica la de 600 €.
+- **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** Uno o dos ascendientes con dos
+  hijos, base ≤ 35.000 / 45.000 €: **1.000 €**, en el mismo grupo que la familia numerosa general
+  (con título y dos hijos, 1.000 € una sola vez).
+- **Arrendamiento (art. 7).** 10 % con 500 €; 30 % con 1.500 € para jóvenes de hasta 35 años
+  (también el año en que se cumplen 36), familias numerosas o monoparentales y residentes en
+  concejos en riesgo de despoblamiento; se aplica la mayor. 36 años y 6.000 € de alquiler: 30 % =
+  1.800 → **1.500 €**. Familia numerosa de 45 años con 4.000 €: **1.200 €**.
+- **Nacimiento del 2.º hijo y siguientes en concejo en riesgo de despoblamiento (art. 14
+  quater).** 300 € por hijo con base ≤ 35.000 / 45.000 € (antes, sin límite de renta). Madre sola
+  con sueldo de 30.000 €: **300 €**; con 55.000 €: **0**.
+- **Caso R ↔ JS `as_equiparada_alquiler_concejo`.** Madre sola de 38 años en concejo en riesgo de
+  despoblamiento, sueldo de 28.000 € (base 24.222 €), 4.800 € de alquiler, un hijo nacido en el
+  año (2.000 € de guardería) y otro de 6 años: equiparada **1.000 €**, monoparental **500 €**,
+  hasta 25 años 2 × 600 = **1.200 €** (la de 0 a 3, 300 €, cede), alquiler 30 % × 4.800 =
+  **1.440 €** y nacimiento del segundo hijo **300 €**: 4.440 €.
+
+### Cantabria (DL 62/2008)
+
+Redacción del art. 2 vigente en 2025 (la Ley 5/2026 cambió después los apartados 1.a, 7 y 10).
+Los límites de renta son sobre la **base liquidable** (0500 + 0510) menos el mínimo personal y
+familiar (0520): nueva puerta `base_gate: liquidable_menos_minimo` (R y JS); antes se usaba la
+base imponible menos el mínimo, que no tiene en cuenta las reducciones (planes de pensiones,
+tributación conjunta).
+
+- **Nacimiento o adopción (art. 2.10).** 1.400 € por hijo nacido desde el 1-1-2024, el año y los
+  dos siguientes: en 2025 solo los nacidos en 2024 y 2025 (ventana de 2 años; en 2026, de 3). Un
+  hijo de 2 años en 2025 (nacido en 2023): **0**.
+- **Enfermedad (art. 2.7).** Límite de 500 € en individual y **700 €** en conjunta (faltaba el de
+  conjunta): 10 % de 8.000 = 800 → **700 €**.
+- **Arrendamiento (art. 2.1).** 10 % con 300 € (600 € en conjunta), menores de 36, de 65 o más o
+  con discapacidad ≥ 65 %, si el alquiler supera el 10 % de la renta; **sin límite de renta** (el
+  de 22.946 / 31.485 € no está en la norma). Sueldo de 40.000 € (base 35.460 €): con 5.000 € de
+  alquiler, **300 €**; con 3.000 € (no llega a 3.546 €), **0**.
+- **Caso R ↔ JS `cb_liquidable_menos_minimo`.** Monoparental de 30 años, sueldo de 46.000 €,
+  4.000 € al plan de pensiones, un hijo de 5 años, 6.000 € de alquiler; en conjunta la base
+  liquidable es 37.429 € y el mínimo autonómico 7.950 €: 29.479 € < 31.485 € → monoparental
+  **200 €** (con la base imponible no entraba); alquiler 10 % × 6.000 = **600 €** (límite de
+  conjunta).
+
+### La Rioja (Ley 10/2017)
+
+- **Límite de renta (arts. 32.6, 9, 10 y 12).** Base liquidable **general** (0500) ≤ 18.030 /
+  30.050 € y base liquidable del ahorro ≤ 1.800 €: nueva puerta `base_gate: liquidable_general`
+  (R y JS; la liquidable total menos la del ahorro). La de 0 a 3 años en escuelas infantiles
+  (32.6) no llevaba límite de renta: madre sola con sueldo de 18.000 € y 2.000 € de escuela,
+  20 % = **400 €**; con 26.000 €, **0**.
+- **Variantes de pequeños municipios y monoparentales.** Alquiler de menores de 36: 10 % con
+  300 €, o 20 % con 400 € en pequeño municipio. Internet: 30 %, o 40 % para jóvenes monoparentales
+  o en pequeño municipio. Luz y gas: 15 %, 20 % en pequeño municipio, 25 % para jóvenes
+  monoparentales. Se aplica la mayor (`grupo`).
+- **Parto múltiple (art. 32.1).** 60 € más por cada hijo: gemelos, primer y segundo hijo, 600 +
+  750 + 2 × 60 = **1.470 €** (el motor ya admite `importe_multiple` con `importes_por_orden`).
+- **Caso R ↔ JS `ri_monoparental_pequeno_municipio`.** Madre sola de 31 años en pequeño municipio,
+  sueldo de 17.500 € (base liquidable general 9.776,75 €), gemelos nacidos en el año (1.500 € de
+  escuela infantil), 4.500 € de alquiler, 400 € de internet y 900 € de luz y gas: nacimiento
+  **1.470 €**, escuela 20 % × 1.500 = **300 €**, alquiler 20 % × 4.500 = 900 → **400 €**,
+  internet 40 % × 400 = **160 €**, luz y gas 25 % × 900 = **225 €** y 0-3 en pequeño municipio
+  2 × 1.200 = **2.400 €**.
+
+### Illes Balears (DL 1/2014)
+
+Importes del Manual de 2025 (la Ley 4/2026 sube, por ejemplo, los de nacimiento para 2026: no
+aplicados). Límites sobre la base imponible total (0435 + 0460). Cada deducción con importes
+incrementados va como variantes de un `grupo` (se aplica la mayor):
+
+- **Arrendamiento (art. 3 bis).** 15 % con 530 € (menores de 36); 20 % con 650 € (menores de 30,
+  discapacidad ≥ 33 %, familia numerosa, monoparental con 2+ hijos). Límites 33.000 / 52.800 €;
+  39.600 / 63.360 € (familia numerosa general o monoparental con 2+ hijos); 42.900 / 68.640 €
+  (especial). Ya no se aplica a mayores de 65 que trabajan (la norma exige que no ejerzan
+  actividad; el dato no está en el formulario). Menor de 30 con 6.000 € de alquiler: 20 % =
+  1.200 → **650 €**.
+- **Nacimiento (art. 6 ter).** 800 / 1.000 / 1.200 / **1.400 €** (4.º y siguientes, antes 1.200 €);
+  límites 52.800 / 84.480 € (63.360 / 101.376 € familia numerosa o monoparental con 2+ hijos) y,
+  por encima, **el 50 %**: sueldo de 70.000 € con un hijo nacido, 800 / 2 = **400 €** (antes 0).
+- **Libros de texto (art. 4).** 220 € por hijo, o 350 € con las mismas circunstancias que el
+  alquiler: monoparental con dos hijos y 300 + 150 € de libros → **450 €** (antes 370 €).
+- **Conciliación (art. 6 bis).** 40 % con 660 €, o 50 % con 900 € (menores de 36, discapacidad,
+  familia numerosa, monoparental con 2+ hijos); exige rendimientos del trabajo o de actividades.
+- **Caso R ↔ JS `ib_fn_especial`.** Pareja con título de familia numerosa especial y cuatro hijos
+  (uno nacido en el año), sueldos de 38.000 y 62.000 €, en individual: alquiler 20 % × 7.000 →
+  **650 €**, libros (400 → 350) + 300 = 650 / 2 = **325 €**, conciliación 50 % × 2.400 → **900 €**
+  y nacimiento del 4.º hijo 1.400 / 2 = **700 €** por progenitor.

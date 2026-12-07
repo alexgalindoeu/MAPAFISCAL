@@ -77,3 +77,24 @@ test_that("La Rioja: inversión en vivienda habitual de menores de 36 (art. 32.1
   h <- nuevo_hogar("v", "ES-RI", list(pv("d1", "declarante", 30, 30000, 1905, pagos_adquisicion_vivienda_habitual = 10000)))
   expect_null(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_habitual_jovenes_36)
 })
+
+test_that("La Rioja: cotejo 2025 — límite de renta de 0-3, pequeños municipios, monoparentales, parto múltiple", {
+  # 0-3 en escuelas infantiles: base liquidable general <= 18.030 € (antes sin límite)
+  h03 <- function(sueldo) { h1 <- persona("h1","descendiente",1); h1$gastos_guarderia <- 2000
+    nuevo_hogar("v","ES-RI", list(persona("d1","declarante",33,
+      trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635))), h1), tipo_unidad_familiar="monoparental") }
+  expect_equal(liquidar(h03(18000), modo="individual")$deducciones_autonomicas$detalle$hijo_0_3_escuelas_infantiles, 400)  # 20 % de 2.000
+  expect_null(liquidar(h03(26000), modo="individual")$deducciones_autonomicas$detalle$hijo_0_3_escuelas_infantiles)
+  # alquiler en pequeño municipio: 20 % con 400 €; luz y gas de joven monoparental: 25 %
+  d1 <- persona("d1","declarante",30, trabajo=list(dinerarias=17000, cotizaciones_ss=1080), alquiler_vivienda_pagos=4000)
+  d1$gastos_luz_gas <- 1000
+  hp <- nuevo_hogar("v","ES-RI", list(d1, persona("h1","descendiente",4)), tipo_unidad_familiar="monoparental", zona_despoblada=TRUE)
+  dp <- liquidar(hp, modo="individual")$deducciones_autonomicas$detalle
+  expect_equal(dp$arrendamiento_vivienda_habitual_joven_pequenos_municipios, 400)   # 20 % de 4.000 = 800 -> 400
+  expect_equal(dp$suministro_luz_gas_emancipados_monoparentales, 250)               # 25 % > 20 %
+  # parto múltiple: 600 + 750 y 60 € más por cada hijo
+  hm <- nuevo_hogar("v","ES-RI", list(persona("d1","declarante",34, trabajo=list(dinerarias=25000, cotizaciones_ss=1588)),
+    persona("h1","descendiente",0, nacido_en_ejercicio=TRUE), persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    tipo_unidad_familiar="monoparental", parto_multiple=TRUE)
+  expect_equal(liquidar(hm, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion, 1470)
+})
