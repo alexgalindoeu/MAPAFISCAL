@@ -45,6 +45,7 @@ export const CAMPO = {
   donativos_lengua_catalana: "los donativos a entidades que fomentan el uso de la lengua catalana o de la occitana",
   donativos_investigacion: "los donativos a entidades que fomentan la investigación científica y la innovación tecnológica",
   inversion_cooperativas_cat: "las aportaciones de capital a cooperativas agrarias o de vivienda",
+  gastos_abonos_culturales: "la compra de abonos culturales de empresas o instituciones adheridas al convenio del Abono Cultural Valenciano",
   gastos_guarderia: "los gastos de custodia en guarderías o centros de educación infantil autorizados",
   gastos_estudios_no_superiores: "los gastos de estudios no superiores (libros de texto, material didáctico, transporte, uniforme y comedor escolar)"
 };
@@ -79,6 +80,12 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
   "ES-CM:acogimiento_familiar_menores", "ES-CM:acogimiento_no_remunerado_mayores_65", "ES-EX:acogimiento_menores",
   "ES-GA:acogimiento_menores", "ES-MC:acogimiento_no_remunerado_mayores", "ES-RI:acogimiento_familiar_menor",
   "ES-RI:enfermedad_celiaca",
+  // Comunitat Valenciana (2026-12-06): confirmadas con el BOE y el Manual, en la lista del territorio sin página propia
+  ...["familia_numerosa_general", "custodia_guarderias", "contribuyente_discapacidad_65", "arrendamiento_vivienda_habitual",
+    "abonos_culturales", "residencia_municipio_despoblamiento"].map(x => "ES-VC:" + x),
+  // Castilla y León (2026-12-06): confirmadas con el Manual, en la lista del territorio sin página propia
+  ...["nacimiento_adopcion", "arrendamiento_vivienda_habitual_joven", "cuotas_ss_empleada_hogar",
+    "contribuyente_discapacidad_65_grado_33"].map(x => "ES-CL:" + x),
   // Navarra, tanda 2: en el motor, sin ficha ni página propia (de momento)
   ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",
@@ -86,7 +93,7 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
     "deduccion_emancipacion", "deduccion_pension_jubilacion"].map(x => "ES-NC:" + x)]);
 // Territorios cuyas deducciones confirmadas (2026-12-06: cotejo de Asturias, Cantabria, La Rioja
 // e Illes Balears) aún no tienen página de deducciones: no se crea ni se enlaza (de momento).
-const TERRITORIO_SIN_PAGINA = new Set(["ES-AS", "ES-CB", "ES-RI", "ES-IB"]);
+const TERRITORIO_SIN_PAGINA = new Set(["ES-AS", "ES-CB", "ES-CM", "ES-EX", "ES-IB", "ES-RI"]);
 const DEDUCCION_POR_ID = { nacimiento_adopcion: "la deducción por nacimiento o adopción", nacimiento_adopcion_antes_2025: "la deducción por nacimiento o adopción",
   familia_numerosa_general: "la deducción por familia numerosa", familia_numerosa_especial: "la deducción por familia numerosa" };
 // excluye_hijos_con: hijos que van por otra deducción, incompatible con esta
@@ -103,7 +110,7 @@ const INTERNAS = new Set(["id", "norma", "tipo", "grupo", "suma_bases", "base_ga
   "prorratea_desempleo"]);
 for (const k of ["solo_hijos_con", "incremento_ambos_progenitores", "campo_del_hogar", "multiple_solo_primer_anio", "dependencia_vale",
   "familiar_dependencia", "base_max_pct_base_liquidable", "gasto_solo_de_quien_cumple"]) INTERNAS.add(k);
-const EXPLICADAS = new Set(["base_max_unidad_familiar", "requiere_flag_contribuyente", "aplicar_al_final", "requiere_familia_numerosa", "familia_numerosa_categoria", "requiere_familia_numerosa_reciente",
+const EXPLICADAS = new Set(["requiere_parto_multiple", "base_max_municipio", "base_max_unidad_familiar", "requiere_flag_contribuyente", "aplicar_al_final", "requiere_familia_numerosa", "familia_numerosa_categoria", "requiere_familia_numerosa_reciente",
   "requiere_monoparental", "requiere_titulo_monoparental", "requiere_discapacidad_grado", "requiere_trabajo_o_actividad", "municipio_hab_max", "requiere_discapacidad_contribuyente", "requiere_discapacidad_65_de",
   "edad_max", "edad_min", "descendiente_edad_max", "requiere_zona_despoblada", "requiere_progenitores_trabajan",
   "requiere_desempleo", "base_max_por_miembro_uf", "taper_individual", "taper_conjunta", "incremento_municipio",
@@ -119,6 +126,7 @@ const conQuien = de => ({ contribuyente: "el contribuyente", contribuyente_o_des
 
 function etiquetaBase(d) {
   if (d.base_gate === "menos_minimo") return "la base imponible total menos el mínimo personal y familiar";
+  if (d.base_gate === "menos_minimo_descendientes") return "la base imponible total menos el mínimo por descendientes";
   if (d.base_gate === "menos_minimo_contribuyente_descendientes") return "la base imponible total menos el mínimo del contribuyente y el mínimo por descendientes";
   if (d.base_gate === "liquidable_general") return "la base liquidable general";
   if (d.base_gate === "liquidable_menos_minimo") return "la base liquidable total menos el mínimo personal y familiar";
@@ -204,7 +212,8 @@ function cuanto(d) {
       return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]}${d.base_maxima != null ? ` (con una base máxima de ${eur(d.base_maxima)})` : ""}${lim}${d.limite_por_hijo_adicional != null ? ` más ${eur(d.limite_por_hijo_adicional)} por cada hijo a partir del segundo` : ""}${d.limite_pct_cuota_autonomica != null ? `, sin superar el ${pctTipo(d.limite_pct_cuota_autonomica)} de la cuota íntegra autonómica` : ""}`;
     case "porcentaje_campo_hijo":
       if (!CAMPO[d.campo]) return null;
-      return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]} de cada hijo${d.edad_hijo_max != null ? ` de ${d.edad_hijo_max} años o menos` : ""}${d.limite != null ? `, con un máximo de ${eur(d.limite)} por hijo` : ""}`;
+      if (d.edad_hijo_min != null && d.edad_hijo_min !== d.edad_hijo_max) return null;
+      return `${pctTipo(d.porcentaje)} de ${CAMPO[d.campo]} de cada hijo${d.edad_hijo_min != null && d.edad_hijo_min === d.edad_hijo_max ? ` que cumple ${d.edad_hijo_max} años en el año` : d.edad_hijo_max != null ? ` de ${d.edad_hijo_max} años o menos` : ""}${d.limite != null ? `, con un máximo de ${eur(d.limite)} por hijo` : ""}`;
     case "porcentaje_campos_hijo": {
       const partes = Object.entries(d.campos).map(([k, p]) => CAMPO[k] ? `${pctTipo(p)} de ${CAMPO[k]}` : null);
       if (partes.includes(null)) return null;
@@ -237,11 +246,13 @@ function requisitos(d) {
   else if (fc === "no") r.push("No ser familia numerosa");
   else if (fc != null) return null;
   if (d.requiere_familia_numerosa_reciente) r.push("Haber obtenido el título de familia numerosa con efectos desde el 1 de enero de 2023: se aplica el año en que se obtiene y los dos siguientes");
+  if (d.requiere_parto_multiple) r.push("Que se trate de un parto o una adopción múltiple");
   if (d.requiere_monoparental) r.push("Ser familia monoparental");
   if (d.requiere_titulo_monoparental) r.push(`Tener el título de familia monoparental de categoría ${d.requiere_titulo_monoparental}`);
   if (d.requiere_discapacidad_grado != null) {
-    if (d.requiere_discapacidad_grado !== "65_mas") return null;
-    r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 65 %");
+    if (d.requiere_discapacidad_grado === "33_64") r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 33 % e inferior al 65 %");
+    else if (d.requiere_discapacidad_grado === "65_mas") r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 65 %");
+    else return null;
   }
   if (d.requiere_discapacidad_contribuyente) r.push("Que el contribuyente tenga un grado de discapacidad igual o superior al 33 %" + (d.dependencia_vale ? " o un grado de dependencia reconocido" : ""));
   if (d.requiere_flag_contribuyente != null) {
@@ -288,6 +299,10 @@ function requisitos(d) {
     else if (ri && rc) r.push(`Que ${base} ${ri} en tributación individual (en conjunta, que ${rc.replace(/^sea /, "sea ")})`);
     else if (ri) r.push(`Que ${base} ${ri} en tributación individual`);
     else r.push(`Que ${base} ${rc} en tributación conjunta`);
+  }
+  if (d.base_max_municipio) {
+    const m = d.base_max_municipio;
+    r.push(`Si se reside en un municipio de menos de ${miles(String(m.hab_max + 1))} habitantes, el límite sube a ${eur(m.individual)} en tributación individual y ${eur(m.conjunta)} en conjunta${m.sin_limite_familia_numerosa ? ", y no hay límite para la familia numerosa" : ""}`);
   }
   if (d.base_max_unidad_familiar != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_unidad_familiar)}`);
   if (d.base_max_por_miembro_uf != null) r.push(`Que ${base} de la unidad familiar no supere ${eur(d.base_max_por_miembro_uf)} por cada miembro de la unidad familiar`);

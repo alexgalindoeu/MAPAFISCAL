@@ -774,6 +774,40 @@ add("cl_rural", "ES-CL", "monoparental", "no",
          persona("h1","descendiente",0, nacido_en_ejercicio=TRUE)),
     list(list(id="d1",rol="declarante",edad=33, trabajo=list(dinerarias=24000,cotizacionesSs=1524)),
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), municipio = 1800)
+# CyL, cuidado de hijos (art. 5.1): se elige la mayor modalidad, hijo < 4, límite art. 10.1
+add("cl_cuidado_hijos", "ES-CL", "monoparental", "no",
+    list({p <- persona("d1","declarante",34, trabajo=list(dinerarias=18000, cotizaciones_ss=1143))
+          p$gastos_empleada_hogar <- 2000; p$gastos_escuela_infantil_cyl <- 3000; p$alquiler_vivienda_pagos <- 4000; p},
+         persona("h1","descendiente",2)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=18000,cotizacionesSs=1143),
+              gastosEmpleadaHogar=2000, gastosEscuelaInfantilCyl=3000, alquilerViviendaPagos=4000),
+         list(id="h1",rol="descendiente",edad=2)))
+# CLM: familia numerosa especial con discapacidad (900), guardería el año en que cumple 3
+# (250) y alquiler de joven con la base menos el mínimo por descendientes (art. 9.3.b)
+add("cm_fn_alquiler", "ES-CM", "monoparental", "especial",
+    list({p <- persona("d1","declarante",34, trabajo=list(dinerarias=16000, cotizaciones_ss=1016))
+          p$alquiler_vivienda_pagos <- 5000; p},
+         {h <- persona("h1","descendiente",3, discapacidad="65_mas"); h$gastos_guarderia <- 1000; h},
+         persona("h2","descendiente",5), persona("h3","descendiente",7)),
+    list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=16000,cotizacionesSs=1016),
+              alquilerViviendaPagos=5000),
+         list(id="h1",rol="descendiente",edad=3, discapacidad="65_mas", gastosGuarderia=1000),
+         list(id="h2",rol="descendiente",edad=5), list(id="h3",rol="descendiente",edad=7)))
+# Extremadura, art. 12 bis: municipio < 3.000 hab. y familia numerosa -> sin límite de renta
+add("ex_rural_fn", "ES-EX", "monoparental", "general",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=40000, cotizaciones_ss=2540)),
+         persona("h1","descendiente",7), persona("h2","descendiente",9), persona("h3","descendiente",11)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=40000,cotizacionesSs=2540)),
+         list(id="h1",rol="descendiente",edad=7), list(id="h2",rol="descendiente",edad=9),
+         list(id="h3",rol="descendiente",edad=11)), municipio = 1500)
+# Galicia, nacimiento con renta media y parto múltiple: 360 € por hijo (art. 5.Dos.1)
+add("ga_gemelos_renta_media", "ES-GA", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
 add("cm_rural", "ES-CM", "ninguna", "no",
     list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
     list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),

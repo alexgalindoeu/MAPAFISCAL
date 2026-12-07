@@ -90,3 +90,43 @@ test_that("CLM: alquiler por colectivos (arts. 9 a 9 quinquies) e intereses de l
   h$miembros[[1]]$hipoteca_interes_variable <- FALSE
   expect_null(liquidar(h, modo = "individual")$deducciones_autonomicas$detalle$intereses_primera_vivienda_40_renta_media)
 })
+
+test_that("CLM: cotejo con el Manual 2025 (familia numerosa con discapacidad, guardería a los 3 años, alquiler joven)", {
+  # Art. 2.2: familia numerosa 300 € (general) / 900 € (especial) con un descendiente con discapacidad >= 65 %
+  fn <- function(cat, disc) {
+    hijos <- lapply(1:3, function(i) persona(paste0("h", i), "descendiente", 3 * i,
+                                              discapacidad = if (i == 1) disc else "no"))
+    h <- nuevo_hogar("v","ES-CM", c(list(persona("d1","declarante",45,
+      trabajo=list(dinerarias=20000, cotizaciones_ss=1270))), hijos),
+      tipo_unidad_familiar="monoparental", familia_numerosa=cat)
+    d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+    sum(unlist(d[grepl("^familia_numerosa", names(d))]))
+  }
+  expect_equal(fn("general", "no"), 200)
+  expect_equal(fn("general", "65_mas"), 300)
+  expect_equal(fn("especial", "no"), 400)
+  expect_equal(fn("especial", "65_mas"), 900)
+
+  # Art. 3 bis.3: el año en que el hijo cumple 3 años, límite de 250 €
+  h3 <- persona("h1","descendiente",3); h3$gastos_guarderia <- 2000
+  h <- nuevo_hogar("v","ES-CM", list(persona("d1","declarante",34,
+    trabajo=list(dinerarias=24000, cotizaciones_ss=1524)), h3), tipo_unidad_familiar="monoparental")
+  d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  expect_equal(d$gastos_guarderia_3_anios, 250)   # 30 % de 2.000 = 600 -> 250
+  expect_null(d[["gastos_guarderia"]])
+
+  # Art. 9.3.b: base imponible total − mínimo por descendientes <= 12.500 € (sin hijos: la base imponible)
+  alq <- function(renta) {
+    p <- persona("d1","declarante",30, trabajo=list(dinerarias=renta, cotizaciones_ss=round(renta*0.0635)))
+    p$alquiler_vivienda_pagos <- 6000
+    liquidar(nuevo_hogar("v","ES-CM", list(p)))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual_joven
+  }
+  expect_equal(alq(14000), 500)   # 14.000 − 889 − 2.000 − reducción del art. 20 < 12.500; 15 % de 6.000 = 900 -> 500
+  expect_null(alq(20000))         # 20.000 − 1.270 − 2.000 = 16.730 > 12.500
+
+  # Art. 6.2: el ascendiente cuenta solo por tener más de 75 años, no por discapacidad
+  h <- nuevo_hogar("v","ES-CM", list(
+    persona("d1","declarante",50, trabajo=list(dinerarias=18000, cotizaciones_ss=1143)),
+    persona("a1","ascendiente",70, discapacidad="65_mas", rentas_propias=0)))
+  expect_null(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$cuidado_ascendientes_75)
+})
