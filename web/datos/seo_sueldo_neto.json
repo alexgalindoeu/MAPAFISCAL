@@ -7251,23 +7251,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 4726,
-         "limite": 12500,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 2576,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -9129,23 +9112,6 @@
          "conjunta": {
           "valor": 7913.24,
           "limite": 36000,
-          "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 7913.24,
-         "limite": 12500,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 5763.24,
-          "limite": 25000,
           "estado": "entra"
          }
         }
@@ -11015,23 +10981,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 10999.4,
-         "limite": 12500,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 8849.4,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -12893,23 +12842,6 @@
          "conjunta": {
           "valor": 15514.41,
           "limite": 36000,
-          "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 15514.41,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 13364.41,
-          "limite": 25000,
           "estado": "entra"
          }
         }
@@ -14779,23 +14711,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 17515.74,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 15365.74,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -16657,23 +16572,6 @@
          "conjunta": {
           "valor": 18200.32,
           "limite": 36000,
-          "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 18200.32,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 16050.32,
-          "limite": 25000,
           "estado": "entra"
          }
         }
@@ -18543,23 +18441,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 18574.4,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 16424.4,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -20421,23 +20302,6 @@
          "conjunta": {
           "valor": 20444.8,
           "limite": 36000,
-          "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 20444.8,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 18294.8,
-          "limite": 25000,
           "estado": "entra"
          }
         }
@@ -22307,23 +22171,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 21380,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 19230,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -24185,23 +24032,6 @@
          "conjunta": {
           "valor": 21567.04,
           "limite": 36000,
-          "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 21567.04,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 19417.04,
-          "limite": 25000,
           "estado": "entra"
          }
         }
@@ -26071,23 +25901,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 22315.2,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 20165.2,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -27949,23 +27762,6 @@
          "conjunta": {
           "valor": 24185.6,
           "limite": 36000,
-          "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 24185.6,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 22035.6,
-          "limite": 25000,
           "estado": "entra"
          }
         }
@@ -29835,23 +29631,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 26056,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 23906,
-          "limite": 25000,
-          "estado": "entra"
-         }
-        }
-       ]
       }
      ]
     },
@@ -31714,23 +31493,6 @@
           "valor": 27926.4,
           "limite": 36000,
           "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 27926.4,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 25776.4,
-          "limite": 25000,
-          "estado": "fuera"
          }
         }
        ]
@@ -33599,23 +33361,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 30732,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 28582,
-          "limite": 25000,
-          "estado": "fuera"
-         }
-        }
-       ]
       }
      ]
     },
@@ -35478,23 +35223,6 @@
           "valor": 31667.2,
           "limite": 36000,
           "estado": "entra"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 31667.2,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 29517.2,
-          "limite": 25000,
-          "estado": "fuera"
          }
         }
        ]
@@ -37363,23 +37091,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 35408,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 33258,
-          "limite": 25000,
-          "estado": "fuera"
-         }
-        }
-       ]
       }
      ]
     },
@@ -39241,23 +38952,6 @@
          "conjunta": {
           "valor": 37278.4,
           "limite": 36000,
-          "estado": "fuera"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 37278.4,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 35128.4,
-          "limite": 25000,
           "estado": "fuera"
          }
         }
@@ -41127,23 +40821,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 40084,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 37934,
-          "limite": 25000,
-          "estado": "fuera"
-         }
-        }
-       ]
       }
      ]
     },
@@ -43005,23 +42682,6 @@
          "conjunta": {
           "valor": 44760,
           "limite": 36000,
-          "estado": "fuera"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 44760,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 42610,
-          "limite": 25000,
           "estado": "fuera"
          }
         }
@@ -44891,23 +44551,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 54180.74,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 52030.74,
-          "limite": 25000,
-          "estado": "fuera"
-         }
-        }
-       ]
       }
      ]
     },
@@ -46769,23 +46412,6 @@
          "conjunta": {
           "valor": 64164.7,
           "limite": 36000,
-          "estado": "fuera"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 64164.7,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 62014.7,
-          "limite": 25000,
           "estado": "fuera"
          }
         }
@@ -48655,23 +48281,6 @@
          }
         }
        ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 74147.7,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 71997.7,
-          "limite": 25000,
-          "estado": "fuera"
-         }
-        }
-       ]
       }
      ]
     },
@@ -50533,23 +50142,6 @@
          "conjunta": {
           "valor": 94111.38,
           "limite": 36000,
-          "estado": "fuera"
-         }
-        }
-       ]
-      },
-      {
-       "titulo": "Por arrendamiento de vivienda habitual por menores de 36 años",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "liquidable",
-         "valor": 94111.38,
-         "limite": 12500,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 91961.38,
-          "limite": 25000,
           "estado": "fuera"
          }
         }

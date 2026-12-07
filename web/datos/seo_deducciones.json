@@ -1111,11 +1111,192 @@
     }
    ]
   },
+  "ES-CM": {
+   "territorio": "ES-CM",
+   "nombre": "Castilla-La Mancha",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por familia numerosa",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 2 Ley 8/2013 CLM",
+      "Art. 2.2 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_numerosa_general",
+       "norma": "Art. 2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_familia_numerosa": true,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "familia_numerosa_especial",
+       "norma": "Art. 2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_familia_numerosa": "especial",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "familia_numerosa_discapacidad",
+       "norma": "Art. 2.2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 100,
+       "requiere_familia_numerosa": true,
+       "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "familia_numerosa_especial_discapacidad",
+       "norma": "Art. 2.2 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 400,
+       "requiere_familia_numerosa": "especial",
+       "requiere_discapacidad_65_de": "declarantes_o_descendientes",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por familia monoparental",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-monoparental.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 2 bis Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_monoparental",
+       "norma": "Art. 2 bis Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_monoparental": true,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de guardería",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-guarderia.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 3 bis Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_guarderia",
+       "norma": "Art. 3 bis Ley 8/2013 CLM",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 500,
+       "edad_hijo_max": 2,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      },
+      {
+       "id": "gastos_guarderia_3_anios",
+       "norma": "Art. 3 bis Ley 8/2013 CLM",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 250,
+       "edad_hijo_min": 3,
+       "edad_hijo_max": 3,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Por discapacidad del contribuyente",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-contribuyente.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 4 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "discapacidad_contribuyente",
+       "norma": "Art. 4 Ley 8/2013 CLM",
+       "tipo": "fija",
+       "importe": 300,
+       "requiere_discapacidad_grado": "65_mas",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    }
+   ]
+  },
   "ES-CL": {
    "territorio": "ES-CL",
    "nombre": "Castilla y León",
    "regimen": "comun",
    "fichas": [
+    {
+     "titulo": "Por nacimiento o adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4 DL 1/2013 CyL",
+      "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 4 DL 1/2013 CyL",
+       "grupo": "nacimiento_cyl",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 1010,
+        "2": 1475,
+        "3+": 2351
+       }
+      },
+      {
+       "id": "nacimiento_adopcion_medio_rural",
+       "norma": "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 1420,
+        "2": 2070,
+        "3+": 3300
+       },
+       "municipio_hab_max": 5000,
+       "grupo": "nacimiento_cyl"
+      }
+     ]
+    },
     {
      "titulo": "Por familia numerosa",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/familia-numerosa.html",
@@ -1166,6 +1347,99 @@
        "importe": 600,
        "requiere_familia_numerosa": true,
        "requiere_discapacidad_65_de": "declarantes_o_descendientes"
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda habitual por jóvenes",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 7.4 y 10.1 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual_joven",
+       "norma": "Art. 7.4 y 10.1 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 459,
+       "edad_max": 36,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuotas-seguridad-social-empleados-hogar.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 5.2 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "cuotas_ss_empleada_hogar",
+       "norma": "Art. 5.2 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_ss_empleada_hogar",
+       "porcentaje": 0.15,
+       "limite": 300,
+       "descendiente_edad_max": 3,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Por contribuyentes con discapacidad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 6 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "contribuyente_discapacidad_65_grado_33",
+       "norma": "Art. 6 DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 300,
+       "requiere_discapacidad_grado": "33_64",
+       "edad_min": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      },
+      {
+       "id": "contribuyente_discapacidad_65_grado_65",
+       "norma": "Art. 6 DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 656,
+       "requiere_discapacidad_grado": "65_mas",
+       "edad_min": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      },
+      {
+       "id": "contribuyente_discapacidad_menor_65_grado_65",
+       "norma": "Art. 6 DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 300,
+       "requiere_discapacidad_grado": "65_mas",
+       "edad_max": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
       }
      ]
     }
@@ -1355,6 +1629,74 @@
        "campo": "inversion_cooperativas_cat",
        "porcentaje": 0.2,
        "limite": 3000
+      }
+     ]
+    }
+   ]
+  },
+  "ES-EX": {
+   "territorio": "ES-EX",
+   "nombre": "Extremadura",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por la compra de material escolar",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/compra-material-escolar.html",
+     "boe": [
+      "BOE-A-2018-8159"
+     ],
+     "normas": [
+      "Art. 10 DL 1/2018 Extremadura"
+     ],
+     "supuestos": [
+      {
+       "id": "material_escolar",
+       "norma": "Art. 10 DL 1/2018 Extremadura",
+       "tipo": "fija_por_hijo",
+       "importe": 15,
+       "edad_hijo_min": 6,
+       "edad_hijo_max": 15,
+       "suma_bases": "imponibles",
+       "base_max_individual": 19000,
+       "base_max_conjunta": 24000,
+       "base_max_municipio": {
+        "hab_max": 2999,
+        "individual": 28000,
+        "conjunta": 45000,
+        "sin_limite_familia_numerosa": true
+       },
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por partos múltiples",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-extremadura/partos-multiples.html",
+     "boe": [
+      "BOE-A-2018-8159"
+     ],
+     "normas": [
+      "Art. 3 DL 1/2018 Extremadura"
+     ],
+     "supuestos": [
+      {
+       "id": "partos_multiples",
+       "norma": "Art. 3 DL 1/2018 Extremadura",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importe": 300,
+       "importe_multiple": 0,
+       "requiere_parto_multiple": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 19000,
+       "base_max_conjunta": 24000,
+       "base_max_municipio": {
+        "hab_max": 2999,
+        "individual": 28000,
+        "conjunta": 45000,
+        "sin_limite_familia_numerosa": true
+       },
+       "prorratea_progenitores": true
       }
      ]
     }
@@ -2530,6 +2872,157 @@
    "regimen": "comun",
    "fichas": [
     {
+     "titulo": "Por familia numerosa o monoparental",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/familia-numerosa-monoparental.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "familia_numerosa_general",
+       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+       "grupo": "fn_monoparental_vc",
+       "tipo": "fija",
+       "importe": 330,
+       "familia_numerosa_categoria": "general",
+       "prorratea_progenitores": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      },
+      {
+       "id": "familia_numerosa_especial",
+       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+       "grupo": "fn_monoparental_vc",
+       "tipo": "fija",
+       "importe": 660,
+       "familia_numerosa_categoria": "especial",
+       "prorratea_progenitores": true,
+       "base_max_individual": 35000,
+       "base_max_conjunta": 58000,
+       "taper_individual": [
+        31000,
+        35000
+       ],
+       "taper_conjunta": [
+        54000,
+        58000
+       ]
+      },
+      {
+       "id": "familia_monoparental",
+       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+       "grupo": "fn_monoparental_vc",
+       "tipo": "fija",
+       "importe": 330,
+       "requiere_titulo_monoparental": "general",
+       "prorratea_progenitores": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      },
+      {
+       "id": "familia_monoparental_especial",
+       "norma": "Art. 4.Uno.d), Cuatro y Cinco Ley 13/1997",
+       "grupo": "fn_monoparental_vc",
+       "tipo": "fija",
+       "importe": 660,
+       "requiere_titulo_monoparental": "especial",
+       "prorratea_progenitores": true,
+       "base_max_individual": 35000,
+       "base_max_conjunta": 58000,
+       "taper_individual": [
+        31000,
+        35000
+       ],
+       "taper_conjunta": [
+        54000,
+        58000
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-destinadas-custodia-no-ocasional-guarderias.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.e), Cuatro y Cinco Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "custodia_guarderias",
+       "norma": "Art. 4.Uno.e), Cuatro y Cinco Ley 13/1997",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.15,
+       "limite": 297,
+       "edad_hijo_max": 2,
+       "requiere_progenitores_trabajan": true,
+       "prorratea_progenitores": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-discapacidad-grado-igual-superior.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.g), Cuatro y Cinco Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "contribuyente_discapacidad_65",
+       "norma": "Art. 4.Uno.g), Cuatro y Cinco Ley 13/1997",
+       "tipo": "fija",
+       "importe": 197,
+       "requiere_discapacidad_contribuyente": true,
+       "edad_min": 65,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      }
+     ]
+    },
+    {
      "titulo": "Por ascendientes mayores de 75 años o mayores de 65 años con discapacidad",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/ascendientes-mayores-75-anos-mayores-discapacidad.html",
      "boe": [
@@ -2549,6 +3042,98 @@
        "edad_ascendiente_min_discapacidad": 65,
        "requiere_minimo_ascendiente": true,
        "prorratea_progenitores": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento o pago por la cesión en uso de la vivienda habitual",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/arrendamiento-pago-cesion-uso-vivienda-habitual.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual",
+       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+       "grupo": "arrendamiento_vc",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 800,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_joven",
+       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+       "grupo": "arrendamiento_vc",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.25,
+       "limite": 950,
+       "edad_max": 36,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_discapacidad",
+       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+       "grupo": "arrendamiento_vc",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.25,
+       "limite": 950,
+       "requiere_discapacidad_grado": "65_mas",
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_joven_discapacidad",
+       "norma": "Art. 4.Uno.n), Cuatro y Cinco Ley 13/1997",
+       "grupo": "arrendamiento_vc",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.3,
+       "limite": 1100,
+       "edad_max": 36,
+       "requiere_discapacidad_grado": "65_mas",
        "base_max_individual": 30000,
        "base_max_conjunta": 47000,
        "taper_individual": [
@@ -2592,6 +3177,76 @@
         44000,
         47000
        ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por cantidades destinadas a abonos culturales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-destinadas-abonos-culturales.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.x) Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "abonos_culturales",
+       "norma": "Art. 4.Uno.x) Ley 13/1997",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_abonos_culturales",
+       "porcentaje": 0.21,
+       "base_maxima": 165,
+       "base_max_individual": 50000,
+       "base_max_conjunta": 50000
+      }
+     ]
+    },
+    {
+     "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/residir-habitualmente-municipio-riesgo-despoblamiento.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.aa) y Seis Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "residencia_municipio_despoblamiento",
+       "norma": "Art. 4.Uno.aa) y Seis Ley 13/1997",
+       "tipo": "fija",
+       "importe": 330,
+       "requiere_zona_despoblada": true
+      },
+      {
+       "id": "residencia_despoblamiento_1_descendiente",
+       "norma": "Art. 4.Uno.aa) y Seis Ley 13/1997",
+       "tipo": "fija",
+       "importe": 132,
+       "requiere_zona_despoblada": true,
+       "descendientes_min": 1,
+       "descendientes_max": 1,
+       "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
+      },
+      {
+       "id": "residencia_despoblamiento_2_descendientes",
+       "norma": "Art. 4.Uno.aa) y Seis Ley 13/1997",
+       "tipo": "fija",
+       "importe": 198,
+       "requiere_zona_despoblada": true,
+       "descendientes_min": 2,
+       "descendientes_max": 2,
+       "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
+      },
+      {
+       "id": "residencia_despoblamiento_3_descendientes",
+       "norma": "Art. 4.Uno.aa) y Seis Ley 13/1997",
+       "tipo": "fija",
+       "importe": 264,
+       "requiere_zona_despoblada": true,
+       "descendientes_min": 3,
+       "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
       }
      ]
     }
