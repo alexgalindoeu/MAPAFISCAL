@@ -15,6 +15,7 @@ agregar_rentas <- function(personas, P, regimen) {
   retenciones <- 0
   anualidades <- 0
   prevision_por_persona <- list()   # límites de previsión social: por partícipe (art. 52.1)
+  rend_trabajo_actividades <- 0     # rendimientos netos del trabajo (art. 19) y de actividades
 
   for (pe in personas) {
     t <- rn_trabajo_previo(pe, P, regimen)
@@ -22,6 +23,7 @@ agregar_rentas <- function(personas, P, regimen) {
     ci <- rn_capital_inmobiliario(pe, P, regimen)
     cm <- rn_capital_mobiliario(pe, P, regimen)
     ac <- rn_actividades(pe, P, regimen)
+    rend_trabajo_actividades <- rend_trabajo_actividades + t$previo + ac
     im <- imputacion_inmobiliaria(pe, P, regimen)
     cap_inmob <- cap_inmob + ci
     cap_mob_ahorro <- cap_mob_ahorro + cm$ahorro
@@ -46,7 +48,8 @@ agregar_rentas <- function(personas, P, regimen) {
       # reducción del art. 20) y de actividades económicas de ESTE partícipe
       prevision_por_persona[[length(prevision_por_persona) + 1]] <- list(
         individual = ps$aportacion_individual %||% 0, empresarial = ps$contribucion_empresarial %||% 0,
-        base_limite = max(0, t$previo + ac), edad = pe$edad %||% 40)
+        base_limite = max(0, t$previo + ac), edad = pe$edad %||% 40,
+        integro_trabajo = integro_trabajo(pe), ps = ps)
     }
     rd <- pe$reducciones
     if (!is.null(rd)) {
@@ -88,6 +91,7 @@ agregar_rentas <- function(personas, P, regimen) {
     prevision_social_individual = prev_social_ind,
     prevision_social_empresarial = prev_social_emp,
     prevision_por_persona = prevision_por_persona,
+    rend_trabajo_actividades = rend_trabajo_actividades,
     pensiones_compensatorias = pensiones_comp,
     anualidades_alimentos = anualidades,
     retenciones = retenciones

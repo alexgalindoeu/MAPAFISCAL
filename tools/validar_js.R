@@ -1539,6 +1539,19 @@ add("cb_extras_completos", "ES-CB", "ninguna", "no",
               gastosLibrosTexto=150, gastosIdiomasExtraescolaresCb=1000,
               inversionEconomiaSocial=10000, donacionesEconomiaSocialActividadCb=4000,
               donacionesEconomiaSocialFomentoCb=1000, donativosFundacionesCb=1000)))
+# Navarra (2026-12-07): previsión social completa (art. 55.1): aportación al plan de empresa por
+# el cuadro, excesos anteriores, seguro de dependencia y 1.500 € al plan del cónyuge (5.000 €)
+add("nc_prevision_completa", "ES-NC", "biparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=40000, cotizaciones_ss=2540),
+                 prevision_social=list(aportacion_individual=3000, contribucion_empresarial=1000,
+                   aportacion_trabajador_empleo=2000, excesos_anteriores=500,
+                   seguro_dependencia_empresa=800, aportacion_conyuge=1500)),
+         persona("d2","declarante",44, trabajo=list(dinerarias=5000, cotizaciones_ss=317.5))),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=2540),
+              previsionSocial=list(aportacionIndividual=3000, contribucionEmpresarial=1000,
+                aportacionTrabajadorEmpleo=2000, excesosAnteriores=500,
+                seguroDependenciaEmpresa=800, aportacionConyuge=1500)),
+         list(id="d2",rol="declarante",edad=44, trabajo=list(dinerarias=5000,cotizacionesSs=317.5))))
 # La Rioja: joven monoparental en pequeño municipio — parto múltiple (+60 € por hijo), 0-3 en
 # escuela infantil (base liquidable general <= 18.030 €), alquiler 20 %, internet 40 %, luz y gas 25 %
 add("ri_monoparental_pequeno_municipio", "ES-RI", "monoparental", "no",
