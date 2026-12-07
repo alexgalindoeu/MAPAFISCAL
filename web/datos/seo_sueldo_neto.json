@@ -6766,6 +6766,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -6800,23 +6821,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 4726,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 4726,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -7003,6 +7007,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -7089,6 +7114,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -7151,6 +7197,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -7250,6 +7303,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -7424,6 +7491,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -7485,6 +7566,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -7566,6 +7661,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -7972,6 +8081,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -8057,6 +8235,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -8631,6 +8830,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -8665,23 +8885,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 7913.24,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 7913.24,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -8868,6 +9071,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -8954,6 +9178,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -9016,6 +9261,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -9115,6 +9367,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -9289,6 +9555,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -9350,6 +9630,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -9431,6 +9725,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -9837,6 +10145,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -9922,6 +10299,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -10496,6 +10894,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -10530,23 +10949,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 10999.4,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 10999.4,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -10733,6 +11135,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -10819,6 +11242,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -10881,6 +11325,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -10980,6 +11431,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11154,6 +11619,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -11215,6 +11694,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11296,6 +11789,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -11702,6 +12209,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -11787,6 +12363,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -12361,6 +12958,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -12395,23 +13013,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 15514.41,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 15514.41,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -12598,6 +13199,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -12684,6 +13306,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -12746,6 +13389,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -12845,6 +13495,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13019,6 +13683,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -13080,6 +13758,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13161,6 +13853,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -13567,6 +14273,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -13652,6 +14427,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -14226,6 +15022,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14260,23 +15077,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 17515.74,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 17515.74,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -14463,6 +15263,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14549,6 +15370,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14611,6 +15453,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -14710,6 +15559,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -14884,6 +15747,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -14945,6 +15822,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -15026,6 +15917,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -15432,6 +16337,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -15517,6 +16491,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16091,6 +17086,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -16125,23 +17141,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 18200.32,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 18200.32,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -16328,6 +17327,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -16414,6 +17434,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -16476,6 +17517,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -16575,6 +17623,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16749,6 +17811,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -16810,6 +17886,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -16891,6 +17981,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -17297,6 +18401,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -17382,6 +18555,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -17956,6 +19150,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -17990,23 +19205,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 18574.4,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 18574.4,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -18193,6 +19391,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -18279,6 +19498,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -18341,6 +19581,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -18440,6 +19687,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -18614,6 +19875,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -18675,6 +19950,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -18756,6 +20045,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -19162,6 +20465,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -19247,6 +20619,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -19821,6 +21214,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -19855,23 +21269,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 20444.8,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 20444.8,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -20058,6 +21455,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -20144,6 +21562,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -20206,6 +21645,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -20305,6 +21751,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -20479,6 +21939,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -20540,6 +22014,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -20621,6 +22109,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -21027,6 +22529,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -21112,6 +22683,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -21686,6 +23278,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -21720,23 +23333,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 21380,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 21380,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -21923,6 +23519,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -22009,6 +23626,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -22071,6 +23709,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -22170,6 +23815,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -22344,6 +24003,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -22405,6 +24078,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -22486,6 +24173,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -22892,6 +24593,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -22977,6 +24747,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -23551,6 +25342,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -23585,23 +25397,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 21567.04,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 21567.04,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -23788,6 +25583,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -23874,6 +25690,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -23936,6 +25773,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -24035,6 +25879,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24209,6 +26067,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -24270,6 +26142,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24351,6 +26237,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -24757,6 +26657,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -24842,6 +26811,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -25416,6 +27406,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25450,23 +27461,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 22315.2,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 22315.2,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -25653,6 +27647,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25739,6 +27754,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -25801,6 +27837,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -25900,6 +27943,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -26074,6 +28131,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -26135,6 +28206,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -26216,6 +28301,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -26622,6 +28721,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -26707,6 +28875,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27281,6 +29470,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -27315,23 +29525,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 24185.6,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 24185.6,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -27518,6 +29711,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -27604,6 +29818,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -27666,6 +29901,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -27765,6 +30007,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -27939,6 +30195,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -28000,6 +30270,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -28081,6 +30365,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -28487,6 +30785,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 24999.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -28572,6 +30939,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -29146,6 +31534,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -29180,23 +31589,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 26056,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 26056,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -29383,6 +31775,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -29469,6 +31882,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -29531,6 +31965,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -29630,6 +32071,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -29804,6 +32259,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -29865,6 +32334,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -29946,6 +32429,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -30352,6 +32849,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -30437,6 +33003,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -31011,6 +33598,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31045,23 +33653,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 27926.4,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 27926.4,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -31248,6 +33839,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31334,6 +33946,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31396,6 +34029,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -31495,6 +34135,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -31669,6 +34323,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -31730,6 +34398,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -31811,6 +34493,20 @@
          "por_miembro": 30000,
          "miembros": 1
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -32217,6 +34913,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -32302,6 +35067,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -32876,6 +35662,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -32910,23 +35717,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 30732,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 30732,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -33113,6 +35903,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -33199,6 +36010,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -33261,6 +36093,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -33360,6 +36199,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -33534,6 +36387,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -33595,6 +36462,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -33676,6 +36557,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -34082,6 +36977,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -34167,6 +37131,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -34741,6 +37726,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -34775,23 +37781,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 31667.2,
-         "limite": 35000,
-         "estado": "entra",
-         "conjunta": {
-          "valor": 31667.2,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -34978,6 +37967,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -35064,6 +38074,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -35126,6 +38157,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -35225,6 +38263,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -35399,6 +38451,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -35460,6 +38526,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -35541,6 +38621,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -35947,6 +39041,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -36032,6 +39195,27 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -36606,6 +39790,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -36640,23 +39845,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 35408,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 35408,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -36843,6 +40031,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -36929,6 +40138,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -36991,6 +40221,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -37090,6 +40327,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -37264,6 +40515,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -37325,6 +40590,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -37406,6 +40685,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -37812,6 +41105,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -37897,6 +41259,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -38471,6 +41854,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -38505,23 +41909,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 37278.4,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 37278.4,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -38708,6 +42095,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -38794,6 +42202,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -38856,6 +42285,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -38955,6 +42391,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -39129,6 +42579,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -39190,6 +42654,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -39271,6 +42749,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -39677,6 +43169,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 39999.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -39762,6 +43323,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -40336,6 +43918,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -40370,23 +43973,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 40084,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 40084,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -40573,6 +44159,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -40659,6 +44266,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -40721,6 +44349,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -40820,6 +44455,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -40994,6 +44643,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -41055,6 +44718,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -41136,6 +44813,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -41542,6 +45233,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -41627,6 +45387,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -42201,6 +45982,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -42235,23 +46037,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 44760,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 44760,
-          "limite": 45000,
-          "estado": "entra"
-         }
-        }
        ]
       },
       {
@@ -42438,6 +46223,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -42524,6 +46330,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -42586,6 +46413,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -42685,6 +46519,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -42859,6 +46707,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -42920,6 +46782,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -43001,6 +46877,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -43407,6 +47297,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -43492,6 +47451,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -44066,6 +48046,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -44100,23 +48101,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 54180.74,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 54180.74,
-          "limite": 45000,
-          "estado": "fuera"
-         }
-        }
        ]
       },
       {
@@ -44303,6 +48287,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -44389,6 +48394,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -44451,6 +48477,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -44550,6 +48583,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -44724,6 +48771,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -44785,6 +48846,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -44866,6 +48941,20 @@
          "por_miembro": 30000,
          "miembros": 2
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -45272,6 +49361,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -45357,6 +49515,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -45931,6 +50110,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -45965,23 +50165,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 64164.7,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 64164.7,
-          "limite": 45000,
-          "estado": "fuera"
-         }
-        }
        ]
       },
       {
@@ -46168,6 +50351,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -46254,6 +50458,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -46316,6 +50541,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -46415,6 +50647,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -46589,6 +50835,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -46650,6 +50910,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -46731,6 +51005,20 @@
          "por_miembro": 30000,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -47137,6 +51425,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -47222,6 +51579,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -47796,6 +52174,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -47830,23 +52229,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 74147.7,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 74147.7,
-          "limite": 45000,
-          "estado": "fuera"
-         }
-        }
        ]
       },
       {
@@ -48033,6 +52415,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -48119,6 +52522,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -48181,6 +52605,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -48280,6 +52711,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -48454,6 +52899,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -48515,6 +52974,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -48596,6 +53069,20 @@
          "por_miembro": 30000,
          "miembros": 3
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -49002,6 +53489,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -49087,6 +53643,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -49661,6 +54238,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica y en investigación y desarrollo científico y técnico",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de la economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -49695,23 +54293,6 @@
        "sin_limite": true,
        "puertas": [
 
-       ]
-      },
-      {
-       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
-       "sin_limite": false,
-       "puertas": [
-        {
-         "base": "imponible",
-         "valor": 94111.38,
-         "limite": 35000,
-         "estado": "fuera",
-         "conjunta": {
-          "valor": 94111.38,
-          "limite": 45000,
-          "estado": "fuera"
-         }
-        }
        ]
       },
       {
@@ -49898,6 +54479,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades destinadas a la investigación, el desarrollo científico o tecnológico, o la innovación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades que tengan por objeto el fomento de la lengua catalana",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a entidades del tercer sector",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -49984,6 +54586,27 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad ecológica",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones para la rehabilitación o conservación del patrimonio histórico de Canarias",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -50046,6 +54669,13 @@
       },
       {
        "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
        "sin_limite": true,
        "puertas": [
 
@@ -50145,6 +54775,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación empresarial",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -50319,6 +54963,20 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por el pago de intereses de préstamos para los estudios de máster y doctorado",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones a determinadas entidades en beneficio del medio ambiente, la conservación del patrimonio natural y de custodia del territorio",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
       }
      ]
     },
@@ -50380,6 +55038,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones y participaciones sociales como consecuencia de acuerdos de constitución de sociedades o ampliación de capital en las sociedades",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones de dinero a entidades culturales, artísticas y para patrocinio a deportistas",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -50461,6 +55133,20 @@
          "por_miembro": 30000,
          "miembros": 4
         }
+       ]
+      },
+      {
+       "titulo": "Por gastos dirigidos al uso de nuevas tecnologías en los hogares gallegos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]
@@ -50867,6 +55553,75 @@
          }
         }
        ]
+      },
+      {
+       "titulo": "Por inversión en la adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de enseñanza de idiomas",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 24999.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 39999.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de acceso a Internet",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cristales graduados, lentes de contacto y soluciones de limpieza",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a las Enfermedades Raras",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por inversión en entidades de economía social",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos veterinarios",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -50952,6 +55707,27 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "Por donaciones irrevocables, puras y simples en materia de mecenazgo",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a investigación, conservación, restauración, rehabilitación o consolidación de bienes que formen parte del patrimonio histórico de La Rioja",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       }
      ]

@@ -230,3 +230,24 @@ test_that("C. Valenciana: primera vivienda de menores de 36 (k) y alquiler por t
   expect_equal(d$primera_adquisicion_vivienda_35, 338.83)
   expect_equal(d$arrendamiento_actividad_distinto_municipio, 151.80)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_vc <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-VC", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("C. Valenciana: nuevas entidades y gastos de salud (art. 4.Uno.z y ac) [modo rápido]", {
+  expect_equal(ded_rapido_vc(list(inversion_nueva_creacion = 10000))$inversion_entidades_nueva_creacion, 3000)
+  expect_equal(ded_rapido_vc(list(gastos_enfermedades_raras = 200), bruto = 30000)$gastos_salud_enfermedades_raras, 100)
+  expect_equal(ded_rapido_vc(list(gastos_bucodental = 400), bruto = 30000)$gastos_salud_bucodental, 120)
+  expect_equal(ded_rapido_vc(list(gastos_salud_mental = 1000), bruto = 30000)$gastos_salud_mental, 150)
+  expect_equal(ded_rapido_vc(list(gastos_gafas_lentillas = 200), bruto = 30000)$gastos_salud_lentes, 60)
+})

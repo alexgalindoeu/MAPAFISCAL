@@ -86,3 +86,24 @@ test_that("Cantabria: cotejo 2025 — ventana del nacimiento, límites de enferm
   expect_equal(liquidar(alq(5000))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual, 300)
   expect_null(liquidar(alq(3000))$deducciones_autonomicas$detalle$arrendamiento_vivienda_habitual)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_cb <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-CB", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Cantabria: obras de mejora, donativos, nuevas entidades y economía social (art. 2.3, 2.4, 2.6 y 2.12) [modo rápido]", {
+  expect_equal(ded_rapido_cb(list(obras_mejora_vivienda_cb = 10000))$obras_mejora, 1000)
+  expect_equal(ded_rapido_cb(list(donativos_fundaciones_cb = 1000))$donativos_fundaciones, 150)
+  expect_equal(ded_rapido_cb(list(donativos_cantabria_coopera = 1000))$donativos_fondo_cantabria_coopera, 120)
+  expect_equal(ded_rapido_cb(list(inversion_nueva_creacion = 10000))$inversion_entidades_nueva_creacion, 1000)
+  expect_equal(ded_rapido_cb(list(inversion_economia_social = 10000))$economia_social, 2000)
+})

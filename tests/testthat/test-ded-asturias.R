@@ -143,3 +143,33 @@ test_that("Asturias: vivienda habitual protegida (art. 6): 5.000 € el año de 
   expect_null(d$inversion_vivienda_protegida_ejercicios_siguientes)
   expect_equal(liquidar(mk(FALSE), modo = "individual")$deducciones_autonomicas$detalle$inversion_vivienda_protegida_ejercicios_siguientes, 1000)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_as <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-AS", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Asturias: certificación forestal, vehículo eléctrico, nuevas entidades (arts. 14, 14 undecies y 14 octodecies) [modo rápido]", {
+  expect_equal(ded_rapido_as(list(gastos_certificacion_forestal = 5000))$certificacion_forestal_sostenible, 1000)
+  expect_equal(ded_rapido_as(list(adquisicion_vehiculo_electrico = 20000))$vehiculos_electricos, 3000)
+  expect_equal(ded_rapido_as(list(adquisicion_vehiculo_electrico = 60000))$vehiculos_electricos, 7500)
+  expect_equal(ded_rapido_as(list(inversion_nueva_creacion = 10000))$inversion_entidades_nueva_creacion, 3000)
+})
+
+test_that("Asturias: gastos vitales de jóvenes por tramos de edad y celíaca (arts. 14 sexdecies y 14 novodecies) [modo rápido]", {
+  expect_equal(ded_rapido_as(list(gastos_vitales_joven = 3000), edad = 24, bruto = 25000)$gastos_vitales_hasta_25, 2000)
+  expect_equal(ded_rapido_as(list(gastos_vitales_joven = 3000), edad = 28, bruto = 25000)$gastos_vitales_26_30, 1500)
+  expect_equal(ded_rapido_as(list(gastos_vitales_joven = 500), edad = 33, bruto = 25000)$gastos_vitales_31_35, 500)
+  expect_null(ded_rapido_as(list(gastos_vitales_joven = 3000), edad = 40, bruto = 25000)$gastos_vitales_31_35)
+  expect_null(ded_rapido_as(list(gastos_vitales_joven = 3000), edad = 24, bruto = 40000)$gastos_vitales_hasta_25)
+  expect_equal(ded_rapido_as(list(enfermedad_celiaca = TRUE), bruto = 30000)$enfermedad_celiaca, 100)
+  expect_null(ded_rapido_as(list(enfermedad_celiaca = TRUE), bruto = 60000)$enfermedad_celiaca)
+})

@@ -148,9 +148,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 9,
+    "modeladas": 12,
     "provisionales": 5,
-    "pendientes": 12
+    "pendientes": 9
    }
   },
   "ES-AS": {
@@ -231,9 +231,9 @@
     }
    },
    "deducciones": {
-    "modeladas": 19,
-    "provisionales": 6,
-    "pendientes": 13
+    "modeladas": 26,
+    "provisionales": 10,
+    "pendientes": 8
    }
   },
   "ES-IB": {
@@ -319,9 +319,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 25,
+    "modeladas": 28,
     "provisionales": 7,
-    "pendientes": 17
+    "pendientes": 14
    }
   },
   "ES-CN": {
@@ -402,9 +402,9 @@
     }
    },
    "deducciones": {
-    "modeladas": 9,
-    "provisionales": 1,
-    "pendientes": 6
+    "modeladas": 15,
+    "provisionales": 4,
+    "pendientes": 5
    }
   },
   "ES-CB": {
@@ -470,9 +470,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 10,
-    "provisionales": 4,
-    "pendientes": 9
+    "modeladas": 15,
+    "provisionales": 8,
+    "pendientes": 6
    }
   },
   "ES-CM": {
@@ -526,9 +526,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 22,
-    "provisionales": 5,
-    "pendientes": 6
+    "modeladas": 27,
+    "provisionales": 6,
+    "pendientes": 4
    }
   },
   "ES-CL": {
@@ -586,9 +586,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 14,
-    "provisionales": 1,
-    "pendientes": 11
+    "modeladas": 18,
+    "provisionales": 5,
+    "pendientes": 7
    }
   },
   "ES-CT": {
@@ -670,9 +670,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 11,
+    "modeladas": 13,
     "provisionales": 1,
-    "pendientes": 6
+    "pendientes": 4
    }
   },
   "ES-EX": {
@@ -742,9 +742,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 14,
+    "modeladas": 16,
     "provisionales": 4,
-    "pendientes": 9
+    "pendientes": 7
    }
   },
   "ES-GA": {
@@ -809,9 +809,9 @@
     }
    },
    "deducciones": {
-    "modeladas": 16,
+    "modeladas": 19,
     "provisionales": 2,
-    "pendientes": 8
+    "pendientes": 6
    }
   },
   "ES-MD": {
@@ -944,9 +944,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 14,
-    "provisionales": 1,
-    "pendientes": 14
+    "modeladas": 25,
+    "provisionales": 4,
+    "pendientes": 7
    }
   },
   "ES-RI": {
@@ -1012,9 +1012,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 16,
-    "provisionales": 2,
-    "pendientes": 14
+    "modeladas": 21,
+    "provisionales": 4,
+    "pendientes": 8
    }
   },
   "ES-VC": {
@@ -1111,8 +1111,8 @@
     }
    },
    "deducciones": {
-    "modeladas": 28,
-    "provisionales": 8,
+    "modeladas": 33,
+    "provisionales": 13,
     "pendientes": 9
    }
   },

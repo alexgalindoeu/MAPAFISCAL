@@ -91,3 +91,26 @@ test_that("Canarias: acogimiento de menores 330 € por menor, a partes iguales 
   expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$acogimiento_menores, 330)
   expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$acogimiento_menores, 660)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_cn <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-CN", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Canarias: donaciones, nuevas entidades y contribuyentes con discapacidad o mayores de 65 (arts. 3, 4, 4 bis, 9 y 11) [modo rápido]", {
+  expect_equal(ded_rapido_cn(list(donativos_ecologicos = 1000))$donaciones_ecologicas, 100)
+  expect_equal(ded_rapido_cn(list(donativos_patrimonio_cultural = 1000))$donaciones_patrimonio_historico, 150)
+  expect_equal(ded_rapido_cn(list(donativos_cultura_deporte = 1000))$donaciones_cultura_deporte_investigacion, 150)
+  expect_equal(ded_rapido_cn(list(inversion_nueva_creacion = 30000))$inversion_adquisicion_acciones, 4000)
+  expect_equal(ded_rapido_cn(list(), bruto = 30000, discapacidad = "33_65")$contribuyente_discapacidad, 400)
+  expect_equal(ded_rapido_cn(list(), edad = 70, bruto = 30000)$contribuyente_mayor_65, 160)
+  expect_null(ded_rapido_cn(list(), edad = 70, bruto = 60000)$contribuyente_mayor_65)
+})
