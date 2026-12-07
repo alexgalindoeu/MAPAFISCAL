@@ -56,6 +56,8 @@ export function vecinosGeograficos(mapa = JSON.parse(readFileSync(join(dirname(f
 const BASE_RENTA = {
   liquidable: "base liquidable", imponible: "base imponible",
   imponible_menos_minimo: "base imponible menos el mínimo personal y familiar",
+  liquidable_menos_minimo: "base liquidable menos el mínimo personal y familiar",
+  liquidable_general: "base liquidable general",
   imponible_menos_minimo_contribuyente_descendientes: "base imponible menos el mínimo del contribuyente y por descendientes",
   imponible_menos_minimo_descendientes: "base imponible menos el mínimo por descendientes",
   general_menos_minimo: "base imponible general menos el mínimo personal y familiar"
@@ -213,7 +215,8 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
 
     // 4) Deducciones autonómicas publicadas que dejan entrar por renta con este sueldo
     let deducciones = "", dedResumen = null;
-    if (D.renta && D.renta.length) {
+    // solo en los territorios con página de deducciones (a la que enlaza el bloque)
+    if (D.renta && D.renta.length && conDeducciones.has(c)) {
       const fichas = fichasDe.get(c) || [];
       const items = D.renta.map(x => {
         const ficha = fichas.find(y => y.titulo === x.titulo);

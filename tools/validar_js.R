@@ -1456,6 +1456,57 @@ add("viv_mc_fn_especial", "ES-MC", "monoparental", "especial",
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=40000,cotizacionesSs=2540), pagosNuevaViviendaFamiliaNumerosa=7000),
          list(id="h1",rol="descendiente",edad=8), list(id="h2",rol="descendiente",edad=5)))
 
+# Cotejo con el BOE y el Manual 2025 (AS, CB, RI, IB, AR; docs/03, «Cotejo de deducciones de
+# Asturias, Cantabria, La Rioja, Illes Balears y Aragón»)
+# Asturias: familia equiparada a numerosa + alquiler al 30 % (monoparental) + 2.º hijo en concejo
+# en riesgo de despoblamiento; la de 0-3 años cede ante la de hasta 25 (incompatibles)
+add("as_equiparada_alquiler_concejo", "ES-AS", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=28000, cotizaciones_ss=1778), alquiler_vivienda_pagos=4800),
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$gastos_guarderia <- 2000; h},
+         persona("h2","descendiente",6)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=28000,cotizacionesSs=1778), alquilerViviendaPagos=4800),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=2000),
+         list(id="h2",rol="descendiente",edad=6)), despoblada = TRUE)
+# Cantabria: monoparental con el límite sobre base LIQUIDABLE − mínimo (el plan de pensiones la
+# deja por debajo de 31.485 €) y alquiler de joven sin límite de renta (supera el 10 % de la renta)
+add("cb_liquidable_menos_minimo", "ES-CB", "monoparental", "no",
+    list(persona("d1","declarante",30, trabajo=list(dinerarias=46000, cotizaciones_ss=2921),
+                 prevision_social=list(aportacion_individual=4000), alquiler_vivienda_pagos=6000),
+         persona("h1","descendiente",5)),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=46000,cotizacionesSs=2921),
+              previsionSocial=list(aportacionIndividual=4000), alquilerViviendaPagos=6000),
+         list(id="h1",rol="descendiente",edad=5)))
+# La Rioja: joven monoparental en pequeño municipio — parto múltiple (+60 € por hijo), 0-3 en
+# escuela infantil (base liquidable general <= 18.030 €), alquiler 20 %, internet 40 %, luz y gas 25 %
+add("ri_monoparental_pequeno_municipio", "ES-RI", "monoparental", "no",
+    list({d <- persona("d1","declarante",31, trabajo=list(dinerarias=17500, cotizaciones_ss=1111), alquiler_vivienda_pagos=4500);
+          d$gastos_internet <- 400; d$gastos_luz_gas <- 900; d},
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$gastos_guarderia <- 1500; h},
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=31, trabajo=list(dinerarias=17500,cotizacionesSs=1111), alquilerViviendaPagos=4500,
+              gastosInternet=400, gastosLuzGas=900),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=1500),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)),
+    despoblada = TRUE, parto_multiple = TRUE)
+# Illes Balears: familia numerosa especial (límites de 42.900 / 68.640 €) con alquiler al 20 %,
+# libros a 350 €/hijo, conciliación al 50 % y nacimiento del 4.º hijo (1.400 €); el otro
+# progenitor supera 52.800 € pero no el límite de familia numerosa del nacimiento (63.360 €)
+add("ib_fn_especial", "ES-IB", "biparental", "especial",
+    list({d <- persona("d1","declarante",38, trabajo=list(dinerarias=38000, cotizaciones_ss=2413), alquiler_vivienda_pagos=7000);
+          d$gastos_conciliacion_menores <- 2400; d},
+         persona("d2","conyuge",39, trabajo=list(dinerarias=62000, cotizaciones_ss=3937)),
+         {h <- persona("h1","descendiente",10); h$gastos_libros_texto <- 400; h},
+         {h <- persona("h2","descendiente",8); h$gastos_libros_texto <- 300; h},
+         persona("h3","descendiente",4),
+         persona("h4","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=38000,cotizacionesSs=2413), alquilerViviendaPagos=7000,
+              gastosConciliacionMenores=2400),
+         list(id="d2",rol="conyuge",edad=39, trabajo=list(dinerarias=62000,cotizacionesSs=3937)),
+         list(id="h1",rol="descendiente",edad=10, gastosLibrosTexto=400),
+         list(id="h2",rol="descendiente",edad=8, gastosLibrosTexto=300),
+         list(id="h3",rol="descendiente",edad=4),
+         list(id="h4",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(

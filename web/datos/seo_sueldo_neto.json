@@ -1,6 +1,6 @@
 {
  "ejercicio": 2026,
- "generado": "2026-12-06",
+ "generado": "2026-12-07",
  "supuesto": {
   "edad": 40,
   "hijos": 0,
@@ -6793,7 +6793,67 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -6819,7 +6879,132 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -6931,7 +7116,47 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 0,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -7610,7 +7835,67 @@
      "mas_1000": {
       "irpf": 0,
       "neto": 14960
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 4726,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 4726,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 4726,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 2576,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -8096,7 +8381,67 @@
      "mas_1000": {
       "irpf": 411.53,
       "neto": 16231.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -8122,7 +8467,132 @@
      "mas_1000": {
       "irpf": 472.17,
       "neto": 16170.83
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -8234,7 +8704,47 @@
      "mas_1000": {
       "irpf": 436.86,
       "neto": 16206.14
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 2363.24,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 0,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -8913,7 +9423,67 @@
      "mas_1000": {
       "irpf": 412.23,
       "neto": 16230.77
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 7913.24,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 7913.24,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 7913.24,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -9399,7 +9969,67 @@
      "mas_1000": {
       "irpf": 1270.05,
       "neto": 16494.95
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -9425,7 +10055,132 @@
      "mas_1000": {
       "irpf": 1367.21,
       "neto": 16397.79
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -9537,7 +10292,47 @@
      "mas_1000": {
       "irpf": 1261.2,
       "neto": 16503.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 5449.4,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 899.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -10216,7 +11011,67 @@
      "mas_1000": {
       "irpf": 1236.23,
       "neto": 16528.77
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 10999.4,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 10999.4,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 10999.4,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -10702,7 +11557,67 @@
      "mas_1000": {
       "irpf": 2440.17,
       "neto": 17194.83
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -10728,7 +11643,132 @@
      "mas_1000": {
       "irpf": 2507.32,
       "neto": 17127.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -10840,7 +11880,47 @@
      "mas_1000": {
       "irpf": 2391.3,
       "neto": 17243.7
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 9964.41,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5414.41,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -11519,7 +12599,67 @@
      "mas_1000": {
       "irpf": 2350.32,
       "neto": 17284.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 15514.41,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 15514.41,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 15514.41,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -12005,7 +13145,67 @@
      "mas_1000": {
       "irpf": 2712.61,
       "neto": 17857.39
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -12031,7 +13231,132 @@
      "mas_1000": {
       "irpf": 2771.63,
       "neto": 17798.37
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -12143,7 +13468,47 @@
      "mas_1000": {
       "irpf": 2635.85,
       "neto": 17934.15
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 11965.74,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7415.74,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -12822,7 +14187,67 @@
      "mas_1000": {
       "irpf": 2590.62,
       "neto": 17979.38
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 17515.74,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 17515.74,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 17515.74,
+         "limite": 18030,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -13308,7 +14733,67 @@
      "mas_1000": {
       "irpf": 2858.47,
       "neto": 18272.53
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -13334,7 +14819,132 @@
      "mas_1000": {
       "irpf": 2918.89,
       "neto": 18212.11
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -13446,7 +15056,47 @@
      "mas_1000": {
       "irpf": 2764.88,
       "neto": 18366.12
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 12650.32,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8100.32,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -14125,7 +15775,67 @@
      "mas_1000": {
       "irpf": 2717.41,
       "neto": 18413.59
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18200.32,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18200.32,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18200.32,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -14611,7 +16321,67 @@
      "mas_1000": {
       "irpf": 2955.71,
       "neto": 18549.29
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -14637,7 +16407,132 @@
      "mas_1000": {
       "irpf": 3017.06,
       "neto": 18487.94
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -14749,7 +16644,47 @@
      "mas_1000": {
       "irpf": 2850.9,
       "neto": 18654.1
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 13024.4,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8474.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -15428,7 +17363,67 @@
      "mas_1000": {
       "irpf": 2801.93,
       "neto": 18703.07
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18574.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18574.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 18574.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -15914,7 +17909,67 @@
      "mas_1000": {
       "irpf": 3477.16,
       "neto": 19897.84
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -15940,7 +17995,132 @@
      "mas_1000": {
       "irpf": 3543.19,
       "neto": 19831.81
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -16052,7 +18232,47 @@
      "mas_1000": {
       "irpf": 3329.38,
       "neto": 20045.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 14894.8,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10344.8,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -16731,7 +18951,67 @@
      "mas_1000": {
       "irpf": 3295.05,
       "neto": 20079.95
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 20444.8,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 20444.8,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 20444.8,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -17217,7 +19497,67 @@
      "mas_1000": {
       "irpf": 3748.31,
       "neto": 20561.69
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -17243,7 +19583,132 @@
      "mas_1000": {
       "irpf": 3816.68,
       "neto": 20493.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -17355,7 +19820,47 @@
      "mas_1000": {
       "irpf": 3605.2,
       "neto": 20704.8
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 15830,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 11280,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -18034,7 +20539,67 @@
      "mas_1000": {
       "irpf": 3562.46,
       "neto": 20747.54
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21380,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21380,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21380,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19230,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -18520,7 +21085,67 @@
      "mas_1000": {
       "irpf": 3802.54,
       "neto": 20694.46
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -18546,7 +21171,132 @@
      "mas_1000": {
       "irpf": 3871.37,
       "neto": 20625.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -18658,7 +21408,47 @@
      "mas_1000": {
       "irpf": 3660.37,
       "neto": 20836.63
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 16017.04,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 11467.04,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -19337,7 +22127,67 @@
      "mas_1000": {
       "irpf": 3615.94,
       "neto": 20881.06
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21567.04,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21567.04,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 21567.04,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -19823,7 +22673,67 @@
      "mas_1000": {
       "irpf": 4019.46,
       "neto": 21225.54
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -19849,7 +22759,132 @@
      "mas_1000": {
       "irpf": 4090.16,
       "neto": 21154.84
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -19961,7 +22996,47 @@
      "mas_1000": {
       "irpf": 3881.03,
       "neto": 21363.97
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 16765.2,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 12215.2,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -20640,7 +23715,67 @@
      "mas_1000": {
       "irpf": 3829.87,
       "neto": 21415.13
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 22315.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 22315.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 22315.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -21126,7 +24261,67 @@
      "mas_1000": {
       "irpf": 4561.76,
       "neto": 22553.24
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -21152,7 +24347,132 @@
      "mas_1000": {
       "irpf": 4637.14,
       "neto": 22477.86
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -21264,7 +24584,47 @@
      "mas_1000": {
       "irpf": 4432.68,
       "neto": 22682.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 18635.6,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 14085.6,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -21943,7 +25303,67 @@
      "mas_1000": {
       "irpf": 4364.69,
       "neto": 22750.31
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 24185.6,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 24185.6,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 24185.6,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -22422,14 +25842,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 1657.51,
-      "neto": 26392.49,
+      "irpf": 1468.5,
+      "neto": 26581.5,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 5104.06,
       "neto": 23880.94
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -22455,7 +25935,132 @@
      "mas_1000": {
       "irpf": 5184.11,
       "neto": 23800.89
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -22567,7 +26172,47 @@
      "mas_1000": {
       "irpf": 4984.33,
       "neto": 24000.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 20506,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15956,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -23246,7 +26891,67 @@
      "mas_1000": {
       "irpf": 4899.51,
       "neto": 24085.49
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 26056,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 26056,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 26056,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 23906,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -23715,8 +27420,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2062.31,
-      "neto": 27857.69,
+      "irpf": 1936.5,
+      "neto": 27983.5,
       "modo": "conjunta"
      },
      "pareja": {
@@ -23725,14 +27430,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 2199.81,
-      "neto": 27720.19,
+      "irpf": 1749,
+      "neto": 28171,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 5646.36,
       "neto": 25208.64
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -23758,7 +27523,132 @@
      "mas_1000": {
       "irpf": 5731.09,
       "neto": 25123.91
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -23870,7 +27760,47 @@
      "mas_1000": {
       "irpf": 5535.98,
       "neto": 25319.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 22376.4,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17826.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -24549,7 +28479,67 @@
      "mas_1000": {
       "irpf": 5434.33,
       "neto": 25420.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 27926.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 27926.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 27926.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -25018,8 +29008,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 2875.76,
-      "neto": 29849.24,
+      "irpf": 2357.25,
+      "neto": 30367.75,
       "modo": "conjunta"
      },
      "pareja": {
@@ -25028,14 +29018,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 3013.26,
-      "neto": 29711.74,
+      "irpf": 2169.75,
+      "neto": 30555.25,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 6459.81,
       "neto": 27200.19
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -25061,7 +29111,132 @@
      "mas_1000": {
       "irpf": 6605.5,
       "neto": 27054.5
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -25173,7 +29348,47 @@
      "mas_1000": {
       "irpf": 6363.45,
       "neto": 27296.55
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 25182,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20632,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -25852,7 +30067,67 @@
      "mas_1000": {
       "irpf": 6236.56,
       "neto": 27423.44
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 30732,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 30732,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 30732,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28582,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -26321,8 +30596,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 3146.91,
-      "neto": 30513.09,
+      "irpf": 2497.5,
+      "neto": 31162.5,
       "modo": "conjunta"
      },
      "pareja": {
@@ -26331,14 +30606,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 3284.41,
-      "neto": 30375.59,
+      "irpf": 2310,
+      "neto": 31350,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 6730.96,
       "neto": 27864.04
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 35000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -26364,7 +30699,132 @@
      "mas_1000": {
       "irpf": 6909.38,
       "neto": 27685.62
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 33000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -26476,7 +30936,47 @@
      "mas_1000": {
       "irpf": 6639.28,
       "neto": 27955.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 26117.2,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.2,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -27155,7 +31655,67 @@
      "mas_1000": {
       "irpf": 6503.97,
       "neto": 28091.03
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 31667.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 31667.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 31667.2,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 30050,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -27624,8 +32184,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 4244.13,
-      "neto": 33155.87,
+      "irpf": 3244.13,
+      "neto": 34155.87,
       "modo": "conjunta"
      },
      "pareja": {
@@ -27634,14 +32194,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 4369.01,
-      "neto": 33030.99,
+      "irpf": 3369.01,
+      "neto": 34030.99,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 8028.33,
       "neto": 30306.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -27667,7 +32287,132 @@
      "mas_1000": {
       "irpf": 8164.6,
       "neto": 30170.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -27779,7 +32524,47 @@
      "mas_1000": {
       "irpf": 7822.03,
       "neto": 30512.97
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 29858,
+         "limite": 31484.99,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 25308,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -28458,7 +33243,67 @@
      "mas_1000": {
       "irpf": 7661.01,
       "neto": 30673.99
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 35408,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 35408,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 35408,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33258,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -28927,8 +33772,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 4883.67,
-      "neto": 34386.33,
+      "irpf": 3883.67,
+      "neto": 35386.33,
       "modo": "conjunta"
      },
      "pareja": {
@@ -28937,14 +33782,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 4956.17,
-      "neto": 34313.83,
+      "irpf": 3956.17,
+      "neto": 35313.83,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 8733.32,
       "neto": 31471.68
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -28970,7 +33875,132 @@
      "mas_1000": {
       "irpf": 8837.8,
       "neto": 31367.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 39600,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -29082,7 +34112,47 @@
      "mas_1000": {
       "irpf": 8504.58,
       "neto": 31700.42
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 31728.4,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27178.4,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -29761,7 +34831,67 @@
      "mas_1000": {
       "irpf": 8339.82,
       "neto": 31865.18
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 37278.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 37278.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 37278.4,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -30230,8 +35360,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 5938.36,
-      "neto": 36136.64,
+      "irpf": 4938.36,
+      "neto": 37136.64,
       "modo": "conjunta"
      },
      "pareja": {
@@ -30240,14 +35370,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 5967.11,
-      "neto": 36107.89,
+      "irpf": 4967.11,
+      "neto": 37107.89,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 9790.8,
       "neto": 33219.2
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -30273,7 +35463,132 @@
      "mas_1000": {
       "irpf": 9847.6,
       "neto": 33162.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 42900,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -30363,8 +35678,8 @@
     },
     "ES-CB": {
      "hijo1": {
-      "irpf": 7970.38,
-      "neto": 34104.62,
+      "irpf": 7770.38,
+      "neto": 34304.62,
       "modo": "conjunta"
      },
      "hijos2": {
@@ -30385,7 +35700,47 @@
      "mas_1000": {
       "irpf": 9528.4,
       "neto": 33481.6
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 34534,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29984,
+          "limite": 31484.99,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -31064,7 +36419,67 @@
      "mas_1000": {
       "irpf": 9363.08,
       "neto": 33646.92
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 40084,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 40084,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 40084,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37934,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -31533,8 +36948,8 @@
       "modo": "conjunta"
      },
      "hijos2": {
-      "irpf": 7700.83,
-      "neto": 39049.17,
+      "irpf": 6700.83,
+      "neto": 40049.17,
       "modo": "conjunta"
      },
      "pareja": {
@@ -31543,14 +36958,74 @@
       "modo": "conjunta"
      },
      "pareja_hijos2": {
-      "irpf": 7729.58,
-      "neto": 39020.42,
+      "irpf": 6729.58,
+      "neto": 40020.42,
       "modo": "conjunta"
      },
      "mas_1000": {
       "irpf": 11553.28,
       "neto": 36131.72
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 45000,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -31576,7 +37051,132 @@
      "mas_1000": {
       "irpf": 11530.6,
       "neto": 36154.4
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 52800,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 52800,
+          "estado": "entra"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -31688,7 +37288,47 @@
      "mas_1000": {
       "irpf": 11234.78,
       "neto": 36450.22
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 39210,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 34660,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -32367,7 +38007,67 @@
      "mas_1000": {
       "irpf": 11083.48,
       "neto": 36601.52
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 44760,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 44760,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 44760,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42610,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -32853,7 +38553,67 @@
      "mas_1000": {
       "irpf": 15115.67,
       "neto": 41919.33
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -32879,7 +38639,132 @@
      "mas_1000": {
       "irpf": 15002.13,
       "neto": 42032.87
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 63360,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 63360,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -32991,7 +38876,47 @@
      "mas_1000": {
       "irpf": 14647.53,
       "neto": 42387.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 48630.74,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44080.74,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -33670,7 +39595,67 @@
      "mas_1000": {
       "irpf": 14559.53,
       "neto": 42475.47
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 54180.74,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 54180.74,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 54180.74,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -34156,7 +40141,67 @@
      "mas_1000": {
       "irpf": 19302.43,
       "neto": 47699.31
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -34182,7 +40227,132 @@
      "mas_1000": {
       "irpf": 18939.72,
       "neto": 48062.02
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 63360,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 68640,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -34294,7 +40464,47 @@
      "mas_1000": {
       "irpf": 18710.53,
       "neto": 48291.21
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 58614.7,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54064.7,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -34973,7 +41183,67 @@
      "mas_1000": {
       "irpf": 18772.22,
       "neto": 48229.52
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 64164.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 64164.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 64164.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -35459,7 +41729,67 @@
      "mas_1000": {
       "irpf": 23743,
       "neto": 53237.74
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -35485,7 +41815,132 @@
      "mas_1000": {
       "irpf": 23217.98,
       "neto": 53762.76
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 84480,
+          "estado": "entra"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 63360,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -35597,7 +42052,47 @@
      "mas_1000": {
       "irpf": 23201.08,
       "neto": 53779.66
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 68597.7,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64047.7,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -36276,7 +42771,67 @@
      "mas_1000": {
       "irpf": 23462.35,
       "neto": 53518.39
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 74147.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 74147.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 74147.7,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {
@@ -36762,7 +43317,67 @@
      "mas_1000": {
       "irpf": 32846.26,
       "neto": 64089.73
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 35000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 45000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-IB": {
      "hijo1": {
@@ -36788,7 +43403,132 @@
      "mas_1000": {
       "irpf": 32097.54,
       "neto": 64838.45
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por nacimiento",
+       "sin_limite": true,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 52800,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 84480,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 63360,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 101376,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de adquisición de libros de texto ",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 39600,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 63360,
+          "estado": "fuera"
+         }
+        },
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 42900,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 68640,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 33000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 52800,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-CN": {
      "hijo1": {
@@ -36900,7 +43640,47 @@
      "mas_1000": {
       "irpf": 32279.67,
       "neto": 64656.32
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento o adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Para familias monoparentales",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_menos_minimo",
+         "valor": 88561.38,
+         "limite": 31484.99,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 84011.38,
+          "limite": 31484.99,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      }
+     ]
     },
     "ES-CM": {
      "hijo1": {
@@ -37579,7 +44359,67 @@
      "mas_1000": {
       "irpf": 32841.32,
       "neto": 64094.67
-     }
+     },
+     "renta": [
+      {
+       "titulo": "Por nacimiento y adopción de hijos",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 94111.38,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por acceso a Internet para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 94111.38,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable_general",
+         "valor": 94111.38,
+         "limite": 18030,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 30050,
+          "estado": "fuera"
+         }
+        }
+       ]
+      }
+     ]
     },
     "ES-VC": {
      "hijo1": {

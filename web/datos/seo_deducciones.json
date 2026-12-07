@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-06",
+ "generado": "2026-12-07",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -491,6 +491,401 @@
     }
    ]
   },
+  "ES-AS": {
+   "territorio": "ES-AS",
+   "nombre": "Principado de Asturias",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/partos-multiples-dos-adopciones-constituidas-fecha.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 10 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "partos_multiples",
+       "norma": "Art. 10 DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importe": 1000,
+       "importe_multiple": 0,
+       "requiere_parto_multiple": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/cuidado-descendientes-adoptados-hasta-25-edad.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 duodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_descendientes_hasta_25",
+       "norma": "Art. 14 duodecies DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo",
+       "importe": 600,
+       "edad_hijo_max": 25,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por emancipación de jóvenes de hasta 35 años de edad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/emancipacion-jovenes-hasta-35-anos-edad.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 terdecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "emancipacion_jovenes_35",
+       "norma": "Art. 14 terdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_emancipacion",
+       "porcentaje": 1,
+       "limite": 1000,
+       "edad_max": 36,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000
+      }
+     ]
+    },
+    {
+     "titulo": "Por nacimiento o adopción de segundo y sucesivos hijos en concejos en riesgo de despoblamiento o en crisis demográfica",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/nacimiento-adopcion-segundo-sucesivos-hijos-demografica.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 quater DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_concejos_despoblamiento",
+       "norma": "Art. 14 quater DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 0,
+        "2": 300,
+        "3+": 300
+       },
+       "requiere_zona_despoblada": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
+       "prorratea_progenitores": true
+      }
+     ]
+    }
+   ]
+  },
+  "ES-IB": {
+   "territorio": "ES-IB",
+   "nombre": "Illes Balears",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por arrendamiento de la vivienda habitual en el territorio de las Illes Balears",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/arrendamiento-vivienda-habitual.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 3 bis DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.15,
+       "limite": 530,
+       "edad_max": 36,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_menores_30",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "edad_max": 30,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_discapacidad",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "requiere_discapacidad_contribuyente": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_fn_general",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "familia_numerosa_categoria": "general",
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_fn_especial",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "familia_numerosa_categoria": "especial",
+       "suma_bases": "imponibles",
+       "base_max_individual": 42900,
+       "base_max_conjunta": 68640,
+       "grupo": "arrendamiento_ib"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_monoparental",
+       "norma": "Art. 3 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 650,
+       "requiere_monoparental": true,
+       "descendientes_min": 2,
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "arrendamiento_ib"
+      }
+     ]
+    },
+    {
+     "titulo": "Por nacimiento",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 6 ter DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 800,
+        "2": 1000,
+        "3": 1200,
+        "4+": 1400
+       },
+       "suma_bases": "imponibles",
+       "base_max_individual": 52800,
+       "base_max_conjunta": 84480,
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      },
+      {
+       "id": "nacimiento_familia_numerosa",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 800,
+        "2": 1000,
+        "3": 1200,
+        "4+": 1400
+       },
+       "requiere_familia_numerosa": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 63360,
+       "base_max_conjunta": 101376,
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      },
+      {
+       "id": "nacimiento_monoparental_2_hijos",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 800,
+        "2": 1000,
+        "3": 1200,
+        "4+": 1400
+       },
+       "requiere_monoparental": true,
+       "descendientes_min": 2,
+       "suma_bases": "imponibles",
+       "base_max_individual": 63360,
+       "base_max_conjunta": 101376,
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      },
+      {
+       "id": "nacimiento_50",
+       "norma": "Art. 6 ter DL 1/2014 Illes Balears",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 400,
+        "2": 500,
+        "3": 600,
+        "4+": 700
+       },
+       "prorratea_progenitores": true,
+       "grupo": "nacimiento_ib"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de adquisición de libros de texto ",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-adquisicion-libros-texto.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 4 DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "libros_texto",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 220,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_menores_30",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "edad_max": 30,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_discapacidad",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "requiere_discapacidad_contribuyente": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_fn_general",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "familia_numerosa_categoria": "general",
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_fn_especial",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "familia_numerosa_categoria": "especial",
+       "suma_bases": "imponibles",
+       "base_max_individual": 42900,
+       "base_max_conjunta": 68640,
+       "grupo": "libros_ib"
+      },
+      {
+       "id": "libros_texto_monoparental",
+       "norma": "Art. 4 DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "porcentaje": 1,
+       "limite": 350,
+       "requiere_monoparental": true,
+       "descendientes_min": 2,
+       "suma_bases": "imponibles",
+       "base_max_individual": 39600,
+       "base_max_conjunta": 63360,
+       "grupo": "libros_ib"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de aprendizaje extraescolar de idiomas extranjeros",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-aprendizaje-extraescolar-idiomas-extranjeros.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 4 bis DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "aprendizaje_idiomas_extranjeros",
+       "norma": "Art. 4 bis DL 1/2014 Illes Balears",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_idiomas_extranjeros",
+       "porcentaje": 0.15,
+       "limite": 110,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800
+      }
+     ]
+    }
+   ]
+  },
   "ES-CN": {
    "territorio": "ES-CN",
    "nombre": "Canarias",
@@ -615,6 +1010,102 @@
        "suma_bases": "imponibles",
        "base_max_individual": 46455,
        "base_max_conjunta": 61770
+      }
+     ]
+    }
+   ]
+  },
+  "ES-CB": {
+   "territorio": "ES-CB",
+   "nombre": "Cantabria",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por nacimiento o adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/nacimiento-adopcion-hijos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.10 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 2.10 DL 62/2008 Cantabria",
+       "tipo": "fija_por_hijo_nacido",
+       "importe": 1400,
+       "anios_ventana": 2,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Para familias monoparentales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/familias-monoparentales.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.9 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "familias_monoparentales",
+       "norma": "Art. 2.9 DL 62/2008 Cantabria",
+       "tipo": "fija",
+       "importe": 200,
+       "requiere_monoparental": true,
+       "descendientes_min": 1,
+       "descendientes_edad_max_cuenta": 17,
+       "base_gate": "liquidable_menos_minimo",
+       "base_max_individual": 31484.99,
+       "base_max_conjunta": 31484.99
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de guardería",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.8 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_guarderia",
+       "grupo": "guarderia_cb",
+       "norma": "Art. 2.8 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.15,
+       "limite": 300,
+       "edad_hijo_max": 2
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de guardería para contribuyentes que tengan su residencia habitual en municipios afectados por riesgo de despoblamiento en Cantabria",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/gastos-guarderia-contribytes-residencia-municipios-despoblamiento.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 2.11.2 DL 62/2008 Cantabria"
+     ],
+     "supuestos": [
+      {
+       "id": "guarderia_municipio_despoblamiento",
+       "norma": "Art. 2.11.2 DL 62/2008 Cantabria",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 600,
+       "edad_hijo_max": 2,
+       "requiere_zona_despoblada": true,
+       "grupo": "guarderia_cb"
       }
      ]
     }
@@ -1848,6 +2339,186 @@
        "base_max_conjunta": 39999.99,
        "base_ahorro_max": 1800,
        "grupo": "alquiler_mc"
+      }
+     ]
+    }
+   ]
+  },
+  "ES-RI": {
+   "territorio": "ES-RI",
+   "nombre": "La Rioja",
+   "regimen": "comun",
+   "fichas": [
+    {
+     "titulo": "Por nacimiento y adopción de hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/nacimiento-adopcion-hijos.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.1 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 32.1 Ley 10/2017 La Rioja",
+       "tipo": "fija_por_hijo_nacido",
+       "anios_ventana": 1,
+       "importes_por_orden": {
+        "1": 600,
+        "2": 750,
+        "3+": 900
+       },
+       "importe_multiple": 60,
+       "multiple_por_hijo": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por arrendamiento de vivienda habitual para contribuyentes menores de 36 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/arrendamiento-vivienda-habitual-menores-36-anos.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.12 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "arrendamiento_vivienda_habitual_joven",
+       "norma": "Art. 32.12 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.1,
+       "limite": 300,
+       "edad_max": 36,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "arrendamiento_ri"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_joven_pequenos_municipios",
+       "norma": "Art. 32.12 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.2,
+       "limite": 400,
+       "edad_max": 36,
+       "requiere_zona_despoblada": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "arrendamiento_ri"
+      }
+     ]
+    },
+    {
+     "titulo": "Por acceso a Internet para los jóvenes emancipados",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/acceso-internet-jovenes-emancipados.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.9 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "acceso_internet_jovenes_emancipados",
+       "norma": "Art. 32.9 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_internet",
+       "porcentaje": 0.3,
+       "edad_max": 36,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "internet_ri"
+      },
+      {
+       "id": "acceso_internet_jovenes_pequenos_municipios",
+       "norma": "Art. 32.9 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_internet",
+       "porcentaje": 0.4,
+       "edad_max": 36,
+       "requiere_zona_despoblada": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "internet_ri"
+      },
+      {
+       "id": "acceso_internet_jovenes_monoparentales",
+       "norma": "Art. 32.9 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_internet",
+       "porcentaje": 0.4,
+       "edad_max": 36,
+       "requiere_monoparental": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "internet_ri"
+      }
+     ]
+    },
+    {
+     "titulo": "Por suministro de luz y gas de uso doméstico para los jóvenes emancipados",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/suministro-luz-gas-uso-domestico-emancipados.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.10 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "suministro_luz_gas_emancipados",
+       "norma": "Art. 32.10 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_luz_gas",
+       "porcentaje": 0.15,
+       "edad_max": 36,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "luz_gas_ri"
+      },
+      {
+       "id": "suministro_luz_gas_emancipados_pequenos_municipios",
+       "norma": "Art. 32.10 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_luz_gas",
+       "porcentaje": 0.2,
+       "edad_max": 36,
+       "requiere_zona_despoblada": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "luz_gas_ri"
+      },
+      {
+       "id": "suministro_luz_gas_emancipados_monoparentales",
+       "norma": "Art. 32.10 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_luz_gas",
+       "porcentaje": 0.25,
+       "edad_max": 36,
+       "requiere_monoparental": true,
+       "base_gate": "liquidable_general",
+       "base_max_individual": 18030,
+       "base_max_conjunta": 30050,
+       "base_ahorro_max": 1800,
+       "grupo": "luz_gas_ri"
       }
      ]
     }
