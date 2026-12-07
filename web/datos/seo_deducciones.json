@@ -4070,6 +4070,25 @@
      },
      "incremento_menor_6_anios": 386
     },
+    "deduccion_anualidades_alimentos_hijos": {
+     "norma": "Art. 80 NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)",
+     "estado": "confirmado",
+     "porcentaje": 0.15,
+     "limites": {
+      "1": 200.4,
+      "2": 248.1,
+      "3": 417.9,
+      "4": 494.1,
+      "5+": 645.3
+     }
+    },
+    "deduccion_ascendientes": {
+     "norma": "Art. 81 NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)",
+     "estado": "confirmado",
+     "importe": 321
+    },
     "deduccion_discapacidad": {
      "norma": "Art. 82.1 NF 13/2013 Bizkaia (redacción del art. 53 NF 10/2023, efectos 1-1-2024; mismos importes en 2025)",
      "fuente": "BOB 30-12-2023; Hacienda Foral de Bizkaia, ficha KA-01510 (columna «2024 y 2025»: 888 / 1.268 / 1.521 / 1.897)",
@@ -4078,6 +4097,47 @@
      "grado_65_mas_o_dependencia_moderada": 1268,
      "grado_75_15_39_puntos_o_dependencia_severa": 1521,
      "grado_75_40_puntos_o_gran_dependencia": 1897
+    },
+    "deduccion_edad": {
+     "norma": "Art. 83 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)",
+     "estado": "confirmado",
+     "individual": {
+      "edad_65": {
+       "importe": 385,
+       "base_plena": 20000,
+       "base_cero": 30000,
+       "coef_reduccion": 0.0385
+      },
+      "edad_75": {
+       "importe": 700,
+       "base_plena": 20000,
+       "base_cero": 30000,
+       "coef_reduccion": 0.07
+      }
+     },
+     "conjunta": {
+      "edad_65": {
+       "importe": 385,
+       "base_plena": 35000,
+       "base_cero": 35000
+      },
+      "edad_75": {
+       "importe": 700,
+       "base_plena": 35000,
+       "base_cero": 35000
+      }
+     }
+    },
+    "deduccion_viudedad": {
+     "norma": "Art. 82 bis NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)",
+     "estado": "confirmado",
+     "importe": 200,
+     "base_plena": 20000,
+     "base_cero": 30000,
+     "coef_reduccion": 0.02,
+     "incompatible_con": "deduccion_edad"
     },
     "deduccion_alquiler_vivienda": {
      "norma": "Art. 86 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba, en la redacción de la revisión fiscal de 2025 (NF 2/2025 Bizkaia, NF 1/2025 Gipuzkoa, NF 3/2025 Araba; efectos 1-1-2025)",
@@ -4129,6 +4189,13 @@
       }
      },
      "doble_limite_conjunta": true
+    },
+    "deduccion_patrimonio_protegido": {
+     "norma": "Art. 85 NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)",
+     "estado": "confirmado",
+     "porcentaje": 0.3,
+     "limite_anual": 3000
     }
    }
   },
@@ -4160,7 +4227,7 @@
      "incremento_menor_6_anios": 386
     },
     "deduccion_anualidades_alimentos_hijos": {
-     "norma": "Art. 79 NF 3/2014 y equivalentes",
+     "norma": "Art. 80 NF 3/2014 Gipuzkoa (y equivalentes)",
      "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
      "estado": "confirmado",
      "porcentaje": 0.15,
@@ -4173,7 +4240,7 @@
      }
     },
     "deduccion_ascendientes": {
-     "norma": "Art. 80 NF 3/2014 y equivalentes",
+     "norma": "Art. 81 NF 3/2014 Gipuzkoa (y equivalentes)",
      "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
      "estado": "confirmado",
      "importe": 321
@@ -4188,7 +4255,7 @@
      "grado_75_40_puntos_o_gran_dependencia": 2040
     },
     "deduccion_edad": {
-     "norma": "Art. 82 NF 3/2014 y equivalentes",
+     "norma": "Art. 83 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba",
      "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
      "estado": "confirmado",
      "individual": {
@@ -4219,8 +4286,8 @@
      }
     },
     "deduccion_viudedad": {
-     "norma": "NF 3/2014 y equivalentes",
-     "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
+     "norma": "Art. 82 bis NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "NF 1/2025, de 9 de mayo, art. 1.Dieciséis, que añade el art. 82 bis a la NF 3/2014, efectos 1-1-2025 (BOG 15-05-2025); DF Gipuzkoa, Modelo 109 (2025)",
      "estado": "confirmado",
      "importe": 200,
      "base_plena": 20000,
@@ -4280,7 +4347,7 @@
      "doble_limite_conjunta": true
     },
     "deduccion_patrimonio_protegido": {
-     "norma": "NF 3/2014 y equivalentes",
+     "norma": "Art. 85 NF 3/2014 Gipuzkoa (y equivalentes)",
      "fuente": "DF Gipuzkoa, Modelo 109 (2025)",
      "estado": "confirmado",
      "porcentaje": 0.3,
@@ -4343,6 +4410,54 @@
      "grado_65_mas_o_dependencia_moderada": 1464.54,
      "grado_75_15_39_puntos_o_dependencia_severa": 1756.75,
      "grado_75_40_puntos_o_gran_dependencia": 2191.03
+    },
+    "deduccion_edad": {
+     "norma": "Art. 83 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba",
+     "fuente": "Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 12.2.8 (385 € y 700 €, tramo de 20.000 a 30.000 € con 0,0385 y 0,07; en conjunta, base conjunta hasta 35.000 €)",
+     "estado": "confirmado",
+     "individual": {
+      "edad_65": {
+       "importe": 385,
+       "base_plena": 20000,
+       "base_cero": 30000,
+       "coef_reduccion": 0.0385
+      },
+      "edad_75": {
+       "importe": 700,
+       "base_plena": 20000,
+       "base_cero": 30000,
+       "coef_reduccion": 0.07
+      }
+     },
+     "conjunta": {
+      "edad_65": {
+       "importe": 385,
+       "base_plena": 35000,
+       "base_cero": 35000
+      },
+      "edad_75": {
+       "importe": 700,
+       "base_plena": 35000,
+       "base_cero": 35000
+      }
+     }
+    },
+    "deduccion_viudedad": {
+     "norma": "Art. 82 bis NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 12.2.7 (200 €; 200 − 0,02 × (BI − 20.000) entre 20.000 y 30.000 €; incompatible con la de edad)",
+     "estado": "confirmado",
+     "importe": 200,
+     "base_plena": 20000,
+     "base_cero": 30000,
+     "coef_reduccion": 0.02,
+     "incompatible_con": "deduccion_edad"
+    },
+    "deduccion_patrimonio_protegido": {
+     "norma": "Art. 85 NF 3/2014 Gipuzkoa (y equivalentes)",
+     "fuente": "Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 12.7.4 (30 %, con el límite anual de 3.000 € por persona con discapacidad)",
+     "estado": "confirmado",
+     "porcentaje": 0.3,
+     "limite_anual": 3000
     }
    }
   },

@@ -143,6 +143,24 @@ rn_capital_inmobiliario <- function(pers, P, regimen) {
       total <- total + neto
       next
     }
+    # País Vasco (art. 32 de las NF del IRPF, redacción de 2025): en las viviendas, bonificación
+    # sobre los ingresos íntegros y solo los gastos financieros (sin las primas del seguro de
+    # impago, no modeladas); en todos los casos, ni la bonificación ni los gastos pueden dar un
+    # rendimiento neto negativo por inmueble (sin arrastre a años siguientes)
+    if (regimen == "foral_pais_vasco") {
+      ci <- P$jurisdiccion$capital_inmobiliario
+      if (isTRUE(im$arrendamiento_vivienda)) {
+        pct <- switch(im$tipo_arrendamiento %||% "vivienda_habitual",
+                      "zona_tensionada" = ci$bonificacion_zona_tensionada,
+                      "programas_publicos" = ci$bonificacion_programas_publicos,
+                      "vivienda_habitual" = ci$bonificacion_vivienda_habitual,
+                      ci$bonificacion_general)
+        neto <- ingresos * (1 - pct) - (im$gastos_financieros %||% 0)
+      }
+      if (isTRUE(ci$neto_no_negativo_por_inmueble)) neto <- max(0, neto)
+      total <- total + neto
+      next
+    }
     if (isTRUE(im$arrendamiento_vivienda) && neto > 0) {
       if (regimen == "comun") {
         r <- P$estatal$capital_inmobiliario$reduccion_arrendamiento_vivienda
@@ -152,15 +170,6 @@ rn_capital_inmobiliario <- function(pers, P, regimen) {
                       "rehabilitacion" = r$rehabilitacion_reciente,
                       r$general)
         neto <- neto * (1 - pct)
-      } else if (regimen == "foral_pais_vasco") {
-        ci <- P$jurisdiccion$capital_inmobiliario
-        pct <- switch(im$tipo_arrendamiento %||% "vivienda_habitual",
-                      "zona_tensionada" = ci$bonificacion_zona_tensionada,
-                      "programas_publicos" = ci$bonificacion_programas_publicos,
-                      "vivienda_habitual" = ci$bonificacion_vivienda_habitual,
-                      ci$bonificacion_general)
-        # modelo foral: bonificación sobre ingresos íntegros + gastos financieros reales
-        neto <- ingresos * (1 - pct) - (im$gastos_financieros %||% 0)
       }
     }
     total <- total + neto

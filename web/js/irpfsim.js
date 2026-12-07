@@ -139,6 +139,19 @@
         total += neto;
         continue;
       }
+      // País Vasco (art. 32): bonificación sobre los ingresos íntegros de la vivienda y solo
+      // gastos financieros; rendimiento neto nunca negativo por inmueble (R/03_rentas.R)
+      if (regimen === "foral_pais_vasco") {
+        const ci = P.foral_pv.capital_inmobiliario;
+        if (im.arrendamientoVivienda) {
+          const clave = { zona_tensionada: "bonificacion_zona_tensionada", programas_publicos: "bonificacion_programas_publicos",
+                          vivienda_habitual: "bonificacion_vivienda_habitual" }[im.tipoArrendamiento || "vivienda_habitual"] || "bonificacion_general";
+          neto = ingresos * (1 - ci[clave]) - num(im.gastosFinancieros);
+        }
+        if (ci.neto_no_negativo_por_inmueble) neto = Math.max(0, neto);
+        total += neto;
+        continue;
+      }
       if (im.arrendamientoVivienda && neto > 0) {
         // porcentajes de params, como rn_capital_inmobiliario() en R; un tipo desconocido
         // toma el general
@@ -147,12 +160,6 @@
           const clave = { zona_tensionada_bajada: "zona_tensionada_bajada_renta", joven_o_admon: "primer_alquiler_joven_o_admon",
                           rehabilitacion: "rehabilitacion_reciente" }[im.tipoArrendamiento || "general"] || "general";
           neto = neto * (1 - r[clave]);
-        } else if (regimen === "foral_pais_vasco") {
-          // modelo foral: bonificación sobre ingresos íntegros + gastos financieros reales
-          const ci = P.foral_pv.capital_inmobiliario;
-          const clave = { zona_tensionada: "bonificacion_zona_tensionada", programas_publicos: "bonificacion_programas_publicos",
-                          vivienda_habitual: "bonificacion_vivienda_habitual" }[im.tipoArrendamiento || "vivienda_habitual"] || "bonificacion_general";
-          neto = ingresos * (1 - ci[clave]) - num(im.gastosFinancieros);
         }
       }
       total += neto;

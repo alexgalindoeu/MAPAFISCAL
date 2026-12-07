@@ -68,8 +68,8 @@ comun:
       - { hasta: .inf,  tipo: 0.25 }
 
   bonificacion_trabajo:
-    norma: "Art. 23 NF 13/2013 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 23 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba"
+    fuente: "Gipuzkoa: NF 1/2025, de 9 de mayo, art. 13.Dos, nueva redacción del art. 23 NF 3/2014, efectos 1-1-2025 (BOG 15-05-2025); DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 2.6 (art. 23 NF 33/2013: mismos importes, tramos e incrementos del 100 % y del 250 %)"
     estado: confirmado
     umbral_pleno: 14800          # (ingresos - gastos deducibles) < 14.800 -> 8.000
     importe_pleno: 8000
@@ -112,8 +112,8 @@ comun:
     limite: 300000
 
   reduccion_tributacion_conjunta:
-    norma: "Art. 75 NF 13/2013 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 73 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba"
+    fuente: "Gipuzkoa: DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 10.2.1.3 (4.800 € por liquidación)"
     estado: confirmado
     importe: 4800    # cualquier modalidad de unidad familiar
 
@@ -126,36 +126,72 @@ comun:
     importe_araba: 1583        # + 200 € por residir en núcleos de <= 500 hab. (art. 77.2 NF 33/2013): no modelado
 
   exencion_dividendos:
-    norma: "Art. 9.24 NF 13/2013 Bizkaia (y equivalentes forales)"
-    fuente: "NF 13/2013 art. 9.24"
+    norma: "Art. 9.24 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba"
+    fuente: "Bizkaia: NF 13/2013, art. 9.24 / Gipuzkoa: NF 3/2014, art. 9.24, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3: «con el límite de 1.500 euros anuales») / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 1.7, rentas exentas, n.º 24 (dividendos de las letras a) y b) del art. 34, con el límite de 1.500 € anuales)"
     estado: confirmado
     importe: 1500
 
   capital_inmobiliario:
-    norma: "Art. 32 NF 13/2013 y equivalentes; NF 2/2025, 3/2025, 1/2025 (efectos 2025)"
-    fuente: "Bizkaia: Hacienda Foral de Bizkaia, preguntas frecuentes de bizkaia.eus sobre el arrendamiento de vivienda (normativa vigente desde el 01-01-2025): bonificación del 30 %, del 70 % en zona tensionada con renta limitada al índice de referencia y del 70 % en Bizigune, ASAP o programas similares"
-    # Provisional (24-11-2026): se retira la cita de un despacho (no oficial). La web de la
-    # Hacienda Foral de Bizkaia respalda el 30 % y los dos 70 %; falta la fuente oficial de
-    # Gipuzkoa y Araba y la del 20 % general (que la web de Bizkaia da como régimen hasta
-    # 2024). Las cifras no cambian hasta cotejar las tres normas forales.
-    estado: provisional
-    bonificacion_general: 0.20          # gasto/bonificación a tanto alzado sobre ingresos íntegros
+    norma: "Art. 32 NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa y NF 33/2013 Araba, en la redacción de la revisión fiscal de 2025 (NF 2/2025 Bizkaia; NF 1/2025 Gipuzkoa, art. 3.Uno; NF 3/2025 Araba, art. 1.Dos), con efectos 1-1-2025"
+    fuente: "Bizkaia: Hacienda Foral de Bizkaia, preguntas frecuentes de bizkaia.eus sobre el arrendamiento de vivienda (normativa vigente desde el 01-01-2025): bonificación del 30 %, del 70 % en zona tensionada con renta limitada al índice de referencia y del 70 % en Bizigune, ASAP o programas similares / Gipuzkoa: NF 1/2025, de 9 de mayo, art. 3.Uno, nueva redacción del art. 32 NF 3/2014, apartados 1 a 4 (BOG 15-05-2025) / Araba: NF 3/2025, de 9 de abril, art. 1.Dos, nueva redacción del art. 32 NF 33/2013, apartados 1 a 3 (BOTHA n.º 44, 16-04-2025)"
+    # Confirmado (06-12-2026) con el texto del boletín de Gipuzkoa y Araba (los dos iguales):
+    #   - 30 % de los ingresos íntegros en el arrendamiento de vivienda del art. 2 LAU;
+    #   - 70 % si la vivienda está en zona tensionada y la renta se limita a los índices de
+    #     referencia, o si la persona arrendadora la limita voluntariamente a esos índices o a
+    #     los precios de intermediación pública;
+    #   - 70 % en Bizigune, ASAP y programas públicos similares;
+    #   - 20 % en las demás viviendas (las que no se arriendan como vivienda permanente, p. ej.
+    #     de temporada), si no hay actividad económica.
+    #   Solo son deducibles los intereses y demás gastos de financiación (y, en las de los
+    #   apartados del 30 % y del 70 % de zona tensionada, la prima del seguro de impago hasta
+    #   300 €, no modelada), y la suma de bonificación y gastos no puede dar un rendimiento neto
+    #   negativo por inmueble. En los demás inmuebles se deducen los gastos necesarios y la
+    #   amortización, con el mismo tope de cero por inmueble.
+    #   Bizkaia: la web de su Hacienda respalda el 30 % y los dos 70 %; el 20 % de las demás
+    #   viviendas y el tope de cero no se han podido cotejar con el BOB (ver override).
+    #   No modelados: los contratos anteriores al 9-5-1985 (50 % / 40 %) ni la deducción del
+    #   18 % por rehabilitar la vivienda arrendada (art. 87 bis).
+    estado: confirmado
+    bonificacion_general: 0.20          # demás viviendas (no arrendadas como vivienda permanente)
     bonificacion_vivienda_habitual: 0.30
     bonificacion_zona_tensionada: 0.70
     bonificacion_programas_publicos: 0.70
     deduce_gastos_financieros: true     # además de la bonificación, intereses reales
+    neto_no_negativo_por_inmueble: true
 
   coeficientes_actualizacion_inmuebles:
     norma: "Art. 45 NF 13/2013 y equivalentes + tabla anual (Norma Foral de Presupuestos)"
-    estado: pendiente     # tabla de coeficientes por año de adquisición — POR LOCALIZAR (BOB/BOG/BOTHA 2025)
+    fuente: "Bizkaia: Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus), p. 3 / Gipuzkoa: DF Gipuzkoa, «Coeficientes de actualización 2025» (gipuzkoa.eus) / Araba: DF 27/2024, de 23 de diciembre, art. 1 (BOTHA n.º 147, 30-12-2024). La misma tabla en los tres territorios"
+    estado: confirmado    # informativo: el motor todavía no la usa
     aplica: true
-    tabla: {}
+    # "1994" = 1994 y anteriores; lo adquirido el 31-12-1994 lleva el coeficiente de 1995.
+    tabla: { "1994": 1.969, "1995": 2.091, "1996": 2.014, "1997": 1.969, "1998": 1.925,
+             "1999": 1.873, "2000": 1.809, "2001": 1.742, "2002": 1.680, "2003": 1.634,
+             "2004": 1.586, "2005": 1.536, "2006": 1.485, "2007": 1.444, "2008": 1.387,
+             "2009": 1.383, "2010": 1.360, "2011": 1.319, "2012": 1.290, "2013": 1.270,
+             "2014": 1.268, "2015": 1.268, "2016": 1.267, "2017": 1.243, "2018": 1.223,
+             "2019": 1.212, "2020": 1.212, "2021": 1.175, "2022": 1.088, "2023": 1.050,
+             "2024": 1.018, "2025": 1.000 }
 
   dt_abatimiento_pre1994:
-    norma: "DT foral (equivalente a la DT 9ª LIRPF)"
-    estado: provisional
-    limite_valor_transmision_acumulado: 400000
+    norma: "DT 1.ª NF 3/2014 Gipuzkoa, NF 33/2013 Araba y NF 13/2013 Bizkaia (elementos adquiridos antes del 31-12-1994)"
+    fuente: "Gipuzkoa: NF 3/2014, DT 1.ª, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 6.2.4"
+    # Confirmado (06-12-2026) en Gipuzkoa y Araba; no es la DT 9.ª estatal: la parte de la
+    # ganancia generada hasta el 31-12-2006 (días desde la compra hasta esa fecha, ambos
+    # inclusive, sobre los días totales) se reduce un 11,11 / 25 / 14,28 % por año de
+    # permanencia a 31-12-1996 (redondeado por exceso) que pase de dos, y no tributa si esa
+    # permanencia supera 10 / 5 / 8 años. Sin el límite estatal de 400.000 €. No modelado: en
+    # valores cotizados y fondos, la parte anterior a 2007 se mide con el valor del Impuesto
+    # sobre el Patrimonio de 2006 (el motor prorratea por días). Bizkaia, ver override.
+    estado: confirmado
+    limite_valor_transmision_acumulado: ~
     fecha_corte_adquisicion: "1994-12-31"
+    fecha_corte_generacion: "2006-12-31"
+    dias_inclusivos: true
+    anios_no_sujecion:
+      inmuebles: 10
+      acciones_cotizadas: 5
+      resto: 8
     coeficientes_por_anio_exceso:
       inmuebles: 0.1111
       acciones_cotizadas: 0.25
@@ -178,15 +214,15 @@ comun:
     incremento_menor_6_anios: 386   # Gipuzkoa y Bizkaia (394 € es la cifra de 2026)
 
   deduccion_anualidades_alimentos_hijos:
-    norma: "Art. 79 NF 3/2014 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 80 NF 3/2014 Gipuzkoa (y equivalentes)"
+    fuente: "Gipuzkoa: DF Gipuzkoa, Modelo 109 (2025)"   # Araba, en su override
     estado: confirmado
     porcentaje: 0.15
     limites: { "1": 200.40, "2": 248.10, "3": 417.90, "4": 494.10, "5+": 645.30 }
 
   deduccion_ascendientes:
-    norma: "Art. 80 NF 3/2014 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 81 NF 3/2014 Gipuzkoa (y equivalentes)"
+    fuente: "Gipuzkoa: DF Gipuzkoa, Modelo 109 (2025)"   # Araba, en su override
     estado: confirmado
     importe: 321
 
@@ -200,8 +236,8 @@ comun:
     grado_75_40_puntos_o_gran_dependencia: 2040   # Gipuzkoa; Bizkaia y Araba, ver overrides
 
   deduccion_edad:
-    norma: "Art. 82 NF 3/2014 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 83 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba"
+    fuente: "Gipuzkoa: DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 12.2.8 (385 € y 700 €, tramo de 20.000 a 30.000 € con 0,0385 y 0,07; en conjunta, base conjunta hasta 35.000 €)"
     estado: confirmado
     individual:
       edad_65: { importe: 385, base_plena: 20000, base_cero: 30000, coef_reduccion: 0.0385 }
@@ -211,8 +247,8 @@ comun:
       edad_75: { importe: 700, base_plena: 35000, base_cero: 35000 }
 
   deduccion_viudedad:
-    norma: "NF 3/2014 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 82 bis NF 3/2014 Gipuzkoa (y equivalentes)"
+    fuente: "Gipuzkoa: NF 1/2025, de 9 de mayo, art. 1.Dieciséis, que añade el art. 82 bis a la NF 3/2014, efectos 1-1-2025 (BOG 15-05-2025); DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 12.2.7 (200 €; 200 − 0,02 × (BI − 20.000) entre 20.000 y 30.000 €; incompatible con la de edad)"
     estado: confirmado
     importe: 200
     base_plena: 20000
@@ -262,17 +298,26 @@ comun:
     doble_limite_conjunta: true
 
   deduccion_patrimonio_protegido:
-    norma: "NF 3/2014 y equivalentes"
-    fuente: "DF Gipuzkoa, Modelo 109 (2025)"
+    norma: "Art. 85 NF 3/2014 Gipuzkoa (y equivalentes)"
+    fuente: "Gipuzkoa: DF Gipuzkoa, Modelo 109 (2025) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 12.7.4 (30 %, con el límite anual de 3.000 € por persona con discapacidad)"
     estado: confirmado
     porcentaje: 0.30
     limite_anual: 3000
 
   deducciones_otras:
-    norma: "NF 3/2014 y equivalentes"
+    norma: "Arts. 90 (mecenazgo) y 92 (cuotas sindicales y a partidos) NF 3/2014 Gipuzkoa y equivalentes; donativos: normas forales del régimen fiscal de las entidades sin fines lucrativos y del mecenazgo"
+    fuente: "Gipuzkoa: NF 3/2014, art. 92, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdos. 12.6 y 12.7.2"
+    # No los usa el motor. Cuotas sindicales y a partidos: 20 % en Gipuzkoa (art. 92.1 y 92.2) y
+    # en Araba (manual, 12.7.2); Bizkaia sin cotejar. Donativos: Araba, 30 % de la base, que no
+    # puede pasar del 35 % de la base imponible (manual, 12.6.1 y 12.6.3); Gipuzkoa limita la
+    # base al 30 % de la base liquidable (art. 90.2) y el porcentaje está en su NF 3/2004, sin
+    # cotejar; Bizkaia, sin cotejar.
     estado: parcial
-    donativos_pct: 0.20               # PROVISIONAL — verificar % foral y límites
-    cuotas_sindicales_pct: 0.20       # PROVISIONAL
+    donativos_pct: 0.30               # Bizkaia y Araba: 30 % (45 % actividades prioritarias en Bizkaia); Gipuzkoa: 20 % general, 30 % prioritarias, 35 % mecenazgo cultural
+    donativos_pct_bizkaia: 0.30       # Hacienda Foral de Bizkaia, manual «Renta 2025», 2.5.1 (NF 4/2019); límite 35 % de la BI
+    donativos_pct_gipuzkoa: 0.20      # DF Gipuzkoa, Modelo 109 (2025), sección 14; base <= 30 % de la base liquidable (art. 90.2 NF 3/2014)
+    donativos_pct_araba: 0.30
+    cuotas_sindicales_pct: 0.20       # Gipuzkoa y Araba; Bizkaia sin cotejar
     doble_imposicion_dividendos: pendiente
     participacion_trabajadores_empresa: pendiente
 
@@ -291,6 +336,38 @@ overrides:
       fuente: "BOB 30-12-2023; Hacienda Foral de Bizkaia, ficha KA-01510 (columna «2024 y 2025»: 888 / 1.268 / 1.521 / 1.897)"
       estado: confirmado
       grado_75_40_puntos_o_gran_dependencia: 1897   # Gipuzkoa: 2.040
+    # Cotejados el 07-12-2026 con las publicaciones oficiales de la Hacienda Foral de Bizkaia para
+    # el ejercicio 2025: Gure Gida, SIAC ID-11331 «Deducciones de la cuota y otros datos de
+    # interés. Ejercicio 2025» (gidak.bizkaia.eus) y el manual «Renta 2025» (bizkaia.eus). Los
+    # importes coinciden con el bloque común: 4.800 € de tributación conjunta; alimentos al 15 %
+    # con los topes 200,40 / 248,10 / 417,90 / 494,10; 321 € por ascendiente; edad 385 / 700 €
+    # con el tramo de 20.000 a 30.000 € (0,0385 y 0,07) y 35.000 € en conjunta; viudedad 200 €
+    # (art. 83 quinquies, incompatible con la de edad); patrimonio protegido 30 % con 3.000 €;
+    # bonificación del trabajo 8.000 / 14.800 / 0,6098 / 23.000 / 3.000 y otras rentas > 7.500.
+    # El texto consolidado de la NF 13/2013 a 01-01-2026 lleva las cifras de 2026 (+2 %).
+    bonificacion_trabajo: &biz2025
+      estado: confirmado
+      fuente: "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. II, bonificación del art. 23 NF 13/2013; Gure Gida SIAC ID-11331, ejercicio 2025 (gidak.bizkaia.eus)"
+    reduccion_tributacion_conjunta: *biz2025
+    deduccion_anualidades_alimentos_hijos: *biz2025
+    deduccion_ascendientes: *biz2025
+    deduccion_edad: *biz2025
+    deduccion_viudedad: *biz2025
+    deduccion_patrimonio_protegido: *biz2025
+    dt_abatimiento_pre1994:
+      # Cotejada (07-12-2026) con la DT 1.ª, apartado Uno, regla 1.ª, letras a) a e), del texto
+      # consolidado de la NF 13/2013 publicado por la DFB: 11,11 / 25 / 14,28 % por año de
+      # permanencia a 31-12-1996 que exceda de dos; no sujeta con más de 10 / 5 / 8 años; solo la
+      # parte generada antes del 1-1-2007, prorrateada por días. Igual que el bloque común.
+      estado: confirmado
+      fuente: "NF 13/2013 Bizkaia, DT 1.ª, apdo. Uno, regla 1.ª, texto consolidado de la Hacienda Foral de Bizkaia (bizkaia.eus, ca_13_2013.pdf)"
+    capital_inmobiliario:
+      # Cotejado (07-12-2026) con el manual «Renta 2025» de Bizkaia, cap. III: 30 % general, 70 %
+      # en zona tensionada con renta limitada y en Bizigune/ASAP, 20 % en las demás viviendas,
+      # intereses deducibles y rendimiento neto no negativo por vivienda. El 50 % de los contratos
+      # anteriores al 09-05-1985 no está modelado.
+      estado: confirmado
+      fuente: "Hacienda Foral de Bizkaia, manual «Renta 2025» (bizkaia.eus), cap. III, rendimientos del capital inmobiliario (art. 32 NF 13/2013 en la redacción de la NF 2/2025, BOB n.º 75, 22-04-2025)"
 
   ES-PV-SS:
     nombre: "Gipuzkoa"
@@ -329,4 +406,8 @@ overrides:
       grado_75_15_39_puntos_o_dependencia_severa: 1756.75
       grado_75_40_puntos_o_gran_dependencia: 2191.03
     minoracion_cuota: { estado: confirmado }
-    # Especialidad: bonificación 35 % arrendamiento en zona de despoblación (art. 32 NF 33/2013).
+    capital_inmobiliario:
+      # Art. 32.1 NF 33/2013 (NF 3/2025, art. 1.Dos; BOTHA n.º 44, 16-04-2025): el 30 % del
+      # arrendamiento de vivienda sube al 35 % si la vivienda está en las zonas o núcleos de la
+      # DA 34.ª (despoblación). No modelado: el hogar no dice si la vivienda arrendada está ahí.
+      bonificacion_vivienda_zona_despoblacion: 0.35
