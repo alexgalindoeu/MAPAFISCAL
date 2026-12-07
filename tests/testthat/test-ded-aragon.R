@@ -127,3 +127,22 @@ test_that("Aragón: adopción internacional 600 € por hijo, a partes iguales y
   expect_equal(liquidar(h2, modo="individual")$deducciones_autonomicas$detalle$adopcion_internacional, 300)
   expect_equal(liquidar(h2, modo="conjunta")$deducciones_autonomicas$detalle$adopcion_internacional, 600)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_ar <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-AR", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Aragón: donaciones ecológicas e I+D, MAB y economía social (arts. 110-6, 110-8 y 110-19) [modo rápido]", {
+  expect_equal(ded_rapido_ar(list(donativos_ecologicos_investigacion_ar = 1000))$donaciones_ecologicas_i_d_i, 200)
+  expect_equal(ded_rapido_ar(list(inversion_mab = 10000))$inversion_mab, 2000)
+  expect_equal(ded_rapido_ar(list(inversion_economia_social = 30000))$inversion_economia_social, 4000)
+})

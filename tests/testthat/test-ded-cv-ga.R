@@ -196,3 +196,22 @@ test_that("Galicia: acogimiento de menores 300 € por menor (art. 5.Cuatro)", {
     tipo_unidad_familiar="monoparental")
   expect_equal(liquidar(h)$deducciones_autonomicas$detalle$acogimiento_menores, 600)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_ga <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-GA", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Galicia: nuevas tecnologías, nuevas entidades y donaciones I+D (art. 5.Ocho, Nueve y Doce) [modo rápido]", {
+  expect_equal(ded_rapido_ga(list(gastos_alta_internet = 400))$nuevas_tecnologias_gallegos, 100)
+  expect_equal(ded_rapido_ga(list(inversion_nueva_creacion = 10000))$inversion_acciones_nuevas_entidades, 3000)
+  expect_equal(ded_rapido_ga(list(donativos_investigacion = 1000))$donaciones_i_d_i, 250)
+})

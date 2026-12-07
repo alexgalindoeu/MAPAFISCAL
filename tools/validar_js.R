@@ -1567,6 +1567,48 @@ for (ej in c(2025, 2026)) for (t in c("ES-PV-BI", "ES-PV-VI")) for (e in c(70, 7
       ejercicio = ej)
 }
 
+# 5r. Pendientes cargados en modo rápido (2026-12-06): donativos, inversión en empresas,
+#     vehículos, gastos de salud... un caso por comunidad (docs/03, sección del mismo nombre)
+camel_rap <- function(s) gsub("_([a-z])", "\\U\\1", s, perl = TRUE)
+rap <- function(id, terr, campos, edad = 40, bruto = 60000, disc = "no", municipio = NULL, hijo = NULL) {
+  ss <- round(bruto * 0.0635, 2)
+  d_r <- do.call(persona, c(list("d1", "declarante", edad, discapacidad = disc,
+                                 trabajo = list(dinerarias = bruto, cotizaciones_ss = ss)), campos))
+  d_js <- c(list(id = "d1", rol = "declarante", edad = edad, discapacidad = disc,
+                 trabajo = list(dinerarias = bruto, cotizacionesSs = ss)),
+            setNames(campos, camel_rap(names(campos))))
+  m_r <- list(d_r); m_js <- list(d_js)
+  if (!is.null(hijo)) {
+    m_r <- c(m_r, list(do.call(persona, c(list("h1", "descendiente", hijo$edad), hijo$campos))))
+    m_js <- c(m_js, list(c(list(id = "h1", rol = "descendiente", edad = hijo$edad),
+                           setNames(hijo$campos, camel_rap(names(hijo$campos))))))
+  }
+  add(id, terr, if (is.null(hijo)) "ninguna" else "monoparental", "no", m_r, m_js, municipio = municipio)
+}
+rap("rap_ar", "ES-AR", list(donativos_ecologicos_investigacion_ar = 1000, inversion_mab = 5000, inversion_economia_social = 6000))
+rap("rap_as", "ES-AS", list(gastos_certificacion_forestal = 2000, adquisicion_vehiculo_electrico = 8000, inversion_nueva_creacion = 4000))
+rap("rap_as_joven", "ES-AS", list(gastos_vitales_joven = 1800, enfermedad_celiaca = TRUE), edad = 27, bruto = 25000)
+rap("rap_ib", "ES-IB", list(donativos_investigacion = 1000, donativos_lengua_catalana = 500, donativos_tercer_sector = 300))
+rap("rap_cn", "ES-CN", list(donativos_ecologicos = 1000, donativos_patrimonio_cultural = 500, donativos_cultura_deporte = 1000,
+                            inversion_nueva_creacion = 5000), edad = 67, bruto = 30000, disc = "33_65")
+rap("rap_cb", "ES-CB", list(obras_mejora_vivienda_cb = 3000, donativos_fundaciones_cb = 1000, donativos_cantabria_coopera = 500,
+                            inversion_nueva_creacion = 4000, inversion_economia_social = 3000))
+rap("rap_cm", "ES-CM", list(donativos_cooperacion_social_cm = 1000, donativos_investigacion = 500, donativos_patrimonio_cultural = 500,
+                            inversion_nueva_creacion = 5000, inversion_economia_social = 4000))
+rap("rap_cl", "ES-CL", list(inversion_nueva_creacion = 4000, donativos_fundaciones_cyl = 1000, donativos_investigacion = 500,
+                            adquisicion_vehiculo_electrico = 10000), bruto = 20000)
+rap("rap_ct", "ES-CT", list(intereses_prestamo_master_agaur = 800, donativos_ecologicos = 1000))
+rap("rap_ex", "ES-EX", list(inversion_nueva_creacion = 5000, donativos_cultura_deporte = 1000))
+rap("rap_ga", "ES-GA", list(gastos_alta_internet = 400, inversion_nueva_creacion = 5000, donativos_investigacion = 1000))
+rap("rap_mc", "ES-MC", list(donativos_mecenazgo = 300, donativos_investigacion_biosanitaria = 200, inversion_nueva_creacion = 2000,
+                            inversion_economia_social = 1000, gastos_alta_internet = 600, gastos_gafas_hijos = 300,
+                            gastos_deporte = 400, gastos_enfermedades_raras = 200, gastos_veterinarios = 300),
+    edad = 66, bruto = 20000, municipio = 10000, hijo = list(edad = 10, campos = list(gastos_idiomas = 1000)))
+rap("rap_ri", "ES-RI", list(adquisicion_vehiculo_electrico = 20000, donativos_mecenazgo = 1000, gastos_patrimonio_historico_propio = 2000,
+                            gastos_ela = 1000, cuotas_organizacion_agraria = 150))
+rap("rap_vc", "ES-VC", list(inversion_nueva_creacion = 5000, gastos_enfermedades_raras = 200, gastos_bucodental = 400,
+                            gastos_salud_mental = 1000, gastos_gafas_lentillas = 200), bruto = 57000)
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(

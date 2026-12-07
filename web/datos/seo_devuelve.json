@@ -73,14 +73,11 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-     {
-      "id": "cuidado_descendientes_hasta_25",
-      "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad"
-     }
+
     ],
     "ahorro": {
-     "20000": 1608.8,
-     "35000": 1608.8,
+     "20000": 1008.8,
+     "35000": 1008.8,
      "60000": 1008.8
     }
    },
@@ -1024,7 +1021,7 @@
     "territorio": "ES-PV-BI",
     "nombre": "Bizkaia",
     "regimen": "foral_pais_vasco",
-    "publicable": false,
+    "publicable": true,
     "piezas": [
      "deduccion_ascendientes"
     ],
@@ -1032,7 +1029,11 @@
     "deducciones_autonomicas": [
 
     ],
-    "ahorro": null
+    "ahorro": {
+     "20000": 321,
+     "35000": 321,
+     "60000": 321
+    }
    },
    "ES-PV-SS": {
     "territorio": "ES-PV-SS",
@@ -1360,7 +1361,7 @@
     "territorio": "ES-PV-BI",
     "nombre": "Bizkaia",
     "regimen": "foral_pais_vasco",
-    "publicable": false,
+    "publicable": true,
     "piezas": [
      "deduccion_edad"
     ],
@@ -1368,7 +1369,11 @@
     "deducciones_autonomicas": [
 
     ],
-    "ahorro": null
+    "ahorro": {
+     "20000": 385,
+     "35000": 8.55,
+     "60000": 0
+    }
    },
    "ES-PV-SS": {
     "territorio": "ES-PV-SS",

@@ -2683,3 +2683,51 @@ decreciente de 20.000 a 30.000 €:
 
 (Cuota íntegra 2025: 17.720 × 23 % + 3.280 × 28 % = 4.994; 2026: 18.080 × 23 % + 2.920 × 28 % =
 4.976.)
+
+## Pendientes cargados en modo rápido (2026-12-06)
+
+Deducciones que seguían en `pendientes:` y que encajan en los tipos del motor sin claves nuevas
+(`porcentaje_campo`, `porcentaje_campo_hijo`, `fija`, `fija_por_persona_flag`). Cada campo es lo
+pagado que ya cumple los requisitos del artículo (entidad, domicilio, mantenimiento…). Casos con
+un declarante de 40 años y 60.000 € de sueldo salvo que se diga otra cosa (tests en
+`tests/testthat/test-ded-<comunidad>.R`, caso `rap_*` en `tools/validar_js.R`).
+
+- **Aragón.** Art. 110-6: 20 % de 1.000 € = **200 €** (tope 10 % de la cuota íntegra autonómica).
+  Art. 110-8 (MAB): 20 % de 10.000 = **2.000 €** (tope 10.000). Art. 110-19 (economía social):
+  20 % de 30.000 = 6.000 → **4.000 €**.
+- **Asturias.** Art. 14: 30 % de 5.000 = 1.500 → **1.000 €**. Art. 14 undecies: 15 % de 20.000 =
+  **3.000 €**; con 60.000 € la base se queda en 50.000 → **7.500 €**. Art. 14 octodecies: 30 % de
+  10.000 = **3.000 €**. Art. 14 sexdecies (25.000 € de sueldo): 24 años y 3.000 € → **2.000 €**;
+  28 años → **1.500 €**; 33 años y 500 € → **500 €**; 40 años o 40.000 € de sueldo → nada.
+  Art. 14 novodecies: declarante celíaco con 30.000 € → **100 €**; con 60.000 € (base > 35.000) → nada.
+- **Illes Balears.** Art. 5: 25 % de 1.000 = **250 €** (tope 15 % de la cuota). Art. 5 quater:
+  15 % de 1.000 = **150 €**. Art. 5 quinquies: 25 % de la base máxima de 165 € = **41,25 €**.
+- **Canarias.** Art. 3: 10 % de 1.000 = **100 €** (tope 150). Art. 4: 20 % de 1.000 = 200 →
+  **150 €**. Art. 4 bis: 15 % de 1.000 = **150 €** (tope 5 % de la cuota). Art. 9: 20 % de 30.000 =
+  6.000 → **4.000 €**. Art. 11 (30.000 € de sueldo): discapacidad del 33 % → **400 €**; 70 años →
+  **160 €**; 70 años con 60.000 € (rentas > 46.455) → nada.
+- **Cantabria.** Art. 2.3: 15 % de 10.000 = 1.500 → **1.000 €** (individual). Art. 2.4: 15 % de
+  1.000 = **150 €** (fundaciones) y 12 % de 1.000 = **120 €** (Fondo Cantabria Coopera). Art. 2.6:
+  15 % de 10.000 = 1.500 → **1.000 €**. Art. 2.12: 20 % de 10.000 = **2.000 €** (tope 3.000).
+- **Castilla-La Mancha.** Arts. 10, 11 y 11 bis: 15 % de 1.000 = **150 €** cada una. Art. 12 sexies:
+  20 % de 30.000 → **4.000 €**. Art. 12 septies: 20 % de 10.000 = **2.000 €**.
+- **Castilla y León.** Art. 8: 20 % de 30.000 = **6.000 €** (tope 10.000). Art. 9.c-e (20.000 € de
+  sueldo, base − mínimo < 18.900): 15 % de 1.000 = **150 €**; con 60.000 € → nada. Art. 9.f (sin
+  límite de renta): **150 €**. Art. 9.g: 15 % de 40.000 = 6.000 → **4.000 €**.
+- **Cataluña.** Art. 612-5: intereses de 800 € → **800 €**. Art. 612-8: 15 % de 1.000 = **150 €**
+  (tope 5 % de la cuota).
+- **Extremadura.** Art. 11: 20 % de 30.000 → **4.000 €**. Art. 11 quinquies: 20 % de 1.000 =
+  **200 €**; de 5.000 → 1.000 → **500 €**.
+- **Galicia.** Art. 5.Ocho: 30 % de 400 = 120 → **100 €**. Art. 5.Nueve: 30 % de 10.000 =
+  **3.000 €**. Art. 5.Doce: 25 % de 1.000 = **250 €**.
+- **Región de Murcia (art. 1).** Dos.1 y Dos.2: 50 % de 1.000 = **500 €** cada una. Seis y
+  Veinticuatro: 20 % de 10.000 = **2.000 €**. Diecisiete (20.000 € de sueldo, hijo de 10 años):
+  15 % de 1.000 = **150 €**. Dieciocho (municipio de 10.000 habitantes): 30 % de 600 = **180 €**;
+  en uno de 20.000 → nada. Veintiuno: 30 % de 500 = 150 → **100 €**. Veintidós (20.000 €):
+  30 % de 400 = **120 €**; con 66 años 100 % → **150 €**; con 40.000 € → nada. Veintitrés: 500 →
+  **300 €**. Veinticinco (20.000 €): 30 % de 500 = 150 → **100 €**.
+- **La Rioja (art. 32).** 7: 15 % de 20.000 = 3.000 → **300 €**. 14: 15 % de 1.000 = **150 €**.
+  15: 15 % de 5.000 = 750 → **500 €**. 18: 50 % de 1.000 = **500 €**. 19: 150 → **100 €**.
+- **Comunitat Valenciana.** Art. 4.Uno.z: 30 % de 10.000 = **3.000 €**. Art. 4.Uno.ac (30.000 € de
+  sueldo): enfermedad rara 200 → **100 €**; bucodental 30 % de 400 = **120 €**; salud mental
+  30 % de 1.000 = 300 → **150 €**; gafas 30 % de 200 = **60 €**.

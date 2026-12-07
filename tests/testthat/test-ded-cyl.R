@@ -88,3 +88,24 @@ test_that("CyL: familia numerosa según el número de descendientes (art. 3)", {
     tipo_unidad_familiar="biparental", familia_numerosa="general")
   expect_equal(liquidar(h2, modo="individual")$deducciones_autonomicas$detalle$familia_numerosa_4_descendientes, 750)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_cl <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-CL", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("Castilla y León: emprendimiento, donaciones y movilidad sostenible (arts. 8 y 9) [modo rápido]", {
+  expect_equal(ded_rapido_cl(list(inversion_nueva_creacion = 30000))$fomento_emprendimiento, 6000)
+  expect_equal(ded_rapido_cl(list(donativos_fundaciones_cyl = 1000), bruto = 20000)$donaciones_fundaciones_cyl, 150)
+  expect_null(ded_rapido_cl(list(donativos_fundaciones_cyl = 1000))$donaciones_fundaciones_cyl)
+  expect_equal(ded_rapido_cl(list(donativos_investigacion = 1000))$donaciones_i_d_i, 150)
+  expect_equal(ded_rapido_cl(list(adquisicion_vehiculo_electrico = 40000))$movilidad_sostenible, 4000)
+})

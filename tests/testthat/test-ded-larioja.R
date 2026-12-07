@@ -98,3 +98,24 @@ test_that("La Rioja: cotejo 2025 — límite de renta de 0-3, pequeños municipi
     tipo_unidad_familiar="monoparental", parto_multiple=TRUE)
   expect_equal(liquidar(hm, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion, 1470)
 })
+
+# --- Pendientes cargados en modo rápido (2026-12-06): ver docs/03_casos_validacion.md ---
+ded_rapido_ri <- function(campos, edad = 40, bruto = 60000, modo = "individual", municipio = NULL,
+                       discapacidad = "no", hijo = NULL) {
+  d <- persona("d1", "declarante", edad, discapacidad = discapacidad,
+               trabajo = list(dinerarias = bruto, cotizaciones_ss = round(bruto * 0.0635, 2)))
+  for (k in names(campos)) d[[k]] <- campos[[k]]
+  m <- list(d)
+  if (!is.null(hijo)) m <- c(m, list(hijo))
+  h <- nuevo_hogar("rapido", "ES-RI", m, municipio_habitantes = municipio,
+                   tipo_unidad_familiar = if (is.null(hijo)) "ninguna" else "monoparental")
+  liquidar(h, modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("La Rioja: vehículo eléctrico, mecenazgo, patrimonio, ELA y organizaciones agrarias (art. 32) [modo rápido]", {
+  expect_equal(ded_rapido_ri(list(adquisicion_vehiculo_electrico = 20000))$vehiculos_electricos, 300)
+  expect_equal(ded_rapido_ri(list(donativos_mecenazgo = 1000))$donaciones_mecenazgo, 150)
+  expect_equal(ded_rapido_ri(list(gastos_patrimonio_historico_propio = 5000))$conservacion_patrimonio_historico, 500)
+  expect_equal(ded_rapido_ri(list(gastos_ela = 1000))$enfermos_ela, 500)
+  expect_equal(ded_rapido_ri(list(cuotas_organizacion_agraria = 150))$cuotas_organizaciones_agrarias, 100)
+})
