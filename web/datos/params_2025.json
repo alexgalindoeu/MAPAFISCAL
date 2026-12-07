@@ -1066,7 +1066,18 @@
   "reduccion_prevision_social": {
    "norma": "Art. 55.1.7.º a) DFL 4/2008 (TR IRPF Navarra): letra b´) en la redacción del art. primero.Seis de la LF 19/2021 (efectos 1-1-2022), sin cambios en la LF 22/2023 (que solo añade los 4.250 € de seguros colectivos) ni en la LF 20/2024; letra a´), redacción anterior no modificada",
    "fuente": "BOE-A-2022-2067 (LF 19/2021, texto literal de la letra b´): «1.500 euros anuales. Este límite se incrementará en 8.500 euros, siempre que tal incremento provenga de contribuciones empresariales…»); BOE-A-2024-1694 (LF 22/2023); letra a´) (30 %, 50 % para mayores de 50 años): BOE, texto consolidado del DFL 4/2008 (BON-n-2008-90013), art. 55.1.7.º a) a´) («El 30 por 100 de la suma de los rendimientos netos del trabajo y de actividades empresariales y profesionales percibidos individualmente»; «mayores de cincuenta años [...] el 50 por 100»), cotejado el 06-12-2026, y Hacienda Foral de Navarra, Manual teórico de la campaña de 2025 (actualizado a 02-02-2026), «Límite fiscal de la reducción por estos conceptos (art. 55.1.7º TRIRPF)», pág. 209",
-   "estado": "provisional",
+   "estado": "confirmado",
+   "cuadro_aportacion_trabajador": {
+    "tramo1_hasta": 500,
+    "coef1": 2.5,
+    "tramo2_hasta": 1500,
+    "base2": 1250,
+    "coef2": 0.25,
+    "coef3": 1,
+    "integro_coef_1": 60000
+   },
+   "incremento_autonomos": 4250,
+   "incremento_solo_socios": 4250,
    "limite_general_abs": 1500,
    "incremento_contribucion_empresarial": 8500,
    "limite_pct_rend": 0.3,
@@ -3908,12 +3919,15 @@
      {
       "id": "donaciones_fundaciones_cyl",
       "norma": "Art. 9.c-e DL 1/2013 CyL",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 9.c-e DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)",
       "tipo": "porcentaje_campo",
       "campo": "donativos_fundaciones_cyl",
       "porcentaje": 0.15,
-      "base_max_pct_base_liquidable": 0.1,
+      "base_max_compartida": {
+       "clave": "donaciones_cyl",
+       "pct_base_liquidable": 0.1
+      },
       "base_gate": "menos_minimo",
       "base_max_individual": 18900,
       "base_max_conjunta": 31500
@@ -3921,12 +3935,15 @@
      {
       "id": "donaciones_i_d_i",
       "norma": "Art. 9.f DL 1/2013 CyL",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 9.f DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades donadas a fundaciones de Castilla y León y para la recuperación del patrimonio histórico, cultural y natural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-donadas-fundaciones-cyl-recuperacion-patrimonio.html)",
       "tipo": "porcentaje_campo",
       "campo": "donativos_investigacion",
       "porcentaje": 0.15,
-      "base_max_pct_base_liquidable": 0.1
+      "base_max_compartida": {
+       "clave": "donaciones_cyl",
+       "pct_base_liquidable": 0.1
+      }
      },
      {
       "id": "movilidad_sostenible",

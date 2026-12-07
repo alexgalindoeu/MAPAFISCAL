@@ -42,7 +42,7 @@
       // ganancias y pérdidas
       ventas: [], premios: 0,
       // reducciones
-      planIndividual: 0, planEmpresa: 0, compensatoria: 0, alimentos: 0,
+      planIndividual: 0, planEmpresa: 0, planMismoEmpresa: 0, planAutonomo: 0, planExcesos: 0, planConyuge: 0, planDependencia: 0, compensatoria: 0, alimentos: 0,
       // vivienda y donativos
       alquiler: 0, hipoteca: 0, compra: 0, cuentaVivienda: 0, colectivoEspecial: false, donativos: 0, donativosRec: false
     };
@@ -128,8 +128,11 @@
     });
     if (pos(p.premios)) m.gananciasPerdidasNoTransmision = pos(p.premios);
 
-    m.previsionSocial = pos(p.planIndividual) || pos(p.planEmpresa)
-      ? Object.assign({ aportacionIndividual: pos(p.planIndividual) }, pos(p.planEmpresa) ? { contribucionEmpresarial: pos(p.planEmpresa) } : {}) : null;
+    const psExtra = {};   // Navarra, art. 55.1 (solo se piden allí)
+    [["planMismoEmpresa", "aportacionTrabajadorEmpleo"], ["planAutonomo", "aportacionAutonomoEmpleo"], ["planExcesos", "excesosAnteriores"],
+     ["planConyuge", "aportacionConyuge"], ["planDependencia", "seguroDependenciaEmpresa"]].forEach(([k, c]) => { if (pos(p[k])) psExtra[c] = pos(p[k]); });
+    m.previsionSocial = pos(p.planIndividual) || pos(p.planEmpresa) || Object.keys(psExtra).length
+      ? Object.assign({ aportacionIndividual: pos(p.planIndividual) }, pos(p.planEmpresa) ? { contribucionEmpresarial: pos(p.planEmpresa) } : {}, psExtra) : null;
     if (pos(p.compensatoria) || pos(p.alimentos))
       m.reducciones = { pensionesCompensatorias: pos(p.compensatoria), anualidadesAlimentosHijos: pos(p.alimentos) };
     if (pos(p.alimentos) && pos(p.hijosAlimentos) >= 1) m.hijosConAnualidad = Math.round(pos(p.hijosAlimentos));
@@ -230,6 +233,8 @@
       intereses: n(cm.intereses), dividendos: n(cm.dividendos), seguros: n(cm.seguros),
       premios: n(m.gananciasPerdidasNoTransmision),
       planIndividual: n(ps.aportacionIndividual), planEmpresa: n(ps.contribucionEmpresarial),
+      planMismoEmpresa: n(ps.aportacionTrabajadorEmpleo), planAutonomo: n(ps.aportacionAutonomoEmpleo), planExcesos: n(ps.excesosAnteriores),
+      planConyuge: n(ps.aportacionConyuge), planDependencia: n(ps.seguroDependenciaEmpresa),
       compensatoria: n(rd.pensionesCompensatorias), alimentos: n(rd.anualidadesAlimentosHijos),
       alquiler: n(m.alquilerViviendaPagos), hipoteca: n(m.viviendaTransitoriaPagos), compra: n(m.adquisicionViviendaPagos), cuentaVivienda: n(m.cuentaViviendaAportaciones),
       colectivoEspecial: !!m.colectivoEspecialVivienda, donativos: n(m.donativos), donativosRec: !!m.donativosRecurrentes,
@@ -679,8 +684,13 @@
 
     h += desplegable(id + "-red", "Planes de pensiones y pagos a tu ex o a tus hijos", pos(p.planIndividual) || pos(p.planEmpresa) || pos(p.compensatoria) || pos(p.alimentos), abiertos,
       `<div class="rejilla2">${importe(e, r + "planIndividual", reg === "foral_pais_vasco" ? "Tus aportaciones a planes de pensiones o EPSV" : "Tus aportaciones a planes de pensiones", null, { step: 100 })}
-        ${importe(e, r + "planEmpresa", "Lo que aporta tu empresa a tu plan", "Viene en el certificado de retenciones; suma también como salario en especie.", { step: 100 })}</div>
-      <div class="rejilla2">${importe(e, r + "compensatoria", "Pensión compensatoria a tu excónyuge", "Fijada por resolución judicial.", { step: 100 })}
+        ${importe(e, r + "planEmpresa", "Lo que aporta tu empresa a tu plan", "Viene en el certificado de retenciones; suma también como salario en especie.", { step: 100 })}</div>` +
+      (reg === "foral_navarra" ? `<div class="rejilla2">${importe(e, r + "planMismoEmpresa", "De tus aportaciones, las hechas al plan de empresa", "Elevan el límite de 1.500 € según lo que aporte la empresa.", { step: 100 })}
+        ${importe(e, r + "planAutonomo", "De tus aportaciones, las de autónomo a planes sectoriales o simplificados", "Elevan el límite hasta 4.250 €.", { step: 100 })}</div>
+      <div class="rejilla2">${importe(e, r + "planExcesos", "Aportaciones de los cinco años anteriores que no pudiste reducir", "Por pasar del límite de aquellos años.", { step: 100 })}
+        ${importe(e, r + "planConyuge", "Aportaciones al plan de tu cónyuge", "Hasta 1.000 € si gana menos de 8.500 € del trabajo y de actividades.", { step: 100 })}</div>
+      <div class="rejilla2">${importe(e, r + "planDependencia", "Seguro colectivo de dependencia pagado por tu empresa", "Límite propio de 5.000 €.", { step: 100 })}</div>` : "") +
+      `<div class="rejilla2">${importe(e, r + "compensatoria", "Pensión compensatoria a tu excónyuge", "Fijada por resolución judicial.", { step: 100 })}
         ${importe(e, r + "alimentos", "Anualidades por alimentos a tus hijos", "Fijadas por resolución judicial.", { step: 100 })}</div>` +
       (reg === "foral_navarra" && pos(p.alimentos) ? `<div class="rejilla2">${numero(e, r + "hijosAlimentos", "¿A cuántos hijos pagas pensión de alimentos?", 'min="1" max="10" step="1"')}
         ${numero(e, r + "hijosAlimentosDisc", "De ellos, con discapacidad del 33 % o más", 'min="0" max="10" step="1"')}</div>` : ""));

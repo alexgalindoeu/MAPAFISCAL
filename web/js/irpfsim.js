@@ -267,12 +267,14 @@
     let ganA = 0, ganG = 0, psInd = 0, psEmp = 0, pensComp = 0, retenciones = 0, anualidades = 0;
     let otrasRentas = 0;
     const previsionPorPersona = [];   // límites de previsión social: por partícipe (art. 52.1)
+    let rendTrabajoActividades = 0;   // rendimientos netos del trabajo (art. 19) y de actividades
     for (const pe of personas) {
       const tPrevio = rnTrabajoPrevio(pe, P, regimen);
       trabajoPrevio += tPrevio;
       const ci = rnCapitalInmobiliario(pe, P, regimen);
       const cm = rnCapitalMobiliario(pe, P, regimen);
       const ac = rnActividades(pe, P, regimen);
+      rendTrabajoActividades += tPrevio + ac;
       const im = imputacionInmobiliaria(pe, P, regimen);
       capInmob += ci; capMobA += cm.ahorro; capMobG += cm.general; actividades += ac; imput += im;
       for (const el of (pe.ganancias || [])) {
@@ -285,7 +287,8 @@
         const ind = num(pe.previsionSocial.aportacionIndividual), emp = num(pe.previsionSocial.contribucionEmpresarial);
         psInd += ind; psEmp += emp;
         // base del límite del 30 %: trabajo (art. 19, antes de la reducción del art. 20) y actividades
-        previsionPorPersona.push({ individual: ind, empresarial: emp, baseLimite: Math.max(0, tPrevio + ac), edad: num(pe.edad, 40) });
+        previsionPorPersona.push({ individual: ind, empresarial: emp, baseLimite: Math.max(0, tPrevio + ac), edad: num(pe.edad, 40),
+          integroTrabajo: integroTrabajo(pe), ps: pe.previsionSocial });
       }
       if (pe.reducciones) { pensComp += num(pe.reducciones.pensionesCompensatorias); anualidades += num(pe.reducciones.anualidadesAlimentosHijos); }
       retenciones += num(pe.retenciones);
@@ -304,7 +307,7 @@
       capitalMobiliarioAhorro: capMobA, capitalMobiliarioGeneral: capMobG, actividades, imputaciones: imput,
       gananciasAhorro: ganA, gananciasGeneral: ganG,
       baseImponibleGeneral: ic.big, baseImponibleAhorro: ic.bia,
-      previsionSocialIndividual: psInd, previsionSocialEmpresarial: psEmp, previsionPorPersona,
+      previsionSocialIndividual: psInd, previsionSocialEmpresarial: psEmp, previsionPorPersona, rendTrabajoActividades,
       pensionesCompensatorias: pensComp, anualidadesAlimentos: anualidades, retenciones
     };
   }
@@ -1177,12 +1180,32 @@
     return (porPersona || []).reduce((s, x) => s + Math.min(Math.min(x.individual, lim(rs.limite_individual_no_empleo)) +
       Math.min(x.empresarial, lim(rs.limite_individual_empleo)), lim(rs.limite_conjunto)), 0);
   }
-  function reduccionPrevisionNavarra(porPersona, rs) {
+  // cuadro de la letra b´).1.º (aportaciones del trabajador al mismo instrumento), como en R
+  function cuadroAportacionTrabajadorNavarra(emp, integro, cq) {
+    if (!cq) return 0;
+    if (integro > cq.integro_coef_1) return emp;
+    if (emp <= cq.tramo1_hasta) return emp * cq.coef1;
+    if (emp <= cq.tramo2_hasta) return cq.base2 + cq.coef2 * (emp - cq.tramo1_hasta);
+    return emp * cq.coef3;
+  }
+  // + excesos de años anteriores (8.º), seguros colectivos de dependencia (7.º b, 5.000 €),
+  // autónomos (4.250 €), solo socios (4.250 €) y aportaciones al cónyuge (9.º, 1.000 €); ver R
+  function reduccionPrevisionNavarra(porPersona, rs, rendConyuge = Infinity) {
     if (!rs || rs.limite_general_abs == null) return 0;
     return (porPersona || []).reduce((s, x) => {
+      const ps = x.ps || {};
       const pct = num(x.edad) > (rs.edad_porcentaje_incrementado == null ? Infinity : rs.edad_porcentaje_incrementado) ? rs.limite_pct_rend_incrementado : rs.limite_pct_rend;
-      const lim = Math.min(pct * x.baseLimite, rs.limite_general_abs + Math.min(rs.incremento_contribucion_empresarial, x.empresarial));
-      return s + Math.min(x.individual + x.empresarial, lim);
+      const trab = Math.min(num(ps.aportacionTrabajadorEmpleo), cuadroAportacionTrabajadorNavarra(x.empresarial, num(x.integroTrabajo), rs.cuadro_aportacion_trabajador));
+      const aut = Math.min(num(ps.aportacionAutonomoEmpleo), num(rs.incremento_autonomos));
+      const topeInc = ps.seguroColectivoSoloSocios ? (rs.incremento_solo_socios != null ? rs.incremento_solo_socios : rs.incremento_contribucion_empresarial)
+        : rs.incremento_contribucion_empresarial;
+      const inc = Math.min(topeInc, x.empresarial + trab + aut);
+      const lim = Math.min(pct * x.baseLimite, rs.limite_general_abs + inc);
+      let r = Math.min(x.individual + num(ps.excesosAnteriores) + x.empresarial, lim);
+      r += Math.min(num(ps.seguroDependenciaEmpresa), num(rs.incremento_seguros_dependencia));
+      if (rendConyuge < (rs.rentas_conyuge_maximas == null ? -Infinity : rs.rentas_conyuge_maximas))
+        r += Math.min(num(ps.aportacionConyuge), num(rs.limite_aportacion_conyuge));
+      return s + r;
     }, 0);
   }
 
@@ -1285,7 +1308,11 @@
     const bases = personas.map(p => {
       const rp = agregarRentas([p], P, "foral_navarra");
       const big = rp.baseImponibleGeneral;
-      const ps = Math.min(reduccionPrevisionNavarra(rp.previsionPorPersona, J.reduccion_prevision_social), Math.max(0, big));
+      // rendimientos del cónyuge, para las aportaciones a su favor (art. 55.1.9.º)
+      const decsH = hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge");
+      const cy = decsH.filter(m => m.id !== p.id);
+      const rc = cy.length && decsH.some(m => m.id === p.id) ? agregarRentas([cy[0]], P, "foral_navarra").rendTrabajoActividades : Infinity;
+      const ps = Math.min(reduccionPrevisionNavarra(rp.previsionPorPersona, J.reduccion_prevision_social, rc), Math.max(0, big));
       const pc = Math.min(rp.pensionesCompensatorias, Math.max(0, big - ps));
       return { blg: big - ps - pc, bla: rp.baseImponibleAhorro, ps, pc, anualidad: anualidadAlimentosNavarra(p, J.anualidades_alimentos_hijos) };
     });

@@ -447,14 +447,21 @@ reduccion_prevision_social:
   # Por partícipe (también en conjunta): aportaciones + contribuciones empresariales hasta el
   # menor de a´) el 30 % de la suma de sus rendimientos netos del trabajo y de actividades
   # (50 % si tiene más de 50 años) y b´) 1.500 € más hasta 8.500 € de contribuciones
-  # empresariales. Provisional porque no se modelan los supuestos siguientes. No
-  # modelados: los 5.000 € de seguros colectivos de dependencia (letra b), los 4.250 € de
-  # seguros colectivos que no incluyen a toda la plantilla, la aportación al cónyuge con
-  # rendimientos < 8.500 € (1.000 €, ordinal 9.º), los excesos de años anteriores (ordinal 8.º)
-  # y el cuadro de aportaciones del trabajador al mismo instrumento que cuentan para el incremento
-  # de 8.500 € (coeficientes 2,5 / 0,25 / 1). Las cifras y porcentajes sí están cotejados con el BOE
-  # (06-12-2026); sigue provisional por esos supuestos, que piden datos que el hogar no recoge.
-  estado: provisional
+  # empresariales. Modelado completo desde el 07-12-2026 (texto del BOE a 31-12-2025): cuadro de
+  # aportaciones del trabajador al mismo instrumento (b´.1.º), 4.250 € de autónomos (b´.2.º) y de
+  # seguros colectivos solo de socios, 5.000 € de seguros colectivos de dependencia (letra b),
+  # excesos de los cinco años anteriores (8.º) y 1.000 € al cónyuge con rendimientos < 8.500 € (9.º).
+  estado: confirmado
+  cuadro_aportacion_trabajador:   # «Aportación máxima del trabajador» según la contribución empresarial
+    tramo1_hasta: 500
+    coef1: 2.5
+    tramo2_hasta: 1500
+    base2: 1250
+    coef2: 0.25
+    coef3: 1
+    integro_coef_1: 60000         # con más de 60.000 € íntegros del trabajo de esa empresa, coeficiente 1
+  incremento_autonomos: 4250
+  incremento_solo_socios: 4250
   limite_general_abs: 1500
   incremento_contribucion_empresarial: 8500
   limite_pct_rend: 0.30

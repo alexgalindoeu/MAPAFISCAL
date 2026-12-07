@@ -193,7 +193,11 @@ liquidar_navarra_scope <- function(hogar, P, modo, declarante_id = NULL) {
   bases <- lapply(personas, function(p) {
     r <- agregar_rentas(list(p), P, regimen)
     big <- r$base_imponible_general
-    ps <- min(reduccion_prevision_navarra(r$prevision_por_persona, J$reduccion_prevision_social), max(0, big))
+    # rendimientos del cónyuge, para las aportaciones a su favor (art. 55.1.9.º)
+    cy <- Filter(function(m) m$id != p$id, declarantes(hogar))
+    rc <- if (length(cy) && p$id %in% vapply(declarantes(hogar), function(m) m$id, ""))
+      agregar_rentas(list(cy[[1]]), P, regimen)$rend_trabajo_actividades else Inf
+    ps <- min(reduccion_prevision_navarra(r$prevision_por_persona, J$reduccion_prevision_social, rc), max(0, big))
     pc <- min(r$pensiones_compensatorias, max(0, big - ps))
     list(id = p$id, blg = big - ps - pc, bla = r$base_imponible_ahorro, ps = ps, pc = pc,
          anualidad = anualidad_alimentos_navarra(p, J$anualidades_alimentos_hijos))
@@ -641,13 +645,40 @@ reduccion_prevision_pv <- function(por_persona, rs) {
 # por partícipe: el menor de (a') el 30 % de sus rendimientos netos del trabajo y de
 # actividades (50 % desde los 51 años) y (b') 1.500 € más hasta 8.500 € de contribuciones
 # empresariales.
-reduccion_prevision_navarra <- function(por_persona, rs) {
+# Además (redacción vigente en 2025):
+# - el incremento de 8.500 € admite las aportaciones del trabajador al MISMO instrumento hasta el
+#   cuadro de la letra b´).1.º (2,5 × contribución hasta 500 €; 1.250 + 0,25 × exceso hasta
+#   1.500 €; 1 × contribución por encima; coeficiente 1 con más de 60.000 € íntegros del trabajo)
+#   y las de autónomos a planes sectoriales o simplificados hasta 4.250 € (b´).2.º), con 8.500 €
+#   entre los dos; 4.250 € si son seguros colectivos solo de socios;
+# - los excesos de los cinco años anteriores (8.º) cuentan como aportaciones del año;
+# - límite propio de 5.000 € para seguros colectivos de dependencia pagados por la empresa (7.º b);
+# - aportaciones a favor del cónyuge con rendimientos netos del trabajo y de actividades por debajo
+#   de 8.500 €: hasta 1.000 € (9.º). `rend_conyuge`: los de ese cónyuge (Inf si no hay).
+cuadro_aportacion_trabajador_navarra <- function(emp, integro, cq) {
+  if (is.null(cq)) return(0)
+  if (integro > cq$integro_coef_1) return(emp)
+  if (emp <= cq$tramo1_hasta) return(emp * cq$coef1)
+  if (emp <= cq$tramo2_hasta) return(cq$base2 + cq$coef2 * (emp - cq$tramo1_hasta))
+  emp * cq$coef3
+}
+reduccion_prevision_navarra <- function(por_persona, rs, rend_conyuge = Inf) {
   if (is.null(rs) || is.null(rs$limite_general_abs)) return(0)
   tot <- 0
   for (x in por_persona %||% list()) {
+    ps <- x$ps %||% list()
     pct <- if ((x$edad %||% 0) > (rs$edad_porcentaje_incrementado %||% Inf)) rs$limite_pct_rend_incrementado else rs$limite_pct_rend
-    lim <- min(pct * x$base_limite, rs$limite_general_abs + min(rs$incremento_contribucion_empresarial, x$empresarial))
-    tot <- tot + min(x$individual + x$empresarial, lim)
+    trab <- min(ps$aportacion_trabajador_empleo %||% 0,
+                cuadro_aportacion_trabajador_navarra(x$empresarial, x$integro_trabajo %||% 0, rs$cuadro_aportacion_trabajador))
+    aut <- min(ps$aportacion_autonomo_empleo %||% 0, rs$incremento_autonomos %||% 0)
+    tope_inc <- if (isTRUE(ps$seguro_colectivo_solo_socios)) rs$incremento_solo_socios %||% rs$incremento_contribucion_empresarial
+                else rs$incremento_contribucion_empresarial
+    inc <- min(tope_inc, x$empresarial + trab + aut)
+    lim <- min(pct * x$base_limite, rs$limite_general_abs + inc)
+    tot <- tot + min(x$individual + (ps$excesos_anteriores %||% 0) + x$empresarial, lim)
+    tot <- tot + min(ps$seguro_dependencia_empresa %||% 0, rs$incremento_seguros_dependencia %||% 0)
+    if (rend_conyuge < (rs$rentas_conyuge_maximas %||% -Inf))
+      tot <- tot + min(ps$aportacion_conyuge %||% 0, rs$limite_aportacion_conyuge %||% 0)
   }
   tot
 }

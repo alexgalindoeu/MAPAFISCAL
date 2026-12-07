@@ -2760,3 +2760,29 @@ un declarante de 40 años y 60.000 € de sueldo salvo que se diga otra cosa (te
 - **Comunitat Valenciana.** Art. 4.Uno.z: 30 % de 10.000 = **3.000 €**. Art. 4.Uno.ac (30.000 € de
   sueldo): enfermedad rara 200 → **100 €**; bucodental 30 % de 400 = **120 €**; salud mental
   30 % de 1.000 = 300 → **150 €**; gafas 30 % de 200 = **60 €**.
+
+## Navarra: reducción por previsión social completa, art. 55.1 TR IRPF (2026-12-07)
+
+Fuente: art. 55.1 del Texto Refundido de la Ley Foral del IRPF (DFLeg 4/2008, BON) y Manual
+de la Hacienda Foral de Navarra 2025. Límite general: el menor de 1.500 € o el porcentaje de
+los rendimientos netos del trabajo y de actividades, más el incremento por contribuciones
+empresariales y aportaciones del trabajador al mismo instrumento.
+
+- Cuadro de la aportación del trabajador: hasta 500 € de contribución empresarial, 2,5 veces;
+  de 500,01 a 1.500 €, 1.250 + 0,25 × (contribución − 500); más de 1.500 €, 1 vez. Con
+  rendimientos íntegros del trabajo de más de 60.000 €, siempre 1 vez.
+  - Contribución 1.000 €, aportación del trabajador 2.000 €: cuadro = 1.250 + 125 = 1.375;
+    incremento = 1.000 + 1.375 = 2.375; límite = 1.500 + 2.375 = 3.875.
+  - Con más de 60.000 € íntegros: cuadro = 1.000; límite = 1.500 + 2.000 = 3.500.
+- Autónomos: incremento de hasta 4.250 € por aportaciones a planes de empleo de autónomos
+  (aportación de 4.250 → límite 1.500 + 4.250 = 5.750).
+- Excesos de ejercicios anteriores: se suman a la aportación del ejercicio dentro del límite.
+- Seguros colectivos de dependencia pagados por la empresa: límite propio de 5.000 €
+  (800 € → reducción adicional de 800; con 1.000 € de aportaciones y 5.000 € de seguro, 6.000).
+- Aportaciones al cónyuge con rendimientos del trabajo y de actividades inferiores a 8.500 €:
+  hasta 1.000 € (cónyuge de 5.000 € → reduce 1.000; cónyuge de 20.000 € → 0).
+
+Caso `nc_prevision_completa` (validador R ↔ JS): declarante de 45 años y 40.000 €, aportación
+individual 3.000, contribución empresarial 1.000, aportación al plan de empresa 2.000, excesos
+500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
+`tests/testthat/test-navarra-prevision.R`.
