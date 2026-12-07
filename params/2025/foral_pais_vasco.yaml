@@ -166,10 +166,24 @@ comun:
     tabla: {}
 
   dt_abatimiento_pre1994:
-    norma: "DT foral (equivalente a la DT 9ª LIRPF)"
-    estado: provisional
-    limite_valor_transmision_acumulado: 400000
+    norma: "DT 1.ª NF 3/2014 Gipuzkoa, NF 33/2013 Araba y NF 13/2013 Bizkaia (elementos adquiridos antes del 31-12-1994)"
+    fuente: "Gipuzkoa: NF 3/2014, DT 1.ª, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdo. 6.2.4"
+    # Confirmado (06-12-2026) en Gipuzkoa y Araba; no es la DT 9.ª estatal: la parte de la
+    # ganancia generada hasta el 31-12-2006 (días desde la compra hasta esa fecha, ambos
+    # inclusive, sobre los días totales) se reduce un 11,11 / 25 / 14,28 % por año de
+    # permanencia a 31-12-1996 (redondeado por exceso) que pase de dos, y no tributa si esa
+    # permanencia supera 10 / 5 / 8 años. Sin el límite estatal de 400.000 €. No modelado: en
+    # valores cotizados y fondos, la parte anterior a 2007 se mide con el valor del Impuesto
+    # sobre el Patrimonio de 2006 (el motor prorratea por días). Bizkaia, ver override.
+    estado: confirmado
+    limite_valor_transmision_acumulado: ~
     fecha_corte_adquisicion: "1994-12-31"
+    fecha_corte_generacion: "2006-12-31"
+    dias_inclusivos: true
+    anios_no_sujecion:
+      inmuebles: 10
+      acciones_cotizadas: 5
+      resto: 8
     coeficientes_por_anio_exceso:
       inmuebles: 0.1111
       acciones_cotizadas: 0.25
@@ -283,10 +297,17 @@ comun:
     limite_anual: 3000
 
   deducciones_otras:
-    norma: "NF 3/2014 y equivalentes"
+    norma: "Arts. 90 (mecenazgo) y 92 (cuotas sindicales y a partidos) NF 3/2014 Gipuzkoa y equivalentes; donativos: normas forales del régimen fiscal de las entidades sin fines lucrativos y del mecenazgo"
+    fuente: "Gipuzkoa: NF 3/2014, art. 92, texto actualizado publicado por la DF Gipuzkoa (gipuzkoa.eus, versión 2025-3) / Araba: Hacienda Foral de Álava, «Manual para la declaración del IRPF. Ejercicio 2025» (web.araba.eus), apdos. 12.6 y 12.7.2"
+    # No los usa el motor. Cuotas sindicales y a partidos: 20 % en Gipuzkoa (art. 92.1 y 92.2) y
+    # en Araba (manual, 12.7.2); Bizkaia sin cotejar. Donativos: Araba, 30 % de la base, que no
+    # puede pasar del 35 % de la base imponible (manual, 12.6.1 y 12.6.3); Gipuzkoa limita la
+    # base al 30 % de la base liquidable (art. 90.2) y el porcentaje está en su NF 3/2004, sin
+    # cotejar; Bizkaia, sin cotejar.
     estado: parcial
-    donativos_pct: 0.20               # PROVISIONAL — verificar % foral y límites
-    cuotas_sindicales_pct: 0.20       # PROVISIONAL
+    donativos_pct: pendiente          # Araba: 0,30; Gipuzkoa y Bizkaia sin cotejar
+    donativos_pct_araba: 0.30
+    cuotas_sindicales_pct: 0.20       # Gipuzkoa y Araba; Bizkaia sin cotejar
     doble_imposicion_dividendos: pendiente
     participacion_trabajadores_empresa: pendiente
 
@@ -315,6 +336,10 @@ overrides:
     deduccion_edad: { estado: provisional }
     deduccion_viudedad: { estado: provisional }
     deduccion_patrimonio_protegido: { estado: provisional }
+    dt_abatimiento_pre1994:
+      # Provisional: se aplica el régimen de la DT 1.ª de Gipuzkoa y Araba; la de la NF 13/2013
+      # no se ha podido cotejar.
+      estado: provisional
     capital_inmobiliario:
       # Provisional: la Hacienda Foral de Bizkaia respalda en su web el 30 % y los dos 70 %, pero
       # el texto del art. 32 de la NF 13/2013 en la redacción de la NF 2/2025 (BOB n.º 75,
