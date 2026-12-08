@@ -1,4 +1,43 @@
 {
-  "nota": "Entidades para la sección «Donar y desgravar». Solo se publican las de estado «verificada» con registro oficial. Ver docs/11_ong_donativos.md.",
-  "entidades": []
+  "nota": "Entidades para la sección «Donar y desgravar». Solo se publican las de estado «verificada» con registro oficial. Las «pendiente» tienen ya el enlace directo para donar, pero falta la prueba en un registro oficial. Ver docs/11_ong_donativos.md.",
+  "entidades": [
+    {
+      "id": "anaa", "nombre": "Asociación Nacional Amigos de los Animales", "nombre_corto": "ANAA",
+      "causa": "animales", "forma": "asociacion-utilidad-publica", "ambito": "estatal",
+      "registro": { "nombre": "Registro de Asociaciones de la Comunidad de Madrid; utilidad pública por la Orden INT/1448/2016", "numero": "27976", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2016-8332" },
+      "url_donar": "https://www.anaaweb.org/realiza-un-donativo", "url_socio": "https://www.anaaweb.org/hazte-socio",
+      "estado": "verificada", "verificado_el": "2026-12-08", "colaboracion": { "tipo": "ninguna" }
+    },
+    {
+      "id": "greenpeace", "nombre": "Asociación Greenpeace España", "nombre_corto": "Greenpeace",
+      "causa": "medio-ambiente", "forma": "asociacion-utilidad-publica", "ambito": "estatal",
+      "registro": { "nombre": "Registro Nacional de Asociaciones; utilidad pública por la Orden INT/1627/2014", "numero": "54070", "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-9306" },
+      "url_donar": "https://es.greenpeace.org/es/que-puedes-hacer-tu/donaciones/", "url_socio": "https://es.greenpeace.org/es/que-puedes-hacer-tu/hazte-socio/",
+      "estado": "verificada", "verificado_el": "2026-12-08", "colaboracion": { "tipo": "ninguna" }
+    },
+    { "id": "unicef", "nombre": "Fundación Comité Español del UNICEF", "nombre_corto": "UNICEF España", "causa": "infancia", "forma": "fundacion", "ambito": "estatal",
+      "url_donar": "https://www.unicef.es/colabora/como-donar", "url_socio": "https://www.unicef.es/colabora/como-hacerse-socio", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "save-the-children", "nombre": "Fundación Save the Children", "nombre_corto": "Save the Children", "causa": "infancia", "forma": "fundacion", "ambito": "estatal",
+      "url_donar": "https://www.savethechildren.es/donacion-ong/donacion", "url_socio": "https://www.savethechildren.es/colaborar-ong/hazte-socio", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "msf", "nombre": "Médicos Sin Fronteras España", "nombre_corto": "Médicos Sin Fronteras", "causa": "salud", "forma": "asociacion-utilidad-publica", "ambito": "estatal",
+      "url_donar": "https://www.msf.es/que-puedo-hacer-yo/donativo", "url_socio": "https://www.msf.es/que-puedo-hacer-yo/socio", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "aecc", "nombre": "Asociación Española Contra el Cáncer", "nombre_corto": "Contra el Cáncer", "causa": "salud", "forma": "asociacion-utilidad-publica", "ambito": "estatal",
+      "url_donar": "https://colabora.contraelcancer.es/home", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "fesbal", "nombre": "Federación Española de Bancos de Alimentos", "nombre_corto": "Bancos de Alimentos", "causa": "alimentacion", "forma": "asociacion-utilidad-publica", "ambito": "estatal",
+      "url_donar": "https://donaciones.fesbal.org/donacion-economica-puntual", "url_socio": "https://donaciones.fesbal.org/donacion-economica/", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "caritas", "nombre": "Cáritas Española", "nombre_corto": "Cáritas", "causa": "alimentacion", "forma": "otra-ley-49", "ambito": "estatal",
+      "url_donar": "https://www.caritas.es/dona/", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "wwf", "nombre": "WWF España", "nombre_corto": "WWF", "causa": "medio-ambiente", "forma": "asociacion-utilidad-publica", "ambito": "estatal",
+      "url_donar": "https://www.wwf.es/colabora/hacer_una_donacion_/", "url_socio": "https://www.wwf.es/colabora/hazte_socio_a/", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "oxfam-intermon", "nombre": "Fundación Oxfam Intermón", "nombre_corto": "Oxfam Intermón", "causa": "cooperacion", "forma": "fundacion", "ambito": "estatal",
+      "url_donar": "https://www.oxfamintermon.org/es/como-puedes-colaborar/dona", "url_socio": "https://www.oxfamintermon.org/es/como-puedes-colaborar/socio", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "ayuda-en-accion", "nombre": "Fundación Ayuda en Acción", "nombre_corto": "Ayuda en Acción", "causa": "cooperacion", "forma": "fundacion", "ambito": "estatal",
+      "url_donar": "https://ayudaenaccion.org/dona/", "url_socio": "https://ayudaenaccion.org/hazte-socio/", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "vicente-ferrer", "nombre": "Fundación Vicente Ferrer", "nombre_corto": "Fundación Vicente Ferrer", "causa": "cooperacion", "forma": "fundacion", "ambito": "estatal",
+      "url_donar": "https://www.fundacionvicenteferrer.org/donar", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "cruz-roja", "nombre": "Cruz Roja Española", "nombre_corto": "Cruz Roja", "causa": "salud", "forma": "otra-ley-49", "ambito": "estatal",
+      "url_donar": "https://www2.cruzroja.es/colabora/haz-un-donativo", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } },
+    { "id": "amigos-de-los-mayores", "nombre": "Fundación Amigos de los Mayores", "nombre_corto": "Amigos de los Mayores", "causa": "mayores", "forma": "fundacion", "ambito": "estatal",
+      "url_donar": "https://www.amigosdelosmayores.org/ayudanos/haz-una-donacion/", "url_socio": "https://www.amigosdelosmayores.org/ayudanos/hazte-socio/", "estado": "pendiente", "colaboracion": { "tipo": "ninguna" } }
+  ]
 }
