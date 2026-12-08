@@ -355,11 +355,12 @@ main:focus { outline: none; }
 .portada-mapa .nota { margin: 8px 0 0; }
 .mapa-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
 
-/* El dato de la portada, dentro de la lámina y bajo el mapa: texto grande, filete de tinta. */
-.dato-portada { margin: 40px 0 0; padding: 2px 0 2px 22px; border-left: 4px solid var(--marca);
+/* El dato de la portada, dentro de la lámina y bajo el mapa: lo destaca la jerarquía
+   tipográfica (la cifra en la letra de titulares, más grande), sin filete de color. */
+.dato-portada { margin: 40px 0 0; padding: 0;
   font-size: clamp(18px, 2.1vw, 23px); line-height: 1.4; color: var(--tinta-2); max-width: 46em; text-wrap: pretty; }
 .dato-portada b { color: var(--tinta); }
-.dato-portada .cifra-dato { font-family: var(--display); font-stretch: 125%; font-weight: 800; color: var(--tinta); font-size: 1.3em;
+.dato-portada .cifra-dato { font-family: var(--display); font-stretch: 125%; font-weight: 800; color: var(--tinta); font-size: 1.5em;
   letter-spacing: -.03em; white-space: nowrap; }
 
 @media (min-width: 960px) {
