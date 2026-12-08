@@ -624,6 +624,13 @@
           base = Math.min(base, Math.max(0, num(bmc.pct_base_liquidable) * baseTotal - est - usado));
           usadoBase[bmc.clave] = usado + base;
         }
+        if (d.inversion_por_empleo) {
+          base = ambito.reduce((s, p) => {
+            const cupo = Object.entries(d.inversion_por_empleo).reduce((total, [k, euros]) =>
+              total + Math.max(0, num(p[camelize(k)])) * euros, 0);
+            return s + Math.min(Math.max(0, num(p[camelize(d.campo)])), cupo);
+          }, 0);
+        }
         val = base * num(d.porcentaje);
         // limite_por_hijo_adicional: el límite sube por cada descendiente a partir del segundo;
         // en individual con dos progenitores se reparte (Canarias, art. 7 bis)
@@ -636,7 +643,19 @@
           limC += Math.max(0, desc.length - 1) * d.limite_por_hijo_adicional;
           if (indCompartido) limC /= nProg;
         }
+        if (d.campo_precio) {
+          val = ambito.reduce((s, p) => {
+            const pagado = Math.max(0, num(p[camelize(d.campo)]));
+            const precio = p[camelize(d.campo_precio)] ?? pagado;
+            if (precio < pagado || precio > d.precio_maximo) return s;
+            return s + Math.min(pagado * d.porcentaje,
+              Math.max(0, limC - Math.max(0, num(p[camelize(d.minoracion_limite)]))));
+          }, 0);
+          limC = null;
+        }
         if (limC != null) val = Math.min(val, limC);
+        if (d.minoracion_importe) val = Math.max(0, val - ambito.reduce((s, p) =>
+          s + Math.max(0, num(p[camelize(d.minoracion_importe)])), 0));
         if (d.limite_pct_cuota_autonomica != null && cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut))
           val = Math.min(val, cuotaIntegraAut * d.limite_pct_cuota_autonomica);
       } else if (d.tipo === "porcentaje_campo_hijo") {

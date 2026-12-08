@@ -1637,6 +1637,11 @@ rap("rap_cb", "ES-CB", list(obras_mejora_vivienda_cb = 3000, donativos_fundacion
                             inversion_nueva_creacion = 4000, inversion_economia_social = 3000))
 rap("rap_cm", "ES-CM", list(donativos_cooperacion_social_cm = 1000, donativos_investigacion = 500, donativos_patrimonio_cultural = 500,
                             inversion_nueva_creacion = 5000, inversion_economia_social = 4000))
+rap("cyl_incremento_guarderia", "ES-CL", list(gastos_escuela_infantil_cyl = 800, incremento_guarderia_cyl = 300),
+    bruto = 18000, hijo = list(edad = 2, campos = list()))
+rap("cyl_precio_vehiculo", "ES-CL", list(adquisicion_vehiculo_electrico = 35000, precio_vehiculo_cyl = 41000))
+rap("cyl_empleo_y_movilidad", "ES-CL", list(inversion_nueva_creacion = 30000, plantilla_cyl = 0.2,
+    adquisicion_vehiculo_electrico = 40000, deduccion_estatal_vehiculo_cyl = 3000))
 rap("rap_cl", "ES-CL", list(inversion_nueva_creacion = 4000, donativos_fundaciones_cyl = 1000, donativos_investigacion = 500,
                             adquisicion_vehiculo_electrico = 10000), bruto = 20000)
 rap("rap_ct", "ES-CT", list(intereses_prestamo_master_agaur = 800, donativos_ecologicos = 1000))

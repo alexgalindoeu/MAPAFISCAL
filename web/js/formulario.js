@@ -377,7 +377,7 @@
     gastos_libros_texto: "Libros de texto y material escolar",
     cuotas_ss_empleada_hogar: "Cotizaciones a la Seguridad Social de empleada del hogar",
     gastos_empleada_hogar: "Salario de la persona que cuida de tus hijos en casa",
-    gastos_escuela_infantil_cyl: "Escuela infantil o guardería (hijos de 0 a 3 años)",
+    gastos_escuela_infantil_cyl: "Escuela infantil o guardería (tu parte del gasto tras descontar las subvenciones computables)",
     gastos_cuidado_hijos: "Cuidado de hijos pequeños (guardería o cuidador)",
     gastos_conciliacion_menores: "Cuidado de hijos menores de 6 años",
     gastos_deporte: "Gimnasio, clubes y actividades deportivas",
@@ -407,6 +407,12 @@
     personas_acogidas_mayores_65: "Personas mayores de 65 años que acoges sin cobrar ni ayudas (sin parentesco hasta el tercer grado)",
     precio_adquisicion_vivienda_nacimiento: "Precio de la vivienda comprada desde 2023 en los tres años siguientes a nacer o adoptar un hijo (con gastos e impuestos)",
     precio_adquisicion_vivienda_despoblacion: "Precio de la vivienda comprada desde 2024, con menos de 35 años, en un municipio de menos de 2.500 habitantes",
+    incremento_guarderia_cyl: "Incremento estatal por guardería al que tienes derecho (art. 81.2)",
+    precio_vehiculo_cyl: "Precio total del vehículo con impuestos, antes de ayudas",
+    deduccion_estatal_vehiculo_cyl: "Deducción estatal por ese vehículo, incluso si corresponde a otro ejercicio",
+    plantilla_cyl: "Incremento de plantilla del proyecto (personas/año)",
+    contratos_trade_cyl: "Nuevos contratos con autónomos económicamente dependientes",
+    familiares_colaboradores_cyl: "Nuevas altas de familiares colaboradores",
     inversion_nueva_creacion_md: "Inversión en acciones de empresas nuevas o recientes de Madrid",
     inversion_laborales_cooperativas_md: "Inversión en sociedades laborales o cooperativas",
     inversion_universidades_md: "Inversión en empresas de universidades o centros de investigación",
@@ -455,7 +461,7 @@
     gastos_gafas_lentillas: "Gafas graduadas, lentillas y líquidos de limpieza"
   };
   // campos que se cuentan por unidades, no en euros
-  const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
+  const UNIDADES = new Set(["plantilla_cyl", "contratos_trade_cyl", "familiares_colaboradores_cyl", "viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
   // campos poco frecuentes: se agrupan en un desplegable para no alargar el paso de gastos
   const POCO_FRECUENTES = new Set(["exceso_intereses_hipoteca_euribor", "viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65",
     "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
@@ -512,6 +518,8 @@
         hijo.set(d.campo, prev == null ? max : Math.max(prev, max));
       } else if (d.tipo === "porcentaje_campo" || d.tipo === "fija_por_unidad") {
         hogar.set(d.campo, true);
+        for (const c of [d.minoracion_importe, d.campo_precio, d.minoracion_limite, ...Object.keys(d.inversion_por_empleo || {})])
+          if (c) hogar.set(c, true);
         for (const c of (d.campos_adicionales || [])) hogar.set(c, true);   // p. ej. lo pendiente de años anteriores
       }
     }

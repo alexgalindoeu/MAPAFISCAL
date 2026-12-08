@@ -103,9 +103,14 @@ ded_rapido_cl <- function(campos, edad = 40, bruto = 60000, modo = "individual",
 }
 
 test_that("Castilla y León: emprendimiento, donaciones y movilidad sostenible (arts. 8 y 9) [modo rápido]", {
-  expect_equal(ded_rapido_cl(list(inversion_nueva_creacion = 30000))$fomento_emprendimiento, 6000)
+  expect_equal(ded_rapido_cl(list(inversion_nueva_creacion = 30000, plantilla_cyl = 1))$fomento_emprendimiento, 6000)
   expect_equal(ded_rapido_cl(list(donativos_fundaciones_cyl = 1000), bruto = 20000)$donaciones_fundaciones_cyl, 150)
   expect_null(ded_rapido_cl(list(donativos_fundaciones_cyl = 1000))$donaciones_fundaciones_cyl)
   expect_equal(ded_rapido_cl(list(donativos_investigacion = 1000))$donaciones_i_d_i, 150)
+  expect_null(ded_rapido_cl(list(adquisicion_vehiculo_electrico = 35000, precio_vehiculo_cyl = 40000.01))$movilidad_sostenible)
+  expect_equal(ded_rapido_cl(list(adquisicion_vehiculo_electrico = 40000, deduccion_estatal_vehiculo_cyl = 3000))$movilidad_sostenible, 1000)
+  expect_equal(ded_rapido_cl(list(inversion_nueva_creacion = 30000, plantilla_cyl = 0.2))$fomento_emprendimiento, 4000)
+  expect_equal(ded_rapido_cl(list(gastos_escuela_infantil_cyl = 800, incremento_guarderia_cyl = 300),
+                             bruto = 18000, hijo = persona("h1", "descendiente", 2))$cuidado_hijos_escuela_infantil, 500)
   expect_equal(ded_rapido_cl(list(adquisicion_vehiculo_electrico = 40000))$movilidad_sostenible, 4000)
 })

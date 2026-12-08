@@ -1,6 +1,6 @@
 {
  "ejercicio": 2026,
- "generado": "2026-12-07",
+ "generado": "2026-12-08",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -3863,6 +3863,7 @@
       "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
       "fuente": "Arts. 5.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html)",
       "estado": "provisional",
+      "minoracion_importe": "incremento_guarderia_cyl",
       "grupo": "cuidado_hijos_cyl",
       "tipo": "porcentaje_campo",
       "campo": "gastos_escuela_infantil_cyl",
@@ -3946,6 +3947,11 @@
       "id": "fomento_emprendimiento",
       "norma": "Art. 8 DL 1/2013 CyL",
       "estado": "provisional",
+      "inversion_por_empleo": {
+       "plantilla_cyl": 100000,
+       "contratos_trade_cyl": 50000,
+       "familiares_colaboradores_cyl": 50000
+      },
       "fuente": "Art. 8 DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Para el fomento de emprendimiento» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-emprendimiento.html)",
       "tipo": "porcentaje_campo",
       "campo": "inversion_nueva_creacion",
@@ -3985,6 +3991,9 @@
       "id": "movilidad_sostenible",
       "norma": "Art. 9.g DL 1/2013 CyL",
       "estado": "provisional",
+      "precio_maximo": 40000,
+      "campo_precio": "precio_vehiculo_cyl",
+      "minoracion_limite": "deduccion_estatal_vehiculo_cyl",
       "fuente": "Art. 9.g DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Para el fomento de la movilidad sostenible» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html)",
       "tipo": "porcentaje_campo",
       "campo": "adquisicion_vehiculo_electrico",

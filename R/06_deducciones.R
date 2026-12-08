@@ -515,7 +515,23 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         base <- min(base, max(0, bmc$pct_base_liquidable * base_total - est - usado))
         usado_base[[bmc$clave]] <- usado + base
       }
+      if (!is.null(d$inversion_por_empleo)) {
+        base <- sum(vapply(ambito, function(p) {
+          cupo <- sum(vapply(names(d$inversion_por_empleo), function(k)
+            max(0, p[[k]] %||% 0) * d$inversion_por_empleo[[k]], numeric(1)))
+          min(max(0, p[[campo]] %||% 0), cupo)
+        }, numeric(1)))
+      }
       val <- base * porc
+      if (!is.null(d$campo_precio)) {
+        val <- sum(vapply(ambito, function(p) {
+          pagado <- max(0, p[[campo]] %||% 0)
+          precio <- p[[d$campo_precio]] %||% pagado
+          if (precio < pagado || precio > d$precio_maximo) return(0)
+          min(pagado * porc, max(0, lim - max(0, p[[d$minoracion_limite]] %||% 0)))
+        }, numeric(1)))
+        lim <- NULL
+      }
       # `incremento_limite_discapacidad_65`: el límite sube ese importe por cada contribuyente
       # del ámbito con discapacidad >= 65 % (Cantabria, arts. 2.3 y 2.7)
       ild <- g(d, "incremento_limite_discapacidad_65")
@@ -529,6 +545,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         if (ind_compartido) lim <- lim / n_prog
       }
       if (!is.null(lim)) val <- min(val, lim)
+      if (!is.null(d$minoracion_importe)) val <- max(0, val - sum(vapply(ambito, function(p)
+        max(0, p[[d$minoracion_importe]] %||% 0), numeric(1))))
       tpc <- g(d, "limite_pct_cuota_autonomica")
       if (!is.null(tpc) && !is.na(cuota_integra_autonomica))
         val <- min(val, cuota_integra_autonomica * tpc)

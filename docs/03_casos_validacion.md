@@ -2786,3 +2786,9 @@ Caso `nc_prevision_completa` (validador R ↔ JS): declarante de 45 años y 40.0
 individual 3.000, contribución empresarial 1.000, aportación al plan de empresa 2.000, excesos
 500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
 `tests/testthat/test-navarra-prevision.R`.
+
+### Castilla y León · límites de guardería, movilidad y emprendimiento (2025)
+
+- Guardería (art. 5.1). Con 800 € de gasto neto propio y 300 € de incremento estatal, corresponden 500 €.
+- Movilidad (art. 9.g). Un turismo de 40.000 € y una deducción estatal de 3.000 € permiten 1.000 € autonómicos. Si cuesta 40.000,01 €, corresponden 0 €, aunque el desembolso tras ayudas sea inferior.
+- Emprendimiento (art. 8). Una inversión de 30.000 € con un incremento de plantilla de 0,2 personas/año tiene una base máxima de 20.000 € y una deducción de 4.000 €.
