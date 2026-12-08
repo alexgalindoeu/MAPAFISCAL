@@ -1,5 +1,5 @@
 {
-  "nota": "Ofertas de afiliado de Mapafiscal (web/js/afiliados.js). Para encender una: pegar su enlace real en url, revisar textos y aviso con los que dé la entidad, poner activo: true y, la primera vez, afiliados: true en web/config.js. Las de ejemplo usan example.com y están apagadas. Sin datos del cálculo en la URL.",
+  "nota": "Ofertas de afiliado de Mapafiscal (web/js/afiliados.js; guía paso a paso en docs/afiliados.md). Para encender una: pegar su enlace real en url, revisar textos y aviso con los que dé la entidad, poner activo: true y, la primera vez, afiliados: true en web/config.js. Las de ejemplo usan example.com y están apagadas. Sin datos del cálculo en la URL.",
   "aportacion_plan": 1500,
   "nota_bloque": "Si contratas desde estos enlaces, Mapafiscal puede cobrar una comisión. No cambia ningún cálculo ni la información de la web.",
   "ofertas": [
@@ -14,8 +14,15 @@
       "texto_general": "Las aportaciones a planes de pensiones reducen la base del IRPF, con los límites de cada territorio.",
       "boton": "Ver el plan",
       "aviso": "Texto legal que facilite la entidad (rentabilidades pasadas, riesgos, comisiones).",
-      "reglas": { "marginal_min": 0.37, "ahorro_plan_min": 300 },
-      "zonas": ["calculadora", "planes-pensiones", "rescate"],
+      "reglas": {
+        "marginal_min": 0.37,
+        "ahorro_plan_min": 300
+      },
+      "zonas": [
+        "calculadora",
+        "planes-pensiones",
+        "rescate"
+      ],
       "prioridad": 30
     },
     {
@@ -28,8 +35,14 @@
       "texto": "Una gestoría revisa tu declaración y la presenta por ti.",
       "boton": "Ver la gestoría",
       "aviso": "",
-      "reglas": { "regimen": ["comun"] },
-      "zonas": ["calculadora"],
+      "reglas": {
+        "regimen": [
+          "comun"
+        ]
+      },
+      "zonas": [
+        "calculadora"
+      ],
       "prioridad": 20
     },
     {
@@ -42,8 +55,16 @@
       "texto": "Cuenta sin comisiones al domiciliar la nómina.",
       "boton": "Ver la cuenta",
       "aviso": "Condiciones y remuneración según la entidad.",
-      "reglas": { "con_nomina": true, "neto_mensual_min": 700, "neto_mensual_max": 2500 },
-      "zonas": ["calculadora", "sueldo-neto", "comparar-sueldo"],
+      "reglas": {
+        "con_nomina": true,
+        "neto_mensual_min": 700,
+        "neto_mensual_max": 2500
+      },
+      "zonas": [
+        "calculadora",
+        "sueldo-neto",
+        "comparar-sueldo"
+      ],
       "prioridad": 10
     },
     {
@@ -56,9 +77,112 @@
       "texto": "Un bróker hipotecario compara las ofertas de varios bancos por ti.",
       "boton": "Comparar hipotecas",
       "aviso": "Intermediario de crédito inmobiliario inscrito en el Banco de España (dato que facilite el bróker).",
-      "reglas": { "con_nomina": true, "neto_mensual_min": 1800 },
-      "zonas": ["calculadora", "vivienda"],
+      "reglas": {
+        "con_nomina": true,
+        "neto_mensual_min": 1800
+      },
+      "zonas": [
+        "calculadora",
+        "vivienda"
+      ],
       "prioridad": 15
+    },
+    {
+      "id": "plan-pensiones-cierre-ejemplo",
+      "categoria": "plan_pensiones",
+      "activo": false,
+      "anunciante": "Entidad de ejemplo",
+      "url": "https://example.com/plan-pensiones-cierre?ref=mapafiscal",
+      "titulo": "Aportar al plan antes del 31 de diciembre",
+      "texto": "Las aportaciones del año cuentan hasta el 31 de diciembre. Con {aportacion} más, el IRPF de este cálculo bajaría {ahorro}.",
+      "texto_general": "Las aportaciones a planes de pensiones del año cuentan hasta el 31 de diciembre, con los límites de cada territorio.",
+      "boton": "Ver el plan",
+      "aviso": "Texto legal que facilite la entidad (rentabilidades pasadas, riesgos, comisiones).",
+      "reglas": {
+        "marginal_min": 0.3,
+        "ahorro_plan_min": 300,
+        "mes_min": 10,
+        "mes_max": 12
+      },
+      "zonas": [
+        "calculadora",
+        "planes-pensiones"
+      ],
+      "prioridad": 35
+    },
+    {
+      "id": "facturacion-autonomos-ejemplo",
+      "categoria": "facturacion_autonomos",
+      "activo": false,
+      "anunciante": "Programa de facturación de ejemplo",
+      "url": "https://example.com/facturacion-autonomos?ref=mapafiscal",
+      "titulo": "Facturas y cuotas al día",
+      "texto": "Un programa de facturación para autónomos prepara facturas y te recuerda los trimestres.",
+      "boton": "Ver el programa",
+      "aviso": "",
+      "reglas": {
+        "con_actividad": true
+      },
+      "zonas": [
+        "autonomos",
+        "calculadora"
+      ],
+      "prioridad": 25
+    },
+    {
+      "id": "asesoria-autonomos-ejemplo",
+      "categoria": "asesoria_autonomos",
+      "activo": false,
+      "anunciante": "Asesoría de ejemplo",
+      "url": "https://example.com/asesoria-autonomos?ref=mapafiscal",
+      "titulo": "Asesoría para autónomos",
+      "texto": "Una asesoría online puede llevar tus declaraciones trimestrales y la renta de tu actividad.",
+      "boton": "Ver la asesoría",
+      "aviso": "",
+      "reglas": {
+        "regimen": [
+          "comun"
+        ],
+        "con_actividad": true
+      },
+      "zonas": [
+        "autonomos"
+      ],
+      "prioridad": 20
+    },
+    {
+      "id": "cuenta-remunerada-ejemplo",
+      "categoria": "cuenta_remunerada",
+      "activo": false,
+      "anunciante": "Banco de ejemplo",
+      "url": "https://example.com/cuenta-remunerada?ref=mapafiscal",
+      "titulo": "Cuenta remunerada",
+      "texto": "Si tienes ahorro, una cuenta remunerada o un depósito pueden pagar intereses. Esos intereses tributan en la base del ahorro.",
+      "boton": "Ver la cuenta",
+      "aviso": "La remuneración y sus condiciones son las del banco y pueden cambiar.",
+      "reglas": {
+        "con_capital": true
+      },
+      "zonas": [
+        "calculadora"
+      ],
+      "prioridad": 12
+    },
+    {
+      "id": "seguro-vida-ejemplo",
+      "categoria": "seguro_vida",
+      "activo": false,
+      "anunciante": "Aseguradora de ejemplo",
+      "url": "https://example.com/seguro-vida?ref=mapafiscal",
+      "titulo": "Seguro de vida",
+      "texto": "Si vas a pedir una hipoteca, compara también un seguro de vida: algunas entidades lo ofrecen como producto vinculado.",
+      "boton": "Comparar seguros",
+      "aviso": "Intermediario de seguros inscrito en la DGSFP (dato que facilite el mediador).",
+      "reglas": {},
+      "zonas": [
+        "vivienda"
+      ],
+      "prioridad": 8
     }
   ]
 }

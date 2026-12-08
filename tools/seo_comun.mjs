@@ -327,7 +327,8 @@ export function ponerHuecos(main) {
 export const ZONAS_AFILIADOS = [
   [/^\/sueldo-neto\//, "sueldo-neto"], [/^\/comparar-sueldo\//, "comparar-sueldo"],
   [/^\/irpf\/[a-z-]+\/planes-pensiones\/$/, "planes-pensiones"],
-  [/^\/rescate-plan-pensiones\//, "rescate"], [/^\/vivienda\//, "vivienda"]
+  [/^\/rescate-plan-pensiones\//, "rescate"], [/^\/vivienda\//, "vivienda"],
+  [/^\/autonomos\//, "autonomos"]
 ];
 export const zonaAfiliados = ruta => (ZONAS_AFILIADOS.find(([r]) => r.test(ruta)) || [])[1] || null;
 // Régimen del territorio de la ruta, si lo hay (para no ofrecer, p. ej., gestorías de régimen
