@@ -16,7 +16,7 @@ const jsonEmbebido =ruta => JSON.stringify(JSON.parse(leer(ruta))).replace(/<\//
 
 // La versión autónoma es siempre la demo: sin Supabase (ni supabase-js), sin pagos y sin
 // anuncios, aunque web/config.js esté configurado para producción.
-const FORZAR_DEMO = "window.MAPAFISCAL_CONFIG = Object.assign(window.MAPAFISCAL_CONFIG || {}, { demo: true, pagosActivos: false, anuncios: false, afiliados: false, informePago: false, informeAnuncio: false, informeAnuncioUnidad: \"\", informeAfiliado: null, pdfEspera: 0, analitica: false, goatcounterCodigo: \"\", adsenseCliente: \"\", adsenseHuecoCalc: \"\", adsenseHuecoComparar: \"\", adsenseHuecoRailIzq: \"\", adsenseHuecoRailDer: \"\", adsenseHuecoColComparar: \"\", adsenseHuecoColEscenarios: \"\", adsenseHuecoColNeto: \"\", adsenseHuecoColPensiones: \"\", adsenseHuecoColRescate: \"\", adsenseHuecoColConjunta: \"\", adsenseHuecoColPagadores: \"\", adsenseHuecoColBruto: \"\", adsenseHuecoColDeducciones: \"\", adsenseHuecoColMovil: \"\" });\n";
+const FORZAR_DEMO = "window.MAPAFISCAL_CONFIG = Object.assign(window.MAPAFISCAL_CONFIG || {}, { demo: true, pagosActivos: false, anuncios: false, afiliados: false, informePago: false, informeAnuncio: false, informeAnuncioUnidad: \"\", informeAfiliado: null, avisoDonativos: null, pdfEspera: 0, analitica: false, goatcounterCodigo: \"\", adsenseCliente: \"\", adsenseHuecoCalc: \"\", adsenseHuecoComparar: \"\", adsenseHuecoRailIzq: \"\", adsenseHuecoRailDer: \"\", adsenseHuecoColComparar: \"\", adsenseHuecoColEscenarios: \"\", adsenseHuecoColNeto: \"\", adsenseHuecoColPensiones: \"\", adsenseHuecoColRescate: \"\", adsenseHuecoColConjunta: \"\", adsenseHuecoColPagadores: \"\", adsenseHuecoColBruto: \"\", adsenseHuecoColDeducciones: \"\", adsenseHuecoColMovil: \"\" });\n";
 const SUPABASE_JS = /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@[^"]+"[^>]*><\/script>\n?/;
 // La demo nunca lleva anuncios.js: se quita entero (no se incrusta como irpfsim.js/app.js)
 // para que el HTML autónomo no contenga ni un rastro de "adsbygoogle" o "googlesyndication".
@@ -99,7 +99,7 @@ export function empaquetar() {
   sustituir('<script src="js/deducciones.js"></script>', "<script>\n" + leer("js/deducciones.js") + "</script>");
   sustituir('<script src="js/escenarios.js"></script>', "<script>\n" + leer("js/escenarios.js") + "</script>");
   // Las páginas legales, las de territorio y sueldo y las guías no van dentro: apuntan a la web publicada.
-  html = html.replace(/href="(legal|irpf|guias|vivienda|comparar-sueldo|sueldo-mensual|comparar-ofertas|irpf-\d{4}-vs-\d{4}|tipo-marginal-real|declaracion-conjunta|dos-pagadores|validacion)\//g, (m, dir) => `href="${WEB_PUBLICA}${dir}/`);
+  html = html.replace(/href="(legal|irpf|guias|vivienda|comparar-sueldo|sueldo-mensual|comparar-ofertas|irpf-\d{4}-vs-\d{4}|tipo-marginal-real|declaracion-conjunta|dos-pagadores|validacion|donar-y-desgravar)\//g, (m, dir) => `href="${WEB_PUBLICA}${dir}/`);
   return html;
 }
 
