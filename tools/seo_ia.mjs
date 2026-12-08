@@ -24,14 +24,58 @@ ${BOTS_IA.map(b => `User-agent: ${b}\nAllow: /`).join("\n\n")}
 `;
 }
 
-export function llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA = [], AUTONOMOS = null, RANKING = null, IMAGENES = [] }) {
+// ---- lectura de las páginas ya generadas (para llms.txt y llms-full.txt) -----------------
+// Todo sale del HTML que se publica: ningún texto nuevo, solo el que ya ve el lector.
+const plano = h => h.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+export function datosPagina(html) {
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  const res = html.match(/<p class="(?:respuesta-directa|entradilla)[^"]*"[^>]*>([\s\S]*?)<\/p>/);
+  const fecha = html.match(/<p class="actualizado">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/);
+  const faq = [];
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let j; try { j = JSON.parse(m[1]); } catch { continue; }
+    if (j["@type"] === "FAQPage") for (const q of j.mainEntity) faq.push([q.name, q.acceptedAnswer.text]);
+  }
+  return { titulo: h1 ? plano(h1[1]) : "", resumen: res ? plano(res[1]) : "", fecha: fecha ? fecha[1] : "", faq };
+}
+const sinTilde = t => t.replace(/\s+/g, " ");
+// Páginas con cifra por territorio o por sueldo (cientos): van al sitemap pero no al llms-full.txt.
+const PROGRAMATICA = /^\/(?:sueldo-neto\/[^/]+\/[^/]+|cuanto-me-devuelve\/[^/]+\/[^/]+|rescate-plan-pensiones\/[^/]+|dos-pagadores\/[^/]+|autonomos\/[^/]+|declaracion-conjunta\/[^/]+|comparar-sueldo\/[^/]+|irpf\/[^/]+\/deducciones\/[^/]+)\/$/;
+// llms-full.txt: el texto de las páginas clave en un solo fichero (título, fecha, respuesta directa
+// y preguntas frecuentes), para que un asistente lo lea de una vez y cite la URL de cada página.
+export function llmsFullTxt({ ficheros, urls }) {
+  const trozos = [];
+  for (const u of urls) {
+    if (PROGRAMATICA.test(u)) continue;
+    const html = ficheros.get(u.slice(1) + "index.html");
+    if (!html) continue;
+    const d = datosPagina(html);
+    if (!d.titulo) continue;
+    trozos.push(`## ${d.titulo}\n\nURL: ${SITIO}${u}${d.fecha ? `\nActualizado el ${d.fecha}` : ""}\n${d.resumen ? `\n${d.resumen}\n` : ""}${d.faq.length ? "\n" + d.faq.map(([q, a]) => `### ${sinTilde(q)}\n\n${sinTilde(a)}`).join("\n\n") + "\n" : ""}`);
+  }
+  return `# Mapafiscal (texto completo)
+
+> Calculadora gratuita del IRPF de España en sus 19 territorios fiscales. Este fichero reúne el texto de las páginas principales de ${SITIO}: título, fecha de actualización, respuesta directa y preguntas frecuentes, tal como se publican. Las cifras salen del motor de cálculo abierto con los parámetros de la norma oficial; cada página cita su fuente (BOE, boletines oficiales o AEAT). Son estimaciones informativas, no asesoramiento fiscal. Resumen con enlaces: ${SITIO}/llms.txt
+
+${trozos.join("\n")}`;
+}
+
+export function llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA = [], AUTONOMOS = null, RANKING = null, IMAGENES = [], ficheros = new Map(), urls = [] }) {
+  const enSitemap = new Set(urls);
+  const dePagina = (ruta, defecto) => { const h = ficheros.get(ruta.slice(1) + "index.html"); return h ? datosPagina(h) : { titulo: TITULOS[ruta] || defecto, resumen: "" }; };
+  const lineaPagina = (ruta, defecto) => { const d = dePagina(ruta, defecto); return `- [${d.titulo || defecto}](${SITIO}${ruta})${d.resumen ? ": " + d.resumen : ""}`; };
+  const fichas = c => urls.filter(u => u.startsWith(`/irpf/${SLUG[c]}/deducciones/`) && u !== `/irpf/${SLUG[c]}/deducciones/`).length;
+  const devuelve = urls.filter(u => /^\/cuanto-me-devuelve\/[^/]+\/$/.test(u));
+  const utiles = ["/rescate-plan-pensiones/", "/dos-pagadores/", "/declaracion-conjunta/", "/comparar-ofertas/", "/irpf-2025-vs-2026/", "/tipo-marginal-real/", "/sueldo-mensual/", "/widget/"].filter(u => enSitemap.has(u));
+  const acerca = ["/metodologia/", "/validacion/", "/sobre-mapafiscal/", "/contacto/"].filter(u => enSitemap.has(u));
+  const TITULOS = { "/validacion/": "Cómo comprobamos los cálculos" };
   const T = territorios.territorios;
   const est = guias.escalas.estatal_2025.tramos;
   const c30 = comparativas.comparativas["30000"];
   const barato = c30[0], caro = c30[c30.length - 1];
   const linea = c => {
     const tr = T[c].escala_combinada.tramos;
-    return `- [IRPF en ${T[c].nombre}](${SITIO}/irpf/${SLUG[c]}/): tramos del ${pctTipo(tr[0].tipo)} al ${pctTipo(tr[tr.length - 1].tipo)} en ${territorios.ejercicio}${conDeducciones.has(c) ? `; [deducciones](${SITIO}/irpf/${SLUG[c]}/deducciones/)` : ""}`;
+    return `- [IRPF en ${T[c].nombre}](${SITIO}/irpf/${SLUG[c]}/): tramos del ${pctTipo(tr[0].tipo)} al ${pctTipo(tr[tr.length - 1].tipo)} en ${territorios.ejercicio}`;
   };
   return `# Mapafiscal
 
@@ -45,8 +89,8 @@ Datos clave (${territorios.ejercicio}, actualizados el ${territorios.generado}):
 
 ## Herramientas
 
-- [Calculadora del IRPF](${SITIO}/index.html#calculadora): la renta con tu situación real, en cualquiera de los 19 territorios.
-- [Comparador de territorios](${SITIO}/index.html#comparar): la misma situación en los 19 territorios.
+- [Calculadora del IRPF](${SITIO}/#calculadora): la renta con tu situación real, en cualquiera de los 19 territorios.
+- [Comparador de territorios](${SITIO}/#comparar): la misma situación en los 19 territorios.
 - [Sueldo neto](${SITIO}/sueldo-neto/): de bruto a neto en 12 y 14 pagas.
 - [Dónde se paga menos IRPF](${SITIO}/comparar-sueldo/): ranking de los 19 territorios por sueldo.
 ${RANKING ? `
@@ -80,12 +124,28 @@ ${ORDEN_TERRITORIOS.map(c => `- [IRPF de un autónomo en ${NOMBRE_CORTO[c]}](${S
 
 ${ORDEN_TERRITORIOS.map(linea).join("\n")}
 
-## Otras páginas
+${conDeducciones.size ? `## Deducciones autonómicas
 
-- [¿Cuánto me devuelve Hacienda?](${SITIO}/cuanto-me-devuelve/): hijos, alquiler, hipoteca, discapacidad y donativos.
-- [Rescate del plan de pensiones](${SITIO}/rescate-plan-pensiones/)
-- [Declaración conjunta o individual](${SITIO}/declaracion-conjunta/)
-- [Glosario del IRPF](${SITIO}/glosario/): definiciones de los términos de la renta, con su artículo de la ley.
+Solo se publican las deducciones confirmadas con fuente oficial y con todos sus supuestos verificados.
+
+${ORDEN_TERRITORIOS.filter(c => conDeducciones.has(c)).map(c => `- [Deducciones del IRPF en ${NOMBRE_CORTO[c]}](${SITIO}/irpf/${SLUG[c]}/deducciones/): ${fichas(c)} deducciones con su norma`).join("\n")}
+
+` : ""}${devuelve.length ? `## ¿Cuánto me devuelve Hacienda?
+
+${enSitemap.has("/cuanto-me-devuelve/") ? lineaPagina("/cuanto-me-devuelve/", "¿Cuánto me devuelve Hacienda?") + "\n" : ""}${devuelve.map(u => lineaPagina(u, u)).join("\n")}
+
+` : ""}${enSitemap.has("/donar-y-desgravar/") ? `## Donar y desgravar
+
+${lineaPagina("/donar-y-desgravar/", "Donar y desgravar")}
+
+` : ""}## Otras calculadoras y comparativas
+
+${utiles.map(u => lineaPagina(u, u)).join("\n")}
+
+## Sobre el proyecto
+
+${acerca.map(u => lineaPagina(u, u)).join("\n")}
+- [Texto completo de las páginas principales](${SITIO}/llms-full.txt)
 - [Mapa del sitio](${SITIO}/sitemap.xml)
 `;
 }
