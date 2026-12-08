@@ -1,0 +1,25 @@
+Copyright © 2025-2026 Mapafiscal (mapafiscal.es). Todos los derechos reservados.
+
+Este repositorio es público para que se pueda consultar, pero no es software libre ni
+de código abierto. Que el código sea visible no concede ninguna licencia.
+
+Salvo las excepciones de abajo, queda prohibido, sin permiso previo y por escrito de
+Mapafiscal, copiar, reproducir, modificar, adaptar, distribuir, publicar, sublicenciar,
+vender o explotar de cualquier otra forma, en todo o en parte:
+
+  - el código fuente (motor de cálculo en R y en JavaScript, web, herramientas y tests);
+  - la recopilación y estructura de parámetros normativos (params/ y web/datos/);
+  - los textos, el diseño, la marca y los demás contenidos de la web.
+
+Excepciones:
+
+  1. Las imágenes por territorio (web/img/irpf/) y los datos del ranking de comunidades
+     (web/datos/ranking-irpf-*.csv y .json) se publican con licencia Creative Commons
+     Atribución 4.0 Internacional (CC BY 4.0), tal como se indica en la propia web:
+     https://creativecommons.org/licenses/by/4.0/deed.es
+  2. Las disposiciones legales y reglamentarias citadas (BOE, boletines autonómicos y
+     forales) no son objeto de propiedad intelectual (art. 13 del Texto Refundido de la
+     Ley de Propiedad Intelectual).
+  3. Las dependencias de terceros conservan sus propias licencias.
+
+Para pedir permiso: contacto@mapafiscal.es
