@@ -2,6 +2,7 @@
   "name": "mapafiscal",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "Calculadora y microsimulador del IRPF 2025 en los 19 territorios fiscales de España",
   "scripts": {
     "test": "node --test test/*.test.mjs",
