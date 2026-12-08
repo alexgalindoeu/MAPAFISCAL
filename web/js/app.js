@@ -1676,10 +1676,17 @@
   // mes (CFG.destacados: mes 0-11 -> clave; lo rellena Lanzamiento en web/config.js); sin esa
   // tabla, se destaca el comparador. Otras secciones añaden las suyas con
   // window.MAPAFISCAL_HERRAMIENTAS = { clave: { titulo, texto, href, icono } }.
+  // Texto de la tarjeta de donativos con los porcentajes de params (art. 19 Ley 49/2002).
+  function textoDonar() {
+    const d = P.estatal && P.estatal.deduccion_donativos && P.estatal.deduccion_donativos.ley49_2002;
+    return d ? `ONG verificadas en el BOE y cuánto te devuelve Hacienda: el ${Math.round(d.tramo1_porcentaje * 100)} % de los primeros ${eur0(d.tramo1_limite)} que dones antes del 31 de diciembre.`
+      : "ONG verificadas en el BOE y cuánto te devuelve Hacienda por donar antes del 31 de diciembre.";
+  }
   function herramientas() {
     return Object.assign({
       calculadora: { titulo: "Calculadora de la renta", texto: `¿A pagar o a devolver? Tu IRPF ${P.ejercicio} con tu situación real, al detalle y con las casillas de Renta Web.`, href: "#calculadora", icono: "calculadora" },
       comparar: { titulo: "Comparador de territorios", texto: "¿Cuánto ahorrarías en otra comunidad? Tu misma situación en los 19 territorios fiscales, en mapa y en ranking.", href: "#comparar", icono: "comparar" },
+      donar: { titulo: "Donar y desgravar", texto: textoDonar(), href: "donar-y-desgravar/", icono: "hucha" },
       clientes: { titulo: "Mis clientes", texto: "Para asesores y gestorías: tu cartera de clientes guardada y siempre recalculada.", href: "#clientes", icono: "cartera", plan: true }
     }, window.MAPAFISCAL_HERRAMIENTAS || {});
   }

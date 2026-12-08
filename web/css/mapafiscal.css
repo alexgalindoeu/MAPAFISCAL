@@ -1449,3 +1449,28 @@ body.escribiendo .barra-movil, body.escribiendo .ir-resultado { display: none !i
 .afiliado-txt { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-2); }
 .afiliado-btn { justify-self: start; margin-top: 4px; }
 .afiliado-aviso, .afiliados-nota { margin: 0; font-size: 12px; line-height: 1.4; color: var(--tinta-3); }
+
+/* ---- aviso de donativos de fin de año: tarjeta tipo notificación (js/ui.js) ---------------- */
+.aviso-don { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: min(360px, calc(100vw - 24px));
+  background: var(--superficie); color: var(--tinta); border: 1px solid var(--linea-2); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(13, 27, 34, .18), 0 2px 6px rgba(13, 27, 34, .08); padding: 16px 18px 14px;
+  opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
+.aviso-don.visible { opacity: 1; transform: none; }
+.aviso-don p { margin: 0; }
+.aviso-don-cuenta { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--marca-tinta); margin-bottom: 6px !important; }
+.aviso-don-cuenta b { font-weight: 600; }
+.aviso-don-tit { font-family: var(--display); font-stretch: 110%; font-weight: 800; font-size: 19px; line-height: 1.2; letter-spacing: -.01em; padding-right: 28px; }
+.aviso-don-txt { margin-top: 6px !important; font-size: 15px; line-height: 1.45; color: var(--tinta-2); }
+.aviso-don-txt b { color: var(--tinta); }
+.aviso-don-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px !important; }
+.aviso-don-cerrar { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--tinta-2); font-size: 22px; line-height: 1; cursor: pointer; }
+.aviso-don-cerrar:hover { background: var(--superficie-2); color: var(--tinta); }
+@media (max-width: 640px) {
+  .aviso-don { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
+  .aviso-don-cerrar { width: 44px; height: 44px; top: 2px; right: 2px; }
+}
+/* En la calculadora del móvil, por encima de la barra del resultado. */
+@media (max-width: 1039px) { body:has(#barra-movil:not([hidden])) .aviso-don { bottom: calc(84px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .aviso-don { transition: none; transform: none; } }
+@media print { .aviso-don { display: none !important; } }
