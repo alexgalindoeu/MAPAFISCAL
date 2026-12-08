@@ -43,7 +43,10 @@ export function validarEntidades(lista) {
       if (!dominioOficial(e.registro?.url)) errores.push(`${q}: verificada sin enlace a un registro oficial`);
       if (!FECHA.test(e.verificado_el ?? "")) errores.push(`${q}: verificada sin fecha de verificación`);
     }
-    if (e?.url_donar) { try { if (new URL(e.url_donar).protocol !== "https:") throw 0; } catch { errores.push(`${q}: url_donar no es https`); } }
+    for (const k of ["url_donar", "url_socio", "ley49_en_su_web"]) {
+      if (e?.[k]) { try { if (new URL(e[k]).protocol !== "https:") throw 0; } catch { errores.push(`${q}: ${k} no es https`); } }
+    }
+    if (e?.estado === "verificada" && !e.url_donar) errores.push(`${q}: verificada sin enlace directo para donar`);
     const c = e?.colaboracion?.tipo ?? "ninguna";
     if (!COLABORACIONES.includes(c)) errores.push(`${q}: tipo de colaboración no válido`);
     if (c !== "ninguna" && !FECHA.test(e.colaboracion?.desde ?? "")) errores.push(`${q}: colaboración sin fecha de inicio`);
@@ -66,4 +69,24 @@ export function etiquetaColaboracion(e) {
 
 export function cargarEntidades(ruta = new URL("../data/ong/entidades.json", import.meta.url)) {
   return JSON.parse(readFileSync(ruta, "utf8")).entidades;
+}
+
+// ---- Enlaces de salida ---------------------------------------------------------------
+// Parámetros UTM fijos: la ONG ve en su analítica cuántos donantes le llegan de Mapafiscal
+// (sin datos personales). Es la base para hablar de cualquier colaboración más adelante.
+export const UTM = { utm_source: "mapafiscal", utm_medium: "referral", utm_campaign: "donar-y-desgravar" };
+
+// Enlace directo al formulario de donación (o de socio), con los UTM añadidos.
+export function enlaceDonar(e, tipo = "donar") {
+  const base = tipo === "socio" ? e?.url_socio : e?.url_donar;
+  if (!base) return null;
+  const u = new URL(base);
+  for (const [k, v] of Object.entries(UTM)) if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+  if (!u.searchParams.has("utm_content")) u.searchParams.set("utm_content", tipo);
+  return u.toString();
+}
+
+// rel del enlace: «sponsored» si hay colaboración (pauta de Google) y «nofollow» si no.
+export function relEnlace(e) {
+  return (e?.colaboracion?.tipo ?? "ninguna") === "ninguna" ? "nofollow noopener" : "sponsored noopener";
 }

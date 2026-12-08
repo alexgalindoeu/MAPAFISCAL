@@ -1,7 +1,7 @@
 // Sección «Donar y desgravar»: validación de entidades (docs/11_ong_donativos.md).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validarEntidades, publicables, dominioOficial, cargarEntidades, etiquetaColaboracion } from "../tools/ong.mjs";
+import { validarEntidades, publicables, dominioOficial, cargarEntidades, etiquetaColaboracion, enlaceDonar, relEnlace } from "../tools/ong.mjs";
 
 const base = (o = {}) => ({
   id: "ejemplo", nombre: "Fundación Ejemplo", causa: "infancia", forma: "fundacion", ambito: "estatal",
@@ -39,6 +39,21 @@ test("toda colaboración lleva fecha y etiqueta visible", () => {
   assert.equal(etiquetaColaboracion(base({ colaboracion: { tipo: "captacion", desde: "2026-12-01" } })), "Colaboración");
   assert.equal(etiquetaColaboracion(base({ colaboracion: { tipo: "destacado", desde: "2026-12-01" } })), "Destacado");
   assert.equal(etiquetaColaboracion(base()), null);
+});
+
+test("una verificada necesita enlace directo para donar, y todos los enlaces en https", () => {
+  assert.match(validarEntidades([base({ url_donar: undefined })]).join(), /enlace directo/);
+  assert.match(validarEntidades([base({ url_socio: "http://ejemplo.org/socio" })]).join(), /url_socio/);
+});
+
+test("los enlaces de salida llevan los UTM de Mapafiscal y el rel según haya colaboración", () => {
+  const u = new URL(enlaceDonar(base({ url_donar: "https://ejemplo.org/donar?importe=50" })));
+  assert.equal(u.searchParams.get("importe"), "50");
+  assert.equal(u.searchParams.get("utm_source"), "mapafiscal");
+  assert.equal(u.searchParams.get("utm_content"), "donar");
+  assert.equal(enlaceDonar(base(), "socio"), null);
+  assert.equal(relEnlace(base()), "nofollow noopener");
+  assert.equal(relEnlace(base({ colaboracion: { tipo: "patrocinio", desde: "2026-12-01" } })), "sponsored noopener");
 });
 
 test("ids repetidos y valores fuera de catálogo se rechazan", () => {

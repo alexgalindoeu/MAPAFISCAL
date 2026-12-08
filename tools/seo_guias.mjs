@@ -397,6 +397,23 @@ function guiaPensiones(g) {
 // Ejemplos de 150 € y 500 € con el motor JS (deduccionesEstatales: Ley 49/2002, art. 69.1).
 const DONATIVOS_EJ = [150, 500];
 const T_DON = "ES-MD", SUELDO_DON = 30000;
+// Infografía «quién pone cada euro»: una barra por importe, con la parte que deduce Hacienda
+// y la que pones tú. HTML y CSS (no SVG) para que el texto no encoja en el móvil.
+function infografiaDonativos(l, importes, ded) {
+  const fila = x => {
+    const h = r2(ded(x, false)), tu = r2(x - h), ph = Math.round(h / x * 100);
+    return `<li class="ifg-fila"><span class="ifg-et">Donas <b>${eur(x)}</b></span>
+      <span class="ifg-barra" role="img" aria-label="${esc(`De ${eur(x)}, Hacienda te devuelve ${eur(h)} y tú pones ${eur(tu)}`)}"><span class="ifg-h" style="flex:${h}">${eur(h)}</span><span class="ifg-tu" style="flex:${tu}">${eur(tu)}</span></span>
+      <span class="ifg-pct">${ph} %</span></li>`;
+  };
+  const t1 = l.tramo1_limite;
+  return `<figure class="tarjeta infografia-donativos">
+    <h2 class="rotulo">Donas ${eur(t1)}, te cuesta ${eur(r2(t1 - ded(t1, false)))}</h2>
+    <p class="ayuda">Quién pone cada euro de tu donativo a una entidad de la Ley 49/2002. <span class="ifg-ley"><i class="ifg-h"></i>Te lo devuelve Hacienda</span> <span class="ifg-ley"><i class="ifg-tu"></i>Lo pones tú</span> · a la derecha, el porcentaje que pone Hacienda.</p>
+    <ol class="ifg-lista">${importes.map(fila).join("")}</ol>
+    <figcaption class="ayuda">Régimen común, donativo no recurrente, siempre que no pase del ${pctTipo(l.limite_base_liquidable_pct)} de tu base liquidable y tengas cuota suficiente. Si repites con la misma entidad tres años, lo que pase de ${eur(t1)} deduce el ${pctTipo(l.resto_porcentaje_recurrente)}.</figcaption>
+  </figure>`;
+}
 function guiaDonativos(g) {
   const d = g.donativos.estatal, l = d.ley49_2002;
   const ded = (x, rec) => Math.min(x, l.tramo1_limite) * l.tramo1_porcentaje + Math.max(0, x - l.tramo1_limite) * (rec ? l.resto_porcentaje_recurrente : l.resto_porcentaje);
@@ -412,6 +429,7 @@ function guiaDonativos(g) {
   const limite10 = r2(base.liquidacion.baseLiquidableGeneral * l.limite_base_liquidable_pct);
   const cuerpo = `
   <p class="entradilla">Los donativos y donaciones a ONG, fundaciones y demás entidades acogidas a la Ley 49/2002 de mecenazgo dan derecho a una deducción en la cuota del IRPF: no reducen la base, sino que se restan directamente del impuesto. Los primeros euros son los que más desgravan.</p>
+  ${infografiaDonativos(l, ejemplos, ded)}
   <div class="tarjeta">
     <h2 class="rotulo">Porcentajes y límites de la deducción por donativos</h2>
     <ul>
