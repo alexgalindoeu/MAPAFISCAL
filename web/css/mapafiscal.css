@@ -285,7 +285,9 @@ main:focus { outline: none; }
   background: var(--resalte); transform: skewX(var(--diagonal-inclinacion));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 14%, transparent); }
 .cinta-m, .tarjeta-resultado { position: relative; }
-.cinta-m::after, .tarjeta-resultado::after {
+/* La cinta ya no va en las tarjetas (ni en el resultado ni en «Tu territorio»): las destaca la
+   tipografía. Queda la clase .cinta-m para separadores, no para tarjetas. */
+.cinta-m::after {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
   --cinta-color: var(--marca);
   background: linear-gradient(112deg, var(--cinta-color) 0 22px, transparent 22px 24px, var(--resalte) 24px 40px,
@@ -520,11 +522,8 @@ details.mas:not([open]) summary { margin-bottom: 0; }
 /* ---- calculadora: resultado ------------------------------------------------- */
 .resultado { min-width: 0; }
 
-/* Cabecera del resultado: zona con diseño propio (cinta M arriba, esquina en ángulo y la
-   diagonal junto al rótulo). La cinta toma el color del resultado: a devolver o a pagar. */
-.tarjeta-resultado { overflow: hidden; padding-top: 24px; }
-.tarjeta-resultado.gana::after { --cinta-color: var(--gana); }
-.tarjeta-resultado.pierde::after { --cinta-color: var(--pierde); }
+/* Cabecera del resultado: la diagonal junto al rótulo y la cifra grande; sin franja de color. */
+.tarjeta-resultado { overflow: hidden; }
 .tarjeta-resultado .res-cab .rotulo { display: inline-flex; align-items: center; gap: 9px; }
 .res-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .res-cab .rotulo { margin: 0; }
@@ -617,11 +616,9 @@ details.mas:not([open]) summary { margin-bottom: 0; }
 .comp-resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
 @media (min-width: 860px) { .comp-resumen { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .comp-resumen > div { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; box-shadow: var(--sombra); min-width: 0; }
-/* «Tu territorio»: la tarjeta sigue siendo blanca; lo tuyo lo marcan la cinta M arriba (pata, trazo
-   amarillo, pata), la diagonal junto al rótulo y el filete de marca. El amarillo, solo de acento. */
-.comp-resumen > div.tu { position: relative; overflow: hidden; border-color: var(--marca-200); }
-.comp-resumen > div.tu::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
-  background: linear-gradient(112deg, var(--marca) 0 22px, transparent 22px 24px, var(--resalte) 24px 40px, transparent 40px 42px, var(--marca) 42px); }
+/* «Tu territorio»: se distingue de las otras tres por el tinte azul suave, el borde de marca y el
+   rótulo azul con la diagonal, sin franja de color. El amarillo, solo de acento. */
+.comp-resumen > div.tu { position: relative; overflow: hidden; background: var(--marca-50); border-color: var(--marca); }
 .comp-resumen > div.tu dt { display: flex; align-items: center; gap: 8px; color: var(--marca-tinta); }
 .comp-resumen > div.tu dt::before { content: ""; width: 11px; height: 9px; border-radius: 1px; flex: none; background: var(--resalte);
   transform: skewX(var(--diagonal-inclinacion)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 14%, transparent); }
@@ -1038,8 +1035,7 @@ body.con-informe { overflow: hidden; }
 .inf-sec { margin-top: 24px; break-inside: avoid-page; }
 .inf-sec h2 { font-family: var(--display); font-stretch: 108%; font-size: 16px; margin: 0 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--linea-2); }
 .inf-resumen { display: grid; gap: 12px; }
-.inf-cifra { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
-  border-left: 3px solid var(--marca); border-image: linear-gradient(to bottom, var(--resalte) 0 12px, var(--marca) 12px) 1; padding: 4px 0 4px 14px; }
+.inf-cifra { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
 .inf-cifra span { color: var(--tinta-2); }
 .inf-cifra b { font-family: var(--display); font-size: 32px; }
 .inf-cifra.gana b { color: var(--gana); }
@@ -1238,7 +1234,9 @@ input[aria-invalid="true"] { border-color: var(--pierde); box-shadow: 0 0 0 2px 
 .bn-oferta .rotulo { margin: 0 0 8px; }
 .bn-ofertas dd small { font-size: 12px; font-weight: 500; color: var(--tinta-3); }
 .bn-ofertas dd.bn-mes { font-size: 12.5px; font-weight: 500; color: var(--tinta-2); margin-top: 2px; }
-.bn-ofertas > div.gana { box-shadow: inset 0 3px 0 var(--gana); }
+/* La oferta que te deja más: tinte verde y rótulo verde (el color de «pagas menos» en toda la web). */
+.bn-ofertas > div.gana { background: var(--gana-suave); }
+.bn-ofertas > div.gana dt { color: var(--gana); font-weight: 600; }
 .bn-reparto { display: flex; }
 .bn-reparto i.bn-imp { background: var(--g-ss); border-radius: 0; }
 .bn-tabla td.num, .bn-tabla th.num { font-variant-numeric: tabular-nums; }

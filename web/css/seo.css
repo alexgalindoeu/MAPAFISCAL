@@ -73,12 +73,10 @@ body.pagina-seo { background: var(--superficie); color: var(--tinta); font: 16px
 .lista-enlaces a { color: var(--tinta); text-decoration: none; font-weight: 500; }
 .lista-enlaces a:hover { color: var(--marca); text-decoration: underline; }
 
-/* «En resumen»: la respuesta de la página, como entradilla destacada con filete. */
-/* Zona con diseño propio de la marca: tinte suave de cobalto, la pata azul de la M como filete
-   izquierdo (con su remate amarillo arriba), la esquina en ángulo y la diagonal antes del texto. */
+/* «En resumen»: la respuesta de la página, como entradilla destacada. Tinte suave de cobalto,
+   la esquina en ángulo y la diagonal antes del texto; sin filete de color en el borde. */
 .respuesta-directa { position: relative; font-size: 17px; line-height: 1.55; color: var(--tinta);
-  background: var(--marca-50); border-left: 3px solid var(--marca);
-  border-image: linear-gradient(to bottom, var(--resalte) 0 14px, var(--marca) 14px) 1;
+  background: var(--marca-50); border-radius: var(--radio);
   padding: 14px 22px 14px 18px; margin: 0 0 8px;
   clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%); }
 .respuesta-directa::before { margin-right: 10px; vertical-align: 1px; }
@@ -212,7 +210,7 @@ pre.widget-codigo { background: var(--superficie-2); border: 1px solid var(--lin
 }
 .ranking-tabla thead th[colspan] { text-align: center; border-bottom: 1px solid var(--linea-2); }
 .ranking-tabla tbody td:nth-child(3n+2) { border-left: 1px solid var(--linea-2); }
-.ranking-cita { margin: 8px 0 14px; padding: 2px 0 2px 18px; border-left: 3px solid var(--marca); }
+.ranking-cita { margin: 8px 0 14px; padding: 0; }
 .ranking-cita p { margin: 0; font-size: 1rem; color: var(--tinta); overflow-wrap: anywhere; max-width: 40em; }
 
 /* ---- Revisión de diseño (23-11-2026) ------------------------------------------------------- */
