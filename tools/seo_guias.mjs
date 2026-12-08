@@ -10,7 +10,7 @@ import {
   fecha, urlBoe, tablaEscala, combinarEscalas, citaFuente, layout, jsonLdMigas, jsonLdArticulo,
   jsonLdFaq, jsonLdDataset, bloqueFaq, migasHtml, respuestaDirecta, difEuros, tituloQueQuepa, bloqueCalculoRapido
 } from "./seo_comun.mjs";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -467,6 +467,7 @@ function guiaDonativos(g) {
   <div class="tarjeta">
     <h2 class="rotulo">Cómo se aplica en la declaración</h2>
     <p>Las entidades informan a Hacienda de los donativos que reciben, así que suelen aparecer ya en los datos fiscales del borrador. Comprueba que están todos, sobre todo si has donado a varias entidades, y guarda el certificado de cada una.</p>
+    <p>¿No sabes a quién donar? Mira las <a href="/donar-y-desgravar/">ONG que desgravan</a>, por causa y con enlace directo.</p>
   </div>
   ${cta("Calcula tu renta con tus donativos", HERRAMIENTA.calculadora)}`;
   const faq = [
@@ -781,4 +782,75 @@ export function paginasGuias(g, T) {
     canonical: "/guias/", breadcrumb: migasHtml(migas), main, generado: g.generado, css: ["/css/guias.css"],
     jsonld: [jsonLdMigas(migas)] }) });
   return salida;
+}
+
+// ---- «Donar y desgravar» (/donar-y-desgravar/) -------------------------------------------
+// ONG de data/ong/entidades.json (solo las publicables de tools/ong.mjs), agrupadas por causa,
+// con enlace directo para donar (UTM de Mapafiscal) y la prueba de que desgravan.
+// Ver docs/11_ong_donativos.md. Las cifras salen de params, como en la guía.
+import { cargarEntidades, publicables, enlaceDonar, relEnlace } from "./ong.mjs";
+export const RUTA_DONAR = "/donar-y-desgravar/";
+// Logotipo de cada entidad (web/img/ong/<id>.png|webp|svg), descargado de su web oficial.
+const logoOng = id => { for (const x of ["svg", "png", "webp"]) if (existsSync(join(WEB_G, "img", "ong", id + "." + x))) return "/img/ong/" + id + "." + x; return null; };
+const CAUSA_NOMBRE = { infancia: "Infancia", salud: "Salud", alimentacion: "Alimentación y pobreza", "medio-ambiente": "Medio ambiente",
+  animales: "Animales", cooperacion: "Cooperación internacional", discapacidad: "Discapacidad", mayores: "Personas mayores", otras: "Otras causas" };
+const FORMA_NOMBRE = { fundacion: "Fundación", "asociacion-utilidad-publica": "Asociación de utilidad pública", ongd: "ONG de desarrollo", "otra-ley-49": "Entidad de la Ley 49/2002" };
+export function paginaDonar(g) {
+  const d = g.donativos.estatal, l = d.ley49_2002;
+  const ded = (x, rec) => Math.min(x, l.tramo1_limite) * l.tramo1_porcentaje + Math.max(0, x - l.tramo1_limite) * (rec ? l.resto_porcentaje_recurrente : l.resto_porcentaje);
+  const ents = publicables(cargarEntidades());
+  const causas = Object.keys(CAUSA_NOMBRE).filter(c => ents.some(e => e.causa === c));
+  const boton = (e, tipo, txt, cls) => { const u = enlaceDonar(e, tipo); return u ? `<a class="btn ${cls} btn-sm" href="${esc(u)}" rel="${relEnlace(e)}" target="_blank" data-medir="ong_clic/${esc(e.id)}/${tipo}">${txt}</a>` : ""; };
+  const prueba = e => e.prueba === "oficial"
+    ? `<a href="${esc(e.registro.url)}" rel="nofollow noopener" target="_blank">${esc(e.registro.nombre)}</a>${/^DA /.test(e.registro.numero) ? "" : `, n.º ${esc(e.registro.numero)}`}`
+    : `según la propia entidad (<a href="${esc(e.ley49_en_su_web)}" rel="nofollow noopener" target="_blank">ver en su web</a>)`;
+  const ficha = e => `<li class="ong-ficha">
+      <div class="ong-cab">${logoOng(e.id) ? `<img class="ong-logo" src="${logoOng(e.id)}" alt="" width="120" height="40" loading="lazy">` : ""}<h3>${esc(e.nombre_corto || e.nombre)}</h3>${e.etiqueta ? `<span class="ong-etiqueta">${esc(e.etiqueta)}</span>` : ""}</div>
+      <p class="ong-legal">${esc(e.nombre)}${e.prueba === "oficial" && FORMA_NOMBRE[e.forma] ? ` · ${esc(FORMA_NOMBRE[e.forma])}` : ""}</p>
+      <p class="ong-prueba">Desgrava: ${prueba(e)}.</p>
+      <p class="ong-botones">${boton(e, "donar", "Donar", "btn-pri")} ${boton(e, "socio", "Hacerse socio", "btn-sec")}</p>
+    </li>`;
+  const t1 = l.tramo1_limite;
+  const cuerpo = `
+  <p class="entradilla">Si vas a donar, hazlo a una entidad acogida a la Ley 49/2002 de mecenazgo y Hacienda te devuelve buena parte en la renta. Aquí tienes ONG conocidas, por causa, con el enlace directo a su formulario de donación y la prueba de que desgravan.</p>
+  ${infografiaDonativos(l, [100, t1, 500, 1000], ded)}
+  <div class="tarjeta">
+    <h2 class="rotulo">Antes de donar</h2>
+    <ul>
+      <li><b>Cuenta en la renta del año en que donas.</b> Lo que dones hasta el 31 de diciembre entra en la declaración de ese año.</li>
+      <li><b>Pide el certificado de donativos</b> y da tu NIF: sin él, Hacienda no lo ve y no desgrava. Las entidades lo comunican a la AEAT y suele salir ya en tus datos fiscales.</li>
+      <li><b>Repite con la misma entidad:</b> si donas tres años seguidos un importe igual o mayor, lo que pase de ${eur(t1)} deduce el ${pctTipo(l.resto_porcentaje_recurrente)} en lugar del ${pctTipo(l.resto_porcentaje)}.</li>
+      <li>En el País Vasco y Navarra los porcentajes son otros: compruébalo con la <a href="${HERRAMIENTA.calculadora}">calculadora</a>.</li>
+    </ul>
+  </div>
+  ${causas.map(c => `<div class="tarjeta" id="${c}">
+    <h2 class="rotulo">${esc(CAUSA_NOMBRE[c])}</h2>
+    <ul class="ong-lista">${ents.filter(e => e.causa === c).map(ficha).join("")}</ul>
+  </div>`).join("")}
+  <div class="tarjeta">
+    <h2 class="rotulo">Cómo elegimos estas ONG</h2>
+    <p>Son entidades conocidas cuyos donativos desgravan. La prueba es, cuando existe, un registro o una norma oficial (el BOE o la propia Ley 49/2002), y si no, lo que la entidad dice en su web; en cada ficha pone cuál. Van por orden alfabético dentro de cada causa.</p>
+    <p><b>No cobramos nada por estos enlaces.</b> Si algún día una entidad patrocina un espacio, saldrá marcado como «Destacado» o «Colaboración», y nunca cobraremos un porcentaje de lo que dones. Los logotipos son de sus titulares y solo sirven para identificar a cada entidad. ¿Echas en falta una ONG? Escríbenos a <a href="mailto:contacto@mapafiscal.es">contacto@mapafiscal.es</a>.</p>
+  </div>
+  ${cta("Calcula cuánto te desgrava con tu sueldo", HERRAMIENTA.calculadora, ["Guía de la deducción por donativos", "/guias/deduccion-donativos/"])}`;
+  const faq = [
+    ["¿Qué ONG desgravan en la renta?", `Las acogidas a la Ley 49/2002 de mecenazgo: fundaciones, asociaciones declaradas de utilidad pública, ONG de desarrollo con esas formas y entidades como Cruz Roja o las de la Iglesia Católica. Con ellas te deduces el ${pctTipo(l.tramo1_porcentaje)} de los primeros ${eur(t1)} donados al año.`],
+    [`¿Cuánto me devuelve Hacienda si dono ${eur(t1)}?`, `${eur(r2(ded(t1, false)))}: el donativo te cuesta de verdad ${eur(r2(t1 - ded(t1, false)))}, siempre que tengas cuota suficiente.`],
+    ["¿Hasta cuándo puedo donar para que cuente en la renta?", "Hasta el 31 de diciembre: el donativo desgrava en la declaración del año en que lo haces."],
+    ["¿Ser socio desgrava igual que una donación puntual?", `Sí: las cuotas de socio son donativos. Y si mantienes el importe tres años seguidos con la misma entidad, lo que pase de ${eur(t1)} deduce el ${pctTipo(l.resto_porcentaje_recurrente)}.`],
+  ];
+  const h1 = "Donar y desgravar: ONG que desgravan en la renta";
+  const description = `ONG que desgravan en la renta, por causa, con enlace directo para donar. Donar ${euros(t1)} te cuesta ${euros(t1 - ded(t1, false))}: el ${pctTipo(l.tramo1_porcentaje)} lo devuelve Hacienda.`;
+  const migas = [["Inicio", "/"], ["Donar y desgravar", RUTA_DONAR]];
+  const main = `
+  <h1>${esc(h1)}</h1>
+  ${respuestaDirecta(`donar a una ONG acogida a la Ley 49/2002 desgrava el <b>${pctTipo(l.tramo1_porcentaje)}</b> de los primeros ${eur(t1)} al año y el ${pctTipo(l.resto_porcentaje)} del resto: donar ${eur(t1)} te cuesta <b>${eur(r2(t1 - ded(t1, false)))}</b>. Tienes hasta el 31 de diciembre para que cuente en la renta de este año.`)}
+  <div class="prosa">
+  ${cuerpo}
+  ${bloqueFaq(faq)}
+  </div>`;
+  return { ruta: RUTA_DONAR, html: layout({
+    title: tituloQueQuepa("Donar y desgravar: ONG que desgravan en la renta", "ONG que desgravan en la renta"), description, canonical: RUTA_DONAR,
+    breadcrumb: migasHtml(migas), main, generado: g.generado, css: ["/css/guias.css"],
+    jsonld: [jsonLdMigas(migas), jsonLdArticulo({ titulo: h1, descripcion: description, ruta: RUTA_DONAR, generado: g.generado }), jsonLdFaq(faq)] }) };
 }

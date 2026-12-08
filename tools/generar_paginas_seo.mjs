@@ -21,7 +21,7 @@ import { SITIO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, NOMBRE_CORTO, esc, textoPl
 import { robotsTxt, llmsTxt } from "./seo_ia.mjs";
 import { paginaDeducciones, CAMPO, conDe, conEn, conArticulo } from "./seo_deducciones.mjs";
 import { paginasFichasDeduccion, paramsDe } from "./seo_deduccion_ficha.mjs";
-import { paginasGuias, GUIAS } from "./seo_guias.mjs";
+import { paginasGuias, GUIAS, paginaDonar } from "./seo_guias.mjs";
 import { paginasSueldoNeto } from "./seo_sueldo_neto.mjs";
 import { paginaSueldoMensual, RUTA_SUELDO_MENSUAL } from "./seo_sueldo_mensual.mjs";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
@@ -493,6 +493,8 @@ export function generar({ conGit = false } = {}) {
   const gs = paginasGuias(guias, territorios);
   // primera aparición de los términos clave → glosario (como mucho 3 por página)
   for (const g of gs) pagina(g.ruta, g.ruta === "/guias/" ? g.html : enlazarGlosario(g.html));
+  // «Donar y desgravar»: ONG que desgravan, con enlace directo (docs/11_ong_donativos.md)
+  { const p = paginaDonar(guias); pagina(p.ruta, enlazarGlosario(p.html)); }
   // Sección «Vivienda» (/vivienda/): ejemplos con el motor JS sobre params.json
   const viv = paginasVivienda(guias);
   for (const v of viv) pagina(v.ruta, enlazarGlosario(v.html));
