@@ -615,9 +615,9 @@ details.mas:not([open]) summary { margin-bottom: 0; }
 .comp-resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
 @media (min-width: 860px) { .comp-resumen { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .comp-resumen > div { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; box-shadow: var(--sombra); min-width: 0; }
-/* «Tu territorio»: la tarjeta sigue siendo blanca; lo tuyo lo marcan la diagonal junto al rótulo y
-   el borde de marca, sin franja de color. El amarillo, solo de acento. */
-.comp-resumen > div.tu { position: relative; overflow: hidden; border-color: var(--marca-200); }
+/* «Tu territorio»: se distingue de las otras tres por el tinte azul suave, el borde de marca y el
+   rótulo azul con la diagonal, sin franja de color. El amarillo, solo de acento. */
+.comp-resumen > div.tu { position: relative; overflow: hidden; background: var(--marca-50); border-color: var(--marca); }
 .comp-resumen > div.tu dt { display: flex; align-items: center; gap: 8px; color: var(--marca-tinta); }
 .comp-resumen > div.tu dt::before { content: ""; width: 11px; height: 9px; border-radius: 1px; flex: none; background: var(--resalte);
   transform: skewX(var(--diagonal-inclinacion)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tinta) 14%, transparent); }
@@ -1233,6 +1233,9 @@ input[aria-invalid="true"] { border-color: var(--pierde); box-shadow: 0 0 0 2px 
 .bn-oferta .rotulo { margin: 0 0 8px; }
 .bn-ofertas dd small { font-size: 12px; font-weight: 500; color: var(--tinta-3); }
 .bn-ofertas dd.bn-mes { font-size: 12.5px; font-weight: 500; color: var(--tinta-2); margin-top: 2px; }
+/* La oferta que te deja más: tinte verde y rótulo verde (el color de «pagas menos» en toda la web). */
+.bn-ofertas > div.gana { background: var(--gana-suave); }
+.bn-ofertas > div.gana dt { color: var(--gana); font-weight: 600; }
 .bn-reparto { display: flex; }
 .bn-reparto i.bn-imp { background: var(--g-ss); border-radius: 0; }
 .bn-tabla td.num, .bn-tabla th.num { font-variant-numeric: tabular-nums; }
