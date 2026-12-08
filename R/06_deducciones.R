@@ -92,6 +92,14 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #       "contribuyente_o_descendientes"|"declarantes_o_descendientes"}
 #     miembros_uf_hijos_edad_max (base_max_por_miembro_uf): edad máxima de los hijos que
 #       cuentan como miembros de la UF (17 por defecto)
+#   valor_max_base (porcentaje_campo): si el gasto/valor supera ese importe no hay deducción
+#     (CyL, art. 9.g: vehículo de 40.000 € como máximo)
+#   base_maxima_por_unidad (porcentaje_campo): { campo: importe }: la base no pasa de la suma de
+#     importe x valor del campo en las personas del ámbito (CyL, art. 8.3: inversión computable
+#     según los empleos creados); sin esos campos a > 0 la base es 0
+#   minora_incremento_guarderia_estatal (porcentaje_campo): resta del límite y de la deducción el
+#     incremento de la deducción estatal por maternidad por guardería (art. 81.2; CyL, art. 5.1),
+#     con el tope del gasto efectivo
 #   porcentaje_cuota_autonomica: sobre_cuota_liquida_autonomica (cuota íntegra autonómica
 #     menos el resto de deducciones autonómicas y la parte autonómica de las estatales);
 #     base_max_progenitores_descendientes (suma de bases imponibles de los declarantes y de los
@@ -501,6 +509,12 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       # de la base imponible general + la del ahorro (0435 + 0460) (Madrid, art. 8: 20 %)
       umb <- g(d, "pagos_min_pct_base_imponible")
       if (!is.null(umb) && !(base > umb * base_imp)) base <- 0
+      vmb <- g(d, "valor_max_base")
+      if (!is.null(vmb) && base > vmb) base <- 0
+      bpu <- g(d, "base_maxima_por_unidad")
+      if (!is.null(bpu))
+        base <- min(base, sum(vapply(names(bpu), function(cu)
+          bpu[[cu]] * sum(vapply(ambito, function(p) p[[cu]] %||% 0, numeric(1))), numeric(1))))
       if (!is.null(g(d,"base_maxima"))) base <- min(base, g(d,"base_maxima"))
       bpl <- g(d, "base_max_pct_base_liquidable")   # p. ej. donativos: 10 % de la base liquidable
       if (!is.null(bpl)) base <- min(base, bpl * base_total)
@@ -527,6 +541,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       if (!is.null(lpa) && !is.null(lim)) {
         lim <- lim + max(0, length(desc) - 1) * lpa
         if (ind_compartido) lim <- lim / n_prog
+      }
+      if (isTRUE(g(d, "minora_incremento_guarderia_estatal"))) {
+        inc_g <- maternidad_estatal(hogar, P, modo, declarante_id)$incremento_guarderia
+        if (!is.null(lim)) lim <- max(0, lim - inc_g)
+        val <- min(val, max(0, base * porc - inc_g))
       }
       if (!is.null(lim)) val <- min(val, lim)
       tpc <- g(d, "limite_pct_cuota_autonomica")
@@ -778,6 +797,25 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   list(detalle = det, total = red2(total), estado = "cargado")
 }
 
+# Deducción por maternidad (art. 81 LIRPF) del declarante que se liquida: devuelve si aplica, su
+# importe total y el incremento por gastos de guardería (art. 81.2), que algunas deducciones
+# autonómicas (Castilla y León, art. 5.1) restan de la suya.
+maternidad_estatal <- function(hogar, P, modo = "conjunta", declarante_id = NULL) {
+  dm <- P$estatal$deduccion_maternidad
+  decs <- declarantes(hogar)
+  ind_compartido <- modo != "conjunta" && length(decs) > 1 && !is.null(declarante_id)
+  trabaja <- function(m) !is.null(m$trabajo) || !is.null(m$actividades)
+  hijos_menores_3 <- sum(vapply(descendientes(hogar), function(d) d$edad < 3, logical(1)))
+  madre_trabaja <- if (ind_compartido) {
+    titular <- Filter(trabaja, decs)
+    length(titular) > 0 && identical(titular[[1]]$id, declarante_id)
+  } else any(vapply(decs, trabaja, logical(1)))
+  if (!(hijos_menores_3 > 0 && madre_trabaja)) return(list(aplica = FALSE, importe = 0, incremento_guarderia = 0))
+  guarderia <- sum(vapply(hogar$miembros, function(m) m$gastos_guarderia %||% 0, numeric(1)))
+  inc <- if (guarderia > 0) min(guarderia, dm$incremento_guarderia * hijos_menores_3) else 0
+  list(aplica = TRUE, importe = hijos_menores_3 * dm$importe_anual + inc, incremento_guarderia = inc)
+}
+
 # Deducciones "impropias" (art. 81 y 81 bis): maternidad, familia numerosa,
 # discapacidad de familiares a cargo. Pueden generar devolución.
 deducciones_impropias <- function(hogar, P, rentas, modo = "conjunta", declarante_id = NULL) {
@@ -790,16 +828,9 @@ deducciones_impropias <- function(hogar, P, rentas, modo = "conjunta", declarant
 
   # Maternidad (art. 81): corresponde a la madre que trabaja. El motor no registra el
   # sexo: en individual se atribuye al primer progenitor con actividad (una sola vez).
-  hijos_menores_3 <- sum(vapply(descendientes(hogar), function(d) d$edad < 3, logical(1)))
-  madre_trabaja <- if (ind_compartido) {
-    titular <- Filter(trabaja, decs)
-    length(titular) > 0 && identical(titular[[1]]$id, declarante_id)
-  } else any(vapply(decs, trabaja, logical(1)))
-  if (hijos_menores_3 > 0 && madre_trabaja) {
-    dm <- e$deduccion_maternidad
-    val <- hijos_menores_3 * dm$importe_anual
-    guarderia <- sum(vapply(hogar$miembros, function(m) m$gastos_guarderia %||% 0, numeric(1)))
-    if (guarderia > 0) val <- val + min(guarderia, dm$incremento_guarderia * hijos_menores_3)
+  mat <- maternidad_estatal(hogar, P, modo, declarante_id)
+  if (mat$aplica) {
+    val <- mat$importe
     det$maternidad <- red2(val); total <- total + val
     registrar_aviso("Deducción por maternidad: estado PROVISIONAL.")
   }

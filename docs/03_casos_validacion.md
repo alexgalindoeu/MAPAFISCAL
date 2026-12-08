@@ -204,20 +204,42 @@ Codificadas en `tests/testthat/test-ded-cyl.R`. 8 deducciones (de ~18).
 | Familia numerosa (3) | **600 €** en general; **1.500 €** con 4 descendientes; **2.500 €** con 5, más **1.000 €** por cada descendiente desde el sexto (`hijos_desde_orden: 6`); **+600 €** si algún cónyuge o descendiente tiene discapacidad ≥ 65 % (`requiere_discapacidad_65_de`). Sin límite de renta; prorrateo |
 | Alquiler vivienda habitual jóvenes (7.4) | 20 %, límite 459 €, ≤ 35 años, *(base − mínimo) ≤ 18.900 / 31.500* (art. 10.1) |
 | Cuidado de hijos — empleada de hogar (5.1) | 30 %, límite 322 €; hijo < 4 años, progenitores que trabajan, *(base − mínimo) ≤ 18.900 / 31.500*; a elegir con la de escuela infantil (`grupo`) |
-| Cuidado de hijos — escuela infantil de la Comunidad (5.1) | 100 %, límite 1.320 €; mismos requisitos (🟡 no resta el incremento estatal por guardería del art. 81.2 LIRPF) |
+| Cuidado de hijos — escuela infantil de la Comunidad (5.1) | 100 %, límite 1.320 €; mismos requisitos. Al gasto y al límite se les resta el incremento estatal por guardería (art. 81.2 LIRPF), con el tope del gasto efectivo (campo `minora_incremento_guarderia_estatal`) |
 | Cuotas SS de empleada de hogar (5.2) | 15 %, límite 300 €, con hijo < 4 años, *(base − mínimo) ≤ 18.900 / 31.500* |
 | Discapacidad del contribuyente ≥ 65 años, grado 33-64 % (6) | 300 €, *(base − mínimo) ≤ 18.900 / 31.500* |
 | Discapacidad del contribuyente ≥ 65 años, grado ≥ 65 % (6) | 656 € |
 | Discapacidad del contribuyente < 65 años, grado ≥ 65 % (6) | 300 € |
+| Fomento del emprendimiento (8) | 20 % de lo invertido, máximo 10.000 €; la inversión computable es 100.000 € por persona/año de plantilla creada + 50.000 € por contrato de autónomo dependiente + 50.000 € por alta de familiar colaborador (`base_maxima_por_unidad`); sin empleo creado, nada |
+| Movilidad sostenible (9.g) | 15 %, máximo 4.000 €; el valor de adquisición, impuestos incluidos, no puede superar 40.000 € (`valor_max_base`). 🟡 No resta la deducción estatal de la DA 58.ª LIRPF (el motor no la calcula) |
 
 **Pendientes:** partos/adopciones múltiples (4.4 — es un % de la deducción por
 nacimiento, acoplada), gastos de adopción, deducciones de inversión y donativos,
-vivienda joven en el medio rural (condicionada a municipio), movilidad sostenible.
+vivienda joven en el medio rural (condicionada a municipio).
 
 **DSL:** se añadieron las puertas `descendiente_edad_max` (exige un descendiente por
 debajo de una edad) y `requiere_discapacidad_grado` (`"33_64"` / `"65_mas"`). *(2026-09-26)*
 `hijos_desde_orden` en `fija_por_hijo` y la puerta `requiere_discapacidad_65_de`
 (`"declarantes_o_descendientes"` o `"contribuyente_o_descendientes"`).
+
+### Cálculo a mano: escuela infantil, emprendimiento y movilidad (2026-12-08)
+
+Fuente: DL 1/2013, versión consolidada del BOE vigente en 2025 (arts. 5.1.b, 8 y 9.g).
+
+- **Escuela infantil (art. 5.1.b).** Declarante de 34 años con 18.000 € de sueldo y un hijo de
+  2 años; gasto en escuela infantil 3.000 €. Sin gasto de guardería en la ficha del hijo no hay
+  incremento estatal: min(3.000; 1.320) = **1.320 €**. Con 800 € de guardería el incremento estatal
+  (art. 81.2: min(800; 1.000 × 1 hijo < 3) = 800) reduce el límite a 1.320 − 800 = **520 €**. Con
+  5.000 € de guardería el incremento se topa en 1.000 € y el límite queda en **320 €**. Con un
+  gasto de solo 1.000 € y 800 € de guardería, el tope del gasto efectivo manda: 1.000 − 800 = **200 €**.
+- **Emprendimiento (art. 8).** Inversión de 80.000 € con 0,3 personas/año de aumento de plantilla:
+  inversión computable 0,3 × 100.000 = 30.000; 20 % de 30.000 = **6.000 €**. Con 1 persona/año: base
+  80.000, 20 % = 16.000 → tope **10.000 €**. Con 0,5 familiares colaboradores y 20.000 € invertidos:
+  computable 25.000 ≥ 20.000 → 20 % = **4.000 €**. Sin empleo creado, **ninguna** deducción.
+- **Movilidad sostenible (art. 9.g).** Vehículo de 26.000 €: 15 % = **3.900 €**. De 40.000 €: 15 % =
+  6.000 → tope **4.000 €**. De 45.000 € (o 40.001 €): supera el valor máximo, **0 €**. Queda
+  pendiente restar la deducción estatal de la DA 58.ª (el motor no la calcula; en esos casos la
+  deducción autonómica puede salir hasta 3.000 € de más). Casos de `tools/validar_js.R`:
+  `cl_escuela_inc_3000`, `cl_escuela_inc_1000`, `rap_cl*`.
 
 ### Cotejo con la fuente (2026-09-26, issue #16)
 
@@ -2740,7 +2762,7 @@ un declarante de 40 años y 60.000 € de sueldo salvo que se diga otra cosa (te
   15 % de 10.000 = 1.500 → **1.000 €**. Art. 2.12: 20 % de 10.000 = **2.000 €** (tope 3.000).
 - **Castilla-La Mancha.** Arts. 10, 11 y 11 bis: 15 % de 1.000 = **150 €** cada una. Art. 12 sexies:
   20 % de 30.000 → **4.000 €**. Art. 12 septies: 20 % de 10.000 = **2.000 €**.
-- **Castilla y León.** Art. 8: 20 % de 30.000 = **6.000 €** (tope 10.000). Art. 9.c-e (20.000 € de
+- **Castilla y León.** Art. 8: 20 % de 30.000 = **6.000 €** (tope 10.000; con 1 persona/año de plantilla creada). Art. 9.c-e (20.000 € de
   sueldo, base − mínimo < 18.900): 15 % de 1.000 = **150 €**; con 60.000 € → nada. Art. 9.f (sin
   límite de renta): **150 €**. Art. 9.g: 15 % de 40.000 = 6.000 → **4.000 €**.
 - **Cataluña.** Art. 612-5: intereses de 800 € → **800 €**. Art. 612-8: 15 % de 1.000 = **150 €**
