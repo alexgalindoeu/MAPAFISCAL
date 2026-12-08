@@ -8,7 +8,7 @@
 .pagina-seo .prosa ul { padding-left: 20px; margin: 8px 0; }
 .pagina-seo .prosa li { margin: 4px 0; }
 
-.ficha-deduccion .supuesto { border-left: 3px solid var(--marca); padding: 6px 0 6px 12px; margin: 10px 0; }
+.ficha-deduccion .supuesto { padding: 6px 0; margin: 10px 0; }
 .ficha-deduccion .supuesto-importe { font-weight: 600; margin: 0 0 4px; }
 .ficha-deduccion .fuente { font-size: 13px; color: var(--tinta-3); margin-top: 12px; overflow-wrap: anywhere; }
 .pagina-seo a[rel="noopener"] { overflow-wrap: anywhere; }
@@ -37,8 +37,7 @@
   border-top: 1px solid var(--linea); }
 .ficha-req .rotulo + .supuesto { border-top: 0; padding-top: 4px; }
 @media (min-width: 760px) { .ficha-req .supuesto:has(.supuesto-req) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
-.supuesto-cifra { border-left: 3px solid var(--marca); border-image: linear-gradient(to bottom, var(--resalte) 0 12px, var(--marca) 12px) 1;
-  padding: 2px 0 2px 14px; }
+.supuesto-cifra { padding: 2px 0; }
 .pagina-seo .prosa .supuesto-num { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
   color: var(--marca-tinta); margin: 0 0 6px; }
 .pagina-seo .prosa .supuesto-cifra .supuesto-importe { font-family: var(--display); font-stretch: 106%; font-size: clamp(18px, 2.1vw, 21px);

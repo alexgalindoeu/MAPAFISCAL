@@ -21,20 +21,23 @@ y la de impresión): usa siempre los tokens, nunca colores sueltos.
 1. **La diagonal**: paralelogramo amarillo inclinado («/», `--diagonal-inclinacion`) de
    ~11×9 px. Clase `.diagonal-m` (en `::before`). Ya en `.antetitulo`, el rótulo
    «Resultado», el chip «Te puede interesar» y «En resumen» de las páginas SEO.
-2. **La cinta M**: filete superior de 4 px, azul con un tramo amarillo en diagonal (pata,
-   trazo, pata). Clase `.cinta-m` (usa `::after`; color con `--cinta-color`). En el
-   separador de cabecera SEO (`.actualizado`) va en versión corta.
+2. **La cinta M**: filete de 4 px, azul con un tramo amarillo en diagonal (pata, trazo,
+   pata). Clase `.cinta-m` (usa `::after`; color con `--cinta-color`). **Solo en
+   separadores** (cabecera SEO `.actualizado`, informe PDF), **nunca en el borde de una
+   tarjeta**: decisión del dueño (12-2026), las franjas de color en el borde superior o
+   izquierdo de las tarjetas son un tic. Para destacar una tarjeta, jerarquía tipográfica
+   (cifra grande en la letra de titulares) y, como mucho, el borde de marca.
 3. **El corte M**: esquina superior derecha cortada en ángulo (`--corte`, 18 px), con
    `clip-path`. Clase `.corte-m`. Solo en tarjetas destacadas, no en todas.
 
 ## Zonas con diseño propio
 
-- **Resultado de las herramientas** (`.tarjeta-resultado`): cinta M (verde/teja si sale a
-  devolver/pagar), corte M y diagonal junto al rótulo.
+- **Resultado de las herramientas** (`.tarjeta-resultado`): corte M y diagonal junto al
+  rótulo; la cifra grande lleva el énfasis (sin franja de color arriba).
 - **Mini-calculadora de la portada** (`.minicalc`): ya no es tarjeta; ver «Páginas insignia».
 - **Cabecera de las páginas editoriales** (`/irpf/…`, guías, vivienda, comparativas):
-  separador con cinta M y el bloque «En resumen» con tinte `--marca-50`, filete izquierdo
-  azul rematado en amarillo, diagonal y corte M.
+  separador con cinta M y el bloque «En resumen» con tinte `--marca-50`, diagonal y corte M
+  (sin filete de color en el borde).
 
 ## Páginas insignia (personalidad propia)
 
@@ -63,7 +66,7 @@ La portada se reconoce como Mapafiscal sin ver el logo. Usa estos recursos; no l
 ## Más zonas con los recursos de la M (segunda tanda)
 
 - **Comparador** (`#comparar`): la tarjeta «Tu territorio» (`.comp-resumen > div.tu`) es blanca
-  como las demás, con la cinta M arriba, la diagonal junto al rótulo y filete `--marca-200`. La
+  como las demás, con la diagonal junto al rótulo y borde `--marca-200` (sin cinta arriba). La
   leyenda del mapa (`.tarjeta-mapa .leyenda`) es el pie de la tarjeta: filete con la cinta M corta
   al principio y la rampa y la muestra de «tu territorio» inclinadas como el trazo de la M (solo en
   `#comparar`; la portada tiene la suya).
