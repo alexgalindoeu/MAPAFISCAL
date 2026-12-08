@@ -22,6 +22,9 @@ export function configWeb() {
   return window.MAPAFISCAL_CONFIG || {};
 }
 const REDES_HTML = UI.htmlRedes(configWeb().redes);
+// Enlace de texto al canal de YouTube en la columna «Mapafiscal» del pie (si hay URL en web/config.js).
+const URL_YOUTUBE = (configWeb().redes || {}).youtube || "";
+const ENLACE_YOUTUBE = /^https:\/\//.test(URL_YOUTUBE) ? `<li><a href="${URL_YOUTUBE}" rel="me noopener" target="_blank">Vídeos en YouTube</a></li>` : "";
 
 // ---- slugs (solo para la URL; el nombre mostrado sale siempre de los datos) ----
 export const SLUG = {
@@ -187,7 +190,9 @@ export function fecharContenido(ficheros, registro, { generados, hoy, previa = (
 // Organización editora: va en todas las páginas (mismo @id que en la portada).
 export const ORGANIZACION = {
   "@context": "https://schema.org", "@type": "Organization", "@id": SITIO + "/#organizacion",
-  name: "Mapafiscal", url: SITIO + "/", logo: SITIO + "/iconos/icono-512.png"
+  name: "Mapafiscal", url: SITIO + "/", logo: SITIO + "/iconos/icono-512.png",
+  // perfiles oficiales (los de web/config.js con URL): Google enlaza así la web con sus redes
+  sameAs: Object.values(configWeb().redes || {}).filter(u => /^https:\/\//.test(u || ""))
 };
 
 export function jsonLdArticulo({ titulo, descripcion, ruta, generado }) {
@@ -436,7 +441,7 @@ ${huecoAfiliados(canonical)}<aside class="contenedor pagina-seo-confianza" aria-
   <div class="contenedor pie-in">
     <p><b>Mapafiscal</b> ofrece estimaciones con fines informativos. No es una liquidación oficial ni asesoramiento fiscal.</p>
     ${REDES_HTML}
-    <nav class="pie-nav" aria-label="Más de Mapafiscal"><div class="pie-col"><p class="pie-tit">Calcula</p><ul><li><a href="/sueldo-neto/">Sueldo neto según tu bruto</a></li><li><a href="/cuanto-me-devuelve/">¿Cuánto me devuelve Hacienda?</a></li><li><a href="/rescate-plan-pensiones/">Rescatar el plan de pensiones</a></li><li><a href="/dos-pagadores/">Dos pagadores: ¿me toca pagar?</a></li><li><a href="/comparar-ofertas/">Comparar dos ofertas de trabajo</a></li></ul></div><div class="pie-col"><p class="pie-tit">Descubre</p><ul><li><a href="/comparar-sueldo/">Dónde se paga menos IRPF</a></li><li><a href="/irpf/">IRPF de tu comunidad</a></li><li><a href="/declaracion-conjunta/">¿Conjunta o individual?</a></li><li><a href="/guias/">Guías del IRPF</a></li></ul></div><div class="pie-col"><p class="pie-tit">Mapafiscal</p><ul><li><a href="/sobre-mapafiscal/">Sobre Mapafiscal</a></li><li><a href="/validacion/">Cómo comprobamos los cálculos</a></li><li><a href="/contacto/">Contacto</a></li></ul></div></nav>
+    <nav class="pie-nav" aria-label="Más de Mapafiscal"><div class="pie-col"><p class="pie-tit">Calcula</p><ul><li><a href="/sueldo-neto/">Sueldo neto según tu bruto</a></li><li><a href="/cuanto-me-devuelve/">¿Cuánto me devuelve Hacienda?</a></li><li><a href="/rescate-plan-pensiones/">Rescatar el plan de pensiones</a></li><li><a href="/dos-pagadores/">Dos pagadores: ¿me toca pagar?</a></li><li><a href="/comparar-ofertas/">Comparar dos ofertas de trabajo</a></li></ul></div><div class="pie-col"><p class="pie-tit">Descubre</p><ul><li><a href="/comparar-sueldo/">Dónde se paga menos IRPF</a></li><li><a href="/irpf/">IRPF de tu comunidad</a></li><li><a href="/declaracion-conjunta/">¿Conjunta o individual?</a></li><li><a href="/guias/">Guías del IRPF</a></li></ul></div><div class="pie-col"><p class="pie-tit">Mapafiscal</p><ul><li><a href="/sobre-mapafiscal/">Sobre Mapafiscal</a></li><li><a href="/validacion/">Cómo comprobamos los cálculos</a></li><li><a href="/contacto/">Contacto</a></li>${ENLACE_YOUTUBE}</ul></div></nav>
     <p class="pie-sec pie-fechas">Normativa revisada el <time datetime="${esc(generado)}">${esc(fecha(generado))}</time> · Contenido actualizado el <time datetime="${MARCA_FECHA}">${MARCA_FECHA_LARGA}</time>${ejercicio ? ` · Ejercicio ${esc(ejercicio)} (renta que se declara en ${esc(+ejercicio + 1)})` : ""}</p>
     <p class="pie-sec pie-legal"><a href="/legal/aviso-legal.html">Aviso legal</a> · <a href="/legal/privacidad.html">Privacidad</a> · <a href="/legal/condiciones.html">Condiciones</a> · <a href="/legal/cookies.html">Cookies</a></p>
   </div>
