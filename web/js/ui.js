@@ -283,7 +283,7 @@
       }, { passive: true });
     }
 
-    montarAvisoDonativos(doc, cfg);
+    montarAvisoDonativos(doc);
 
     // Redes del pie (las páginas generadas ya las llevan en el HTML)
     const pie = doc.querySelector(".pie-in");
@@ -324,13 +324,15 @@
       <p class="aviso-don-acc"><a class="btn btn-pri" href="${esc(a.url)}" data-medir="aviso_donativos_clic">Elige una ONG</a>${a.guia ? `<a class="btn btn-txt" href="${esc(a.guia)}" data-medir="aviso_donativos_guia">Cómo se hace</a>` : ""}</p>
     </aside>`;
   }
-  function montarAvisoDonativos(doc, cfg) {
-    const a = cfg.avisoDonativos;
-    if (!a || !a.url || !/^https?:$/.test(doc.location.protocol) || doc.location.pathname.replace(/index\.html$/, "") === a.url) return;
-    let e = estadoAvisoDonativos(a, new Date());
-    if (!e) return;
-    try { if (global.localStorage.getItem(CLAVE_AVISO + e.anio)) return; } catch (err) { /* sin almacenamiento: sale */ }
+  // La configuración se lee al cabo de la espera: en las páginas generadas ui.js se ejecuta antes
+  // que config.js (los dos con defer), así que al montar todavía no está.
+  function montarAvisoDonativos(doc) {
     setTimeout(() => {
+      const a = (global.MAPAFISCAL_CONFIG || {}).avisoDonativos;
+      if (!a || !a.url || !/^https?:$/.test(doc.location.protocol) || doc.location.pathname.replace(/index\.html$/, "") === a.url) return;
+      let e = estadoAvisoDonativos(a, new Date());
+      if (!e) return;
+      try { if (global.localStorage.getItem(CLAVE_AVISO + e.anio)) return; } catch (err) { /* sin almacenamiento: sale */ }
       doc.body.insertAdjacentHTML("beforeend", htmlAvisoDonativos(a, e));
       const el = doc.body.lastElementChild;
       global.requestAnimationFrame(() => el.classList.add("visible"));
