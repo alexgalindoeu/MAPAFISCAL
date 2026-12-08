@@ -89,6 +89,7 @@
     ] },
     { grupo: "Planificar", items: [
       { titulo: "Ahorra antes del 31 de diciembre", texto: "Plan de pensiones y donativos: cuánto te rebajan el IRPF de este año.", href: "#plan-pensiones", icono: "hucha" },
+      { titulo: "Donar y desgravar", texto: "ONG verificadas y cuánto te devuelve Hacienda por donar.", href: "/donar-y-desgravar/", icono: "hucha" },
       { titulo: "Rescatar el plan de pensiones", texto: "Cuánto tributa sacarlo de golpe, en renta o repartido en años.", href: "#rescate-plan", icono: "rescate" }
     ] },
     { grupo: "Guías y páginas", items: [
@@ -282,6 +283,8 @@
       }, { passive: true });
     }
 
+    montarAvisoDonativos(doc, cfg);
+
     // Redes del pie (las páginas generadas ya las llevan en el HTML)
     const pie = doc.querySelector(".pie-in");
     if (pie && !pie.querySelector(".pie-redes")) {
@@ -293,7 +296,57 @@
     }
   }
 
-  const API = { CLAVE_TEMA, SCRIPT_TEMA, CATALOGO, ICONOS, icono, REDES, HTML_BTN_TEMA, HTML_BTN_PANEL, resolver, htmlPanel, htmlRedes };
+  // ---- aviso de donativos de fin de año (tarjeta tipo notificación) -------------------------
+  // Del `desde` al `hasta` (mes-día) de cada año, en todas las páginas menos la de donar: una
+  // tarjeta en la esquina con la cuenta atrás hasta el 31 de diciembre. Se cierra con la ✕ y no
+  // vuelve ese año en ese navegador (localStorage, por comodidad: si falla, vuelve a salir).
+  const CLAVE_AVISO = "mapafiscal-aviso-donativos-";
+  // Estado del aviso en la fecha `ahora`, o null si no toca: { anio, cuenta } (pura, para los tests).
+  function estadoAvisoDonativos(a, ahora) {
+    if (!a || !/^\d{2}-\d{2}$/.test(a.desde || "") || !/^\d{2}-\d{2}$/.test(a.hasta || "")) return null;
+    const anio = ahora.getFullYear();
+    if (a.anio && a.anio !== anio) return null;   // campaña de un solo año
+    const fecha = (md, fin) => { const [m, d] = md.split("-").map(Number); return fin ? new Date(anio, m - 1, d, 23, 59, 59) : new Date(anio, m - 1, d); };
+    const ini = fecha(a.desde), fin = fecha(a.hasta, true);
+    if (ahora < ini || ahora > fin) return null;
+    const ms = fin - ahora, horas = Math.floor(ms / 3600000), min = Math.floor(ms / 60000) % 60;
+    const dias = Math.ceil(ms / 86400000);
+    const cuenta = horas >= 48 ? `${dias} días` : horas >= 1 ? `${horas} h ${min} min` : `${Math.max(1, Math.floor(ms / 60000))} min`;
+    return { anio, cuenta, ultimo: horas < 24 };
+  }
+  function htmlAvisoDonativos(a, e) {
+    const pct = Math.round((a.porcentaje || 0) * 100), lim = String(a.limite || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return `<aside class="aviso-don" role="region" aria-labelledby="aviso-don-tit">
+      <button type="button" class="aviso-don-cerrar" aria-label="Cerrar el aviso" data-medir="aviso_donativos_cerrado">×</button>
+      <p class="aviso-don-cuenta">${e.ultimo ? "Último día · " : ""}Te quedan <b data-aviso-cuenta>${esc(e.cuenta)}</b></p>
+      <p class="aviso-don-tit" id="aviso-don-tit">¿Donas antes del 31 de diciembre?</p>
+      <p class="aviso-don-txt">Hacienda te devuelve el <b>${pct} %</b> de los primeros <b>${esc(lim)} €</b> que dones a una ONG.</p>
+      <p class="aviso-don-acc"><a class="btn btn-pri" href="${esc(a.url)}" data-medir="aviso_donativos_clic">Elige una ONG</a>${a.guia ? `<a class="btn btn-txt" href="${esc(a.guia)}" data-medir="aviso_donativos_guia">Cómo se hace</a>` : ""}</p>
+    </aside>`;
+  }
+  function montarAvisoDonativos(doc, cfg) {
+    const a = cfg.avisoDonativos;
+    if (!a || !a.url || !/^https?:$/.test(doc.location.protocol) || doc.location.pathname.replace(/index\.html$/, "") === a.url) return;
+    let e = estadoAvisoDonativos(a, new Date());
+    if (!e) return;
+    try { if (global.localStorage.getItem(CLAVE_AVISO + e.anio)) return; } catch (err) { /* sin almacenamiento: sale */ }
+    setTimeout(() => {
+      doc.body.insertAdjacentHTML("beforeend", htmlAvisoDonativos(a, e));
+      const el = doc.body.lastElementChild;
+      global.requestAnimationFrame(() => el.classList.add("visible"));
+      const reloj = setInterval(() => {
+        e = estadoAvisoDonativos(a, new Date());
+        if (!e) { clearInterval(reloj); el.remove(); return; }
+        el.querySelector("[data-aviso-cuenta]").textContent = e.cuenta;
+      }, 60000);
+      el.querySelector(".aviso-don-cerrar").addEventListener("click", () => {
+        clearInterval(reloj); el.remove();
+        try { global.localStorage.setItem(CLAVE_AVISO + e.anio, "cerrado"); } catch (err) { /* solo esta visita */ }
+      });
+    }, 2500);
+  }
+
+  const API = { CLAVE_TEMA, SCRIPT_TEMA, CATALOGO, ICONOS, icono, REDES, HTML_BTN_TEMA, HTML_BTN_PANEL, resolver, htmlPanel, htmlRedes, estadoAvisoDonativos, htmlAvisoDonativos };
   if (typeof module === "object" && module.exports) module.exports = API;
   else global.MapafiscalUI = API;
   if (typeof document !== "undefined") {

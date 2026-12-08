@@ -464,6 +464,16 @@ function guiaDonativos(g) {
     </ul>
     <p class="ayuda">Norma: ${lirpf("art. 68.3")}. ${igual26 ? "En 2026 los porcentajes no cambian." : ""}</p>
   </div>
+  <div class="tarjeta" id="paso-a-paso">
+    <h2 class="rotulo">Cómo donar y desgravar, paso a paso</h2>
+    <ol class="pasos">
+      <li><b>Elige una entidad acogida a la Ley 49/2002</b>: fundaciones, asociaciones declaradas de utilidad pública y otras entidades sin fines lucrativos. En <a href="/donar-y-desgravar/">Donar y desgravar</a> tienes ONG con su registro oficial comprobado y el enlace directo para donar.</li>
+      <li><b>Dona antes del 31 de diciembre.</b> El IRPF va por años naturales (${lirpf("art. 12")}): el donativo cuenta en la renta del año en que lo haces. Lo que dones el 1 de enero ya es para la renta del año siguiente.</li>
+      <li><b>Da tu nombre y tu NIF a la entidad.</b> Los necesita para el certificado y para comunicar tu donativo a Hacienda (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#a24" rel="noopener">art. 24 de la Ley 49/2002</a>). Sin ellos, el donativo no te desgrava.</li>
+      <li><b>Guarda el certificado</b> que te envíe la entidad, con el importe y la fecha.</li>
+      <li><b>En la renta</b>, comprueba que el donativo aparece en tus datos fiscales y en el borrador. Si falta, añádelo en el apartado de donativos con los datos del certificado. Hacienda te devuelve el ${pctTipo(l.tramo1_porcentaje)} de los primeros ${eur(l.tramo1_limite)} y el ${pctTipo(l.resto_porcentaje)} del resto (${pctTipo(l.resto_porcentaje_recurrente)} si repites con la misma entidad).</li>
+    </ol>
+  </div>
   <div class="tarjeta">
     <h2 class="rotulo">Cómo se aplica en la declaración</h2>
     <p>Las entidades informan a Hacienda de los donativos que reciben, así que suelen aparecer ya en los datos fiscales del borrador. Comprueba que están todos, sobre todo si has donado a varias entidades, y guarda el certificado de cada una.</p>

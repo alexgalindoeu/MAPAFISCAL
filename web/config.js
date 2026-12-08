@@ -29,6 +29,17 @@ window.MAPAFISCAL_CONFIG = {
 
   // Perfiles en redes sociales: salen en el pie de la web y de las páginas generadas (js/ui.js
   // y tools/seo_comun.mjs). Solo se muestran los que tienen URL.
+  // Herramienta destacada de la portada por mes (0 = enero … 11 = diciembre); sin entrada, el
+  // comparador. En diciembre, donar: el donativo desgrava en la renta del año en que se hace.
+  destacados: { 11: "donar" },
+
+  // Aviso de fin de año en todas las páginas (js/ui.js): «Dona antes del 31 de diciembre y
+  // Hacienda te devuelve el 80 % de los primeros 250 €», con cuenta atrás. Campaña temporal: sale
+  // solo el año `anio`, entre `desde` y `hasta` (mes-día, hora de quien lo ve), y se puede cerrar. `porcentaje` y `limite`
+  // son los del art. 19 Ley 49/2002 (params: deduccion_donativos.ley49_2002); un test vigila que
+  // coincidan. null lo apaga.
+  avisoDonativos: { anio: 2026, desde: "12-01", hasta: "12-31", porcentaje: 0.8, limite: 250, url: "/donar-y-desgravar/", guia: "/guias/deduccion-donativos/#paso-a-paso" },
+
   redes: { x: "https://x.com/mapafiscal", youtube: "https://www.youtube.com/@mapafiscales", reddit: "", facebook: "" },
 
   // Versión vigente de las condiciones (fecha de legal/condiciones.html). Al cambiarla, la web

@@ -23,7 +23,7 @@
 (function () {
   "use strict";
 
-  const EVENTOS = ["calculo_iniciado", "calculo_completado", "resultado_compartido", "pdf_descargado", "registro", "suscripcion_iniciada", "carriles_uno", "carriles_dos"];
+  const EVENTOS = ["calculo_iniciado", "calculo_completado", "resultado_compartido", "pdf_descargado", "registro", "suscripcion_iniciada", "carriles_uno", "carriles_dos", "aviso_donativos_clic", "aviso_donativos_guia", "aviso_donativos_cerrado"];
   const VISTA = /^[a-z0-9-]{1,40}$/;
   // Enlaces de afiliado (js/afiliados.js): «afiliado_visto/<oferta>/<zona>» y
   // «afiliado_clic/<oferta>/<zona>». Solo el id de la oferta y una zona de la lista (las de
