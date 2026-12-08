@@ -29,7 +29,7 @@ window.MAPAFISCAL_CONFIG = {
 
   // Perfiles en redes sociales: salen en el pie de la web y de las páginas generadas (js/ui.js
   // y tools/seo_comun.mjs). Solo se muestran los que tienen URL.
-  redes: { x: "https://x.com/mapafiscal", reddit: "", facebook: "" },
+  redes: { x: "https://x.com/mapafiscal", youtube: "https://www.youtube.com/@mapafiscales", reddit: "", facebook: "" },
 
   // Versión vigente de las condiciones (fecha de legal/condiciones.html). Al cambiarla, la web
   // vuelve a pedir la aceptación a quien aceptó una versión anterior.
