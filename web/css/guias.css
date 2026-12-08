@@ -93,3 +93,15 @@
 .infografia-donativos .ifg-ley { white-space: nowrap; margin-right: 10px; }
 .infografia-donativos .ifg-ley i { display: inline-block; width: .8em; height: .8em; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 @media (max-width: 480px) { .infografia-donativos .ifg-fila { grid-template-columns: 6.2em 1fr 2.8em; gap: 6px; } }
+
+/* «Donar y desgravar»: fichas de ONG */
+.ong-lista { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.ong-ficha { border: 1px solid var(--linea-2); border-radius: var(--radio, 10px); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--superficie); }
+.ong-ficha h3 { margin: 0; font-size: 1.05em; }
+.ong-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ong-etiqueta { font-size: .75em; border: 1px solid var(--linea-2); border-radius: 999px; padding: 1px 8px; color: var(--tinta-2); }
+.ong-legal, .ong-prueba { margin: 0; font-size: .88em; color: var(--tinta-2); }
+.ong-botones { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ong-cab { justify-content: flex-start; align-items: center; }
+.ong-cab .ong-etiqueta { margin-left: auto; }
+.ong-logo { width: auto; max-width: 120px; height: 40px; object-fit: contain; flex: none; background: #fff; border-radius: 6px; padding: 3px; }

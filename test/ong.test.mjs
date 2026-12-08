@@ -25,7 +25,12 @@ test("solo cuentan como oficiales los dominios de la Administración, y en https
 test("una entidad verificada necesita registro oficial, número y fecha", () => {
   assert.deepEqual(validarEntidades([base()]), []);
   const sinOficial = base({ registro: { nombre: "x", numero: "1", url: "https://ejemplo.org" } });
-  assert.match(validarEntidades([sinOficial]).join(), /registro oficial/);
+  assert.match(validarEntidades([sinOficial]).join(), /dominio oficial/);
+  const soloEntidad = base({ registro: undefined, ley49_en_su_web: "https://ejemplo.org/desgrava" });
+  assert.deepEqual(validarEntidades([soloEntidad]), []);
+  assert.equal(publicables([soloEntidad])[0].prueba, "entidad");
+  assert.equal(publicables([base()])[0].prueba, "oficial");
+  assert.match(validarEntidades([base({ registro: undefined })]).join(), /ni declaración/);
   assert.match(validarEntidades([base({ verificado_el: undefined })]).join(), /fecha/);
 });
 

@@ -39,8 +39,13 @@ export function validarEntidades(lista) {
     if (!AMBITO.test(e?.ambito ?? "")) errores.push(`${q}: ámbito no válido`);
     if (!ESTADOS.includes(e?.estado)) errores.push(`${q}: estado no válido`);
     if (e?.estado === "verificada") {
-      if (!e.registro?.nombre || !e.registro?.numero) errores.push(`${q}: verificada sin nombre o número de registro`);
-      if (!dominioOficial(e.registro?.url)) errores.push(`${q}: verificada sin enlace a un registro oficial`);
+      // Prueba: un registro oficial (BOE, registros del Estado o autonómicos) o, si no lo hay,
+      // la declaración de la propia entidad en su web de que sus donativos desgravan (decisión
+      // del dueño, 08-12-2026). En la página se dice cuál de las dos es.
+      if (e.registro) {
+        if (!e.registro.nombre || !e.registro.numero) errores.push(`${q}: registro sin nombre o número`);
+        if (!dominioOficial(e.registro.url)) errores.push(`${q}: registro sin enlace a un dominio oficial`);
+      } else if (!e.ley49_en_su_web) errores.push(`${q}: verificada sin registro oficial ni declaración de la entidad`);
       if (!FECHA.test(e.verificado_el ?? "")) errores.push(`${q}: verificada sin fecha de verificación`);
     }
     for (const k of ["url_donar", "url_socio", "ley49_en_su_web"]) {
@@ -57,9 +62,14 @@ export function validarEntidades(lista) {
 // Entidades que se pueden publicar, en orden alfabético; cada una con su etiqueta si hay colaboración.
 export function publicables(lista) {
   return lista
-    .filter(e => e.estado === "verificada" && dominioOficial(e.registro?.url))
-    .map(e => ({ ...e, etiqueta: etiquetaColaboracion(e) }))
+    .filter(e => e.estado === "verificada" && (dominioOficial(e.registro?.url) || (!e.registro && e.ley49_en_su_web)))
+    .map(e => ({ ...e, etiqueta: etiquetaColaboracion(e), prueba: tipoPrueba(e) }))
     .sort((a, b) => (a.nombre_corto || a.nombre).localeCompare(b.nombre_corto || b.nombre, "es"));
+}
+
+// «oficial» si hay registro oficial; «entidad» si solo lo dice la propia entidad.
+export function tipoPrueba(e) {
+  return dominioOficial(e?.registro?.url) ? "oficial" : e?.ley49_en_su_web ? "entidad" : null;
 }
 
 export function etiquetaColaboracion(e) {

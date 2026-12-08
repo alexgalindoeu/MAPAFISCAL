@@ -30,6 +30,9 @@
   // afiliados.js), nunca datos del cálculo: el id no puede ser solo una cifra.
   const AFILIADO = /^afiliado_(visto|clic)\/((?![0-9-]+\/)[a-z0-9-]{1,40})\/(calculadora|sueldo-neto|comparar-sueldo|planes-pensiones|rescate|vivienda)$/;
 
+  // Enlaces a ONG (/donar-y-desgravar/): «ong_clic/<id>/<donar|socio>». Solo el id de la entidad.
+  const ONG = /^ong_clic\/((?![0-9-]+\/)[a-z0-9-]{1,40})\/(donar|socio)$/;
+
   // Google Analytics: solo con un ID de medición válido y fuera de la demo.
   function gaActiva(cfg) {
     cfg = cfg || {};
@@ -46,7 +49,7 @@
   }
   // Datos para goatcounter.count() de un evento; null si no está en la lista.
   function datosEvento(nombre) {
-    if (!EVENTOS.includes(nombre) && !AFILIADO.test(nombre || "")) return null;
+    if (!EVENTOS.includes(nombre) && !AFILIADO.test(nombre || "") && !ONG.test(nombre || "")) return null;
     return { path: nombre, title: nombre, event: true };
   }
   // Solo el dominio del referente, y nada si es la propia web.
@@ -58,7 +61,7 @@
     } catch (e) { return ""; }
   }
 
-  const API = { EVENTOS, AFILIADO, activa, gaActiva, rutaVista, datosEvento, referente };
+  const API = { EVENTOS, AFILIADO, ONG, activa, gaActiva, rutaVista, datosEvento, referente };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
 
   // ==== navegador ==========================================================================
@@ -106,7 +109,9 @@
     try {
       const af = datos.event && AFILIADO.exec(datos.path);
       // GA4 no admite «/» en el nombre del evento: oferta y zona van como parámetros.
-      if (af) window.gtag("event", "afiliado_" + af[1], { oferta: af[2], zona: af[3] });
+      const ong = datos.event && ONG.exec(datos.path);
+      if (ong) window.gtag("event", "ong_clic", { ong: ong[1], tipo: ong[2] });
+      else if (af) window.gtag("event", "afiliado_" + af[1], { oferta: af[2], zona: af[3] });
       else if (datos.event) window.gtag("event", datos.path);
       else window.gtag("event", "page_view", { page_location: location.origin + datos.path, page_title: datos.title });
     } catch (e) { /* la analítica nunca rompe la web */ }
@@ -130,7 +135,7 @@
   const hechos = new Set();
   function evento(nombre) {
     const d = datosEvento(nombre);
-    const repetible = REPETIBLES.has(nombre) || /^afiliado_clic[/]/.test(nombre);
+    const repetible = REPETIBLES.has(nombre) || /^(afiliado_clic|ong_clic)[/]/.test(nombre);
     if (!d || (!repetible && hechos.has(nombre))) return;
     hechos.add(nombre);
     enviar(d);
