@@ -103,4 +103,8 @@
 .ong-botones { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .ong-cab { justify-content: flex-start; align-items: center; }
 .ong-cab .ong-etiqueta { margin-left: auto; }
-.ong-logo { width: auto; max-width: 120px; height: 40px; object-fit: contain; flex: none; background: #fff; border-radius: 6px; padding: 3px; }
+/* Logotipos: el símbolo en una caja cuadrada igual para todos; el logo que ya lleva el nombre,
+   más ancho y haciendo de título (ver fichaCab en tools/seo_guias.mjs). */
+.ong-logo { width: 44px; height: 44px; object-fit: contain; flex: none; background: #fff; border-radius: 8px; padding: 4px; }
+.ong-logo-nombre { width: auto; max-width: 180px; padding: 4px 6px; }
+.ong-cab { min-height: 44px; }
