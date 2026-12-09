@@ -17,11 +17,13 @@ const DATOS = require("../web/datos/afiliados.json");
 const web = f => readFileSync(new URL("../web/" + f, import.meta.url), "utf8");
 
 // Las ofertas de ejemplo, encendidas (y con un enlace real de mentira) para probar las reglas.
-const encendidas = () => ({ ...DATOS, ofertas: DATOS.ofertas.map(o => ({ ...o, activo: true, url: o.url.replace("example.com", "afiliado.example.org") })) });
+const NUEVAS = ["plan-pensiones-cierre-ejemplo", "facturacion-autonomos-ejemplo", "asesoria-autonomos-ejemplo", "cuenta-remunerada-ejemplo", "seguro-vida-ejemplo"];
+const todas = () => ({ ...DATOS, ofertas: DATOS.ofertas.map(o => ({ ...o, activo: true, url: o.url.replace("example.com", "afiliado.example.org") })) });
+const encendidas = () => { const d = todas(); return { ...d, ofertas: d.ofertas.filter(o => !NUEVAS.includes(o.id)) }; };   // las cuatro de origen
 const comun = { regimen: "comun", marginal: 0.45, netoMensual: 2000, conNomina: true, ahorroPlan: 650 };
 
 test("el fichero de ofertas es válido y sale apagado: sin ofertas activas no se pinta nada", () => {
-  assert.ok(DATOS.ofertas.length >= 4);
+  assert.ok(DATOS.ofertas.length >= 9);
   for (const o of DATOS.ofertas) {
     assert.match(o.id, /^[a-z0-9-]{1,40}$/, o.id);
     assert.ok(A.CATEGORIAS.includes(o.categoria), o.id);
@@ -122,6 +124,65 @@ test("analítica: solo id de la oferta y zona, en la lista cerrada", () => {
   assert.equal(analitica.datosEvento("afiliado_clic/plan/Madrid"), null);
 });
 
+test("categorías nuevas: las ofertas de ejemplo existen, apagadas y sin contenido de ONG", () => {
+  for (const c of ["facturacion_autonomos", "asesoria_autonomos", "cuenta_remunerada", "seguro_vida"]) {
+    assert.ok(A.CATEGORIAS.includes(c), c);
+    assert.ok(DATOS.ofertas.some(o => o.categoria === c), `ejemplo de ${c}`);
+  }
+  assert.ok(A.ZONAS.includes("autonomos"));
+  for (const o of DATOS.ofertas) {
+    assert.doesNotMatch(JSON.stringify(o), /donativ|ong\b|dona(r|ción)/i, `${o.id}: nada de donativos u ONG`);
+    assert.doesNotMatch(o.texto + (o.texto_general || ""), /rentabilidad(es)? (de|del) \d|garantiz|sin riesgo/i, `${o.id}: no promete rentabilidades`);
+  }
+});
+
+test("zona autónomos: facturación y asesoría, una por página, la asesoría solo en régimen común", () => {
+  const D = todas();
+  assert.deepEqual(A.elegir(D, "autonomos", { regimen: "comun" }).map(o => o.id), ["facturacion-autonomos-ejemplo"], "un bloque, una oferta");
+  assert.deepEqual(A.elegir(D, "autonomos", { regimen: "foral_navarra" }).map(o => o.id), ["facturacion-autonomos-ejemplo"]);
+  const sinFact = { ...D, ofertas: D.ofertas.filter(o => o.id !== "facturacion-autonomos-ejemplo") };
+  assert.deepEqual(A.elegir(sinFact, "autonomos", { regimen: "comun" }).map(o => o.id), ["asesoria-autonomos-ejemplo"]);
+  assert.deepEqual(A.elegir(sinFact, "autonomos", { regimen: "foral_pais_vasco" }), []);
+  // en la calculadora piden actividad económica
+  const ids = p => A.elegir(D, "calculadora", { ...comun, ...p }, 9).map(o => o.id);
+  assert.ok(ids({ conActividad: true }).includes("facturacion-autonomos-ejemplo"));
+  assert.ok(!ids({ conActividad: false }).includes("facturacion-autonomos-ejemplo"));
+  assert.ok(!A.elegir(D, "calculadora", comun, 9).some(o => o.id === "asesoria-autonomos-ejemplo"), "la asesoría no sale en la calculadora");
+});
+
+test("cuenta remunerada: solo con rendimientos del capital mobiliario", () => {
+  const D = todas();
+  const ids = p => A.elegir(D, "calculadora", { ...comun, ...p }, 9).map(o => o.id);
+  assert.ok(ids({ conCapital: true }).includes("cuenta-remunerada-ejemplo"));
+  assert.ok(!ids({ conCapital: false }).includes("cuenta-remunerada-ejemplo"));
+  assert.deepEqual(A.elegir(D, "sueldo-neto", { conCapital: true }).map(o => o.id), ["cuenta-nomina-ejemplo"], "no sale fuera de la calculadora");
+});
+
+test("plan de pensiones de cierre de año: solo de octubre a diciembre; fuera de esos meses, el plan normal", () => {
+  const D = todas();
+  const plan = mes => A.elegir(D, "calculadora", { ...comun, mes }, 9).find(o => o.categoria === "plan_pensiones").id;
+  assert.equal(plan(10), "plan-pensiones-cierre-ejemplo");
+  assert.equal(plan(12), "plan-pensiones-cierre-ejemplo");
+  assert.equal(plan(9), "plan-pensiones-ejemplo");
+  assert.equal(plan(3), "plan-pensiones-ejemplo");
+  const [c] = A.elegir(D, "calculadora", { ...comun, mes: 11 }, 9);
+  assert.match(c.textoFinal, /31 de diciembre/);
+  assert.match(c.textoFinal, /650 €/);
+  // página fija con mes: texto general (sin cifra) y fuera de temporada, el plan normal
+  assert.match(A.elegir(D, "planes-pensiones", { regimen: "comun", mes: 12 })[0].textoFinal, /31 de diciembre/);
+  assert.equal(A.elegir(D, "planes-pensiones", { regimen: "comun", mes: 5 })[0].id, "plan-pensiones-ejemplo");
+  assert.ok(A.mesActual() >= 1 && A.mesActual() <= 12);
+});
+
+test("vivienda: hipoteca y seguro de vida, dos categorías distintas, sin repetir", () => {
+  const D = todas();
+  assert.deepEqual(A.elegir(D, "vivienda", {}).map(o => o.id), ["broker-hipotecario-ejemplo", "seguro-vida-ejemplo"]);
+  const dup = { ...D, ofertas: [...D.ofertas, { ...D.ofertas.find(o => o.id === "seguro-vida-ejemplo"), id: "otro-seguro", prioridad: 50 }] };
+  assert.deepEqual(A.elegir(dup, "vivienda", {}).map(o => o.id), ["otro-seguro", "broker-hipotecario-ejemplo"]);
+  assert.equal(A.elegir(dup, "vivienda", {}).filter(o => o.categoria === "seguro_vida").length, 1);
+  assert.equal(A.elegir(D, "autonomos", {}).filter(o => o.categoria === "seguro_vida").length, 0);
+});
+
 test("huecos solo en sueldo neto, comparar sueldo, planes de pensiones, rescate y vivienda", () => {
   assert.equal(zonaAfiliados("/sueldo-neto/30000/madrid/"), "sueldo-neto");
   assert.equal(zonaAfiliados("/irpf/bizkaia/planes-pensiones/"), "planes-pensiones");
@@ -134,6 +195,10 @@ test("huecos solo en sueldo neto, comparar sueldo, planes de pensiones, rescate 
   assert.match(ficheros.get("irpf/bizkaia/planes-pensiones/index.html"), /data-afiliados="planes-pensiones" data-regimen="foral_pais_vasco"/);
   assert.match(ficheros.get("irpf/navarra/planes-pensiones/index.html"), /data-regimen="foral_navarra"/);
   assert.match(ficheros.get("vivienda/index.html"), /data-afiliados="vivienda" hidden/);
+  assert.equal(zonaAfiliados("/autonomos/"), "autonomos");
+  assert.match(ficheros.get("autonomos/index.html"), /data-afiliados="autonomos" hidden/);
+  assert.match(ficheros.get("autonomos/navarra/index.html"), /data-afiliados="autonomos" data-regimen="foral_navarra"/);
+  assert.match(ficheros.get("autonomos/madrid/index.html"), /data-afiliados="autonomos" data-regimen="comun"/);
   for (const r of ["guias/index.html", "irpf/madrid/index.html", "sobre-mapafiscal/index.html", "metodologia/index.html"]) {
     const h = ficheros.get(r);
     assert.doesNotMatch(h, /data-afiliados|afiliados\.js/, r);

@@ -23,17 +23,22 @@
  *   neto_mensual_min / _max      neto al mes en 12 pagas (sueldo menos IRPF y Seguridad Social)
  *   con_nomina: true             que haya rendimientos del trabajo
  *   ahorro_plan_min: 300         ahorro mínimo en el IRPF aportando `aportacion_plan` € más
+ *   con_actividad: true          que haya rendimientos de una actividad económica (autónomos)
+ *   con_capital: true            que haya rendimientos del capital mobiliario (intereses, dividendos)
+ *   mes_min / mes_max: 10 / 12   meses del año (1-12) en que puede salir, p. ej. el plan de
+ *                                pensiones en el cierre del año (aportar antes del 31 de diciembre)
  *
  * En Node (test/afiliados.test.mjs) exporta la lógica pura.
  * ========================================================================== */
 (function () {
   "use strict";
 
-  const ZONAS = ["calculadora", "sueldo-neto", "comparar-sueldo", "planes-pensiones", "rescate", "vivienda"];
+  const ZONAS = ["calculadora", "sueldo-neto", "comparar-sueldo", "planes-pensiones", "rescate", "vivienda", "autonomos"];
   const REGIMENES = ["comun", "foral_pais_vasco", "foral_navarra"];
-  const CATEGORIAS = ["gestoria", "plan_pensiones", "cuenta_nomina", "broker_hipotecario"];
+  const CATEGORIAS = ["gestoria", "plan_pensiones", "cuenta_nomina", "broker_hipotecario",
+    "facturacion_autonomos", "asesoria_autonomos", "cuenta_remunerada", "seguro_vida"];
   const ID = /^(?![0-9-]+$)[a-z0-9-]{1,40}$/;   // como en analitica.js: nunca solo cifras
-  const MAX = { calculadora: 2 };   // ofertas por bloque; en el resto de zonas, 1
+  const MAX = { calculadora: 2, vivienda: 2 };   // ofertas por bloque; en el resto de zonas, 1
 
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const eur0 = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
@@ -55,6 +60,10 @@
     if (num(r.neto_mensual_min) !== undefined && num(p.netoMensual) !== undefined && p.netoMensual < r.neto_mensual_min) return false;
     if (num(r.neto_mensual_max) !== undefined && num(p.netoMensual) !== undefined && p.netoMensual > r.neto_mensual_max) return false;
     if (r.con_nomina && p.conNomina === false) return false;
+    if (r.con_actividad && p.conActividad === false) return false;
+    if (r.con_capital && p.conCapital === false) return false;
+    if (num(r.mes_min) !== undefined && num(p.mes) !== undefined && p.mes < r.mes_min) return false;
+    if (num(r.mes_max) !== undefined && num(p.mes) !== undefined && p.mes > r.mes_max) return false;
     if (num(r.ahorro_plan_min) !== undefined && num(p.ahorroPlan) !== undefined && p.ahorroPlan < r.ahorro_plan_min) return false;
     return true;
   }
@@ -124,11 +133,15 @@
     } catch (e) { return 0; }
   }
 
+  // Mes del año (1-12) del navegador; solo para reglas de calendario, no sale de él.
+  const mesActual = () => new Date().getMonth() + 1;
+
   // Perfil del cálculo para las reglas, a partir de lo que da app.js (perfilAfiliados).
   function perfilDeCalculo(base, motor, datos) {
     if (!base) return null;
     return {
       regimen: base.regimen, marginal: base.marginal, conNomina: !!base.conNomina,
+      conActividad: !!base.conActividad, conCapital: !!base.conCapital, mes: mesActual(),
       netoMensual: num(base.netoAnual) !== undefined ? base.netoAnual / 12 : undefined,
       ahorroPlan: ahorroPlan(base.hogar, base.P, motor, num(datos && datos.aportacion_plan) || 1500)
     };
@@ -140,7 +153,7 @@
   const eventoVisto = (id, zona) => ID.test(id) && ZONAS.includes(zona) ? `afiliado_visto/${id}/${zona}` : null;
   const eventoClic = (id, zona) => ID.test(id) && ZONAS.includes(zona) ? `afiliado_clic/${id}/${zona}` : null;
 
-  const API = { ZONAS, REGIMENES, CATEGORIAS, urlSegura, cumple, texto, elegir, bloqueHtml, ahorroPlan, perfilDeCalculo, regimenDe, eventoVisto, eventoClic };
+  const API = { mesActual, ZONAS, REGIMENES, CATEGORIAS, urlSegura, cumple, texto, elegir, bloqueHtml, ahorroPlan, perfilDeCalculo, regimenDe, eventoVisto, eventoClic };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
 
   // ==== navegador ==========================================================================
@@ -223,7 +236,7 @@
       if (!d) return;
       huecos.forEach(el => {
         const zona = el.dataset.afiliados;
-        const perfil = el.dataset.regimen && REGIMENES.includes(el.dataset.regimen) ? { regimen: el.dataset.regimen } : {};
+        const perfil = el.dataset.regimen && REGIMENES.includes(el.dataset.regimen) ? { regimen: el.dataset.regimen, mes: mesActual() } : { mes: mesActual() };
         pintar(el, elegir(d, zona, perfil), zona);
       });
     });

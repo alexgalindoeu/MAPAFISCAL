@@ -90,7 +90,7 @@ ${herr.map(h => `      <li><a href="/index.html#${esc(h.vista)}">${esc(h.titulo)
     <p>La calculadora, los comparadores y las guías son y seguirán siendo gratis. Mapafiscal se mantiene con:</p>
     <ul>
       <li><b>Anuncios</b> de Google, señalados como tales y nunca dentro del formulario de cálculo.${gestor ? " Quien tiene un plan de pago no los ve." : ""}</li>
-${cfg.afiliados ? "      <li><b>Enlaces de afiliado</b> a productos de otras empresas (cuentas, planes de pensiones, hipotecas…), señalados como publicidad y siempre debajo del cálculo o del contenido. Si contratas desde ellos, Mapafiscal puede cobrar una comisión. <a href=\"/legal/aviso-legal.html#afiliados\">Más información</a>.</li>\n" : ""}${gestor ? "      <li><b>El plan Gestor</b>, una suscripción para asesores y gestorías que guardan los casos de sus clientes, con optimización por cliente e informes. Ver <a href=\"/index.html#planes\">planes</a>.</li>\n" : ""}    </ul>
+${cfg.afiliados ? "      <li><b>Enlaces de afiliado</b> a productos de otras empresas (cuentas, planes de pensiones, hipotecas, seguros, facturación para autónomos…), señalados como publicidad y siempre debajo del cálculo o del contenido. Si contratas desde ellos, Mapafiscal puede cobrar una comisión. <a href=\"/legal/aviso-legal.html#afiliados\">Más información</a>.</li>\n" : ""}${gestor ? "      <li><b>El plan Gestor</b>, una suscripción para asesores y gestorías que guardan los casos de sus clientes, con optimización por cliente e informes. Ver <a href=\"/index.html#planes\">planes</a>.</li>\n" : ""}    </ul>
     <p>${gestor ? "Ni los anunciantes ni los suscriptores influyen" : "Los anunciantes no influyen"} en los cálculos: las cifras salen siempre de la normativa.</p>
   </div>
   <div class="tarjeta">

@@ -294,7 +294,10 @@
     const cot = hogar.miembros.reduce((s, m) => s + ss(m), 0);
     return { territorio: terr, regimen: T[terr].regimen, marginal: tipoMarginal(liq, terr),
       netoAnual: Math.max(0, ingresos - cot - Math.max(0, liq.cuotaResultanteAutoliquidacion - impr)),
-      conNomina: hogar.miembros.some(m => m.trabajo && (m.trabajo.dinerarias || 0) > 0), hogar, P };
+      conNomina: hogar.miembros.some(m => m.trabajo && (m.trabajo.dinerarias || 0) > 0),
+      conActividad: hogar.miembros.some(m => !!m.actividades),
+      conCapital: hogar.miembros.some(m => m.capitalMobiliario && ((m.capitalMobiliario.intereses || 0) + (m.capitalMobiliario.dividendos || 0)) > 0),
+      hogar, P };
   }
   function infoDeduccion(terr, id) {
     const l = (T[terr].deducciones_autonomicas && T[terr].deducciones_autonomicas.lista) || [];
@@ -1676,10 +1679,17 @@
   // mes (CFG.destacados: mes 0-11 -> clave; lo rellena Lanzamiento en web/config.js); sin esa
   // tabla, se destaca el comparador. Otras secciones añaden las suyas con
   // window.MAPAFISCAL_HERRAMIENTAS = { clave: { titulo, texto, href, icono } }.
+  // Texto de la tarjeta de donativos con los porcentajes de params (art. 19 Ley 49/2002).
+  function textoDonar() {
+    const d = P.estatal && P.estatal.deduccion_donativos && P.estatal.deduccion_donativos.ley49_2002;
+    return d ? `ONG verificadas en el BOE y cuánto te devuelve Hacienda: el ${Math.round(d.tramo1_porcentaje * 100)} % de los primeros ${eur0(d.tramo1_limite)} que dones antes del 31 de diciembre.`
+      : "ONG verificadas en el BOE y cuánto te devuelve Hacienda por donar antes del 31 de diciembre.";
+  }
   function herramientas() {
     return Object.assign({
       calculadora: { titulo: "Calculadora de la renta", texto: `¿A pagar o a devolver? Tu IRPF ${P.ejercicio} con tu situación real, al detalle y con las casillas de Renta Web.`, href: "#calculadora", icono: "calculadora" },
       comparar: { titulo: "Comparador de territorios", texto: "¿Cuánto ahorrarías en otra comunidad? Tu misma situación en los 19 territorios fiscales, en mapa y en ranking.", href: "#comparar", icono: "comparar" },
+      donar: { titulo: "Donar y desgravar", texto: textoDonar(), href: "donar-y-desgravar/", icono: "hucha" },
       clientes: { titulo: "Mis clientes", texto: "Para asesores y gestorías: tu cartera de clientes guardada y siempre recalculada.", href: "#clientes", icono: "cartera", plan: true }
     }, window.MAPAFISCAL_HERRAMIENTAS || {});
   }

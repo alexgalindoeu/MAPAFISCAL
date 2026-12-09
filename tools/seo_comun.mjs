@@ -364,7 +364,8 @@ export function ponerHuecos(main) {
 export const ZONAS_AFILIADOS = [
   [/^\/sueldo-neto\//, "sueldo-neto"], [/^\/comparar-sueldo\//, "comparar-sueldo"],
   [/^\/irpf\/[a-z-]+\/planes-pensiones\/$/, "planes-pensiones"],
-  [/^\/rescate-plan-pensiones\//, "rescate"], [/^\/vivienda\//, "vivienda"]
+  [/^\/rescate-plan-pensiones\//, "rescate"], [/^\/vivienda\//, "vivienda"],
+  [/^\/autonomos\//, "autonomos"]
 ];
 export const zonaAfiliados = ruta => (ZONAS_AFILIADOS.find(([r]) => r.test(ruta)) || [])[1] || null;
 // Régimen del territorio de la ruta, si lo hay (para no ofrecer, p. ej., gestorías de régimen
@@ -478,7 +479,7 @@ ${huecoAfiliados(canonical)}<aside class="contenedor pagina-seo-confianza" aria-
   <div class="contenedor pie-in">
     <p><b>Mapafiscal</b> ofrece estimaciones con fines informativos. No es una liquidación oficial ni asesoramiento fiscal.</p>
     ${REDES_HTML}
-    <nav class="pie-nav" aria-label="Más de Mapafiscal"><div class="pie-col"><p class="pie-tit">Calcula</p><ul><li><a href="/sueldo-neto/">Sueldo neto según tu bruto</a></li><li><a href="/cuanto-me-devuelve/">¿Cuánto me devuelve Hacienda?</a></li><li><a href="/rescate-plan-pensiones/">Rescatar el plan de pensiones</a></li><li><a href="/dos-pagadores/">Dos pagadores: ¿me toca pagar?</a></li><li><a href="/comparar-ofertas/">Comparar dos ofertas de trabajo</a></li></ul></div><div class="pie-col"><p class="pie-tit">Descubre</p><ul><li><a href="/comparar-sueldo/">Dónde se paga menos IRPF</a></li><li><a href="/irpf/">IRPF de tu comunidad</a></li><li><a href="/declaracion-conjunta/">¿Conjunta o individual?</a></li><li><a href="/guias/">Guías del IRPF</a></li></ul></div><div class="pie-col"><p class="pie-tit">Mapafiscal</p><ul><li><a href="/sobre-mapafiscal/">Sobre Mapafiscal</a></li><li><a href="/validacion/">Cómo comprobamos los cálculos</a></li><li><a href="/contacto/">Contacto</a></li>${ENLACE_YOUTUBE}</ul></div></nav>
+    <nav class="pie-nav" aria-label="Más de Mapafiscal"><div class="pie-col"><p class="pie-tit">Calcula</p><ul><li><a href="/sueldo-neto/">Sueldo neto según tu bruto</a></li><li><a href="/cuanto-me-devuelve/">¿Cuánto me devuelve Hacienda?</a></li><li><a href="/rescate-plan-pensiones/">Rescatar el plan de pensiones</a></li><li><a href="/donar-y-desgravar/">Donar y desgravar</a></li><li><a href="/dos-pagadores/">Dos pagadores: ¿me toca pagar?</a></li><li><a href="/comparar-ofertas/">Comparar dos ofertas de trabajo</a></li></ul></div><div class="pie-col"><p class="pie-tit">Descubre</p><ul><li><a href="/comparar-sueldo/">Dónde se paga menos IRPF</a></li><li><a href="/irpf/">IRPF de tu comunidad</a></li><li><a href="/declaracion-conjunta/">¿Conjunta o individual?</a></li><li><a href="/guias/">Guías del IRPF</a></li></ul></div><div class="pie-col"><p class="pie-tit">Mapafiscal</p><ul><li><a href="/sobre-mapafiscal/">Sobre Mapafiscal</a></li><li><a href="/validacion/">Cómo comprobamos los cálculos</a></li><li><a href="/contacto/">Contacto</a></li>${ENLACE_YOUTUBE}</ul></div></nav>
     <p class="pie-sec pie-fechas">Normativa revisada el <time datetime="${esc(generado)}">${esc(fecha(generado))}</time> · Contenido actualizado el <time datetime="${MARCA_FECHA}">${MARCA_FECHA_LARGA}</time>${ejercicio ? ` · Ejercicio ${esc(ejercicio)} (renta que se declara en ${esc(+ejercicio + 1)})` : ""}</p>
     <p class="pie-sec pie-legal"><a href="/legal/aviso-legal.html">Aviso legal</a> · <a href="/legal/privacidad.html">Privacidad</a> · <a href="/legal/condiciones.html">Condiciones</a> · <a href="/legal/cookies.html">Cookies</a></p>
   </div>
