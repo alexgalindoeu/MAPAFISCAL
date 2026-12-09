@@ -274,7 +274,7 @@ Por página (JSON-LD, como el resto del sitio):
    Manual Práctico; regenerar `/validacion/`.
 4. **Generador de páginas**: `seo_pensiones_*.json` + plantilla de `/pensiones-netas/`
    (noindex). Revisión de textos (nada de cifras sin fuente en la prosa).
-5. **Publicación** del bloque (sigue noindex) y petition del dueño para pasar a indexado
+5. **Publicación** del bloque (sigue noindex) y petición del dueño para pasar a indexado
    cuando los casos estén en verde y la página `/validacion/` los muestre.
 
 ## 7. Riesgos
