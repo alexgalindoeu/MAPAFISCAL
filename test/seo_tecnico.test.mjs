@@ -89,7 +89,8 @@ test("la fecha solo cambia si cambia el contenido de <main>, el título o la des
 });
 
 test("pie de las páginas SEO: normativa revisada, contenido actualizado y ejercicio", () => {
-  for (const [r, h] of generar().ficheros) if (r.endsWith(".html")) {
+  // las versiones en catalán y gallego tienen su propio pie (test/paginas_ca_gl.test.mjs)
+  for (const [r, h] of generar().ficheros) if (r.endsWith(".html") && !/^(ca|gl)\//.test(r)) {
     assert.match(h, /Normativa revisada el <time datetime="\d{4}-\d{2}-\d{2}">/, r);
     assert.match(h, /Contenido actualizado el <time datetime="\d{4}-\d{2}-\d{2}">/, r);
     assert.match(h, /· Ejercicio 20\d\d \(renta que se declara en 20\d\d\)/, r);

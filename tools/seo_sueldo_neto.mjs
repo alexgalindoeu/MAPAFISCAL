@@ -20,7 +20,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
 import { conArticulo, conDe, conEn } from "./seo_deduccion_ficha.mjs";
-import { noindex, NOMBRE_CORTO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, esc, euros, pctMedio, pctTipo, layout, jsonLdMigas, jsonLdFaq, bloqueFaq, migasHtml, bloqueCalculoRapido } from "./seo_comun.mjs";
+import { paginasSueldoNetoI18n } from "./seo_i18n_paginas.mjs";
+import { alternativasSueldo, conAlternativas as i18nAlternativas } from "./seo_i18n.mjs";
+import { SITIO, noindex, NOMBRE_CORTO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, esc, euros, pctMedio, pctTipo, layout, jsonLdMigas, jsonLdFaq, bloqueFaq, migasHtml, bloqueCalculoRapido } from "./seo_comun.mjs";
 // Rutas indexables (Search Console): ver tools/seo_demanda.json.
 const INDEXABLES = new Set(JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "seo_demanda.json"), "utf8")).sueldo_neto);
 
@@ -510,5 +512,13 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     paginas.push({ ruta: rutaNac(b), html: paginaNacional(b, i) });
     if (conTerritorio.has(b)) ORDEN_TERRITORIOS.forEach((c, j) => paginas.push({ ruta: rutaTer(b, c), html: paginaTerritorio(b, c, j) }));
   });
-  return paginas.map(p => indexables.has(p.ruta) ? { ...p, indexable: true } : { ...p, html: noindex(p.html), indexable: false });
+  // Versiones en catalán y gallego (siempre noindex): tools/seo_i18n_paginas.mjs. Las páginas
+  // castellanas de esos territorios enlazan a su traducción (hreflang y enlace en la cabecera).
+  const conAlternativas = p => {
+    const m = p.ruta.match(/^\/sueldo-neto\/(\d+)\/([a-z-]+)\/$/), c = m && ORDEN_TERRITORIOS.find(k => SLUG[k] === m[2]);
+    return c && conTerritorio.has(+m[1]) && alternativasSueldo(+m[1], c).length
+      ? { ...p, html: i18nAlternativas(p.html, { es: p.ruta, traducciones: alternativasSueldo(+m[1], c), sitio: SITIO }) } : p;
+  };
+  return [...paginas.map(p => conAlternativas(indexables.has(p.ruta) ? { ...p, indexable: true } : { ...p, html: noindex(p.html), indexable: false })),
+    ...paginasSueldoNetoI18n(d, { fila, ss, ranking, det })];
 }
