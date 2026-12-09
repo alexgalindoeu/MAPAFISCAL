@@ -2181,6 +2181,37 @@
      ]
     },
     {
+     "titulo": "Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html",
+     "boe": [
+      "BOE-A-2024-6951"
+     ],
+     "normas": [
+      "Art. 612-9.1 DL 1/2024",
+      "Art. 612-9.4 DL 1/2024"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_angel_inversor",
+       "norma": "Art. 612-9.1 DL 1/2024",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_angel_inversor",
+       "porcentaje": 0.4,
+       "limite": 12000,
+       "limite_por_contribuyente": true
+      },
+      {
+       "id": "inversion_angel_inversor_universidades",
+       "norma": "Art. 612-9.4 DL 1/2024",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_angel_inversor_universidades",
+       "porcentaje": 0.5,
+       "limite": 12000,
+       "limite_por_contribuyente": true
+      }
+     ]
+    },
+    {
      "titulo": "Por inversión en sociedades cooperativas agrarias y de vivienda",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-sociedades-cooperativas.html",
      "boe": [

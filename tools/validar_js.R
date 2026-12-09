@@ -852,6 +852,20 @@ add("ga_gemelos_renta_media", "ES-GA", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
          list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# Galicia, gemelos con renta media y uno con discapacidad >= 33 %: 360 x 2 + 360 = 1.080 (art. 5.Dos.1 y 4)
+add("ga_gemelos_discapacidad", "ES-GA", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE, discapacidad="33_64"),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, discapacidad="33_64"),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# Cataluña, ángel inversor 40 % y 50 % (universidades), y límite por contribuyente en conjunta
+add("ct_angel_universidades", "ES-CT", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=80000, cotizaciones_ss=5080),
+                 inversion_angel_inversor=10000, inversion_angel_inversor_universidades=40000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=80000,cotizacionesSs=5080),
+              inversionAngelInversor=10000, inversionAngelInversorUniversidades=40000)))
 add("cm_rural", "ES-CM", "ninguna", "no",
     list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
     list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),

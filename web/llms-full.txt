@@ -442,7 +442,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en Galicia 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/galicia/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Galicia el IRPF de 2025 va del 18,5 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.796 € de IRPF (tipo medio sobre el sueldo bruto del 16,0 %), el puesto 11 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -477,7 +477,7 @@ Además de las estatales, Galicia tiene deducciones autonómicas propias que se 
 ## Deducciones autonómicas de Galicia en la renta 2025
 
 URL: https://mapafiscal.es/irpf/galicia/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: Galicia tiene en la renta de 2025 (la que se presenta en 2026) estas 5 deducciones autonómicas con importe publicado en Mapafiscal (familias con dos hijos e hijas y alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
 
@@ -1707,7 +1707,7 @@ Lo que rebaja la cuota del IRPF cada situación personal o familiar, en los 19 t
 ## ¿Cuánto me devuelve Hacienda por tener un hijo? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/hijo/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, tener un hijo rebaja la cuota del IRPF de 2025 entre 910 € (Extremadura) y 2.336 € (Cantabria), según el territorio.
 

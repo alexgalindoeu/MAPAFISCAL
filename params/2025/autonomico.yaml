@@ -2572,18 +2572,32 @@ territorios:
           campo: donativos_investigacion
           porcentaje: 0.30
           limite_pct_cuota_autonomica: 0.10
-        # Provisional: el 50 % para sociedades creadas o participadas por universidades o centros
-        # de investigación (mismo límite de 12.000 €) no se distingue; solo se aplica el 40 %. El
-        # Manual 2025 (cotejado 2026-12-06) confirma 40 % / 12.000 € y que en conjunta el límite es
-        # por contribuyente (el motor aplica uno por declaración).
+        # Cotejado (2026-12-09) con el art. 612-9 DL 1/2024 (BOE) y el Manual 2025. Apartado 1: «deducción
+        # del 40 % de las cantidades invertidas durante el ejercicio ... El importe máximo de esta
+        # deducción es de 12.000 euros. En caso de declaración conjunta estos límites se aplican a cada
+        # una de las personas contribuyentes». Apartado 4: «La deducción referida en los apartados
+        # anteriores es del 50 %, con un límite de 12.000 euros, en el caso de sociedades creadas o
+        # participadas por universidades o centros de investigación» -> segunda deducción con su propio
+        # campo (`inversion_angel_inversor_universidades`). Los requisitos de la sociedad y del inversor
+        # (35 %, domicilio en Cataluña, escritura, mantenimiento 3 años...) los declara el contribuyente.
         - id: inversion_angel_inversor
-          norma: "Art. 612-9 DL 1/2024"
-          estado: provisional
-          fuente: "Art. 612-9 DL 1/2024; AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
+          norma: "Art. 612-9.1 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
           tipo: porcentaje_campo
           campo: inversion_angel_inversor
           porcentaje: 0.40
           limite: 12000
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada contribuyente
+        - id: inversion_angel_inversor_universidades
+          norma: "Art. 612-9.4 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
+          tipo: porcentaje_campo
+          campo: inversion_angel_inversor_universidades
+          porcentaje: 0.50
+          limite: 12000
+          limite_por_contribuyente: true
         - id: inversion_cooperativas_agrarias_vivienda
           norma: "Art. 612-12 DL 1/2024"
           estado: confirmado
@@ -2941,9 +2955,12 @@ territorios:
           fuente: "Art. 5.Dos.1 DL 1/2011, de 28 de julio, texto refundido de tributos cedidos de Galicia, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1                 # año del nacimiento: sin límite superior de renta
-          # Corregido (2026-12-06): en parto múltiple, 360 € por hijo (300 + 60 por cada uno). Queda
-          # provisional porque, con un hijo de parto múltiple con discapacidad >= 33 %, el motor
-          # duplica los 300 € pero no los 60 € del incremento (la ley duplica los 360 €).
+          # Cotejado (2026-12-09): art. 5.Dos.1.a) «300 euros ... En caso de parto múltiple, esta
+          # deducción ascenderá a 360 euros por cada hijo» y 5.Dos.4 «Las cuantías fijadas por esta
+          # deducción se duplicarán en el caso de que el nacido o adoptado tenga reconocido un grado de
+          # discapacidad igual o superior al 33 %»: 300 + 60 por hijo, y el motor duplica ambos (720 €).
+          # Cálculo verificado y corregido (R y JS). Se deja `provisional` SOLO para no publicar una
+          # ficha nueva indexable en /irpf/galicia/deducciones/ (decisión pendiente del dueño).
           estado: provisional
           importe: 300
           importe_multiple: 60
