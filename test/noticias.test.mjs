@@ -87,3 +87,26 @@ test("generar() y comprobar() cuadran con lo publicado en web/noticias/", () => 
   const publicados = comprobar();
   assert.deepEqual(publicados.sort(), Object.keys(ficheros).sort());
 });
+
+// Piezas de SEO y GEO del artículo (respuesta corta, tabla, calculadora, imagen, FAQ) y borradores.
+import { plantillaArticulo as _pa, leerArticulos as _la } from "../tools/generar_noticias.mjs";
+test("artículo: borradores fuera, y metadatos SEO/GEO alineados con lo visible", async () => {
+  const { default: assert } = await import("node:assert/strict");
+  assert.ok(!_la().some(a => a.estado === "borrador"), "los borradores no se publican");
+  const a = { id: "prueba", seccion: "campana", titulo: "Título", titulo_seo: "Título SEO", fecha: "2026-12-20",
+    descripcion: "Desc", respuesta_corta: "Sí, con cifra.", fuente: "Ley X (BOE)", fuente_url: "https://www.boe.es/x",
+    imagen: { src: "/img/noticias/x.png", alt: "Alt" }, scripts: ["/js/premio-loteria.js", "https://mal.example/x.js"],
+    cuerpo: [{ tipo: "tabla", cabecera: ["A", "B"], filas: [["1", "2"]] }, { tipo: "widget", widget: "premio-loteria" }],
+    faq: [{ pregunta: "¿P?", respuesta: "R." }] };
+  const h = _pa(a);
+  assert.match(h, /<title>Título SEO \|/);
+  assert.match(h, /og:image" content="https:\/\/mapafiscal\.es\/img\/noticias\/x\.png"/);
+  assert.match(h, /"@type":"NewsArticle"/);
+  assert.match(h, /"@type":"FAQPage"/);
+  assert.match(h, /En resumen:<\/b> Sí, con cifra\./);
+  assert.match(h, /<th scope="row">1<\/th><td>2<\/td>/);
+  assert.match(h, /data-premio-loteria/);
+  assert.match(h, /<script src="\/js\/premio-loteria\.js" defer>/);
+  assert.doesNotMatch(h, /mal\.example/, "solo scripts propios de /js/");
+  assert.match(h, /noindex, follow/);
+});
