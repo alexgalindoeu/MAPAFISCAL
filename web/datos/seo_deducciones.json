@@ -668,6 +668,42 @@
        "prorratea_progenitores": true
       }
      ]
+    },
+    {
+     "titulo": "Por inversión en vivienda habitual que tenga la consideración de protegida",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/inversion-vivienda-habitual-que-tenga-protegida.html",
+     "boe": [
+      "BOE-A-2026-2888",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 6 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_vivienda_protegida",
+       "norma": "Art. 6 DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_adquisicion_vivienda_habitual",
+       "requiere_flag_contribuyente": [
+        "vivienda_protegida",
+        "compra_vivienda_en_ejercicio"
+       ],
+       "porcentaje": 1,
+       "limite": 5000,
+       "grupo": "vivienda_protegida_as"
+      },
+      {
+       "id": "inversion_vivienda_protegida_ejercicios_siguientes",
+       "norma": "Art. 6 DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_adquisicion_vivienda_habitual",
+       "requiere_flag_contribuyente": "vivienda_protegida",
+       "porcentaje": 1,
+       "limite": 1000,
+       "grupo": "vivienda_protegida_as"
+      }
+     ]
     }
    ]
   },
