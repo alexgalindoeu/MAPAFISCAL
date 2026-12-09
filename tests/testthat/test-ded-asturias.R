@@ -173,3 +173,86 @@ test_that("Asturias: gastos vitales de jóvenes por tramos de edad y celíaca (a
   expect_equal(ded_rapido_as(list(enfermedad_celiaca = TRUE), bruto = 30000)$enfermedad_celiaca, 100)
   expect_null(ded_rapido_as(list(enfermedad_celiaca = TRUE), bruto = 60000)$enfermedad_celiaca)
 })
+
+# --- Cotejo de las provisionales de Asturias (2026-12-09), ver docs/03_casos_validacion.md ---
+test_that("Asturias: monoparental — solo cuentan hijos menores o mayores con discapacidad con rentas <= 8.000 € (art. 12.2)", {
+  mono <- function(hijo, alquiler = 0) {
+    d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))
+    d1$alquiler_vivienda_pagos <- alquiler
+    nuevo_hogar("v","ES-AS", list(d1, hijo), tipo_unidad_familiar="monoparental")
+  }
+  det <- function(h) liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  expect_equal(det(mono(persona("h1","descendiente",10)))$familias_monoparentales, 500)
+  # hijo mayor de edad sin discapacidad: no da derecho (aunque conviva)
+  expect_null(det(mono(persona("h1","descendiente",22)))$familias_monoparentales)
+  # mayor de edad con discapacidad y rentas <= 8.000: sí
+  expect_equal(det(mono(persona("h1","descendiente",22, discapacidad="33_64", rentas_propias=5000)))$familias_monoparentales, 500)
+  # menor con rentas propias superiores a 8.000: no (art. 12.2.a)
+  expect_null(det(mono(persona("h1","descendiente",10, rentas_propias=9000)))$familias_monoparentales)
+  # el alquiler al 30 % de familia monoparental (art. 7.6) usa el mismo criterio
+  expect_equal(det(mono(persona("h1","descendiente",10), 4000))$arrendamiento_vivienda_habitual_monoparental, 1200)
+  expect_null(det(mono(persona("h1","descendiente",22), 4000))$arrendamiento_vivienda_habitual_monoparental)
+})
+
+test_that("Asturias: gastos de 0 a 3 años en concejos en riesgo de despoblamiento — 30 %, 1.000 € y base <= 35.000 / 45.000 (art. 14 bis.2 y 3)", {
+  mk <- function(sueldo, despoblada) {
+    h1 <- persona("h1","descendiente",1); h1$gastos_guarderia <- 4000
+    nuevo_hogar("v","ES-AS", list(persona("d1","declarante",35,
+      trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635))), h1),
+      tipo_unidad_familiar="monoparental", zona_despoblada=despoblada)
+  }
+  det <- function(h) liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  # 30 % de 4.000 = 1.200 -> 1.000; gana a los 600 € del art. 14 duodecies (incompatibles)
+  d <- det(mk(22000, TRUE))
+  expect_equal(d$gastos_descendientes_0_3_concejos_despoblamiento, 1000)
+  expect_null(d[["gastos_descendientes_0_3"]]); expect_null(d$cuidado_descendientes_hasta_25)
+  # fuera de esos concejos: la general (500) cede ante los 600 del art. 14 duodecies
+  d2 <- det(mk(22000, FALSE))
+  expect_null(d2$gastos_descendientes_0_3_concejos_despoblamiento); expect_equal(d2$cuidado_descendientes_hasta_25, 600)
+  # base 31.714 (> 26.000 de la general, <= 35.000 de concejos): 1.000 en concejos
+  expect_equal(det(mk(36000, TRUE))$gastos_descendientes_0_3_concejos_despoblamiento, 1000)
+  # base 35.460 > 35.000: ninguna de las dos
+  d4 <- det(mk(40000, TRUE))
+  expect_null(d4$gastos_descendientes_0_3_concejos_despoblamiento); expect_null(d4$cuidado_descendientes_hasta_25)
+})
+
+test_that("Asturias: gastos vitales de jóvenes — tramos por la edad a 31-12 (con dos tramos en el año vale el mayor) y límite por cónyuge en conjunta", {
+  imp <- function(edad, gasto = 3000) {
+    d <- ded_rapido_as(list(gastos_vitales_joven = gasto), edad = edad, bruto = 25000)
+    c(d$gastos_vitales_hasta_25 %||% 0, d$gastos_vitales_26_30 %||% 0, d$gastos_vitales_31_35 %||% 0)
+  }
+  expect_equal(imp(25), c(2000, 0, 0))
+  expect_equal(imp(26), c(2000, 0, 0))   # cumple 26 en el año: tuvo 25 y 26 -> el límite mayor
+  expect_equal(imp(27), c(0, 1500, 0))
+  expect_equal(imp(31), c(0, 1500, 0))   # cumple 31 en el año: tuvo 30 y 31 -> 1.500
+  expect_equal(imp(32), c(0, 0, 1000))
+  expect_equal(imp(35), c(0, 0, 1000))
+  expect_equal(imp(36), c(0, 0, 0))      # la edad es la de la fecha del gasto: no modelado
+  # conjunta, dos cónyuges de 24 y 25 años con 2.500 y 1.800 € de gastos: el límite de 2.000 vale para cada uno
+  d1 <- persona("d1","declarante",24, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d1$gastos_vitales_joven <- 2500
+  d2 <- persona("d2","conyuge",25, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d2$gastos_vitales_joven <- 1800
+  h <- nuevo_hogar("v","ES-AS", list(d1, d2), tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$gastos_vitales_hasta_25, 3800)   # 2.000 + 1.800
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$gastos_vitales_hasta_25, 2000)
+})
+
+test_that("Asturias: enfermedad celíaca — uno mismo sin prorrateo, el cónyuge solo en conjunta, hijos a partes iguales (art. 14 novodecies)", {
+  mk <- function(f1, f2, fh) {
+    d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)); d1$enfermedad_celiaca <- f1
+    d2 <- persona("d2","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)); d2$enfermedad_celiaca <- f2
+    h <- persona("h1","descendiente",8); h$enfermedad_celiaca <- fh
+    nuevo_hogar("v","ES-AS", list(d1, d2, h), tipo_unidad_familiar="biparental")
+  }
+  ind <- function(...) liquidar(mk(...), modo="individual")$deducciones_autonomicas$detalle$enfermedad_celiaca %||% 0
+  conj <- function(...) liquidar(mk(...), modo="conjunta")$deducciones_autonomicas$detalle$enfermedad_celiaca %||% 0
+  expect_equal(ind(TRUE, FALSE, FALSE), 100)    # el declarante celíaco: 100 enteros
+  expect_equal(ind(FALSE, TRUE, FALSE), 0)      # el cónyuge no es del núcleo en individual
+  expect_equal(ind(FALSE, FALSE, TRUE), 50)     # el hijo, a partes iguales
+  expect_equal(ind(TRUE, TRUE, TRUE), 150)
+  expect_equal(conj(FALSE, TRUE, FALSE), 100)   # en conjunta sí cuenta el cónyuge
+  expect_equal(conj(FALSE, FALSE, TRUE), 100)
+  expect_equal(conj(TRUE, TRUE, TRUE), 300)
+  # límite de base: 35.000 en individual / 45.000 en conjunta (suma de bases imponibles)
+  d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=45000, cotizaciones_ss=2857)); d1$enfermedad_celiaca <- TRUE
+  expect_null(liquidar(nuevo_hogar("v","ES-AS", list(d1)))$deducciones_autonomicas$detalle$enfermedad_celiaca)
+})
