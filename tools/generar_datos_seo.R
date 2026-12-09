@@ -395,7 +395,9 @@ seo_guias <- list(
 #    sale de volver a calcular con 100 € brutos más.
 # -----------------------------------------------------------------------------
 EJ_NETO <- 2026
-IMPORTES_ANUALES <- c(seq(15000, 50000, by = 1000), seq(55000, 100000, by = 5000))
+# Cada 1.000 € hasta 99.000 € y cada 5.000 € hasta 150.000 € (los de más de 50.000 € salvo
+# 55.000, 60.000, ... 100.000 € son páginas nuevas con noindex, fuera de seo_demanda.json).
+IMPORTES_ANUALES <- sort(unique(c(seq(15000, 99000, by = 1000), seq(100000, 150000, by = 5000))))
 MENSUALES <- c(1200, 1500, 1800, 2000, 2500, 3000)
 IMPORTES_NETO <- sort(unique(c(IMPORTES_ANUALES, MENSUALES * 12, MENSUALES * 14)))
 # Importes con página por territorio: todos los de la nacional (las que no están en
