@@ -2753,6 +2753,26 @@ caso de parto múltiple**. El motor sumaba 360 € una sola vez; ahora 300 + 60 
 (`multiple_por_hijo`). Test en `test-ded-cv-ga.R` y caso `ga_gemelos_renta_media`:
 monoparental con 60.000 € de trabajo y gemelos nacidos en el año, 60.000 − 3.810 − 2.000 −
 16.250 = 37.940 > 22.000 → 2 × 360 = **720 €** (sin el 20 % de municipio pequeño).
+## Galicia: parto múltiple con hijo con discapacidad (2026-12-09)
+
+Art. 5.Dos.1.a) DL 1/2011: «300 euros ... En caso de parto múltiple, esta deducción ascenderá a
+360 euros por cada hijo»; art. 5.Dos.4: «Las cuantías fijadas por esta deducción se duplicarán
+en el caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior
+al 33 %». El motor duplicaba los 300 € pero no los 60 € del parto múltiple. Ahora: gemelos con
+renta media, uno con discapacidad: 360 + 360 × 2 = **1.080 €** (caso `ga_gemelos_discapacidad`,
+test en `test-ded-cv-ga.R`).
+
+## Cataluña: ángel inversor, art. 612-9 DL 1/2024 (2026-12-09)
+
+«Deducción del 40 % de las cantidades invertidas ... El importe máximo de esta deducción es de
+12.000 euros. En caso de declaración conjunta estos límites se aplican a cada una de las personas
+contribuyentes» (ap. 1) y «del 50 %, con un límite de 12.000 euros, en el caso de sociedades
+creadas o participadas por universidades o centros de investigación» (ap. 4; Manual 2025).
+- 10.000 € invertidos → 40 % = **4.000 €**; 40.000 € → 16.000 → tope **12.000 €**.
+- Universidades: 10.000 € → 50 % = **5.000 €**; 40.000 € → 20.000 → tope **12.000 €**.
+- Conjunta, cada cónyuge con 40.000 €: 2 × 12.000 = **24.000 €** (`limite_por_contribuyente`).
+Caso `ct_angel_universidades` (4.000 + 12.000) y tests en `test-ded-cataluna.R`.
+
 ## Forales vascos: fuentes propias y arrendador (2026-12-06)
 
 Tests en `tests/testthat/test-foral-arrendador.R`; casos `pv_arrendador_*` y `pv_edad*` en
@@ -2878,6 +2898,17 @@ individual 3.000, contribución empresarial 1.000, aportación al plan de empres
 500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
 `tests/testthat/test-navarra-prevision.R`.
 
+## Castilla-La Mancha: nacimiento por número de hijos del parto; La Rioja: cuotas agrarias en conjunta (2026-12-09)
+
+**CLM, art. 1 Ley 8/2013** («100 euros en el caso de partos o adopciones de un hijo; 500 euros … de dos hijos; 900 euros … de tres o más hijos»). Madre sola, base 25.000 € (< 27.000 €):
+un hijo nacido en el ejercicio = 100 €; gemelos = 500 € (no 2 × 100 + extra); trillizos = 900 €.
+
+**La Rioja, art. 32.19 Ley 10/2017** («límite de 100 euros anuales; en tributación conjunta, 100 euros por cada uno de los contribuyentes»). Pareja con cuotas de 150 € (d1) y 60 € (d2):
+conjunta = mín(150; 100) + mín(60; 100) = 100 + 60 = 160 €; individual: 100 € en la declaración de d1 (y 60 € en la de d2).
+
+**CLM, art. 12 bis Ley 8/2013** (residencia en zonas rurales; sobre la cuota íntegra autonómica CI): municipio < 2.000 hab.: riesgo 15 %, intensa 20 %, extrema 25 %;
+2.000 a 4.999 hab.: riesgo 10 %, intensa 15 %, extrema 20 %. Soltero con 30.000 € de salario: deducción = porcentaje × CI (p. ej. 1.200 hab., zona intensa: 0,20 × CI).
+El tipo de zona se elige en el formulario (`nivelDespoblacion`; por defecto «riesgo»).
 ## Cotejo de las provisionales de Asturias (2026-12-09)
 
 Las deducciones de Asturias que seguían en `provisional` en `params/2025/autonomico.yaml`,
@@ -2939,3 +2970,44 @@ desde su publicación en el BOPA, el 31-12-2025) y con el Manual Práctico de Re
 
 - **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** «Hijos» no está definido en el
   art. 11 ni en el Manual; se aproxima por los descendientes del hogar.
+
+## Asturias: cierre de provisionales (2026-12-09, segunda tanda)
+
+Motor, en R y en JS: `excluye_flag_contribuyente`, `limite_base_mas_campo`, `hijo_sin_convivencia_flag`,
+`prorrata_meses_edad_hijo`, `campo_ayudas` e `incompatible_por_hijo_con` (documentados en
+`R/06_deducciones.R`). Tests: `tests/testthat/test-ded-asturias.R`; casos R ↔ JS
+`as_mono_art12_extras`, `as_mono_art12_alimentos_no`, `as_guarderia_meses_ayudas`,
+`as_vitales_tramos_distintos` y `as_vitales_edad_36` de `tools/validar_js.R`.
+
+### Pasan a `confirmado`
+
+- **Gastos vitales de jóvenes (art. 14 sexdecies).** El gasto que se indica es el hecho con 35 años
+  o menos; el límite es el del tramo de mayor cuantía en el que se esté durante el año (Manual).
+  Con la edad a 31-12: <= 26 años, 2.000 €; 27 a 31, 1.500 €; 32 a 36, 1.000 € (con 36 solo cuenta
+  el gasto anterior al cumpleaños). Se quita el `grupo`: cada cónyuge cae en un solo tramo y en
+  conjunta los límites se suman. Cónyuges de 24 y 30 años con 2.500 y 3.000 € de gasto, conjunta:
+  2.000 + 1.500 = **3.500 €**. Declarante de 36 años con 1.500 €: **1.000 €**; con 37, 0.
+- **Gastos de 0 a 3 años (art. 14 bis.4, 5 y 7), general y concejos.** El hijo que cumple 3 en el
+  año cuenta por los meses hasta su cumpleaños, el de nacimiento incluido (dato: `mes_nacimiento`);
+  deducción y límite se reducen en esa proporción; las ayudas del Principado (`ayudas_principado_guarderia`)
+  minoran por hijo tras el límite; y la incompatibilidad con el art. 14 duodecies se resuelve hijo a
+  hijo. Madre sola de 35 años, 22.000 €, en concejo en riesgo: hijo de 3 años (cumple en septiembre)
+  con 4.000 € de gasto y 100 € de ayudas: 30 % × 4.000 = 1.200 → 1.000 × 9/12 = 750 − 100 =
+  **650 €** (> 600); hijo de 10 años: **600 €** del art. 14 duodecies (antes, al comparar por totales (650 frente a 1.200 del
+  art. 14 duodecies), se perdía la de 0-3). Con 3 años y mes de marzo: 250 < 600 → 600 €.
+- **Monoparental y alquiler de monoparentales (arts. 12 y 7.6).** Custodia compartida
+  (`convivencia_meses` < 6, la casilla ya existente): no aplica (12.6). Descendiente internado sin
+  convivir (`internado_centro`): cuenta (12.2.c). Convivir con un descendiente que no da derecho y tiene
+  rentas > 8.000 € hace perder la deducción (12.4, Manual). Convivir con otra persona ajena
+  (`convive_otra_persona`) la impide (12.1). Base imponible + anualidades por alimentos exentas
+  (`anualidades_alimentos_exentas`) <= 45.000 € (12.5): con base 26.095, 18.000 € de alimentos
+  (44.095) dan **500 €** y 20.000 € (46.095) **0**. El caso `as_mono_art12_alquiler` cambia la renta de
+  la hija de 9.000 a 7.000 €, porque con 9.000 € y convivencia ahora se pierde el derecho.
+
+### Siguen `provisional`
+
+- **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** Búsqueda (12-2026) en el art. 11 y su
+  versión consolidada, el Manual de Renta 2025 y el del modelo 100 de 2024 de la AEAT, la web del
+  Principado y la doctrina de la DGT: ninguna define «hijos». El art. 11.2 remite a la Ley 40/2003
+  (art. 3.1: solteros menores de 21 años, de 25 si estudian, o con discapacidad) solo para «la
+  consideración de familia numerosa». Se mantiene la lectura de todo descendiente del hogar.

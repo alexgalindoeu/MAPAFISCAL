@@ -648,7 +648,7 @@ territorios:
         # cobra dos veces).
         - id: familia_numerosa_equiparada
           norma: "Art. 11.1 DL 2/2014 Asturias"
-          estado: provisional   # «hijos» sin definir en el art. 11 ni en el Manual (Ley 40/2003: menores de 21, de 25 si estudian, o con discapacidad): se aproximan por los descendientes del hogar
+          estado: provisional   # «hijos» sin definir en ninguna fuente oficial (búsqueda 12-2026: art. 11 DL 2/2014 y su versión consolidada, Manual de Renta 2025 y manual del modelo 100 de 2024 de la AEAT, web del Principado y criterios de la DGT: ninguna lo define; el art. 11.2 remite a la Ley 40/2003 solo para «la consideración de familia numerosa»). Lectura aplicada: todo descendiente del hogar. Alternativa no adoptada: hijos del art. 3.1 Ley 40/2003 (solteros menores de 21 años, de 25 si estudian, o con discapacidad), que el motor no distingue por falta de dato de estudios
           fuente: "Art. 11.1, párrafo segundo, TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025: “Se equiparan a familia numerosa de categoría general, a los efectos de la presente deducción, las familias que a fecha de devengo del impuesto estén constituidas por uno o dos ascendientes con dos hijos, sean o no comunes. En este supuesto solo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 35 000 euros en tributación individual ni a 45 000 euros en tributación conjunta”; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias numerosas» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-numerosas.html), que repite el texto y añade que la convivencia y el número de personas con derecho se determinan a la fecha de devengo, sin atender a si sus bases imponibles son o no inferiores a las exigidas"
           tipo: fija
           importe: 1000
@@ -662,16 +662,19 @@ territorios:
         # exentas) <= 45.000 €. No aplica con custodia compartida.
         - id: familias_monoparentales
           norma: "Art. 12 DL 2/2014 Asturias"
-          estado: provisional   # custodia compartida (art. 12.6), anualidades por alimentos exentas (art. 12.5) y descendientes internados en centros (art. 12.2.c) no se modelan; hijo «a cargo» y ausencia de otra persona en el hogar se toman de `tipo_unidad_familiar`
-          fuente: "Art. 12 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025: “Podrá aplicar una deducción de 500 euros todo contribuyente que tenga a su cargo descendientes, siempre que no conviva con cualquier otra persona ajena a los citados descendientes” (12.1); “Sólo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 45.000 euros. No tendrán derecho a deducir cantidad alguna por esta vía los contribuyentes cuya suma de renta del período y anualidades por alimentos exentas excedan de 45.000 euros” (12.5); “La presente deducción no resultará aplicable a los supuestos de custodia compartida” (12.6); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias monoparentales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-monoparentales.html): «La suma de la base imponible general y del ahorro, casillas [0435] y [0460] de la declaración, más el importe de las anualidades por alimentos exentas, no debe resultar superior a 45.000 euros»"
+          estado: confirmado
+          fuente: "Art. 12 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025: “Podrá aplicar una deducción de 500 euros todo contribuyente que tenga a su cargo descendientes, siempre que no conviva con cualquier otra persona ajena a los citados descendientes” (12.1); “Sólo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 45.000 euros. No tendrán derecho a deducir cantidad alguna por esta vía los contribuyentes cuya suma de renta del período y anualidades por alimentos exentas excedan de 45.000 euros” (12.5); “La presente deducción no resultará aplicable a los supuestos de custodia compartida” (12.6); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Para familias monoparentales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-monoparentales.html): «La suma de la base imponible general y del ahorro, casillas [0435] y [0460] de la declaración, más el importe de las anualidades por alimentos exentas, no debe resultar superior a 45.000 euros»; Manual, misma página: «Se consideran descendientes… los hijos menores de edad… siempre que convivan con el contribuyente… Los descendientes a que se refieren los apartados a) y b) anteriores que, sin convivir con el contribuyente, dependan económicamente de él y estén internados en centros especializados» (12.2.c); «Importante: en caso de convivencia con descendientes que no tengan esa consideración a efectos de la deducción, no se perderá el derecho a la misma siempre y cuando las rentas anuales del descendiente, excluidas las exentas, no sean superiores a 8.000 euros» (12.4)"
           tipo: fija
           importe: 500
           requiere_monoparental: true
           descendientes_min: 1
+          hijo_sin_convivencia_flag: internado_centro   # art. 12.2.c: internado en centro especializado y a cargo, sin convivir
+          excluye_flag_contribuyente: convive_otra_persona   # art. 12.1: no conviva con otra persona ajena a los descendientes
           descendientes_menores_o_disc_rentas_max: 8000   # art. 12.2.a y b: menores, o mayores con discapacidad, con rentas <= 8.000 €
           suma_bases: imponibles
           base_max_individual: 45000
           base_max_conjunta: 45000
+          limite_base_mas_campo: { campo: anualidades_alimentos_exentas, max: 45000 }   # art. 12.5: base imponible + anualidades por alimentos exentas
         # Partos múltiples o dos o más adopciones en la misma fecha (art. 10): 1.000 € por hijo; a
         # partes iguales si los progenitores declaran por separado. Sin límite de renta.
         - id: partos_multiples
@@ -691,35 +694,39 @@ territorios:
         # resultado que elegir hijo a hijo.
         - id: gastos_descendientes_0_3
           norma: "Art. 14 bis DL 2/2014 Asturias"
-          estado: provisional   # la minoración por ayudas del Principado (art. 14 bis.5) y el prorrateo por meses del año en que el menor cumple 3 (art. 14 bis.4) no se modelan; con hijos de otras edades la incompatibilidad se resuelve por totales, no hijo a hijo
-          fuente: "Art. 14 bis TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), apartados 1 y 2 en la redacción del art. 39.4 de la Ley 5/2025, de 31 de diciembre (BOE-A-2026-2888; en vigor el 31-12-2025), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes podrán deducir el 15 por ciento de las cantidades satisfechas en el período impositivo en concepto de gastos de descendientes en centros de cero a tres años con el límite de 500 euros anuales por cada descendiente que no supere la citada edad” (14 bis.1); “Sólo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 26.000 euros en tributación individual ni a 37.000 euros en tributación conjunta” (14 bis.3); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos de descendientes en centros de cero a tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html)"
+          estado: confirmado
+          fuente: "Art. 14 bis TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), apartados 1 y 2 en la redacción del art. 39.4 de la Ley 5/2025, de 31 de diciembre (BOE-A-2026-2888; en vigor el 31-12-2025), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes podrán deducir el 15 por ciento de las cantidades satisfechas en el período impositivo en concepto de gastos de descendientes en centros de cero a tres años con el límite de 500 euros anuales por cada descendiente que no supere la citada edad” (14 bis.1); “Sólo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 26.000 euros en tributación individual ni a 37.000 euros en tributación conjunta” (14 bis.3); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos de descendientes en centros de cero a tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html); «La deducción y el límite a la misma en el período impositivo en el que el menor cumpla los tres años se calcularán de forma proporcional al número de meses en que se cumplan los requisitos previstos en el presente artículo» (14 bis.4); «La deducción establecida en el presente artículo deberá minorarse, por cada descendiente, en la cantidad correspondiente a las ayudas percibidas en el período impositivo procedentes del Principado de Asturias asociadas a los gastos generados por el cuidado de hijos de cero a tres años» (14 bis.5); «La presente deducción será incompatible con la prevista en el artículo 14 duodecies» (14 bis.7); Manual, misma página: «Para determinar el número de meses en que se cumplen los requisitos deberá computarse el mes en que el menor cumpla tres años»; «Las ayudas percibidas… minoran el importe de la deducción, por cada descendiente, una vez aplicado el límite máximo»; «La incompatibilidad entre ambas deducciones habrá de determinarse por contribuyente y será efectiva respecto de los mismos descendientes»"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.15
           limite: 500
-          edad_hijo_max: 2
+          edad_hijo_max: 3                       # menores de 3 años; con 3 a 31-12, solo los meses hasta cumplirlos (14 bis.4)
+          prorrata_meses_edad_hijo: 3
+          campo_ayudas: ayudas_principado_guarderia   # 14 bis.5
           suma_bases: imponibles
           base_max_individual: 26000
           base_max_conjunta: 37000
-          incompatible_con: [cuidado_descendientes_hasta_25]   # art. 14 duodecies.5
+          incompatible_por_hijo_con: cuidado_descendientes_hasta_25   # art. 14 bis.7 y 14 duodecies.5: respecto de los mismos descendientes
           grupo: gastos_0_3_as
         # Variante para residentes en concejos en riesgo de despoblamiento o en crisis demográfica
         # (art. 14 bis.2 y 3, Ley 5/2025): 30 % con 1.000 € por descendiente; base imponible <= 35.000 /
         # 45.000 €. Mismo `grupo` que la general (se aplica la mayor).
         - id: gastos_descendientes_0_3_concejos_despoblamiento
           norma: "Art. 14 bis DL 2/2014 Asturias"
-          estado: provisional   # misma limitación que `gastos_descendientes_0_3` (ayudas del Principado y meses del año en que cumple 3 no se modelan)
-          fuente: "Art. 14 bis TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), apartados 2 y 3 en la redacción del art. 39.4 de la Ley 5/2025, de 31 de diciembre (BOE-A-2026-2888; en vigor el 31-12-2025), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “El porcentaje de deducción será del 30 por ciento con un límite de 1.000 euros anuales para contribuyentes con residencia habitual en concejos en riesgo de despoblamiento o en crisis demográfica, así clasificados según lo dispuesto en el Decreto 83/2025, de 23 de junio” (14 bis.2); “para contribuyentes con residencia en concejos en riesgo de despoblación, los límites de base imponible serán de 35.000 en tributación individual y 45.000 euros en tributación conjunta” (14 bis.3); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos de descendientes en centros de cero a tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html), apartado B"
+          estado: confirmado
+          fuente: "Art. 14 bis TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), apartados 2 y 3 en la redacción del art. 39.4 de la Ley 5/2025, de 31 de diciembre (BOE-A-2026-2888; en vigor el 31-12-2025), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “El porcentaje de deducción será del 30 por ciento con un límite de 1.000 euros anuales para contribuyentes con residencia habitual en concejos en riesgo de despoblamiento o en crisis demográfica, así clasificados según lo dispuesto en el Decreto 83/2025, de 23 de junio” (14 bis.2); “para contribuyentes con residencia en concejos en riesgo de despoblación, los límites de base imponible serán de 35.000 en tributación individual y 45.000 euros en tributación conjunta” (14 bis.3); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por gastos de descendientes en centros de cero a tres años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html), apartado B; «La deducción y el límite a la misma en el período impositivo en el que el menor cumpla los tres años se calcularán de forma proporcional al número de meses en que se cumplan los requisitos previstos en el presente artículo» (14 bis.4); «La deducción establecida en el presente artículo deberá minorarse, por cada descendiente, en la cantidad correspondiente a las ayudas percibidas en el período impositivo procedentes del Principado de Asturias asociadas a los gastos generados por el cuidado de hijos de cero a tres años» (14 bis.5); «La presente deducción será incompatible con la prevista en el artículo 14 duodecies» (14 bis.7); Manual, misma página: «Para determinar el número de meses en que se cumplen los requisitos deberá computarse el mes en que el menor cumpla tres años»; «Las ayudas percibidas… minoran el importe de la deducción, por cada descendiente, una vez aplicado el límite máximo»; «La incompatibilidad entre ambas deducciones habrá de determinarse por contribuyente y será efectiva respecto de los mismos descendientes»"
           tipo: porcentaje_campo_hijo
           campo: gastos_guarderia
           porcentaje: 0.30
           limite: 1000
-          edad_hijo_max: 2
+          edad_hijo_max: 3                       # menores de 3 años; con 3 a 31-12, solo los meses hasta cumplirlos (14 bis.4)
+          prorrata_meses_edad_hijo: 3
+          campo_ayudas: ayudas_principado_guarderia   # 14 bis.5
           requiere_zona_despoblada: true
           suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
-          incompatible_con: [cuidado_descendientes_hasta_25]   # art. 14 duodecies.5
+          incompatible_por_hijo_con: cuidado_descendientes_hasta_25   # art. 14 bis.7 y 14 duodecies.5: respecto de los mismos descendientes
           grupo: gastos_0_3_as
         # Cuidado de descendientes de hasta 25 años (art. 14 duodecies): 600 € por descendiente que
         # genera el mínimo por descendientes; base imponible <= 35.000 / 45.000 €; a partes iguales
@@ -785,18 +792,21 @@ territorios:
           grupo: arrendamiento_as
         - id: arrendamiento_vivienda_habitual_monoparental
           norma: "Art. 7.3 DL 2/2014 Asturias"
-          estado: provisional   # familia monoparental del art. 12 (por remisión del art. 7.6): mismas aproximaciones que `familias_monoparentales` (custodia compartida y alimentos exentos no se modelan)
-          fuente: "Art. 7.3 y 7.6 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html)"
+          estado: confirmado
+          fuente: "Art. 7.3 y 7.6 TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por arrendamiento de vivienda habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/arrendamiento-vivienda-habitual.html); Manual, misma página: «Se consideran descendientes… los hijos menores de edad… siempre que convivan con el contribuyente… Los descendientes a que se refieren los apartados a) y b) anteriores que, sin convivir con el contribuyente, dependan económicamente de él y estén internados en centros especializados» (12.2.c); «Importante: en caso de convivencia con descendientes que no tengan esa consideración a efectos de la deducción, no se perderá el derecho a la misma siempre y cuando las rentas anuales del descendiente, excluidas las exentas, no sean superiores a 8.000 euros» (12.4)"
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.30
           limite: 1500
           requiere_monoparental: true
           descendientes_min: 1
+          hijo_sin_convivencia_flag: internado_centro   # art. 12.2.c: internado en centro especializado y a cargo, sin convivir
+          excluye_flag_contribuyente: convive_otra_persona   # art. 12.1: no conviva con otra persona ajena a los descendientes
           descendientes_menores_o_disc_rentas_max: 8000   # art. 12.2.a y b, por la remisión del art. 7.6
           suma_bases: imponibles
           base_max_individual: 35000
           base_max_conjunta: 45000
+          limite_base_mas_campo: { campo: anualidades_alimentos_exentas, max: 45000 }   # art. 7.6: requisitos del art. 12 (12.5)
           grupo: arrendamiento_as
         - id: arrendamiento_vivienda_habitual_general
           norma: "Art. 7.1 DL 2/2014 Asturias"
@@ -923,23 +933,22 @@ territorios:
           base_maxima: 50000
         - id: gastos_vitales_hasta_25
           norma: "Art. 14 sexdecies DL 2/2014 Asturias"
-          estado: provisional   # la edad se refiere a la fecha del gasto y la calculadora solo conoce la edad a 31-12 (con dos tramos en el año vale el mayor): a los de 36 años a 31-12 no se les aplica aunque hayan gastado antes de cumplirlos; en conjunta con cónyuges de tramos distintos se aplica solo el tramo de mayor importe, no la suma de los de cada uno
-          fuente: "Art. 14 sexdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), añadido por el art. 39.6 de la Ley 8/2024, de 27 de diciembre (BOE-A-2025-3124), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes de hasta 35 años de edad cuya base imponible no resulte superior a 28.000 euros anuales, podrán deducirse el importe de las cantidades satisfechas en concepto de: a) Gastos de vivienda y suministros asociados a la misma. b) Gastos educativos. c) Gastos de transporte y movilidad. d) Gastos en tecnología. e) Gastos deportivos. f) Gastos culturales” (14 sexdecies.1); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html): «El límite máximo de la deducción es de: 2.000 euros para los contribuyentes de hasta 25 años. 1.500 euros para los contribuyentes con edades comprendidas entre los 26 y los 30 años. 1.000 euros para los contribuyentes con edades comprendidas entre los 31 y los 35 años»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta, cuando varios miembros de la unidad familiar cumplan los requisitos para la aplicación de la deducción el límite anterior se aplicará para cada uno de ellos y no por declaración»; «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere los 28.000 euros anuales»"
+          estado: confirmado
+          fuente: "Art. 14 sexdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), añadido por el art. 39.6 de la Ley 8/2024, de 27 de diciembre (BOE-A-2025-3124), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes de hasta 35 años de edad cuya base imponible no resulte superior a 28.000 euros anuales, podrán deducirse el importe de las cantidades satisfechas en concepto de: a) Gastos de vivienda y suministros asociados a la misma. b) Gastos educativos. c) Gastos de transporte y movilidad. d) Gastos en tecnología. e) Gastos deportivos. f) Gastos culturales” (14 sexdecies.1); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html): «El límite máximo de la deducción es de: 2.000 euros para los contribuyentes de hasta 25 años. 1.500 euros para los contribuyentes con edades comprendidas entre los 26 y los 30 años. 1.000 euros para los contribuyentes con edades comprendidas entre los 31 y los 35 años»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta, cuando varios miembros de la unidad familiar cumplan los requisitos para la aplicación de la deducción el límite anterior se aplicará para cada uno de ellos y no por declaración»; «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere los 28.000 euros anuales»; Manual, misma página: «El requisito de la edad debe entenderse referido a la fecha en la que se produce el hecho que da derecho a la deducción y no a la fecha de devengo del impuesto»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta… el límite anterior se aplicará para cada uno de ellos y no por declaración»"
           tipo: porcentaje_campo
           campo: gastos_vitales_joven
           porcentaje: 1.0
           limite: 2000
-          edad_max: 27          # hasta 25 años; y 26 a 31-12 (tuvo 25 durante el año: vale el tramo mayor)
+          edad_max: 27          # hasta 25 años; y con 26 a 31-12 (tuvo 25 durante el año: vale el tramo mayor)
           gasto_solo_de_quien_cumple: true
           limite_por_declarante_en_conjunta: true   # «para cada uno de ellos y no por declaración» (Manual)
           suma_bases: imponibles
           base_max_individual: 28000
           base_max_conjunta: 28000
-          grupo: gastos_vitales_as
         - id: gastos_vitales_26_30
           norma: "Art. 14 sexdecies DL 2/2014 Asturias"
-          estado: provisional   # ver gastos_vitales_hasta_25
-          fuente: "Art. 14 sexdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), añadido por el art. 39.6 de la Ley 8/2024, de 27 de diciembre (BOE-A-2025-3124), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes de hasta 35 años de edad cuya base imponible no resulte superior a 28.000 euros anuales, podrán deducirse el importe de las cantidades satisfechas en concepto de: a) Gastos de vivienda y suministros asociados a la misma. b) Gastos educativos. c) Gastos de transporte y movilidad. d) Gastos en tecnología. e) Gastos deportivos. f) Gastos culturales” (14 sexdecies.1); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html): «El límite máximo de la deducción es de: 2.000 euros para los contribuyentes de hasta 25 años. 1.500 euros para los contribuyentes con edades comprendidas entre los 26 y los 30 años. 1.000 euros para los contribuyentes con edades comprendidas entre los 31 y los 35 años»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta, cuando varios miembros de la unidad familiar cumplan los requisitos para la aplicación de la deducción el límite anterior se aplicará para cada uno de ellos y no por declaración»; «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere los 28.000 euros anuales»"
+          estado: confirmado
+          fuente: "Art. 14 sexdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), añadido por el art. 39.6 de la Ley 8/2024, de 27 de diciembre (BOE-A-2025-3124), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes de hasta 35 años de edad cuya base imponible no resulte superior a 28.000 euros anuales, podrán deducirse el importe de las cantidades satisfechas en concepto de: a) Gastos de vivienda y suministros asociados a la misma. b) Gastos educativos. c) Gastos de transporte y movilidad. d) Gastos en tecnología. e) Gastos deportivos. f) Gastos culturales” (14 sexdecies.1); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html): «El límite máximo de la deducción es de: 2.000 euros para los contribuyentes de hasta 25 años. 1.500 euros para los contribuyentes con edades comprendidas entre los 26 y los 30 años. 1.000 euros para los contribuyentes con edades comprendidas entre los 31 y los 35 años»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta, cuando varios miembros de la unidad familiar cumplan los requisitos para la aplicación de la deducción el límite anterior se aplicará para cada uno de ellos y no por declaración»; «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere los 28.000 euros anuales»; Manual, misma página: «El requisito de la edad debe entenderse referido a la fecha en la que se produce el hecho que da derecho a la deducción y no a la fecha de devengo del impuesto»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta… el límite anterior se aplicará para cada uno de ellos y no por declaración»"
           tipo: porcentaje_campo
           campo: gastos_vitales_joven
           porcentaje: 1.0
@@ -951,23 +960,21 @@ territorios:
           suma_bases: imponibles
           base_max_individual: 28000
           base_max_conjunta: 28000
-          grupo: gastos_vitales_as
         - id: gastos_vitales_31_35
           norma: "Art. 14 sexdecies DL 2/2014 Asturias"
-          estado: provisional   # ver gastos_vitales_hasta_25
-          fuente: "Art. 14 sexdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), añadido por el art. 39.6 de la Ley 8/2024, de 27 de diciembre (BOE-A-2025-3124), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes de hasta 35 años de edad cuya base imponible no resulte superior a 28.000 euros anuales, podrán deducirse el importe de las cantidades satisfechas en concepto de: a) Gastos de vivienda y suministros asociados a la misma. b) Gastos educativos. c) Gastos de transporte y movilidad. d) Gastos en tecnología. e) Gastos deportivos. f) Gastos culturales” (14 sexdecies.1); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html): «El límite máximo de la deducción es de: 2.000 euros para los contribuyentes de hasta 25 años. 1.500 euros para los contribuyentes con edades comprendidas entre los 26 y los 30 años. 1.000 euros para los contribuyentes con edades comprendidas entre los 31 y los 35 años»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta, cuando varios miembros de la unidad familiar cumplan los requisitos para la aplicación de la deducción el límite anterior se aplicará para cada uno de ellos y no por declaración»; «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere los 28.000 euros anuales»"
+          estado: confirmado
+          fuente: "Art. 14 sexdecies TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), añadido por el art. 39.6 de la Ley 8/2024, de 27 de diciembre (BOE-A-2025-3124), versión consolidada del BOE (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231): “Los contribuyentes de hasta 35 años de edad cuya base imponible no resulte superior a 28.000 euros anuales, podrán deducirse el importe de las cantidades satisfechas en concepto de: a) Gastos de vivienda y suministros asociados a la misma. b) Gastos educativos. c) Gastos de transporte y movilidad. d) Gastos en tecnología. e) Gastos deportivos. f) Gastos culturales” (14 sexdecies.1); AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por los gastos vitales en que incurran los contribuyentes de hasta 35 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html): «El límite máximo de la deducción es de: 2.000 euros para los contribuyentes de hasta 25 años. 1.500 euros para los contribuyentes con edades comprendidas entre los 26 y los 30 años. 1.000 euros para los contribuyentes con edades comprendidas entre los 31 y los 35 años»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta, cuando varios miembros de la unidad familiar cumplan los requisitos para la aplicación de la deducción el límite anterior se aplicará para cada uno de ellos y no por declaración»; «Que la suma de las bases imponibles general y del ahorro, casillas [0435] y [0460] de la declaración, no supere los 28.000 euros anuales»; Manual, misma página: «El requisito de la edad debe entenderse referido a la fecha en la que se produce el hecho que da derecho a la deducción y no a la fecha de devengo del impuesto»; «A los contribuyentes que se encuentren en dos tramos de edad durante el ejercicio se les aplicará el importe máximo de la deducción de mayor cuantía»; «En el supuesto de tributación conjunta… el límite anterior se aplicará para cada uno de ellos y no por declaración»"
           tipo: porcentaje_campo
           campo: gastos_vitales_joven
           porcentaje: 1.0
           limite: 1000
           edad_min: 32
-          edad_max: 36          # 31-35 años; a 31-12, de 32 a 35 (36 no se modela: ver gastos_vitales_hasta_25)
+          edad_max: 37          # 31-35 años; a 31-12, de 32 a 36 (con 36 solo vale el gasto anterior al cumpleaños: el importe que se indica es el hecho con 35 años o menos)
           gasto_solo_de_quien_cumple: true
           limite_por_declarante_en_conjunta: true   # «para cada uno de ellos y no por declaración» (Manual)
           suma_bases: imponibles
           base_max_individual: 28000
           base_max_conjunta: 28000
-          grupo: gastos_vitales_as
         - id: inversion_entidades_nueva_creacion
           norma: "Art. 14 octodecies DL 2/2014 Asturias"
           estado: confirmado
@@ -1599,8 +1606,8 @@ territorios:
           limite: 4000
         - id: contribuyente_discapacidad
           norma: "Art. 11.1.a DL 1/2009 Canarias"
-          estado: provisional   # «rentas» como suma de bases imponibles, como el resto de deducciones de Canarias
-          fuente: "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)"
+          estado: confirmado   # «rentas» = suma de bases imponibles general y del ahorro (Manual AEAT 2025)
+          fuente: "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «400 euros por cada contribuyente con discapacidad igual o superior al 33%» y «no hayan obtenido rentas [...] por importe superior a 46.455 euros; y, en el supuesto de tributación conjunta, [...] 61.770 euros»; el Manual de la AEAT precisa que el límite se mide sobre la suma de la base imponible general y la del ahorro (casillas 0435 y 0460)"
           tipo: fija
           importe: 400
           requiere_discapacidad_contribuyente: true
@@ -1610,8 +1617,8 @@ territorios:
           base_max_conjunta: 61770
         - id: contribuyente_mayor_65
           norma: "Art. 11.1.b DL 1/2009 Canarias"
-          estado: provisional   # «mayor de 65 años»: 65 cumplidos (criterio del mínimo por edad); rentas como suma de bases imponibles
-          fuente: "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)"
+          estado: confirmado   # «mayor de 65» = 65 cumplidos (criterio de la AEAT en el mínimo por edad)
+          fuente: "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «160 euros por cada contribuyente mayor de 65 años» y los mismos límites 46.455 / 61.770 € sobre la suma de las bases imponibles general y del ahorro (Manual AEAT 2025); «mayor de 65» se lee como 65 cumplidos a la fecha de devengo, como en el mínimo por edad"
           tipo: fija
           importe: 160
           edad_min: 65
@@ -1887,11 +1894,11 @@ territorios:
       lista:
         - id: nacimiento_adopcion
           norma: "Art. 1 Ley 8/2013 CLM"
-          fuente: "Arts. 1 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html)"
-          estado: provisional   # 100 € parto de 1; 500 € parto de 2; 900 € parto de 3+ — solo se modela el importe base
+          fuente: "Art. 1 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha: «a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos», y art. 13 (límite de base), redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html)"
+          estado: confirmado   # 100 € parto de 1; 500 € parto de 2; 900 € parto de 3+ (parto múltiple: `importes_parto_multiple`)
           tipo: fija_por_hijo_nacido
           importe: 100
-          importe_multiple: 300
+          importes_parto_multiple: { "2": 500, "3+": 900 }   # importe total del parto o adopción de 2 / 3 o más hijos
           anios_ventana: 1
           base_max_individual: 27000
           suma_bases: imponibles       # casillas 0435 + 0460
@@ -2011,19 +2018,21 @@ territorios:
         # --- condicionadas al municipio de residencia (zonas escasamente pobladas, Ley 2/2021) ---
         - id: residencia_zona_rural_menos_2000
           norma: "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM"
-          fuente: "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)"
-          estado: provisional   # se aplica el porcentaje de zona en riesgo de despoblación (15 %); en zonas de intensa (20 %) o extrema despoblación (25 %) es mayor
+          fuente: "Art. 12 bis Ley 8/2013 CLM (redacción de la Ley 1/2023): «a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %»; arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)"
+          estado: confirmado   # el porcentaje depende del tipo de zona (`nivel_despoblacion` del hogar: riesgo por defecto / intensa / extrema)
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.15
+          porcentaje_por_nivel_zona: { riesgo: 0.15, intensa: 0.2, extrema: 0.25 }
           sobre_cuota_integra: true
           requiere_zona_despoblada: true
           municipio_hab_max: 1999
         - id: residencia_zona_rural_2000_5000
           norma: "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM"
-          fuente: "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)"
-          estado: provisional   # porcentaje de zona en riesgo (10 %); intensa 15 %, extrema 20 %
+          fuente: "Art. 12 bis Ley 8/2013 CLM (redacción de la Ley 1/2023): «a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %»; arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)"
+          estado: confirmado   # el porcentaje depende del tipo de zona (`nivel_despoblacion` del hogar: riesgo por defecto / intensa / extrema)
           tipo: porcentaje_cuota_autonomica
-          porcentaje: 0.10
+          porcentaje: 0.1
+          porcentaje_por_nivel_zona: { riesgo: 0.1, intensa: 0.15, extrema: 0.2 }
           sobre_cuota_integra: true
           requiere_zona_despoblada: true
           municipio_hab_min: 2000
@@ -2703,18 +2712,32 @@ territorios:
           campo: donativos_investigacion
           porcentaje: 0.30
           limite_pct_cuota_autonomica: 0.10
-        # Provisional: el 50 % para sociedades creadas o participadas por universidades o centros
-        # de investigación (mismo límite de 12.000 €) no se distingue; solo se aplica el 40 %. El
-        # Manual 2025 (cotejado 2026-12-06) confirma 40 % / 12.000 € y que en conjunta el límite es
-        # por contribuyente (el motor aplica uno por declaración).
+        # Cotejado (2026-12-09) con el art. 612-9 DL 1/2024 (BOE) y el Manual 2025. Apartado 1: «deducción
+        # del 40 % de las cantidades invertidas durante el ejercicio ... El importe máximo de esta
+        # deducción es de 12.000 euros. En caso de declaración conjunta estos límites se aplican a cada
+        # una de las personas contribuyentes». Apartado 4: «La deducción referida en los apartados
+        # anteriores es del 50 %, con un límite de 12.000 euros, en el caso de sociedades creadas o
+        # participadas por universidades o centros de investigación» -> segunda deducción con su propio
+        # campo (`inversion_angel_inversor_universidades`). Los requisitos de la sociedad y del inversor
+        # (35 %, domicilio en Cataluña, escritura, mantenimiento 3 años...) los declara el contribuyente.
         - id: inversion_angel_inversor
-          norma: "Art. 612-9 DL 1/2024"
-          estado: provisional
-          fuente: "Art. 612-9 DL 1/2024; AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
+          norma: "Art. 612-9.1 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
           tipo: porcentaje_campo
           campo: inversion_angel_inversor
           porcentaje: 0.40
           limite: 12000
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada contribuyente
+        - id: inversion_angel_inversor_universidades
+          norma: "Art. 612-9.4 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
+          tipo: porcentaje_campo
+          campo: inversion_angel_inversor_universidades
+          porcentaje: 0.50
+          limite: 12000
+          limite_por_contribuyente: true
         - id: inversion_cooperativas_agrarias_vivienda
           norma: "Art. 612-12 DL 1/2024"
           estado: confirmado
@@ -3072,9 +3095,12 @@ territorios:
           fuente: "Art. 5.Dos.1 DL 1/2011, de 28 de julio, texto refundido de tributos cedidos de Galicia, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1                 # año del nacimiento: sin límite superior de renta
-          # Corregido (2026-12-06): en parto múltiple, 360 € por hijo (300 + 60 por cada uno). Queda
-          # provisional porque, con un hijo de parto múltiple con discapacidad >= 33 %, el motor
-          # duplica los 300 € pero no los 60 € del incremento (la ley duplica los 360 €).
+          # Cotejado (2026-12-09): art. 5.Dos.1.a) «300 euros ... En caso de parto múltiple, esta
+          # deducción ascenderá a 360 euros por cada hijo» y 5.Dos.4 «Las cuantías fijadas por esta
+          # deducción se duplicarán en el caso de que el nacido o adoptado tenga reconocido un grado de
+          # discapacidad igual o superior al 33 %»: 300 + 60 por hijo, y el motor duplica ambos (720 €).
+          # Cálculo verificado y corregido (R y JS). Se deja `provisional` SOLO para no publicar una
+          # ficha nueva indexable en /irpf/galicia/deducciones/ (decisión pendiente del dueño).
           estado: provisional
           importe: 300
           importe_multiple: 60
@@ -4017,8 +4043,8 @@ territorios:
           grupo: deporte_mc
         - id: practica_deporte_mayores_65
           norma: "Art. 1.Veintidós DL 1/2010 Murcia"
-          estado: provisional   # «mayores de 65 años»: 65 cumplidos (criterio del mínimo por edad)
-          fuente: "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html)"
+          estado: confirmado   # «mayores de 65» = 65 cumplidos (criterio de la AEAT en el mínimo por edad)
+          fuente: "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html). Texto: «En el caso de mayores de sesenta y cinco años la deducción ascenderá al 100 % de estas cantidades», límite de 150 € por contribuyente y 25.000 / 40.000 € de suma de bases imponibles general y del ahorro; «mayores de 65» se lee como 65 cumplidos, como en el mínimo por edad"
           tipo: porcentaje_campo
           campo: gastos_deporte
           porcentaje: 1.0
@@ -4352,12 +4378,13 @@ territorios:
           limite: 2000
         - id: cuotas_organizaciones_agrarias
           norma: "Art. 32.19 Ley 10/2017 La Rioja"
-          estado: provisional   # en conjunta el límite de 100 € es por contribuyente; el motor aplica uno solo
-          fuente: "Art. 32.19 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «De cuotas satisfechas a organizaciones profesionales agrarias» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cuotas-satisfechas-organizaciones-profesionales-agrarias.html)"
+          estado: confirmado
+          fuente: "Art. 32.19 Ley 10/2017 La Rioja: «podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos», versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «De cuotas satisfechas a organizaciones profesionales agrarias» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cuotas-satisfechas-organizaciones-profesionales-agrarias.html)"
           tipo: porcentaje_campo
           campo: cuotas_organizacion_agraria
           porcentaje: 1.0
           limite: 100
+          limite_por_declarante_en_conjunta: true   # en conjunta, 100 € por cada contribuyente que ha pagado cuotas
       pendientes:
         - adquisicion_construccion_rehabilitacion_vivienda_pequenos_municipios   # municipio
         - hijo_0_3_traslado_pequenos_municipios                                  # municipio
@@ -4692,11 +4719,9 @@ territorios:
           # imponibles de los declarantes, de los descendientes con mínimo (como Madrid, art. 14) y,
           # en conjunta, de la UF. Aproximación: un miembro de la UF conjunta sin derecho al mínimo
           # (distinto de los declarantes) no se suma.
-          # Se deja `provisional` a propósito: está verificada, pero al pasar a `confirmado` el
-          # generador SEO publicaría una ficha nueva (/irpf/comunidad-valenciana/deducciones/
-          # contribuyentes-con-dos-o-mas-descendientes/) y esta PR no puede añadir URLs al sitemap.
-          # Para confirmarla basta cambiar este estado y regenerar.
-          estado: provisional
+          # Confirmada (09-12-2026). Su ficha SEO va con noindex y fuera del sitemap
+          # (FICHAS_NOINDEX en tools/generar_paginas_seo.mjs).
+          estado: confirmado
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.10
           sobre_cuota_liquida_autonomica: true

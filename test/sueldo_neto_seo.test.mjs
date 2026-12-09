@@ -28,7 +28,8 @@ test("seo_sueldo_neto.json coincide con irpfsim.sueldoNeto (R ↔ JS)", () => {
 
 test("se generan todas las páginas, pero solo las de seo_demanda.json van al sitemap", () => {
   const demanda = require("../tools/seo_demanda.json").sueldo_neto;
-  const todas = [...ficheros.keys()].filter(r => r.startsWith("sueldo-neto/") && r.endsWith("index.html"));
+  // (las páginas de situación familiar, un nivel más abajo, tienen su propio test: sueldo_situacion.test.mjs)
+  const todas = [...ficheros.keys()].filter(r => r.startsWith("sueldo-neto/") && r.endsWith("index.html") && r.split("/").length <= 4);
   assert.equal(todas.length, 1 + D.mensuales.length + Object.keys(D.sueldos).length + 19 * D.importes_territorio.length);
   const sn = urls.filter(u => u.startsWith("/sueldo-neto/"));
   assert.deepEqual([...sn].sort(), [...demanda].sort(), "sitemap = lista de demanda (y todas existen)");

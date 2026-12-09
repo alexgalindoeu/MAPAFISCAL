@@ -58,6 +58,8 @@
     rehabilitacion_vivienda_pagos: "obras de rehabilitación de tu vivienda habitual",
     donativos_lengua_catalana: "donativos para el fomento de la lengua catalana u occitana",
     donativos_investigacion: "donativos a la investigación científica",
+    inversion_angel_inversor: "inversión en empresas de nueva creación (ángel inversor)",
+    inversion_angel_inversor_universidades: "inversión en empresas de nueva creación de universidades o centros de investigación",
     inversion_cooperativas_cat: "aportaciones de capital a cooperativas agrarias o de vivienda"
   };
   // campos que se rellenan con las respuestas: gastos de los hijos (repartidos entre ellos) y del declarante
@@ -90,7 +92,8 @@
     const tipo = r.pareja ? "biparental" : hijos.length ? "monoparental" : "ninguna";
     const hogar = { territorio: r.territorio, ejercicio: P.ejercicio, tipoUnidadFamiliar: tipo,
       familiaNumerosa: ["general", "especial"].includes(r.familiaNumerosa) ? r.familiaNumerosa : "no",
-      partoMultiple: !!r.partoMultiple, zonaDespoblada: !!r.zonaDespoblada, miembros };
+      partoMultiple: !!r.partoMultiple, zonaDespoblada: !!r.zonaDespoblada,
+      nivelDespoblacion: ["intensa", "extrema"].includes(r.nivelDespoblacion) ? r.nivelDespoblacion : "riesgo", miembros };
     if (r.habitantes != null && r.habitantes !== "") hogar.municipioHabitantes = num(r.habitantes);
     return hogar;
   }
@@ -281,7 +284,7 @@
     pareja: val("dd-pareja") === "si", brutoPareja: imp("dd-bruto-pareja"),
     hijos: edades.map((h, i) => ({ edad: h.edad, discapacidad: i === 0 && $("dd-hijo-disc").checked ? "33_64" : "no" })),
     partoMultiple: $("dd-multiple").checked, familiaNumerosa: val("dd-fn"), ascendiente: val("dd-ascendiente"),
-    alquiler: imp("dd-alquiler"), habitantes: val("dd-habitantes"), zonaDespoblada: $("dd-despoblada").checked,
+    alquiler: imp("dd-alquiler"), habitantes: val("dd-habitantes"), zonaDespoblada: $("dd-despoblada").checked, nivelDespoblacion: val("dd-nivel-despoblacion"),
     guarderia: imp("dd-guarderia"), educacion: imp("dd-educacion"), donativos: imp("dd-donativos"),
     empleadaHogar: imp("dd-empleada")
   });

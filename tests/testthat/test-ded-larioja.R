@@ -119,3 +119,13 @@ test_that("La Rioja: vehículo eléctrico, mecenazgo, patrimonio, ELA y organiza
   expect_equal(ded_rapido_ri(list(gastos_ela = 1000))$enfermos_ela, 500)
   expect_equal(ded_rapido_ri(list(cuotas_organizacion_agraria = 150))$cuotas_organizaciones_agrarias, 100)
 })
+
+test_that("La Rioja: cuotas agrarias en conjunta, 100 € por cada cónyuge que paga (art. 32.19)", {
+  d1 <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d1$cuotas_organizacion_agraria <- 150
+  d2 <- persona("d2","conyuge",43, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)); d2$cuotas_organizacion_agraria <- 60
+  h <- nuevo_hogar("v","ES-RI", list(d1, d2), tipo_unidad_familiar="biparental")
+  # conjunta: min(150, 100) + min(60, 100) = 160
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$cuotas_organizaciones_agrarias, 160)
+  # individual: cada uno en su declaración
+  expect_equal(liquidar(h, modo="individual")$deducciones_autonomicas$detalle$cuotas_organizaciones_agrarias, 100)
+})
