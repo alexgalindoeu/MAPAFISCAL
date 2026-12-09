@@ -225,6 +225,9 @@ function portadaConArticulos(articulos) {
 </main>`;
 }
 
+// Cinta transparente sobre el papel; el tema (claro/oscuro) se decide en el navegador
+// según el del sitio, así que el script del widget se crea al vuelo. Atribución
+// de TradingView pequeña e integrada (obligatoria). Solo escritorio (CSS).
 function cintaMercados(m) {
   if (!m) return "";
   const config = {
@@ -236,12 +239,12 @@ function cintaMercados(m) {
     locale: "es",
   };
   const json = JSON.stringify(config).replace(/</g, "\\u003c");
-  return `<div class="df-wrap"><div class="df-mercados">
+  return `<div class="df-wrap"><div class="df-mercados" aria-label="${esc(m.rotulo || "Cotizaciones")}" role="region">
     <div class="tradingview-widget-container">
       <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${json}</script>
     </div>
     <p class="df-mercados-nota">${esc(m.rotulo || "Cotizaciones")} · <a href="https://www.tradingview.com/" rel="noopener nofollow">Cotizaciones de TradingView</a></p>
+    <script>(function(){if(!matchMedia("(min-width:860px)").matches)return;var c=${json},t=document.documentElement.getAttribute("data-theme");c.colorTheme=(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";s.async=true;s.text=JSON.stringify(c);document.currentScript.parentNode.querySelector(".tradingview-widget-container").appendChild(s)})();</script>
   </div></div>`;
 }
 

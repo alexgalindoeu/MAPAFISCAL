@@ -72,11 +72,14 @@ body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
 .df-secciones .activa { color: var(--tinta); box-shadow: inset 0 -3px 0 var(--resalte); }
 
 /* ---- cinta de cotizaciones (TradingView): solo escritorio ---- */
-.df-mercados { margin: 10px 0 0; border: 1px solid var(--df-linea); background: #fff; padding: 2px 4px; }
-.df-mercados .tradingview-widget-container { min-height: 46px; }
-.df-mercados-nota { margin: 0; padding: 2px 6px 3px; font: 10px/1.4 var(--mono); letter-spacing: .05em;
-  text-transform: uppercase; color: #586579; }
-.df-mercados-nota a { color: #586579; }
+.df-mercados { margin: 0; padding: 4px 0 2px; border-bottom: 1px solid var(--df-linea); background: transparent; }
+.df-mercados .tradingview-widget-container { height: 44px; overflow: hidden; }
+.df-mercados iframe { color-scheme: light; }
+:root[data-theme="dark"] .df-mercados iframe { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .df-mercados iframe { color-scheme: dark; } }
+.df-mercados .tradingview-widget-copyright { display: none; }
+.df-mercados-nota { margin: 0; text-align: right; font: 10px/1.4 var(--mono); letter-spacing: .04em; color: var(--tinta-3); }
+.df-mercados-nota a { color: var(--tinta-3); }
 
 /* ---- portada ---- */
 .df-portada { display: grid; gap: 28px; padding: 18px 0 0; }
