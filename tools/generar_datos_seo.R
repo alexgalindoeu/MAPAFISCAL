@@ -22,6 +22,9 @@
 #                                       con el detalle de cada página por territorio (hijos,
 #                                       cónyuge a cargo, 1.000 € más y límites de renta de las
 #                                       deducciones autonómicas publicadas).
+#   web/datos/seo_sueldo_situacion.json — sueldo neto por situación familiar (pareja con un
+#                                       solo sueldo, con 1/2/3 hijos, monoparental, mayor de
+#                                       65) y territorio (páginas noindex de web/sueldo-neto/).
 # =============================================================================
 source("R/cargar.R"); irpfsim_cargar(".")
 
@@ -534,6 +537,104 @@ detalle_neto <- setNames(lapply(IMPORTES_TERRITORIO, function(b) {
       if (t %in% TERR_RENTA) list(renta = renta_deducciones(b, t)) else NULL)
   }), TERR_NETO)
 }), clave(IMPORTES_TERRITORIO))
+
+# -----------------------------------------------------------------------------
+# 5 bis) Sueldo neto × situación familiar × territorio (web/sueldo-neto/<bruto>/<territorio>/
+#    <situacion>/, páginas noindex y fuera del sitemap; tools/seo_sueldo_situacion.mjs).
+#    Las situaciones, ordenadas por frecuencia de hogares según el INE (EPF, tabla 73838), y
+#    sus supuestos están en docs/situaciones_familiares.md. Un solo sueldo en el hogar: el
+#    declarante cobra el bruto de la página y su cónyuge (si lo hay) no tiene rentas.
+#    La liquidación es la de liquidar() con modo automático (individual o conjunta, la mejor).
+# -----------------------------------------------------------------------------
+IMPORTES_SITUACION <- c(18000, 20000, 22000, 24000, 25000, 28000, 30000, 32000, 35000, 36000,
+                        40000, 45000, 50000, 60000)
+stopifnot(all(IMPORTES_SITUACION %in% IMPORTES_TERRITORIO))
+EDAD_MAYOR <- 66
+EDADES_FAMILIA <- c(6, 9, 12)   # edades de los hijos: el 1.º, el 2.º y el 3.º
+# slug, tipo de hogar del INE, pareja (cónyuge sin rentas), edad del declarante, hijos
+SITUACIONES <- list(
+  list(slug = "pareja-un-sueldo", hogar_ine = "Pareja sin hijos", pareja = TRUE, edad = 40, hijos = 0),
+  list(slug = "pareja-con-1-hijo", hogar_ine = "Pareja con 1 hijo", pareja = TRUE, edad = 40, hijos = 1),
+  list(slug = "pareja-con-2-hijos", hogar_ine = "Pareja con 2 hijos", pareja = TRUE, edad = 40, hijos = 2),
+  list(slug = "mayor-65", hogar_ine = "Persona sola de 65 o más años", pareja = FALSE, edad = EDAD_MAYOR, hijos = 0),
+  list(slug = "monoparental", hogar_ine = "Un adulto con hijos", pareja = FALSE, edad = 40, hijos = 1),
+  list(slug = "pareja-con-3-hijos", hogar_ine = "Pareja con 3 o más hijos", pareja = TRUE, edad = 40, hijos = 3)
+)
+minimos_vista <- function(l) {
+  m <- l$minimo_personal_familiar
+  if (is.null(m) || !is.list(m)) return(NULL)
+  m[intersect(c("total", "contribuyente", "descendientes", "ascendientes"), names(m))]
+}
+resumen_liq <- function(l, cot, b) {
+  irpf <- red2(l$cuota_resultante_autoliquidacion - (l$deducciones_cuota_diferencial$total %||% 0))
+  ded <- l$deducciones_autonomicas$detalle %||% list()
+  ded <- ded[vapply(ded, function(x) is.numeric(x) && x != 0, NA)]
+  list(irpf = irpf, neto = red2(b - cot - irpf), modo = l$modo_tributacion_elegido,
+       cuota_individual = l$comparativa$individual %||% NULL, cuota_conjunta = l$comparativa$conjunta %||% NULL,
+       minimos = minimos_vista(l),
+       reduccion_conjunta = l$reducciones_base$tributacion_conjunta %||% 0,
+       deducciones = lapply(names(ded), function(k) list(id = k, importe = red2(ded[[k]]))),
+       cuota_diferencial_deducciones = red2(l$deducciones_cuota_diferencial$total %||% 0))
+}
+liq_situacion <- function(b, t, s) {
+  P <- cargar_parametros(t, EJ_NETO)
+  cot <- cotizaciones_trabajador(b, P)
+  hijos <- if (s$hijos > 0) EDADES_FAMILIA[seq_len(s$hijos)] else integer()
+  d1 <- persona("d1", "declarante", s$edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
+  desc <- lapply(seq_along(hijos), function(i) persona(paste0("h", i), "descendiente", hijos[[i]]))
+  if (s$pareja) {
+    h <- nuevo_hogar("situacion", t, c(list(d1, persona("c1", "conyuge", s$edad)), desc), EJ_NETO,
+                     tipo_unidad_familiar = "biparental")
+  } else {
+    h <- nuevo_hogar("situacion", t, c(list(d1), desc), EJ_NETO,
+                     tipo_unidad_familiar = if (length(hijos)) "monoparental" else "ninguna")
+  }
+  resumen_liq(liquidar(h, P), cot, b)
+}
+situaciones_neto <- setNames(lapply(IMPORTES_SITUACION, function(b) {
+  setNames(lapply(TERR_NETO, function(t) {
+    x <- setNames(lapply(SITUACIONES, function(s) liq_situacion(b, t, s)),
+                  vapply(SITUACIONES, function(s) s$slug, ""))
+    # la persona sola, sin hijos, de 40 años: el punto de comparación de todas las páginas
+    x[["base"]] <- liq_situacion(b, t, list(pareja = FALSE, edad = 40, hijos = 0))
+    x
+  }), TERR_NETO)
+}), clave(IMPORTES_SITUACION))
+
+# Qué son las deducciones que aparecen (id → título, norma y estado), con los datos de params/.
+meta_deduccion <- function(t, id) {
+  j <- cargar_parametros(t, EJ_NETO)$jurisdiccion
+  d <- Filter(function(x) identical(x$id, id), j$deducciones_autonomicas$lista %||% list())
+  d <- if (length(d)) d[[1]] else
+    j[[paste0("deduccion_", id)]] %||% j[[id]] %||% j[[paste0(id, "_deduccion")]] %||% j[[paste0("deduccion_", id, "_cuota")]]
+  if (is.null(d)) return(list(norma = NULL, estado = NULL, titulo = NULL))
+  # título de la ficha solo en régimen común y si la deducción es publicable (confirmada, fuente primaria)
+  tit <- if (t %in% TERRITORIOS_COMUN && is.character(d$fuente) && es_publicable(d)) titulo_aeat(d$fuente) else NA_character_
+  list(titulo = if (is.na(tit)) NULL else tit, norma = d$norma, estado = d$estado)
+}
+deducciones_vistas <- lapply(setNames(TERR_NETO, TERR_NETO), function(t) {
+  ids <- unique(unlist(lapply(situaciones_neto, function(porB)
+    lapply(porB[[t]], function(s) vapply(s$deducciones, function(d) d$id, "")))))
+  setNames(lapply(ids, function(id) meta_deduccion(t, id)), ids)
+})
+P_sit <- cargar_parametros("ES-MD", EJ_NETO)$estatal
+normativa_sit <- lapply(list(minimo_contribuyente = "minimo_contribuyente", minimo_descendientes = "minimo_descendientes",
+                             reduccion_tributacion_conjunta = "reduccion_tributacion_conjunta"),
+                        function(k) P_sit[[k]][intersect(c("norma", "fuente", "estado", "general", "incremento_mayor_65",
+                                                          "importes", "incremento_menor_3_anios", "biparental", "monoparental"),
+                                                        names(P_sit[[k]]))])
+seo_sueldo_situacion <- list(
+  ejercicio = EJ_NETO,
+  generado = as.character(Sys.Date()),
+  supuesto = list(edad = 40, edad_mayor = EDAD_MAYOR, edades_hijos = as.list(EDADES_FAMILIA),
+                  tipo_contrato = "indefinido", conyuge_sin_rentas = TRUE),
+  situaciones = lapply(SITUACIONES, function(s) s[c("slug", "hogar_ine", "pareja", "edad", "hijos")]),
+  importes = as.list(IMPORTES_SITUACION),
+  normativa = normativa_sit,
+  deducciones = deducciones_vistas,
+  territorios = situaciones_neto
+)
+
 cargar_parametros <- .cargar_parametros_original
 
 seo_sueldo_neto <- list(
@@ -565,4 +666,6 @@ ok3 <- escribir(seo_deducciones, "web/datos/seo_deducciones.json", comprobar,
 ok4 <- escribir(seo_guias, "web/datos/seo_guias.json", comprobar, ", datos de las guías")
 ok5 <- escribir(seo_sueldo_neto, "web/datos/seo_sueldo_neto.json", comprobar,
                 paste(", ejercicio", EJ_NETO, ",", length(IMPORTES_NETO), "importes x", length(TERR_NETO), "territorios"))
-if (comprobar && !(ok1 && ok2 && ok3 && ok4 && ok5)) quit(status = 1)
+ok6 <- escribir(seo_sueldo_situacion, "web/datos/seo_sueldo_situacion.json", comprobar,
+                paste(", ejercicio", EJ_NETO, ",", length(IMPORTES_SITUACION), "importes x", length(TERR_NETO), "territorios x", length(SITUACIONES), "situaciones"))
+if (comprobar && !(ok1 && ok2 && ok3 && ok4 && ok5 && ok6)) quit(status = 1)

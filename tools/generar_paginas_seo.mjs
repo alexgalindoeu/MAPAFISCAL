@@ -23,6 +23,7 @@ import { paginaDeducciones, CAMPO, conDe, conEn, conArticulo } from "./seo_deduc
 import { paginasFichasDeduccion, paramsDe } from "./seo_deduccion_ficha.mjs";
 import { paginasGuias, GUIAS, paginaDonar } from "./seo_guias.mjs";
 import { paginasSueldoNeto } from "./seo_sueldo_neto.mjs";
+import { paginasSueldoSituacion, enlazarSituaciones } from "./seo_sueldo_situacion.mjs";
 import { paginaSueldoMensual, RUTA_SUELDO_MENSUAL } from "./seo_sueldo_mensual.mjs";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
 import { paginasRescate } from "./seo_rescate.mjs";
@@ -45,7 +46,7 @@ const WEB = join(RAIZ, "web");
 const sinCR = s => s.replace(/\r/g, "");
 const leerJson = f => JSON.parse(readFileSync(join(WEB, "datos", f), "utf8"));
 
-let territorios, comparativas, deducciones, guias, sueldoNeto;
+let territorios, comparativas, deducciones, guias, sueldoNeto, sueldoSituacion;
 // Imagen PNG de cada territorio (tools/seo_imagenes.mjs), por código; se rellena al generar.
 const imagenDe = new Map();
 const eurosSalario = euros;
@@ -457,6 +458,7 @@ export function generar({ conGit = false } = {}) {
   deducciones = leerJson("seo_deducciones.json");
   guias = leerJson("seo_guias.json");
   sueldoNeto = leerJson("seo_sueldo_neto.json");
+  sueldoSituacion = leerJson("seo_sueldo_situacion.json");
   const devuelve = leerJson("seo_devuelve.json");
   EJERCICIO.valor = territorios.ejercicio;
   imagenDe.clear();
@@ -504,7 +506,10 @@ export function generar({ conGit = false } = {}) {
   for (const g of glo) ficheros.set(g.ruta.slice(1) + "index.html", noindex(g.html));
   const sn = paginasSueldoNeto(sueldoNeto, { conDeducciones, ejercicioDeducciones: deducciones.ejercicio, fichasDe, devuelve });
   // Solo las de tools/seo_demanda.json van al sitemap; el resto, con noindex (las escribe igual).
-  for (const p of sn) p.indexable ? pagina(p.ruta, p.html) : ficheros.set(p.ruta.slice(1) + "index.html", p.html);
+  // (con los enlaces a las páginas de situación familiar de los importes que las tienen)
+  for (const p of sn) { const html = enlazarSituaciones(p.html, p.ruta, sueldoSituacion, sueldoNeto); p.indexable ? pagina(p.ruta, html) : ficheros.set(p.ruta.slice(1) + "index.html", html); }
+  // Sueldo neto × situación familiar × territorio: todas noindex y fuera del sitemap (no entran en `urls`).
+  for (const p of paginasSueldoSituacion(sueldoSituacion, sueldoNeto, { conDeducciones })) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
   // «Sueldo al mes»: una sola página con la tabla de brutos entre 12 y 14 (motor JS)
   pagina(RUTA_SUELDO_MENSUAL, paginaSueldoMensual({ ejercicio: sueldoNeto.ejercicio, generado: sueldoNeto.generado }));
   for (const g of paginasRescate(territorios.generado)) pagina(g.ruta, g.html);
@@ -531,7 +536,7 @@ export function generar({ conGit = false } = {}) {
     deducciones: porDeduccion.length, territoriosDeducciones: conDeducciones.size, guias: gs.length - 1, glosario: glo.length - 1 }));
   pagina(RUTA_CONTACTO, paginaContacto({ generado: territorios.generado }));
   // Fecha real de cambio de cada página (y de la portada, que se escribe a mano).
-  const generados = [territorios, comparativas, deducciones, guias, sueldoNeto, devuelve].map(d => d.generado).filter(Boolean);
+  const generados = [territorios, comparativas, deducciones, guias, sueldoNeto, sueldoSituacion, devuelve].map(d => d.generado).filter(Boolean);
   const anterior = leerRegistro();
   const conPortada = new Map(ficheros);
   conPortada.set("index.html", sinCR(readFileSync(join(WEB, "index.html"), "utf8")));
