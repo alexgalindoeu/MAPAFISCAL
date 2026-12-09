@@ -2899,3 +2899,44 @@ desde su publicación en el BOPA, el 31-12-2025) y con el Manual Práctico de Re
 
 - **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** «Hijos» no está definido en el
   art. 11 ni en el Manual; se aproxima por los descendientes del hogar.
+
+## Asturias: cierre de provisionales (2026-12-09, segunda tanda)
+
+Motor, en R y en JS: `excluye_flag_contribuyente`, `limite_base_mas_campo`, `hijo_sin_convivencia_flag`,
+`prorrata_meses_edad_hijo`, `campo_ayudas` e `incompatible_por_hijo_con` (documentados en
+`R/06_deducciones.R`). Tests: `tests/testthat/test-ded-asturias.R`; casos R ↔ JS
+`as_mono_art12_extras`, `as_mono_art12_alimentos_no`, `as_guarderia_meses_ayudas`,
+`as_vitales_tramos_distintos` y `as_vitales_edad_36` de `tools/validar_js.R`.
+
+### Pasan a `confirmado`
+
+- **Gastos vitales de jóvenes (art. 14 sexdecies).** El gasto que se indica es el hecho con 35 años
+  o menos; el límite es el del tramo de mayor cuantía en el que se esté durante el año (Manual).
+  Con la edad a 31-12: <= 26 años, 2.000 €; 27 a 31, 1.500 €; 32 a 36, 1.000 € (con 36 solo cuenta
+  el gasto anterior al cumpleaños). Se quita el `grupo`: cada cónyuge cae en un solo tramo y en
+  conjunta los límites se suman. Cónyuges de 24 y 30 años con 2.500 y 3.000 € de gasto, conjunta:
+  2.000 + 1.500 = **3.500 €**. Declarante de 36 años con 1.500 €: **1.000 €**; con 37, 0.
+- **Gastos de 0 a 3 años (art. 14 bis.4, 5 y 7), general y concejos.** El hijo que cumple 3 en el
+  año cuenta por los meses hasta su cumpleaños, el de nacimiento incluido (dato: `mes_nacimiento`);
+  deducción y límite se reducen en esa proporción; las ayudas del Principado (`ayudas_principado_guarderia`)
+  minoran por hijo tras el límite; y la incompatibilidad con el art. 14 duodecies se resuelve hijo a
+  hijo. Madre sola de 35 años, 22.000 €, en concejo en riesgo: hijo de 3 años (cumple en septiembre)
+  con 4.000 € de gasto y 100 € de ayudas: 30 % × 4.000 = 1.200 → 1.000 × 9/12 = 750 − 100 =
+  **650 €** (> 600); hijo de 10 años: **600 €** del art. 14 duodecies (antes, al comparar por totales (650 frente a 1.200 del
+  art. 14 duodecies), se perdía la de 0-3). Con 3 años y mes de marzo: 250 < 600 → 600 €.
+- **Monoparental y alquiler de monoparentales (arts. 12 y 7.6).** Custodia compartida
+  (`convivencia_meses` < 6, la casilla ya existente): no aplica (12.6). Descendiente internado sin
+  convivir (`internado_centro`): cuenta (12.2.c). Convivir con un descendiente que no da derecho y tiene
+  rentas > 8.000 € hace perder la deducción (12.4, Manual). Convivir con otra persona ajena
+  (`convive_otra_persona`) la impide (12.1). Base imponible + anualidades por alimentos exentas
+  (`anualidades_alimentos_exentas`) <= 45.000 € (12.5): con base 26.095, 18.000 € de alimentos
+  (44.095) dan **500 €** y 20.000 € (46.095) **0**. El caso `as_mono_art12_alquiler` cambia la renta de
+  la hija de 9.000 a 7.000 €, porque con 9.000 € y convivencia ahora se pierde el derecho.
+
+### Siguen `provisional`
+
+- **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** Búsqueda (12-2026) en el art. 11 y su
+  versión consolidada, el Manual de Renta 2025 y el del modelo 100 de 2024 de la AEAT, la web del
+  Principado y la doctrina de la DGT: ninguna define «hijos». El art. 11.2 remite a la Ley 40/2003
+  (art. 3.1: solteros menores de 21 años, de 25 si estudian, o con discapacidad) solo para «la
+  consideración de familia numerosa». Se mantiene la lectura de todo descendiente del hogar.

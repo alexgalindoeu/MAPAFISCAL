@@ -596,6 +596,36 @@
    "regimen": "comun",
    "fichas": [
     {
+     "titulo": "Para familias monoparentales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-monoparentales.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 12 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "familias_monoparentales",
+       "norma": "Art. 12 DL 2/2014 Asturias",
+       "tipo": "fija",
+       "importe": 500,
+       "requiere_monoparental": true,
+       "descendientes_min": 1,
+       "hijo_sin_convivencia_flag": "internado_centro",
+       "excluye_flag_contribuyente": "convive_otra_persona",
+       "descendientes_menores_o_disc_rentas_max": 8000,
+       "suma_bases": "imponibles",
+       "base_max_individual": 45000,
+       "base_max_conjunta": 45000,
+       "limite_base_mas_campo": {
+        "campo": "anualidades_alimentos_exentas",
+        "max": 45000
+       }
+      }
+     ]
+    },
+    {
      "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/partos-multiples-dos-adopciones-constituidas-fecha.html",
      "boe": [
@@ -613,6 +643,75 @@
        "importe": 1000,
        "importe_multiple": 0,
        "requiere_parto_multiple": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de descendientes en centros de cero a tres años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html",
+     "boe": [
+      "BOE-A-2026-2888",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 bis DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_descendientes_0_3",
+       "norma": "Art. 14 bis DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.15,
+       "limite": 500,
+       "edad_hijo_max": 3,
+       "prorrata_meses_edad_hijo": 3,
+       "campo_ayudas": "ayudas_principado_guarderia",
+       "suma_bases": "imponibles",
+       "base_max_individual": 26000,
+       "base_max_conjunta": 37000,
+       "incompatible_por_hijo_con": "cuidado_descendientes_hasta_25",
+       "grupo": "gastos_0_3_as"
+      },
+      {
+       "id": "gastos_descendientes_0_3_concejos_despoblamiento",
+       "norma": "Art. 14 bis DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 1000,
+       "edad_hijo_max": 3,
+       "prorrata_meses_edad_hijo": 3,
+       "campo_ayudas": "ayudas_principado_guarderia",
+       "requiere_zona_despoblada": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
+       "incompatible_por_hijo_con": "cuidado_descendientes_hasta_25",
+       "grupo": "gastos_0_3_as"
+      }
+     ]
+    },
+    {
+     "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/cuidado-descendientes-adoptados-hasta-25-edad.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 duodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_descendientes_hasta_25",
+       "norma": "Art. 14 duodecies DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo",
+       "importe": 600,
+       "edad_hijo_max": 25,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
        "prorratea_progenitores": true
       }
      ]
@@ -702,6 +801,148 @@
        "porcentaje": 1,
        "limite": 1000,
        "grupo": "vivienda_protegida_as"
+      }
+     ]
+    },
+    {
+     "titulo": "Por certificación de la gestión forestal sostenible",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/certificacion-gestion-forestal-sostenible.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "certificacion_forestal_sostenible",
+       "norma": "Art. 14 DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_certificacion_forestal",
+       "porcentaje": 0.3,
+       "limite": 1000
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición de vehículos eléctricos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-vehiculos-electricos.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 undecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "vehiculos_electricos",
+       "norma": "Art. 14 undecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "adquisicion_vehiculo_electrico",
+       "porcentaje": 0.15,
+       "base_maxima": 50000
+      }
+     ]
+    },
+    {
+     "titulo": "Por los gastos vitales en que incurran los contribuyentes de hasta 35 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html",
+     "boe": [
+      "BOE-A-2025-3124",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 sexdecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_vitales_hasta_25",
+       "norma": "Art. 14 sexdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_vitales_joven",
+       "porcentaje": 1,
+       "limite": 2000,
+       "edad_max": 27,
+       "gasto_solo_de_quien_cumple": true,
+       "limite_por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 28000,
+       "base_max_conjunta": 28000
+      },
+      {
+       "id": "gastos_vitales_26_30",
+       "norma": "Art. 14 sexdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_vitales_joven",
+       "porcentaje": 1,
+       "limite": 1500,
+       "edad_min": 27,
+       "edad_max": 32,
+       "gasto_solo_de_quien_cumple": true,
+       "limite_por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 28000,
+       "base_max_conjunta": 28000
+      },
+      {
+       "id": "gastos_vitales_31_35",
+       "norma": "Art. 14 sexdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_vitales_joven",
+       "porcentaje": 1,
+       "limite": 1000,
+       "edad_min": 32,
+       "edad_max": 37,
+       "gasto_solo_de_quien_cumple": true,
+       "limite_por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 28000,
+       "base_max_conjunta": 28000
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/inversion-adquisicion-acciones-participaciones-sociales-creacion.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 octodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_entidades_nueva_creacion",
+       "norma": "Art. 14 octodecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.3,
+       "limite": 6000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos derivados de la enfermedad celíaca diagnosticada",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-derivados-enfermedad-celiaca-diagnosticada.html",
+     "boe": [
+      "BOE-A-2026-2888",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 novodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "enfermedad_celiaca",
+       "norma": "Art. 14 novodecies DL 2/2014 Asturias",
+       "tipo": "fija_por_persona_flag",
+       "flag": "enfermedad_celiaca",
+       "importe": 100,
+       "propio_sin_prorrateo": true,
+       "prorratea_progenitores": false,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000
       }
      ]
     }
