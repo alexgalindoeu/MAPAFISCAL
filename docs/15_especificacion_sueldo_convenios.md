@@ -231,3 +231,57 @@ Cada ingesta termina con: YAML con `confirmado` + fuente, regeneración de pági
 | Canibalizar `web/irpf/` y sueldos × territorio | URLs propias, escenario estándar documentado, enlaces cruzados solo desde hub y guía |
 | El neto «de página fija» depende de la situación familiar | Escenario estándar declarado en la página (soltero, sin hijos) + calculadora en la ficha para otros casos |
 | Un convenio cambia tablas dentro del año | La vigilancia mensual lo capta; `tipo` y `vigente_desde/hasta` permiten versionar sin perder historia |
+
+---
+
+## 7. Proceso de ingesta paso a paso (ampliación)
+
+Para cada convenio, la sesión de ingesta sigue este guion (cada paso deja rastro en el
+YAML):
+
+1. **Identificar el convenio vigente**: buscar el último convenio colectivo del sector
+   publicado en el BOE (o boletín autonómico) y comprobar su ámbito real, no el que la
+   prensa o los portales privados le atribuyen. Anotar identificador `BOE-A-*` (o del
+   boletín) y fecha de publicación de la Resolución.
+2. **Cotejar la estructura**: categorías/grupos, pagas (12, 14, 15 o 16 — la de seguridad
+   privada que el competidor ya trata), jornada anual, y si la tabla es única o remite a
+   las territoriales.
+3. **Transcribir importes exactos** (con céntimos, sin redondear) por categoría y
+   territorio, con la fuente del boletín que fija cada tabla territorial.
+4. **Cerrar `estado`**: `confirmado` solo si el paso 3 se hizo contra el boletín; nunca
+   contra un portal privado, sindicato o patronal.
+5. **Versionar**: si existía una tabla anterior (`tipo: 2025_prorrogada`), no se borra: se
+   conserva como histórico en el YAML (lista `tablas` con varias entradas) y la página
+   muestra la vigente.
+6. **Regenerar** páginas + `seo_fechas.json` + validador (una categoría por convenio).
+
+## 8. Pluses, pagas y casos especiales de las tablas
+
+| Caso | Criterio |
+|---|---|
+| **Pluses convencionales** (nocturnidad, toxicidad, distancia, desplazamiento) | Fuera de las páginas fijas: solo salario base, con nota visible. La calculadora de la ficha los admite como entradas manuales |
+| **Complementos de vencimiento periódico superior** (paga extra pactada) | Solo si el convenio los fija en la tabla; si el «14 pagas» sale de prorratear, la página lo dice («tabla de 14 pagas: la extra prorrateada») |
+| **Convenio en ultractividad** | La página muestra la última tabla con fecha y la etiqueta «en ultractividad desde …»; nunca «2026» sin que exista tabla 2026 |
+| **Salario bajo la base mínima** | La cotización se calcula sobre la base mínima del grupo: la página lo explica en el desglose (no se altera el bruto) |
+| **Salario sobre la base máxima** | Igual por el lado de la base máxima: el exceso cotiza al tipo cero |
+| **Convenio de CCAA remitido al estatal** | Estructura estatal + importes autonómicos: dos fuentes (estatal para estructura, autonómico para importes) en el mismo YAML |
+| **Categorías con denominaciones ambiguas** | Se respeta el literal del convenio; no se traduce ni se agrupa (la comparación con el competidor gana por exactitud) |
+
+## 9. Ejemplo de ficha (esqueleto, para fijar el estándar)
+
+```text
+/convenios/convenio-industria-quimica/
+  H1: Convenio colectivo estatal de la industria química: tablas y sueldo neto
+  Estado del convenio: vigente | en ultractividad (etiqueta + fecha)
+  Pagas: N (según convenio) · Jornada anual: X h
+  Fuente: BOE-A-AAAA-NNNNN (Resolución de la DGT, fecha) — enlace
+  Índice de territorios: [España (estatal)] (+ CCAA si tiene tablas propias)
+  Tabla de categorías (estándar: soltero, sin hijos, año <ejercicio>):
+    Categoría | Tabla al mes | Bruto anual | Neto por paga | Desglose
+  Calculadora embebida (pluses, hijos, otra CCAA)
+  FAQ (mínimo indisponible, reclamación, ultractividad) + JSON-LD
+  Pie: «Contenido actualizado el …» + enlace a /validacion/
+```
+
+El neto de cada fila sale del mismo pipeline que las páginas sueldo × territorio; el
+desglose es desplegable (SS / retención / cuota) y cita el bloque de `params/` usado.

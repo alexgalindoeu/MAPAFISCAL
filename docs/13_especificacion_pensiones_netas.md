@@ -286,3 +286,68 @@ Por página (JSON-LD, como el resto del sitio):
 | Canibalizar `web/irpf/` | URL propia `/pensiones-netas/`, título y H1 distintos, enlaces cruzados solo desde hub |
 | El competidor añade CCAA | Mapafiscal ya tiene el motor territorial y `/validacion/`: mantener el estándar (fuente por dato) y la ventaja es estructural |
 | Volumen de páginas | Empezar por importes redondos y CCAA grandes; ampliar igual que #148/#150 con `noindex` |
+
+---
+
+## 8. Matriz de URLs y keywords (ampliación)
+
+Consulta típica del usuario (intención «conozco un importe, quiero saber el neto»): la
+misma que la calculadora de sueldo, pero con «pensión» y «paga». Patrones de URL y
+keywords objetivo por nivel:
+
+| URL | Keyword principal | Variantes en el H1/intro |
+|---|---|---|
+| `/pensiones-netas/` | «pensión neta» / «calculadora pensión neta» | «de bruto a neto», «retención IRPF pensión» |
+| `/pensiones-netas/1500-euros/` | «pensión de 1500 euros, ¿cuánto me retienen?» | «neta de 1.500 € en 14 pagas», «1.500 € brutos al año» |
+| `/pensiones-netas/1500-euros/madrid/` | «pensión neta Madrid» | «cuánto se paga de IRPF en Madrid con una pensión de 1.500 €» |
+| `/pensiones-netas/tabla/` | «tabla retención IRPF pensiones» | «cuánto se queda Hacienda de una pensión» |
+| `/pensiones-netas/exentas/` | «¿las pensiones pagan IRPF?» | «pensión exenta de IRPF», «incapacidad permanente absoluta IRPF» |
+
+Reglas de la matriz: un solo H1 por página sin duplicar literal entre niveles (el
+territorio entra en H1 y title solo en el nivel × territorio); las variantes de edad
+(65/75) y de pagas (12/14) van **dentro de la página** como tabla secundaria, no como URL
+propia, para no partir el volumen. «Pensión máxima neta» no es URL propia en la primera
+fase: es una sección del hub con la pensión máxima del ejercicio **solo cuando el importe
+esté cotejado con su norma** (el competidor cita RD 241/2026; no se adopta sin verificar).
+
+## 9. Plantilla de página (por importe × territorio)
+
+Estructura de arriba a abajo, con la política de fuentes aplicada a cada bloque:
+
+1. **H1 + frase de entrada**: «Pensión neta de X € en {territorio} (14 pagas)».
+2. **Tabla principal**: bruto por paga × 14 → bruto anual → retención anual → neto por
+   paga → neto al año, para el escenario estándar (65 años, soltero, un pagador). Pie de
+   tabla: «Escenario estándar; usa la calculadora para tu caso».
+3. **Tabla secundaria**: la misma pensión a 12 pagas y a los 75 años (mínimo incrementado).
+4. **Desglose explicado** (la ventaja del motor): cotizaciones (0 salvo MEI de
+   pensionistas si quedó `confirmado`), mínimo del contribuyente aplicado, reducción del
+   art. 20, DA 61.ª, escala estatal y autonómica. Cada fila con su dato de `params/`.
+5. **Comparativa de territorios**: mini-tabla «el mismo bruto en 5 comunidades grandes»
+   con enlaces (interlinking, solo entre páginas ya generadas).
+6. **FAQ** (4–6 preguntas, solo respuestas con fuente verificada) + JSON-LD `FAQPage`.
+7. **Pie metodológico**: fecha «Contenido actualizado», enlace a `/validacion/` y a la
+   norma de cada parámetro usado (los `pendiente` se declaran como tales en la página).
+
+La calculadora embebida es la del sitio (no una nueva): pre-rellenada con el importe y el
+territorio de la página, con los campos de pensión (§ 2.3).
+
+## 10. Casos límite adicionales (para tests y validador)
+
+| Caso | Qué se comprueba |
+|---|---|
+| P-g Atrasos de pagas | «atrasos» pagados en un pago: el motor no calcula el art. 14.2 RIRPF (prorrateo de atrasos fuera del ejercicio): la página lo declara fuera de alcance |
+| P-h Cambio 12→14 pagas a igual bruto anual | el bruto anual no cambia; la retención por paga sí (pagas distintas): comprobar que el desglose lo muestra |
+| P-i Pensión + trabajo a tiempo parcial | dos pagadores con salario y pensión: procedimiento de retención de varios pagadores (verificar en la Orden) |
+| P-j Gananciales (pensión compartida) | la pensión del titular solo cuenta en su ámbito; la del cónyuge en el suyo (regla de ámbito de CLAUDE.md) |
+| P-k Pensión mínima | retención 0 por debajo del límite excluyente: comprobar que la página no muestra «−0 €» confuso y lo explica |
+| P-l Mínimo consumido por el alquiler | pensión + alquiler donde la cuota autonómica se ve alterada: el tipo efectivo del IRPF cambia por territorio (páginas × CCAA justificadas) |
+
+## 11. Interlinking y sitemap interno
+
+- Desde `web/irpf/<ccaa>/` y `web/comparar-sueldo/`: un enlace contextual «¿Y de la
+  pensión?» solo desde páginas que ya estén indexadas, para no transferir señales de
+  página noindex.
+- El hub `/pensiones-netas/` es el único nodo enlazado desde la portada (navegación o pie)
+  mientras el bloque esté noindex.
+- `web/datos/seo_fechas.json` incorpora las páginas nuevas con el mismo mecanismo (hash +
+  fecha) para el `lastmod` futuro.

@@ -241,3 +241,68 @@ Todas las páginas nuevas: **`noindex` y fuera del sitemap hasta nueva orden** (
 | La mutua (accidentes de trabajo) no tiene tipo único | Excluir de la cuota con aviso «+ cotización de accidentes según tarifa de tu mutua» en lugar de inventar un tipo |
 | Canibalizar `web/autonomos/<ccaa>/` | Las fichas territoriales pasan a ser el nivel del mismo árbol; redirecciones internas coherentes desde el hub |
 | Pluralidad de situaciones (profesional vs empresarial, módulos) | El nicho es estimación directa; módulos fuera (ya está la decisión del repo, `estimacion_objetiva` `pendiente`); retenciones solo como columna informativa |
+
+---
+
+## 6. Matriz de URLs y keywords (ampliación)
+
+Intención del usuario: «voy a darme de alta / facturo X, ¿cuánto me queda?». La palabra
+clave de volumen es «cuota de autónomos»; la de conversión es «cuánto me queda de facturar».
+
+| URL | Keyword principal | Variantes |
+|---|---|---|
+| `/autonomos/` | «cuota de autónomos» | «cuánto paga un autónomo al mes» |
+| `/autonomos/cuotas-2026/` | «cuotas autónomos 2026» | «tabla cuota autónomos por ingresos» (el contenido cuelga de `params/<ejercicio>/`; si el ejercicio no está `confirmado`, la página se genera para el último confirmado y lo dice en el H1) |
+| `/autonomos/2000-euros-mes/` | «facturar 2000 € al mes, cuánto queda» | «cuánto paga de autónomos facturando 2000 €» |
+| `/autonomos/2000-euros-mes/madrid/` | «cuota autónomos Madrid» | «IRPF autónomo Madrid» |
+| `/autonomos/tarifa-plana/` | «tarifa plana autónomos» | «cuánto cuesta darse de alta como autónomo» |
+
+Reglas: los importes de tramo usan el **rendimiento neto mensual aproximado** que ya
+publica la SS para orientar (no el bruto facturado): la página aclara en una línea la
+diferencia entre facturar y rendimiento neto (es la confusión que el competidor alimenta).
+12/14 «pagas» no aplican aquí: el autónomo cobra por facturas; no existe la tabla de pagas
+y no se inventa.
+
+## 7. Contenido de la página de tramo (plantilla)
+
+1. **H1 + entrada**: «Facturar X €/mes como autónomo: cuota, IRPF y lo que te queda».
+2. **Tarjeta de resultado**: neto mensual, cuota SS (horquilla base mín–máx del tramo),
+   IRPF (liquidación anual prorrateada a 12 meses), IVA estimado a apartar.
+3. **«Para ganar X € netos, facturas Y €»**: la ayuda inversa del competidor, pero
+   calculada con la liquidación real (el punto de equilibrio se resuelve iterando el
+   cálculo, no con un tipo fijo).
+4. **Tabla por escenario**: ordinario / primer año (tarifa plana, si está `confirmada`) /
+   profesional con retención en facturas.
+5. **Desglose de la cuota**: contingencias comunes, MEI, cese de actividad, mutua (con
+   aviso de tarifa variable); cada fila con `norma`/`fuente`.
+6. **Desglose del IRPF**: rendimiento neto (facturación − gastos − cuota SS, − art. 32),
+   DA 61.ª, mínimos, escala estatal + autonómica, **deducciones autonómicas aplicadas**
+   (el diferencial del nicho).
+7. **Comparativa asalariado**: el bruto equivalente exacto con el motor (no el ~
+   aproximado del competidor), con enlace a `web/comparar-sueldo/`.
+8. **FAQ con fuente** + `BreadcrumbList` + fecha «Contenido actualizado».
+
+## 8. Modelo 130, retenciones y comportamiento de la web
+
+- El **modelo 130** (20 % del rendimiento neto del trimestre, mínimo por tramo; verificar
+  cuota mínima y fraccionamiento en la Orden de pagos fraccionados del ejercicio) es un
+  **adelanto**: las páginas lo muestran como columna «pagos fraccionados estimados» y el
+  neto «en la Renta» ya lo descuenta de la liquidación. Jamás se suma al IRPF estimado del
+  competidor (doble conteo).
+- La **retención en facturas** (7/15 % profesionales; verificar tipos del ejercicio en el
+  art. 103 RIRPF y su Orden) solo aplica a quien factura a empresas/profesionales: campo
+  opcional del escenario «profesional»; por defecto 0 % (actividad empresarial).
+- El **IVA** nunca entra en el cálculo del IRPF ni de la cuota SS: se muestra como
+  «dinero a apartar», igual que el competidor, pero con el tipo real del servicio
+  (general/reducido/superreducido) elegible en la calculadora.
+
+## 9. Casos límite adicionales (tests y validador)
+
+| Caso | Qué se comprueba |
+|---|---|
+| A-g Alta a mitad de año | cuota prorrateada por días de alta (regla de la Orden; `prorrateo_alta_baja` del § 2.2) |
+| A-h Tramo justo en el límite | rendimiento exactamente en la frontera del tramo: el art. 308 asigna un solo tramo; comprobar que el redondeo del rendimiento no cambia de tramo |
+| A-i Base mínima manda | rendimiento bajo con base mínima del tramo: la cuota no baja del mínimo del tramo |
+| A-j Cuota SS > facturación | neto negativo: la página lo declara (el competidor muestra un aviso similar) y sugiere tarifa plana si aplica |
+| A-k Autónomo + salario | pagador y RETA: cotizaciones de los dos regímenes en el mismo hogar; tope de base única (verificar art. 277 LGSS) |
+| A-l Deducción autonómica condicionada | CCAA con deducciones que exigen tener actividad económica o estar dado de alta: comprobar que el motor las aplica solo con `actividades_economicas` no vacío |
