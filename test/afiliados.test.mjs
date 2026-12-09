@@ -17,24 +17,41 @@ const DATOS = require("../web/datos/afiliados.json");
 const web = f => readFileSync(new URL("../web/" + f, import.meta.url), "utf8");
 
 // Las ofertas de ejemplo, encendidas (y con un enlace real de mentira) para probar las reglas.
-const NUEVAS = ["plan-pensiones-cierre-ejemplo", "facturacion-autonomos-ejemplo", "asesoria-autonomos-ejemplo", "cuenta-remunerada-ejemplo", "seguro-vida-ejemplo"];
-const todas = () => ({ ...DATOS, ofertas: DATOS.ofertas.map(o => ({ ...o, activo: true, url: o.url.replace("example.com", "afiliado.example.org") })) });
+// La oferta real de Quipu entra en el mismo filtro: al encenderla, las pruebas de reglas siguen
+// usando solo las de ejemplo.
+const EJEMPLOS = ["plan-pensiones-cierre-ejemplo", "asesoria-autonomos-ejemplo", "cuenta-remunerada-ejemplo", "seguro-vida-ejemplo"];
+const esEjemplo = o => EJEMPLOS.includes(o.id) || o.url.includes("example.com");
+const NUEVAS = ["quipu-facturacion-autonomos", ...EJEMPLOS];
+const todas = () => ({ ...DATOS, ofertas: DATOS.ofertas.map(o => ({ ...o, activo: true, url: o.url.replace("example.com", "afiliado.example.org").replace("getquipu.com", "afiliado.example.org") })) });
 const encendidas = () => { const d = todas(); return { ...d, ofertas: d.ofertas.filter(o => !NUEVAS.includes(o.id)) }; };   // las cuatro de origen
 const comun = { regimen: "comun", marginal: 0.45, netoMensual: 2000, conNomina: true, ahorroPlan: 650 };
 
-test("el fichero de ofertas es válido y sale apagado: sin ofertas activas no se pinta nada", () => {
+test("el fichero de ofertas es válido: las de ejemplo apagadas, las reales en https y la web encendida", () => {
   assert.ok(DATOS.ofertas.length >= 9);
+  const reales = [];
   for (const o of DATOS.ofertas) {
     assert.match(o.id, /^[a-z0-9-]{1,40}$/, o.id);
     assert.ok(A.CATEGORIAS.includes(o.categoria), o.id);
     assert.ok(A.urlSegura(o.url), o.id);
     assert.ok(o.zonas.length && o.zonas.every(z => A.ZONAS.includes(z)), o.id);
-    assert.equal(o.activo, false, `${o.id}: las de ejemplo van apagadas`);
-    assert.match(o.url, /^https:\/\/example\.com\//, `${o.id}: URL de ejemplo`);
+    if (esEjemplo(o)) {
+      assert.equal(o.activo, false, `${o.id}: las de ejemplo van apagadas`);
+      assert.match(o.url, /^https:\/\/example\.com\//, `${o.id}: URL de ejemplo`);
+    } else {
+      reales.push(o);
+      assert.match(o.url, /^https:\/\//, `${o.id}: URL real en https`);
+      assert.doesNotMatch(o.url, /[?&](bruto|neto|territorio|edad)=/i, `${o.id}: sin datos del cálculo en la URL`);
+    }
   }
-  for (const z of A.ZONAS) assert.deepEqual(A.elegir(DATOS, z, comun), [], z);
+  assert.ok(reales.length >= 1, "hay al menos una oferta real");
+  assert.ok(reales.some(o => o.activo), "la oferta real está encendida");
+  // con las ofertas de ejemplo apagadas, solo la real puede salir, y solo con actividad
+  const sinActividad = { ...comun, conActividad: false };
+  for (const z of A.ZONAS) assert.deepEqual(A.elegir(DATOS, z, sinActividad), [], `${z}: sin actividad, nada`);
+  const conActividad = { ...comun, conActividad: true };
+  assert.deepEqual(A.elegir(DATOS, "autonomos", conActividad).map(o => o.id), ["quipu-facturacion-autonomos"]);
   assert.equal(A.bloqueHtml([], "calculadora"), "");
-  assert.match(web("config.js"), /\n {2}afiliados: false,/);
+  assert.match(web("config.js"), /\n {2}afiliados: true,/);
 });
 
 test("calculadora: como mucho dos ofertas, por prioridad y una por categoría", () => {
@@ -138,15 +155,15 @@ test("categorías nuevas: las ofertas de ejemplo existen, apagadas y sin conteni
 
 test("zona autónomos: facturación y asesoría, una por página, la asesoría solo en régimen común", () => {
   const D = todas();
-  assert.deepEqual(A.elegir(D, "autonomos", { regimen: "comun" }).map(o => o.id), ["facturacion-autonomos-ejemplo"], "un bloque, una oferta");
-  assert.deepEqual(A.elegir(D, "autonomos", { regimen: "foral_navarra" }).map(o => o.id), ["facturacion-autonomos-ejemplo"]);
-  const sinFact = { ...D, ofertas: D.ofertas.filter(o => o.id !== "facturacion-autonomos-ejemplo") };
+  assert.deepEqual(A.elegir(D, "autonomos", { regimen: "comun" }).map(o => o.id), ["quipu-facturacion-autonomos"], "un bloque, una oferta");
+  assert.deepEqual(A.elegir(D, "autonomos", { regimen: "foral_navarra" }).map(o => o.id), ["quipu-facturacion-autonomos"]);
+  const sinFact = { ...D, ofertas: D.ofertas.filter(o => o.id !== "quipu-facturacion-autonomos") };
   assert.deepEqual(A.elegir(sinFact, "autonomos", { regimen: "comun" }).map(o => o.id), ["asesoria-autonomos-ejemplo"]);
   assert.deepEqual(A.elegir(sinFact, "autonomos", { regimen: "foral_pais_vasco" }), []);
   // en la calculadora piden actividad económica
   const ids = p => A.elegir(D, "calculadora", { ...comun, ...p }, 9).map(o => o.id);
-  assert.ok(ids({ conActividad: true }).includes("facturacion-autonomos-ejemplo"));
-  assert.ok(!ids({ conActividad: false }).includes("facturacion-autonomos-ejemplo"));
+  assert.ok(ids({ conActividad: true }).includes("quipu-facturacion-autonomos"));
+  assert.ok(!ids({ conActividad: false }).includes("quipu-facturacion-autonomos"));
   assert.ok(!A.elegir(D, "calculadora", comun, 9).some(o => o.id === "asesoria-autonomos-ejemplo"), "la asesoría no sale en la calculadora");
 });
 
