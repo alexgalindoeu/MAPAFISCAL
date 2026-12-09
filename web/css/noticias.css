@@ -1,218 +1,208 @@
 /* El Diario Fiscal (web/noticias/) — hoja propia de la sección de noticias.
-   Diseño: maqueta aprobada (docs/noticias_maqueta.html), distribución de
-   portada tipo Financial Times sobre papel cálido, cabecera propia del
-   periódico (no la appbar de la web) y tinta de la marca (mapafiscal.css).
-   Los tokens de tinta, marca y tipos vienen de mapafiscal.css; aquí solo
-   se definen los de papel. Todo noindex por orden del dueño (09-12-2026). */
+   Rediseño 12-2026: diario económico serio y moderno. Papel cálido, titulares
+   en serif, rótulos en mono y la tinta de la marca (tokens de mapafiscal.css);
+   aquí solo se definen los de papel. Móvil primero: una columna, cuerpo de
+   18 px y medida de 60–70 caracteres; en escritorio, pieza principal a dos
+   columnas con el recuadro de herramientas al lado. */
 
-/* Variables de papel en :root: las necesita también el html (fondo del
-   lienzo), y las custom properties no heredan hacia arriba. Este CSS solo
-   lo cargan las páginas de noticias. */
 :root {
-  --df-papel: #f7f2e7;
-  --df-papel-2: #efe8d8;
-  --df-linea: #d8d0bd;
+  --df-papel: #f8f4ea;
+  --df-papel-2: #efe9da;
+  --df-linea: #dcd4c1;
   --df-linea-2: #b9ae92;
   --df-serif: Georgia, "Times New Roman", serif;
+  --df-medida: 66ch;
 }
 :root[data-theme="dark"] {
-  --df-papel: #161209;
-  --df-papel-2: #1e1910;
-  --df-linea: #35301f;
-  --df-linea-2: #4b4229;
+  --df-papel: #12110d;
+  --df-papel-2: #1c1a14;
+  --df-linea: #34302a;
+  --df-linea-2: #4d473c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --df-papel: #161209;
-    --df-papel-2: #1e1910;
-    --df-linea: #35301f;
-    --df-linea-2: #4b4229;
+    --df-papel: #12110d;
+    --df-papel-2: #1c1a14;
+    --df-linea: #34302a;
+    --df-linea-2: #4d473c;
   }
 }
 
-/* El papel cubre todo el lienzo: el html del sitio trae su propio fondo y
-   sin esto se vería una banda clara bajo el pie. */
 html:has(> body.df) { background: var(--df-papel); }
 
-body.df { margin:0; background:var(--df-papel); color:var(--tinta);
-  font:16px/1.65 var(--df-serif); }
-.df-wrap { max-width:1180px; margin:0 auto; padding:0 22px; }
-.df a { color:var(--marca-tinta); text-decoration:none; }
-.df a:hover { text-decoration:underline; }
-.df-dg { display:inline-block; width:10px; height:8px; background:var(--resalte);
-  transform:skewX(-32deg); }
+body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
+  font: 17px/1.6 var(--df-serif); -webkit-text-size-adjust: 100%; }
+.df-wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+.df a { color: var(--marca-tinta); text-decoration: none; }
+.df a:hover { text-decoration: underline; }
+.df a:focus-visible, .df-tabla:focus-visible { outline: 3px solid var(--anillo); outline-offset: 2px; border-radius: 2px; }
+.df-dg { display: inline-block; width: 10px; height: 8px; margin-right: 8px; background: var(--resalte);
+  transform: skewX(var(--diagonal-inclinacion, -32deg)); vertical-align: .05em; }
+.df-saltar { position: absolute; left: -9999px; top: 0; z-index: 50; background: var(--tinta);
+  color: var(--df-papel) !important; padding: 8px 12px; }
+.df-saltar:focus { left: 8px; top: 8px; }
+.df-ancla { display: block; position: relative; top: -110px; }
 
-/* ---- cabecera: masthead + doble filete + índice de secciones ---- */
-.df-cabecera { text-align:center; padding:22px 0 0; }
-.df-nombre { margin:0; font-family:var(--display); font-stretch:125%;
-  font-weight:900; font-size:clamp(40px,7.5vw,74px); line-height:.95;
-  letter-spacing:-.015em; color:var(--tinta); }
-.df-nombre a { color:inherit; }
-.df-nombre .df-dg { width:clamp(14px,2vw,26px); height:clamp(11px,1.6vw,20px);
-  margin-right:10px; }
-.df-filete { margin-top:14px; border-top:3px solid var(--marca);
-  border-bottom:1px solid var(--marca); height:5px; }
-.df-secciones { display:flex; justify-content:center; flex-wrap:wrap;
-  border-bottom:3px double var(--df-linea-2); padding:9px 0;
-  font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--tinta-2); }
-.df-secciones a { color:var(--tinta-2); padding:0 14px; border-left:1px solid var(--df-linea); }
-.df-secciones a:first-child { border-left:0; }
-.df-secciones a:hover { color:var(--marca-tinta); text-decoration:none; }
-.df-secciones .activa { color:var(--tinta); font-weight:700;
-  box-shadow:inset 0 -3px 0 var(--resalte); }
+/* ---- rótulos comunes ---- */
+.df-kicker { display: block; margin: 0 0 8px; font: 600 12px/1.3 var(--mono); letter-spacing: .09em;
+  text-transform: uppercase; color: var(--marca-tinta); }
+.df-meta { display: block; font: 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--tinta-3); }
+.df-bloque-tit { margin: 0 0 4px; padding-bottom: 8px; border-bottom: 2px solid var(--tinta);
+  font: 700 13px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tinta); }
 
-/* ---- cabecera de bloque (Al día, Lo más leído) ---- */
-.df-bloque-tit { margin:0; font-family:var(--mono); font-size:12px; font-weight:600;
-  letter-spacing:.14em; text-transform:uppercase; background:var(--tinta);
-  color:var(--df-papel); padding:6px 10px; display:inline-block; }
-.df-kicker { margin:0 0 8px; font-family:var(--mono); font-size:11px;
-  letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-3); }
-.df-meta { font-family:var(--mono); font-size:10px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--tinta-3); }
-
-/* ---- portada: tres columnas con filetes verticales ---- */
-.df-portada { display:grid;
-  grid-template-columns:minmax(0,25fr) minmax(0,48fr) minmax(0,27fr);
-  gap:0 30px; padding:24px 0 0; }
-.df-rail-izq { border-right:1px solid var(--df-linea-2); padding-right:28px; }
-.df-rail-der { border-left:1px solid var(--df-linea-2); padding-left:28px; }
-
-/* ---- pieza principal (centro) ---- */
-.df-pluma h2 { margin:0 0 12px; font-family:var(--df-serif); font-weight:700;
-  font-size:clamp(29px,3.4vw,40px); line-height:1.12; letter-spacing:-.01em;
-  text-wrap:balance; }
-.df-pluma h2 a { color:var(--tinta); }
-.df-entradilla { margin:0 0 12px; font:italic 17px/1.55 var(--df-serif);
-  color:var(--tinta-2); max-width:60ch; }
-.df-firma { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--tinta-3); padding-bottom:12px; }
-.df-firma b { color:var(--tinta); font-weight:600; }
-
-/* ---- vídeo: fachada con textura + play de trazo, sin iframe hasta el clic ---- */
-.df-video { margin:0 0 12px; border:1px solid var(--df-linea-2); background:var(--tinta); }
-.df-video-a { display:flex; align-items:center; justify-content:center;
-  aspect-ratio:16/9; position:relative; color:#fff;
-  background:
-    repeating-linear-gradient(-32deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
-    linear-gradient(120deg, #101d5c 0%, #1f3fc4 130%); }
-.df-video-a:hover { text-decoration:none; }
-.df-video-a::after { content:""; position:absolute; inset:auto 12px 10px auto;
-  width:26px; height:18px; background:var(--resalte); transform:skewX(-32deg); }
-.df-play { width:66px; height:66px; border:2px solid #fff; border-radius:50%;
-  display:grid; place-items:center; background:rgba(16,29,92,.55); }
-.df-play::before { content:""; display:block; margin-left:6px;
-  border-left:20px solid var(--resalte); border-top:12px solid transparent;
-  border-bottom:12px solid transparent; }
-.df-video-et { display:flex; justify-content:space-between; gap:8px; margin:0;
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--df-papel); padding:7px 12px;
-  border-top:1px solid rgba(127,127,127,.35); }
-
-/* ---- fuente al pie: el sello del periódico ---- */
-.df-fuente { font-family:var(--mono); font-size:11.5px; color:var(--tinta-3);
-  margin:0; padding:9px 0; border-top:1px solid var(--df-linea);
-  border-bottom:3px double var(--df-linea-2); }
-.df-fuente b { color:var(--marca-tinta); font-weight:600; }
-.df-fuente .df-meta { display:block; margin-top:3px; font-size:10.5px; }
-
-/* ---- rail izquierdo: Al día ---- */
-.df-aldia { margin-top:12px; }
-.df-aldia ul { list-style:none; margin:0; padding:0; }
-.df-aldia li { padding:13px 0; border-bottom:1px solid var(--df-linea); }
-.df-aldia .df-tit { margin:2px 0 0; font:700 15.5px/1.32 var(--df-serif); }
-.df-aldia .df-tit a { color:var(--tinta); }
-.df-aldia .df-meta { display:block; margin-top:4px; }
-
-/* ---- rail derecho: Lo más leído, numerado en serif ---- */
-.df-leidas { margin-top:12px; }
-.df-leidas ol { list-style:none; margin:0; padding:0; counter-reset:rank; }
-.df-leidas li { counter-increment:rank; display:flex; gap:12px;
-  padding:10px 0; border-bottom:1px solid var(--df-linea); }
-.df-leidas li::before { content:counter(rank);
-  font:700 24px/1 var(--df-serif); color:var(--marca); min-width:22px; }
-.df-leidas .df-tit { margin:0; font:700 14.5px/1.32 var(--df-serif); }
-.df-leidas .df-tit a { color:var(--tinta); }
+/* ---- cabecera: nombre + acceso a la calculadora + secciones ---- */
+.df-cabecera { background: var(--df-papel); border-bottom: 1px solid var(--df-linea-2);
+  position: sticky; top: 0; z-index: 20; }
+.df-cab-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 0 8px; }
+.df-nombre { margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 900;
+  font-size: 23px; line-height: 1; letter-spacing: -.015em; }
+.df-nombre a { color: var(--tinta); }
+.df-nombre a:hover { text-decoration: none; }
+.df-cab-calc { flex: 0 0 auto; font: 600 13px/1 var(--display); padding: 9px 12px; border-radius: var(--radio-sm);
+  background: var(--marca); color: var(--sobre-marca) !important; }
+.df-cab-calc:hover { background: var(--marca-hover); text-decoration: none !important; }
+.df-secciones { border-top: 1px solid var(--df-linea); }
+.df-secciones-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.df-secciones-in::-webkit-scrollbar { display: none; }
+.df-secciones a { flex: 0 0 auto; padding: 11px 10px; color: var(--tinta-2); }
+.df-secciones a:first-child { padding-left: 0; }
+.df-secciones a:hover { color: var(--marca-tinta); text-decoration: none; }
+.df-secciones .activa { color: var(--tinta); box-shadow: inset 0 -3px 0 var(--resalte); }
 
 /* ---- cinta de cotizaciones (TradingView): solo escritorio ---- */
-.df-mercados { margin:10px 0 0; border:1px solid var(--df-linea-2);
-  background:#fff; padding:2px 4px; }
-.df-mercados .tradingview-widget-container { min-height:46px; }
-.df-mercados-nota { margin:0; padding:2px 6px 3px;
-  font-family:var(--mono); font-size:9.5px; letter-spacing:.06em;
-  text-transform:uppercase; color:var(--tinta-3); }
-.df-mercados-nota a { color:var(--tinta-3); }
-.df-mercados-nota a:hover { color:var(--marca-tinta); }
+.df-mercados { margin: 10px 0 0; border: 1px solid var(--df-linea); background: #fff; padding: 2px 4px; }
+.df-mercados .tradingview-widget-container { min-height: 46px; }
+.df-mercados-nota { margin: 0; padding: 2px 6px 3px; font: 10px/1.4 var(--mono); letter-spacing: .05em;
+  text-transform: uppercase; color: #586579; }
+.df-mercados-nota a { color: #586579; }
+
+/* ---- portada ---- */
+.df-portada { display: grid; gap: 28px; padding: 18px 0 0; }
+.df-principal-a { display: block; color: var(--tinta) !important; }
+.df-principal-a:hover { text-decoration: none !important; }
+.df-principal-img { display: block; margin: 0 -16px 14px; background: var(--df-papel-2); }
+.df-principal-img img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+.df-principal h2 { margin: 0 0 10px; font: 700 clamp(28px, 7.6vw, 46px)/1.1 var(--df-serif);
+  letter-spacing: -.012em; text-wrap: balance; }
+.df-principal-a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.df-entradilla { display: block; margin: 0 0 14px; font: 18px/1.5 var(--df-serif); color: var(--tinta-2);
+  max-width: var(--df-medida); }
+.df-leer { display: inline-block; margin: 0 0 12px; padding: 10px 16px; border-radius: var(--radio-sm);
+  background: var(--tinta); color: var(--df-papel); font: 600 14px/1 var(--display); }
+.df-principal-a:hover .df-leer { background: var(--marca); color: var(--sobre-marca); }
+
+.df-herr ul { list-style: none; margin: 0; padding: 0; }
+.df-herr li { border-bottom: 1px solid var(--df-linea); }
+.df-herr a { display: block; padding: 12px 0; color: var(--tinta) !important; }
+.df-herr a:hover { text-decoration: none !important; }
+.df-herr a:hover b { color: var(--marca-tinta); }
+.df-herr b { display: block; font: 700 17px/1.3 var(--df-serif); }
+.df-herr b::after { content: " →"; color: var(--marca-tinta); }
+.df-herr span { display: block; font-size: 15px; color: var(--tinta-3); }
+
+.df-mas { margin-top: 32px; }
+.df-lista { list-style: none; margin: 0; padding: 0; }
+.df-lista li { border-bottom: 1px solid var(--df-linea); }
+.df-lista a { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; color: var(--tinta) !important; }
+.df-lista a:hover { text-decoration: none !important; }
+.df-lista a:hover .df-tit { text-decoration: underline; }
+.df-lista-txt { flex: 1; min-width: 0; }
+.df-tit { display: block; margin-bottom: 6px; font: 700 18px/1.28 var(--df-serif); }
+.df-mini { flex: 0 0 104px; width: 104px; height: 78px; object-fit: cover; background: var(--df-papel-2); }
 
 /* ---- nota de redacción (portada sin artículos) ---- */
-.df-nota { max-width:640px; margin:32px auto 8px; padding:22px 26px;
-  border:1px solid var(--df-linea-2); background:var(--df-papel-2); }
-.df-nota h2 { margin:0 0 10px; font-family:var(--df-serif); font-weight:700;
-  font-size:26px; line-height:1.2; }
-.df-nota p { margin:0 0 12px; }
-.df-nota .df-meta { display:block; margin:0; }
+.df-nota { max-width: 640px; margin: 28px auto 8px; padding: 22px; border: 1px solid var(--df-linea-2);
+  background: var(--df-papel-2); }
+.df-nota h2 { margin: 0 0 10px; font: 700 26px/1.2 var(--df-serif); }
+.df-nota p { margin: 0 0 12px; }
 
 /* ---- página de artículo ---- */
-.df-articulo { max-width:760px; padding-top:24px; }
-.df-articulo h1 { margin:0 0 12px; font-family:var(--df-serif); font-weight:700;
-  font-size:clamp(28px,4.5vw,38px); line-height:1.14; letter-spacing:-.01em;
-  text-wrap:balance; }
-.df-cuerpo p { margin:0 0 14px; font-size:17px; }
-.df-cuerpo h2 { margin:22px 0 8px; font-family:var(--df-serif); font-weight:700;
-  font-size:23px; line-height:1.2; }
-.df-cuerpo blockquote { margin:16px 0; padding:4px 0 4px 18px;
-  border-left:3px solid var(--resalte); font-style:italic; color:var(--tinta-2); }
-
-/* ---- pie del periódico ---- */
-.df-pie { margin:34px 0 0; border-top:3px double var(--df-linea-2);
-  padding:14px 0 26px; font-family:var(--mono); font-size:11px;
-  letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-3); }
-.df-pie p { margin:0 0 6px; }
-.df-pie b { color:var(--tinta); }
-.df-pie-nav a { color:var(--tinta-3); }
-.df-pie-nav a:hover { color:var(--marca-tinta); }
-
-/* ---- móvil: barra fija compacta + feed apilado ---- */
-@media (max-width:860px) {
-  .df-wrap { padding:0 14px; }
-  .df-cabecera { position:sticky; top:0; z-index:20; text-align:left;
-    padding:10px 0 0; background:var(--df-papel);
-    box-shadow:0 1px 0 var(--df-linea); }
-  .df-nombre { font-size:22px; }
-  .df-nombre .df-dg { width:10px; height:8px; margin-right:6px; }
-  .df-filete { display:none; }
-  .df-secciones { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto;
-    white-space:nowrap; padding:8px 0; font-size:11px;
-    scrollbar-width:none; }
-  .df-secciones::-webkit-scrollbar { display:none; }
-  .df-secciones a { padding:0 10px; flex:0 0 auto; }
-  .df-secciones .activa { box-shadow:inset 0 -2px 0 var(--resalte); }
-
-  .df-portada { grid-template-columns:1fr; gap:0; padding-top:16px; }
-  .df-mercados { display:none; } /* la cinta de cotizaciones, solo escritorio */
-  .df-pluma { order:-1; }
-  .df-pluma h2 { font-size:26px; }
-  .df-entradilla { font-size:16px; }
-  .df-video { margin-bottom:10px; }
-  .df-rail-izq { border-right:0; padding-right:0; margin-top:16px;
-    border-top:3px double var(--df-linea-2); padding-top:10px; }
-  .df-rail-der { border-left:0; padding-left:0; margin-top:16px;
-    border-top:1px solid var(--df-linea); padding-top:10px; }
-  .df-nota { margin:20px 0 8px; }
-  .df-pie { margin-top:26px; }
-}
-@media (prefers-reduced-motion: reduce) { body.df * { transition:none !important; } }
-
-/* Piezas de artículo para SEO y GEO: respuesta corta, tablas, calculadora, imagen y FAQ. */
-.df-respuesta { border-left: 3px solid var(--marca); padding: .6em .9em; background: var(--superficie-2, #f5f7fb); }
-.df-tabla { overflow-x: auto; margin: 1.2em 0; }
-.df-tabla table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-.df-tabla caption { text-align: left; font-weight: 700; margin-bottom: .4em; }
-.df-tabla th, .df-tabla td { border-bottom: 1px solid var(--linea, #dce2ec); padding: .45em .6em; text-align: left; }
-.df-tabla thead th { border-bottom-width: 2px; }
-.df-widget { margin: 1.2em 0; padding: 1em; border: 1px solid var(--linea-2, #c3cbda); }
-.df-widget label { display: block; margin-bottom: .5em; }
-.df-widget input { width: 10em; margin-left: .4em; }
-.df-figura { margin: 1.6em 0; }
+.df-articulo { max-width: 720px; }
+.df-migas { margin: 14px 0 0; font: 13px/1.4 var(--mono); }
+.df-art-cab { padding: 14px 0 18px; }
+.df-articulo h1 { margin: 0 0 12px; font: 700 clamp(30px, 8vw, 44px)/1.1 var(--df-serif);
+  letter-spacing: -.012em; text-wrap: balance; }
+.df-firma { margin: 0; padding-top: 12px; border-top: 1px solid var(--df-linea);
+  font: 13px/1.4 var(--mono); color: var(--tinta-3); }
+.df-firma b { color: var(--tinta); }
+.df-figura { margin: 0 -16px 24px; }
 .df-figura img { width: 100%; height: auto; display: block; }
-.df-faq h3 { font-size: 1.05em; margin: 1.1em 0 .3em; }
+
+.df-cuerpo { max-width: var(--df-medida); }
+.df-cuerpo p { margin: 0 0 1.1em; font-size: 18px; line-height: 1.7; }
+.df-cuerpo h2 { margin: 1.7em 0 .5em; font: 700 24px/1.22 var(--df-serif); }
+.df-cuerpo blockquote { margin: 1.4em 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--resalte);
+  font: italic 21px/1.45 var(--df-serif); color: var(--tinta-2); }
+
+.df-tabla { overflow-x: auto; margin: 1.4em 0; -webkit-overflow-scrolling: touch; }
+.df-tabla table { border-collapse: collapse; width: 100%; min-width: 100%; font: 15px/1.4 var(--sans, system-ui);
+  font-variant-numeric: tabular-nums; }
+.df-tabla caption { text-align: left; font: 700 15px/1.3 var(--df-serif); margin-bottom: .5em; }
+.df-tabla th, .df-tabla td { border-bottom: 1px solid var(--df-linea); padding: .55em .6em; text-align: left; white-space: nowrap; }
+.df-tabla thead th { border-bottom: 2px solid var(--tinta); font: 600 12px/1.2 var(--mono);
+  text-transform: uppercase; letter-spacing: .05em; color: var(--tinta-2); }
+
+.df-widget { margin: 1.6em 0; padding: 18px; border: 1px solid var(--df-linea-2); border-radius: var(--radio);
+  background: var(--superficie); font: 16px/1.5 var(--sans, system-ui); }
+.df-widget label { display: block; margin-bottom: .7em; }
+.df-widget input { width: 10em; max-width: 100%; margin-left: .4em; font: inherit; padding: 6px 8px; }
+
+.df-video { margin: 0 -16px 24px; background: var(--tinta); }
+.df-video-a { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9;
+  background: var(--marca-900) center / cover no-repeat; }
+.df-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.df-play { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(14, 26, 44, .78); border: 2px solid #fff; }
+.df-play::before { content: ""; margin-left: 6px; border-left: 22px solid var(--resalte);
+  border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+.df-video-et { margin: 0; padding: 7px 12px; font: 12px/1.3 var(--mono); color: #fff; }
+
+.df-faq { margin: 2.2em 0 0; padding-top: 6px; border-top: 2px solid var(--tinta); max-width: var(--df-medida); }
+.df-faq h2 { margin: 10px 0 6px; font: 700 13px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.df-faq-p { padding: 14px 0; border-bottom: 1px solid var(--df-linea); }
+.df-faq h3 { margin: 0 0 6px; font: 700 18px/1.35 var(--df-serif); }
+.df-faq p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--tinta-2); }
+
+.df-fuente { margin: 24px 0 0; max-width: var(--df-medida); font: 13px/1.5 var(--mono); color: var(--tinta-3); }
+.df-fuente b { color: var(--tinta-2); }
+.df-fuente a { color: var(--tinta-3); text-decoration: underline; }
+
+.df-cta { margin: 32px 0 0; padding: 20px; background: var(--marca-50); border: 1px solid var(--marca-200);
+  border-radius: var(--radio); }
+.df-cta p { margin: 0 0 14px; font-size: 18px; }
+.df-cta-enl { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 0 !important;
+  font: 600 15px/1 var(--display); }
+.df-boton { padding: 12px 16px; border-radius: var(--radio-sm); background: var(--marca); color: var(--sobre-marca) !important; }
+.df-boton:hover { background: var(--marca-hover); text-decoration: none !important; }
+
+/* ---- pie ---- */
+.df-pie { margin: 44px 0 0; border-top: 1px solid var(--df-linea-2); padding: 18px 0 30px;
+  font: 13px/1.5 var(--mono); color: var(--tinta-3); }
+.df-pie p { margin: 0 0 6px; }
+.df-pie b { color: var(--tinta); }
+.df-pie-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px !important; }
+.df-pie-nav a { color: var(--tinta-2); padding: 6px 0; }
+
+/* ---- tableta y escritorio ---- */
+@media (min-width: 700px) {
+  .df-wrap { padding: 0 24px; }
+  .df-nombre { font-size: 30px; }
+  .df-principal-img, .df-figura, .df-video { margin-left: 0; margin-right: 0; }
+  .df-mini { flex-basis: 150px; width: 150px; height: 100px; }
+}
+@media (min-width: 980px) {
+  .df-cab-fila { padding: 18px 0 12px; }
+  .df-nombre { font-size: 40px; }
+  .df-portada { grid-template-columns: minmax(0, 1fr) 290px; gap: 40px; padding-top: 26px; }
+  .df-principal-a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .df-principal-img { margin: 0; }
+  .df-principal h2 { font-size: clamp(30px, 2.8vw, 38px); }
+  .df-herr { border-left: 1px solid var(--df-linea); padding-left: 28px; }
+  .df-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+  .df-lista a { flex-direction: column-reverse; }
+  .df-lista .df-mini { width: 100%; height: auto; aspect-ratio: 1200 / 630; flex-basis: auto; }
+}
+@media (max-width: 859px) { .df-mercados { display: none; } }
+@media (prefers-reduced-motion: reduce) { body.df * { transition: none !important; } }
