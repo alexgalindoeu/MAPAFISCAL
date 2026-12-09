@@ -5,7 +5,7 @@
 ## IRPF y renta en Andalucía 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/andalucia/
-Actualizado el 2026-12-06
+Actualizado el 2026-12-09
 
 En resumen: en Andalucía el IRPF de 2025 va del 19 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.864 € de IRPF (tipo medio sobre el sueldo bruto del 16,2 %), el puesto 15 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -63,7 +63,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en Aragón 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/aragon/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Aragón el IRPF de 2025 va del 19 % al 50 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.882 € de IRPF (tipo medio sobre el sueldo bruto del 16,3 %), el puesto 16 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -117,7 +117,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en el Principado de Asturias 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/asturias/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en el Principado de Asturias el IRPF de 2025 va del 18,5 % al 50,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.835 € de IRPF (tipo medio sobre el sueldo bruto del 16,1 %), el puesto 13 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -148,7 +148,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en Illes Balears 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/islas-baleares/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Illes Balears el IRPF de 2025 va del 18,5 % al 49,25 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.912 € de IRPF (tipo medio sobre el sueldo bruto del 16,4 %), el puesto 17 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -179,7 +179,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en Canarias 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/canarias/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Canarias el IRPF de 2025 va del 18,5 % al 50,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.778 € de IRPF (tipo medio sobre el sueldo bruto del 15,9 %), el puesto 10 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -237,7 +237,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en Cantabria 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/cantabria/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Cantabria el IRPF de 2025 va del 18 % al 49 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.710 € de IRPF (tipo medio sobre el sueldo bruto del 15,7 %), el puesto 7 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -268,7 +268,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en Castilla-La Mancha 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/castilla-la-mancha/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Castilla-La Mancha el IRPF de 2025 va del 19 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.928 € de IRPF (tipo medio sobre el sueldo bruto del 16,4 %), el puesto 18 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -299,7 +299,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en Castilla y León 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/castilla-y-leon/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: en Castilla y León el IRPF de 2025 va del 18,5 % al 46 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.835 € de IRPF (tipo medio sobre el sueldo bruto del 16,1 %), el puesto 14 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -353,7 +353,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en Cataluña 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/cataluna/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Cataluña el IRPF de 2025 va del 19 % al 50 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.961 € de IRPF (tipo medio sobre el sueldo bruto del 16,5 %), el puesto 19 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -411,7 +411,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en Extremadura 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/extremadura/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Extremadura el IRPF de 2025 va del 17,5 % al 49,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.756 € de IRPF (tipo medio sobre el sueldo bruto del 15,9 %), el puesto 8 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -442,7 +442,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en Galicia 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/galicia/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Galicia el IRPF de 2025 va del 18,5 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.796 € de IRPF (tipo medio sobre el sueldo bruto del 16,0 %), el puesto 11 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -500,7 +500,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en la Comunidad de Madrid 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/madrid/
-Actualizado el 2026-12-01
+Actualizado el 2026-12-09
 
 En resumen: en la Comunidad de Madrid el IRPF de 2025 va del 18 % al 45 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.600 € de IRPF (tipo medio sobre el sueldo bruto del 15,3 %), el puesto 5 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -558,7 +558,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en la Región de Murcia 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/murcia/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en la Región de Murcia el IRPF de 2025 va del 19 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.766 € de IRPF (tipo medio sobre el sueldo bruto del 15,9 %), el puesto 9 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -616,7 +616,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF y renta en La Rioja 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/la-rioja/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en La Rioja el IRPF de 2025 va del 17,5 % al 51,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.634 € de IRPF (tipo medio sobre el sueldo bruto del 15,4 %), el puesto 6 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -647,7 +647,7 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 ## IRPF y renta en la Comunitat Valenciana 2025: tramos, tipos y comparativa
 
 URL: https://mapafiscal.es/irpf/comunidad-valenciana/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: en la Comunitat Valenciana el IRPF de 2025 va del 18,5 % al 54 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.803 € de IRPF (tipo medio sobre el sueldo bruto del 16,0 %), el puesto 12 de 19. La media de los 19 territorios es de 4.752 €.
 
@@ -701,7 +701,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF en Bizkaia 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/bizkaia/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Bizkaia el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 1 de 19.
 
@@ -759,7 +759,7 @@ En resumen: esta página recoge 10 deducciones forales de Bizkaia para la renta 
 ## IRPF en Gipuzkoa 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Gipuzkoa el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 2 de 19.
 
@@ -817,7 +817,7 @@ En resumen: esta página recoge 10 deducciones forales de Gipuzkoa para la renta
 ## IRPF en Araba/Álava 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/araba-alava/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Araba/Álava el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 3 de 19.
 
@@ -875,7 +875,7 @@ En resumen: esta página recoge 8 deducciones forales de Araba/Álava para la re
 ## IRPF en Navarra 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/navarra/
-Actualizado el 2026-11-26
+Actualizado el 2026-12-09
 
 En resumen: en Comunidad Foral de Navarra el IRPF de 2025 va del 13 % al 52 %, con su tarifa foral; el tipo máximo se aplica desde 334.344 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.584 € de IRPF (tipo medio sobre el sueldo bruto del 15,3 %), el puesto 4 de 19.
 
@@ -1405,14 +1405,14 @@ No, si en la venta no es tu vivienda habitual: la exención del art. 38.1 de la 
 ## Sueldo neto en 2026: de bruto a neto en los 19 territorios
 
 URL: https://mapafiscal.es/sueldo-neto/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Cuánto queda en neto de cada sueldo bruto, en 12 y en 14 pagas, tras el IRPF y la Seguridad Social del ejercicio 2026, en las 15 comunidades de régimen común, las tres diputaciones forales vascas y Navarra. Persona soltera, sin hijos, de 40 años (menor de 65), con contrato indefinido y sin otras rentas, en el ejercicio 2026. El neto es el que queda tras la declaración de la renta, no la retención de la nómina.
 
 ## 16.800 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
 
 URL: https://mapafiscal.es/sueldo-neto/16800/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 16.800 € brutos al año son entre 15.423 € y 15.708 € netos en 2026, según dónde tributes. En 14 pagas, de 1.102 € a 1.122 € al mes. Equivale a 1.200 € brutos al mes en 14 pagas.
 
@@ -1431,7 +1431,7 @@ En Andalucía: 15.708 € netos al año, 285 € más que en Araba/Álava, donde
 ## 18.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
 
 URL: https://mapafiscal.es/sueldo-neto/18000/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Con 18.000 € brutos anuales, el neto en 2026 va de 1.344 € a 1.374 € al mes en 12 pagas (de 1.152 € a 1.177 € en 14). La tabla compara los 19 territorios fiscales. Equivale a 1.500 € brutos al mes en 12 pagas.
 
@@ -1450,7 +1450,7 @@ En Comunidad Foral de Navarra: 16.482 € netos al año, 353 € más que en Ara
 ## 20.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
 
 URL: https://mapafiscal.es/sueldo-neto/20000/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 ¿Cuánto se queda en neto un sueldo de 20.000 € brutos? Depende del territorio: en Comunidad Foral de Navarra, 17.683 € al año; en Cataluña, 16.652 €. La Seguridad Social (1.300 €) es igual en todas partes; lo que cambia es el IRPF.
 
@@ -1469,7 +1469,7 @@ En Comunidad Foral de Navarra: 17.683 € netos al año, 1.031 € más que en C
 ## 24.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
 
 URL: https://mapafiscal.es/sueldo-neto/24000/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 24.000 € brutos al año son entre 19.166 € y 20.112 € netos en 2026, según dónde tributes. En 14 pagas, de 1.369 € a 1.437 € al mes. Equivale a 2.000 € brutos al mes en 12 pagas.
 
@@ -1488,7 +1488,7 @@ En Comunidad Foral de Navarra: 20.112 € netos al año, 946 € más que en Cat
 ## 33.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
 
 URL: https://mapafiscal.es/sueldo-neto/33000/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 ¿Cuánto se queda en neto un sueldo de 33.000 € brutos? Depende del territorio: en Bizkaia, 25.575 € al año; en Cataluña, 25.027 €. La Seguridad Social (2.145 €) es igual en todas partes; lo que cambia es el IRPF.
 

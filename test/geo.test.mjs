@@ -51,7 +51,7 @@ test("cada página generada: Organization con @id, WebSite sin SearchAction y We
     assert.ok(wp.about.some(a => a["@type"] === "Thing" && /IRPF/.test(a.name)), r);
     assert.equal(wp["@id"], wp.url + "#pagina", r);
     // la fecha del JSON-LD es la visible en la página
-    assert.ok(html.includes(`<p class="actualizado">Actualizado el <time datetime="${wp.dateModified}">`), r);
+    assert.ok(/^(ca|gl)\//.test(r) ? html.includes(`<time datetime="${wp.dateModified}">`) : html.includes(`<p class="actualizado">Actualizado el <time datetime="${wp.dateModified}">`), r);
   }
 });
 

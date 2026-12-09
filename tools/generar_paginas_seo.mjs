@@ -24,6 +24,8 @@ import { paginasFichasDeduccion, paramsDe } from "./seo_deduccion_ficha.mjs";
 import { paginasGuias, GUIAS, paginaDonar } from "./seo_guias.mjs";
 import { paginasSueldoNeto } from "./seo_sueldo_neto.mjs";
 import { paginasSueldoSituacion, enlazarSituaciones } from "./seo_sueldo_situacion.mjs";
+import { paginasIrpfI18n } from "./seo_i18n_paginas.mjs";
+import { alternativasIrpf, conAlternativas } from "./seo_i18n.mjs";
 import { paginaSueldoMensual, RUTA_SUELDO_MENSUAL } from "./seo_sueldo_mensual.mjs";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
 import { paginasRescate } from "./seo_rescate.mjs";
@@ -480,7 +482,8 @@ export function generar({ conGit = false } = {}) {
   // Una página por deducción, colgando de la de su territorio.
   const porDeduccion = paginasFichasDeduccion(fichasDed, deducciones.generado, deducciones.ejercicio, CAMPO, { importesSueldo: sueldoNeto.importes_territorio });
   for (const codigo of ORDEN_TERRITORIOS) {
-    pagina(`/irpf/${SLUG[codigo]}/`, enlazarGlosario(paginaTerritorio(codigo)));
+    { const html = enlazarGlosario(paginaTerritorio(codigo)), tr = alternativasIrpf(codigo);
+      pagina(`/irpf/${SLUG[codigo]}/`, tr.length ? conAlternativas(html, { es: `/irpf/${SLUG[codigo]}/`, traducciones: tr, sitio: SITIO }) : html); }
     const p = ded.find(x => x.ruta === `/irpf/${SLUG[codigo]}/deducciones/`);
     if (p) pagina(p.ruta, p.html);
     for (const f of porDeduccion.filter(x => x.codigo === codigo)) pagina(f.ruta, f.html);
@@ -510,6 +513,9 @@ export function generar({ conGit = false } = {}) {
   for (const p of sn) { const html = enlazarSituaciones(p.html, p.ruta, sueldoSituacion, sueldoNeto); p.indexable ? pagina(p.ruta, html) : ficheros.set(p.ruta.slice(1) + "index.html", html); }
   // Sueldo neto × situación familiar × territorio: todas noindex y fuera del sitemap (no entran en `urls`).
   for (const p of paginasSueldoSituacion(sueldoSituacion, sueldoNeto, { conDeducciones })) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
+  // Versiones en catalán y gallego del IRPF por territorio: noindex y fuera del sitemap (tools/seo_i18n_paginas.mjs).
+  const traducidasIrpf = paginasIrpfI18n({ territorios, comparativas, sueldoNeto, conDeducciones });
+  for (const p of traducidasIrpf) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
   // «Sueldo al mes»: una sola página con la tabla de brutos entre 12 y 14 (motor JS)
   pagina(RUTA_SUELDO_MENSUAL, paginaSueldoMensual({ ejercicio: sueldoNeto.ejercicio, generado: sueldoNeto.generado }));
   for (const g of paginasRescate(territorios.generado)) pagina(g.ruta, g.html);
@@ -558,7 +564,7 @@ ${urls.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${lastmod(u)}</lastmod><ch
   ficheros.set("llms-full.txt", llmsFullTxt({ ficheros, urls: [...urls] }));
   return {
     ficheros, avisos, urls, imagenes,
-    recuento: { territorios: ORDEN_TERRITORIOS.length, sueldos: comparativas.salarios.length, deducciones: ded.length, porDeduccion: porDeduccion.length, guias: gs.length - 1, sueldoNeto: sn.length - 1, glosario: glo.length - 1, vivienda: viv.length - 1, autonomos: aut.length - 1, indices: 7 }
+    recuento: { territorios: ORDEN_TERRITORIOS.length, sueldos: comparativas.salarios.length, deducciones: ded.length, porDeduccion: porDeduccion.length, guias: gs.length - 1, sueldoNeto: sn.filter(p => !p.idioma).length - 1, traducidas: sn.filter(p => p.idioma).length + traducidasIrpf.length, glosario: glo.length - 1, vivienda: viv.length - 1, autonomos: aut.length - 1, indices: 7 }
   };
 }
 
@@ -593,6 +599,8 @@ export function huerfanas(ficheros) {
   recorrer("glosario");
   recorrer("vivienda");
   recorrer("autonomos");
+  recorrer("ca");
+  recorrer("gl");
   return fuera;
 }
 
@@ -627,7 +635,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     for (const r of sobran) { rmSync(join(WEB, r)); console.log(`Borrada (ya no se genera): ${r}`); }
     if (imgMal.length) console.warn("Aviso: " + avisoImg);
-    console.log(`Páginas SEO: ${recuento.territorios} territorios + ${recuento.deducciones} de deducciones (${recuento.porDeduccion} fichas) + ${recuento.sueldos} sueldos + ${recuento.guias} guías + ${recuento.sueldoNeto} de sueldo neto + ${recuento.glosario} términos del glosario + ${recuento.vivienda} de vivienda + ${recuento.autonomos} de autónomos + ${recuento.indices} índices + el ranking anual (${RUTA_RANKING}).`);
+    console.log(`Páginas SEO: ${recuento.territorios} territorios + ${recuento.deducciones} de deducciones (${recuento.porDeduccion} fichas) + ${recuento.sueldos} sueldos + ${recuento.guias} guías + ${recuento.sueldoNeto} de sueldo neto + ${recuento.glosario} términos del glosario + ${recuento.vivienda} de vivienda + ${recuento.autonomos} de autónomos + ${recuento.indices} índices + el ranking anual (${RUTA_RANKING}) + ${recuento.traducidas} páginas en catalán y gallego (noindex).`);
     console.log(`sitemap.xml: ${urls.length + 1} URLs.`);
   }
 }
