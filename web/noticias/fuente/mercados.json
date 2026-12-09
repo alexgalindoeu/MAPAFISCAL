@@ -1,0 +1,11 @@
+{
+  "rotulo": "Ibex 35 y selectivas",
+  "simbolos": [
+    { "proName": "BME:IBEX", "titulo": "IBEX 35" },
+    { "proName": "BME:SAN", "titulo": "Santander" },
+    { "proName": "BME:ITX", "titulo": "Inditex" },
+    { "proName": "BME:TEF", "titulo": "Telefónica" },
+    { "proName": "BME:IBE", "titulo": "Iberdrola" },
+    { "proName": "BME:REP", "titulo": "Repsol" }
+  ]
+}

@@ -1,0 +1,204 @@
+/* El Diario Fiscal (web/noticias/) — hoja propia de la sección de noticias.
+   Diseño: maqueta aprobada (docs/noticias_maqueta.html), distribución de
+   portada tipo Financial Times sobre papel cálido, cabecera propia del
+   periódico (no la appbar de la web) y tinta de la marca (mapafiscal.css).
+   Los tokens de tinta, marca y tipos vienen de mapafiscal.css; aquí solo
+   se definen los de papel. Todo noindex por orden del dueño (09-12-2026). */
+
+/* Variables de papel en :root: las necesita también el html (fondo del
+   lienzo), y las custom properties no heredan hacia arriba. Este CSS solo
+   lo cargan las páginas de noticias. */
+:root {
+  --df-papel: #f7f2e7;
+  --df-papel-2: #efe8d8;
+  --df-linea: #d8d0bd;
+  --df-linea-2: #b9ae92;
+  --df-serif: Georgia, "Times New Roman", serif;
+}
+:root[data-theme="dark"] {
+  --df-papel: #161209;
+  --df-papel-2: #1e1910;
+  --df-linea: #35301f;
+  --df-linea-2: #4b4229;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --df-papel: #161209;
+    --df-papel-2: #1e1910;
+    --df-linea: #35301f;
+    --df-linea-2: #4b4229;
+  }
+}
+
+/* El papel cubre todo el lienzo: el html del sitio trae su propio fondo y
+   sin esto se vería una banda clara bajo el pie. */
+html:has(> body.df) { background: var(--df-papel); }
+
+body.df { margin:0; background:var(--df-papel); color:var(--tinta);
+  font:16px/1.65 var(--df-serif); }
+.df-wrap { max-width:1180px; margin:0 auto; padding:0 22px; }
+.df a { color:var(--marca-tinta); text-decoration:none; }
+.df a:hover { text-decoration:underline; }
+.df-dg { display:inline-block; width:10px; height:8px; background:var(--resalte);
+  transform:skewX(-32deg); }
+
+/* ---- cabecera: masthead + doble filete + índice de secciones ---- */
+.df-cabecera { text-align:center; padding:22px 0 0; }
+.df-nombre { margin:0; font-family:var(--display); font-stretch:125%;
+  font-weight:900; font-size:clamp(40px,7.5vw,74px); line-height:.95;
+  letter-spacing:-.015em; color:var(--tinta); }
+.df-nombre a { color:inherit; }
+.df-nombre .df-dg { width:clamp(14px,2vw,26px); height:clamp(11px,1.6vw,20px);
+  margin-right:10px; }
+.df-filete { margin-top:14px; border-top:3px solid var(--marca);
+  border-bottom:1px solid var(--marca); height:5px; }
+.df-secciones { display:flex; justify-content:center; flex-wrap:wrap;
+  border-bottom:3px double var(--df-linea-2); padding:9px 0;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--tinta-2); }
+.df-secciones a { color:var(--tinta-2); padding:0 14px; border-left:1px solid var(--df-linea); }
+.df-secciones a:first-child { border-left:0; }
+.df-secciones a:hover { color:var(--marca-tinta); text-decoration:none; }
+.df-secciones .activa { color:var(--tinta); font-weight:700;
+  box-shadow:inset 0 -3px 0 var(--resalte); }
+
+/* ---- cabecera de bloque (Al día, Lo más leído) ---- */
+.df-bloque-tit { margin:0; font-family:var(--mono); font-size:12px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; background:var(--tinta);
+  color:var(--df-papel); padding:6px 10px; display:inline-block; }
+.df-kicker { margin:0 0 8px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--tinta-3); }
+.df-meta { font-family:var(--mono); font-size:10px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--tinta-3); }
+
+/* ---- portada: tres columnas con filetes verticales ---- */
+.df-portada { display:grid;
+  grid-template-columns:minmax(0,25fr) minmax(0,48fr) minmax(0,27fr);
+  gap:0 30px; padding:24px 0 0; }
+.df-rail-izq { border-right:1px solid var(--df-linea-2); padding-right:28px; }
+.df-rail-der { border-left:1px solid var(--df-linea-2); padding-left:28px; }
+
+/* ---- pieza principal (centro) ---- */
+.df-pluma h2 { margin:0 0 12px; font-family:var(--df-serif); font-weight:700;
+  font-size:clamp(29px,3.4vw,40px); line-height:1.12; letter-spacing:-.01em;
+  text-wrap:balance; }
+.df-pluma h2 a { color:var(--tinta); }
+.df-entradilla { margin:0 0 12px; font:italic 17px/1.55 var(--df-serif);
+  color:var(--tinta-2); max-width:60ch; }
+.df-firma { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--tinta-3); padding-bottom:12px; }
+.df-firma b { color:var(--tinta); font-weight:600; }
+
+/* ---- vídeo: fachada con textura + play de trazo, sin iframe hasta el clic ---- */
+.df-video { margin:0 0 12px; border:1px solid var(--df-linea-2); background:var(--tinta); }
+.df-video-a { display:flex; align-items:center; justify-content:center;
+  aspect-ratio:16/9; position:relative; color:#fff;
+  background:
+    repeating-linear-gradient(-32deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
+    linear-gradient(120deg, #101d5c 0%, #1f3fc4 130%); }
+.df-video-a:hover { text-decoration:none; }
+.df-video-a::after { content:""; position:absolute; inset:auto 12px 10px auto;
+  width:26px; height:18px; background:var(--resalte); transform:skewX(-32deg); }
+.df-play { width:66px; height:66px; border:2px solid #fff; border-radius:50%;
+  display:grid; place-items:center; background:rgba(16,29,92,.55); }
+.df-play::before { content:""; display:block; margin-left:6px;
+  border-left:20px solid var(--resalte); border-top:12px solid transparent;
+  border-bottom:12px solid transparent; }
+.df-video-et { display:flex; justify-content:space-between; gap:8px; margin:0;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--df-papel); padding:7px 12px;
+  border-top:1px solid rgba(127,127,127,.35); }
+
+/* ---- fuente al pie: el sello del periódico ---- */
+.df-fuente { font-family:var(--mono); font-size:11.5px; color:var(--tinta-3);
+  margin:0; padding:9px 0; border-top:1px solid var(--df-linea);
+  border-bottom:3px double var(--df-linea-2); }
+.df-fuente b { color:var(--marca-tinta); font-weight:600; }
+.df-fuente .df-meta { display:block; margin-top:3px; font-size:10.5px; }
+
+/* ---- rail izquierdo: Al día ---- */
+.df-aldia { margin-top:12px; }
+.df-aldia ul { list-style:none; margin:0; padding:0; }
+.df-aldia li { padding:13px 0; border-bottom:1px solid var(--df-linea); }
+.df-aldia .df-tit { margin:2px 0 0; font:700 15.5px/1.32 var(--df-serif); }
+.df-aldia .df-tit a { color:var(--tinta); }
+.df-aldia .df-meta { display:block; margin-top:4px; }
+
+/* ---- rail derecho: Lo más leído, numerado en serif ---- */
+.df-leidas { margin-top:12px; }
+.df-leidas ol { list-style:none; margin:0; padding:0; counter-reset:rank; }
+.df-leidas li { counter-increment:rank; display:flex; gap:12px;
+  padding:10px 0; border-bottom:1px solid var(--df-linea); }
+.df-leidas li::before { content:counter(rank);
+  font:700 24px/1 var(--df-serif); color:var(--marca); min-width:22px; }
+.df-leidas .df-tit { margin:0; font:700 14.5px/1.32 var(--df-serif); }
+.df-leidas .df-tit a { color:var(--tinta); }
+
+/* ---- cinta de cotizaciones (TradingView): solo escritorio ---- */
+.df-mercados { margin:10px 0 0; border:1px solid var(--df-linea-2);
+  background:#fff; padding:2px 4px; }
+.df-mercados .tradingview-widget-container { min-height:46px; }
+.df-mercados-nota { margin:0; padding:2px 6px 3px;
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--tinta-3); }
+.df-mercados-nota a { color:var(--tinta-3); }
+.df-mercados-nota a:hover { color:var(--marca-tinta); }
+
+/* ---- nota de redacción (portada sin artículos) ---- */
+.df-nota { max-width:640px; margin:32px auto 8px; padding:22px 26px;
+  border:1px solid var(--df-linea-2); background:var(--df-papel-2); }
+.df-nota h2 { margin:0 0 10px; font-family:var(--df-serif); font-weight:700;
+  font-size:26px; line-height:1.2; }
+.df-nota p { margin:0 0 12px; }
+.df-nota .df-meta { display:block; margin:0; }
+
+/* ---- página de artículo ---- */
+.df-articulo { max-width:760px; padding-top:24px; }
+.df-articulo h1 { margin:0 0 12px; font-family:var(--df-serif); font-weight:700;
+  font-size:clamp(28px,4.5vw,38px); line-height:1.14; letter-spacing:-.01em;
+  text-wrap:balance; }
+.df-cuerpo p { margin:0 0 14px; font-size:17px; }
+.df-cuerpo h2 { margin:22px 0 8px; font-family:var(--df-serif); font-weight:700;
+  font-size:23px; line-height:1.2; }
+.df-cuerpo blockquote { margin:16px 0; padding:4px 0 4px 18px;
+  border-left:3px solid var(--resalte); font-style:italic; color:var(--tinta-2); }
+
+/* ---- pie del periódico ---- */
+.df-pie { margin:34px 0 0; border-top:3px double var(--df-linea-2);
+  padding:14px 0 26px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-3); }
+.df-pie p { margin:0 0 6px; }
+.df-pie b { color:var(--tinta); }
+.df-pie-nav a { color:var(--tinta-3); }
+.df-pie-nav a:hover { color:var(--marca-tinta); }
+
+/* ---- móvil: barra fija compacta + feed apilado ---- */
+@media (max-width:860px) {
+  .df-wrap { padding:0 14px; }
+  .df-cabecera { position:sticky; top:0; z-index:20; text-align:left;
+    padding:10px 0 0; background:var(--df-papel);
+    box-shadow:0 1px 0 var(--df-linea); }
+  .df-nombre { font-size:22px; }
+  .df-nombre .df-dg { width:10px; height:8px; margin-right:6px; }
+  .df-filete { display:none; }
+  .df-secciones { justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto;
+    white-space:nowrap; padding:8px 0; font-size:11px;
+    scrollbar-width:none; }
+  .df-secciones::-webkit-scrollbar { display:none; }
+  .df-secciones a { padding:0 10px; flex:0 0 auto; }
+  .df-secciones .activa { box-shadow:inset 0 -2px 0 var(--resalte); }
+
+  .df-portada { grid-template-columns:1fr; gap:0; padding-top:16px; }
+  .df-mercados { display:none; } /* la cinta de cotizaciones, solo escritorio */
+  .df-pluma { order:-1; }
+  .df-pluma h2 { font-size:26px; }
+  .df-entradilla { font-size:16px; }
+  .df-video { margin-bottom:10px; }
+  .df-rail-izq { border-right:0; padding-right:0; margin-top:16px;
+    border-top:3px double var(--df-linea-2); padding-top:10px; }
+  .df-rail-der { border-left:0; padding-left:0; margin-top:16px;
+    border-top:1px solid var(--df-linea); padding-top:10px; }
+  .df-nota { margin:20px 0 8px; }
+  .df-pie { margin-top:26px; }
+}
+@media (prefers-reduced-motion: reduce) { body.df * { transition:none !important; } }
