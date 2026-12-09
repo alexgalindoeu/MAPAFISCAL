@@ -677,6 +677,40 @@ add("vc_guarderia_2prog", "ES-VC", "biparental", "no",
          list(id="d2",rol="conyuge",edad=33, trabajo=list(dinerarias=22000,cotizacionesSs=1397)),
          list(id="h1",rol="descendiente",edad=1, gastosGuarderia=3000)))
 
+# C. Valenciana: provisionales cotejadas (2026-12-08)
+# salud (ac): monoparental -> raras hasta 150 €; bucodental 30 % con límite 150 €
+add("vc_salud_mono", "ES-VC", "monoparental", "no",
+    list({p <- persona("d1","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)); p$gastos_enfermedades_raras <- 500; p$gastos_bucodental <- 1000; p},
+         persona("h1","descendiente",6)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=25000,cotizacionesSs=1587), gastosEnfermedadesRaras=500, gastosBucodental=1000),
+         list(id="h1",rol="descendiente",edad=6)))
+# salud (ac): pareja, límite por contribuyente en conjunta (2 x 150 €)
+add("vc_salud_pareja", "ES-VC", "biparental", "no",
+    list({p <- persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); p$gastos_bucodental <- 1000; p$gastos_gafas_lentillas <- 400; p},
+         persona("d2","conyuge",40, trabajo=list(dinerarias=10000, cotizaciones_ss=635))),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=30000,cotizacionesSs=1905), gastosBucodental=1000, gastosGafasLentillas=400),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=10000,cotizacionesSs=635))))
+# salud (ac): reducción lineal de los límites con base liquidable entre 54.000 y 60.000 €
+add("vc_salud_taper", "ES-VC", "ninguna", "no",
+    list({p <- persona("d1","declarante",40, trabajo=list(dinerarias=60000, cotizaciones_ss=0)); p$gastos_bucodental <- 1000; p}),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=60000,cotizacionesSs=0), gastosBucodental=1000)))
+# dos o más descendientes (t): suma de las bases de los dos progenitores (> 30.000 €) -> no aplica
+add("vc_dos_desc_2prog", "ES-VC", "biparental", "no",
+    list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+         persona("d2","conyuge",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+         persona("h1","descendiente",6), persona("h2","descendiente",9)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=1270)),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=1270)),
+         list(id="h1",rol="descendiente",edad=6), list(id="h2",rol="descendiente",edad=9)))
+# vivienda (k) a los 35 años y (l) discapacidad intelectual o mental del 33 %
+add("vc_vivienda_35", "ES-VC", "ninguna", "no",
+    list({p <- persona("d1","declarante",35, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)); p$pagos_adquisicion_vivienda_sin_intereses <- 10000; p$primera_vivienda <- TRUE; p}),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=22000,cotizacionesSs=1397), pagosAdquisicionViviendaSinIntereses=10000, primeraVivienda=TRUE)))
+add("vc_vivienda_disc_mental", "ES-VC", "ninguna", "no",
+    list({p <- persona("d1","declarante",50, discapacidad="33_64", trabajo=list(dinerarias=22000, cotizaciones_ss=1397)); p$pagos_adquisicion_vivienda_sin_intereses <- 10000; p$discapacidad_intelectual_mental <- TRUE; p}),
+    list(list(id="d1",rol="declarante",edad=50, discapacidad="33_64", trabajo=list(dinerarias=22000,cotizacionesSs=1397), pagosAdquisicionViviendaSinIntereses=10000, discapacidadIntelectualMental=TRUE)))
+
+
 # 5k9. País Vasco — vivienda (arts. 86 y 87): cuenta vivienda con base común de 8.500 € con
 #      la compra, alquiler de menores de 36 y colectivos por familia numerosa (docs/03)
 add("bi_cuenta_vivienda", "ES-PV-BI", "ninguna", "no",

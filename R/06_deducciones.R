@@ -490,6 +490,14 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     porc <- g(d, "porcentaje") %||% 0
     lim  <- if (es_conj && !is.null(g(d, "limite_conjunta"))) g(d, "limite_conjunta") else g(d, "limite")
     campo <- g(d, "campo") %||% ""
+    # `limite_familia_numerosa_o_monoparental`: límite distinto para la familia numerosa o
+    # monoparental (C. Valenciana, art. 4.Uno.ac).1); `limite_por_contribuyente`: en conjunta, un
+    # límite por cada declarante (ac, «el límite de deducción se establecerá por contribuyente»)
+    lfm <- g(d, "limite_familia_numerosa_o_monoparental")
+    if (!is.null(lfm) && !is.null(lim) &&
+        (!identical(hogar$familia_numerosa %||% "no", "no") || identical(hogar$tipo_unidad_familiar, "monoparental")))
+      lim <- lfm
+    if (isTRUE(g(d, "limite_por_contribuyente")) && es_conj && !is.null(lim)) lim <- lim * length(ambito)
     ft <- factor_taper(d)
     taper_en_limite <- tipo %in% c("porcentaje_campo", "porcentaje_campo_hijo") && !is.null(lim)
     if (taper_en_limite) lim <- lim * ft

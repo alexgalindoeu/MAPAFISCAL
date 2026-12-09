@@ -8567,6 +8567,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 4726,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 2576,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -10761,6 +10799,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 7913.24,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 5763.24,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -12957,6 +13033,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 10999.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 8849.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -15151,6 +15265,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 15514.41,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 13364.41,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -17347,6 +17499,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 17515.74,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 15365.74,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -19541,6 +19731,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18200.32,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16050.32,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -21737,6 +21965,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 18574.4,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 16424.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -23931,6 +24197,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 20444.8,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 18294.8,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -26127,6 +26431,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21380,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19230,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -28321,6 +28663,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 21567.04,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 19417.04,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -30517,6 +30897,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 22315.2,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 20165.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -32711,6 +33129,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 24185.6,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 22035.6,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -34907,6 +35363,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 26056,
+         "limite": 30000,
+         "estado": "entra",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 23906,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -37101,6 +37595,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 30000,
+         "estado": "reducida",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 27926.4,
+         "limite": 30000,
+         "estado": "reducida",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 25776.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -39297,6 +39829,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 30732,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 28582,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -41491,6 +42061,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 31667.2,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 29517.2,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -43687,6 +44295,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 35408,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 33258,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -45881,6 +46527,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 37278.4,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 35128.4,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -48077,6 +48761,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 40084,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 37934,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -50271,6 +50993,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 44760,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 42610,
+          "limite": 47000,
+          "estado": "entra",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -52467,6 +53227,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 54180.74,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 52030.74,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -54661,6 +55459,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 64164.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 62014.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]
@@ -56857,6 +57693,44 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 74147.7,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 71997.7,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
       }
      ]
     },
@@ -59051,6 +59925,44 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
+       ]
+      },
+      {
+       "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "liquidable",
+         "valor": 94111.38,
+         "limite": 30000,
+         "estado": "fuera",
+         "reduccion_desde": 27000,
+         "conjunta": {
+          "valor": 91961.38,
+          "limite": 47000,
+          "estado": "fuera",
+          "reduccion_desde": 44000
+         }
+        }
        ]
       }
      ]

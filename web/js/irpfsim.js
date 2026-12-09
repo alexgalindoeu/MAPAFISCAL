@@ -596,7 +596,11 @@
       if (!pasaPuertas(d)) continue;
       let val = 0;
       const ft = factorTaper(d);
-      const limBase = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
+      let limBase = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
+      // limite_familia_numerosa_o_monoparental / limite_por_contribuyente: ver R/06_deducciones.R (C. Valenciana, art. 4.Uno.ac)
+      if (d.limite_familia_numerosa_o_monoparental != null && limBase != null &&
+          ((hogar.familiaNumerosa || "no") !== "no" || hogar.tipoUnidadFamiliar === "monoparental")) limBase = d.limite_familia_numerosa_o_monoparental;
+      if (d.limite_por_contribuyente && esConj && limBase != null) limBase *= ambito.length;
       const taperEnLimite = (d.tipo === "porcentaje_campo" || d.tipo === "porcentaje_campo_hijo") && limBase != null;
       const lim = taperEnLimite ? limBase * ft : limBase;
       if (d.tipo === "fija") {

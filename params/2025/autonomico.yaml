@@ -4578,21 +4578,24 @@ territorios:
           requiere_discapacidad_grado: "65_mas"
         - id: dos_o_mas_descendientes
           norma: "Art. 4.Uno.t) Ley 13/1997"
-          fuente: "Art. 4.Uno.t) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con dos o más descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html)"
-          # Porcentaje y cálculo sobre la cuota cotejados (art. 4.Uno.t, BOE-A-1998-8202; Manual
-          # Renta 2025, «Por contribuyentes con dos o más descendientes»). Sigue provisional
-          # por el límite: 30.000 € sobre la SUMA de las bases IMPONIBLES de todos los que
-          # aplican el mínimo por los mismos descendientes, de los propios descendientes y de
-          # la UF que tributa en conjunta. En individual con dos progenitores el motor solo ve
-          # la base del declarante liquidado, y usa bases liquidables. Pendiente de la rama
-          # local/cotejo-bases-imponibles.
+          fuente: "Art. 4.Uno.t) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con dos o más descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html) Art. 4.Uno.t): «el 10 % del importe de la cuota íntegra autonómica, en tributación individual o conjunta, una vez deducidas de la misma las minoraciones para determinar la cuota líquida autonómica, excluida la presente deducción [...] Que la suma de las siguientes bases imponibles no sea superior a 30.000 euros: a) Las de los contribuyentes que tengan derecho, por los mismos descendientes, a la aplicación del mínimo por descendientes. b) Las de los propios descendientes que dan derecho al citado mínimo.»"
+          # Cotejado el 08-12-2026 con el art. 4.Uno.t) (BOE-A-1998-8202) y el Manual Renta 2025
+          # («Por contribuyentes con dos o más descendientes»): 10 % de la cuota íntegra autonómica
+          # menos las deducciones autonómicas y la parte autonómica de las estatales
+          # (`sobre_cuota_liquida_autonomica`); límite de 30.000 € sobre la suma de las bases
+          # imponibles de los declarantes, de los descendientes con mínimo (como Madrid, art. 14) y,
+          # en conjunta, de la UF. Aproximación: un miembro de la UF conjunta sin derecho al mínimo
+          # (distinto de los declarantes) no se suma.
+          # Se deja `provisional` a propósito: está verificada, pero al pasar a `confirmado` el
+          # generador SEO publicaría una ficha nueva (/irpf/comunidad-valenciana/deducciones/
+          # contribuyentes-con-dos-o-mas-descendientes/) y esta PR no puede añadir URLs al sitemap.
+          # Para confirmarla basta cambiar este estado y regenerar.
           estado: provisional
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.10
-          min_descendientes: 2
-          base_max_individual: 30000
-          suma_bases: imponibles       # casillas 0435 + 0460
-          base_max_conjunta: 30000
+          sobre_cuota_liquida_autonomica: true
+          descendientes_con_minimo_min: 2
+          base_max_progenitores_descendientes: 30000   # casillas 0435 + 0460 de los progenitores y de los descendientes con mínimo
         # --- condicionadas al municipio de residencia (beneficiarios del Fondo de Cooperación Municipal contra el despoblamiento) ---
         - id: residencia_municipio_despoblamiento
           norma: "Art. 4.Uno.aa) y Seis Ley 13/1997"
@@ -4635,12 +4638,14 @@ territorios:
           descendientes_sin_deduccion: nacimiento_adopcion_antes_2025
         # Primera adquisición de la vivienda habitual por menores de 36 años (k) y adquisición por
         # personas con discapacidad (l): 5 % de lo pagado sin los intereses; compatibles entre sí.
-        # `provisional`: la ley no fija base máxima y no se ha podido contrastar con el Manual de la AEAT;
-        # la discapacidad intelectual o mental del 33 % (letra l) no se distingue en el motor (solo >= 65 %).
+        # Cotejadas el 08-12-2026 con el BOE (texto de 29-12-2025) y el Manual Renta 2025: la ley no
+        # fija base máxima propia; solo los límites de renta del apartado Cuatro con su reducción lineal.
+        # Letra l: dos variantes excluyentes (`grupo`), grado >= 65 % o discapacidad intelectual o
+        # mental permanente >= 33 % (Decreto-ley 14/2025; flag `discapacidad_intelectual_mental`).
         - id: primera_adquisicion_vivienda_35
           norma: "Art. 4.Uno.k), Cuatro y Cinco Ley 13/1997"
-          estado: provisional
-          fuente: "Art. 4.Uno.k), Cuatro y Cinco Ley 13/1997 (BOE-A-1998-8202), redacción vigente en 2025 (texto de 29-12-2025; la Ley 5/2026 no cambia estas letras); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&b=11&tn=1&p=20251229)"
+          estado: confirmado    # 08-12-2026: cotejado con el Manual Renta 2025 («Por primera adquisición de su vivienda habitual por contribuyentes de edad igual o inferior a 35 años»)
+          fuente: "Art. 4.Uno.k), Cuatro y Cinco Ley 13/1997 (BOE-A-1998-8202), redacción vigente en 2025 (texto de 29-12-2025; la Ley 5/2026 no cambia estas letras); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&b=11&tn=1&p=20251229) Art. 4.Uno.k): «el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses». Manual Renta 2025: no supera 30.000 € (individual) o 47.000 € (conjunta); importe íntegro por debajo de 27.000 / 44.000 €"
           tipo: porcentaje_campo
           campo: pagos_adquisicion_vivienda_sin_intereses
           requiere_flag_contribuyente: primera_vivienda
@@ -4653,17 +4658,33 @@ territorios:
           taper_conjunta: [44000, 47000]
         - id: adquisicion_vivienda_discapacidad
           norma: "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997"
-          estado: provisional
-          fuente: "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997 (BOE-A-1998-8202), redacción vigente en 2025 (texto de 29-12-2025; la Ley 5/2026 no cambia estas letras); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&b=11&tn=1&p=20251229)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997 (BOE-A-1998-8202), redacción vigente en 2025 (texto de 29-12-2025; la Ley 5/2026 no cambia estas letras); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&b=11&tn=1&p=20251229) Art. 4.Uno.l): «Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses.» Manual Renta 2025, «Por adquisición de vivienda habitual por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/adquisicion-vivienda-habitual-personas-discapacidad.html)"
           tipo: porcentaje_campo
           campo: pagos_adquisicion_vivienda_sin_intereses
           porcentaje: 0.05
-          requiere_discapacidad_grado: "65_mas"
           gasto_solo_de_quien_cumple: true
           base_max_individual: 30000
           base_max_conjunta: 47000
           taper_individual: [27000, 30000]
           taper_conjunta: [44000, 47000]
+          grupo: adquisicion_vivienda_discapacidad_vc     # variantes excluyentes: se aplica la mayor
+          requiere_discapacidad_grado: "65_mas"
+        - id: adquisicion_vivienda_discapacidad_intelectual_mental
+          norma: "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997 (red. Decreto-ley 14/2025)"
+          estado: confirmado
+          fuente: "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997 (BOE-A-1998-8202), redacción vigente en 2025 (texto de 29-12-2025; la Ley 5/2026 no cambia estas letras); versión consolidada del BOE (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&b=11&tn=1&p=20251229) Art. 4.Uno.l): «Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses.» Manual Renta 2025, «Por adquisición de vivienda habitual por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/adquisicion-vivienda-habitual-personas-discapacidad.html)"
+          tipo: porcentaje_campo
+          campo: pagos_adquisicion_vivienda_sin_intereses
+          porcentaje: 0.05
+          gasto_solo_de_quien_cumple: true
+          base_max_individual: 30000
+          base_max_conjunta: 47000
+          taper_individual: [27000, 30000]
+          taper_conjunta: [44000, 47000]
+          grupo: adquisicion_vivienda_discapacidad_vc     # variantes excluyentes: se aplica la mayor
+          requiere_discapacidad_contribuyente: true      # >= 33 %
+          requiere_flag_contribuyente: discapacidad_intelectual_mental
         # Alquiler de una vivienda por trabajar en otro municipio a más de 50 km (ñ): 10 %, límite 224 €;
         # compatible con la de la letra n). Sin prorrateo del límite por días ni entre declarantes.
         - id: arrendamiento_actividad_distinto_municipio
@@ -4681,7 +4702,7 @@ territorios:
         # --- Pendientes cargados en modo rápido (2026-12-06) ---
         - id: inversion_entidades_nueva_creacion
           norma: "Art. 4.Uno.z) Ley 13/1997"
-          estado: provisional   # sin el arrastre a los tres años siguientes por insuficiencia de cuota
+          estado: provisional   # 08-12-2026: faltan el arrastre a los tres años siguientes (z.3) y el incremento del 15 % hasta 15.000 € para empresas innovadoras, de municipios en despoblamiento o emergentes (z.2); el límite de 6.600 € y el 30 % sí coinciden con el BOE
           fuente: "Art. 4.Uno.z) Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por inversión en adquisición de acciones o participaciones sociales en entidades nuevas o de reciente creación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/inversion-adquisicion-acciones-participaciones-entidades.html)"
           tipo: porcentaje_campo
           campo: inversion_nueva_creacion
@@ -4689,8 +4710,8 @@ territorios:
           limite: 6600
         - id: gastos_salud_enfermedades_raras
           norma: "Art. 4.Uno.ac).1 Ley 13/1997"
-          estado: provisional   # sin el límite de 150 € de familia numerosa o monoparental; redacción consolidada a 31-12-2025
-          fuente: "Art. 4.Uno.ac).1 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          estado: confirmado    # 08-12-2026: cotejado con el DL 1/2026 y el Manual 2025; en conjunta el límite es por contribuyente
+          fuente: "Art. 4.Uno.ac).1 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html) Art. 4.Uno.ac) Ley 13/1997 en la redacción del Decreto-ley 1/2026, art. 2 (DOGV-r-2026-90037, boe.es; efectos para los devengos desde el 1-1-2025): «a) Que la suma de la base liquidable general y de la base liquidable del ahorro no sea superior a 60.000 euros en tributación individual y a 78.000 euros en caso de tributación conjunta. Los límites de deducción se aplicarán a los contribuyentes cuya suma [...] sea inferior a 54.000 euros, en tributación individual, o inferior a 72.000 euros, en tributación conjunta.» Manual Práctico Renta 2025 (comprobado el 8-12-2026): «El límite de deducción se establecerá por contribuyente». Art. 4.Uno.ac).1: «Para el tratamiento y cuidado de las personas afectadas por enfermedades crónicas de alta complejidad y las denominadas «raras», hasta 100 euros. En el supuesto de que se trate de una familia numerosa o monoparental, la deducción será de hasta 150 euros.»"
           tipo: porcentaje_campo
           campo: gastos_enfermedades_raras
           porcentaje: 1.0
@@ -4699,10 +4720,12 @@ territorios:
           base_max_conjunta: 78000
           taper_individual: [54000, 60000]
           taper_conjunta: [72000, 78000]
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada declarante
+          limite_familia_numerosa_o_monoparental: 150   # «En el supuesto de que se trate de una familia numerosa o monoparental, la deducción será de hasta 150 euros»
         - id: gastos_salud_bucodental
           norma: "Art. 4.Uno.ac).3 Ley 13/1997"
-          estado: provisional   # en conjunta el límite es por contribuyente; el motor aplica uno solo; redacción consolidada a 31-12-2025
-          fuente: "Art. 4.Uno.ac).3 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          estado: confirmado    # 08-12-2026: cotejado con el DL 1/2026 y el Manual 2025; en conjunta el límite es por contribuyente
+          fuente: "Art. 4.Uno.ac).3 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html) Art. 4.Uno.ac) Ley 13/1997 en la redacción del Decreto-ley 1/2026, art. 2 (DOGV-r-2026-90037, boe.es; efectos para los devengos desde el 1-1-2025): «a) Que la suma de la base liquidable general y de la base liquidable del ahorro no sea superior a 60.000 euros en tributación individual y a 78.000 euros en caso de tributación conjunta. Los límites de deducción se aplicarán a los contribuyentes cuya suma [...] sea inferior a 54.000 euros, en tributación individual, o inferior a 72.000 euros, en tributación conjunta.» Manual Práctico Renta 2025 (comprobado el 8-12-2026): «El límite de deducción se establecerá por contribuyente». Art. 4.Uno.ac).3: «el 30 % de los gastos generados. El importe máximo de la deducción será de 150 euros.»"
           tipo: porcentaje_campo
           campo: gastos_bucodental
           porcentaje: 0.3
@@ -4711,10 +4734,11 @@ territorios:
           base_max_conjunta: 78000
           taper_individual: [54000, 60000]
           taper_conjunta: [72000, 78000]
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada declarante
         - id: gastos_salud_mental
           norma: "Art. 4.Uno.ac).4 Ley 13/1997"
-          estado: provisional   # ver gastos_salud_bucodental
-          fuente: "Art. 4.Uno.ac).4 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          estado: confirmado    # 08-12-2026: cotejado con el DL 1/2026 y el Manual 2025; en conjunta el límite es por contribuyente
+          fuente: "Art. 4.Uno.ac).4 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html) Art. 4.Uno.ac) Ley 13/1997 en la redacción del Decreto-ley 1/2026, art. 2 (DOGV-r-2026-90037, boe.es; efectos para los devengos desde el 1-1-2025): «a) Que la suma de la base liquidable general y de la base liquidable del ahorro no sea superior a 60.000 euros en tributación individual y a 78.000 euros en caso de tributación conjunta. Los límites de deducción se aplicarán a los contribuyentes cuya suma [...] sea inferior a 54.000 euros, en tributación individual, o inferior a 72.000 euros, en tributación conjunta.» Manual Práctico Renta 2025 (comprobado el 8-12-2026): «El límite de deducción se establecerá por contribuyente». Art. 4.Uno.ac).4: «el 30 % de los gastos generados. El importe máximo de la deducción será de 150 euros.»"
           tipo: porcentaje_campo
           campo: gastos_salud_mental
           porcentaje: 0.3
@@ -4723,10 +4747,11 @@ territorios:
           base_max_conjunta: 78000
           taper_individual: [54000, 60000]
           taper_conjunta: [72000, 78000]
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada declarante
         - id: gastos_salud_lentes
           norma: "Art. 4.Uno.ac).5 Ley 13/1997"
-          estado: provisional   # ver gastos_salud_bucodental
-          fuente: "Art. 4.Uno.ac).5 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html)"
+          estado: confirmado    # 08-12-2026: cotejado con el DL 1/2026 y el Manual 2025; en conjunta el límite es por contribuyente
+          fuente: "Art. 4.Uno.ac).5 Ley 13/1997, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por cantidades satisfechas en determinados gastos de salud» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/cantidades-satisfechas-determinados-gastos-salud.html) Art. 4.Uno.ac) Ley 13/1997 en la redacción del Decreto-ley 1/2026, art. 2 (DOGV-r-2026-90037, boe.es; efectos para los devengos desde el 1-1-2025): «a) Que la suma de la base liquidable general y de la base liquidable del ahorro no sea superior a 60.000 euros en tributación individual y a 78.000 euros en caso de tributación conjunta. Los límites de deducción se aplicarán a los contribuyentes cuya suma [...] sea inferior a 54.000 euros, en tributación individual, o inferior a 72.000 euros, en tributación conjunta.» Manual Práctico Renta 2025 (comprobado el 8-12-2026): «El límite de deducción se establecerá por contribuyente». Art. 4.Uno.ac).5: «el 30 % de los gastos generados. El importe máximo de la deducción será de 100 euros.»"
           tipo: porcentaje_campo
           campo: gastos_gafas_lentillas
           porcentaje: 0.3
@@ -4735,6 +4760,7 @@ territorios:
           base_max_conjunta: 78000
           taper_individual: [54000, 60000]
           taper_conjunta: [72000, 78000]
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada declarante
       pendientes:
         - nacimiento_adopcion_multiple
         - nacimiento_adopcion_discapacidad
