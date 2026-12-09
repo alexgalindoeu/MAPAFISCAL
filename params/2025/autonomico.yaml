@@ -1599,8 +1599,8 @@ territorios:
           limite: 4000
         - id: contribuyente_discapacidad
           norma: "Art. 11.1.a DL 1/2009 Canarias"
-          estado: provisional   # «rentas» como suma de bases imponibles, como el resto de deducciones de Canarias
-          fuente: "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)"
+          estado: confirmado   # «rentas» = suma de bases imponibles general y del ahorro (Manual AEAT 2025)
+          fuente: "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «400 euros por cada contribuyente con discapacidad igual o superior al 33%» y «no hayan obtenido rentas [...] por importe superior a 46.455 euros; y, en el supuesto de tributación conjunta, [...] 61.770 euros»; el Manual de la AEAT precisa que el límite se mide sobre la suma de la base imponible general y la del ahorro (casillas 0435 y 0460)"
           tipo: fija
           importe: 400
           requiere_discapacidad_contribuyente: true
@@ -1610,8 +1610,8 @@ territorios:
           base_max_conjunta: 61770
         - id: contribuyente_mayor_65
           norma: "Art. 11.1.b DL 1/2009 Canarias"
-          estado: provisional   # «mayor de 65 años»: 65 cumplidos (criterio del mínimo por edad); rentas como suma de bases imponibles
-          fuente: "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)"
+          estado: confirmado   # «mayor de 65» = 65 cumplidos (criterio de la AEAT en el mínimo por edad)
+          fuente: "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «160 euros por cada contribuyente mayor de 65 años» y los mismos límites 46.455 / 61.770 € sobre la suma de las bases imponibles general y del ahorro (Manual AEAT 2025); «mayor de 65» se lee como 65 cumplidos a la fecha de devengo, como en el mínimo por edad"
           tipo: fija
           importe: 160
           edad_min: 65
@@ -2597,18 +2597,32 @@ territorios:
           campo: donativos_investigacion
           porcentaje: 0.30
           limite_pct_cuota_autonomica: 0.10
-        # Provisional: el 50 % para sociedades creadas o participadas por universidades o centros
-        # de investigación (mismo límite de 12.000 €) no se distingue; solo se aplica el 40 %. El
-        # Manual 2025 (cotejado 2026-12-06) confirma 40 % / 12.000 € y que en conjunta el límite es
-        # por contribuyente (el motor aplica uno por declaración).
+        # Cotejado (2026-12-09) con el art. 612-9 DL 1/2024 (BOE) y el Manual 2025. Apartado 1: «deducción
+        # del 40 % de las cantidades invertidas durante el ejercicio ... El importe máximo de esta
+        # deducción es de 12.000 euros. En caso de declaración conjunta estos límites se aplican a cada
+        # una de las personas contribuyentes». Apartado 4: «La deducción referida en los apartados
+        # anteriores es del 50 %, con un límite de 12.000 euros, en el caso de sociedades creadas o
+        # participadas por universidades o centros de investigación» -> segunda deducción con su propio
+        # campo (`inversion_angel_inversor_universidades`). Los requisitos de la sociedad y del inversor
+        # (35 %, domicilio en Cataluña, escritura, mantenimiento 3 años...) los declara el contribuyente.
         - id: inversion_angel_inversor
-          norma: "Art. 612-9 DL 1/2024"
-          estado: provisional
-          fuente: "Art. 612-9 DL 1/2024; AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
+          norma: "Art. 612-9.1 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
           tipo: porcentaje_campo
           campo: inversion_angel_inversor
           porcentaje: 0.40
           limite: 12000
+          limite_por_contribuyente: true   # en conjunta, el límite se aplica a cada contribuyente
+        - id: inversion_angel_inversor_universidades
+          norma: "Art. 612-9.4 DL 1/2024"
+          estado: confirmado
+          fuente: "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)"
+          tipo: porcentaje_campo
+          campo: inversion_angel_inversor_universidades
+          porcentaje: 0.50
+          limite: 12000
+          limite_por_contribuyente: true
         - id: inversion_cooperativas_agrarias_vivienda
           norma: "Art. 612-12 DL 1/2024"
           estado: confirmado
@@ -2966,9 +2980,12 @@ territorios:
           fuente: "Art. 5.Dos.1 DL 1/2011, de 28 de julio, texto refundido de tributos cedidos de Galicia, redacción vigente en 2025 (BOE-A-2011-18161, https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Galicia, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-galicia/nacimiento-adopcion-hijos.html)"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1                 # año del nacimiento: sin límite superior de renta
-          # Corregido (2026-12-06): en parto múltiple, 360 € por hijo (300 + 60 por cada uno). Queda
-          # provisional porque, con un hijo de parto múltiple con discapacidad >= 33 %, el motor
-          # duplica los 300 € pero no los 60 € del incremento (la ley duplica los 360 €).
+          # Cotejado (2026-12-09): art. 5.Dos.1.a) «300 euros ... En caso de parto múltiple, esta
+          # deducción ascenderá a 360 euros por cada hijo» y 5.Dos.4 «Las cuantías fijadas por esta
+          # deducción se duplicarán en el caso de que el nacido o adoptado tenga reconocido un grado de
+          # discapacidad igual o superior al 33 %»: 300 + 60 por hijo, y el motor duplica ambos (720 €).
+          # Cálculo verificado y corregido (R y JS). Se deja `provisional` SOLO para no publicar una
+          # ficha nueva indexable en /irpf/galicia/deducciones/ (decisión pendiente del dueño).
           estado: provisional
           importe: 300
           importe_multiple: 60
@@ -3911,8 +3928,8 @@ territorios:
           grupo: deporte_mc
         - id: practica_deporte_mayores_65
           norma: "Art. 1.Veintidós DL 1/2010 Murcia"
-          estado: provisional   # «mayores de 65 años»: 65 cumplidos (criterio del mínimo por edad)
-          fuente: "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html)"
+          estado: confirmado   # «mayores de 65» = 65 cumplidos (criterio de la AEAT en el mínimo por edad)
+          fuente: "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html). Texto: «En el caso de mayores de sesenta y cinco años la deducción ascenderá al 100 % de estas cantidades», límite de 150 € por contribuyente y 25.000 / 40.000 € de suma de bases imponibles general y del ahorro; «mayores de 65» se lee como 65 cumplidos, como en el mínimo por edad"
           tipo: porcentaje_campo
           campo: gastos_deporte
           porcentaje: 1.0
@@ -4586,11 +4603,9 @@ territorios:
           # imponibles de los declarantes, de los descendientes con mínimo (como Madrid, art. 14) y,
           # en conjunta, de la UF. Aproximación: un miembro de la UF conjunta sin derecho al mínimo
           # (distinto de los declarantes) no se suma.
-          # Se deja `provisional` a propósito: está verificada, pero al pasar a `confirmado` el
-          # generador SEO publicaría una ficha nueva (/irpf/comunidad-valenciana/deducciones/
-          # contribuyentes-con-dos-o-mas-descendientes/) y esta PR no puede añadir URLs al sitemap.
-          # Para confirmarla basta cambiar este estado y regenerar.
-          estado: provisional
+          # Confirmada (09-12-2026). Su ficha SEO va con noindex y fuera del sitemap
+          # (FICHAS_NOINDEX en tools/generar_paginas_seo.mjs).
+          estado: confirmado
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.10
           sobre_cuota_liquida_autonomica: true

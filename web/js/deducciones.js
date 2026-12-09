@@ -58,6 +58,8 @@
     rehabilitacion_vivienda_pagos: "obras de rehabilitación de tu vivienda habitual",
     donativos_lengua_catalana: "donativos para el fomento de la lengua catalana u occitana",
     donativos_investigacion: "donativos a la investigación científica",
+    inversion_angel_inversor: "inversión en empresas de nueva creación (ángel inversor)",
+    inversion_angel_inversor_universidades: "inversión en empresas de nueva creación de universidades o centros de investigación",
     inversion_cooperativas_cat: "aportaciones de capital a cooperativas agrarias o de vivienda"
   };
   // campos que se rellenan con las respuestas: gastos de los hijos (repartidos entre ellos) y del declarante
