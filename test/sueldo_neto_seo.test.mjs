@@ -36,8 +36,16 @@ test("se generan todas las páginas, pero solo las de seo_demanda.json van al si
   const mapa = ficheros.get("sitemap.xml");
   for (const u of ["/sueldo-neto/", "/sueldo-neto/30000/bizkaia/", "/sueldo-neto/mensual/1800/"])
     assert.ok(mapa.includes(`https://mapafiscal.es${u}</loc>`), u);
-  assert.ok(!mapa.includes("https://mapafiscal.es/sueldo-neto/30000/madrid/</loc>"));
-  assert.match(ficheros.get("sueldo-neto/30000/madrid/index.html"), /<meta name="robots" content="noindex, follow">/);
+  // orden del dueño (09-12-2026): 11 importes × 13 territorios indexables; lo demás, noindex
+  for (const u of ["/sueldo-neto/30000/madrid/", "/sueldo-neto/60000/aragon/", "/sueldo-neto/18000/castilla-la-mancha/"]) {
+    assert.ok(mapa.includes(`https://mapafiscal.es${u}</loc>`), u);
+    assert.match(ficheros.get(u.slice(1) + "index.html"), /<meta name="robots" content="index, follow/, u);
+  }
+  for (const u of ["/sueldo-neto/30000/asturias/", "/sueldo-neto/36000/madrid/", "/sueldo-neto/51000/madrid/", "/sueldo-neto/70000/madrid/"]) {
+    assert.ok(!mapa.includes(`https://mapafiscal.es${u}</loc>`), u);
+    assert.match(ficheros.get(u.slice(1) + "index.html"), /<meta name="robots" content="noindex, follow">/, u);
+  }
+  for (const u of demanda.filter(x => /^\/sueldo-neto\/\d+\/[a-z-]+\/$/.test(x))) assert.ok(+u.split("/")[2] <= 60000 || u === "/sueldo-neto/80000/bizkaia/", u); // 80.000 € Bizkaia ya era indexable (Search Console)
   assert.match(ficheros.get("sueldo-neto/30000/bizkaia/index.html"), /<meta name="robots" content="index, follow/);
   for (const r of todas) assert.equal(/content="noindex, follow"/.test(ficheros.get(r)), !demanda.includes("/" + r.replace(/index.html$/, "")), r);
   assert.match(ficheros.get("comparar-sueldo/index.html"), /href="\/sueldo-neto\/"/);

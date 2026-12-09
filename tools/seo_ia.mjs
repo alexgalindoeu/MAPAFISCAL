@@ -43,7 +43,7 @@ export function datosPagina(html) {
 }
 const sinTilde = t => t.replace(/\s+/g, " ");
 // Páginas con cifra por territorio o por sueldo (cientos): van al sitemap pero no al llms-full.txt.
-const PROGRAMATICA = /^\/(?:sueldo-neto\/[^/]+\/[^/]+|cuanto-me-devuelve\/[^/]+\/[^/]+|rescate-plan-pensiones\/[^/]+|dos-pagadores\/[^/]+|autonomos\/[^/]+|declaracion-conjunta\/[^/]+|comparar-sueldo\/[^/]+|irpf\/[^/]+\/deducciones\/[^/]+)\/$/;
+const PROGRAMATICA = /^\/(?:(?:ca|gl)\/.+|sueldo-neto\/[^/]+\/[^/]+|cuanto-me-devuelve\/[^/]+\/[^/]+|rescate-plan-pensiones\/[^/]+|dos-pagadores\/[^/]+|autonomos\/[^/]+|declaracion-conjunta\/[^/]+|comparar-sueldo\/[^/]+|irpf\/[^/]+\/deducciones\/[^/]+)\/$/;
 // llms-full.txt: el texto de las páginas clave en un solo fichero (título, fecha, respuesta directa
 // y preguntas frecuentes), para que un asistente lo lea de una vez y cite la URL de cada página.
 export function llmsFullTxt({ ficheros, urls }) {

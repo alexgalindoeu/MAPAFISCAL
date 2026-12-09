@@ -128,7 +128,7 @@ Solo se publican las deducciones confirmadas con fuente oficial y con todos sus 
 - [Deducciones del IRPF en Galicia](https://mapafiscal.es/irpf/galicia/deducciones/): 4 deducciones con su norma
 - [Deducciones del IRPF en Madrid](https://mapafiscal.es/irpf/madrid/deducciones/): 4 deducciones con su norma
 - [Deducciones del IRPF en Murcia](https://mapafiscal.es/irpf/murcia/deducciones/): 6 deducciones con su norma
-- [Deducciones del IRPF en Comunidad Valenciana](https://mapafiscal.es/irpf/comunidad-valenciana/deducciones/): 2 deducciones con su norma
+- [Deducciones del IRPF en Comunidad Valenciana](https://mapafiscal.es/irpf/comunidad-valenciana/deducciones/): 3 deducciones con su norma
 - [Deducciones del IRPF en Bizkaia](https://mapafiscal.es/irpf/bizkaia/deducciones/): 4 deducciones con su norma
 - [Deducciones del IRPF en Gipuzkoa](https://mapafiscal.es/irpf/gipuzkoa/deducciones/): 10 deducciones con su norma
 - [Deducciones del IRPF en Álava](https://mapafiscal.es/irpf/araba-alava/deducciones/): 5 deducciones con su norma
