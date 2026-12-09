@@ -294,7 +294,10 @@
     const cot = hogar.miembros.reduce((s, m) => s + ss(m), 0);
     return { territorio: terr, regimen: T[terr].regimen, marginal: tipoMarginal(liq, terr),
       netoAnual: Math.max(0, ingresos - cot - Math.max(0, liq.cuotaResultanteAutoliquidacion - impr)),
-      conNomina: hogar.miembros.some(m => m.trabajo && (m.trabajo.dinerarias || 0) > 0), hogar, P };
+      conNomina: hogar.miembros.some(m => m.trabajo && (m.trabajo.dinerarias || 0) > 0),
+      conActividad: hogar.miembros.some(m => !!m.actividades),
+      conCapital: hogar.miembros.some(m => m.capitalMobiliario && ((m.capitalMobiliario.intereses || 0) + (m.capitalMobiliario.dividendos || 0)) > 0),
+      hogar, P };
   }
   function infoDeduccion(terr, id) {
     const l = (T[terr].deducciones_autonomicas && T[terr].deducciones_autonomicas.lista) || [];

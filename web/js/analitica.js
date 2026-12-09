@@ -28,7 +28,7 @@
   // Enlaces de afiliado (js/afiliados.js): «afiliado_visto/<oferta>/<zona>» y
   // «afiliado_clic/<oferta>/<zona>». Solo el id de la oferta y una zona de la lista (las de
   // afiliados.js), nunca datos del cálculo: el id no puede ser solo una cifra.
-  const AFILIADO = /^afiliado_(visto|clic)\/((?![0-9-]+\/)[a-z0-9-]{1,40})\/(calculadora|sueldo-neto|comparar-sueldo|planes-pensiones|rescate|vivienda)$/;
+  const AFILIADO = /^afiliado_(visto|clic)\/((?![0-9-]+\/)[a-z0-9-]{1,40})\/(calculadora|sueldo-neto|comparar-sueldo|planes-pensiones|rescate|vivienda|autonomos)$/;
 
   // Enlaces a ONG (/donar-y-desgravar/): «ong_clic/<id>/<donar|socio>». Solo el id de la entidad.
   const ONG = /^ong_clic\/((?![0-9-]+\/)[a-z0-9-]{1,40})\/(donar|socio)$/;

@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-08",
+ "generado": "2026-12-09",
  "territorios": {
   "ES-AN": {
    "territorio": "ES-AN",
@@ -1839,6 +1839,47 @@
      ]
     },
     {
+     "titulo": "Por cuidado de hijos menores",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 5.1 y 10.1 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_hijos_empleada_hogar",
+       "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
+       "grupo": "cuidado_hijos_cyl",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_empleada_hogar",
+       "porcentaje": 0.3,
+       "limite": 322,
+       "descendiente_edad_max": 3,
+       "requiere_progenitores_trabajan": true,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      },
+      {
+       "id": "cuidado_hijos_escuela_infantil",
+       "norma": "Art. 5.1 y 10.1 DL 1/2013 CyL",
+       "minora_incremento_guarderia_estatal": true,
+       "grupo": "cuidado_hijos_cyl",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_escuela_infantil_cyl",
+       "porcentaje": 1,
+       "limite": 1320,
+       "descendiente_edad_max": 3,
+       "requiere_progenitores_trabajan": true,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
      "titulo": "Por cuotas a la Seguridad Social de empleados del hogar",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuotas-seguridad-social-empleados-hogar.html",
      "boe": [
@@ -1904,6 +1945,31 @@
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
        "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Para el fomento de emprendimiento",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-emprendimiento.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 8 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "fomento_emprendimiento",
+       "norma": "Art. 8 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.2,
+       "limite": 10000,
+       "base_maxima_por_unidad": {
+        "empleo_incremento_plantilla": 100000,
+        "empleo_contratos_autonomos_dependientes": 50000,
+        "empleo_altas_familiares_colaboradores": 50000
+       }
       }
      ]
     },

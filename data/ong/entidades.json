@@ -19,7 +19,9 @@
       "verificado_el": "2026-12-08",
       "colaboracion": {
         "tipo": "ninguna"
-      }
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Rescata y cuida perros y gatos abandonados y les busca una familia en adopción."
     },
     {
       "id": "greenpeace",
@@ -39,7 +41,8 @@
       "verificado_el": "2026-12-08",
       "colaboracion": {
         "tipo": "ninguna"
-      }
+      },
+      "descripcion": "Organización ecologista independiente: hace campañas por el clima, los océanos y los bosques, y no acepta dinero de gobiernos ni de empresas."
     },
     {
       "id": "unicef",
@@ -55,7 +58,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.unicef.es/colabora/como-donar",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Recauda fondos en España para UNICEF, la agencia de la ONU para la infancia: nutrición, vacunas, educación y protección de niños en todo el mundo."
     },
     {
       "id": "save-the-children",
@@ -71,7 +75,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.savethechildren.es/desgravar-donaciones-ong-calculadora-renta",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Defiende los derechos de la infancia en España y en otros países: educación, salud y protección frente a la pobreza y la violencia."
     },
     {
       "id": "msf",
@@ -87,7 +92,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.msf.es/que-puedo-hacer-yo/donativo",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Organización médica y humanitaria que atiende a víctimas de conflictos, epidemias y catástrofes."
     },
     {
       "id": "aecc",
@@ -102,7 +108,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://colabora.contraelcancer.es/home",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Financia investigación contra el cáncer y acompaña a pacientes y familias con apoyo psicológico y social."
     },
     {
       "id": "fesbal",
@@ -118,7 +125,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://donaciones.fesbal.org/donacion-economica-puntual",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Agrupa a los bancos de alimentos de España, que recogen comida y la reparten a través de entidades que atienden a personas sin recursos."
     },
     {
       "id": "caritas",
@@ -137,7 +145,8 @@
         "numero": "DA 9.ª",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#danovena"
       },
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Organización de la Iglesia católica que acompaña a personas en situación de pobreza y exclusión, en España y fuera."
     },
     {
       "id": "wwf",
@@ -153,7 +162,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.wwf.es/colabora/hacer_una_donacion_/",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Conserva especies y espacios naturales y trabaja contra el cambio climático."
     },
     {
       "id": "oxfam-intermon",
@@ -169,7 +179,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.oxfamintermon.org/es/como-puedes-colaborar/socio",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Lucha contra la pobreza y la desigualdad con cooperación al desarrollo, ayuda humanitaria y comercio justo."
     },
     {
       "id": "ayuda-en-accion",
@@ -185,7 +196,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://ayudaenaccion.org/desgravar-donaciones/",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Proyectos contra la pobreza y la desigualdad en América Latina, Asia, África y España, con atención especial a la infancia."
     },
     {
       "id": "vicente-ferrer",
@@ -200,7 +212,8 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.fundacionvicenteferrer.org/desgravar-donaciones",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Trabaja en la India con las comunidades más pobres, sobre todo en Andhra Pradesh: educación, salud, vivienda y derechos de las mujeres."
     },
     {
       "id": "cruz-roja",
@@ -219,7 +232,9 @@
         "numero": "DA 5.ª",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039#daquinta"
       },
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "logo_con_nombre": true,
+      "descripcion": "Atiende emergencias y ayuda a personas vulnerables en España y en el mundo: socorro, salud, empleo e intervención social."
     },
     {
       "id": "amigos-de-los-mayores",
@@ -235,7 +250,154 @@
         "tipo": "ninguna"
       },
       "ley49_en_su_web": "https://www.amigosdelosmayores.org/ayudanos/hazte-socio/",
-      "verificado_el": "2026-12-08"
+      "verificado_el": "2026-12-08",
+      "descripcion": "Acompaña a personas mayores que viven solas, con voluntarios que las visitan y les hacen compañía."
+    },
+    {
+      "id": "autismo-espana",
+      "nombre": "Confederación Autismo España",
+      "nombre_corto": "Autismo España",
+      "causa": "discapacidad",
+      "forma": "asociacion-utilidad-publica",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro Nacional de Asociaciones; utilidad pública por la Orden INT/1995/2003",
+        "numero": "1621",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2003-14274"
+      },
+      "url_donar": "https://autismo.org.es/colabora-con-autismo-espana/dona/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "descripcion": "Confederación de entidades que apoyan a las personas con autismo y a sus familias, y defiende sus derechos."
+    },
+    {
+      "id": "fundacion-prodis",
+      "nombre": "Fundación Prodis",
+      "nombre_corto": "Fundación Prodis",
+      "causa": "discapacidad",
+      "forma": "fundacion",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro de Fundaciones Asistenciales; clasificada por la Orden de 21 de julio de 2000",
+        "numero": "28/1.133",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2000-15737"
+      },
+      "url_donar": "https://fundacionprodis.org/colabora/particulares/donacion-puntual/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "descripcion": "Forma a personas con discapacidad intelectual y las acompaña para que encuentren empleo y vivan con más autonomía."
+    },
+    {
+      "id": "fundacion-pilares",
+      "nombre": "Fundación Pilares para la Autonomía Personal",
+      "nombre_corto": "Fundación Pilares",
+      "causa": "mayores",
+      "forma": "fundacion",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro de Fundaciones del Ministerio de Sanidad y Política Social; clasificada por la Orden SAS/2696/2010",
+        "numero": "28-1.617",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-15917"
+      },
+      "url_donar": "https://www.fundacionpilares.org/donaciones/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Promueve que las personas mayores y las personas en situación de dependencia puedan seguir decidiendo sobre su vida."
+    },
+    {
+      "id": "espana-con-acnur",
+      "nombre": "Asociación España con ACNUR",
+      "nombre_corto": "ACNUR (Comité español)",
+      "causa": "otras",
+      "forma": "asociacion-utilidad-publica",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro Nacional de Asociaciones; utilidad pública por la Orden INT/864/2007",
+        "numero": "130446",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2007-7213"
+      },
+      "url_donar": "https://eacnur.org/es/formas-de-pago-para-hacer-donativos-acnur",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Recauda fondos en España para ACNUR, la Agencia de la ONU para los Refugiados, que protege y asiste a personas refugiadas y desplazadas."
+    },
+    {
+      "id": "hogar-si",
+      "nombre": "Fundación «Red de Apoyo a la Integración Sociolaboral» (RAIS), HOGAR SÍ",
+      "nombre_corto": "HOGAR SÍ",
+      "causa": "otras",
+      "forma": "fundacion",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro de Fundaciones Asistenciales; registrada por la Orden TAS/1385/2002",
+        "numero": "28-1229",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2002-11399"
+      },
+      "url_donar": "https://www.hogarsi.org/dona-ahora/",
+      "url_socio": "https://www.hogarsi.org/hazte-socio/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Trabaja para que nadie viva en la calle: acompaña a personas sin hogar hasta que acceden a una vivienda."
+    },
+    {
+      "id": "el-refugio",
+      "nombre": "Asociación para el Bienestar de los Animales El Refugio",
+      "nombre_corto": "El Refugio",
+      "causa": "animales",
+      "forma": "asociacion-utilidad-publica",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro Nacional de Asociaciones; utilidad pública por la Orden INT/1538/2008",
+        "numero": "512429",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-9576"
+      },
+      "url_donar": "https://elrefugio.org/donativos",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Rescata animales abandonados o maltratados y los da en adopción."
+    },
+    {
+      "id": "geicam",
+      "nombre": "Grupo Español de Investigación en Cáncer de Mama (GEICAM)",
+      "nombre_corto": "GEICAM",
+      "causa": "salud",
+      "forma": "asociacion-utilidad-publica",
+      "ambito": "estatal",
+      "registro": {
+        "nombre": "Registro Nacional de Asociaciones; utilidad pública por la Orden INT/3293/2003",
+        "numero": "141255",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2003-21705"
+      },
+      "url_donar": "https://www.geicam.org/colabora/dona/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-08",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Grupo de investigación clínica sobre el cáncer de mama: impulsa ensayos y estudios para mejorar su tratamiento."
     }
   ]
 }

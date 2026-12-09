@@ -805,19 +805,30 @@ const logoOng = id => { for (const x of ["svg", "png", "webp"]) if (existsSync(j
 const CAUSA_NOMBRE = { infancia: "Infancia", salud: "Salud", alimentacion: "Alimentación y pobreza", "medio-ambiente": "Medio ambiente",
   animales: "Animales", cooperacion: "Cooperación internacional", discapacidad: "Discapacidad", mayores: "Personas mayores", otras: "Otras causas" };
 const FORMA_NOMBRE = { fundacion: "Fundación", "asociacion-utilidad-publica": "Asociación de utilidad pública", ongd: "ONG de desarrollo", "otra-ley-49": "Entidad de la Ley 49/2002" };
+// Cabecera de la ficha: el logotipo y el nombre. Si el logo ya lleva el nombre escrito
+// (`logo_con_nombre`), el logo hace de título y el nombre queda solo para lectores de pantalla,
+// para no repetirlo dos veces (p. ej. Cruz Roja).
+function fichaCab(e) {
+  const logo = logoOng(e.id), nombre = esc(e.nombre_corto || e.nombre);
+  if (logo && e.logo_con_nombre) return `<img class="ong-logo ong-logo-nombre" src="${logo}" alt="" width="180" height="44" loading="lazy"><h3 class="sr">${nombre}</h3>`;
+  return `${logo ? `<img class="ong-logo" src="${logo}" alt="" width="44" height="44" loading="lazy">` : ""}<h3>${nombre}</h3>`;
+}
 export function paginaDonar(g) {
   const d = g.donativos.estatal, l = d.ley49_2002;
   const ded = (x, rec) => Math.min(x, l.tramo1_limite) * l.tramo1_porcentaje + Math.max(0, x - l.tramo1_limite) * (rec ? l.resto_porcentaje_recurrente : l.resto_porcentaje);
   const ents = publicables(cargarEntidades());
   const causas = Object.keys(CAUSA_NOMBRE).filter(c => ents.some(e => e.causa === c));
   const boton = (e, tipo, txt, cls) => { const u = enlaceDonar(e, tipo); return u ? `<a class="btn ${cls} btn-sm" href="${esc(u)}" rel="${relEnlace(e)}" target="_blank" data-medir="ong_clic/${esc(e.id)}/${tipo}">${txt}</a>` : ""; };
-  const prueba = e => e.prueba === "oficial"
-    ? `<a href="${esc(e.registro.url)}" rel="nofollow noopener" target="_blank">${esc(e.registro.nombre)}</a>${/^DA /.test(e.registro.numero) ? "" : `, n.º ${esc(e.registro.numero)}`}`
-    : `según la propia entidad (<a href="${esc(e.ley49_en_su_web)}" rel="nofollow noopener" target="_blank">ver en su web</a>)`;
+  // La prueba de que el donativo desgrava, discreta al pie de la ficha (la explicación está en
+  // «Cómo elegimos estas ONG»): el registro u orden oficial o, si no lo hay, lo que dice la entidad.
+  const pruebaCorta = e => e.prueba === "oficial"
+    ? `<a href="${esc(e.registro.url)}" rel="nofollow noopener" target="_blank" title="${esc(e.registro.nombre)}">Registro oficial</a>`
+    : `<a href="${esc(e.ley49_en_su_web)}" rel="nofollow noopener" target="_blank">Su declaración de la Ley 49/2002</a>`;
   const ficha = e => `<li class="ong-ficha">
-      <div class="ong-cab">${logoOng(e.id) ? `<img class="ong-logo" src="${logoOng(e.id)}" alt="" width="120" height="40" loading="lazy">` : ""}<h3>${esc(e.nombre_corto || e.nombre)}</h3>${e.etiqueta ? `<span class="ong-etiqueta">${esc(e.etiqueta)}</span>` : ""}</div>
+      <div class="ong-cab">${fichaCab(e)}${e.etiqueta ? `<span class="ong-etiqueta">${esc(e.etiqueta)}</span>` : ""}</div>
       <p class="ong-legal">${esc(e.nombre)}${e.prueba === "oficial" && FORMA_NOMBRE[e.forma] ? ` · ${esc(FORMA_NOMBRE[e.forma])}` : ""}</p>
-      <p class="ong-prueba">Desgrava: ${prueba(e)}.</p>
+      ${e.descripcion ? `<p class="ong-desc">${esc(e.descripcion)}</p>` : ""}
+      <p class="ong-prueba">${pruebaCorta(e)}</p>
       <p class="ong-botones">${boton(e, "donar", "Donar", "btn-pri")} ${boton(e, "socio", "Hacerse socio", "btn-sec")}</p>
     </li>`;
   const t1 = l.tramo1_limite;
