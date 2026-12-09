@@ -124,7 +124,7 @@ function plantillaPagina({ titulo, descripcion, ruta, cuerpo, cabeza = "" }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(titulo)} | ${NOMBRE}</title>
+<title>${esc(titulo.includes(NOMBRE) ? titulo : `${titulo} | ${NOMBRE}`)}</title>
 <meta name="description" content="${esc(descripcion)}">
 <link rel="canonical" href="${SITIO}${ruta}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -248,6 +248,21 @@ function cintaMercados(m) {
   </div></div>`;
 }
 
+// Metadatos de la portada: Open Graph, Twitter y una CollectionPage con la lista de noticias.
+function cabezaPortada(articulos, descripcion) {
+  const url = `${SITIO}/noticias/`;
+  const titulo = `${NOMBRE}: noticias fiscales calculadas`;
+  const img = SITIO + (articulos[0]?.imagen?.src || "/og.png");
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: titulo, description: descripcion, url, inLanguage: "es",
+    publisher: { "@type": "Organization", name: "Mapafiscal", url: SITIO + "/" },
+    mainEntity: { "@type": "ItemList", itemListElement: articulos.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${url}${a.id}/`, name: a.titulo })) } };
+  return [`<meta property="og:type" content="website">`, `<meta property="og:title" content="${esc(titulo)}">`,
+    `<meta property="og:description" content="${esc(descripcion)}">`, `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${esc(img)}">`, `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:image" content="${esc(img)}">`,
+    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`].join("\n") + "\n";
+}
+
 export function plantillaPortada(articulos) {
   const mercados = leerMercados();
   const descripcion = "El Diario Fiscal, por Mapafiscal: lo que cambia en tus impuestos, con cada cifra calculada por el motor y su fuente oficial al lado.";
@@ -259,6 +274,7 @@ export function plantillaPortada(articulos) {
     descripcion,
     ruta: "/noticias/",
     cuerpo,
+    cabeza: cabezaPortada(articulos, descripcion),
   });
 }
 
@@ -302,7 +318,7 @@ function cabezaArticulo(a) {
   return [`<meta property="og:type" content="article">`, `<meta property="og:title" content="${esc(a.titulo_seo || a.titulo)}">`,
     `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:url" content="${url}">`,
     img ? `<meta property="og:image" content="${esc(img)}">` : "", img ? `<meta property="og:image:alt" content="${esc(a.imagen.alt || "")}">` : "",
-    img ? `<meta name="twitter:card" content="summary_large_image">` : "",
+    img ? `<meta name="twitter:card" content="summary_large_image">` : "", img ? `<meta name="twitter:image" content="${esc(img)}">` : "",
     ...ld.map(o => `<script type="application/ld+json">${j(o)}</script>`)].filter(Boolean).join("\n") + "\n";
 }
 

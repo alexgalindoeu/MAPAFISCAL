@@ -59,14 +59,14 @@ body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
   font-size: 23px; line-height: 1; letter-spacing: -.015em; }
 .df-nombre a { color: var(--tinta); }
 .df-nombre a:hover { text-decoration: none; }
-.df-cab-calc { flex: 0 0 auto; font: 600 13px/1 var(--display); padding: 9px 12px; border-radius: var(--radio-sm);
+.df-cab-calc { flex: 0 0 auto; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font: 600 13px/1 var(--display); padding: 9px 12px; border-radius: var(--radio-sm);
   background: var(--marca); color: var(--sobre-marca) !important; }
 .df-cab-calc:hover { background: var(--marca-hover); text-decoration: none !important; }
 .df-secciones { border-top: 1px solid var(--df-linea); }
 .df-secciones-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
   font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .df-secciones-in::-webkit-scrollbar { display: none; }
-.df-secciones a { flex: 0 0 auto; padding: 11px 10px; color: var(--tinta-2); }
+.df-secciones a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: var(--tinta-2); }
 .df-secciones a:first-child { padding-left: 0; }
 .df-secciones a:hover { color: var(--marca-tinta); text-decoration: none; }
 .df-secciones .activa { color: var(--tinta); box-shadow: inset 0 -3px 0 var(--resalte); }
@@ -123,7 +123,8 @@ body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
 
 /* ---- página de artículo ---- */
 .df-articulo { max-width: 720px; }
-.df-migas { margin: 14px 0 0; font: 13px/1.4 var(--mono); }
+.df-migas { margin: 8px 0 0; font: 13px/1.4 var(--mono); }
+.df-migas a { display: inline-flex; align-items: center; min-height: 44px; }
 .df-art-cab { padding: 14px 0 18px; }
 .df-articulo h1 { margin: 0 0 12px; font: 700 clamp(30px, 8vw, 44px)/1.1 var(--df-serif);
   letter-spacing: -.012em; text-wrap: balance; }
@@ -186,7 +187,7 @@ body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
 .df-pie p { margin: 0 0 6px; }
 .df-pie b { color: var(--tinta); }
 .df-pie-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 10px !important; }
-.df-pie-nav a { color: var(--tinta-2); padding: 6px 0; }
+.df-pie-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta-2); }
 
 /* ---- tableta y escritorio ---- */
 @media (min-width: 700px) {
