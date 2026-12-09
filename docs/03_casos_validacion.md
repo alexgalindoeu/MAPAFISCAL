@@ -3070,7 +3070,7 @@ Reglas (literal en `params/2025/estatal.yaml`):
   tienen; meses; límite de las cotizaciones totales (sin los incrementos de familia numerosa), que el
   motor aplica solo si se informan; los familiares con discapacidad deben dar derecho al mínimo
   (rentas ≤ 8.000 €); cónyuge con discapacidad y rentas ≤ 8.000 €. Incremento de 600 € por hijo que
-  excede del mínimo de la categoría (3 general, 5 especial; Ley 40/2003, arts. 2 y 4): con 4 hijos en
+  excede del mínimo de la categoría (3 general, 5 especial; Ley 40/2003, art. 2.1: «tres o más hijos»; art. 4.1.a: «Especial: las de cinco o más hijos [...]», redacción vigente en 2025): con 4 hijos en
   general, 600 € (antes el motor no lo daba hasta el 5.º).
 
 Cálculos a mano:
