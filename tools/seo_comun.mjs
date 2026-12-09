@@ -218,6 +218,43 @@ export function jsonLdDataset({ nombre, descripcion, ruta, generado, fuentes = [
     citation: [...new Set(fuentes.filter(Boolean))].concat(ids.map(urlBoe), conLirpf ? [LIRPF_BOE] : []).filter((x, i, a) => a.indexOf(x) === i)
   });
 }
+
+// ---- GEO: WebSite, WebPage y tablas legibles por máquinas ---------------------------
+// WebSite común (mismo @id que en la portada). Sin SearchAction: la web no tiene buscador propio.
+export const WEBSITE = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITIO + "/#web", name: "Mapafiscal", url: SITIO + "/",
+  inLanguage: "es", publisher: { "@id": SITIO + "/#organizacion" } };
+// Solo se citan como fuente los enlaces a sedes oficiales (BOE, AEAT y haciendas forales).
+const HOST_OFICIAL = /^https:\/\/(?:www\.|sede\.)?(?:boe\.es|agenciatributaria\.(?:gob\.)?es|bizkaia\.eus|gipuzkoa\.eus|araba\.eus|navarra\.es|hacienda\.navarra\.es)\//;
+export function fuentesOficiales(html) {
+  return [...new Set([...html.matchAll(/<a [^>]*href="(https:\/\/[^"]+)"/g)].map(m => m[1].replace(/&amp;/g, "&")).filter(u => HOST_OFICIAL.test(u)))];
+}
+const IMPUESTO = { "@type": "Thing", name: "Impuesto sobre la Renta de las Personas Físicas (IRPF)", url: LIRPF_BOE };
+// WebPage de cada página: ancla el contenido a la organización, a la fecha real de cambio, al
+// impuesto y (si la ruta lo nombra) al territorio, con la norma oficial que la propia página cita.
+export function jsonLdPagina({ title, description, canonical, main }) {
+  const terr = canonical.split("/").map(sg => ORDEN_TERRITORIOS.find(c => SLUG[c] === sg)).find(Boolean);
+  const fuentes = fuentesOficiales(main);
+  const hablado = [/class="respuesta-directa"/.test(main) && ".respuesta-directa", /class="entradilla/.test(main) && ".entradilla"].filter(Boolean);
+  return Object.assign({
+    "@context": "https://schema.org", "@type": "WebPage", "@id": SITIO + canonical + "#pagina", url: SITIO + canonical,
+    name: title, description, inLanguage: "es", isPartOf: { "@id": SITIO + "/#web" },
+    author: { "@id": SITIO + "/#organizacion" }, publisher: { "@id": SITIO + "/#organizacion" },
+    dateModified: MARCA_FECHA,
+    about: [IMPUESTO].concat(terr ? [{ "@type": "AdministrativeArea", name: NOMBRE_CORTO[terr], containedInPlace: { "@type": "Country", name: "España" } }] : [])
+  }, hablado.length ? { speakable: { "@type": "SpeakableSpecification", cssSelector: hablado } } : {},
+    fuentes.length ? { citation: fuentes } : {}, fuentes.some(u => /boe\.es/.test(u)) ? { isBasedOn: fuentes.filter(u => /boe\.es/.test(u)) } : {});
+}
+// (Se aplica a las páginas ya fechadas, en tools/generar_paginas_seo.mjs: así no mueve la fecha de «Actualizado».)
+// Cada tabla lleva <caption> (el título de la sección que la contiene, oculto a la vista pero
+// leído por lectores de pantalla y por los asistentes con IA) y sus <th> llevan scope.
+export function tablasAccesibles(main) {
+  let ultimo = "";
+  return main.replace(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>|<table[^>]*>[\s\S]*?<\/table>/g, (t, h) => {
+    if (h !== undefined) { ultimo = h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); return t; }
+    t = t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, tr => tr.replace(/<th(?![a-z])((?:(?!scope=)[^>])*)>/g, `<th scope="${/<td/.test(tr) ? "row" : "col"}"$1>`));
+    return !ultimo || /<caption/.test(t) ? t : t.replace(/(<table[^>]*>)/, `$1<caption class="sr-only">${ultimo}</caption>`);
+  });
+}
 // Respuesta directa al principio de la página (una frase con la cifra) y fecha visible.
 export function respuestaDirecta(html) {
   return `<p class="respuesta-directa"><b>En resumen:</b> ${html}</p>`;
@@ -372,7 +409,7 @@ export function layout({ title, description, canonical, breadcrumb, main, genera
   if (anuncios) main = ponerHuecos(main);
   // Fecha visible justo después del <h1>.
   main = main.replace(/(<\/h1>)/, `$1\n  <p class="actualizado">Actualizado el <time datetime="${MARCA_FECHA}">${MARCA_FECHA_LARGA}</time></p>`);
-  jsonld = [ORGANIZACION, ...jsonld];
+  jsonld = [ORGANIZACION, WEBSITE, jsonLdPagina({ title, description, canonical, main }), ...jsonld];
   const ld = jsonld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
   return `<!doctype html>
 <html lang="es">

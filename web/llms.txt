@@ -10,8 +10,8 @@ Datos clave (2025, actualizados el 2026-12-09):
 
 ## Herramientas
 
-- [Calculadora del IRPF](https://mapafiscal.es/index.html#calculadora): la renta con tu situación real, en cualquiera de los 19 territorios.
-- [Comparador de territorios](https://mapafiscal.es/index.html#comparar): la misma situación en los 19 territorios.
+- [Calculadora del IRPF](https://mapafiscal.es/#calculadora): la renta con tu situación real, en cualquiera de los 19 territorios.
+- [Comparador de territorios](https://mapafiscal.es/#comparar): la misma situación en los 19 territorios.
 - [Sueldo neto](https://mapafiscal.es/sueldo-neto/): de bruto a neto en 12 y 14 pagas.
 - [Dónde se paga menos IRPF](https://mapafiscal.es/comparar-sueldo/): ranking de los 19 territorios por sueldo.
 
@@ -96,30 +96,77 @@ Las imágenes de Mapafiscal tienen licencia CC BY 4.0 (https://creativecommons.o
 
 ## IRPF por territorio
 
-- [IRPF en Andalucía](https://mapafiscal.es/irpf/andalucia/): tramos del 19 % al 47 % en 2025; [deducciones](https://mapafiscal.es/irpf/andalucia/deducciones/)
-- [IRPF en Aragón](https://mapafiscal.es/irpf/aragon/): tramos del 19 % al 50 % en 2025; [deducciones](https://mapafiscal.es/irpf/aragon/deducciones/)
+- [IRPF en Andalucía](https://mapafiscal.es/irpf/andalucia/): tramos del 19 % al 47 % en 2025
+- [IRPF en Aragón](https://mapafiscal.es/irpf/aragon/): tramos del 19 % al 50 % en 2025
 - [IRPF en Principado de Asturias](https://mapafiscal.es/irpf/asturias/): tramos del 18,5 % al 50,5 % en 2025
 - [IRPF en Illes Balears](https://mapafiscal.es/irpf/islas-baleares/): tramos del 18,5 % al 49,25 % en 2025
-- [IRPF en Canarias](https://mapafiscal.es/irpf/canarias/): tramos del 18,5 % al 50,5 % en 2025; [deducciones](https://mapafiscal.es/irpf/canarias/deducciones/)
+- [IRPF en Canarias](https://mapafiscal.es/irpf/canarias/): tramos del 18,5 % al 50,5 % en 2025
 - [IRPF en Cantabria](https://mapafiscal.es/irpf/cantabria/): tramos del 18 % al 49 % en 2025
 - [IRPF en Castilla-La Mancha](https://mapafiscal.es/irpf/castilla-la-mancha/): tramos del 19 % al 47 % en 2025
-- [IRPF en Castilla y León](https://mapafiscal.es/irpf/castilla-y-leon/): tramos del 18,5 % al 46 % en 2025; [deducciones](https://mapafiscal.es/irpf/castilla-y-leon/deducciones/)
-- [IRPF en Cataluña](https://mapafiscal.es/irpf/cataluna/): tramos del 19 % al 50 % en 2025; [deducciones](https://mapafiscal.es/irpf/cataluna/deducciones/)
+- [IRPF en Castilla y León](https://mapafiscal.es/irpf/castilla-y-leon/): tramos del 18,5 % al 46 % en 2025
+- [IRPF en Cataluña](https://mapafiscal.es/irpf/cataluna/): tramos del 19 % al 50 % en 2025
 - [IRPF en Extremadura](https://mapafiscal.es/irpf/extremadura/): tramos del 17,5 % al 49,5 % en 2025
-- [IRPF en Galicia](https://mapafiscal.es/irpf/galicia/): tramos del 18,5 % al 47 % en 2025; [deducciones](https://mapafiscal.es/irpf/galicia/deducciones/)
-- [IRPF en Comunidad de Madrid](https://mapafiscal.es/irpf/madrid/): tramos del 18 % al 45 % en 2025; [deducciones](https://mapafiscal.es/irpf/madrid/deducciones/)
-- [IRPF en Región de Murcia](https://mapafiscal.es/irpf/murcia/): tramos del 19 % al 47 % en 2025; [deducciones](https://mapafiscal.es/irpf/murcia/deducciones/)
+- [IRPF en Galicia](https://mapafiscal.es/irpf/galicia/): tramos del 18,5 % al 47 % en 2025
+- [IRPF en Comunidad de Madrid](https://mapafiscal.es/irpf/madrid/): tramos del 18 % al 45 % en 2025
+- [IRPF en Región de Murcia](https://mapafiscal.es/irpf/murcia/): tramos del 19 % al 47 % en 2025
 - [IRPF en La Rioja](https://mapafiscal.es/irpf/la-rioja/): tramos del 17,5 % al 51,5 % en 2025
-- [IRPF en Comunitat Valenciana](https://mapafiscal.es/irpf/comunidad-valenciana/): tramos del 18,5 % al 54 % en 2025; [deducciones](https://mapafiscal.es/irpf/comunidad-valenciana/deducciones/)
-- [IRPF en Bizkaia](https://mapafiscal.es/irpf/bizkaia/): tramos del 23 % al 49 % en 2025; [deducciones](https://mapafiscal.es/irpf/bizkaia/deducciones/)
-- [IRPF en Gipuzkoa](https://mapafiscal.es/irpf/gipuzkoa/): tramos del 23 % al 49 % en 2025; [deducciones](https://mapafiscal.es/irpf/gipuzkoa/deducciones/)
-- [IRPF en Araba/Álava](https://mapafiscal.es/irpf/araba-alava/): tramos del 23 % al 49 % en 2025; [deducciones](https://mapafiscal.es/irpf/araba-alava/deducciones/)
-- [IRPF en Comunidad Foral de Navarra](https://mapafiscal.es/irpf/navarra/): tramos del 13 % al 52 % en 2025; [deducciones](https://mapafiscal.es/irpf/navarra/deducciones/)
+- [IRPF en Comunitat Valenciana](https://mapafiscal.es/irpf/comunidad-valenciana/): tramos del 18,5 % al 54 % en 2025
+- [IRPF en Bizkaia](https://mapafiscal.es/irpf/bizkaia/): tramos del 23 % al 49 % en 2025
+- [IRPF en Gipuzkoa](https://mapafiscal.es/irpf/gipuzkoa/): tramos del 23 % al 49 % en 2025
+- [IRPF en Araba/Álava](https://mapafiscal.es/irpf/araba-alava/): tramos del 23 % al 49 % en 2025
+- [IRPF en Comunidad Foral de Navarra](https://mapafiscal.es/irpf/navarra/): tramos del 13 % al 52 % en 2025
 
-## Otras páginas
+## Deducciones autonómicas
 
-- [¿Cuánto me devuelve Hacienda?](https://mapafiscal.es/cuanto-me-devuelve/): hijos, alquiler, hipoteca, discapacidad y donativos.
-- [Rescate del plan de pensiones](https://mapafiscal.es/rescate-plan-pensiones/)
-- [Declaración conjunta o individual](https://mapafiscal.es/declaracion-conjunta/)
-- [Glosario del IRPF](https://mapafiscal.es/glosario/): definiciones de los términos de la renta, con su artículo de la ley.
+Solo se publican las deducciones confirmadas con fuente oficial y con todos sus supuestos verificados.
+
+- [Deducciones del IRPF en Andalucía](https://mapafiscal.es/irpf/andalucia/deducciones/): 3 deducciones con su norma
+- [Deducciones del IRPF en Aragón](https://mapafiscal.es/irpf/aragon/deducciones/): 3 deducciones con su norma
+- [Deducciones del IRPF en Canarias](https://mapafiscal.es/irpf/canarias/deducciones/): 4 deducciones con su norma
+- [Deducciones del IRPF en Castilla y León](https://mapafiscal.es/irpf/castilla-y-leon/deducciones/): 1 deducciones con su norma
+- [Deducciones del IRPF en Cataluña](https://mapafiscal.es/irpf/cataluna/deducciones/): 6 deducciones con su norma
+- [Deducciones del IRPF en Galicia](https://mapafiscal.es/irpf/galicia/deducciones/): 4 deducciones con su norma
+- [Deducciones del IRPF en Madrid](https://mapafiscal.es/irpf/madrid/deducciones/): 4 deducciones con su norma
+- [Deducciones del IRPF en Murcia](https://mapafiscal.es/irpf/murcia/deducciones/): 6 deducciones con su norma
+- [Deducciones del IRPF en Comunidad Valenciana](https://mapafiscal.es/irpf/comunidad-valenciana/deducciones/): 2 deducciones con su norma
+- [Deducciones del IRPF en Bizkaia](https://mapafiscal.es/irpf/bizkaia/deducciones/): 4 deducciones con su norma
+- [Deducciones del IRPF en Gipuzkoa](https://mapafiscal.es/irpf/gipuzkoa/deducciones/): 10 deducciones con su norma
+- [Deducciones del IRPF en Álava](https://mapafiscal.es/irpf/araba-alava/deducciones/): 5 deducciones con su norma
+- [Deducciones del IRPF en Navarra](https://mapafiscal.es/irpf/navarra/deducciones/): 3 deducciones con su norma
+
+## ¿Cuánto me devuelve Hacienda?
+
+- [¿Cuánto me devuelve Hacienda por…? (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/): Lo que rebaja la cuota del IRPF cada situación personal o familiar, en los 19 territorios fiscales de España, calculado con el motor de Mapafiscal sobre un hogar tipo.
+- [¿Cuánto me devuelve Hacienda por tener un hijo? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/hijo/): Con 35.000 € brutos, tener un hijo rebaja la cuota del IRPF de 2025 entre 910 € (Extremadura) y 2.336 € (Cantabria), según el territorio.
+- [¿Cuánto me devuelve Hacienda por ser familia numerosa? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/familia-numerosa/): Con 35.000 € brutos, ser familia numerosa rebaja la cuota del IRPF de 2025 entre 0 € (Comunitat Valenciana) y 600 € (Castilla y León), según el territorio.
+- [¿Cuánto me devuelve Hacienda por tener a un padre o una madre a cargo? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/ascendiente-a-cargo/): Con 35.000 € brutos, tener a un padre o una madre a cargo rebaja la cuota del IRPF de 2025 entre 321 € (Gipuzkoa) y 990,38 € (Comunidad de Madrid), según el territorio.
+- [¿Cuánto me devuelve Hacienda por tener 65 años o más? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/mayor-65/): Con 35.000 € brutos, tener 65 años o más rebaja la cuota del IRPF de 2025 entre 8,55 € (Araba/Álava) y 273,05 € (Illes Balears), según el territorio.
+- [¿Cuánto me devuelve Hacienda por tener una discapacidad del 33 %? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/discapacidad-33/): Con 35.000 € brutos, tener una discapacidad del 33 % rebaja la cuota del IRPF de 2025 entre 525 € (La Rioja) y 1.025,64 € (Araba/Álava), según el territorio.
+- [¿Cuánto me devuelve Hacienda por tener una discapacidad del 65 % o más? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/discapacidad-65/): Con 35.000 € brutos, tener una discapacidad del 65 % o más rebaja la cuota del IRPF de 2025 entre 1.268 € (Gipuzkoa) y 2.800,50 € (Castilla y León), según el territorio.
+- [¿Cuánto me devuelve Hacienda por vivir de alquiler? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/alquiler/): Con 35.000 € brutos, vivir de alquiler rebaja la cuota del IRPF de 2025 entre 0 € (Comunidad Foral de Navarra) y 2.800 € (Bizkaia), según el territorio.
+- [¿Cuánto me devuelve Hacienda por pagar una hipoteca firmada antes de 2013? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/hipoteca-antes-2013/): Con 35.000 € brutos, pagar una hipoteca firmada antes de 2013 rebaja la cuota del IRPF de 2025 entre 1.050 € (Comunidad Foral de Navarra) y 1.530 € (Bizkaia), según el territorio.
+- [¿Cuánto me devuelve Hacienda por hacer un donativo? Los 19 territorios (Renta 2025)](https://mapafiscal.es/cuanto-me-devuelve/donativo/): Con 35.000 € brutos, hacer un donativo rebaja la cuota del IRPF de 2025 entre 62,50 € (Comunidad Foral de Navarra) y 200 € (Andalucía), según el territorio.
+
+## Donar y desgravar
+
+- [Donar y desgravar: ONG que desgravan en la renta](https://mapafiscal.es/donar-y-desgravar/): En resumen: donar a una ONG acogida a la Ley 49/2002 desgrava el 80 % de los primeros 250 € al año y el 40 % del resto: donar 250 € te cuesta 50 €. Tienes hasta el 31 de diciembre para que cuente en la renta de este año.
+
+## Otras calculadoras y comparativas
+
+- [Rescate del plan de pensiones 2026: cuánto tributa en cada comunidad](https://mapafiscal.es/rescate-plan-pensiones/): El IRPF de cobrar tu plan de pensiones de una vez, como renta o de forma mixta. Con 60.000 € (la mitad aportada hasta 2006) y una pensión de 15.000 €, va de 16.333 € en Comunidad de Madrid a 17.749 € en Extremadura, eligiendo la mejor forma.
+- [Dos pagadores 2026: ¿tengo que declarar y me sale a pagar?](https://mapafiscal.es/dos-pagadores/): Con 24.000 € repartidos entre dos empresas (70/30), estás obligado a declarar y te sale a pagar 3.038 € en Comunidad de Madrid.
+- [Declaración conjunta o individual 2026: cuál os conviene](https://mapafiscal.es/declaracion-conjunta/): Con un sueldo de 30.000 € y la pareja sin ingresos, la conjunta ahorra 945 € en Comunidad de Madrid. Deja de compensar cuando el segundo sueldo pasa de unos 15.900 €.
+- [Comparar dos ofertas de trabajo: qué sueldo te deja más neto (2026)](https://mapafiscal.es/comparar-ofertas/): Pon el bruto anual, el territorio y las pagas de cada oferta (y, si quieres, tu aportación a un plan de empleo) y compara lado a lado el neto anual y mensual, el IRPF, las cotizaciones y el tipo medio.
+- [IRPF 2025 frente a 2026: el mismo sueldo en los dos ejercicios](https://mapafiscal.es/irpf-2025-vs-2026/): Cuánto cambian tu IRPF y tu neto de un año a otro con el mismo sueldo, y qué conceptos cambian: mínimos, escalas, la deducción del SMI y las cotizaciones, con la cifra de cada ejercicio sacada de la normativa.
+- [Tipo marginal real: de cada 100 € más, ¿cuánto te queda? (2026)](https://mapafiscal.es/tipo-marginal-real/): Cuánto llega a tu bolsillo de cada 100 € brutos más, con el IRPF y la Seguridad Social juntos, de 12.000 € a 120.000 € al año, y dónde están los saltos y por qué.
+- [Sueldo bruto entre 12 y 14 pagas: cuánto es al mes (2026)](https://mapafiscal.es/sueldo-mensual/): Cuánto es al mes tu sueldo bruto anual en 12 o en 14 pagas, en bruto (una división) y en neto con el IRPF y la Seguridad Social de 2026, en Madrid y de media en los 19 territorios fiscales.
+- [Calculadora de sueldo neto gratis para tu web](https://mapafiscal.es/widget/): Pon en tu web la calculadora de sueldo neto de Mapafiscal: tus visitantes escriben su sueldo bruto, eligen dónde viven y ven su neto al mes y al año, el IRPF y el tipo medio en los 19 territorios fiscales. Gratis, sin anuncios y sin cookies.
+
+## Sobre el proyecto
+
+- [Metodología: cómo calculamos el IRPF](https://mapafiscal.es/metodologia/): Cada cifra de Mapafiscal sale de un motor de cálculo que aplica la normativa del IRPF paso a paso, con parámetros tomados de las normas oficiales. Aquí explicamos cómo está hecho, cómo lo comprobamos y qué no cubre.
+- [Cómo comprobamos los cálculos](https://mapafiscal.es/validacion/)
+- [Sobre Mapafiscal](https://mapafiscal.es/sobre-mapafiscal/): Mapafiscal es una calculadora gratuita del IRPF para los 19 territorios fiscales de España. Te dice cuánto pagarás en la renta, cuánto te queda del sueldo y cómo cambia todo según dónde vivas, con la normativa oficial de cada territorio aplicada paso a paso.
+- [Contacto](https://mapafiscal.es/contacto/): Puedes escribirnos a contacto@mapafiscal.es. Leemos todos los mensajes.
+- [Texto completo de las páginas principales](https://mapafiscal.es/llms-full.txt)
 - [Mapa del sitio](https://mapafiscal.es/sitemap.xml)

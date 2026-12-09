@@ -1059,7 +1059,7 @@ y AEAT *Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Comu
 | Arrendamiento de vivienda habitual (n) | variantes **excluyentes** (`grupo: arrendamiento_vc`, se aplica la mayor): **20 %/800 €** general · **25 %/950 €** si ≤ 35 años **o** discapacidad ≥ 65 % · **30 %/1.100 €** si ambas; límites reducidos por el taper |
 | Material escolar (v) | **110 €/hijo** de 6 a 16 años (primaria, ESO o educación especial) **solo si el contribuyente u otro progenitor conviviente está en desempleo** e inscrito como demandante (`requiere_desempleo`), **prorrateado por el tiempo en desempleo** (suma de los meses de los dos, con el límite del año: `prorratea_desempleo`, `meses_desempleo`); prorrateo; taper |
 | Abonos culturales (x) | **21 %**, base máxima **165 €**; rentas < 50.000 € |
-| Contribuyentes con dos o más descendientes (t) | **10 % de la cuota íntegra autonómica**; suma de bases imponibles ≤ **30.000 €** (🟡 en individual con dos progenitores el motor solo ve la base del declarante, y usa bases liquidables) |
+| Contribuyentes con dos o más descendientes (t) | **10 % de la cuota íntegra autonómica**; sobre la cuota íntegra autonómica menos las deducciones autonómicas y la parte autonómica de las estatales; suma de bases imponibles (progenitores con derecho al mínimo y descendientes con mínimo) ≤ **30.000 €** (`base_max_progenitores_descendientes`) |
 | Residencia en municipio en riesgo de despoblamiento (aa) | **330 €**, más **132 / 198 / 264 €** según los descendientes con mínimo, sin contar los que dan derecho a la deducción por nacimiento (`descendientes_sin_deduccion: nacimiento_adopcion`); el incremento se prorratea entre progenitores |
 
 > **Corrección 2026-09-25.** La versión anterior aplicaba el material escolar a
@@ -1118,6 +1118,35 @@ financiación de vivienda, gastos de salud, deporte, formación musical, y la de
 municipio en riesgo de despoblamiento.
 
 ---
+
+### C. Valenciana: cotejo de las provisionales (2026-12-08)
+
+Fuentes: Ley 13/1997 consolidada (BOE-A-1998-8202, texto de 29-12-2025), Decreto-ley 1/2026
+(DOGV-r-2026-90037) y Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana.
+
+- **Gastos de salud (4.Uno.ac).** Límites de renta 60.000 / 78.000 € (reducción lineal desde 54.000 /
+  72.000 €, dividiendo por 6.000) según el DL 1/2026, con efectos desde 2025. «El límite de deducción se
+  establecerá por contribuyente»: en conjunta se multiplica por el número de declarantes. Enfermedades
+  raras: hasta 100 € (150 € si familia numerosa o monoparental). Ejemplos (`vc_salud_*`, `test-ded-cv-ga.R`):
+  - Monoparental, 500 € en enfermedades raras y 1.000 € en bucodental: raras min(500; 150) = **150 €**;
+    bucodental min(30 % × 1.000 = 300; 150) = **150 €**.
+  - Pareja en conjunta, 1.000 € en bucodental y 400 € en lentes: bucodental min(300; 2 × 150) = **300 €**;
+    lentes min(120; 2 × 100) = **120 €** (en individual, 150 € y 100 € para el declarante).
+  - Un declarante con base liquidable 58.000 € y 1.000 € en bucodental: límite 150 × (1 − (58.000 − 54.000) / 6.000) = **50 €**.
+- **Dos o más descendientes (4.Uno.t)** (verificada; queda `provisional` solo para no añadir una ficha SEO nueva al sitemap). 10 % de la cuota íntegra autonómica menos las demás deducciones
+  autonómicas y la parte autonómica de las estatales, si la suma de las bases imponibles de los
+  progenitores con derecho al mínimo y de los descendientes con mínimo es ≤ 30.000 €. Dos progenitores con
+  20.000 € cada uno (bases de 16.730 € cada una: 20.000 − 1.270 − 2.000, suma 33.460 €): **no aplica** aunque cada base sea
+  inferior a 30.000 € (`vc_dos_desc_2prog`).
+- **Primera vivienda hasta 35 años (k) y vivienda de personas con discapacidad (l).** 5 % de lo pagado sin
+  intereses, sin base propia: 5 % × 10.000 = **500 €**, con los límites de renta del apartado Cuatro (30.000 /
+  47.000 €, reducción lineal desde 27.000 / 44.000 €). A los 36 años no aplica la (k). La (l) cubre el grado
+  ≥ 65 % y, desde el Decreto-ley 14/2025, la discapacidad intelectual o mental permanente ≥ 33 %
+  (circunstancia `discapacidad_intelectual_mental`; sin ella, un 33-64 % no da derecho). Casos `vc_vivienda_35`
+  y `vc_vivienda_disc_mental`.
+- **Sigue provisional: inversión en entidades nuevas (4.Uno.z).** El 30 % y el límite de 6.600 € coinciden
+  con el BOE, pero faltan el incremento del 15 % hasta 15.000 € (pymes innovadoras, municipios en
+  despoblamiento, empresas emergentes) y el arrastre a los tres años siguientes (z.3).
 
 ### C. Valenciana: deporte y actividades saludables (art. 4.Uno.ad), 2026-11-24)
 

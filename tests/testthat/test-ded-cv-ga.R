@@ -215,3 +215,51 @@ test_that("Galicia: nuevas tecnologías, nuevas entidades y donaciones I+D (art.
   expect_equal(ded_rapido_ga(list(inversion_nueva_creacion = 10000))$inversion_acciones_nuevas_entidades, 3000)
   expect_equal(ded_rapido_ga(list(donativos_investigacion = 1000))$donaciones_i_d_i, 250)
 })
+
+# --- Comunitat Valenciana: provisionales cotejadas el 2026-12-08 (docs/03, «Cotejo de las provisionales de la Comunitat Valenciana») ---
+vc_det <- function(miembros, modo = "individual", ...) {
+  liquidar(nuevo_hogar("v", "ES-VC", miembros, ...), modo = modo)$deducciones_autonomicas$detalle
+}
+
+test_that("C. Valenciana: gastos de salud (art. 4.Uno.ac), límites 100/150 €, por contribuyente en conjunta", {
+  d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=1587))
+  d1$gastos_enfermedades_raras <- 500; d1$gastos_bucodental <- 1000; d1$gastos_gafas_lentillas <- 200
+  d <- vc_det(list(d1))
+  expect_equal(d$gastos_salud_enfermedades_raras, 100)   # 100 % hasta 100 €
+  expect_equal(d$gastos_salud_bucodental, 150)           # 30 % de 1.000 = 300 -> 150
+  expect_equal(d$gastos_salud_lentes, 60)                # 30 % de 200
+  # familia monoparental: «hasta 150 euros» en el tratamiento de enfermedades raras
+  d1m <- persona("d1","declarante",40, trabajo=list(dinerarias=25000, cotizaciones_ss=1587))
+  d1m$gastos_enfermedades_raras <- 500
+  expect_equal(vc_det(list(d1m, persona("h1","descendiente",6)), tipo_unidad_familiar="monoparental")$gastos_salud_enfermedades_raras, 150)
+  # conjunta: el límite es por contribuyente (2 x 150 = 300 de 30 % de 1.000)
+  c1 <- persona("d1","declarante",40, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); c1$gastos_bucodental <- 1000
+  c2 <- persona("d2","conyuge",40, trabajo=list(dinerarias=10000, cotizaciones_ss=635))
+  expect_equal(vc_det(list(c1, c2), modo="conjunta", tipo_unidad_familiar="biparental")$gastos_salud_bucodental, 300)
+})
+
+test_that("C. Valenciana: 2+ descendientes, límite de 30.000 € sobre la suma de bases de los progenitores y descendientes (art. 4.Uno.t)", {
+  hijos <- list(persona("h1","descendiente",6), persona("h2","descendiente",9))
+  # un solo progenitor con 26.000 €: aplica
+  expect_true(!is.null(vc_det(c(list(persona("d1","declarante",40, trabajo=list(dinerarias=26000, cotizaciones_ss=1651))), hijos),
+                              tipo_unidad_familiar="monoparental")$dos_o_mas_descendientes))
+  # dos progenitores en individual con 20.000 € cada uno: cada base es < 30.000, pero la suma no
+  d <- vc_det(c(list(persona("d1","declarante",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)),
+                     persona("d2","conyuge",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270))), hijos),
+              tipo_unidad_familiar="biparental")
+  expect_null(d$dos_o_mas_descendientes)
+})
+
+test_that("C. Valenciana: adquisición de vivienda habitual (k: <= 35 años, l: discapacidad 65 % o intelectual/mental 33 %)", {
+  mk <- function(edad, disc = "no", flag = FALSE, primera = TRUE) {
+    p <- persona("d1","declarante",edad, discapacidad = disc, trabajo=list(dinerarias=22000, cotizaciones_ss=1397))
+    p$pagos_adquisicion_vivienda_sin_intereses <- 10000; p$primera_vivienda <- primera
+    if (flag) p$discapacidad_intelectual_mental <- TRUE
+    vc_det(list(p))
+  }
+  expect_equal(mk(35)$primera_adquisicion_vivienda_35, 500)       # 5 % de 10.000
+  expect_null(mk(36)$primera_adquisicion_vivienda_35)             # 36 años: no
+  expect_equal(mk(50, "65_mas")$adquisicion_vivienda_discapacidad, 500)
+  expect_null(mk(50, "33_64")$adquisicion_vivienda_discapacidad)  # 33-64 % sin discapacidad intelectual o mental
+  expect_equal(mk(50, "33_64", flag = TRUE)$adquisicion_vivienda_discapacidad_intelectual_mental, 500)
+})
