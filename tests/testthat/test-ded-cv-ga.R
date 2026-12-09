@@ -62,6 +62,14 @@ test_that("Galicia: nacimiento por orden e importe según (base − mínimo)", {
     persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
     persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)), parto_multiple = TRUE)
   expect_equal(liquidar(gem, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion_renta_media, 720)
+
+  # gemelos, uno con discapacidad >= 33 %: las cuantías se duplican (art. 5.Dos.4), también los 60 €
+  # del parto múltiple: 2 x 360 + 360 (el duplicado del hijo con discapacidad) = 1.080
+  gemd <- nuevo_hogar("v","ES-GA", list(
+    persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
+    persona("h1","descendiente",0, nacido_en_ejercicio=TRUE, discapacidad="33_64"),
+    persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)), parto_multiple = TRUE)
+  expect_equal(liquidar(gemd, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion_renta_media, 1080)
 })
 
 test_that("Galicia: familias con dos hijos (250 €, exactamente 2 descendientes)", {

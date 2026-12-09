@@ -49,7 +49,7 @@
   }
   function estadoInicial() {
     return {
-      territorio: "ES-MD", municipio: "", despoblada: false,
+      territorio: "ES-MD", municipio: "", despoblada: false, nivelDespoblacion: "riesgo",
       pareja: "no", ver: "d1",
       personas: { d1: personaInicial(32000), d2: personaInicial(0) },
       hijos: [], ascendientes: [],
@@ -203,6 +203,7 @@
       familiaNumerosaReciente: fn !== "no" && !!e.fnReciente,
       municipioHabitantes: Number.isFinite(hab) && hab > 0 ? hab : null,
       zonaDespoblada: !!e.despoblada,
+      nivelDespoblacion: e.despoblada && ["intensa", "extrema"].includes(e.nivelDespoblacion) ? e.nivelDespoblacion : "no",
       tituloMonoparental: hijos.length && ["general", "especial"].includes(e.tituloMonoparental) ? e.tituloMonoparental : "no",
       miembros
     };
@@ -285,6 +286,7 @@
     e.territorio = h.territorio || e.territorio;
     e.municipio = h.municipioHabitantes != null ? String(h.municipioHabitantes) : "";
     e.despoblada = !!h.zonaDespoblada;
+    e.nivelDespoblacion = ["intensa", "extrema"].includes(h.nivelDespoblacion) ? h.nivelDespoblacion : "riesgo";
     e.pareja = d2 ? "si" : "no";
     e.personas.d1 = personaDesdeMiembro(d1);
     e.personas.d2 = d2 ? personaDesdeMiembro(d2) : personaInicial(0);
@@ -398,6 +400,7 @@
     donativos_lengua_catalana: "Donativos para el fomento de la lengua catalana",
     donativos_investigacion: "Donativos a centros de investigación",
     inversion_angel_inversor: "Inversión en empresas de nueva creación",
+    inversion_angel_inversor_universidades: "Inversión en empresas de nueva creación creadas o participadas por universidades o centros de investigación",
     inversion_cooperativas_cat: "Aportaciones al capital de cooperativas",
     intereses_prestamo_estudios: "Intereses de un préstamo para estudios universitarios (tuyos, de tu cónyuge o de tus hijos)",
     matricula_estudios_joven: "Matrícula de grado o FP superior, si tienes menos de 30 años y trabajas (al menos 300 días de alta)",

@@ -5,15 +5,16 @@ source("R/cargar.R"); irpfsim_cargar(".")
 # Cada caso: función que devuelve list(js = <hogar en forma JS>, hogar = <irpfsim_hogar>)
 casos <- list()
 add <- function(id, territorio, uf, fnum, miembros_r, miembros_js, municipio = NULL, despoblada = FALSE,
-                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE) {
+                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE, nivel = "riesgo") {
   h <- nuevo_hogar(id, territorio, miembros_r, ejercicio, tipo_unidad_familiar = uf, familia_numerosa = fnum,
                    municipio_habitantes = municipio, zona_despoblada = despoblada,
                    familia_numerosa_reciente = fn_reciente, titulo_monoparental = titulo_mono,
-                   parto_multiple = parto_multiple)
+                   parto_multiple = parto_multiple, nivel_despoblacion = nivel)
   js <- list(territorio = territorio, ejercicio = ejercicio, tipoUnidadFamiliar = uf,
              familiaNumerosa = fnum, miembros = miembros_js)
   if (!is.null(municipio)) js$municipioHabitantes <- municipio
   if (despoblada) js$zonaDespoblada <- TRUE
+  if (nivel != "riesgo") js$nivelDespoblacion <- nivel
   if (fn_reciente) js$familiaNumerosaReciente <- TRUE
   if (titulo_mono != "no") js$tituloMonoparental <- titulo_mono
   if (parto_multiple) js$partoMultiple <- TRUE
@@ -852,10 +853,57 @@ add("ga_gemelos_renta_media", "ES-GA", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
          list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# Castilla-La Mancha, nacimiento: 100 / 500 / 900 € según el parto sea de 1, 2 o 3+ hijos (art. 1)
+add("cm_nacimiento_trillizos", "ES-CM", "monoparental", "no",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h3","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=25000,cotizacionesSs=1587)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h3",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+add("cm_nacimiento_gemelos", "ES-CM", "monoparental", "no",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=25000,cotizacionesSs=1587)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# La Rioja, cuotas de organizaciones agrarias en conjunta: 100 € por cada cónyuge que paga (art. 32.19)
+add("ri_agrarias_conjunta", "ES-RI", "biparental", "no",
+    list(do.call(persona, list("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), cuotas_organizacion_agraria=150)),
+         do.call(persona, list("d2","conyuge",43, trabajo=list(dinerarias=20000, cotizaciones_ss=1270), cuotas_organizacion_agraria=60))),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), cuotasOrganizacionAgraria=150),
+         list(id="d2",rol="conyuge",edad=43, trabajo=list(dinerarias=20000,cotizacionesSs=1270), cuotasOrganizacionAgraria=60)))
+# Galicia, gemelos con renta media y uno con discapacidad >= 33 %: 360 x 2 + 360 = 1.080 (art. 5.Dos.1 y 4)
+add("ga_gemelos_discapacidad", "ES-GA", "monoparental", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE, discapacidad="33_64"),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, discapacidad="33_64"),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# Cataluña, ángel inversor 40 % y 50 % (universidades), y límite por contribuyente en conjunta
+add("ct_angel_universidades", "ES-CT", "ninguna", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=80000, cotizaciones_ss=5080),
+                 inversion_angel_inversor=10000, inversion_angel_inversor_universidades=40000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=80000,cotizacionesSs=5080),
+              inversionAngelInversor=10000, inversionAngelInversorUniversidades=40000)))
 add("cm_rural", "ES-CM", "ninguna", "no",
     list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
     list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
     municipio = 1200, despoblada = TRUE)
+# Castilla-La Mancha, residencia rural según el tipo de zona (art. 12 bis): intensa 20 %, extrema 25 % (< 2.000 hab.)
+for (nv in c("intensa", "extrema"))
+  add(paste0("cm_rural_", nv), "ES-CM", "ninguna", "no",
+      list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
+      list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
+      municipio = 1200, despoblada = TRUE, nivel = nv)
+add("cm_rural_2000_extrema", "ES-CM", "ninguna", "no",
+    list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
+    municipio = 3500, despoblada = TRUE, nivel = "extrema")
 add("vc_despoblamiento", "ES-VC", "biparental", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
          persona("d2","conyuge",38, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)),

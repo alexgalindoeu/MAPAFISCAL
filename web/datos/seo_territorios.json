@@ -403,7 +403,7 @@
    },
    "deducciones": {
     "modeladas": 15,
-    "provisionales": 4,
+    "provisionales": 2,
     "pendientes": 5
    }
   },
@@ -527,7 +527,7 @@
    },
    "deducciones": {
     "modeladas": 27,
-    "provisionales": 6,
+    "provisionales": 3,
     "pendientes": 4
    }
   },
@@ -670,8 +670,8 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 13,
-    "provisionales": 1,
+    "modeladas": 14,
+    "provisionales": 0,
     "pendientes": 4
    }
   },
@@ -945,7 +945,7 @@
    },
    "deducciones": {
     "modeladas": 25,
-    "provisionales": 4,
+    "provisionales": 3,
     "pendientes": 7
    }
   },
@@ -1013,7 +1013,7 @@
    },
    "deducciones": {
     "modeladas": 21,
-    "provisionales": 4,
+    "provisionales": 3,
     "pendientes": 8
    }
   },
@@ -1112,7 +1112,7 @@
    },
    "deducciones": {
     "modeladas": 34,
-    "provisionales": 7,
+    "provisionales": 6,
     "pendientes": 9
    }
   },

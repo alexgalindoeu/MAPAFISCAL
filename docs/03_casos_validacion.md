@@ -2713,6 +2713,26 @@ caso de parto múltiple**. El motor sumaba 360 € una sola vez; ahora 300 + 60 
 (`multiple_por_hijo`). Test en `test-ded-cv-ga.R` y caso `ga_gemelos_renta_media`:
 monoparental con 60.000 € de trabajo y gemelos nacidos en el año, 60.000 − 3.810 − 2.000 −
 16.250 = 37.940 > 22.000 → 2 × 360 = **720 €** (sin el 20 % de municipio pequeño).
+## Galicia: parto múltiple con hijo con discapacidad (2026-12-09)
+
+Art. 5.Dos.1.a) DL 1/2011: «300 euros ... En caso de parto múltiple, esta deducción ascenderá a
+360 euros por cada hijo»; art. 5.Dos.4: «Las cuantías fijadas por esta deducción se duplicarán
+en el caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior
+al 33 %». El motor duplicaba los 300 € pero no los 60 € del parto múltiple. Ahora: gemelos con
+renta media, uno con discapacidad: 360 + 360 × 2 = **1.080 €** (caso `ga_gemelos_discapacidad`,
+test en `test-ded-cv-ga.R`).
+
+## Cataluña: ángel inversor, art. 612-9 DL 1/2024 (2026-12-09)
+
+«Deducción del 40 % de las cantidades invertidas ... El importe máximo de esta deducción es de
+12.000 euros. En caso de declaración conjunta estos límites se aplican a cada una de las personas
+contribuyentes» (ap. 1) y «del 50 %, con un límite de 12.000 euros, en el caso de sociedades
+creadas o participadas por universidades o centros de investigación» (ap. 4; Manual 2025).
+- 10.000 € invertidos → 40 % = **4.000 €**; 40.000 € → 16.000 → tope **12.000 €**.
+- Universidades: 10.000 € → 50 % = **5.000 €**; 40.000 € → 20.000 → tope **12.000 €**.
+- Conjunta, cada cónyuge con 40.000 €: 2 × 12.000 = **24.000 €** (`limite_por_contribuyente`).
+Caso `ct_angel_universidades` (4.000 + 12.000) y tests en `test-ded-cataluna.R`.
+
 ## Forales vascos: fuentes propias y arrendador (2026-12-06)
 
 Tests en `tests/testthat/test-foral-arrendador.R`; casos `pv_arrendador_*` y `pv_edad*` en
@@ -2838,6 +2858,17 @@ individual 3.000, contribución empresarial 1.000, aportación al plan de empres
 500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
 `tests/testthat/test-navarra-prevision.R`.
 
+## Castilla-La Mancha: nacimiento por número de hijos del parto; La Rioja: cuotas agrarias en conjunta (2026-12-09)
+
+**CLM, art. 1 Ley 8/2013** («100 euros en el caso de partos o adopciones de un hijo; 500 euros … de dos hijos; 900 euros … de tres o más hijos»). Madre sola, base 25.000 € (< 27.000 €):
+un hijo nacido en el ejercicio = 100 €; gemelos = 500 € (no 2 × 100 + extra); trillizos = 900 €.
+
+**La Rioja, art. 32.19 Ley 10/2017** («límite de 100 euros anuales; en tributación conjunta, 100 euros por cada uno de los contribuyentes»). Pareja con cuotas de 150 € (d1) y 60 € (d2):
+conjunta = mín(150; 100) + mín(60; 100) = 100 + 60 = 160 €; individual: 100 € en la declaración de d1 (y 60 € en la de d2).
+
+**CLM, art. 12 bis Ley 8/2013** (residencia en zonas rurales; sobre la cuota íntegra autonómica CI): municipio < 2.000 hab.: riesgo 15 %, intensa 20 %, extrema 25 %;
+2.000 a 4.999 hab.: riesgo 10 %, intensa 15 %, extrema 20 %. Soltero con 30.000 € de salario: deducción = porcentaje × CI (p. ej. 1.200 hab., zona intensa: 0,20 × CI).
+El tipo de zona se elige en el formulario (`nivelDespoblacion`; por defecto «riesgo»).
 ## Cotejo de las provisionales de Asturias (2026-12-09)
 
 Las deducciones de Asturias que seguían en `provisional` en `params/2025/autonomico.yaml`,

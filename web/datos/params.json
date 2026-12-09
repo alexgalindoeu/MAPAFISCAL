@@ -3006,8 +3006,8 @@
      {
       "id": "contribuyente_discapacidad",
       "norma": "Art. 11.1.a DL 1/2009 Canarias",
-      "estado": "provisional",
-      "fuente": "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «400 euros por cada contribuyente con discapacidad igual o superior al 33%» y «no hayan obtenido rentas [...] por importe superior a 46.455 euros; y, en el supuesto de tributación conjunta, [...] 61.770 euros»; el Manual de la AEAT precisa que el límite se mide sobre la suma de la base imponible general y la del ahorro (casillas 0435 y 0460)",
       "tipo": "fija",
       "importe": 400,
       "requiere_discapacidad_contribuyente": true,
@@ -3019,8 +3019,8 @@
      {
       "id": "contribuyente_mayor_65",
       "norma": "Art. 11.1.b DL 1/2009 Canarias",
-      "estado": "provisional",
-      "fuente": "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «160 euros por cada contribuyente mayor de 65 años» y los mismos límites 46.455 / 61.770 € sobre la suma de las bases imponibles general y del ahorro (Manual AEAT 2025); «mayor de 65» se lee como 65 cumplidos a la fecha de devengo, como en el mínimo por edad",
       "tipo": "fija",
       "importe": 160,
       "edad_min": 65,
@@ -3395,11 +3395,14 @@
      {
       "id": "nacimiento_adopcion",
       "norma": "Art. 1 Ley 8/2013 CLM",
-      "fuente": "Arts. 1 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html)",
-      "estado": "provisional",
+      "fuente": "Art. 1 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha: «a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos», y art. 13 (límite de base), redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html)",
+      "estado": "confirmado",
       "tipo": "fija_por_hijo_nacido",
       "importe": 100,
-      "importe_multiple": 300,
+      "importes_parto_multiple": {
+       "2": 500,
+       "3+": 900
+      },
       "anios_ventana": 1,
       "base_max_individual": 27000,
       "suma_bases": "imponibles",
@@ -3536,10 +3539,15 @@
      {
       "id": "residencia_zona_rural_menos_2000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
-      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
-      "estado": "provisional",
+      "fuente": "Art. 12 bis Ley 8/2013 CLM (redacción de la Ley 1/2023): «a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %»; arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
+      "estado": "confirmado",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.15,
+      "porcentaje_por_nivel_zona": {
+       "riesgo": 0.15,
+       "intensa": 0.2,
+       "extrema": 0.25
+      },
       "sobre_cuota_integra": true,
       "requiere_zona_despoblada": true,
       "municipio_hab_max": 1999
@@ -3547,10 +3555,15 @@
      {
       "id": "residencia_zona_rural_2000_5000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
-      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
-      "estado": "provisional",
+      "fuente": "Art. 12 bis Ley 8/2013 CLM (redacción de la Ley 1/2023): «a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %»; arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
+      "estado": "confirmado",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
+      "porcentaje_por_nivel_zona": {
+       "riesgo": 0.1,
+       "intensa": 0.15,
+       "extrema": 0.2
+      },
       "sobre_cuota_integra": true,
       "requiere_zona_despoblada": true,
       "municipio_hab_min": 2000,
@@ -4217,13 +4230,25 @@
      },
      {
       "id": "inversion_angel_inversor",
-      "norma": "Art. 612-9 DL 1/2024",
-      "estado": "provisional",
-      "fuente": "Art. 612-9 DL 1/2024; AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)",
+      "norma": "Art. 612-9.1 DL 1/2024",
+      "estado": "confirmado",
+      "fuente": "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)",
       "tipo": "porcentaje_campo",
       "campo": "inversion_angel_inversor",
       "porcentaje": 0.4,
-      "limite": 12000
+      "limite": 12000,
+      "limite_por_contribuyente": true
+     },
+     {
+      "id": "inversion_angel_inversor_universidades",
+      "norma": "Art. 612-9.4 DL 1/2024",
+      "estado": "confirmado",
+      "fuente": "Art. 612-9 DL 1/2024, de 12 de marzo (libro sexto del Código tributario de Catalunya), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Cataluña, «Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html)",
+      "tipo": "porcentaje_campo",
+      "campo": "inversion_angel_inversor_universidades",
+      "porcentaje": 0.5,
+      "limite": 12000,
+      "limite_por_contribuyente": true
      },
      {
       "id": "inversion_cooperativas_agrarias_vivienda",
@@ -5803,8 +5828,8 @@
      {
       "id": "practica_deporte_mayores_65",
       "norma": "Art. 1.Veintidós DL 1/2010 Murcia",
-      "estado": "provisional",
-      "fuente": "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html). Texto: «En el caso de mayores de sesenta y cinco años la deducción ascenderá al 100 % de estas cantidades», límite de 150 € por contribuyente y 25.000 / 40.000 € de suma de bases imponibles general y del ahorro; «mayores de 65» se lee como 65 cumplidos, como en el mínimo por edad",
       "tipo": "porcentaje_campo",
       "campo": "gastos_deporte",
       "porcentaje": 1,
@@ -6175,12 +6200,13 @@
      {
       "id": "cuotas_organizaciones_agrarias",
       "norma": "Art. 32.19 Ley 10/2017 La Rioja",
-      "estado": "provisional",
-      "fuente": "Art. 32.19 Ley 10/2017 La Rioja, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «De cuotas satisfechas a organizaciones profesionales agrarias» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cuotas-satisfechas-organizaciones-profesionales-agrarias.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 32.19 Ley 10/2017 La Rioja: «podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos», versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, La Rioja, «De cuotas satisfechas a organizaciones profesionales agrarias» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cuotas-satisfechas-organizaciones-profesionales-agrarias.html)",
       "tipo": "porcentaje_campo",
       "campo": "cuotas_organizacion_agraria",
       "porcentaje": 1,
-      "limite": 100
+      "limite": 100,
+      "limite_por_declarante_en_conjunta": true
      }
     ],
     "pendientes": [
@@ -6690,7 +6716,7 @@
       "id": "dos_o_mas_descendientes",
       "norma": "Art. 4.Uno.t) Ley 13/1997",
       "fuente": "Art. 4.Uno.t) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con dos o más descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html) Art. 4.Uno.t): «el 10 % del importe de la cuota íntegra autonómica, en tributación individual o conjunta, una vez deducidas de la misma las minoraciones para determinar la cuota líquida autonómica, excluida la presente deducción [...] Que la suma de las siguientes bases imponibles no sea superior a 30.000 euros: a) Las de los contribuyentes que tengan derecho, por los mismos descendientes, a la aplicación del mínimo por descendientes. b) Las de los propios descendientes que dan derecho al citado mínimo.»",
-      "estado": "provisional",
+      "estado": "confirmado",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
       "sobre_cuota_liquida_autonomica": true,

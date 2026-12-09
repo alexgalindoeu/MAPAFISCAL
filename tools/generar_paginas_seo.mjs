@@ -23,6 +23,7 @@ import { paginaDeducciones, CAMPO, conDe, conEn, conArticulo } from "./seo_deduc
 import { paginasFichasDeduccion, paramsDe } from "./seo_deduccion_ficha.mjs";
 import { paginasGuias, GUIAS, paginaDonar } from "./seo_guias.mjs";
 import { paginasSueldoNeto } from "./seo_sueldo_neto.mjs";
+import { paginasSueldoSituacion, enlazarSituaciones } from "./seo_sueldo_situacion.mjs";
 import { paginasIrpfI18n } from "./seo_i18n_paginas.mjs";
 import { alternativasIrpf, conAlternativas } from "./seo_i18n.mjs";
 import { paginaSueldoMensual, RUTA_SUELDO_MENSUAL } from "./seo_sueldo_mensual.mjs";
@@ -41,13 +42,19 @@ import { paginasGlosario, enlazarGlosario, HUB_GLOSARIO } from "./seo_glosario.m
 import { paginasVivienda, PAGINAS_VIVIENDA, HUB_VIVIENDA } from "./seo_vivienda.mjs";
 import { paginasForal, enlacesSuiteForal, enlacesVascos, escalasAhorro, ejemploPasoAPaso, normaDelTerritorio, fuenteDelTerritorio, rasgoForalDe, paramsForal, BOLETIN, rentaForal, enlaceCalculadora, enlacesIndiceForal } from "./seo_foral.mjs";
 
+// Fichas de deducción nuevas que se escriben con noindex y fuera del sitemap (orden del dueño,
+// 09-12-2026): se enlazan desde la página del territorio, pero no se ofrecen a Google.
+const FICHAS_NOINDEX = new Set([
+  "/irpf/comunidad-valenciana/deducciones/contribuyentes-con-dos-o-mas-descendientes/"
+]);
+
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const motor = createRequire(import.meta.url)(join(RAIZ, "web", "js", "irpfsim.js"));
 const WEB = join(RAIZ, "web");
 const sinCR = s => s.replace(/\r/g, "");
 const leerJson = f => JSON.parse(readFileSync(join(WEB, "datos", f), "utf8"));
 
-let territorios, comparativas, deducciones, guias, sueldoNeto;
+let territorios, comparativas, deducciones, guias, sueldoNeto, sueldoSituacion;
 // Imagen PNG de cada territorio (tools/seo_imagenes.mjs), por código; se rellena al generar.
 const imagenDe = new Map();
 const eurosSalario = euros;
@@ -459,6 +466,7 @@ export function generar({ conGit = false } = {}) {
   deducciones = leerJson("seo_deducciones.json");
   guias = leerJson("seo_guias.json");
   sueldoNeto = leerJson("seo_sueldo_neto.json");
+  sueldoSituacion = leerJson("seo_sueldo_situacion.json");
   const devuelve = leerJson("seo_devuelve.json");
   EJERCICIO.valor = territorios.ejercicio;
   imagenDe.clear();
@@ -484,7 +492,8 @@ export function generar({ conGit = false } = {}) {
       pagina(`/irpf/${SLUG[codigo]}/`, tr.length ? conAlternativas(html, { es: `/irpf/${SLUG[codigo]}/`, traducciones: tr, sitio: SITIO }) : html); }
     const p = ded.find(x => x.ruta === `/irpf/${SLUG[codigo]}/deducciones/`);
     if (p) pagina(p.ruta, p.html);
-    for (const f of porDeduccion.filter(x => x.codigo === codigo)) pagina(f.ruta, f.html);
+    for (const f of porDeduccion.filter(x => x.codigo === codigo))
+      FICHAS_NOINDEX.has(f.ruta) ? ficheros.set(f.ruta.replace(/^\//, "") + "index.html", noindex(f.html)) : pagina(f.ruta, f.html);
   }
   pagina("/irpf/", enlazarGlosario(paginaIndiceTerritorios()));
   for (const s of comparativas.salarios) pagina(`/comparar-sueldo/${s}/`, paginaSalario(s));
@@ -507,7 +516,10 @@ export function generar({ conGit = false } = {}) {
   for (const g of glo) ficheros.set(g.ruta.slice(1) + "index.html", noindex(g.html));
   const sn = paginasSueldoNeto(sueldoNeto, { conDeducciones, ejercicioDeducciones: deducciones.ejercicio, fichasDe, devuelve });
   // Solo las de tools/seo_demanda.json van al sitemap; el resto, con noindex (las escribe igual).
-  for (const p of sn) p.indexable ? pagina(p.ruta, p.html) : ficheros.set(p.ruta.slice(1) + "index.html", p.html);
+  // (con los enlaces a las páginas de situación familiar de los importes que las tienen)
+  for (const p of sn) { const html = enlazarSituaciones(p.html, p.ruta, sueldoSituacion, sueldoNeto); p.indexable ? pagina(p.ruta, html) : ficheros.set(p.ruta.slice(1) + "index.html", html); }
+  // Sueldo neto × situación familiar × territorio: todas noindex y fuera del sitemap (no entran en `urls`).
+  for (const p of paginasSueldoSituacion(sueldoSituacion, sueldoNeto, { conDeducciones })) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
   // Versiones en catalán y gallego del IRPF por territorio: noindex y fuera del sitemap (tools/seo_i18n_paginas.mjs).
   const traducidasIrpf = paginasIrpfI18n({ territorios, comparativas, sueldoNeto, conDeducciones });
   for (const p of traducidasIrpf) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
@@ -537,7 +549,7 @@ export function generar({ conGit = false } = {}) {
     deducciones: porDeduccion.length, territoriosDeducciones: conDeducciones.size, guias: gs.length - 1, glosario: glo.length - 1 }));
   pagina(RUTA_CONTACTO, paginaContacto({ generado: territorios.generado }));
   // Fecha real de cambio de cada página (y de la portada, que se escribe a mano).
-  const generados = [territorios, comparativas, deducciones, guias, sueldoNeto, devuelve].map(d => d.generado).filter(Boolean);
+  const generados = [territorios, comparativas, deducciones, guias, sueldoNeto, sueldoSituacion, devuelve].map(d => d.generado).filter(Boolean);
   const anterior = leerRegistro();
   const conPortada = new Map(ficheros);
   conPortada.set("index.html", sinCR(readFileSync(join(WEB, "index.html"), "utf8")));
