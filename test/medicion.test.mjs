@@ -154,6 +154,21 @@ test("Google Analytics: solo con un ID de medición válido y nunca en la demo",
   assert.equal(A.gaActiva({ googleAnalytics: "G-ABC123XYZ9", demo: true }), false);
 });
 
+test("Microsoft Clarity: solo con un ID de proyecto válido y nunca en la demo", () => {
+  assert.equal(A.clarityActiva({}), false);
+  assert.equal(A.clarityActiva({ clarity: "" }), false);
+  assert.equal(A.clarityActiva({ clarity: "x.evil.com/" }), false);
+  assert.equal(A.clarityActiva({ clarity: "abc123xyz9" }), true);
+  assert.equal(A.clarityActiva({ clarity: "abc123xyz9", demo: true }), false);
+});
+
+test("Microsoft Clarity: consentimiento denegado por defecto y calculadora enmascarada", () => {
+  const src = readFileSync(new URL("../web/js/analitica.js", import.meta.url), "utf8");
+  assert.match(src, /clarity\("consentv2", \{ ad_Storage: "denied", analytics_Storage: "denied" \}\)/);
+  const index = readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  assert.match(index, /<main [^>]*id="contenido-principal"[^>]*data-clarity-mask="True"/);
+});
+
 test("Google Analytics: arranca con el Modo de consentimiento en «denegado»", () => {
   const src = readFileSync(new URL("../web/js/analitica.js", import.meta.url), "utf8");
   assert.match(src, /gtag\("consent", "default", \{[^}]*analytics_storage: "denied"/);
