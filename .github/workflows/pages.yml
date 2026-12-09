@@ -10,6 +10,11 @@ on:
       - "web/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      indexnow_todas:
+        description: "IndexNow: avisar de TODAS las URLs del sitemap (primera vez)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,3 +69,11 @@ jobs:
       - id: despliegue-2
         if: steps.despliegue.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # IndexNow (Bing y otros): avisa de las URLs indexables del sitemap nuevas o con lastmod
+      # cambiado desde el push anterior. Nunca hace fallar la publicación.
+      - name: Avisar a IndexNow
+        if: steps.despliegue.outcome == 'success' || steps.despliegue-2.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ "${{ inputs.indexnow_todas }}" = "true" ]; then node tools/indexnow.mjs --todas
+          else node tools/indexnow.mjs --desde "${{ github.event.before }}"; fi
