@@ -2,6 +2,27 @@
 # irpfsim :: deducciones de la cuota (régimen común)
 # =============================================================================
 
+# Deducción estatal por la compra de un vehículo eléctrico «enchufable» o de pila de combustible
+# (DA 58.ª.1 LIRPF) de una persona: 15 % del valor de adquisición (con gastos y tributos, sin las
+# ayudas públicas), con base máxima de 20.000 €. Solo si declara que el vehículo cumple los
+# requisitos de la DA 58.ª.2 (`vehiculo_da58`); el campo es el mismo `adquisicion_vehiculo_electrico`
+# de las deducciones autonómicas.
+da58_vehiculo <- function(p, P) {
+  dv <- P$estatal$deduccion_vehiculos_electricos
+  if (is.null(dv) || !isTRUE(p$vehiculo_da58)) return(0)
+  base <- min(dv$base_maxima_vehiculo,
+              max(0, (p$adquisicion_vehiculo_electrico %||% 0) - (p$ayudas_vehiculo_electrico %||% 0)))
+  base * dv$porcentaje
+}
+# ... y por los sistemas de recarga instalados (DA 58.ª.3): 15 % de lo pagado (sin efectivo ni
+# ayudas), con base máxima anual de 4.000 €.
+da58_recarga <- function(p, P) {
+  dv <- P$estatal$deduccion_vehiculos_electricos
+  if (is.null(dv)) return(0)
+  min(dv$base_maxima_punto_recarga, max(0, (p$recarga_vehiculo_electrico %||% 0) -
+                                          (p$ayudas_recarga_vehiculo_electrico %||% 0))) * dv$porcentaje
+}
+
 # Deducciones estatales sobre la cuota íntegra (art. 68 y DDTT).
 # Devuelve $total_estatal y $total_autonomico (parte de tramo autonómico).
 deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, personas = hogar$miembros) {
@@ -41,6 +62,13 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
     tot_est <- tot_est + ded_est
     tot_aut <- tot_aut + ded_aut
   }
+
+  # DA 58.ª LIRPF: vehículos eléctricos y puntos de recarga; se restan de la cuota íntegra estatal
+  # (apartado 5), una vez aplicadas las demás
+  ve <- sum(vapply(personas, function(m) da58_vehiculo(m, P), numeric(1)))
+  if (ve > 0) { det$vehiculo_electrico <- red2(ve); tot_est <- tot_est + ve }
+  pr <- sum(vapply(personas, function(m) da58_recarga(m, P), numeric(1)))
+  if (pr > 0) { det$recarga_vehiculo_electrico <- red2(pr); tot_est <- tot_est + pr }
 
   list(detalle = det, total_estatal = red2(tot_est), total_autonomico = red2(tot_aut))
 }
@@ -108,6 +136,15 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     menos el resto de deducciones autonómicas y la parte autonómica de las estatales);
 #     base_max_progenitores_descendientes (suma de bases imponibles de los declarantes y de los
 #     descendientes con mínimo); descendientes_con_minimo_min (Madrid, art. 14)
+#   excluye_flag_contribuyente: <campo> o lista: circunstancia(s) que impiden la deducción (Asturias, art. 12.1)
+#   limite_base_mas_campo: {campo, max}: base imponible (0435 + 0460) + ese campo del ámbito <= max (Asturias, art. 12.5)
+#   hijo_sin_convivencia_flag (con descendientes_menores_o_disc_rentas_max): flag del hijo que cuenta sin convivir
+#     (internado, art. 12.2.c); con ese parámetro los hijos con `convivencia_meses` < 6 (custodia compartida) no
+#     cuentan (12.6) y convivir con un descendiente sin derecho y con rentas > R hace perder la deducción (12.4)
+#   porcentaje_campo_hijo: prorrata_meses_edad_hijo: E (el hijo con esa edad a 31-12 cuenta `mes_nacimiento`/12 y
+#     deducción y límite se reducen igual), campo_ayudas (ayudas del hijo, restan tras el límite; Asturias, art. 14 bis.4-5)
+#   incompatible_por_hijo_con: id: incompatible con esa otra deducción respecto de los mismos hijos: por hijo se queda la
+#     de mayor importe (Asturias, art. 14 bis.7 y 14 duodecies.5)
 #   fija_por_persona_flag: `importe` por cada persona del núcleo familiar (declarantes y
 #     descendientes/ascendientes con mínimo) con `flag` (p. ej. enfermedad_celiaca) a TRUE
 #     `propio_sin_prorrateo`: solo el ámbito cuenta como propio (el cónyuge, solo en conjunta) y el
@@ -252,6 +289,9 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # una circunstancia o una lista de ellas (todas a la vez, p. ej. [primera_vivienda,
     # vivienda_protegida] en Extremadura, art. 8)
     for (rfc in unlist(g(d, "requiere_flag_contribuyente"))) if (!isTRUE(p[[rfc]])) return(FALSE)
+    # `excluye_flag_contribuyente`: no puede tener esa circunstancia (CyL, art. 6: «no sean usuarios
+    # de residencias públicas o concertadas de la Comunidad»)
+    for (efc in unlist(g(d, "excluye_flag_contribuyente"))) if (isTRUE(p[[efc]])) return(FALSE)
     # `requiere_trabajo_o_actividad`: la persona obtiene rendimientos del trabajo (también
     # pensiones) o de actividades económicas (Aragón, art. 110-14)
     if (isTRUE(g(d,"requiere_trabajo_o_actividad")) && is.null(p$trabajo) && is.null(p$actividades)) return(FALSE)
@@ -272,7 +312,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       (identical(tipo, "fija") && (!is.null(g(d,"requiere_familia_numerosa")) ||
          !is.null(g(d,"familia_numerosa_categoria")) || isTRUE(g(d,"requiere_monoparental")) ||
          !is.null(g(d,"descendientes_min")) || isTRUE(g(d,"requiere_dependiente_a_cargo")) ||
-         isTRUE(g(d,"requiere_familiar_discapacidad_65")) || isTRUE(g(d,"requiere_parto_multiple"))))
+         isTRUE(g(d,"requiere_familiar_discapacidad_65")) || isTRUE(g(d,"requiere_parto_multiple")) ||
+         !is.null(g(d,"requiere_hijo_con"))))
   }
   # Descendientes y ascendientes con discapacidad que dan derecho al mínimo por discapacidad
   # de la normativa estatal: los que generan el mínimo por descendientes o por ascendientes
@@ -320,6 +361,12 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     b <- base_puerta(d)
     # `base_ahorro_max`: la base imponible del ahorro no puede superar ese importe
     if (!is.null(g(d,"base_ahorro_max")) && base_ahorro > g(d,"base_ahorro_max")) return(FALSE)
+    # `limite_base_mas_campo: {campo, max}`: la suma de bases imponibles (0435 + 0460) y de ese
+    # campo de las personas del ámbito no puede pasar de `max` (Asturias, art. 12.5: anualidades
+    # por alimentos exentas)
+    lbc <- g(d, "limite_base_mas_campo")
+    if (!is.null(lbc) && base_imp + sum(vapply(ambito, function(p) p[[lbc$campo]] %||% 0, numeric(1))) > lbc$max)
+      return(FALSE)
     bmi <- g(d,"base_max_individual"); bmc <- g(d,"base_max_conjunta")
     # `base_max_municipio`: límites más altos si se reside en un municipio pequeño, y ninguno
     # para la familia numerosa si `sin_limite_familia_numerosa` (Extremadura, art. 12 bis)
@@ -374,8 +421,18 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # menores de edad o con discapacidad cuyas rentas anuales (`rentas_propias`) no pasan de R
     # (Asturias, art. 12.2: hijos menores, o mayores con discapacidad, con rentas <= 8.000 €)
     dmr <- g(d, "descendientes_menores_o_disc_rentas_max")
-    desc_n <- if (is.null(dmr)) desc else Filter(function(h)
-      ((h$edad %||% 99) < 18 || !identical(h$discapacidad %||% "no", "no")) && (h$rentas_propias %||% 0) <= dmr, desc)
+    # Con `dmr`, además (Asturias, art. 12): el descendiente tiene que convivir con el contribuyente
+    # (`convivencia_meses` >= 6; con menos es custodia compartida, art. 12.6) o, sin convivir, estar
+    # internado en un centro especializado (`hijo_sin_convivencia_flag`, art. 12.2.c); y la convivencia
+    # con un descendiente que no da derecho y tiene rentas > `dmr` hace perder la deducción (art. 12.4)
+    hsc <- g(d, "hijo_sin_convivencia_flag")
+    conv_h <- function(h) (h$convivencia_meses %||% 12) >= 6
+    interno_h <- function(h) !is.null(hsc) && isTRUE(h[[hsc]])
+    cualifica_h <- function(h) ((h$edad %||% 99) < 18 || !identical(h$discapacidad %||% "no", "no")) &&
+      (h$rentas_propias %||% 0) <= dmr && (conv_h(h) || interno_h(h))
+    if (!is.null(dmr) && any(vapply(desc, function(h) conv_h(h) && !interno_h(h) && !cualifica_h(h) &&
+                                    (h$rentas_propias %||% 0) > dmr, logical(1)))) return(FALSE)
+    desc_n <- if (is.null(dmr)) desc else Filter(cualifica_h, desc)
     nd <- if (is.null(emc)) length(desc_n) else sum(vapply(desc_n, function(h) (h$edad %||% 99) <= emc, logical(1)))
     # `descendientes_sin_deduccion: <id>`: no cuentan los descendientes que dan derecho a
     # la deducción <id> de la misma lista, si esta pasa sus puertas (C. Valenciana, art.
@@ -428,6 +485,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       if (!hay) return(FALSE)
     }
     if (isTRUE(g(d,"requiere_parto_multiple")) && !isTRUE(hogar$parto_multiple)) return(FALSE)
+    # `requiere_hijo_con: <flag>`: algún descendiente con esa circunstancia (CyL, art. 4.4.c: hijos
+    # de un parto múltiple o adopción simultánea de los dos años anteriores)
+    rhc <- g(d, "requiere_hijo_con")
+    if (!is.null(rhc) && !any(vapply(desc, function(h) isTRUE(h[[rhc]]), logical(1)))) return(FALSE)
     # algún descendiente o ascendiente que genera el mínimo por discapacidad y el de gastos de
     # asistencia (Andalucía, art. 18.3 Ley 5/2021)
     # `requiere_familiar_discapacidad_conviviente`: convive con un descendiente o ascendiente con
@@ -522,7 +583,7 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   for (d in da$lista) {
     if (isTRUE(g(d, "aplicar_al_final"))) next
     if (!pasa_puertas(d)) next
-    tipo <- g(d, "tipo"); val <- 0
+    tipo <- g(d, "tipo"); val <- 0; por_hijo <- list()
     porc <- g(d, "porcentaje") %||% 0
     lim  <- if (es_conj && !is.null(g(d, "limite_conjunta"))) g(d, "limite_conjunta") else g(d, "limite")
     campo <- g(d, "campo") %||% ""
@@ -569,6 +630,7 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
                            (!isTRUE(g(d, "gasto_solo_de_quien_cumple")) || pasa_personales(d, m))) v else 0 }
         else if (ind_compartido) v / n_prog else v
       }, numeric(1)))
+      gasto_bruto <- base
       # `pagos_min_pct_base_imponible`: solo hay deducción si el gasto supera ese porcentaje
       # de la base imponible general + la del ahorro (0435 + 0460) (Madrid, art. 8: 20 %)
       umb <- g(d, "pagos_min_pct_base_imponible")
@@ -606,6 +668,12 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         lim <- lim + max(0, length(desc) - 1) * lpa
         if (ind_compartido) lim <- lim / n_prog
       }
+      # `minora_deduccion_estatal_da58`: el límite baja en lo que da la deducción estatal de la DA 58.ª
+      # LIRPF por el mismo vehículo, la de este ejercicio (`vehiculo_da58`) y la ya practicada en otro
+      # (`deduccion_da58_otro_ejercicio`) (CyL, art. 9.g: «minorará el importe máximo de 4.000 euros»)
+      if (isTRUE(g(d, "minora_deduccion_estatal_da58")) && !is.null(lim))
+        lim <- max(0, lim - sum(vapply(ambito, function(p)
+          da58_vehiculo(p, P) + (p$deduccion_da58_otro_ejercicio %||% 0), numeric(1))))
       if (isTRUE(g(d, "minora_incremento_guarderia_estatal"))) {
         inc_g <- maternidad_estatal(hogar, P, modo, declarante_id)$incremento_guarderia
         if (!is.null(lim)) lim <- max(0, lim - inc_g)
@@ -618,17 +686,32 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         val <- min(val, sum(vapply(ambito, function(p) if (pasa_personales(d, p))
           min(porc * (p[[campo]] %||% 0), lim) else 0, numeric(1))))
       if (!is.null(lim) && !(isTRUE(g(d, "limite_por_declarante_en_conjunta")) && es_conj)) val <- min(val, lim)
+      # `limite_neto_ayudas: <campo>`: la deducción no pasa de lo pagado menos las ayudas públicas
+      # recibidas por ese concepto (CyL, art. 7.5: alquiler de jóvenes)
+      lna <- g(d, "limite_neto_ayudas")
+      if (!is.null(lna))
+        val <- min(val, max(0, gasto_bruto - sum(vapply(ambito, function(p) p[[lna]] %||% 0, numeric(1)))))
       tpc <- g(d, "limite_pct_cuota_autonomica")
       if (!is.null(tpc) && !is.na(cuota_integra_autonomica))
         val <- min(val, cuota_integra_autonomica * tpc)
 
     } else if (identical(tipo, "porcentaje_campo_hijo")) {
+      # `prorrata_meses_edad_hijo: E`: el hijo que tiene esa edad a 31-12 (el año en que cumple E) cuenta
+      # por los meses hasta su cumpleaños, `mes_nacimiento` incluido, sobre 12 (0 si no se informa), y la
+      # deducción y su límite se reducen en esa proporción; `campo_ayudas`: ayudas percibidas por ese
+      # hijo, que minoran la deducción una vez aplicado el límite (Asturias, art. 14 bis.4 y 5)
+      pme <- g(d, "prorrata_meses_edad_hijo"); campo_ay <- g(d, "campo_ayudas")
       for (h in desc) {
         if (!is.null(g(d,"edad_hijo_max")) && (h$edad %||% 99) > g(d,"edad_hijo_max")) next
         # `edad_hijo_min`: el año en que el hijo cumple esa edad (Castilla-La Mancha, art. 3 bis.3)
         if (!is.null(g(d,"edad_hijo_min")) && (h$edad %||% 99) < g(d,"edad_hijo_min")) next
+        fh <- if (!is.null(pme) && identical(as.numeric(h$edad %||% 99), as.numeric(pme)))
+          min(12, max(0, h$mes_nacimiento %||% 0)) / 12 else 1
         v <- (h[[campo]] %||% 0) * porc
         if (!is.null(lim)) v <- min(v, lim)
+        v <- v * fh
+        if (!is.null(campo_ay)) v <- max(0, v - (h[[campo_ay]] %||% 0))
+        if (!is.null(g(d, "incompatible_por_hijo_con"))) por_hijo[[as.character(h$id %||% length(por_hijo))]] <- v
         val <- val + v
       }
 
@@ -676,6 +759,17 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         for (k in seq_along(desc)) if (es_nacido(desc[[ord[k]]])) {
           val <- val + importe_por_orden(ipo, k) * f_hijo(desc[[ord[k]]])
         }
+        # `incremento_discapacidad_posterior: <flag>`: el hijo nacido en un ejercicio anterior (menor
+        # de cinco años) cuya discapacidad >= 33 % se reconoce en este ejercicio: se practica ahora el
+        # incremento (una vez más el importe) con el orden que tiene entre los hijos (CyL, art. 4.3)
+        idp <- g(d, "incremento_discapacidad_posterior")
+        if (!is.null(idp)) for (k in seq_along(desc)) {
+          h <- desc[[ord[k]]]
+          if (isTRUE(h[[idp]]) && !identical(h$discapacidad %||% "no", "no") && !es_nacido(h) &&
+              (h$edad %||% 99) <= 4 && !isTRUE(h$acogimiento_familiar) &&
+              !(!is.null(g(d, "excluye_hijos_con")) && isTRUE(h[[g(d, "excluye_hijos_con")]])))
+            val <- val + importe_por_orden(ipo, k)
+        }
         # con importes por orden, el incremento por parto múltiple solo si se fija
         # `importe_multiple` (La Rioja, art. 32.1: 60 € más por cada hijo)
         im_o <- g(d, "importe_multiple")
@@ -697,12 +791,19 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
             sum(vapply(nac_m, f_hijo, numeric(1))) else length(nac_m)
           val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im * n_m else im
         }
+        # `importes_parto_multiple`: importe TOTAL según el número de hijos del parto o adopción
+        # múltiple ({ "2": 500, "3+": 900 }); sustituye al cálculo anterior (Castilla-La Mancha,
+        # art. 1 Ley 8/2013: 100 / 500 / 900 € por partos de uno, dos, tres o más hijos)
+        ipm <- g(d, "importes_parto_multiple")
+        if (!is.null(ipm) && isTRUE(hogar$parto_multiple) && length(nacidos) >= 2)
+          val <- importe_por_orden(ipm, length(nacidos))
       }
 
     } else if (identical(tipo, "fija_por_hijo")) {
       hh <- Filter(function(h) (is.null(g(d,"edad_hijo_min")) || (h$edad %||% 99) >= g(d,"edad_hijo_min")) &&
                                (is.null(g(d,"edad_hijo_max")) || (h$edad %||% 99) <= g(d,"edad_hijo_max")) &&
-                               (is.null(g(d,"solo_hijos_con")) || isTRUE(h[[g(d,"solo_hijos_con")]])), desc)
+                               (is.null(g(d,"solo_hijos_con")) || isTRUE(h[[g(d,"solo_hijos_con")]])) &&
+                               !any(vapply(unlist(g(d,"excluye_hijos_con")), function(f) isTRUE(h[[f]]), logical(1))), desc)
       # `hijos_desde_orden: N`: solo cuentan a partir del N-ésimo (p. ej. 1.000 € desde el sexto)
       n_h <- max(0, length(hh) - ((g(d, "hijos_desde_orden") %||% 1) - 1))
       if (isTRUE(g(d, "duplica_hijo_discapacidad")))   # cada hijo con discapacidad >= 33 % cuenta dos veces
@@ -714,6 +815,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       # el hijo convive con los dos progenitores: incremento (Madrid, art. 5: 50 %)
       iap <- g(d, "incremento_ambos_progenitores")
       if (!is.null(iap) && n_prog > 1) val <- val * (1 + iap)
+      # reparto por hijo, para la incompatibilidad hijo a hijo (`incompatible_por_hijo_con`)
+      if (length(hh)) for (h in hh) por_hijo[[as.character(h$id %||% length(por_hijo))]] <- val / length(hh)
 
     } else if (identical(tipo, "fija_por_unidad")) {
       # `importe` por cada unidad de `campo` (viviendas, personas acogidas); una vivienda de la
@@ -807,10 +910,12 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       val <- min(val, max(0, lc$importe - usado))
       usado_comp[[lc$clave]] <- usado + val
     }
-    if (prorratea(d) && ind_compartido) val <- val / n_prog
+    if (prorratea(d) && ind_compartido) { val <- val / n_prog; por_hijo <- lapply(por_hijo, function(x) x / n_prog) }
     if (val > 0) cand[[length(cand) + 1]] <- list(id = g(d,"id") %||% "ded", val = val,
                                                   grupo = g(d, "grupo"),
-                                                  incompatible_con = g(d, "incompatible_con"))
+                                                  incompatible_con = g(d, "incompatible_con"),
+                                                  incompatible_por_hijo_con = g(d, "incompatible_por_hijo_con"),
+                                                  por_hijo = por_hijo)
   }
 
   sel <- list()
@@ -823,6 +928,25 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     }
     sel[[length(sel) + 1]] <- cc
   }
+  # `incompatible_por_hijo_con: id`: las dos deducciones son incompatibles respecto de los mismos
+  # descendientes (Asturias, art. 14 bis.7 y 14 duodecies.5; Manual: «por contribuyente y respecto de
+  # los mismos descendientes»): para cada hijo se queda la de mayor importe (empate: esta) y cada
+  # deducción pasa a valer la suma de los hijos que le tocan
+  for (k in seq_along(sel)) {
+    cc <- sel[[k]]; oid <- cc$incompatible_por_hijo_con
+    if (is.null(oid)) next
+    j <- which(vapply(sel, function(x) identical(x$id, oid), logical(1)))
+    if (!length(j)) next
+    ot <- sel[[j[1]]]
+    hijos_ids <- union(names(cc$por_hijo), names(ot$por_hijo))
+    va <- 0; vo <- 0
+    for (hid in hijos_ids) {
+      a <- cc$por_hijo[[hid]] %||% 0; b <- ot$por_hijo[[hid]] %||% 0
+      if (a >= b) va <- va + a else vo <- vo + b
+    }
+    sel[[k]]$val <- va; sel[[j[1]]]$val <- vo
+  }
+  sel <- Filter(function(x) x$val > 0, sel)
   # `incompatible_con: [ids]`: o se aplica esta deducción o las de la lista, la opción de mayor
   # importe (Andalucía, art. 11.5: nacimiento frente a familia numerosa del art. 14); empate: esta
   quitar <- character(0)
@@ -841,6 +965,26 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     det[[cc$id]] <- red2(cc$val); total <- total + cc$val
   }
 
+  # `porcentaje_de_deduccion` (partos o adopciones múltiples, CyL art. 4.4.a-b): un porcentaje de lo
+  # que sale de las deducciones del `grupo` indicado en `de_grupo` (nacimiento o adopción), según el
+  # número de hijos nacidos o adoptados en doce meses: los del ejercicio (`nacido_en_ejercicio` o
+  # edad 0) más los que tienen el flag `hijos_12_meses` (nacidos en el año anterior, dentro de los
+  # doce meses de otro). `porcentajes_por_numero` es una tabla como `importes_por_orden`; los hijos con
+  # `excluye_hijos_con` (ayuda autonómica de nacimiento concedida) no cuentan.
+  for (d in da$lista) {
+    if (!identical(g(d, "tipo"), "porcentaje_de_deduccion") || !pasa_puertas(d)) next
+    exh <- g(d, "excluye_hijos_con"); f12 <- g(d, "hijos_12_meses")
+    n_h <- sum(vapply(desc, function(h) {
+      if (!is.null(exh) && isTRUE(h[[exh]])) return(FALSE)
+      isTRUE(h$nacido_en_ejercicio) || (h$edad %||% 99) == 0 || (!is.null(f12) && isTRUE(h[[f12]]))
+    }, logical(1)))
+    pct <- importe_por_orden(g(d, "porcentajes_por_numero"), n_h)
+    base_d <- sum(vapply(Filter(function(cc) identical(cc$grupo, g(d, "de_grupo")) && !(cc$id %in% quitar), sel),
+                         function(cc) cc$val, numeric(1)))
+    val <- base_d * pct
+    if (val > 0) { det[[g(d, "id")]] <- red2(val); total <- total + val }
+  }
+
   # Segunda pasada: deducciones como % de la cuota íntegra autonómica.
   # Por defecto sobre la cuota ya minorada por las deducciones anteriores; con
   # `sobre_cuota_integra: true` sobre la cuota íntegra autonómica completa.
@@ -857,7 +1001,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
            else if (isTRUE(g(d, "sobre_cuota_liquida_autonomica")))
              max(0, cuota_integra_autonomica - total - deducciones_estatales_autonomicas)
            else base_cuota
-      val <- b * (g(d,"porcentaje") %||% 0)
+      # `porcentaje_por_nivel_zona`: porcentaje según el tipo de zona del municipio
+      # (`hogar$nivel_despoblacion`: riesgo / intensa / extrema; Castilla-La Mancha, art. 12 bis)
+      ppz <- g(d, "porcentaje_por_nivel_zona")
+      porc_z <- if (!is.null(ppz)) (ppz[[hogar$nivel_despoblacion %||% "riesgo"]] %||% ppz[["riesgo"]]) else (g(d,"porcentaje") %||% 0)
+      val <- b * porc_z
       lim <- if (es_conj && !is.null(g(d,"limite_conjunta"))) g(d,"limite_conjunta") else g(d,"limite")
       # `por_declarante_en_conjunta`: en conjunta, un límite por cada contribuyente que cumpla
       # (Cantabria, art. 2.11.5)

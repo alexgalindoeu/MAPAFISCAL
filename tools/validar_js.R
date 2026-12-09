@@ -5,15 +5,16 @@ source("R/cargar.R"); irpfsim_cargar(".")
 # Cada caso: función que devuelve list(js = <hogar en forma JS>, hogar = <irpfsim_hogar>)
 casos <- list()
 add <- function(id, territorio, uf, fnum, miembros_r, miembros_js, municipio = NULL, despoblada = FALSE,
-                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE) {
+                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE, nivel = "riesgo") {
   h <- nuevo_hogar(id, territorio, miembros_r, ejercicio, tipo_unidad_familiar = uf, familia_numerosa = fnum,
                    municipio_habitantes = municipio, zona_despoblada = despoblada,
                    familia_numerosa_reciente = fn_reciente, titulo_monoparental = titulo_mono,
-                   parto_multiple = parto_multiple)
+                   parto_multiple = parto_multiple, nivel_despoblacion = nivel)
   js <- list(territorio = territorio, ejercicio = ejercicio, tipoUnidadFamiliar = uf,
              familiaNumerosa = fnum, miembros = miembros_js)
   if (!is.null(municipio)) js$municipioHabitantes <- municipio
   if (despoblada) js$zonaDespoblada <- TRUE
+  if (nivel != "riesgo") js$nivelDespoblacion <- nivel
   if (fn_reciente) js$familiaNumerosaReciente <- TRUE
   if (titulo_mono != "no") js$tituloMonoparental <- titulo_mono
   if (parto_multiple) js$partoMultiple <- TRUE
@@ -852,6 +853,29 @@ add("ga_gemelos_renta_media", "ES-GA", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=60000,cotizacionesSs=3810)),
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
          list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# Castilla-La Mancha, nacimiento: 100 / 500 / 900 € según el parto sea de 1, 2 o 3+ hijos (art. 1)
+add("cm_nacimiento_trillizos", "ES-CM", "monoparental", "no",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h3","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=25000,cotizacionesSs=1587)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h3",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+add("cm_nacimiento_gemelos", "ES-CM", "monoparental", "no",
+    list(persona("d1","declarante",36, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)),
+         persona("h1","descendiente",0, nacido_en_ejercicio=TRUE),
+         persona("h2","descendiente",0, nacido_en_ejercicio=TRUE)),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=25000,cotizacionesSs=1587)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)), parto_multiple = TRUE)
+# La Rioja, cuotas de organizaciones agrarias en conjunta: 100 € por cada cónyuge que paga (art. 32.19)
+add("ri_agrarias_conjunta", "ES-RI", "biparental", "no",
+    list(do.call(persona, list("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), cuotas_organizacion_agraria=150)),
+         do.call(persona, list("d2","conyuge",43, trabajo=list(dinerarias=20000, cotizaciones_ss=1270), cuotas_organizacion_agraria=60))),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), cuotasOrganizacionAgraria=150),
+         list(id="d2",rol="conyuge",edad=43, trabajo=list(dinerarias=20000,cotizacionesSs=1270), cuotasOrganizacionAgraria=60)))
 # Galicia, gemelos con renta media y uno con discapacidad >= 33 %: 360 x 2 + 360 = 1.080 (art. 5.Dos.1 y 4)
 add("ga_gemelos_discapacidad", "ES-GA", "monoparental", "no",
     list(persona("d1","declarante",38, trabajo=list(dinerarias=60000, cotizaciones_ss=3810)),
@@ -870,6 +894,16 @@ add("cm_rural", "ES-CM", "ninguna", "no",
     list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
     list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
     municipio = 1200, despoblada = TRUE)
+# Castilla-La Mancha, residencia rural según el tipo de zona (art. 12 bis): intensa 20 %, extrema 25 % (< 2.000 hab.)
+for (nv in c("intensa", "extrema"))
+  add(paste0("cm_rural_", nv), "ES-CM", "ninguna", "no",
+      list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
+      list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
+      municipio = 1200, despoblada = TRUE, nivel = nv)
+add("cm_rural_2000_extrema", "ES-CM", "ninguna", "no",
+    list(persona("d1","declarante",50, trabajo=list(dinerarias=30000, cotizaciones_ss=1905))),
+    list(list(id="d1",rol="declarante",edad=50, trabajo=list(dinerarias=30000,cotizacionesSs=1905))),
+    municipio = 3500, despoblada = TRUE, nivel = "extrema")
 add("vc_despoblamiento", "ES-VC", "biparental", "no",
     list(persona("d1","declarante",40, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
          persona("d2","conyuge",38, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)),
@@ -1565,11 +1599,45 @@ add("as_equiparada_alquiler_concejo", "ES-AS", "monoparental", "no",
 # en conjunta y celíaca (propio sin prorrateo, hijo a partes iguales)
 add("as_mono_art12_alquiler", "ES-AS", "monoparental", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000),
-         persona("h1","descendiente",10, rentas_propias=9000),
+         persona("h1","descendiente",10, rentas_propias=7000),
          persona("h2","descendiente",22, discapacidad="33_64", rentas_propias=5000)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000),
-         list(id="h1",rol="descendiente",edad=10, rentasPropias=9000),
+         list(id="h1",rol="descendiente",edad=10, rentasPropias=7000),
          list(id="h2",rol="descendiente",edad=22, discapacidad="33_64", rentasPropias=5000)))
+# Asturias al 100 % (2026-12-09): art. 12 con custodia compartida (convivencia 0), hijo internado,
+# convivencia con un mayor con rentas <= 8.000 € y anualidades por alimentos exentas (base + 18.000 <= 45.000)
+add("as_mono_art12_extras", "ES-AS", "monoparental", "no",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000); d$anualidades_alimentos_exentas <- 18000; d},
+         persona("h1","descendiente",12, convivencia_meses=0),
+         {h <- persona("h2","descendiente",9, convivencia_meses=0); h$internado_centro <- TRUE; h},
+         persona("h3","descendiente",22, rentas_propias=5000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000, anualidadesAlimentosExentas=18000),
+         list(id="h1",rol="descendiente",edad=12, convivenciaMeses=0),
+         list(id="h2",rol="descendiente",edad=9, convivenciaMeses=0, internadoCentro=TRUE),
+         list(id="h3",rol="descendiente",edad=22, rentasPropias=5000)))
+add("as_mono_art12_alimentos_no", "ES-AS", "monoparental", "no",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000); d$anualidades_alimentos_exentas <- 20000; d$convive_otra_persona <- FALSE; d},
+         persona("h1","descendiente",10)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000, anualidadesAlimentosExentas=20000, conviveOtraPersona=FALSE),
+         list(id="h1",rol="descendiente",edad=10)))
+# Asturias al 100 %: gastos de 0 a 3 años en concejo en riesgo: hijo que cumple 3 en septiembre (9/12),
+# con 100 € de ayudas del Principado (1.000 x 9/12 - 100 = 650 > 600), y otro de 10 años (600 del art. 14 duodecies)
+add("as_guarderia_meses_ayudas", "ES-AS", "monoparental", "no",
+    list(persona("d1","declarante",35, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)),
+         {h <- persona("h1","descendiente",3); h$gastos_guarderia <- 4000; h$mes_nacimiento <- 9; h$ayudas_principado_guarderia <- 100; h},
+         persona("h2","descendiente",10)),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=22000,cotizacionesSs=1397)),
+         list(id="h1",rol="descendiente",edad=3, gastosGuarderia=4000, mesNacimiento=9, ayudasPrincipadoGuarderia=100),
+         list(id="h2",rol="descendiente",edad=10)), despoblada = TRUE)
+# Asturias al 100 %: gastos vitales en conjunta con cónyuges de tramos distintos (24 y 30 años: 2.000 + 1.500)
+add("as_vitales_tramos_distintos", "ES-AS", "biparental", "no",
+    list({d <- persona("d1","declarante",24, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d$gastos_vitales_joven <- 2500; d},
+         {d <- persona("d2","conyuge",30, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d$gastos_vitales_joven <- 3000; d}),
+    list(list(id="d1",rol="declarante",edad=24, trabajo=list(dinerarias=12000,cotizacionesSs=762), gastosVitalesJoven=2500),
+         list(id="d2",rol="conyuge",edad=30, trabajo=list(dinerarias=12000,cotizacionesSs=762), gastosVitalesJoven=3000)))
+add("as_vitales_edad_36", "ES-AS", "ninguna", "no",
+    list({d <- persona("d1","declarante",36, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)); d$gastos_vitales_joven <- 1500; d}),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=25000,cotizacionesSs=1587), gastosVitalesJoven=1500)))
 add("as_guarderia_concejo_30", "ES-AS", "monoparental", "no",
     list(persona("d1","declarante",35, trabajo=list(dinerarias=36000, cotizaciones_ss=2286)),
          {h <- persona("h1","descendiente",1); h$gastos_guarderia <- 4000; h}),
@@ -1756,6 +1824,54 @@ rap("rap_ri", "ES-RI", list(adquisicion_vehiculo_electrico = 20000, donativos_me
                             gastos_ela = 1000, cuotas_organizacion_agraria = 150))
 rap("rap_vc", "ES-VC", list(inversion_nueva_creacion = 5000, gastos_enfermedades_raras = 200, gastos_bucodental = 400,
                             gastos_salud_mental = 1000, gastos_gafas_lentillas = 200), bruto = 57000)
+
+# 5s. Castilla y León al 100 % (2026-12-09, docs/03 «Castilla y León al 100 %»): discapacidad del nacido,
+#     partos múltiples, gastos de adopción, Bono Nacimiento, alquiler rural con ayudas, vivienda y
+#     rehabilitación, patrimonio, DT 5.ª, movilidad con la DA 58.ª y residencias públicas
+clc <- function(id, miembros, uf = "monoparental", fnum = "no", ej = 2025) {
+  # miembros: list(list(id, rol, edad, campos = list(...), disc, trabajo))
+  mr <- lapply(miembros, function(m) {
+    do.call(persona, c(list(m$id, m$rol, m$edad, discapacidad = m$disc %||% "no",
+                            trabajo = m$trabajo, nacido_en_ejercicio = isTRUE(m$nacido)), m$campos))
+  })
+  mj <- lapply(miembros, function(m) {
+    x <- list(id = m$id, rol = m$rol, edad = m$edad)
+    if (!is.null(m$disc)) x$discapacidad <- m$disc
+    if (isTRUE(m$nacido)) x$nacidoEnEjercicio <- TRUE
+    if (!is.null(m$trabajo)) x$trabajo <- list(dinerarias = m$trabajo$dinerarias, cotizacionesSs = m$trabajo$cotizaciones_ss)
+    c(x, setNames(m$campos, camel_rap(names(m$campos))))
+  })
+  add(id, "ES-CL", uf, fnum, mr, mj, ejercicio = ej)
+}
+tr_cl <- function(b) list(dinerarias = b, cotizaciones_ss = round(b * 0.0635, 2))
+dcl <- function(campos = list(), edad = 30, bruto = 20000, id = "d1", rol = "declarante") list(id = id, rol = rol, edad = edad, trabajo = tr_cl(bruto), campos = campos)
+hcl <- function(id, edad, campos = list(), disc = NULL, nacido = FALSE) list(id = id, rol = "descendiente", edad = edad, campos = campos, disc = disc, nacido = nacido)
+clc("cl100_nac_disc", list(dcl(), hcl("h1", 0, disc = "33_64", nacido = TRUE)))
+clc("cl100_nac_disc_posterior", list(dcl(), hcl("h1", 2, list(discapacidad_reconocida_posterior = TRUE), disc = "33_64")))
+clc("cl100_gemelos", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)))
+clc("cl100_trillizos_pareja", list(dcl(), dcl(id = "d2", rol = "conyuge", edad = 31), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE),
+    hcl("h3", 0, nacido = TRUE)), uf = "biparental")
+clc("cl100_partos_12m", list(dcl(), hcl("h1", 1, list(nacimiento_12_meses = TRUE)), hcl("h2", 0, nacido = TRUE)))
+clc("cl100_partos_901_pareja", list(dcl(), dcl(id = "d2", rol = "conyuge", edad = 31), hcl("h1", 1, list(parto_multiple_anterior = TRUE)),
+    hcl("h2", 1, list(parto_multiple_anterior = TRUE))), uf = "biparental")
+clc("cl100_adopciones", list(dcl(), hcl("h1", 5, list(adopcion_inscrita = TRUE), nacido = TRUE),
+    hcl("h2", 3, list(adopcion_internacional = TRUE), nacido = TRUE)))
+clc("cl100_bono", list(dcl(), hcl("h1", 0, list(ayuda_nacimiento_cyl = TRUE), nacido = TRUE), hcl("h2", 5, list(adopcion_inscrita = TRUE, ayuda_nacimiento_cyl = TRUE), nacido = TRUE)))
+clc("cl100_alquiler_rural", list(dcl(list(alquiler_vivienda_pagos = 6000, vivienda_municipio_rural_cyl = TRUE))), uf = "ninguna")
+clc("cl100_alquiler_ayudas", list(dcl(list(alquiler_vivienda_pagos = 6000, vivienda_municipio_rural_cyl = TRUE, ayudas_alquiler_vivienda = 5800))), uf = "ninguna")
+clc("cl100_vivienda_joven", list(dcl(list(pagos_vivienda_joven_rural_cyl = 12000, primera_vivienda = TRUE, vivienda_nueva_construccion = TRUE,
+    vivienda_municipio_rural_cyl = TRUE, vivienda_valor_menor_150000 = TRUE, vivienda_desde_2023 = TRUE, patrimonio_aumenta_inversion = TRUE))), uf = "ninguna")
+clc("cl100_rehabilitaciones", list(dcl(list(rehabilitacion_subvencionada_cyl = 25000, rehabilitacion_alquiler_rural_cyl = 30000,
+    rehabilitada_municipio_rural_cyl = TRUE, rehabilitada_valor_menor_150000 = TRUE, rehabilitada_alquiler_cumple_cyl = TRUE,
+    pagos_vivienda_nueva_construccion_cyl = 10000, primera_vivienda = TRUE, vivienda_visado_2011_2012 = TRUE), bruto = 80000)), uf = "ninguna")
+clc("cl100_patrimonio", list(dcl(list(inversion_patrimonio_cyl = 5000, donativos_fundaciones_cyl = 1000))), uf = "ninguna")
+clc("cl100_movilidad_sin_estatal", list(dcl(list(adquisicion_vehiculo_electrico = 30000))), uf = "ninguna")
+clc("cl100_movilidad_da58", list(dcl(list(adquisicion_vehiculo_electrico = 30000, vehiculo_da58 = TRUE, ayudas_vehiculo_electrico = 5000,
+    recarga_vehiculo_electrico = 5000))), uf = "ninguna")
+clc("cl100_movilidad_otro_ejercicio", list(dcl(list(adquisicion_vehiculo_electrico = 30000, deduccion_da58_otro_ejercicio = 2000))), uf = "ninguna")
+clc("cl100_disc_residencia", list(dcl(list(usuario_residencia_publica = TRUE), edad = 70, bruto = 18000), dcl(edad = 70, bruto = 18000, id = "d2", rol = "conyuge")),
+    uf = "biparental")
+clc("cl100_gemelos_2026", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)), ej = 2026)
 
 out <- lapply(casos, function(c) list(
   js = c$js,

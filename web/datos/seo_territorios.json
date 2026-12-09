@@ -232,7 +232,7 @@
    },
    "deducciones": {
     "modeladas": 27,
-    "provisionales": 8,
+    "provisionales": 1,
     "pendientes": 8
    }
   },
@@ -527,7 +527,7 @@
    },
    "deducciones": {
     "modeladas": 27,
-    "provisionales": 6,
+    "provisionales": 3,
     "pendientes": 4
    }
   },
@@ -586,9 +586,9 @@
     "fuente_autonomica": null
    },
    "deducciones": {
-    "modeladas": 18,
-    "provisionales": 1,
-    "pendientes": 7
+    "modeladas": 28,
+    "provisionales": 0,
+    "pendientes": 0
    }
   },
   "ES-CT": {
@@ -1013,7 +1013,7 @@
    },
    "deducciones": {
     "modeladas": 21,
-    "provisionales": 4,
+    "provisionales": 3,
     "pendientes": 8
    }
   },

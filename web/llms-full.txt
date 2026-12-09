@@ -329,18 +329,18 @@ Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). 
 
 ### ¿Qué deducciones tiene la renta en Castilla y León?
 
-Además de las estatales, Castilla y León tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por nacimiento o adopción de hijos, por familia numerosa y por arrendamiento de vivienda habitual por jóvenes. La página de deducciones de Castilla y León las recoge con su cuantía y su límite.
+Además de las estatales, Castilla y León tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por familia numerosa y por cuotas a la Seguridad Social de empleados del hogar. La página de deducciones de Castilla y León las recoge con su cuantía y su límite.
 
 ## Deducciones autonómicas de Castilla y León en la renta 2025
 
 URL: https://mapafiscal.es/irpf/castilla-y-leon/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
-En resumen: Castilla y León tiene en la renta de 2025 (la que se presenta en 2026) estas 5 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento o adopción de hijos y familia numerosa, entre otras). La tabla recoge la cuantía y el límite de cada una.
+En resumen: Castilla y León tiene en la renta de 2025 (la que se presenta en 2026) estas 2 deducciones autonómicas con importe publicado en Mapafiscal (familia numerosa y cuotas a la seguridad social de empleados del hogar). La tabla recoge la cuantía y el límite de cada una.
 
 ### ¿Qué deducciones autonómicas hay en Castilla y León en la renta 2025?
 
-Mapafiscal recoge estas 5 deducciones autonómicas de Castilla y León para la declaración de la renta de 2025 (la que se presenta en 2026): por nacimiento o adopción de hijos (de 1.010 € a 2.351 € o de 1.420 € a 3.300 € por hijo nacido o adoptado); por familia numerosa (600 €, 1.500 € o 2.500 €; 1.000 € por hijo); por arrendamiento de vivienda habitual por jóvenes (20 % de lo pagado); por cuotas a la Seguridad Social de empleados del hogar (15 % del gasto) y por contribuyentes con discapacidad (300 € o 656 €). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+Mapafiscal recoge estas 2 deducciones autonómicas de Castilla y León para la declaración de la renta de 2025 (la que se presenta en 2026): por familia numerosa (600 €, 1.500 € o 2.500 €; 1.000 € por hijo) y por cuotas a la Seguridad Social de empleados del hogar (15 % del gasto). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
 
 ### ¿Cómo se aplican las deducciones autonómicas de Castilla y León?
 
@@ -1707,7 +1707,7 @@ Lo que rebaja la cuota del IRPF cada situación personal o familiar, en los 19 t
 ## ¿Cuánto me devuelve Hacienda por tener un hijo? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/hijo/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, tener un hijo rebaja la cuota del IRPF de 2025 entre 910 € (Extremadura) y 2.336 € (Cantabria), según el territorio.
 

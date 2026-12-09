@@ -151,3 +151,16 @@ test_that("Castilla-La Mancha: donativos, sociedades mercantiles y economía soc
   expect_equal(ded_rapido_cm(list(inversion_nueva_creacion = 30000))$inversion_sociedades_mercantiles, 4000)
   expect_equal(ded_rapido_cm(list(inversion_economia_social = 10000))$inversion_economia_social, 2000)
 })
+
+test_that("CLM: nacimiento 100 / 500 / 900 € según el parto sea de 1, 2 o 3+ hijos (art. 1)", {
+  nac <- function(n, multiple) {
+    hijos <- lapply(seq_len(n), function(i) persona(paste0("h", i), "descendiente", 0, nacido_en_ejercicio = TRUE))
+    h <- nuevo_hogar("v", "ES-CM", c(list(persona("d1","declarante",36,
+      trabajo=list(dinerarias=25000, cotizaciones_ss=1587))), hijos),
+      tipo_unidad_familiar="monoparental", parto_multiple = multiple)
+    liquidar(h, modo="individual")$deducciones_autonomicas$detalle$nacimiento_adopcion
+  }
+  expect_equal(nac(1, FALSE), 100)
+  expect_equal(nac(2, TRUE), 500)
+  expect_equal(nac(3, TRUE), 900)
+})

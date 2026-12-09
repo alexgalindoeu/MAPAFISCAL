@@ -596,6 +596,36 @@
    "regimen": "comun",
    "fichas": [
     {
+     "titulo": "Para familias monoparentales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/familias-monoparentales.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 12 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "familias_monoparentales",
+       "norma": "Art. 12 DL 2/2014 Asturias",
+       "tipo": "fija",
+       "importe": 500,
+       "requiere_monoparental": true,
+       "descendientes_min": 1,
+       "hijo_sin_convivencia_flag": "internado_centro",
+       "excluye_flag_contribuyente": "convive_otra_persona",
+       "descendientes_menores_o_disc_rentas_max": 8000,
+       "suma_bases": "imponibles",
+       "base_max_individual": 45000,
+       "base_max_conjunta": 45000,
+       "limite_base_mas_campo": {
+        "campo": "anualidades_alimentos_exentas",
+        "max": 45000
+       }
+      }
+     ]
+    },
+    {
      "titulo": "Por partos múltiples o por dos o más adopciones constituidas en la misma fecha",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/partos-multiples-dos-adopciones-constituidas-fecha.html",
      "boe": [
@@ -613,6 +643,75 @@
        "importe": 1000,
        "importe_multiple": 0,
        "requiere_parto_multiple": true,
+       "prorratea_progenitores": true
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de descendientes en centros de cero a tres años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-descendientes-centros-cero-tres-anos.html",
+     "boe": [
+      "BOE-A-2026-2888",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 bis DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_descendientes_0_3",
+       "norma": "Art. 14 bis DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.15,
+       "limite": 500,
+       "edad_hijo_max": 3,
+       "prorrata_meses_edad_hijo": 3,
+       "campo_ayudas": "ayudas_principado_guarderia",
+       "suma_bases": "imponibles",
+       "base_max_individual": 26000,
+       "base_max_conjunta": 37000,
+       "incompatible_por_hijo_con": "cuidado_descendientes_hasta_25",
+       "grupo": "gastos_0_3_as"
+      },
+      {
+       "id": "gastos_descendientes_0_3_concejos_despoblamiento",
+       "norma": "Art. 14 bis DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_guarderia",
+       "porcentaje": 0.3,
+       "limite": 1000,
+       "edad_hijo_max": 3,
+       "prorrata_meses_edad_hijo": 3,
+       "campo_ayudas": "ayudas_principado_guarderia",
+       "requiere_zona_despoblada": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
+       "incompatible_por_hijo_con": "cuidado_descendientes_hasta_25",
+       "grupo": "gastos_0_3_as"
+      }
+     ]
+    },
+    {
+     "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/cuidado-descendientes-adoptados-hasta-25-edad.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 duodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "cuidado_descendientes_hasta_25",
+       "norma": "Art. 14 duodecies DL 2/2014 Asturias",
+       "tipo": "fija_por_hijo",
+       "importe": 600,
+       "edad_hijo_max": 25,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000,
        "prorratea_progenitores": true
       }
      ]
@@ -702,6 +801,148 @@
        "porcentaje": 1,
        "limite": 1000,
        "grupo": "vivienda_protegida_as"
+      }
+     ]
+    },
+    {
+     "titulo": "Por certificación de la gestión forestal sostenible",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/certificacion-gestion-forestal-sostenible.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "certificacion_forestal_sostenible",
+       "norma": "Art. 14 DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_certificacion_forestal",
+       "porcentaje": 0.3,
+       "limite": 1000
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición de vehículos eléctricos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-vehiculos-electricos.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 undecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "vehiculos_electricos",
+       "norma": "Art. 14 undecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "adquisicion_vehiculo_electrico",
+       "porcentaje": 0.15,
+       "base_maxima": 50000
+      }
+     ]
+    },
+    {
+     "titulo": "Por los gastos vitales en que incurran los contribuyentes de hasta 35 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-vitales-que-incurran-contribuyentes-anos.html",
+     "boe": [
+      "BOE-A-2025-3124",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 sexdecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_vitales_hasta_25",
+       "norma": "Art. 14 sexdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_vitales_joven",
+       "porcentaje": 1,
+       "limite": 2000,
+       "edad_max": 27,
+       "gasto_solo_de_quien_cumple": true,
+       "limite_por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 28000,
+       "base_max_conjunta": 28000
+      },
+      {
+       "id": "gastos_vitales_26_30",
+       "norma": "Art. 14 sexdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_vitales_joven",
+       "porcentaje": 1,
+       "limite": 1500,
+       "edad_min": 27,
+       "edad_max": 32,
+       "gasto_solo_de_quien_cumple": true,
+       "limite_por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 28000,
+       "base_max_conjunta": 28000
+      },
+      {
+       "id": "gastos_vitales_31_35",
+       "norma": "Art. 14 sexdecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_vitales_joven",
+       "porcentaje": 1,
+       "limite": 1000,
+       "edad_min": 32,
+       "edad_max": 37,
+       "gasto_solo_de_quien_cumple": true,
+       "limite_por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 28000,
+       "base_max_conjunta": 28000
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/inversion-adquisicion-acciones-participaciones-sociales-creacion.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 octodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_entidades_nueva_creacion",
+       "norma": "Art. 14 octodecies DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_nueva_creacion",
+       "porcentaje": 0.3,
+       "limite": 6000
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos derivados de la enfermedad celíaca diagnosticada",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/gastos-derivados-enfermedad-celiaca-diagnosticada.html",
+     "boe": [
+      "BOE-A-2026-2888",
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 novodecies DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "enfermedad_celiaca",
+       "norma": "Art. 14 novodecies DL 2/2014 Asturias",
+       "tipo": "fija_por_persona_flag",
+       "flag": "enfermedad_celiaca",
+       "importe": 100,
+       "propio_sin_prorrateo": true,
+       "prorratea_progenitores": false,
+       "suma_bases": "imponibles",
+       "base_max_individual": 35000,
+       "base_max_conjunta": 45000
       }
      ]
     }
@@ -1612,6 +1853,32 @@
    "regimen": "comun",
    "fichas": [
     {
+     "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/nacimiento-adopcion-hijos.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 1 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "nacimiento_adopcion",
+       "norma": "Art. 1 Ley 8/2013 CLM",
+       "tipo": "fija_por_hijo_nacido",
+       "importe": 100,
+       "importes_parto_multiple": {
+        "2": 500,
+        "3+": 900
+       },
+       "anios_ventana": 1,
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
      "titulo": "Por familia numerosa",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/familia-numerosa.html",
      "boe": [
@@ -1748,6 +2015,59 @@
      ]
     },
     {
+     "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "residencia_zona_rural_menos_2000",
+       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
+       "tipo": "porcentaje_cuota_autonomica",
+       "porcentaje": 0.15,
+       "porcentaje_por_nivel_zona": {
+        "riesgo": 0.15,
+        "intensa": 0.2,
+        "extrema": 0.25
+       },
+       "sobre_cuota_integra": true,
+       "requiere_zona_despoblada": true,
+       "municipio_hab_max": 1999
+      }
+     ]
+    },
+    {
+     "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "residencia_zona_rural_2000_5000",
+       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
+       "tipo": "porcentaje_cuota_autonomica",
+       "porcentaje": 0.1,
+       "porcentaje_por_nivel_zona": {
+        "riesgo": 0.1,
+        "intensa": 0.15,
+        "extrema": 0.2
+       },
+       "sobre_cuota_integra": true,
+       "requiere_zona_despoblada": true,
+       "municipio_hab_min": 2000,
+       "municipio_hab_max": 4999
+      }
+     ]
+    },
+    {
      "titulo": "Por cantidades donadas para la cooperación internacional al desarrollo y a las entidades para la lucha contra la pobreza, la exclusión social y la ayuda a personas con discapacidad",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/cantidades-donadas-cooperacion-internacional-desarrollo.html",
      "boe": [
@@ -1815,7 +2135,10 @@
         "1": 1010,
         "2": 1475,
         "3+": 2351
-       }
+       },
+       "duplica_hijo_discapacidad": true,
+       "incremento_discapacidad_posterior": "discapacidad_reconocida_posterior",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
       },
       {
        "id": "nacimiento_adopcion_medio_rural",
@@ -1828,7 +2151,10 @@
         "3+": 3300
        },
        "municipio_hab_max": 5000,
-       "grupo": "nacimiento_cyl"
+       "grupo": "nacimiento_cyl",
+       "duplica_hijo_discapacidad": true,
+       "incremento_discapacidad_posterior": "discapacidad_reconocida_posterior",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
       }
      ]
     },
@@ -1892,12 +2218,14 @@
 
      ],
      "normas": [
-      "Art. 7.4 y 10.1 DL 1/2013 CyL"
+      "Art. 7.4 y 10.1 DL 1/2013 CyL",
+      "Art. 7.5 y 10.1 DL 1/2013 CyL"
      ],
      "supuestos": [
       {
        "id": "arrendamiento_vivienda_habitual_joven",
        "norma": "Art. 7.4 y 10.1 DL 1/2013 CyL",
+       "grupo": "arrendamiento_cyl",
        "tipo": "porcentaje_campo",
        "campo": "alquiler_vivienda_pagos",
        "porcentaje": 0.2,
@@ -1905,7 +2233,23 @@
        "edad_max": 36,
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
-       "base_max_conjunta": 31500
+       "base_max_conjunta": 31500,
+       "limite_neto_ayudas": "ayudas_alquiler_vivienda"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_joven_medio_rural",
+       "norma": "Art. 7.5 y 10.1 DL 1/2013 CyL",
+       "grupo": "arrendamiento_cyl",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.25,
+       "limite": 612,
+       "edad_max": 36,
+       "requiere_flag_contribuyente": "vivienda_municipio_rural_cyl",
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500,
+       "limite_neto_ayudas": "ayudas_alquiler_vivienda"
       }
      ]
     },
@@ -1993,7 +2337,8 @@
        "edad_min": 65,
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
-       "base_max_conjunta": 31500
+       "base_max_conjunta": 31500,
+       "excluye_flag_contribuyente": "usuario_residencia_publica"
       },
       {
        "id": "contribuyente_discapacidad_65_grado_65",
@@ -2004,7 +2349,8 @@
        "edad_min": 65,
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
-       "base_max_conjunta": 31500
+       "base_max_conjunta": 31500,
+       "excluye_flag_contribuyente": "usuario_residencia_publica"
       },
       {
        "id": "contribuyente_discapacidad_menor_65_grado_65",
@@ -2013,6 +2359,199 @@
        "importe": 300,
        "requiere_discapacidad_grado": "65_mas",
        "edad_max": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500,
+       "excluye_flag_contribuyente": "usuario_residencia_publica"
+      }
+     ]
+    },
+    {
+     "titulo": "Por partos o adopciones múltiples",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/partos-adopciones-multiples.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4.4.a y b DL 1/2013 CyL",
+      "Art. 4.4.c DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "partos_adopciones_multiples",
+       "norma": "Art. 4.4.a y b DL 1/2013 CyL",
+       "tipo": "porcentaje_de_deduccion",
+       "de_grupo": "nacimiento_cyl",
+       "porcentajes_por_numero": {
+        "2": 0.5,
+        "3+": 1
+       },
+       "hijos_12_meses": "nacimiento_12_meses",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
+      },
+      {
+       "id": "partos_multiples_901",
+       "norma": "Art. 4.4.c DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 901,
+       "requiere_hijo_con": "parto_multiple_anterior"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de adopción",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/gastos-adopcion.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4.5.a DL 1/2013 CyL",
+      "Art. 4.5.b DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_adopcion",
+       "norma": "Art. 4.5.a DL 1/2013 CyL",
+       "tipo": "fija_por_hijo",
+       "importe": 784,
+       "solo_hijos_con": "adopcion_inscrita",
+       "excluye_hijos_con": [
+        "adopcion_internacional",
+        "ayuda_nacimiento_cyl"
+       ]
+      },
+      {
+       "id": "gastos_adopcion_internacional",
+       "norma": "Art. 4.5.b DL 1/2013 CyL",
+       "tipo": "fija_por_hijo",
+       "importe": 3625,
+       "solo_hijos_con": "adopcion_internacional",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición o rehabilitación de vivienda habitual por jóvenes en el medio rural",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-rehabilitacion-vivienda-habitual-jovenes-rural.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7.1, 7.6 y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "adquisicion_rehabilitacion_vivienda_joven_rural",
+       "norma": "Arts. 7.1, 7.6 y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_vivienda_joven_rural_cyl",
+       "porcentaje": 0.15,
+       "base_maxima": 10000,
+       "edad_max": 36,
+       "gasto_solo_de_quien_cumple": true,
+       "requiere_flag_contribuyente": [
+        "primera_vivienda",
+        "vivienda_nueva_construccion",
+        "vivienda_municipio_rural_cyl",
+        "vivienda_valor_menor_150000",
+        "vivienda_desde_2023",
+        "patrimonio_aumenta_inversion"
+       ],
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Por actuaciones de rehabilitación subvencionadas en el marco de planes estatales o autonómicos de vivienda",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/actuaciones-rehabilitacion-subvencionadas.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7.2 y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "rehabilitacion_subvencionada",
+       "norma": "Arts. 7.2 y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "rehabilitacion_subvencionada_cyl",
+       "porcentaje": 0.15,
+       "base_maxima": 20000
+      }
+     ]
+    },
+    {
+     "titulo": "Por rehabilitación de viviendas en el medio rural destinadas a su alquiler",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/rehabilitacion-viviendas-medio-rural-destinadas-alquiler.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7.3, 7.6 y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "rehabilitacion_medio_rural_alquiler",
+       "norma": "Arts. 7.3, 7.6 y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "rehabilitacion_alquiler_rural_cyl",
+       "porcentaje": 0.15,
+       "base_maxima": 20000,
+       "requiere_flag_contribuyente": [
+        "rehabilitada_municipio_rural_cyl",
+        "rehabilitada_valor_menor_150000",
+        "rehabilitada_alquiler_cumple_cyl"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición de vivienda de nueva construcción para residencia habitual",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-vivienda-nueva-construccion-residencia-habitual.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "DT 5.ª DL 1/2008 CyL, vigente por la DD única.3 DL 1/2013"
+     ],
+     "supuestos": [
+      {
+       "id": "vivienda_nueva_construccion",
+       "norma": "DT 5.ª DL 1/2008 CyL, vigente por la DD única.3 DL 1/2013",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_vivienda_nueva_construccion_cyl",
+       "porcentaje": 0.075,
+       "base_maxima": 9040,
+       "requiere_flag_contribuyente": [
+        "primera_vivienda",
+        "vivienda_visado_2011_2012"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por cantidades invertidas en la recuperación del patrimonio histórico, cultural y natural de Castilla y León",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-invertidas-recuperacion-patrimonio-historico-natural.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 9.a-b y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "recuperacion_patrimonio_historico_natural",
+       "norma": "Arts. 9.a-b y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_patrimonio_cyl",
+       "porcentaje": 0.15,
+       "base_max_compartida": {
+        "clave": "donaciones_cyl",
+        "pct_base_liquidable": 0.1
+       },
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
        "base_max_conjunta": 31500
@@ -2079,6 +2618,28 @@
         "clave": "donaciones_cyl",
         "pct_base_liquidable": 0.1
        }
+      }
+     ]
+    },
+    {
+     "titulo": "Para el fomento de la movilidad sostenible",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 9.g DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "movilidad_sostenible",
+       "norma": "Art. 9.g DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "adquisicion_vehiculo_electrico",
+       "porcentaje": 0.15,
+       "limite": 4000,
+       "valor_max_base": 40000,
+       "minora_deduccion_estatal_da58": true
       }
      ]
     }
@@ -3895,6 +4456,27 @@
        "campo": "gastos_ela",
        "porcentaje": 0.5,
        "limite": 2000
+      }
+     ]
+    },
+    {
+     "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-rioja/cuotas-satisfechas-organizaciones-profesionales-agrarias.html",
+     "boe": [
+      "BOE-A-2017-13750"
+     ],
+     "normas": [
+      "Art. 32.19 Ley 10/2017 La Rioja"
+     ],
+     "supuestos": [
+      {
+       "id": "cuotas_organizaciones_agrarias",
+       "norma": "Art. 32.19 Ley 10/2017 La Rioja",
+       "tipo": "porcentaje_campo",
+       "campo": "cuotas_organizacion_agraria",
+       "porcentaje": 1,
+       "limite": 100,
+       "limite_por_declarante_en_conjunta": true
       }
      ]
     }

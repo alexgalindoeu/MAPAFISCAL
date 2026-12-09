@@ -49,7 +49,7 @@
   }
   function estadoInicial() {
     return {
-      territorio: "ES-MD", municipio: "", despoblada: false,
+      territorio: "ES-MD", municipio: "", despoblada: false, nivelDespoblacion: "riesgo",
       pareja: "no", ver: "d1",
       personas: { d1: personaInicial(32000), d2: personaInicial(0) },
       hijos: [], ascendientes: [],
@@ -181,8 +181,9 @@
       const m = { id: "h" + (i + 1), rol: "descendiente", edad, rentasPropias: pos(h.rentas), nacidoEnEjercicio: edad === 0 };
       if (["33_64", "65_mas"].includes(h.discapacidad)) m.discapacidad = h.discapacidad;
       if (h.compartida) m.convivenciaMeses = 0;      // custodia compartida: el mínimo se reparte (factor 0,5)
+      if (pos(h.mesNacimiento) >= 1 && pos(h.mesNacimiento) <= 12) m.mesNacimiento = Math.round(pos(h.mesNacimiento));   // mes de nacimiento (Asturias, art. 14 bis.4)
       for (const f of Object.keys(FLAGS_PERSONA)) if (h[camel(f)] === true) m[camel(f)] = true;
-      if (m.adopcionInternacional) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
+      if (m.adopcionInternacional || m.adopcionInscrita) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
       if (pos(h.anioAdopcion) > 1900) m.anioAdopcion = Math.round(pos(h.anioAdopcion));   // Navarra: año de inscripción
       for (const [c, v] of Object.entries(h.gastos || {})) if (pos(v) > 0) m[camel(c)] = pos(v);
       // días del año con menos de 6 años (Illes Balears, art. 6 bis.5): solo del nacido, adoptado o
@@ -205,6 +206,7 @@
       familiaNumerosaReciente: fn !== "no" && !!e.fnReciente,
       municipioHabitantes: Number.isFinite(hab) && hab > 0 ? hab : null,
       zonaDespoblada: !!e.despoblada,
+      nivelDespoblacion: e.despoblada && ["intensa", "extrema"].includes(e.nivelDespoblacion) ? e.nivelDespoblacion : "no",
       tituloMonoparental: hijos.length && ["general", "especial"].includes(e.tituloMonoparental) ? e.tituloMonoparental : "no",
       miembros
     };
@@ -217,7 +219,7 @@
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
-    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "diasMenorSeis"]);
+    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento", "diasMenorSeis"]);
   function personaDesdeMiembro(m) {
     const p = personaInicial(0);
     if (!m) return p;
@@ -287,6 +289,7 @@
     e.territorio = h.territorio || e.territorio;
     e.municipio = h.municipioHabitantes != null ? String(h.municipioHabitantes) : "";
     e.despoblada = !!h.zonaDespoblada;
+    e.nivelDespoblacion = ["intensa", "extrema"].includes(h.nivelDespoblacion) ? h.nivelDespoblacion : "riesgo";
     e.pareja = d2 ? "si" : "no";
     e.personas.d1 = personaDesdeMiembro(d1);
     e.personas.d2 = d2 ? personaDesdeMiembro(d2) : personaInicial(0);
@@ -294,6 +297,7 @@
     e.hijos = ms.filter(m => m.rol === "descendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no",
       compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
       ...(m.anioAdopcion != null ? { anioAdopcion: n(m.anioAdopcion) } : {}),
+      ...(m.mesNacimiento != null ? { mesNacimiento: n(m.mesNacimiento) } : {}),
       ...(m.diasMenorSeis != null ? { diasMenorSeis: n(m.diasMenorSeis) } : {}),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
@@ -432,7 +436,9 @@
     inversion_nueva_creacion: "Inversión en acciones de empresas nuevas o que amplían capital, con sede en tu comunidad",
     gastos_certificacion_forestal: "Certificación de gestión forestal sostenible de tus montes",
     adquisicion_vehiculo_electrico: "Compra de un vehículo eléctrico o híbrido enchufable nuevo (lo pagado este año, sin ayudas)",
-    gastos_vitales_joven: "Gastos de vivienda, suministros, estudios, transporte, tecnología, deporte y cultura, si tienes 35 años o menos",
+    gastos_vitales_joven: "Gastos de vivienda, suministros, estudios, transporte, tecnología, deporte y cultura hechos con 35 años o menos (si cumples 36 este año, solo los anteriores a tu cumpleaños)",
+    ayudas_principado_guarderia: "Ayudas del Principado de Asturias recibidas este año por el cuidado de este hijo (conciliación, 0 a 3 años)",
+    anualidades_alimentos_exentas: "Anualidades por alimentos exentas que recibes para tus hijos (fijadas por resolución judicial)",
     donativos_tercer_sector: "Donativos a entidades del tercer sector de acción social",
     donativos_ecologicos: "Donativos a entidades de defensa del medio ambiente de tu comunidad",
     donativos_patrimonio_cultural: "Donativos para conservar el patrimonio cultural o histórico de tu comunidad",
@@ -460,7 +466,15 @@
     empleo_incremento_plantilla: "Empleos creados en la empresa en la que inviertes: aumento de plantilla (personas/año)",
     empleo_contratos_autonomos_dependientes: "Contratos con autónomos económicamente dependientes de esa empresa",
     empleo_altas_familiares_colaboradores: "Altas de familiares colaboradores en esa empresa",
-    gastos_gafas_lentillas: "Gafas graduadas, lentillas y líquidos de limpieza"
+    gastos_gafas_lentillas: "Gafas graduadas, lentillas y líquidos de limpieza",
+    ayudas_alquiler_vivienda: "Ayudas públicas que has cobrado por el alquiler de este año (por ejemplo, el bono alquiler joven)",
+    pagos_vivienda_joven_rural_cyl: "Compra o rehabilitación de tu primera vivienda en un municipio pequeño, si tienes menos de 36 años: lo pagado este año (con la hipoteca: capital, intereses y gastos), hasta 10.000 €",
+    rehabilitacion_subvencionada_cyl: "Obras de eficiencia energética, ahorro de agua o accesibilidad de tu vivienda habitual con subvención de un plan de vivienda: lo pagado, si cobras la subvención este año",
+    rehabilitacion_alquiler_rural_cyl: "Rehabilitación de una vivienda de un municipio pequeño para alquilarla (hasta 300 € al mes): lo pagado en las obras",
+    inversion_patrimonio_cyl: "Obras de restauración o rehabilitación de inmuebles de interés cultural, o actuaciones en espacios naturales protegidos (Red Natura 2000), de tu propiedad en Castilla y León",
+    pagos_vivienda_nueva_construccion_cyl: "Vivienda nueva comprada con visado del proyecto entre septiembre de 2011 y diciembre de 2012: lo pagado este año (régimen transitorio)",
+    ayudas_vehiculo_electrico: "Ayudas públicas (plan MOVES) que has cobrado o vas a cobrar por ese vehículo eléctrico",
+    deduccion_da58_otro_ejercicio: "Deducción estatal por ese mismo vehículo eléctrico que ya aplicaste en otro año (si pagaste una parte a cuenta antes de matricularlo)"
   };
   // campos que se cuentan por unidades, no en euros
   const UNIDADES = new Set(["empleo_incremento_plantilla", "empleo_contratos_autonomos_dependientes", "empleo_altas_familiares_colaboradores", "viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
@@ -471,7 +485,7 @@
     "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",
     "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an",
     "pagos_nueva_vivienda_familia_numerosa", "alquiler_traslado_actividad_vc", "alquiler_traslado_isla_ib",
-    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "empleo_incremento_plantilla", "empleo_contratos_autonomos_dependientes", "empleo_altas_familiares_colaboradores", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "obras_mejora_pendientes_cb", "donaciones_economia_social_actividad_cb", "donaciones_economia_social_fomento_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria"]);
+    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "empleo_incremento_plantilla", "empleo_contratos_autonomos_dependientes", "empleo_altas_familiares_colaboradores", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "obras_mejora_pendientes_cb", "donaciones_economia_social_actividad_cb", "donaciones_economia_social_fomento_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "ayudas_alquiler_vivienda", "pagos_vivienda_joven_rural_cyl", "rehabilitacion_subvencionada_cyl", "rehabilitacion_alquiler_rural_cyl", "inversion_patrimonio_cyl", "pagos_vivienda_nueva_construccion_cyl", "ayudas_vehiculo_electrico", "deduccion_da58_otro_ejercicio", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria", "anualidades_alimentos_exentas"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
   // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
   // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios
@@ -490,12 +504,34 @@
     vivienda_nueva_construccion: "Compras una vivienda nueva (primera venta en los 3 años siguientes a la obra nueva) o rehabilitas la tuya",
     compra_vivienda_en_ejercicio: "Has comprado o rehabilitado la vivienda habitual este año",
     hipoteca_interes_variable: "La hipoteca de tu vivienda habitual es a tipo variable",
-    victima_terrorismo: "Víctima del terrorismo, o cónyuge o hijo que convivía con ella (con reconocimiento oficial)"
+    victima_terrorismo: "Víctima del terrorismo, o cónyuge o hijo que convivía con ella (con reconocimiento oficial)",
+    ayuda_nacimiento_cyl: "La Junta de Castilla y León te ha concedido el Bono Nacimiento (u otra ayuda de nacimiento o adopción) por este hijo; en un parto múltiple, márcalo en todos los hermanos",
+    discapacidad_reconocida_posterior: "Nació en un año anterior (tiene menos de 5 años) y este año le han reconocido una discapacidad de 33 % o más",
+    nacimiento_12_meses: "Nació o se adoptó el año anterior, dentro de los 12 meses de otro hijo nacido o adoptado este año",
+    parto_multiple_anterior: "Hijo de un parto múltiple o adopción simultánea de los dos años anteriores, sin nuevo parto múltiple este año",
+    adopcion_inscrita: "Adopción nacional inscrita este año en el Registro Civil",
+    vivienda_municipio_rural_cyl: "Tu vivienda habitual está en un municipio o entidad local menor de Castilla y León de hasta 10.000 habitantes (3.000 si está a menos de 30 km de la capital de la provincia), según la lista oficial de la Junta",
+    vivienda_valor_menor_150000: "La vivienda vale menos de 150.000 € a efectos del impuesto que grava su compra",
+    vivienda_desde_2023: "La compraste o rehabilitaste desde el 1-1-2023 (si fue antes y ya aplicabas la deducción, también: régimen transitorio, con los requisitos que cumplías entonces)",
+    patrimonio_aumenta_inversion: "Tu patrimonio al acabar el año supera al del principio al menos en lo que has invertido en la vivienda (sin contar intereses ni gastos de financiación)",
+    rehabilitada_municipio_rural_cyl: "La vivienda rehabilitada está en un municipio o entidad local menor de Castilla y León de hasta 10.000 habitantes (3.000 si está a menos de 30 km de la capital de la provincia)",
+    rehabilitada_valor_menor_150000: "La vivienda rehabilitada vale menos de 150.000 € a efectos del impuesto que grava su compra",
+    rehabilitada_alquiler_cumple_cyl: "Los cinco años siguientes a las obras la vivienda está alquilada (u ofertada) a quien no es familiar hasta el 3.er grado, por no más de 300 € al mes y con la fianza depositada",
+    vivienda_visado_2011_2012: "Es tu primera vivienda, nueva, con el visado del proyecto entre el 1-9-2011 y el 31-12-2012, y este es el año de tu primer pago o uno de los cuatro siguientes",
+    usuario_residencia_publica: "Usuario de una residencia pública o concertada de la Comunidad",
+    vehiculo_da58: "El vehículo eléctrico cumple los requisitos de la deducción estatal (modelo de la base del IDAE, precio máximo del plan MOVES, matriculado este año y sin uso profesional)",
+    internado_centro: "No vive contigo: está internado en un centro especializado y depende económicamente de ti",
+    convive_otra_persona: "Vives con otra persona adulta que no es hijo tuyo ni ascendiente que te dé derecho al mínimo (pareja de hecho, amigos, compañeros de piso…)"
   };
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
   const FLAG_DE = { acogimiento_familiar: "h", adopcion_internacional: "h", alta_censo_primera_vez: "d",
     cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d", victima_violencia_terrorismo: "d", vivienda_protegida: "d",
-    primera_vivienda: "d", discapacidad_intelectual_mental: "d", vivienda_nueva_construccion: "d", compra_vivienda_en_ejercicio: "d", hipoteca_interes_variable: "d", victima_terrorismo: "d" };
+    primera_vivienda: "d", discapacidad_intelectual_mental: "d", vivienda_nueva_construccion: "d", compra_vivienda_en_ejercicio: "d", hipoteca_interes_variable: "d", victima_terrorismo: "d",
+    ayuda_nacimiento_cyl: "h", discapacidad_reconocida_posterior: "h", nacimiento_12_meses: "h", parto_multiple_anterior: "h", adopcion_inscrita: "h",
+    vivienda_municipio_rural_cyl: "d", vivienda_valor_menor_150000: "d", vivienda_desde_2023: "d", patrimonio_aumenta_inversion: "d",
+    rehabilitada_municipio_rural_cyl: "d", rehabilitada_valor_menor_150000: "d", rehabilitada_alquiler_cumple_cyl: "d", vivienda_visado_2011_2012: "d",
+    usuario_residencia_publica: "d", vehiculo_da58: "d",
+    internado_centro: "h", convive_otra_persona: "d" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
@@ -504,11 +540,20 @@
   // además para el incremento de la deducción por maternidad (art. 81.2 LIRPF).
   function camposTerritorio(terr, opciones) {
     const lista = (terr && terr.deducciones_autonomicas && terr.deducciones_autonomicas.lista) || [];
-    const hogar = new Map(), hijo = new Map(), persona = new Set();
+    const hogar = new Map(), hijo = new Map(), persona = new Set(), extras = new Set(), prorrata = new Set();
     // `prorrateo_dias_descendientes`: se piden los días con derecho del hijo (Illes Balears, art. 6 bis.5)
     const dias = lista.some(d => d.prorrateo_dias_descendientes && d.prorrateo_dias_descendientes.campo === "dias_menor_seis");
     for (const d of lista) {
-      for (const f of [d.solo_hijos_con].concat(d.requiere_flag_contribuyente)) if (f && FLAGS_PERSONA[f]) persona.add(f);
+      for (const f of [d.solo_hijos_con, d.hijo_sin_convivencia_flag].concat(d.requiere_flag_contribuyente)) if (f && FLAGS_PERSONA[f]) persona.add(f);
+      // circunstancias que excluyen o suman (CyL): residencia pública, ayudas de nacimiento, hijos de partos múltiples...
+      for (const f of [].concat(d.excluye_flag_contribuyente || [], d.excluye_hijos_con || [], d.requiere_hijo_con || [],
+        d.incremento_discapacidad_posterior || [], d.hijos_12_meses || [])) if (FLAGS_PERSONA[f]) extras.add(f);
+      if (d.limite_neto_ayudas) hogar.set(d.limite_neto_ayudas, true);   // ayudas públicas que se restan del límite
+      if (d.minora_deduccion_estatal_da58) {   // deducción estatal por el mismo vehículo (DA 58.ª LIRPF)
+        extras.add("vehiculo_da58"); hogar.set("ayudas_vehiculo_electrico", true); hogar.set("deduccion_da58_otro_ejercicio", true);
+      }
+      if (d.limite_base_mas_campo) hogar.set(d.limite_base_mas_campo.campo, true);   // p. ej. anualidades por alimentos exentas (Asturias, art. 12.5)
+      if (d.prorrata_meses_edad_hijo != null) prorrata.add(d.prorrata_meses_edad_hijo);
       if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
       if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
@@ -521,6 +566,7 @@
       if (d.tipo === "porcentaje_campo_hijo") {
         const prev = hijo.get(d.campo), max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
         hijo.set(d.campo, prev == null ? max : Math.max(prev, max));
+        if (d.campo_ayudas) { const pa = hijo.get(d.campo_ayudas); hijo.set(d.campo_ayudas, pa == null ? max : Math.max(pa, max)); }   // ayudas por hijo (Asturias, art. 14 bis.5)
       } else if (d.tipo === "porcentaje_campo" || d.tipo === "fija_por_unidad") {
         hogar.set(d.campo, true);
         for (const c of (d.campos_adicionales || [])) hogar.set(c, true);   // p. ej. lo pendiente de años anteriores
@@ -529,7 +575,8 @@
     }
     if (opciones && opciones.menor3 && terr && terr.regimen === "comun" && !hogar.has("gastos_guarderia") && !hijo.has("gastos_guarderia"))
       hogar.set("gastos_guarderia", true);
-    return { hogar: [...hogar.keys()], hijo: [...hijo.entries()], persona: [...persona], diasMenorSeis: dias };
+    for (const f of extras) persona.add(f);   // al final, para no alterar el orden de las demás
+    return { hogar: [...hogar.keys()], hijo: [...hijo.entries()], persona: [...persona], prorrata: [...prorrata], diasMenorSeis: dias };
   }
 
   // ---- plantillas -----------------------------------------------------------------------------
@@ -585,7 +632,8 @@
       h += casilla(e, r + "movilidadReducida", "Movilidad reducida o necesidad de ayuda para desplazarse") +
         casilla(e, r + "ayudaTerceros", "Necesita ayuda de terceras personas (o grado de dependencia)");
     }
-    for (const f of flagsPara(ctx, "d")) h += casilla(e, r + camel(f), FLAGS_PERSONA[f]);
+    // «vives con otra persona» solo tiene sentido para quien tiene hijos y no tiene pareja (familia monoparental)
+    for (const f of flagsPara(ctx, "d")) if (f !== "convive_otra_persona" || (tu && e.hijos.length && e.pareja !== "si")) h += casilla(e, r + camel(f), FLAGS_PERSONA[f]);
     h += casilla(e, r + "desempleado", tu ? "Estoy en desempleo e inscrito como demandante de empleo" : "Está en desempleo e inscrito como demandante de empleo");
     if (p.desempleado) h += numero(e, r + "mesesDesempleo", `Meses de ${ctx.ejercicio} en desempleo`, 'min="1" max="12" step="1"');
     return h;
@@ -755,6 +803,7 @@
           ${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
         ${casilla(e, k + "compartida", "Custodia compartida con su otro progenitor (fuera de tu unidad familiar)")}
         ${flagsPara(ctx, "h").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
+        ${(ctx.campos.prorrata || []).includes(Math.round(n(x.edad))) ? numero(e, k + "mesNacimiento", "Mes en que nació (1 a 12)", 'min="1" max="12" step="1"', "Con esta edad, la deducción de guardería cuenta los meses hasta que cumplió 3 años.") : ""}
         ${ctx.regimen === "foral_navarra" ? numero(e, k + "anioAdopcion", "Si es adoptado, año de inscripción de la adopción", 'min="1990" max="2100" step="1"') +
           (pos(x.anioAdopcion) > 1900 && !flagsPara(ctx, "h").includes("adopcion_internacional") ? casilla(e, k + "adopcionInternacional", "Adopción internacional") : "") : ""}
         ${ctx.campos.diasMenorSeis && (n(x.edad) === 0 || n(x.edad) === 6) ? numero(e, k + "diasMenorSeis", `Días de ${ej} en los que tuvo menos de 6 años`, 'min="0" max="366" step="1"',

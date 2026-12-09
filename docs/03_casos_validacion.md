@@ -196,11 +196,11 @@ encima de una renta) y `descendientes_min/max` (nº exacto de descendientes). *(
 
 ## Deducciones autonómicas — Castilla y León (DL 1/2013)
 
-Codificadas en `tests/testthat/test-ded-cyl.R`. 8 deducciones (de ~18).
+Codificadas en `tests/testthat/test-ded-cyl.R` y, desde 2026-12-09, en `tests/testthat/test-ded-cyl-100.R` (catálogo completo: ver «Castilla y León al 100 %» más abajo).
 
 | Deducción (art.) | Regla |
 |---|---|
-| Nacimiento o adopción (4) | 1.010 / 1.475 / 2.351 € por orden (🟡 importes del medio rural más altos, no modelados). Solo año del nacimiento |
+| Nacimiento o adopción (4) | 1.010 / 1.475 / 2.351 € por orden (1.420 / 2.070 / 3.300 € en el medio rural, ×2 con discapacidad del nacido). Solo año del nacimiento |
 | Familia numerosa (3) | **600 €** en general; **1.500 €** con 4 descendientes; **2.500 €** con 5, más **1.000 €** por cada descendiente desde el sexto (`hijos_desde_orden: 6`); **+600 €** si algún cónyuge o descendiente tiene discapacidad ≥ 65 % (`requiere_discapacidad_65_de`). Sin límite de renta; prorrateo |
 | Alquiler vivienda habitual jóvenes (7.4) | 20 %, límite 459 €, ≤ 35 años, *(base − mínimo) ≤ 18.900 / 31.500* (art. 10.1) |
 | Cuidado de hijos — empleada de hogar (5.1) | 30 %, límite 322 €; hijo < 4 años, progenitores que trabajan, *(base − mínimo) ≤ 18.900 / 31.500*; a elegir con la de escuela infantil (`grupo`) |
@@ -210,11 +210,7 @@ Codificadas en `tests/testthat/test-ded-cyl.R`. 8 deducciones (de ~18).
 | Discapacidad del contribuyente ≥ 65 años, grado ≥ 65 % (6) | 656 € |
 | Discapacidad del contribuyente < 65 años, grado ≥ 65 % (6) | 300 € |
 | Fomento del emprendimiento (8) | 20 % de lo invertido, máximo 10.000 €; la inversión computable es 100.000 € por persona/año de plantilla creada + 50.000 € por contrato de autónomo dependiente + 50.000 € por alta de familiar colaborador (`base_maxima_por_unidad`); sin empleo creado, nada |
-| Movilidad sostenible (9.g) | 15 %, máximo 4.000 €; el valor de adquisición, impuestos incluidos, no puede superar 40.000 € (`valor_max_base`). 🟡 No resta la deducción estatal de la DA 58.ª LIRPF (el motor no la calcula) |
-
-**Pendientes:** partos/adopciones múltiples (4.4 — es un % de la deducción por
-nacimiento, acoplada), gastos de adopción, deducciones de inversión y donativos,
-vivienda joven en el medio rural (condicionada a municipio).
+| Movilidad sostenible (9.g) | 15 %, máximo 4.000 € menos la deducción estatal de la DA 58.ª LIRPF (la del ejercicio y la ya aplicada en otro); el valor de adquisición, impuestos incluidos, no puede superar 40.000 € (`valor_max_base`) |
 
 **DSL:** se añadieron las puertas `descendiente_edad_max` (exige un descendiente por
 debajo de una edad) y `requiere_discapacidad_grado` (`"33_64"` / `"65_mas"`). *(2026-09-26)*
@@ -236,9 +232,8 @@ Fuente: DL 1/2013, versión consolidada del BOE vigente en 2025 (arts. 5.1.b, 8 
   80.000, 20 % = 16.000 → tope **10.000 €**. Con 0,5 familiares colaboradores y 20.000 € invertidos:
   computable 25.000 ≥ 20.000 → 20 % = **4.000 €**. Sin empleo creado, **ninguna** deducción.
 - **Movilidad sostenible (art. 9.g).** Vehículo de 26.000 €: 15 % = **3.900 €**. De 40.000 €: 15 % =
-  6.000 → tope **4.000 €**. De 45.000 € (o 40.001 €): supera el valor máximo, **0 €**. Queda
-  pendiente restar la deducción estatal de la DA 58.ª (el motor no la calcula; en esos casos la
-  deducción autonómica puede salir hasta 3.000 € de más). Casos de `tools/validar_js.R`:
+  6.000 → tope **4.000 €**. De 45.000 € (o 40.001 €): supera el valor máximo, **0 €**. La resta de la
+  deducción estatal de la DA 58.ª está en «Castilla y León al 100 %». Casos de `tools/validar_js.R`:
   `cl_escuela_inc_3000`, `cl_escuela_inc_1000`, `rap_cl*`.
 
 ### Cotejo con la fuente (2026-09-26, issue #16)
@@ -2689,6 +2684,51 @@ Tests en `test-ded-cyl.R`:
 `cl_cuidado_hijos` (validador): el segundo caso con 34 años y 4.000 € de alquiler: escuela infantil 1.320 € y alquiler de jóvenes 20 % de 4.000 = 800 → 459 €.
 
 
+## Castilla y León al 100 % (2026-12-09)
+
+Fuentes: DL 1/2013, texto consolidado del BOE (BOCL-h-2013-90254, arts. 3 a 10), disposición
+derogatoria única.3 (vigencia de la DT 5.ª del DL 1/2008), Manual Práctico Renta 2025 (subpáginas de
+Castilla y León) y, para la DA 58.ª LIRPF, el RDL 3/2025 (BOE-A-2025-6596). Tests en
+`tests/testthat/test-ded-cyl-100.R`; validador: casos `cl100_*`. Todas las deducciones de la lista están
+`confirmado` y `pendientes: []`. Cálculos a mano (declarante de 30 años con 20.000 € de sueldo y
+cotizaciones de 1.270 €, base imponible − mínimo muy por debajo de 18.900 €):
+
+| Deducción | Cálculo | Resultado |
+|---|---|---|
+| Nacimiento con discapacidad (art. 4.3) | primer hijo nacido este año con grado 33-64 %: 1.010 × 2 | **2.020 €** |
+| Nacimiento, discapacidad reconocida después (art. 4.3) | hijo de 2 años (primero) con discapacidad reconocida este año: una vez más 1.010 | **1.010 €** (a los 5 años, nada) |
+| Medio rural con discapacidad | 1.420 × 2 en un municipio de 1.800 habitantes | **2.840 €** |
+| Partos múltiples, dos hijos (art. 4.4.a) | nacimiento 1.010 + 1.475 = 2.485; 50 % | **1.242,50 €** |
+| Partos múltiples, tres hijos (4.4.b) | 1.010 + 1.475 + 2.351 = 4.836; 100 % | **4.836 €** |
+| Nacimientos en doce meses | hijo de 2024 (`nacimiento_12_meses`, 1.º) y otro de 2025 (2.º): 1.475; 50 % | **737,50 €** |
+| 901 € (art. 4.4.c) | hijos de un parto múltiple de 2023 o 2024; dos progenitores en individual | **450,50 €** cada uno (901 € en conjunta) |
+| Gastos de adopción (art. 4.5) | adopción nacional inscrita: 784 €; internacional: 3.625 €; dos progenitores en individual 784 / 2 | **784 €** / **3.625 €** / **392 €** |
+| Bono Nacimiento (art. 10.3.c) | con la ayuda concedida por ese hijo no hay deducción por él (ni cuenta en el parto múltiple) | **0 €** |
+| Discapacidad del contribuyente (art. 6) | 70 años, grado 65 %: 656 €; si es usuario de una residencia pública o concertada | **656 €** / **0 €** |
+| Alquiler en el medio rural (arts. 7.4 y 7.5) | 6.000 € de alquiler: 20 % = 1.200 → 459 €; con vivienda rural 25 % = 1.500 → 612 € (se aplica la mayor) | **459 €** / **612 €** |
+| Alquiler con ayudas (art. 7.5) | 6.000 − 5.800 de ayudas = 200 (límite); sin vivienda rural 6.000 − 5.900 = 100 | **200 €** / **100 €** |
+| Vivienda de jóvenes en el medio rural (art. 7.1) | 12.000 € pagados, base máxima 10.000: 15 % | **1.500 €** (con 4.000 €: 600 €); falta un requisito, la edad (36) o la base − mínimo > 18.900: 0 |
+| Rehabilitación subvencionada (art. 7.2) | 25.000 € pagados, base máxima 20.000: 15 % (sin límite de base, art. 10.1) | **3.000 €** (con 80.000 € de sueldo) |
+| Rehabilitación para alquilar (art. 7.3) | 30.000 €, base máxima 20.000: 15 % | **3.000 €** (con las condiciones del alquiler) |
+| Vivienda de nueva construcción (DT 5.ª DL 1/2008) | 10.000 € pagados, base máxima 9.040: 7,5 % | **678 €** (primera vivienda, visado 2011-2012) |
+| Patrimonio histórico y natural (art. 9.a-b) | 500 € invertidos: 15 %; con 5.000 € y 1.000 € de donativos, el tope común del 10 % de la base liquidable (15.570,05 → 1.557,00) lo agota la inversión | **75 €**; 15 % de 1.557,00 = **233,55 €** y 0 € de donativos |
+| Movilidad sostenible con la DA 58.ª (art. 9.g) | vehículo de 30.000 €, 15 % = 4.500 → 4.000. Con la estatal: 15 % de min(20.000; 30.000) = 3.000 → 4.000 − 3.000 | **4.000 €** / **1.000 €** |
+| Movilidad, estatal de otro ejercicio | 4.000 − 2.000 aplicados en el pago a cuenta | **2.000 €** |
+| Movilidad con 12.000 € y 2.000 € de ayudas | estatal 15 % de 10.000 = 1.500; autonómica min(1.800; 4.000 − 1.500) | **1.500 €** + **1.800 €** |
+| Recarga de vehículos eléctricos (DA 58.ª.3) | 15 % de min(5.000; 4.000) | **600 €** estatales |
+
+La deducción estatal de la DA 58.ª (apartado 5) se resta de la cuota íntegra estatal: en el caso de 30.000 €
+con `vehiculo_da58` la cuota líquida estatal baja min(3.000; su cuota). La matriculación es del
+ejercicio (apartado 1.a); lo pagado a cuenta (1.b) y aplicado antes se indica en `deduccion_da58_otro_ejercicio`.
+Los requisitos que solo conoce el contribuyente (primera vivienda, municipio de la lista oficial, valor menor de
+150.000 €, patrimonio, condiciones del alquiler de la vivienda rehabilitada, vehículo conforme a la DA 58.ª.2)
+son casillas del formulario (`requiere_flag_contribuyente`); los hijos con ayuda concedida, de parto múltiple
+anterior o con discapacidad reconocida después, casillas de su ficha. Claves nuevas del motor
+(`R/06_deducciones.R` e `irpfsim.js`): `excluye_flag_contribuyente`, `requiere_hijo_con`,
+`excluye_hijos_con` (también en `fija_por_hijo`, admite lista), `incremento_discapacidad_posterior`,
+`limite_neto_ayudas`, `minora_deduccion_estatal_da58` y el tipo `porcentaje_de_deduccion`.
+
+
 ## Castilla-La Mancha: cotejo con el Manual 2025 (2026-12-06)
 
 Cotejadas con la Ley 8/2013 consolidada a 31-12-2025 (BOE-A-2014-1368) y con los apartados
@@ -2894,6 +2934,17 @@ individual 3.000, contribución empresarial 1.000, aportación al plan de empres
 500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
 `tests/testthat/test-navarra-prevision.R`.
 
+## Castilla-La Mancha: nacimiento por número de hijos del parto; La Rioja: cuotas agrarias en conjunta (2026-12-09)
+
+**CLM, art. 1 Ley 8/2013** («100 euros en el caso de partos o adopciones de un hijo; 500 euros … de dos hijos; 900 euros … de tres o más hijos»). Madre sola, base 25.000 € (< 27.000 €):
+un hijo nacido en el ejercicio = 100 €; gemelos = 500 € (no 2 × 100 + extra); trillizos = 900 €.
+
+**La Rioja, art. 32.19 Ley 10/2017** («límite de 100 euros anuales; en tributación conjunta, 100 euros por cada uno de los contribuyentes»). Pareja con cuotas de 150 € (d1) y 60 € (d2):
+conjunta = mín(150; 100) + mín(60; 100) = 100 + 60 = 160 €; individual: 100 € en la declaración de d1 (y 60 € en la de d2).
+
+**CLM, art. 12 bis Ley 8/2013** (residencia en zonas rurales; sobre la cuota íntegra autonómica CI): municipio < 2.000 hab.: riesgo 15 %, intensa 20 %, extrema 25 %;
+2.000 a 4.999 hab.: riesgo 10 %, intensa 15 %, extrema 20 %. Soltero con 30.000 € de salario: deducción = porcentaje × CI (p. ej. 1.200 hab., zona intensa: 0,20 × CI).
+El tipo de zona se elige en el formulario (`nivelDespoblacion`; por defecto «riesgo»).
 ## Cotejo de las provisionales de Asturias (2026-12-09)
 
 Las deducciones de Asturias que seguían en `provisional` en `params/2025/autonomico.yaml`,
@@ -2955,3 +3006,44 @@ desde su publicación en el BOPA, el 31-12-2025) y con el Manual Práctico de Re
 
 - **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** «Hijos» no está definido en el
   art. 11 ni en el Manual; se aproxima por los descendientes del hogar.
+
+## Asturias: cierre de provisionales (2026-12-09, segunda tanda)
+
+Motor, en R y en JS: `excluye_flag_contribuyente`, `limite_base_mas_campo`, `hijo_sin_convivencia_flag`,
+`prorrata_meses_edad_hijo`, `campo_ayudas` e `incompatible_por_hijo_con` (documentados en
+`R/06_deducciones.R`). Tests: `tests/testthat/test-ded-asturias.R`; casos R ↔ JS
+`as_mono_art12_extras`, `as_mono_art12_alimentos_no`, `as_guarderia_meses_ayudas`,
+`as_vitales_tramos_distintos` y `as_vitales_edad_36` de `tools/validar_js.R`.
+
+### Pasan a `confirmado`
+
+- **Gastos vitales de jóvenes (art. 14 sexdecies).** El gasto que se indica es el hecho con 35 años
+  o menos; el límite es el del tramo de mayor cuantía en el que se esté durante el año (Manual).
+  Con la edad a 31-12: <= 26 años, 2.000 €; 27 a 31, 1.500 €; 32 a 36, 1.000 € (con 36 solo cuenta
+  el gasto anterior al cumpleaños). Se quita el `grupo`: cada cónyuge cae en un solo tramo y en
+  conjunta los límites se suman. Cónyuges de 24 y 30 años con 2.500 y 3.000 € de gasto, conjunta:
+  2.000 + 1.500 = **3.500 €**. Declarante de 36 años con 1.500 €: **1.000 €**; con 37, 0.
+- **Gastos de 0 a 3 años (art. 14 bis.4, 5 y 7), general y concejos.** El hijo que cumple 3 en el
+  año cuenta por los meses hasta su cumpleaños, el de nacimiento incluido (dato: `mes_nacimiento`);
+  deducción y límite se reducen en esa proporción; las ayudas del Principado (`ayudas_principado_guarderia`)
+  minoran por hijo tras el límite; y la incompatibilidad con el art. 14 duodecies se resuelve hijo a
+  hijo. Madre sola de 35 años, 22.000 €, en concejo en riesgo: hijo de 3 años (cumple en septiembre)
+  con 4.000 € de gasto y 100 € de ayudas: 30 % × 4.000 = 1.200 → 1.000 × 9/12 = 750 − 100 =
+  **650 €** (> 600); hijo de 10 años: **600 €** del art. 14 duodecies (antes, al comparar por totales (650 frente a 1.200 del
+  art. 14 duodecies), se perdía la de 0-3). Con 3 años y mes de marzo: 250 < 600 → 600 €.
+- **Monoparental y alquiler de monoparentales (arts. 12 y 7.6).** Custodia compartida
+  (`convivencia_meses` < 6, la casilla ya existente): no aplica (12.6). Descendiente internado sin
+  convivir (`internado_centro`): cuenta (12.2.c). Convivir con un descendiente que no da derecho y tiene
+  rentas > 8.000 € hace perder la deducción (12.4, Manual). Convivir con otra persona ajena
+  (`convive_otra_persona`) la impide (12.1). Base imponible + anualidades por alimentos exentas
+  (`anualidades_alimentos_exentas`) <= 45.000 € (12.5): con base 26.095, 18.000 € de alimentos
+  (44.095) dan **500 €** y 20.000 € (46.095) **0**. El caso `as_mono_art12_alquiler` cambia la renta de
+  la hija de 9.000 a 7.000 €, porque con 9.000 € y convivencia ahora se pierde el derecho.
+
+### Siguen `provisional`
+
+- **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** Búsqueda (12-2026) en el art. 11 y su
+  versión consolidada, el Manual de Renta 2025 y el del modelo 100 de 2024 de la AEAT, la web del
+  Principado y la doctrina de la DGT: ninguna define «hijos». El art. 11.2 remite a la Ley 40/2003
+  (art. 3.1: solteros menores de 21 años, de 25 si estudian, o con discapacidad) solo para «la
+  consideración de familia numerosa». Se mantiene la lectura de todo descendiente del hogar.

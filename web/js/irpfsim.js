@@ -442,6 +442,8 @@
       // requiere_flag_contribuyente: circunstancia sí/no de la persona
       // una o varias (lista: todas a la vez)
       if (d.requiere_flag_contribuyente != null && [].concat(d.requiere_flag_contribuyente).some(f => p[camelize(f)] !== true)) return false;
+      // excluye_flag_contribuyente: no puede tener esa circunstancia (CyL, art. 6: usuario de residencia pública)
+      if (d.excluye_flag_contribuyente != null && [].concat(d.excluye_flag_contribuyente).some(f => p[camelize(f)] === true)) return false;
       if (d.requiere_trabajo_o_actividad && !p.trabajo && !p.actividades) return false;
       // requiere_actividad_o_prestacion: trabajo (o pensión), actividades o desempleo (Madrid, art. 11 bis.4.c)
       if (d.requiere_actividad_o_prestacion && !p.trabajo && !p.actividades && !p.desempleado) return false;
@@ -451,7 +453,7 @@
       ["fija_por_hijo", "fija_por_hijo_nacido", "porcentaje_campo_hijo", "porcentaje_campos_hijo", "fija_por_ascendiente", "fija_por_familiar_discapacidad", "fija_por_persona_flag"].includes(d.tipo) ||
       (d.tipo === "fija" && (d.requiere_familia_numerosa != null || d.familia_numerosa_categoria != null ||
         d.requiere_monoparental || d.descendientes_min != null || d.requiere_dependiente_a_cargo ||
-        d.requiere_familiar_discapacidad_65 || d.requiere_parto_multiple));
+        d.requiere_familiar_discapacidad_65 || d.requiere_parto_multiple || d.requiere_hijo_con != null));
     const prorratea = d => d.prorratea_progenitores == null ? esFamiliar(d) : !!d.prorratea_progenitores;
     // descendientes que generan el mínimo por descendientes (mismo filtro que minimoPersonalFamiliar)
     const descendientesConMinimo = () => {
@@ -482,6 +484,9 @@
     const pasaPuertas = d => {
       const b = basePuerta(d);
       if (d.base_ahorro_max != null && baseAhorro > d.base_ahorro_max) return false;
+      // limite_base_mas_campo: base imponible + ese campo del ámbito <= max (Asturias, art. 12.5: alimentos exentos)
+      if (d.limite_base_mas_campo != null &&
+          baseImp + ambito.reduce((s, p) => s + num(p[camelize(d.limite_base_mas_campo.campo)]), 0) > d.limite_base_mas_campo.max) return false;
       let bmi = d.base_max_individual, bmc = d.base_max_conjunta;
       // base_max_municipio: límites más altos si se reside en un municipio pequeño, y ninguno
       // para la familia numerosa si sin_limite_familia_numerosa (Extremadura, art. 12 bis)
@@ -517,9 +522,17 @@
       // descendientes_edad_max_cuenta: descendientes_min/max solo cuentan a los de edad <= E
       // descendientes_menores_o_disc_rentas_max: solo cuentan los menores de 18 años o con discapacidad
       // con rentasPropias <= R (Asturias, art. 12.2)
-      const descN = d.descendientes_menores_o_disc_rentas_max != null
-        ? desc.filter(h => (num(h.edad, 99) < 18 || (h.discapacidad && h.discapacidad !== "no")) &&
-            num(h.rentasPropias) <= d.descendientes_menores_o_disc_rentas_max) : desc;
+      // Con él, además (art. 12): convive (convivenciaMeses >= 6; con menos, custodia compartida, 12.6) o está
+      // internado sin convivir (hijo_sin_convivencia_flag, 12.2.c); y convivir con un descendiente que no da
+      // derecho y tiene rentas > R hace perder la deducción (12.4)
+      const dmr = d.descendientes_menores_o_disc_rentas_max;
+      const hsc = d.hijo_sin_convivencia_flag != null ? camelize(d.hijo_sin_convivencia_flag) : null;
+      const convH = h => num(h.convivenciaMeses, 12) >= 6;
+      const internoH = h => hsc != null && h[hsc] === true;
+      const cualificaH = h => (num(h.edad, 99) < 18 || (h.discapacidad && h.discapacidad !== "no")) &&
+        num(h.rentasPropias) <= dmr && (convH(h) || internoH(h));
+      if (dmr != null && desc.some(h => convH(h) && !internoH(h) && !cualificaH(h) && num(h.rentasPropias) > dmr)) return false;
+      const descN = dmr != null ? desc.filter(cualificaH) : desc;
       let nd = d.descendientes_edad_max_cuenta != null
         ? descN.filter(h => num(h.edad, 99) <= d.descendientes_edad_max_cuenta).length : descN.length;
       if (d.descendientes_sin_deduccion != null) {
@@ -552,6 +565,8 @@
       if (d.requiere_familiar_discapacidad_65 &&
           !asc.concat(desc).some(p => (p.discapacidad || "no") === "65_mas")) return false;
       if (d.requiere_parto_multiple && !hogar.partoMultiple) return false;
+      // requiere_hijo_con: algún descendiente con esa circunstancia (CyL, art. 4.4.c)
+      if (d.requiere_hijo_con != null && !desc.some(h => h[camelize(d.requiere_hijo_con)] === true)) return false;
       // requiere_familiar_discapacidad_conviviente: descendiente o ascendiente con mínimo y discapacidad,
       // o cónyuge fuera del ámbito con discapacidad y base imponible <= 8.000 € (Madrid, art. 11 bis.2.c y 3)
       if (d.requiere_familiar_discapacidad_conviviente) {
@@ -610,7 +625,7 @@
     for (const d of da.lista) {
       if (d.aplicar_al_final) continue;
       if (!pasaPuertas(d)) continue;
-      let val = 0;
+      let val = 0; let porHijo = {};
       const ft = factorTaper(d);
       let limBase = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
       // limite_familia_numerosa_o_monoparental / limite_por_contribuyente: ver R/06_deducciones.R (C. Valenciana, art. 4.Uno.ac)
@@ -638,6 +653,7 @@
           if (m.rol === "declarante" || m.rol === "conyuge") { if (idsAmbito.has(m.id) && (!d.gasto_solo_de_quien_cumple || pasaPersonales(d, m))) base += v; }
           else base += indCompartido ? v / nProg : v;
         }
+        const gastoBruto = base;
         // pagos_min_pct_base_imponible: el gasto tiene que superar ese % de 0435 + 0460 (Madrid, art. 8)
         if (d.pagos_min_pct_base_imponible != null && !(base > num(d.pagos_min_pct_base_imponible) * baseImp)) base = 0;
         // valor_max_base: si el valor supera ese importe no hay deducción (CyL, art. 9.g: vehículo de 40.000 €)
@@ -670,6 +686,10 @@
           limC += Math.max(0, desc.length - 1) * d.limite_por_hijo_adicional;
           if (indCompartido) limC /= nProg;
         }
+        // minora_deduccion_estatal_da58: el límite baja en lo que da la deducción estatal de la DA 58.ª por el
+        // mismo vehículo, la de este ejercicio y la ya practicada en otro (CyL, art. 9.g)
+        if (d.minora_deduccion_estatal_da58 && limC != null)
+          limC = Math.max(0, limC - ambito.reduce((s, p) => s + da58Vehiculo(p, P) + num(p.deduccionDa58OtroEjercicio), 0));
         // minora_incremento_guarderia_estatal: se resta el incremento de la deducción estatal por maternidad
         // (art. 81.2) del límite y de la deducción, con el tope del gasto efectivo (CyL, art. 5.1)
         if (d.minora_incremento_guarderia_estatal) {
@@ -683,15 +703,26 @@
           val = Math.min(val, ambito.reduce((s, p) => s + (pasaPersonales(d, p)
             ? Math.min(num(d.porcentaje) * num(p[camelize(d.campo)]), limC) : 0), 0));
         else if (limC != null) val = Math.min(val, limC);
+        // limite_neto_ayudas: la deducción no pasa de lo pagado menos las ayudas públicas recibidas (CyL, art. 7.5)
+        if (d.limite_neto_ayudas != null)
+          val = Math.min(val, Math.max(0, gastoBruto - ambito.reduce((s, p) => s + num(p[camelize(d.limite_neto_ayudas)]), 0)));
         if (d.limite_pct_cuota_autonomica != null && cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut))
           val = Math.min(val, cuotaIntegraAut * d.limite_pct_cuota_autonomica);
       } else if (d.tipo === "porcentaje_campo_hijo") {
+        // prorrata_meses_edad_hijo: el hijo con esa edad a 31-12 cuenta por los meses hasta su cumpleaños (mesNacimiento
+        // incluido) sobre 12; campo_ayudas: ayudas percibidas por el hijo, que minoran la deducción tras el límite
+        // (Asturias, art. 14 bis.4 y 5)
         for (const h of desc) {
           if (d.edad_hijo_max != null && num(h.edad, 99) > d.edad_hijo_max) continue;
           // edad_hijo_min: el año en que el hijo cumple esa edad (Castilla-La Mancha, art. 3 bis.3)
           if (d.edad_hijo_min != null && num(h.edad, 99) < d.edad_hijo_min) continue;
+          const fh = d.prorrata_meses_edad_hijo != null && num(h.edad, 99) === d.prorrata_meses_edad_hijo
+            ? Math.min(12, Math.max(0, num(h.mesNacimiento))) / 12 : 1;
           let v = num(h[camelize(d.campo)]) * num(d.porcentaje);
           if (lim != null) v = Math.min(v, lim);
+          v *= fh;
+          if (d.campo_ayudas != null) v = Math.max(0, v - num(h[camelize(d.campo_ayudas)]));
+          if (d.incompatible_por_hijo_con != null) porHijo[h.id != null ? h.id : String(Object.keys(porHijo).length)] = v;
           val += v;
         }
       } else if (d.tipo === "porcentaje_campos_hijo") {
@@ -721,6 +752,15 @@
           const ord = desc.slice().sort((a, b) => num(b.edad, 0) - num(a.edad, 0));
           val = 0;
           ord.forEach((h, k) => { if (esNacido(h)) val += num(importePorOrden(d.importes_por_orden, k + 1)) * fHijo(h); });
+          // incremento_discapacidad_posterior: hijo de un ejercicio anterior (menor de cinco años) cuya discapacidad
+          // >= 33 % se reconoce ahora: una vez más el importe, con su orden entre los hijos (CyL, art. 4.3)
+          if (d.incremento_discapacidad_posterior != null) {
+            const fl = camelize(d.incremento_discapacidad_posterior), exf = d.excluye_hijos_con != null ? camelize(d.excluye_hijos_con) : null;
+            ord.forEach((h, k) => {
+              if (h[fl] === true && h.discapacidad && h.discapacidad !== "no" && !esNacido(h) && num(h.edad, 99) <= 4 &&
+                  h.acogimientoFamiliar !== true && !(exf && h[exf] === true)) val += num(importePorOrden(d.importes_por_orden, k + 1));
+            });
+          }
           // incremento por parto múltiple solo si se fija importe_multiple (La Rioja, art. 32.1)
           if (d.importe_multiple != null && hogar.partoMultiple) {
             const nN = desc.filter(esNacido).length;
@@ -738,11 +778,15 @@
             const nM = d.duplica_hijo_discapacidad ? nacM.reduce((s, h) => s + fHijo(h), 0) : nacM.length;
             val += d.multiple_por_hijo ? im * nM : im;
           }
+          // importes_parto_multiple: importe total según el número de hijos del parto múltiple (CLM, art. 1)
+          const nNac = desc.filter(esNacido).length;
+          if (d.importes_parto_multiple && hogar.partoMultiple && nNac >= 2) val = num(importePorOrden(d.importes_parto_multiple, nNac));
         }
       } else if (d.tipo === "fija_por_hijo") {
         const hh = desc.filter(h => (d.edad_hijo_min == null || num(h.edad, 99) >= d.edad_hijo_min) &&
                                     (d.edad_hijo_max == null || num(h.edad, 99) <= d.edad_hijo_max) &&
-                                    (d.solo_hijos_con == null || h[camelize(d.solo_hijos_con)] === true));
+                                    (d.solo_hijos_con == null || h[camelize(d.solo_hijos_con)] === true) &&
+                                    ![].concat(d.excluye_hijos_con || []).some(f => h[camelize(f)] === true));
         // hijos_desde_orden: solo cuentan a partir del N-ésimo
         let nH = Math.max(0, hh.length - (num(d.hijos_desde_orden, 1) - 1));
         // duplica_hijo_discapacidad: cada hijo con discapacidad >= 33 % cuenta dos veces
@@ -751,6 +795,8 @@
         // importes según el orden (Madrid, art. 6) e incremento si convive con los dos progenitores (art. 5)
         if (d.importes_por_orden) val = hh.reduce((s, h, k) => s + num(importePorOrden(d.importes_por_orden, k + 1)), 0);
         if (d.incremento_ambos_progenitores != null && nProg > 1) val *= 1 + d.incremento_ambos_progenitores;
+        // reparto por hijo, para la incompatibilidad hijo a hijo (incompatible_por_hijo_con)
+        hh.forEach((h, k) => { porHijo[h.id != null ? h.id : String(k)] = val / hh.length; });
       } else if (d.tipo === "fija_por_unidad") {
         // importe por cada unidad del campo (viviendas, personas acogidas); admite fracciones
         val = num(d.importe) * (d.campo_del_hogar ? decs : ambito).reduce((s, p) => s + num(p[camelize(d.campo)]), 0);
@@ -810,8 +856,9 @@
         val = Math.min(val, Math.max(0, num(lc.importe) - usado));
         usadoComp[lc.clave] = usado + val;
       }
-      if (prorratea(d) && indCompartido) val /= nProg;
-      if (val > 0) cand.push({ id: d.id || "ded", val, grupo: d.grupo, incompatibleCon: d.incompatible_con });
+      if (prorratea(d) && indCompartido) { val /= nProg; for (const k of Object.keys(porHijo)) porHijo[k] /= nProg; }
+      if (val > 0) cand.push({ id: d.id || "ded", val, grupo: d.grupo, incompatibleCon: d.incompatible_con,
+        incompatiblePorHijoCon: d.incompatible_por_hijo_con, porHijo });
     }
     // variantes excluyentes: por `grupo`, solo la de mayor importe
     const sel = [];
@@ -824,6 +871,20 @@
       }
       sel.push(c);
     }
+    // incompatible_por_hijo_con: incompatibles respecto de los mismos descendientes (Asturias, art. 14 bis.7 y
+    // 14 duodecies.5): por hijo se queda la de mayor importe (empate: esta) y cada una vale la suma de sus hijos
+    for (const c of sel) {
+      if (c.incompatiblePorHijoCon == null) continue;
+      const ot = sel.find(x => x.id === c.incompatiblePorHijoCon);
+      if (!ot) continue;
+      let va = 0, vo = 0;
+      for (const hid of new Set(Object.keys(c.porHijo).concat(Object.keys(ot.porHijo)))) {
+        const a = num(c.porHijo[hid]), b = num(ot.porHijo[hid]);
+        if (a >= b) va += a; else vo += b;
+      }
+      c.val = va; ot.val = vo;
+    }
+    for (let i = sel.length - 1; i >= 0; i--) if (!(sel[i].val > 0)) sel.splice(i, 1);
     // incompatible_con: esta deducción o las de la lista, la opción de mayor importe (empate: esta)
     const quitar = new Set();
     for (const c of sel) {
@@ -839,6 +900,19 @@
       if (quitar.has(c.id)) continue;
       detalle[c.id] = red2(c.val); total += c.val;
     }
+    // porcentaje_de_deduccion (partos o adopciones múltiples, CyL art. 4.4.a-b): un porcentaje de lo que dan las
+    // deducciones del grupo `de_grupo`, según el número de hijos nacidos o adoptados en doce meses (los del
+    // ejercicio más los que llevan el flag `hijos_12_meses`); ver R/06_deducciones.R
+    for (const d of da.lista) {
+      if (d.tipo !== "porcentaje_de_deduccion" || !pasaPuertas(d)) continue;
+      const exh = d.excluye_hijos_con != null ? camelize(d.excluye_hijos_con) : null;
+      const f12 = d.hijos_12_meses != null ? camelize(d.hijos_12_meses) : null;
+      const nH = desc.filter(h => !(exh && h[exh] === true) && (h.nacidoEnEjercicio || num(h.edad, 99) === 0 || (f12 && h[f12] === true))).length;
+      const pct = num(importePorOrden(d.porcentajes_por_numero, nH));
+      const baseD = sel.filter(c => c.grupo === d.de_grupo && !quitar.has(c.id)).reduce((s, c) => s + c.val, 0);
+      const val = baseD * pct;
+      if (val > 0) { detalle[d.id] = red2(val); total += val; }
+    }
     // 2ª pasada: % de la cuota íntegra autonómica (minorada por defecto; completa con sobre_cuota_integra)
     if (cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut)) {
       const baseCuota = Math.max(0, cuotaIntegraAut - total);
@@ -850,7 +924,9 @@
         const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut)
           : d.sobre_cuota_liquida_autonomica ? Math.max(0, cuotaIntegraAut - total - num(dedEstAut))
           : baseCuota;
-        let val = b * num(d.porcentaje);
+        // porcentaje_por_nivel_zona: porcentaje según el tipo de zona (riesgo / intensa / extrema; CLM, art. 12 bis)
+        const ppz = d.porcentaje_por_nivel_zona;
+        let val = b * (ppz ? num(ppz[hogar.nivelDespoblacion] != null ? ppz[hogar.nivelDespoblacion] : ppz.riesgo) : num(d.porcentaje));
         let lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
         // por_declarante_en_conjunta: en conjunta, un límite por cada contribuyente que cumpla (Cantabria, art. 2.11.5)
         if (lim != null && d.por_declarante_en_conjunta && esConj) lim *= ambito.filter(p => pasaPersonales(d, p)).length;
@@ -978,7 +1054,27 @@
       detalle.viviendaTransitoria = red2(dEst + dAut);
       totEst += dEst; totAut += dAut;
     }
+    // DA 58.ª LIRPF: vehículos eléctricos y puntos de recarga; se restan de la cuota íntegra estatal
+    const ve = personas.reduce((s, m) => s + da58Vehiculo(m, P), 0);
+    if (ve > 0) { detalle.vehiculoElectrico = red2(ve); totEst += ve; }
+    const pr = personas.reduce((s, m) => s + da58Recarga(m, P), 0);
+    if (pr > 0) { detalle.recargaVehiculoElectrico = red2(pr); totEst += pr; }
     return { detalle, totalEstatal: red2(totEst), totalAutonomico: red2(totAut) };
+  }
+
+  // Deducción estatal de la DA 58.ª LIRPF por un vehículo eléctrico «enchufable» (15 % del valor de
+  // adquisición sin ayudas, base máxima 20.000 €), solo si la persona declara que cumple los requisitos
+  // (vehiculoDa58); es el mismo campo adquisicionVehiculoElectrico de las deducciones autonómicas.
+  function da58Vehiculo(p, P) {
+    const dv = P.estatal.deduccion_vehiculos_electricos;
+    if (!dv || p.vehiculoDa58 !== true) return 0;
+    return Math.min(dv.base_maxima_vehiculo, Math.max(0, num(p.adquisicionVehiculoElectrico) - num(p.ayudasVehiculoElectrico))) * dv.porcentaje;
+  }
+  // ... y por los sistemas de recarga (DA 58.ª.3): 15 % de lo pagado sin efectivo ni ayudas, base máxima 4.000 €
+  function da58Recarga(p, P) {
+    const dv = P.estatal.deduccion_vehiculos_electricos;
+    if (!dv) return 0;
+    return Math.min(dv.base_maxima_punto_recarga, Math.max(0, num(p.recargaVehiculoElectrico) - num(p.ayudasRecargaVehiculoElectrico))) * dv.porcentaje;
   }
 
   function liquidarComunScope(hogar, terr, P, modo, declaranteId) {
