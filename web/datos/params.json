@@ -294,6 +294,14 @@
    "edad_maxima_hijo": 3,
    "incremento_guarderia": 1000
   },
+  "gravamen_especial_loterias": {
+   "norma": "DA 33.ª LIRPF",
+   "fuente": "Ley 35/2006, disposición adicional trigésima tercera (BOE-A-2006-20764, versión consolidada): «Estarán exentos del gravamen especial los premios cuyo importe íntegro sea igual o inferior a 40.000 euros» (ap. 2); «siempre que la cuantía del décimo, fracción o cupón de lotería, o de la apuesta efectuada, sea de al menos 0,50 euros. En caso de que fuera inferior a 0,50 euros, la cuantía máxima exenta señalada en el párrafo anterior se reducirá de forma proporcional» (ap. 2); «la cuantía exenta [...] se prorrateará entre los cotitulares en función de la cuota que les corresponda» (ap. 2); «el tipo del 20 por ciento» (ap. 4).",
+   "estado": "confirmado",
+   "exento_por_decimo": 40000,
+   "importe_minimo_decimo": 0.5,
+   "tipo": 0.2
+  },
   "deduccion_familia_numerosa_y_discapacidad_cargo": {
    "norma": "Art. 81 bis LIRPF",
    "estado": "provisional",
