@@ -123,7 +123,7 @@ const EXPLICADAS = new Set(["requiere_parto_multiple", "base_max_municipio", "ba
   "factor_discapacidad", "duplica_hijo_discapacidad", "descendientes_sin_deduccion",
   "requiere_familiar_gastos_asistencia", "requiere_familiar_discapacidad_conviviente", "requiere_actividad_o_prestacion", "flag", "sobre_cuota_liquida_autonomica", "descendientes_con_minimo_min",
   "base_max_progenitores_descendientes", "excluye_hijos_con", "incompatible_con", "edad_min_alt",
-  "requiere_conyuge_discapacidad_65_no_declarante"]);
+  "requiere_conyuge_discapacidad_65_no_declarante", "prorrateo_dias_descendientes", "limite_prorratea_con_derecho"]);
 
 const hijos = n => n === 1 ? "un hijo" : `${n} hijos`;
 const edadHijos = e => e === 17 ? " menores de edad" : e === 2 ? " menores de 3 años" : ` de ${e} años o menos`;
@@ -334,6 +334,8 @@ function notas(d) {
     n.push(`El importe se ${f.factor === 2 ? "duplica" : `multiplica por ${f.factor}`} si ${q} tiene un grado de discapacidad igual o superior al ${f.grado === "65_mas" ? "65" : "33"} %.`);
   }
   if (d.duplica_hijo_discapacidad) n.push("Cada hijo con un grado de discapacidad igual o superior al 33 % cuenta el doble.");
+  if (d.prorrateo_dias_descendientes) n.push(`Si todos los hijos nacen, se adoptan o se acogen en el año, o cumplen ${d.prorrateo_dias_descendientes.edad_max + 1} años en él, el límite se prorratea por los días en que han tenido ${d.prorrateo_dias_descendientes.edad_max} años o menos.`);
+  if (d.limite_prorratea_con_derecho) n.push("Si los dos progenitores tienen derecho y declaran por separado, el límite se reparte entre ellos a partes iguales.");
   if (d.descendientes_sin_deduccion) {
     const q = DEDUCCION_POR_ID[d.descendientes_sin_deduccion]; if (!q) return null;
     n.push(`No cuentan los hijos por los que se aplica ${q}.`);
