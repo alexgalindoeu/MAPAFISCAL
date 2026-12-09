@@ -25,6 +25,8 @@ jobs:
         run: npm test
       - name: Página de validación (casos R ↔ JS y ejemplos oficiales de docs/03)
         run: node tools/generar_validacion.mjs --comprobar
+      - name: El Diario Fiscal (portada, RSS y artículos de web/noticias/)
+        run: node tools/generar_noticias.mjs --comprobar
       - name: Empaquetar HTML autónomo
         run: npm run empaquetar
       - name: Subir HTML empaquetado
