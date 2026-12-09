@@ -403,7 +403,7 @@
    },
    "deducciones": {
     "modeladas": 15,
-    "provisionales": 4,
+    "provisionales": 2,
     "pendientes": 5
    }
   },
@@ -945,7 +945,7 @@
    },
    "deducciones": {
     "modeladas": 25,
-    "provisionales": 4,
+    "provisionales": 3,
     "pendientes": 7
    }
   },

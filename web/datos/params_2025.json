@@ -2957,8 +2957,8 @@
      {
       "id": "contribuyente_discapacidad",
       "norma": "Art. 11.1.a DL 1/2009 Canarias",
-      "estado": "provisional",
-      "fuente": "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 11.1.a DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «400 euros por cada contribuyente con discapacidad igual o superior al 33%» y «no hayan obtenido rentas [...] por importe superior a 46.455 euros; y, en el supuesto de tributación conjunta, [...] 61.770 euros»; el Manual de la AEAT precisa que el límite se mide sobre la suma de la base imponible general y la del ahorro (casillas 0435 y 0460)",
       "tipo": "fija",
       "importe": 400,
       "requiere_discapacidad_contribuyente": true,
@@ -2970,8 +2970,8 @@
      {
       "id": "contribuyente_mayor_65",
       "norma": "Art. 11.1.b DL 1/2009 Canarias",
-      "estado": "provisional",
-      "fuente": "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 11.1.b DL 1/2009 Canarias, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Canarias, «Por contribuyentes con discapacidad y mayores de 65 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html). Texto: «160 euros por cada contribuyente mayor de 65 años» y los mismos límites 46.455 / 61.770 € sobre la suma de las bases imponibles general y del ahorro (Manual AEAT 2025); «mayor de 65» se lee como 65 cumplidos a la fecha de devengo, como en el mínimo por edad",
       "tipo": "fija",
       "importe": 160,
       "edad_min": 65,
@@ -5705,8 +5705,8 @@
      {
       "id": "practica_deporte_mayores_65",
       "norma": "Art. 1.Veintidós DL 1/2010 Murcia",
-      "estado": "provisional",
-      "fuente": "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html)",
+      "estado": "confirmado",
+      "fuente": "Art. 1.Veintidós DL 1/2010 Murcia, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Por gastos asociados a la práctica del deporte y actividades saludables» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html). Texto: «En el caso de mayores de sesenta y cinco años la deducción ascenderá al 100 % de estas cantidades», límite de 150 € por contribuyente y 25.000 / 40.000 € de suma de bases imponibles general y del ahorro; «mayores de 65» se lee como 65 cumplidos, como en el mínimo por edad",
       "tipo": "porcentaje_campo",
       "campo": "gastos_deporte",
       "porcentaje": 1,

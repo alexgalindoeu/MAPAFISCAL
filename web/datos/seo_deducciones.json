@@ -1246,6 +1246,41 @@
        "limite": 4000
       }
      ]
+    },
+    {
+     "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 11.1.a DL 1/2009 Canarias",
+      "Art. 11.1.b DL 1/2009 Canarias"
+     ],
+     "supuestos": [
+      {
+       "id": "contribuyente_discapacidad",
+       "norma": "Art. 11.1.a DL 1/2009 Canarias",
+       "tipo": "fija",
+       "importe": 400,
+       "requiere_discapacidad_contribuyente": true,
+       "por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 46455,
+       "base_max_conjunta": 61770
+      },
+      {
+       "id": "contribuyente_mayor_65",
+       "norma": "Art. 11.1.b DL 1/2009 Canarias",
+       "tipo": "fija",
+       "importe": 160,
+       "edad_min": 65,
+       "por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 46455,
+       "base_max_conjunta": 61770
+      }
+     ]
     }
    ]
   },
@@ -3488,6 +3523,43 @@
        "campo": "gastos_gafas_hijos",
        "porcentaje": 0.3,
        "limite": 100
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Veintidós DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "practica_deporte",
+       "norma": "Art. 1.Veintidós DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_deporte",
+       "porcentaje": 0.3,
+       "limite": 150,
+       "suma_bases": "imponibles",
+       "base_max_individual": 25000,
+       "base_max_conjunta": 40000,
+       "grupo": "deporte_mc"
+      },
+      {
+       "id": "practica_deporte_mayores_65",
+       "norma": "Art. 1.Veintidós DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_deporte",
+       "porcentaje": 1,
+       "limite": 150,
+       "edad_min": 65,
+       "suma_bases": "imponibles",
+       "base_max_individual": 25000,
+       "base_max_conjunta": 40000,
+       "grupo": "deporte_mc"
       }
      ]
     },
