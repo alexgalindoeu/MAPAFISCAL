@@ -214,3 +214,28 @@ test("Madrid: las circunstancias se preguntan a quien toca, llegan al motor y vu
   assert.equal(e2.personas.d1.altaCensoPrimeraVez, true);
   assert.equal(e2.hijos[0].adopcionInternacional, true);
 });
+
+test("Illes Balears: días con menos de 6 años del hijo (conciliación, art. 6 bis.5)", () => {
+  const T = P.territorios;
+  assert.equal(F.camposTerritorio(T["ES-IB"], {}).diasMenorSeis, true);
+  assert.equal(F.camposTerritorio(T["ES-MD"], {}).diasMenorSeis, false);
+  const e = F.estadoInicial();
+  e.territorio = "ES-IB";
+  e.personas.d1.salario = 24000; e.personas.d1.edad = 40;
+  e.gastos = { gastos_conciliacion_menores: 2000 };
+  e.hijos = [{ edad: 0, discapacidad: "no", compartida: false, rentas: 0, gastos: {} }];
+  const fam = () => F.plantillas.htmlFamilia(e, { ejercicio: 2025, campos: F.camposTerritorio(T[e.territorio], {}) });
+  assert.match(fam(), /data-k="hijos\.0\.diasMenorSeis"/);
+  const ded = () => motor.liquidar(F.hogarDesdeEstado(e, ctx), P, "individual").deduccionesAutonomicas.detalle;
+  // sin el dato, el recién nacido cuenta el año entero: 40 % de 2.000 = 800 -> 660
+  assert.equal(F.hogarDesdeEstado(e, ctx).miembros[1].diasMenorSeis, undefined);
+  assert.equal(ded().conciliacion_menores_6, 660);
+  // con 146 días: 660 x 146 / 365 = 264; y vuelve al formulario
+  e.hijos[0].diasMenorSeis = 146;
+  assert.equal(ded().conciliacion_menores_6, 264);
+  assert.equal(F.estadoDesdeHogar(F.hogarDesdeEstado(e, ctx)).hijos[0].diasMenorSeis, 146);
+  // un hijo de 3 años no lo pide ni lo lleva al motor
+  e.hijos[0].edad = 3;
+  assert.doesNotMatch(fam(), /diasMenorSeis/);
+  assert.equal(F.hogarDesdeEstado(e, ctx).miembros[1].diasMenorSeis, undefined);
+});

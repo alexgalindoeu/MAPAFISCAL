@@ -1272,19 +1272,34 @@ territorios:
         # con discapacidad >= 33 %, familias numerosas o monoparentales con 2+ hijos. Los contribuyentes
         # tienen que obtener rendimientos del trabajo o de actividades. Límites de renta como el alquiler,
         # pero 39.600 / 63.360 € para cualquier familia monoparental.
+        # Apdo. 4 (BOE): «Cuando dos contribuyentes tengan derecho a la aplicación de esta deducción y
+        # opten por la declaración individual, se tiene que prorratear entre ellos por partes iguales»;
+        # Manual AEAT 2025: «el límite máximo de la deducción se tiene que prorratear entre ellos por
+        # partes iguales» (`limite_prorratea_con_derecho`: el otro declarante tiene derecho si ha pagado
+        # gasto propio, trabaja o tiene actividad y no pasa del límite de renta individual).
+        # Apdo. 5 (BOE): «Si todos los descendientes o acogidos dejan de ser menores de seis años a lo
+        # largo del año, el límite máximo de la deducción se tiene que prorratear por la suma del número
+        # de días en qué los descendientes o acogidos hayan sido menores de seis años durante el año
+        # natural. También se tiene que prorratear de la misma forma el límite máximo de la deducción si
+        # los descendientes han nacido o han sido adoptados a lo largo del año, o si los menores han sido
+        # acogidos a lo largo del año» (`prorrateo_dias_descendientes`: días de cada hijo en
+        # `dias_menor_seis`; sin el dato, el menor de 6 cuenta el año entero; tope: el año).
         - id: conciliacion_menores_6
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: confirmado
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.4
           limite: 660
           suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
+          grupo: conciliacion_ib
         # Alquiler por traslado temporal (hasta tres años) a otra isla con el mismo empleador (art. 4
         # quinquies): 15 %, máximo 440 €; base imponible total <= 33.000 / 52.800 €. Aproximación: en
         # conjunta el límite es por declaración (la ley lo da a cada cónyuge que se traslada).
@@ -1299,14 +1314,15 @@ territorios:
           suma_bases: imponibles
           base_max_individual: 33000
           base_max_conjunta: 52800
-          grupo: conciliacion_ib
         - id: conciliacion_menores_6_monoparental
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: provisional   # reparto (apdo. 4) y días (apdo. 5) modelados; falta cotejar la familia numerosa y la monoparental de los arts. 6 y 7.7 de la Ley 8/2018 a las que remite el apdo. 6
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.4
           limite: 660
@@ -1317,11 +1333,13 @@ territorios:
           grupo: conciliacion_ib
         - id: conciliacion_menores_6_menores_36
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: confirmado
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.5
           limite: 900
@@ -1332,11 +1350,13 @@ territorios:
           grupo: conciliacion_ib
         - id: conciliacion_menores_6_discapacidad
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: confirmado
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.5
           limite: 900
@@ -1347,11 +1367,13 @@ territorios:
           grupo: conciliacion_ib
         - id: conciliacion_menores_6_fn_general
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: provisional   # reparto (apdo. 4) y días (apdo. 5) modelados; falta cotejar la familia numerosa y la monoparental de los arts. 6 y 7.7 de la Ley 8/2018 a las que remite el apdo. 6
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.5
           limite: 900
@@ -1362,11 +1384,13 @@ territorios:
           grupo: conciliacion_ib
         - id: conciliacion_menores_6_fn_especial
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: provisional   # reparto (apdo. 4) y días (apdo. 5) modelados; falta cotejar la familia numerosa y la monoparental de los arts. 6 y 7.7 de la Ley 8/2018 a las que remite el apdo. 6
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.5
           limite: 900
@@ -1377,11 +1401,13 @@ territorios:
           grupo: conciliacion_ib
         - id: conciliacion_menores_6_monoparental_2_hijos
           norma: "Art. 6 bis DL 1/2014 Illes Balears"
-          estado: provisional   # en individual con dos contribuyentes con derecho, el límite se reparte por mitades (aquí, el de cada uno sobre su gasto)
+          estado: provisional   # reparto (apdo. 4) y días (apdo. 5) modelados; falta cotejar la familia numerosa y la monoparental de los arts. 6 y 7.7 de la Ley 8/2018 a las que remite el apdo. 6
           fuente: "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)"
           tipo: porcentaje_campo
           campo: gastos_conciliacion_menores
           descendiente_edad_max: 5
+          prorrateo_dias_descendientes: { campo: dias_menor_seis, edad_max: 5 }
+          limite_prorratea_con_derecho: true
           requiere_trabajo_o_actividad: true
           porcentaje: 0.5
           limite: 900

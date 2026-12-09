@@ -186,6 +186,9 @@
       if (m.adopcionInternacional || m.adopcionInscrita) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
       if (pos(h.anioAdopcion) > 1900) m.anioAdopcion = Math.round(pos(h.anioAdopcion));   // Navarra: año de inscripción
       for (const [c, v] of Object.entries(h.gastos || {})) if (pos(v) > 0) m[camel(c)] = pos(v);
+      // días del año con menos de 6 años (Illes Balears, art. 6 bis.5): solo del nacido, adoptado o
+      // acogido en el año (edad 0) o del que cumple 6; en blanco, el motor no prorratea
+      if ((edad === 0 || edad === 6) && pos(h.diasMenorSeis) > 0) m.diasMenorSeis = Math.min(366, Math.round(pos(h.diasMenorSeis)));
       miembros.push(m);
     });
     (e.ascendientes || []).forEach((a, i) => {
@@ -216,7 +219,7 @@
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
-    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento"]);
+    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento", "diasMenorSeis"]);
   function personaDesdeMiembro(m) {
     const p = personaInicial(0);
     if (!m) return p;
@@ -295,6 +298,7 @@
       compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
       ...(m.anioAdopcion != null ? { anioAdopcion: n(m.anioAdopcion) } : {}),
       ...(m.mesNacimiento != null ? { mesNacimiento: n(m.mesNacimiento) } : {}),
+      ...(m.diasMenorSeis != null ? { diasMenorSeis: n(m.diasMenorSeis) } : {}),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
@@ -537,6 +541,8 @@
   function camposTerritorio(terr, opciones) {
     const lista = (terr && terr.deducciones_autonomicas && terr.deducciones_autonomicas.lista) || [];
     const hogar = new Map(), hijo = new Map(), persona = new Set(), extras = new Set(), prorrata = new Set();
+    // `prorrateo_dias_descendientes`: se piden los días con derecho del hijo (Illes Balears, art. 6 bis.5)
+    const dias = lista.some(d => d.prorrateo_dias_descendientes && d.prorrateo_dias_descendientes.campo === "dias_menor_seis");
     for (const d of lista) {
       for (const f of [d.solo_hijos_con, d.hijo_sin_convivencia_flag].concat(d.requiere_flag_contribuyente)) if (f && FLAGS_PERSONA[f]) persona.add(f);
       // circunstancias que excluyen o suman (CyL): residencia pública, ayudas de nacimiento, hijos de partos múltiples...
@@ -570,7 +576,7 @@
     if (opciones && opciones.menor3 && terr && terr.regimen === "comun" && !hogar.has("gastos_guarderia") && !hijo.has("gastos_guarderia"))
       hogar.set("gastos_guarderia", true);
     for (const f of extras) persona.add(f);   // al final, para no alterar el orden de las demás
-    return { hogar: [...hogar.keys()], hijo: [...hijo.entries()], persona: [...persona], prorrata: [...prorrata] };
+    return { hogar: [...hogar.keys()], hijo: [...hijo.entries()], persona: [...persona], prorrata: [...prorrata], diasMenorSeis: dias };
   }
 
   // ---- plantillas -----------------------------------------------------------------------------
@@ -800,6 +806,9 @@
         ${(ctx.campos.prorrata || []).includes(Math.round(n(x.edad))) ? numero(e, k + "mesNacimiento", "Mes en que nació (1 a 12)", 'min="1" max="12" step="1"', "Con esta edad, la deducción de guardería cuenta los meses hasta que cumplió 3 años.") : ""}
         ${ctx.regimen === "foral_navarra" ? numero(e, k + "anioAdopcion", "Si es adoptado, año de inscripción de la adopción", 'min="1990" max="2100" step="1"') +
           (pos(x.anioAdopcion) > 1900 && !flagsPara(ctx, "h").includes("adopcion_internacional") ? casilla(e, k + "adopcionInternacional", "Adopción internacional") : "") : ""}
+        ${ctx.campos.diasMenorSeis && (n(x.edad) === 0 || n(x.edad) === 6) ? numero(e, k + "diasMenorSeis", `Días de ${ej} en los que tuvo menos de 6 años`, 'min="0" max="366" step="1"',
+          n(x.edad) === 0 ? "Desde el nacimiento, la adopción o el acogimiento. Si lo dejas en 0, cuenta el año entero en la deducción por conciliación."
+            : "Hasta que cumplió 6 años. Si lo dejas en 0, no cuenta en la deducción por conciliación.") : ""}
         ${importe(e, k + "rentas", "Sus rentas anuales, si tiene", "Con más de 8.000 € no da derecho al mínimo.", { step: 100 })}
         ${extras ? `<div class="item-gastos">${extras}</div>` : ""}</li>`;
     }).join("");

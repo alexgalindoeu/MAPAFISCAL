@@ -544,7 +544,9 @@
       }
       if (d.descendientes_min != null && nd < d.descendientes_min) return false;
       if (d.descendientes_max != null && nd > d.descendientes_max) return false;
-      if (d.descendiente_edad_max != null && !desc.some(h => num(h.edad, 99) <= d.descendiente_edad_max)) return false;
+      // con prorrateo_dias_descendientes basta un día con derecho (también el del hijo que cumple la edad en el año)
+      if (d.prorrateo_dias_descendientes != null) { if (diasDescendientes(d.prorrateo_dias_descendientes) <= 0) return false; }
+      else if (d.descendiente_edad_max != null && !desc.some(h => num(h.edad, 99) <= d.descendiente_edad_max)) return false;
       if (!ambito.some(p => pasaPersonales(d, p))) return false;
       if (d.requiere_familia_numerosa === "especial" && hogar.familiaNumerosa !== "especial") return false;
       if (d.requiere_familia_numerosa === true && (!hogar.familiaNumerosa || hogar.familiaNumerosa === "no")) return false;
@@ -604,6 +606,20 @@
       return Math.max(0, Math.min(1, 1 - (b - tp[0]) / (tp[1] - tp[0])));
     };
 
+    // días del año con derecho por los descendientes (prorrateo_dias_descendientes: {campo, edad_max};
+    // Illes Balears, art. 6 bis.5): ver dias_descendientes() en R/06_deducciones.R
+    const diasEjAut = (() => { const a = Math.trunc(num(P.ejercicio)); return (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0 ? 366 : 365; })();
+    const diasDescendientes = pdd => desc.reduce((s, h) => {
+      const e = num(h.edad, 99), v = num(h[camelize(pdd.campo)]);
+      if (e <= pdd.edad_max) return s + Math.min(diasEjAut, v > 0 ? v : diasEjAut);
+      if (e === pdd.edad_max + 1) return s + Math.min(diasEjAut, Math.max(0, v));
+      return s;
+    }, 0);
+    // limite_prorratea_con_derecho: el otro declarante (individual) también tiene derecho (Illes Balears, art. 6 bis.4)
+    const otroConDerecho = d => decs.filter(p => !idsAmbito.has(p.id)).some(p => num(p[camelize(d.campo)]) > 0 &&
+      (!d.requiere_trabajo_o_actividad || p.trabajo || p.actividades) &&
+      (d.base_max_individual == null || biPersona(p) <= d.base_max_individual));
+
     const cand = [];
     const usadoComp = {}, usadoBase = {};   // topes compartidos entre deducciones (ver abajo)
     for (const d of da.lista) {
@@ -617,7 +633,10 @@
           ((hogar.familiaNumerosa || "no") !== "no" || hogar.tipoUnidadFamiliar === "monoparental")) limBase = d.limite_familia_numerosa_o_monoparental;
       if (d.limite_por_contribuyente && esConj && limBase != null) limBase *= ambito.length;
       const taperEnLimite = (d.tipo === "porcentaje_campo" || d.tipo === "porcentaje_campo_hijo") && limBase != null;
-      const lim = taperEnLimite ? limBase * ft : limBase;
+      let lim = taperEnLimite ? limBase * ft : limBase;
+      // prorrateo_dias_descendientes / limite_prorratea_con_derecho: ver R/06_deducciones.R (Illes Balears, art. 6 bis.4 y 5)
+      if (d.prorrateo_dias_descendientes != null && lim != null) lim *= Math.min(1, diasDescendientes(d.prorrateo_dias_descendientes) / diasEjAut);
+      if (d.limite_prorratea_con_derecho && indCompartido && lim != null && otroConDerecho(d)) lim /= 2;
       if (d.tipo === "fija") {
         val = num(d.importe);
         // por_declarante_en_conjunta: en conjunta, una vez por cada cónyuge que cumple

@@ -153,6 +153,8 @@
     if (d.base_max_progenitores_descendientes != null) q.push(`Bases imponibles de padres e hijos hasta ${eurTxt(d.base_max_progenitores_descendientes)}`);
     if (d.descendientes_min != null) q.push(`Al menos ${d.descendientes_min} ${d.descendientes_min === 1 ? "hijo" : "hijos"}`);
     if (d.descendiente_edad_max != null) q.push(`Algún hijo de ${d.descendiente_edad_max} años o menos`);
+    if (d.prorrateo_dias_descendientes != null) q.push(`Límite proporcional a los días del año con hijos de ${d.prorrateo_dias_descendientes.edad_max} años o menos, si todos nacen o los cumplen en el año`);
+    if (d.limite_prorratea_con_derecho) q.push("En individual, la mitad del límite si los dos progenitores tienen derecho");
     if (d.edad_hijo_max != null) q.push(`Por hijos de ${d.edad_hijo_max} años o menos`);
     if (d.anios_ventana != null && d.tipo === "fija_por_hijo_nacido") q.push(d.anios_ventana > 1 ? `Hasta ${d.anios_ventana} años desde el nacimiento o la adopción` : "Nacimiento o adopción en el año");
     if (d.requiere_zona_despoblada) q.push("Vivir en un municipio en riesgo de despoblación");

@@ -1734,6 +1734,22 @@ add("ib_fn_especial", "ES-IB", "biparental", "especial",
          list(id="h2",rol="descendiente",edad=8, gastosLibrosTexto=300),
          list(id="h3",rol="descendiente",edad=4),
          list(id="h4",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE)))
+# Illes Balears, conciliación (art. 6 bis.4 y 5): los dos pagan y trabajan -> en individual, la
+# mitad del límite cada uno (330 €); y límite prorrateado por los días con menores de 6 años
+add("ib_conc_reparto", "ES-IB", "biparental", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)); d$gastos_conciliacion_menores <- 1500; d},
+         {d <- persona("d2","conyuge",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)); d$gastos_conciliacion_menores <- 1000; d},
+         persona("h1","descendiente",3)),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=24000,cotizacionesSs=1524), gastosConciliacionMenores=1500),
+         list(id="d2",rol="conyuge",edad=40, trabajo=list(dinerarias=20000,cotizacionesSs=1270), gastosConciliacionMenores=1000),
+         list(id="h1",rol="descendiente",edad=3)))
+add("ib_conc_dias", "ES-IB", "monoparental", "no",
+    list({d <- persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)); d$gastos_conciliacion_menores <- 2000; d},
+         {h <- persona("h1","descendiente",6); h$dias_menor_seis <- 73; h},
+         {h <- persona("h2","descendiente",0, nacido_en_ejercicio=TRUE); h$dias_menor_seis <- 146; h}),
+    list(list(id="d1",rol="declarante",edad=40, trabajo=list(dinerarias=24000,cotizacionesSs=1524), gastosConciliacionMenores=2000),
+         list(id="h1",rol="descendiente",edad=6, diasMenorSeis=73),
+         list(id="h2",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, diasMenorSeis=146)))
 # 23. Forales vascos: alquiler como arrendador (art. 32 de las NF, redacción de 2025: 30 / 70 /
 #     70 / 20 % sobre los ingresos íntegros y rendimiento neto nunca negativo por inmueble) en
 #     los tres territorios, y deducción por edad en Bizkaia y Araba (docs/03, «Forales vascos:
