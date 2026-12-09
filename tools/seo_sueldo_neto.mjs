@@ -512,7 +512,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     paginas.push({ ruta: rutaNac(b), html: paginaNacional(b, i) });
     if (conTerritorio.has(b)) ORDEN_TERRITORIOS.forEach((c, j) => paginas.push({ ruta: rutaTer(b, c), html: paginaTerritorio(b, c, j) }));
   });
-  // Versiones en catalán y gallego (siempre noindex): tools/seo_i18n_paginas.mjs. Las páginas
+  // Versiones en catalán y gallego (indexables si lo es su castellana): tools/seo_i18n_paginas.mjs. Las páginas
   // castellanas de esos territorios enlazan a su traducción (hreflang y enlace en la cabecera).
   const conAlternativas = p => {
     const m = p.ruta.match(/^\/sueldo-neto\/(\d+)\/([a-z-]+)\/$/), c = m && ORDEN_TERRITORIOS.find(k => SLUG[k] === m[2]);
@@ -520,5 +520,5 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
       ? { ...p, html: i18nAlternativas(p.html, { es: p.ruta, traducciones: alternativasSueldo(+m[1], c), sitio: SITIO }) } : p;
   };
   return [...paginas.map(p => conAlternativas(indexables.has(p.ruta) ? { ...p, indexable: true } : { ...p, html: noindex(p.html), indexable: false })),
-    ...paginasSueldoNetoI18n(d, { fila, ss, ranking, det })];
+    ...paginasSueldoNetoI18n(d, { fila, ss, ranking, det, indexables })];
 }

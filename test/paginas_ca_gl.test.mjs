@@ -32,27 +32,37 @@ test("existen todas las páginas: 3 territorios × importes + IRPF en catalán, 
   for (const p of paginas) assert.ok(leer(p.ruta), p.ruta);
 });
 
-test("lang correcto, canonical propio, noindex, follow", () => {
+// Una traducción es indexable si lo es su castellana (orden del dueño, 09-12-2026): las de IRPF
+// siempre; las de sueldo neto solo las de seo_demanda.json.
+const demanda = new Set(JSON.parse(await import("node:fs").then(fs => fs.readFileSync(new URL("../tools/seo_demanda.json", import.meta.url), "utf8"))).sueldo_neto);
+const esIndexable = p => p.tipo === "irpf" || demanda.has(p.rutaEs);
+
+test("lang correcto, canonical propio, robots según la castellana", () => {
   for (const p of paginas) {
     const h = leer(p.ruta);
     assert.match(h, new RegExp(`<html lang="${p.idioma}">`), p.ruta);
     assert.ok(h.includes(`<link rel="canonical" href="https://mapafiscal.es${p.ruta}">`), p.ruta);
-    assert.ok(h.includes('<meta name="robots" content="noindex, follow">'), p.ruta);
-    assert.ok(!/content="index/.test(h), p.ruta);
+    assert.equal(h.includes('<meta name="robots" content="noindex, follow">'), !esIndexable(p), p.ruta);
+    assert.equal(/<meta name="robots" content="index, follow/.test(h), esIndexable(p), p.ruta);
     assert.ok(h.includes(`content="${IDIOMAS[p.idioma].locale}"`), p.ruta);
     assert.ok(!h.includes("@@FECHA"), `${p.ruta}: marcas de fecha sin sustituir`);
   }
 });
 
-test("fuera del sitemap y de llms.txt; el sitemap sigue con las URLs castellanas", () => {
+test("las indexables (IRPF y sueldo con castellana indexable) están en el sitemap; el resto no; ninguna en llms", () => {
   const sitemap = ficheros.get("sitemap.xml");
-  for (const f of ["sitemap.xml", "llms.txt", "llms-full.txt"]) assert.ok(!/\/(ca|gl)\//.test(ficheros.get(f)), f);
-  for (const p of paginas) assert.ok(!urls.includes(p.ruta) && !sitemap.includes(p.ruta), p.ruta);
+  for (const f of ["llms.txt", "llms-full.txt"]) assert.ok(!/\/(ca|gl)\//.test(ficheros.get(f)), f);
+  const ind = paginas.filter(esIndexable);
+  assert.ok(ind.filter(p => p.tipo === "irpf").length === 4 && ind.length > 4);
+  for (const p of paginas) {
+    assert.equal(urls.includes(p.ruta), esIndexable(p), p.ruta);
+    assert.equal(sitemap.includes(`https://mapafiscal.es${p.ruta}</loc>`), esIndexable(p), p.ruta);
+  }
   assert.equal((sitemap.match(/<loc>/g) || []).length, urls.length + 1);
 });
 
 test("hreflang recíproco entre la página castellana y la traducida", () => {
-  const alt = h => [...h.matchAll(/<link rel="alternate" hreflang="([a-z]+)" href="([^"]+)">/g)].map(m => [m[1], m[2].replace("https://mapafiscal.es", "")]);
+  const alt = h => [...h.matchAll(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">/g)].map(m => [m[1], m[2].replace("https://mapafiscal.es", "")]);
   for (const p of paginas) {
     const hT = leer(p.ruta), hE = leer(p.rutaEs);
     assert.ok(hE, p.rutaEs);
@@ -60,6 +70,7 @@ test("hreflang recíproco entre la página castellana y la traducida", () => {
       const a = Object.fromEntries(alt(h));
       assert.equal(a.es, p.rutaEs, p.ruta);
       assert.equal(a[p.idioma], p.ruta, p.ruta);
+      assert.equal(a["x-default"], p.rutaEs, p.ruta);
     }
     // enlace visible: «Català»/«Galego» en la castellana, «Castellano» en la traducida
     assert.ok(hE.includes(`<a class="idioma-alt" href="${p.ruta}" hreflang="${p.idioma}" lang="${p.idioma}" title="${IDIOMAS[p.idioma].etiqueta}">${IDIOMAS[p.idioma].etiqueta}</a>`), p.rutaEs);
@@ -77,7 +88,8 @@ test("las páginas castellanas de otros territorios no cambian: sin hreflang ni 
 test("ninguna página castellana cambia de indexable a no indexable ni al revés", () => {
   assert.ok(leer("/sueldo-neto/40000/islas-baleares/").includes('content="index, follow'));
   assert.ok(leer("/sueldo-neto/60000/cataluna/").includes('content="index, follow'));
-  assert.ok(leer("/sueldo-neto/30000/cataluna/").includes('content="noindex, follow"'));
+  assert.ok(leer("/sueldo-neto/30000/cataluna/").includes('content="index, follow'));
+  assert.ok(leer("/sueldo-neto/36000/cataluna/").includes('content="noindex, follow"'));
   assert.ok(leer("/irpf/cataluna/").includes('content="index, follow'));
 });
 

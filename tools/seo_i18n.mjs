@@ -174,7 +174,8 @@ export function legalI18n(idioma) {
 // `actual`: idioma de la página ("es" por defecto).
 export function conAlternativas(html, { es: rutaEs, traducciones, actual = "es", sitio }) {
   const enlaces = [{ lang: "es", etiqueta: ETIQUETA_ES, ruta: rutaEs }, ...traducciones];
-  const links = enlaces.map(e => `<link rel="alternate" hreflang="${e.lang}" href="${sitio}${e.ruta}">`).join("\n");
+  // x-default: la versión castellana (la de quien no tiene idioma preferido entre los publicados).
+  const links = [...enlaces, { lang: "x-default", ruta: rutaEs }].map(e => `<link rel="alternate" hreflang="${e.lang}" href="${sitio}${e.ruta}">`).join("\n");
   const otros = enlaces.filter(e => e.lang !== actual).map(e => `<a class="idioma-alt" href="${e.ruta}" hreflang="${e.lang}" lang="${e.lang}" title="${e.etiqueta}">${e.etiqueta}</a>`).join(" ");
   return html.replace(/(<link rel="canonical"[^>]*>)/, `$1\n${links}`)
     .replace('<div class="appbar-der">', `<div class="appbar-der">\n      ${otros}`);
