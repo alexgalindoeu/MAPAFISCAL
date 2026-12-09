@@ -23,6 +23,23 @@ da58_recarga <- function(p, P) {
                                           (p$ayudas_recarga_vehiculo_electrico %||% 0))) * dv$porcentaje
 }
 
+# Deducción estatal por obras de mejora de la eficiencia energética de viviendas (DA 50.ª LIRPF) de una
+# persona, con el certificado expedido en el ejercicio: 20 % de lo pagado por reducir la demanda de
+# calefacción y refrigeración (base máxima 5.000 €), 40 % por mejorar el consumo de energía primaria no
+# renovable (7.500 €) y 60 % por la rehabilitación energética del edificio (5.000 € al año, con lo no
+# deducido de años anteriores y una base acumulada de 15.000 €). Los importes son ya netos de ayudas.
+da50_obras <- function(p, P) {
+  de <- P$estatal$deduccion_obras_eficiencia_energetica
+  if (is.null(de)) return(0)
+  rd <- de$reduccion_demanda; rc <- de$reduccion_consumo; rb <- de$rehabilitacion_edif
+  d1 <- min(rd$base_maxima, max(0, p$obras_reduccion_demanda %||% 0)) * rd$porcentaje
+  d2 <- min(rc$base_maxima, max(0, p$obras_consumo_energia %||% 0)) * rc$porcentaje
+  disp <- max(0, rb$base_acumulada_maxima - (p$obras_rehabilitacion_base_anterior %||% 0))
+  d3 <- min(rb$base_maxima, disp, max(0, (p$obras_rehabilitacion_edificio %||% 0) +
+                                        (p$obras_rehabilitacion_pendiente %||% 0))) * rb$porcentaje
+  d1 + d2 + d3
+}
+
 # Deducciones estatales sobre la cuota íntegra (art. 68 y DDTT).
 # Devuelve $total_estatal y $total_autonomico (parte de tramo autonómico).
 deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, personas = hogar$miembros) {
@@ -69,6 +86,9 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
   if (ve > 0) { det$vehiculo_electrico <- red2(ve); tot_est <- tot_est + ve }
   pr <- sum(vapply(personas, function(m) da58_recarga(m, P), numeric(1)))
   if (pr > 0) { det$recarga_vehiculo_electrico <- red2(pr); tot_est <- tot_est + pr }
+  # DA 50.ª LIRPF: obras de eficiencia energética; se restan de la cuota íntegra estatal (apartado 6)
+  ob <- sum(vapply(personas, function(m) da50_obras(m, P), numeric(1)))
+  if (ob > 0) { det$obras_eficiencia_energetica <- red2(ob); tot_est <- tot_est + ob }
 
   list(detalle = det, total_estatal = red2(tot_est), total_autonomico = red2(tot_aut))
 }

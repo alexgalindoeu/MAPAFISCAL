@@ -44,6 +44,7 @@
       // reducciones
       planIndividual: 0, planEmpresa: 0, planMismoEmpresa: 0, planAutonomo: 0, planExcesos: 0, planConyuge: 0, planDependencia: 0, compensatoria: 0, alimentos: 0,
       // vivienda y donativos
+      obrasReduccionDemanda: 0, obrasConsumoEnergia: 0, obrasRehabilitacionEdificio: 0, obrasRehabilitacionPendiente: 0, obrasRehabilitacionBaseAnterior: 0,
       alquiler: 0, hipoteca: 0, compra: 0, cuentaVivienda: 0, colectivoEspecial: false, donativos: 0, donativosRec: false
     };
   }
@@ -70,6 +71,7 @@
   }
 
   // ---- estado -> hogar ------------------------------------------------------
+  const OBRAS_DA50 = ["obrasReduccionDemanda", "obrasConsumoEnergia", "obrasRehabilitacionEdificio", "obrasRehabilitacionPendiente", "obrasRehabilitacionBaseAnterior"];
   function miembroDeclarante(id, rol, p, ctx) {
     const ej = (ctx && ctx.ejercicio) || 2025;
     const disc = ["33_64", "65_mas"].includes(p.discapacidad) ? p.discapacidad : "no";
@@ -159,6 +161,8 @@
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
+    // obras de eficiencia energética (DA 50.ª LIRPF)
+    for (const k of OBRAS_DA50) if (pos(p[k])) m[k] = pos(p[k]);
     // Navarra: vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª) y eficiencia energética (DA 65.ª)
     if (pos(p.viviendaIntermedia)) m.viviendaIntermediaPagos = pos(p.viviendaIntermedia);
     if (pos(p.eficienciaEnergetica)) m.eficienciaEnergeticaPagos = pos(p.eficienciaEnergetica);
@@ -225,7 +229,7 @@
   }
 
   // ---- hogar -> estado (también hogares guardados con el formulario antiguo) -------------
-  const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo", "diasAltaSs",
+  const CONOCIDOS = new Set([...OBRAS_DA50, "id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo", "diasAltaSs",
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
@@ -264,6 +268,7 @@
       viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos),
       cotizaciones81bis: n(m.cotizacionesTotales81bis)
     });
+    for (const k of OBRAS_DA50) p[k] = n(m[k]);
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
       const amort = n(i.amortizacion);
@@ -791,9 +796,15 @@
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +
       casilla(e, r + "colectivoEspecial", "Pertenezco a un colectivo con deducción mayor (discapacidad de al menos el 65 %, dependencia o víctima de violencia)");
-    if (reg === "comun") viv += importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
+    if (reg === "comun") viv += desplegable(id + "-obras", "Obras de eficiencia energética en tu vivienda", OBRAS_DA50.some(k => pos(p[k])), abiertos,
+      importe(e, r + "obrasReduccionDemanda", "Obras que reducen la demanda de calefacción y refrigeración (al menos un 7 %)", `Lo pagado, sin ayudas públicas ni efectivo, si el certificado de eficiencia energética posterior es de ${ej}: deduces el 20 %, con 5.000 € de base.`, { step: 100 }) +
+      importe(e, r + "obrasConsumoEnergia", "Obras que reducen el consumo de energía primaria no renovable (30 %) o dan la clase A o B", `Igual: deduces el 40 %, con 7.500 € de base. Una misma obra no da las dos deducciones.`, { step: 100 }) +
+      importe(e, r + "obrasRehabilitacionEdificio", `Tu parte de la rehabilitación energética del edificio pagada en ${ej}`, "Con certificado del edificio: deduces el 60 %, con 5.000 € de base al año.", { step: 100 }) +
+      `<div class="rejilla2">${importe(e, r + "obrasRehabilitacionPendiente", "De esa rehabilitación, lo pagado antes y aún no deducido", null, { step: 100 })}
+        ${importe(e, r + "obrasRehabilitacionBaseAnterior", "Base ya deducida en años anteriores por esa rehabilitación", "Entre todos los años no pasa de 15.000 €.", { step: 100 })}</div>`) +
+      importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
-    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica), abiertos, viv);
+    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica) || OBRAS_DA50.some(k => pos(p[k])), abiertos, viv);
     if (reg === "foral_navarra") {
       const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar", "mecenazgoNavarra", "inversionRenovables", "compraVehiculoElectrico", "instalacionRecarga"];
       h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,

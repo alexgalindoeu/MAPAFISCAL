@@ -1207,7 +1207,22 @@
     if (ve > 0) { detalle.vehiculoElectrico = red2(ve); totEst += ve; }
     const pr = personas.reduce((s, m) => s + da58Recarga(m, P), 0);
     if (pr > 0) { detalle.recargaVehiculoElectrico = red2(pr); totEst += pr; }
+    // DA 50.ª LIRPF: obras de eficiencia energética de viviendas; se restan de la cuota íntegra estatal
+    const ob = personas.reduce((s, m) => s + da50Obras(m, P), 0);
+    if (ob > 0) { detalle.obrasEficienciaEnergetica = red2(ob); totEst += ob; }
     return { detalle, totalEstatal: red2(totEst), totalAutonomico: red2(totAut) };
+  }
+
+  // Deducción estatal por obras de eficiencia energética (DA 50.ª LIRPF): ver da50_obras() en R/06_deducciones.R
+  function da50Obras(p, P) {
+    const de = P.estatal.deduccion_obras_eficiencia_energetica;
+    if (!de) return 0;
+    const rd = de.reduccion_demanda, rc = de.reduccion_consumo, rb = de.rehabilitacion_edif;
+    const d1 = Math.min(rd.base_maxima, Math.max(0, num(p.obrasReduccionDemanda))) * rd.porcentaje;
+    const d2 = Math.min(rc.base_maxima, Math.max(0, num(p.obrasConsumoEnergia))) * rc.porcentaje;
+    const disp = Math.max(0, rb.base_acumulada_maxima - num(p.obrasRehabilitacionBaseAnterior));
+    const d3 = Math.min(rb.base_maxima, disp, Math.max(0, num(p.obrasRehabilitacionEdificio) + num(p.obrasRehabilitacionPendiente))) * rb.porcentaje;
+    return d1 + d2 + d3;
   }
 
   // Deducción estatal de la DA 58.ª LIRPF por un vehículo eléctrico «enchufable» (15 % del valor de

@@ -109,3 +109,11 @@ test_that("C. Valenciana, conciliación: meses con 3 o 4 años y madre de alta (
   h0 <- nuevo_hogar("v", "ES-VC", list(dgr(bruto = 25000), persona("h1", "descendiente", 4)), tipo_unidad_familiar = "monoparental")
   expect_null(det_aut(h0, modo = "individual")$conciliacion_trabajo_vida_familiar)
 })
+
+test_that("Estatal, obras de eficiencia energética de viviendas (DA 50.ª LIRPF)", {
+  h <- nuevo_hogar("v", "ES-MD", list(dgr(bruto = 40000, obras_reduccion_demanda = 6000, obras_consumo_energia = 3000,
+    obras_rehabilitacion_edificio = 4000, obras_rehabilitacion_pendiente = 3000, obras_rehabilitacion_base_anterior = 12000)))
+  r <- liquidar(h)
+  # 20 % de 5.000 + 40 % de 3.000 + 60 % de mín(5.000; 15.000 − 12.000; 7.000)
+  expect_equal(r$deducciones_estatales$detalle$obras_eficiencia_energetica, 4000)
+})
