@@ -719,6 +719,9 @@
             const nM = d.duplica_hijo_discapacidad ? nacM.reduce((s, h) => s + fHijo(h), 0) : nacM.length;
             val += d.multiple_por_hijo ? im * nM : im;
           }
+          // importes_parto_multiple: importe total según el número de hijos del parto múltiple (CLM, art. 1)
+          const nNac = desc.filter(esNacido).length;
+          if (d.importes_parto_multiple && hogar.partoMultiple && nNac >= 2) val = num(importePorOrden(d.importes_parto_multiple, nNac));
         }
       } else if (d.tipo === "fija_por_hijo") {
         const hh = desc.filter(h => (d.edad_hijo_min == null || num(h.edad, 99) >= d.edad_hijo_min) &&
@@ -831,7 +834,9 @@
         const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut)
           : d.sobre_cuota_liquida_autonomica ? Math.max(0, cuotaIntegraAut - total - num(dedEstAut))
           : baseCuota;
-        let val = b * num(d.porcentaje);
+        // porcentaje_por_nivel_zona: porcentaje según el tipo de zona (riesgo / intensa / extrema; CLM, art. 12 bis)
+        const ppz = d.porcentaje_por_nivel_zona;
+        let val = b * (ppz ? num(ppz[hogar.nivelDespoblacion] != null ? ppz[hogar.nivelDespoblacion] : ppz.riesgo) : num(d.porcentaje));
         let lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
         // por_declarante_en_conjunta: en conjunta, un límite por cada contribuyente que cumpla (Cantabria, art. 2.11.5)
         if (lim != null && d.por_declarante_en_conjunta && esConj) lim *= ambito.filter(p => pasaPersonales(d, p)).length;

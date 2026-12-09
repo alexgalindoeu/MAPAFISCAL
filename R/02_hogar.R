@@ -70,10 +70,13 @@ nuevo_hogar <- function(id_hogar, territorio, miembros, ejercicio = 2025,
                         familia_numerosa = "no", titulo_familia_numerosa = FALSE,
                         parto_multiple = FALSE,
                         municipio_habitantes = NULL, zona_despoblada = FALSE,
-                        familia_numerosa_reciente = FALSE, titulo_monoparental = "no") {
+                        familia_numerosa_reciente = FALSE, titulo_monoparental = "no",
+                        nivel_despoblacion = "riesgo") {
   # municipio_habitantes: población del municipio de residencia (NULL = no informada);
   # zona_despoblada: el municipio figura en la lista oficial de zonas rurales o en riesgo
   # de despoblación de la comunidad (cada CCAA publica la suya).
+  # nivel_despoblacion: "riesgo" | "intensa" | "extrema", tipo de zona de despoblación del municipio
+  # (Castilla-La Mancha, art. 12 bis Ley 8/2013); solo importa si zona_despoblada.
   # familia_numerosa_reciente: el reconocimiento del título de familia numerosa tiene
   # efectos en el ejercicio o en los dos anteriores (Madrid, art. 13 bis DL 1/2010).
   # titulo_monoparental: "no" | "general" | "especial", título autonómico de familia
@@ -86,6 +89,7 @@ nuevo_hogar <- function(id_hogar, territorio, miembros, ejercicio = 2025,
     parto_multiple = parto_multiple,
     municipio_habitantes = municipio_habitantes,
     zona_despoblada = isTRUE(zona_despoblada),
+    nivel_despoblacion = nivel_despoblacion %||% "riesgo",
     familia_numerosa_reciente = isTRUE(familia_numerosa_reciente),
     titulo_monoparental = titulo_monoparental %||% "no",
     miembros = miembros
@@ -126,6 +130,7 @@ hogar_desde_json <- function(txt) {
     familia_numerosa = x$familia_numerosa %||% "no",
     titulo_familia_numerosa = x$titulo_familia_numerosa %||% FALSE,
     parto_multiple = x$parto_multiple %||% FALSE,
+    nivel_despoblacion = x$nivel_despoblacion %||% "riesgo",
     titulo_monoparental = x$titulo_monoparental %||% "no",
     familia_numerosa_reciente = isTRUE(x$familia_numerosa_reciente)
   )

@@ -2858,6 +2858,17 @@ individual 3.000, contribución empresarial 1.000, aportación al plan de empres
 500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
 `tests/testthat/test-navarra-prevision.R`.
 
+## Castilla-La Mancha: nacimiento por número de hijos del parto; La Rioja: cuotas agrarias en conjunta (2026-12-09)
+
+**CLM, art. 1 Ley 8/2013** («100 euros en el caso de partos o adopciones de un hijo; 500 euros … de dos hijos; 900 euros … de tres o más hijos»). Madre sola, base 25.000 € (< 27.000 €):
+un hijo nacido en el ejercicio = 100 €; gemelos = 500 € (no 2 × 100 + extra); trillizos = 900 €.
+
+**La Rioja, art. 32.19 Ley 10/2017** («límite de 100 euros anuales; en tributación conjunta, 100 euros por cada uno de los contribuyentes»). Pareja con cuotas de 150 € (d1) y 60 € (d2):
+conjunta = mín(150; 100) + mín(60; 100) = 100 + 60 = 160 €; individual: 100 € en la declaración de d1 (y 60 € en la de d2).
+
+**CLM, art. 12 bis Ley 8/2013** (residencia en zonas rurales; sobre la cuota íntegra autonómica CI): municipio < 2.000 hab.: riesgo 15 %, intensa 20 %, extrema 25 %;
+2.000 a 4.999 hab.: riesgo 10 %, intensa 15 %, extrema 20 %. Soltero con 30.000 € de salario: deducción = porcentaje × CI (p. ej. 1.200 hab., zona intensa: 0,20 × CI).
+El tipo de zona se elige en el formulario (`nivelDespoblacion`; por defecto «riesgo»).
 ## Cotejo de las provisionales de Asturias (2026-12-09)
 
 Las deducciones de Asturias que seguían en `provisional` en `params/2025/autonomico.yaml`,

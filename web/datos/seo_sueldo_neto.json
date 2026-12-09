@@ -13821,6 +13821,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4164.88,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4164.88,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -13886,6 +13903,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -14901,6 +14932,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -16102,6 +16140,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -16167,6 +16222,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -17182,6 +17251,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -18383,6 +18459,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 5855.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 5855.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -18448,6 +18541,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -19463,6 +19570,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -20664,6 +20778,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -20729,6 +20860,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -21744,6 +21889,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -22945,6 +23097,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 8427.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 8427.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -23010,6 +23179,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -24025,6 +24208,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -25226,6 +25416,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -25291,6 +25498,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -26306,6 +26527,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -27507,6 +27735,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 13513.08,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 13513.08,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -27572,6 +27817,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -28587,6 +28846,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -29788,6 +30054,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -29853,6 +30136,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -30868,6 +31165,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -32069,6 +32373,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -32134,6 +32455,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -33149,6 +33484,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -34350,6 +34692,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -34415,6 +34774,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -35430,6 +35803,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -36631,6 +37011,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -36696,6 +37093,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -37711,6 +38122,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -38912,6 +39330,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 19509.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 19509.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -38977,6 +39412,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -39992,6 +40441,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -41193,6 +41649,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -41258,6 +41731,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -42273,6 +42760,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -43474,6 +43968,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -43539,6 +44050,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -44554,6 +45079,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -45755,6 +46287,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -45820,6 +46369,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -46835,6 +47398,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -48036,6 +48606,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -48101,6 +48688,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -49116,6 +49717,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -50317,6 +50925,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 23250.4,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 23250.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -50382,6 +51007,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -51397,6 +52036,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -52598,6 +53244,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -52663,6 +53326,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -53678,6 +54355,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -54879,6 +55563,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 25120.8,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 25120.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -54944,6 +55645,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -55959,6 +56674,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -57160,6 +57882,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -57225,6 +57964,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -58240,6 +58993,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -59441,6 +60201,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26991.2,
+         "limite": 27000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26991.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -59506,6 +60283,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -60521,6 +61312,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -61722,6 +62520,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -61787,6 +62602,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -62802,6 +63631,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -64003,6 +64839,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 28861.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 28861.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -64068,6 +64921,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -65083,6 +65950,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -66284,6 +67158,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 29796.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 29796.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -66349,6 +67240,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -67364,6 +68269,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -68565,6 +69477,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -68630,6 +69559,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -69645,6 +70588,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -70846,6 +71796,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -70911,6 +71878,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -71926,6 +72907,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -73127,6 +74115,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 32602.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 32602.4,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -73192,6 +74197,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -74207,6 +75226,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -75408,6 +76434,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 33537.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 33537.6,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -75473,6 +76516,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -76488,6 +77545,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -77689,6 +78753,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 34472.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 34472.8,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -77754,6 +78835,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -78769,6 +79864,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -79970,6 +81072,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 36000,
+          "estado": "entra"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -80035,6 +81154,20 @@
           "estado": "entra"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -81050,6 +82183,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -82251,6 +83391,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 36343.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 36343.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -82316,6 +83473,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -83331,6 +84502,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -84532,6 +85710,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -84597,6 +85792,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -85612,6 +86821,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -86813,6 +88029,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 38213.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 38213.6,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -86878,6 +88111,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -87893,6 +89140,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -89094,6 +90348,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 39148.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 39148.8,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -89159,6 +90430,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -90174,6 +91459,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -91375,6 +92667,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -91440,6 +92749,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -92455,6 +93778,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -93656,6 +94986,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 41019.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 41019.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -93721,6 +95068,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -94736,6 +96097,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -95937,6 +97305,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 41954.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 41954.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -96002,6 +97387,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -97017,6 +98416,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -98218,6 +99624,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 42889.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 42889.6,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -98283,6 +99706,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -99298,6 +100735,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -100499,6 +101943,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 43824.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 43824.8,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -100564,6 +102025,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -101579,6 +103054,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -102780,6 +104262,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -102845,6 +104344,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -103860,6 +105373,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -105061,6 +106581,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 45695.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 45695.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -105126,6 +106663,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -106141,6 +107692,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -107342,6 +108900,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 46630.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 46630.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -107407,6 +108982,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -108422,6 +110011,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -109623,6 +111219,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 47565.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 47565.6,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -109688,6 +111301,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -110703,6 +112330,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -111904,6 +113538,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 48500.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 48500.8,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -111969,6 +113620,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -112984,6 +114649,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -114185,6 +115857,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 49436,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 49436,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -114250,6 +115939,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -115265,6 +116968,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -116466,6 +118176,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 50371.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 50371.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -116531,6 +118258,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -117546,6 +119287,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -118747,6 +120495,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 51306.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 51306.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -118812,6 +120577,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -119827,6 +121606,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -121028,6 +122814,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 52241.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 52241.6,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -121093,6 +122896,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -122108,6 +123925,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -123309,6 +125133,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 53182.24,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 53182.24,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -123374,6 +125215,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -124389,6 +126244,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -125590,6 +127452,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -125655,6 +127534,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -126670,6 +128563,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -127871,6 +129771,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 55179.24,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 55179.24,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -127936,6 +129853,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -128951,6 +130882,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -130152,6 +132090,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 56177.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 56177.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -130217,6 +132172,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -131232,6 +133201,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -132433,6 +134409,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 57176.24,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 57176.24,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -132498,6 +134491,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -133513,6 +135520,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -134714,6 +136728,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 58174.74,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 58174.74,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -134779,6 +136810,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -135794,6 +137839,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -136995,6 +139047,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 59173.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 59173.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -137060,6 +139129,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -138075,6 +140158,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -139276,6 +141366,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 60171.5,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 60171.5,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -139341,6 +141448,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -140356,6 +142477,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -141557,6 +143685,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 61169.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 61169.8,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -141622,6 +143767,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -142637,6 +144796,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -143838,6 +146004,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 62168.1,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 62168.1,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -143903,6 +146086,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -144918,6 +147115,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -146119,6 +148323,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 63166.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 63166.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -146184,6 +148405,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -147199,6 +149434,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -148400,6 +150642,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -148465,6 +150724,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -149480,6 +151753,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -150681,6 +152961,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 65163,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 65163,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -150746,6 +153043,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -151761,6 +154072,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -152962,6 +155280,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 66161.3,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 66161.3,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -153027,6 +155362,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -154042,6 +156391,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -155243,6 +157599,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 67159.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 67159.6,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -155308,6 +157681,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -156323,6 +158710,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -157524,6 +159918,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 68157.9,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 68157.9,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -157589,6 +160000,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -158604,6 +161029,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -159805,6 +162237,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 69156.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 69156.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -159870,6 +162319,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -160885,6 +163348,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -162086,6 +164556,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 70154.5,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 70154.5,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -162151,6 +164638,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -163166,6 +165667,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -164367,6 +166875,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 71152.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 71152.8,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -164432,6 +166957,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -165447,6 +167986,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -166648,6 +169194,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 72151.1,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 72151.1,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -166713,6 +169276,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -167728,6 +170305,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -168929,6 +171513,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 73149.4,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 73149.4,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -168994,6 +171595,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -170009,6 +172624,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -171210,6 +173832,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -171275,6 +173914,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -172290,6 +174943,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -173491,6 +176151,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 75146,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 75146,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -173556,6 +176233,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -174571,6 +177262,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -175772,6 +178470,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 76144.3,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 76144.3,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -175837,6 +178552,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -176852,6 +179581,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -178053,6 +180789,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 77142.6,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 77142.6,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -178118,6 +180871,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -179133,6 +181900,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -180334,6 +183108,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 78140.9,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 78140.9,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -180399,6 +183190,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -181414,6 +184219,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -182615,6 +185427,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 79139.2,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 79139.2,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -182680,6 +185509,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -183695,6 +186538,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -184896,6 +187746,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 80137.5,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 80137.5,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -184961,6 +187828,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -185976,6 +188857,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -187177,6 +190065,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 81135.8,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 81135.8,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -187242,6 +190147,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -188257,6 +191176,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -189458,6 +192384,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 82134.1,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 82134.1,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -189523,6 +192466,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -190538,6 +193495,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -191739,6 +194703,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 83132.28,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 83132.28,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -191804,6 +194785,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -192819,6 +195814,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -194020,6 +197022,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 84130.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 84130.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -194085,6 +197104,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -195100,6 +198133,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -196301,6 +199341,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 85128.48,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 85128.48,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -196366,6 +199423,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -197381,6 +200452,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -198582,6 +201660,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 86126.58,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 86126.58,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -198647,6 +201742,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -199662,6 +202771,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -200863,6 +203979,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 87124.68,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 87124.68,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -200928,6 +204061,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -201943,6 +205090,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -203144,6 +206298,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 88122.78,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 88122.78,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -203209,6 +206380,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -204224,6 +207409,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -205425,6 +208617,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 89120.88,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 89120.88,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -205490,6 +208699,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -206505,6 +209728,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -207706,6 +210936,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 90118.98,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 90118.98,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -207771,6 +211018,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -208786,6 +212047,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -209987,6 +213255,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 91117.08,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 91117.08,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -210052,6 +213337,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -211067,6 +214366,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -212268,6 +215574,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 92115.18,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 92115.18,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -212333,6 +215656,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -213348,6 +216685,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -214549,6 +217893,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 93113.28,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 93113.28,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -214614,6 +217975,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -215629,6 +219004,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -216830,6 +220212,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -216895,6 +220294,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -217910,6 +221323,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -219111,6 +222531,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 99101.88,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 99101.88,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -219176,6 +222613,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -220191,6 +223642,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -221392,6 +224850,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 104092.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 104092.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -221457,6 +224932,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -222472,6 +225961,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -223673,6 +227169,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 109082.88,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 109082.88,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -223738,6 +227251,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -224753,6 +228280,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -225954,6 +229488,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 114073.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 114073.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -226019,6 +229570,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -227034,6 +230599,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -228235,6 +231807,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 119063.88,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 119063.88,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -228300,6 +231889,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -229315,6 +232918,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -230516,6 +234126,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 124054.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 124054.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -230581,6 +234208,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -231596,6 +235237,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -232797,6 +236445,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 129044.88,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 129044.88,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -232862,6 +236527,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -233877,6 +237556,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -235078,6 +238764,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 134035.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 134035.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -235143,6 +238846,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -236158,6 +239875,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -237359,6 +241083,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 139025.88,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 139025.88,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -237424,6 +241165,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -238439,6 +242194,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
@@ -239640,6 +243402,23 @@
      },
      "renta": [
       {
+       "titulo": "a) 100 euros en el caso de partos o adopciones de un hijo. b) 500 euros en el caso de partos o adopciones de dos hijos. c) 900 euros en el caso de partos o adopciones de tres o más hijos",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 144016.38,
+         "limite": 27000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 144016.38,
+          "limite": 36000,
+          "estado": "fuera"
+         }
+        }
+       ]
+      },
+      {
        "titulo": "Por familia numerosa",
        "sin_limite": false,
        "puertas": [
@@ -239705,6 +243484,20 @@
           "estado": "fuera"
          }
         }
+       ]
+      },
+      {
+       "titulo": "a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %",
+       "sin_limite": true,
+       "puertas": [
+
        ]
       },
       {
@@ -240720,6 +244513,13 @@
       },
       {
        "titulo": "Destinada a los enfermos de ELA",
+       "sin_limite": true,
+       "puertas": [
+
+       ]
+      },
+      {
+       "titulo": "podrán ser deducidas de la cuota íntegra autonómica del impuesto con el límite de 100 euros anuales. En el supuesto de tributación conjunta, la cuantía de 100 euros de deducción podrá aplicarse por cada uno de los contribuyentes que cumplan los requisitos",
        "sin_limite": true,
        "puertas": [
 
