@@ -1,7 +1,7 @@
 // Genera la sección de noticias «El Diario Fiscal» (web/noticias/): portada,
 // feed RSS y una página por artículo, a partir de web/noticias/fuente/*.json.
 //
-// Orden del dueño (09-12-2026): la sección sale con noindex y fuera del
+// Orden del dueño (09-12-2026, noche): la sección se indexa y entra en el sitemap
 // sitemap hasta nueva orden. El aspecto es el de la maqueta aprobada
 // (docs/noticias_maqueta.html): portada con distribución tipo Financial
 // Times sobre papel cálido, cabecera propia (no la shell de seo_comun).
@@ -81,7 +81,7 @@ export function plantillaCabecera({ seccionActiva = null, articulos = [] } = {})
     .join("\n      ");
   return `<div class="df-wrap">
   <header class="df-cabecera">
-    <h1 class="df-nombre"><span class="df-dg" aria-hidden="true"></span><a href="/noticias/">${NOMBRE}</a></h1>
+    <${seccionActiva ? "p" : "h1"} class="df-nombre"><span class="df-dg" aria-hidden="true"></span><a href="/noticias/">${NOMBRE}</a></${seccionActiva ? "p" : "h1"}>
     <div class="df-filete" aria-hidden="true"></div>
     <nav class="df-secciones" aria-label="Secciones del periódico">
       <a href="/noticias/"${seccionActiva === null ? ' class="activa" aria-current="page"' : ""}>Portada</a>
@@ -115,8 +115,7 @@ function plantillaPagina({ titulo, descripcion, ruta, cuerpo, cabeza = "" }) {
 <title>${esc(titulo)} | ${NOMBRE}</title>
 <meta name="description" content="${esc(descripcion)}">
 <link rel="canonical" href="${SITIO}${ruta}">
-<!-- Orden del dueño (09-12-2026): la sección de noticias no se indexa de momento. -->
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1f3fc4">
 <meta name="color-scheme" content="light dark">
 ${cabeza}${FAVICON}
