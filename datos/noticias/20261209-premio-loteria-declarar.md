@@ -9,6 +9,9 @@ tipo: campana
 estado: borrador
 destacada: true
 video: null
+# Calculadora «¿Cuánto me queda?» dentro del artículo: <div data-premio-loteria> + este script
+# (las cifras salen de params: estatal.gravamen_especial_loterias).
+scripts: [/js/premio-loteria.js]
 tags: [lotería, premios, gravamen especial, IRPF]
 # SEO
 titulo_seo: "¿Se declara el premio de la lotería? Cuánto paga el Gordo (2026)"
@@ -28,6 +31,8 @@ faq:
     respuesta: "No. Tributa por un gravamen especial que el banco retiene al cobrarlo (20 % de lo que exceda de 40.000 € por décimo) y no se incluye en la declaración de la renta."
   - pregunta: "¿Cuánto se paga por el Gordo de Navidad?"
     respuesta: "Un décimo premiado con 400.000 € paga 72.000 € (el 20 % de 360.000 €) y deja 328.000 € netos."
+  - pregunta: "¿Tributa un premio pequeño de lotería, como 100 o 1.000 €?"
+    respuesta: "No. Todo premio de 40.000 € o menos por décimo está exento: se cobra entero y no se declara."
   - pregunta: "¿Cuánto premio de lotería está exento?"
     respuesta: "40.000 € por décimo, fracción o cupón. Si el décimo cuesta menos de 0,50 €, la parte exenta se reduce en proporción."
   - pregunta: "¿Cómo tributa un décimo compartido?"
@@ -42,11 +47,28 @@ faq:
 
 ## Cuánto se paga por un premio de lotería
 
+## Calcula cuánto te queda
+
+Pon lo que paga tu décimo (o lo que has ganado en total si es una apuesta), la parte que te toca si lo compartes y lo que costó:
+
+<div data-premio-loteria></div>
+
+## Cuánto se paga, del premio más pequeño al Gordo
+
 | Premio por décimo | Impuesto | Te quedas |
 |---|---|---|
-| Hasta 40.000 € | 0 € (exento) | Todo el premio |
+| 20 € | 0 € (exento) | 20 € |
+| 100 € | 0 € (exento) | 100 € |
+| 1.000 € | 0 € (exento) | 1.000 € |
+| 6.000 € | 0 € (exento) | 6.000 € |
+| 20.000 € | 0 € (exento) | 20.000 € |
+| 40.000 € | 0 € (exento) | 40.000 € |
+| 50.000 € | 2.000 € (20 % de 10.000 €) | 48.000 € |
 | 100.000 € | 12.000 € (20 % de 60.000 €) | 88.000 € |
+| 125.000 € | 17.000 € (20 % de 85.000 €) | 108.000 € |
 | 400.000 € (el Gordo) | 72.000 € (20 % de 360.000 €) | 328.000 € |
+
+**La inmensa mayoría de los premios no paga nada:** todo lo que sea de 40.000 € o menos por décimo se cobra entero.
 
 Los 40.000 € exentos se aplican **por décimo, fracción o cupón**, no por persona. Si el décimo es compartido, la parte exenta y la que tributa se reparten según lo que le corresponda a cada uno: conviene dejar constancia de quién lo comparte y en qué proporción antes de cobrarlo.
 
