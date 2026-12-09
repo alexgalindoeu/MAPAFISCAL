@@ -98,7 +98,7 @@ window.MAPAFISCAL_CONFIG = {
   // algunas páginas fijas. Nunca para quien tiene plan de pago. En false no se pide nada.
   // PARA ENCENDER: pegar los enlaces reales en datos/afiliados.json, `activo: true` en cada
   // oferta y `afiliados: true` aquí (los textos legales se adaptan solos).
-  afiliados: false,
+  afiliados: true,
   // Informe completo en PDF (js/informe.js). Vías de desbloqueo (negocio/otros-ingresos.md §1):
   // plan de pago (siempre), pago único y anuncio bonificado. Aceptar cookies NO desbloquea.
   // Con los dos interruptores en false, el informe es gratis para quien tenga sesión iniciada
