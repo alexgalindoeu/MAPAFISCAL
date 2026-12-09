@@ -202,7 +202,7 @@
       familiaNumerosaReciente: fn !== "no" && !!e.fnReciente,
       municipioHabitantes: Number.isFinite(hab) && hab > 0 ? hab : null,
       zonaDespoblada: !!e.despoblada,
-      nivelDespoblacion: ["intensa", "extrema"].includes(e.nivelDespoblacion) ? e.nivelDespoblacion : "riesgo",
+      nivelDespoblacion: e.despoblada && ["intensa", "extrema"].includes(e.nivelDespoblacion) ? e.nivelDespoblacion : "no",
       tituloMonoparental: hijos.length && ["general", "especial"].includes(e.tituloMonoparental) ? e.tituloMonoparental : "no",
       miembros
     };
@@ -285,7 +285,7 @@
     e.territorio = h.territorio || e.territorio;
     e.municipio = h.municipioHabitantes != null ? String(h.municipioHabitantes) : "";
     e.despoblada = !!h.zonaDespoblada;
-    e.nivelDespoblacion = h.nivelDespoblacion || "riesgo";
+    e.nivelDespoblacion = ["intensa", "extrema"].includes(h.nivelDespoblacion) ? h.nivelDespoblacion : "riesgo";
     e.pareja = d2 ? "si" : "no";
     e.personas.d1 = personaDesdeMiembro(d1);
     e.personas.d2 = d2 ? personaDesdeMiembro(d2) : personaInicial(0);

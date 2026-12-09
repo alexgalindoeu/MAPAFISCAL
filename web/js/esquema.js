@@ -19,7 +19,7 @@
   const VERSION = 1;
 
   // campos del hogar que son texto por contrato; el resto de valores escalares son números o booleanos
-  const TEXTO = new Set(["territorio", "tipoUnidadFamiliar", "familiaNumerosa", "tituloMonoparental", "id", "rol",
+  const TEXTO = new Set(["territorio", "tipoUnidadFamiliar", "familiaNumerosa", "tituloMonoparental", "nivelDespoblacion", "id", "rol",
     "discapacidad", "tipoArrendamiento", "tipoElemento", "fechaAdquisicion", "fechaTransmision", "modo"]);
   const esTexto = k => TEXTO.has(k) || /^(tipo|fecha)[A-Z]/.test(k) || k === "tipo";
 

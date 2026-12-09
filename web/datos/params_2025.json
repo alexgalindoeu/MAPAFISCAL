@@ -3490,10 +3490,15 @@
      {
       "id": "residencia_zona_rural_menos_2000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
-      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
-      "estado": "provisional",
+      "fuente": "Art. 12 bis Ley 8/2013 CLM (redacción de la Ley 1/2023): «a) … zona de intensa despoblación: – Si el municipio tiene una población inferior a 2.000 habitantes: 20 %. b) … zona de extrema despoblación: – … inferior a 2.000 habitantes: 25 %. c) … zona en riesgo de despoblación: – … inferior a 2.000 habitantes: 15 %»; arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
+      "estado": "confirmado",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.15,
+      "porcentaje_por_nivel_zona": {
+       "riesgo": 0.15,
+       "intensa": 0.2,
+       "extrema": 0.25
+      },
       "sobre_cuota_integra": true,
       "requiere_zona_despoblada": true,
       "municipio_hab_max": 1999
@@ -3501,10 +3506,15 @@
      {
       "id": "residencia_zona_rural_2000_5000",
       "norma": "Art. 12 bis y DA 2ª Ley 8/2013 CLM; Ley 2/2021 CLM",
-      "fuente": "Arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
-      "estado": "provisional",
+      "fuente": "Art. 12 bis Ley 8/2013 CLM (redacción de la Ley 1/2023): «a) … intensa despoblación: – … igual o superior a 2.000 e inferior a 5.000 habitantes: 15 %. b) … extrema despoblación: … 20 %. c) … riesgo de despoblación: … 10 %»; arts. 12 bis y disposición adicional segunda Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por residencia habitual en zonas rurales» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/residencia-habitual-zonas-rurales.html)",
+      "estado": "confirmado",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
+      "porcentaje_por_nivel_zona": {
+       "riesgo": 0.1,
+       "intensa": 0.15,
+       "extrema": 0.2
+      },
       "sobre_cuota_integra": true,
       "requiere_zona_despoblada": true,
       "municipio_hab_min": 2000,
@@ -6086,7 +6096,7 @@
       "campo": "cuotas_organizacion_agraria",
       "porcentaje": 1,
       "limite": 100,
-      "limite_por_declarante_con_gasto": true
+      "limite_por_declarante_en_conjunta": true
      }
     ],
     "pendientes": [
