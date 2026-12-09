@@ -3095,3 +3095,27 @@ discapacidad sin rentas, 4 hijos (uno con discapacidad), abuelo con discapacidad
 (sin mínimo), título de familia numerosa 9 meses. Familia numerosa: mín(1.200 × 9/12; 400) + 600 × 9/12
 = 400 + 450 = 850; hijo con discapacidad: mín(1.200; 400) = 400; cónyuge: mín(1.200; 400) = 400.
 Total 1.650; cuota diferencial **−1.650,00**.
+
+## Deducciones de mayor alcance (2026-12-09)
+
+Tests en `tests/testthat/test-ded-grandes.R`; casos `gr_*` en `tools/validar_js.R`. Literal de cada
+norma en el `fuente` de `params/2025/autonomico.yaml`.
+
+### Región de Murcia: mujeres trabajadoras (art. 1.Catorce DL 1/2010)
+
+Regla: la mujer de alta en la Seguridad Social o mutualidad deduce «300 euros si se trata del primer
+hijo», «350 euros si se trata del segundo hijo», «400 euros si se trata del tercer hijo o sucesivos»
+(hijos menores de 18 años) y «400 euros por persona dependiente a su cargo» (ascendiente mayor de 75
+años, o ascendiente o descendiente con discapacidad ≥ 65 %, con más de 183 días de convivencia). Suma de
+bases imponibles ≤ 20.000 / 40.000 €. El orden de los hijos es el de nacimiento entre todos («computándose
+todos ellos con independencia de que generen derecho a la deducción o no», Manual AEAT). La cuantía por
+hijo se prorratea por los días trabajados (apartado 4: «por hijo a cargo»; el Manual extiende el prorrateo
+a la persona dependiente, por eso esa parte queda `provisional` y sin prorrateo). Una misma persona solo
+cuenta una vez (el hijo menor con discapacidad cuenta como hijo).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijos de 19, 10 y 6 años (este con 65 %), abuelo de 80 | 350 (2.º) + 400 (3.º); dependiente: 400 | 750 + 400 |
+| Hijo de 10 años, 146 días de alta | 300 × 146 / 365 | 120,00 |
+| Ascendiente con 65 % que convive 4 meses | no convive más de 183 días | 0 |
+| Pareja en individual, hijos de 3 y 1 año | 300 + 350, solo en la declaración de la mujer | 650,00 |

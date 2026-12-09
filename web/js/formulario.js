@@ -28,7 +28,7 @@
   function personaInicial(salario) {
     return {
       edad: 34, discapacidad: "no", movilidadReducida: false, ayudaTerceros: false,
-      desempleado: false, mesesDesempleo: 12,
+      desempleado: false, mesesDesempleo: 12, diasAltaSs: 0,
       // trabajo o pensión
       salario: salario || 0, pension: false, ss: 0, ssManual: false, otrosPagadores: 0, especie: 0,
       otrosGastos: 0, movilidad: false, activoDiscapacidad: false, irregularImporte: 0, irregularAnios: 0,
@@ -79,6 +79,8 @@
     for (const f of Object.keys(FLAGS_PERSONA)) if (p[camel(f)] === true) m[camel(f)] = true;
     m.desempleado = !!p.desempleado;
     if (p.desempleado) m.mesesDesempleo = Math.max(1, Math.min(12, Math.round(n(p.mesesDesempleo)) || 12));
+    // días de alta de la mujer trabajadora (Murcia, art. 1.Catorce.4); sin dato, el año entero
+    if (m.mujerTrabajadoraAlta && pos(p.diasAltaSs) > 0) m.diasAltaSs = Math.min(366, Math.round(pos(p.diasAltaSs)));
 
     const salario = pos(p.salario), especie = pos(p.especie);
     m.trabajo = null;
@@ -223,7 +225,7 @@
   }
 
   // ---- hogar -> estado (también hogares guardados con el formulario antiguo) -------------
-  const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo",
+  const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo", "diasAltaSs",
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
@@ -235,7 +237,7 @@
     Object.assign(p, {
       edad: m.edad != null ? m.edad : 40, discapacidad: m.discapacidad || "no",
       movilidadReducida: !!m.movilidadReducida, ayudaTerceros: !!m.ayudaTerceros,
-      desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12,
+      desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12, diasAltaSs: n(m.diasAltaSs),
       salario: n(t.dinerarias), pension: !!t.pensionJubilacion, pensionViudedad: !!t.pensionViudedad, pensionSovi: !!m.pensionSovi,
       prestacionNacimiento: n(m.prestacionNacimiento), ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
       otrosPagadores: n(t.otrosPagadores), especie: n(t.especie), otrosGastos: n(t.otrosGastos),
@@ -534,6 +536,7 @@
     usuario_residencia_publica: "Usuario de una residencia pública o concertada de la Comunidad",
     vehiculo_da58: "El vehículo eléctrico cumple los requisitos de la deducción estatal (modelo de la base del IDAE, precio máximo del plan MOVES, matriculado este año y sin uso profesional)",
     internado_centro: "No vive contigo: está internado en un centro especializado y depende económicamente de ti",
+    mujer_trabajadora_alta: "Mujer dada de alta en la Seguridad Social o en una mutualidad por un trabajo por cuenta propia o ajena",
     convive_otra_persona: "Vives con otra persona adulta que no es hijo tuyo ni ascendiente que te dé derecho al mínimo (pareja de hecho, amigos, compañeros de piso…)"
   };
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
@@ -544,7 +547,7 @@
     vivienda_municipio_rural_cyl: "d", vivienda_valor_menor_150000: "d", vivienda_desde_2023: "d", patrimonio_aumenta_inversion: "d",
     rehabilitada_municipio_rural_cyl: "d", rehabilitada_valor_menor_150000: "d", rehabilitada_alquiler_cumple_cyl: "d", vivienda_visado_2011_2012: "d",
     usuario_residencia_publica: "d", vehiculo_da58: "d",
-    internado_centro: "h", convive_otra_persona: "d" };
+    internado_centro: "h", convive_otra_persona: "d", mujer_trabajadora_alta: "d" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
@@ -647,6 +650,8 @@
     }
     // «vives con otra persona» solo tiene sentido para quien tiene hijos y no tiene pareja (familia monoparental)
     for (const f of flagsPara(ctx, "d")) if (f !== "convive_otra_persona" || (tu && e.hijos.length && e.pareja !== "si")) h += casilla(e, r + camel(f), FLAGS_PERSONA[f]);
+    if (p.mujerTrabajadoraAlta && flagsPara(ctx, "d").includes("mujer_trabajadora_alta"))
+      h += numero(e, r + "diasAltaSs", `Días de alta en ${ctx.ejercicio}`, 'min="0" max="366" step="1"', "Déjalo en 0 si estuviste de alta todo el año.");
     h += casilla(e, r + "desempleado", tu ? "Estoy en desempleo e inscrito como demandante de empleo" : "Está en desempleo e inscrito como demandante de empleo");
     if (p.desempleado) h += numero(e, r + "mesesDesempleo", `Meses de ${ctx.ejercicio} en desempleo`, 'min="1" max="12" step="1"');
     return h;

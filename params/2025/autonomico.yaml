@@ -3941,6 +3941,42 @@ territorios:
           base_max_conjunta: 39999.99
           base_ahorro_max: 1800
           grupo: alquiler_mc
+        # Mujeres trabajadoras (art. 1.Catorce): la mujer de alta en la Seguridad Social o mutualidad
+        # (`mujer_trabajadora_alta`) deduce 300 / 350 / 400 € por el 1.º / 2.º / 3.º y siguientes hijos
+        # menores de 18 años (orden entre TODOS los hijos, por fecha de nacimiento), en proporción a los
+        # días trabajados (`dias_alta_ss`), y 400 € por persona dependiente que convive más de 183 días
+        # (ascendiente mayor de 75 años, o ascendiente o descendiente con discapacidad >= 65 %); el hijo
+        # menor con discapacidad cuenta una sola vez, como hijo. Suma de bases imponibles <= 20.000 /
+        # 40.000 €. Es de la mujer: no se reparte entre progenitores. «Mayor de 75» = 75 cumplidos (criterio
+        # de la AEAT en el mínimo por edad).
+        - id: mujeres_trabajadoras_hijos
+          norma: "Art. 1.Catorce DL 1/2010 Murcia"
+          estado: confirmado
+          fuente: "Art. 1.Catorce TR de tributos cedidos de la Región de Murcia (DL 1/2010, de 5 de noviembre), versión consolidada del BOE vigente en 2025 (BOE-A-2011-10542, https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231): «1. Las mujeres que realicen una actividad por cuenta propia o ajena por la cual estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad, podrán deducir las siguientes cantidades por cada hijo menor de 18 años o persona dependiente a su cargo: – 300 euros si se trata del primer hijo. – 350 euros si se trata del segundo hijo. – 400 euros si se trata del tercer hijo o sucesivos. – 400 euros por persona dependiente a su cargo. 2. Será requisito para la aplicación de la deducción que la cantidad resultante de la suma de la base imponible general y del ahorro no supere la cantidad de 20.000 euros en declaraciones individuales y 40.000 euros en declaraciones conjuntas. 3. Se considera persona dependiente, a efectos de esta deducción, al ascendiente mayor de 75 años y al ascendiente o descendiente con un grado de discapacidad igual o superior al 65 por 100, cualquiera que sea su edad. Para la aplicación de la deducción será requisito que dicha persona conviva con el contribuyente durante más de ciento ochenta y tres días al año. 4. El importe de la deducción por hijo a cargo se calculará de forma proporcional al número de días trabajados. 5. Una misma persona no podrá dar derecho a la aplicación de más de una deducción de las previstas en el apartado 1.»; AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Para mujeres trabajadoras» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/mujeres-trabajadoras.html): «el número de orden de los hijos y/o descendientes vendrá determinado por su fecha de nacimiento, computándose todos ellos con independencia de que generen derecho a la deducción o no»"
+          tipo: fija_por_hijo
+          importes_por_orden: { "1": 300, "2": 350, "3+": 400 }
+          orden_entre_todos_hijos: true
+          edad_hijo_max: 17
+          requiere_flag_contribuyente: mujer_trabajadora_alta
+          prorrata_dias_alta: true
+          prorratea_progenitores: false
+          suma_bases: imponibles
+          base_max_individual: 20000
+          base_max_conjunta: 40000
+        - id: mujeres_trabajadoras_dependientes
+          norma: "Art. 1.Catorce DL 1/2010 Murcia"
+          estado: provisional   # la ley prorratea por días trabajados solo «la deducción por hijo a cargo» (apartado 4); el Manual de la AEAT extiende el prorrateo a la persona dependiente. Aquí, sin prorrateo (texto legal)
+          fuente: "Art. 1.Catorce TR de tributos cedidos de la Región de Murcia (DL 1/2010, de 5 de noviembre), versión consolidada del BOE vigente en 2025 (BOE-A-2011-10542, https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231): «1. Las mujeres que realicen una actividad por cuenta propia o ajena por la cual estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad, podrán deducir las siguientes cantidades por cada hijo menor de 18 años o persona dependiente a su cargo: – 300 euros si se trata del primer hijo. – 350 euros si se trata del segundo hijo. – 400 euros si se trata del tercer hijo o sucesivos. – 400 euros por persona dependiente a su cargo. 2. Será requisito para la aplicación de la deducción que la cantidad resultante de la suma de la base imponible general y del ahorro no supere la cantidad de 20.000 euros en declaraciones individuales y 40.000 euros en declaraciones conjuntas. 3. Se considera persona dependiente, a efectos de esta deducción, al ascendiente mayor de 75 años y al ascendiente o descendiente con un grado de discapacidad igual o superior al 65 por 100, cualquiera que sea su edad. Para la aplicación de la deducción será requisito que dicha persona conviva con el contribuyente durante más de ciento ochenta y tres días al año. 4. El importe de la deducción por hijo a cargo se calculará de forma proporcional al número de días trabajados. 5. Una misma persona no podrá dar derecho a la aplicación de más de una deducción de las previstas en el apartado 1.»; AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Para mujeres trabajadoras» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/mujeres-trabajadoras.html): «el número de orden de los hijos y/o descendientes vendrá determinado por su fecha de nacimiento, computándose todos ellos con independencia de que generen derecho a la deducción o no»"
+          tipo: fija_por_dependiente
+          importe: 400
+          edad_ascendiente_min: 75
+          discapacidad_grado: "65_mas"
+          excluye_hijos_edad_max: 17
+          requiere_flag_contribuyente: mujer_trabajadora_alta
+          prorratea_progenitores: false
+          suma_bases: imponibles
+          base_max_individual: 20000
+          base_max_conjunta: 40000
         # Acogimiento no remunerado de mayores de 65 y/o con discapacidad >= 33 % (art. 1.Doce): 600 €
         # por persona con más de 183 días de convivencia sin contraprestación ni ayudas de la Región
         # (los mayores de 65, sin parentesco hasta el cuarto grado); a partes iguales entre los
@@ -4108,7 +4144,6 @@ territorios:
           base_max_individual: 25000
           base_max_conjunta: 40000
       pendientes:
-        - mujeres_trabajadoras
         - conciliacion_cuidado_ascendientes      # Art. 1.Once.B
         - donativos_bienes_patrimonio_cultural   # art. 1.Dos.3: donaciones de bienes (valoración contable)
         - inversiones_ahorro_agua

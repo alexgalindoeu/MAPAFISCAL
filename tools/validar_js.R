@@ -1874,6 +1874,40 @@ clc("cl100_disc_residencia", list(dcl(list(usuario_residencia_publica = TRUE), e
     uf = "biparental")
 clc("cl100_gemelos_2026", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)), ej = 2026)
 
+# 21. Deducciones de mayor alcance (2026-12-09): Murcia (mujeres trabajadoras), libros de texto de
+#     Asturias, Aragón y Castilla-La Mancha, cuidado de familiares de Cantabria, discapacidad de Illes
+#     Balears y de Castilla-La Mancha. Miembros: list(id, rol, edad, campos, disc, bruto, conv, rentas)
+cgr <- function(id, terr, miembros, uf = "monoparental", fnum = "no") {
+  mr <- lapply(miembros, function(m) {
+    tr <- if (!is.null(m$bruto)) tr_cl(m$bruto)
+    do.call(persona, c(list(m$id, m$rol, m$edad, discapacidad = m$disc %||% "no", trabajo = tr,
+                            convivencia_meses = m$conv %||% 12, rentas_propias = m$rentas %||% 0,
+                            nacido_en_ejercicio = isTRUE(m$nacido)), m$campos))
+  })
+  mj <- lapply(miembros, function(m) {
+    x <- list(id = m$id, rol = m$rol, edad = m$edad)
+    if (!is.null(m$disc)) x$discapacidad <- m$disc
+    if (!is.null(m$conv)) x$convivenciaMeses <- m$conv
+    if (!is.null(m$rentas)) x$rentasPropias <- m$rentas
+    if (isTRUE(m$nacido)) x$nacidoEnEjercicio <- TRUE
+    if (!is.null(m$bruto)) { t <- tr_cl(m$bruto); x$trabajo <- list(dinerarias = t$dinerarias, cotizacionesSs = t$cotizaciones_ss) }
+    c(x, setNames(m$campos %||% list(), camel_rap(names(m$campos %||% list()))))
+  })
+  add(id, terr, uf, fnum, mr, mj)
+}
+gd <- function(id = "d1", edad = 38, bruto = 22000, campos = list(), disc = NULL, rol = "declarante")
+  list(id = id, rol = rol, edad = edad, bruto = bruto, campos = campos, disc = disc)
+gh <- function(id, edad, campos = list(), disc = NULL, conv = NULL, rentas = NULL, nacido = FALSE)
+  list(id = id, rol = "descendiente", edad = edad, campos = campos, disc = disc, conv = conv, rentas = rentas, nacido = nacido)
+ga <- function(id, edad, disc = NULL, conv = NULL, rentas = NULL)
+  list(id = id, rol = "ascendiente", edad = edad, disc = disc, conv = conv, rentas = rentas)
+mt <- list(mujer_trabajadora_alta = TRUE)
+cgr("gr_mc_mujer_orden", "ES-MC", list(gd(campos = mt), gh("h1", 19), gh("h2", 10), ga("a1", 80)))
+cgr("gr_mc_mujer_disc", "ES-MC", list(gd(campos = mt, bruto = 38000), gh("h3", 6, disc = "65_mas"), gh("h4", 25, disc = "65_mas")))
+cgr("gr_mc_mujer_dias", "ES-MC", list(gd(campos = c(mt, dias_alta_ss = 146)), gh("h1", 10), ga("a1", 60, disc = "65_mas", conv = 4)))
+cgr("gr_mc_mujer_pareja", "ES-MC", list(gd(campos = mt), gd("d2", 40, 16000, rol = "conyuge"), gh("h1", 3)), uf = "biparental")
+cgr("gr_mc_mujer_renta", "ES-MC", list(gd(campos = mt, bruto = 30000), gh("h1", 3)))
+
 # Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
 # (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge
 add("mat81_nacido_mayo_guarderia", "ES-MD", "monoparental", "no",
