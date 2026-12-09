@@ -125,5 +125,12 @@ window.MAPAFISCAL_CONFIG = {
   // o "" para no cargarlo. Va con el Modo de consentimiento de Google en «denegado» por defecto:
   // sin cookies ni identificadores hasta que se acepte la analítica en el aviso de Google
   // («Privacidad y mensajes» de AdSense, con el Modo de consentimiento activado).
-  googleAnalytics: "G-WYYTNDNPFM"
+  googleAnalytics: "G-WYYTNDNPFM",
+
+  // Microsoft Clarity (js/analitica.js): ID del proyecto (clarity.microsoft.com → Configuración →
+  // «Información general», 10 caracteres) o "" para no cargarlo. Mapas de calor y grabaciones de
+  // la sesión para ver cómo se usa la web. Va con su consentimiento en «denegado»: sin cookies
+  // hasta que se acepte la analítica. La zona de la calculadora (resultados e importes) va
+  // enmascarada con data-clarity-mask; en el panel de Clarity, «Enmascaramiento: estricto».
+  clarity: ""
 };

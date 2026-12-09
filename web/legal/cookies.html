@@ -124,6 +124,20 @@
   <p>Puedes cambiar tu elección cuando quieras desde «Configurar cookies» o instalar el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" rel="noopener">complemento de inhabilitación de Google Analytics</a>. Más detalle en la <a href="privacidad.html#visita">política de privacidad</a>.</p>
   </section>
 
+  <section data-clarity hidden>
+  <h2 id="analitica-clarity">Mapas de calor con Microsoft Clarity (cookies solo si lo aceptas)</h2>
+  <p>Mapafiscal usa <b>Microsoft Clarity</b> (Microsoft Ireland Operations Limited) para ver cómo se usa la web: dónde se hace clic, hasta dónde se baja en cada página y grabaciones anónimas de la navegación, para encontrar lo que confunde o no funciona. <b>Los datos y los importes de la calculadora no se graban</b>: esa zona va enmascarada y Clarity solo ve bloques vacíos. Mientras no aceptes la analítica, Clarity no instala cookies ni guarda identificadores en tu navegador, y cada página vista cuenta por separado. Si la aceptas, usa estas cookies:</p>
+  <div class="legal-tabla"><table>
+    <thead><tr><th scope="col">Nombre</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th></tr></thead>
+    <tbody>
+      <tr><td><code>_clck</code></td><td>Microsoft (Clarity)</td><td>Reconocer al mismo visitante de forma seudónima</td><td>1 año</td></tr>
+      <tr><td><code>_clsk</code></td><td>Microsoft (Clarity)</td><td>Unir las páginas vistas de una misma visita</td><td>1 día</td></tr>
+      <tr><td><code>CLID</code>, <code>MUID</code></td><td>Microsoft (Clarity)</td><td>Identificar el navegador entre webs que usan Clarity</td><td>1 año</td></tr>
+    </tbody>
+  </table></div>
+  <p>Cómo trata Microsoft estos datos: <a href="https://privacy.microsoft.com/es-es/privacystatement" rel="noopener">declaración de privacidad de Microsoft</a>. Más detalle en la <a href="privacidad.html#visita">política de privacidad</a>.</p>
+  </section>
+
   <h2 id="borrar">4. Cómo borrarlo</h2>
   <p>Al cerrar sesión se borra tu sesión. También puedes borrar todo lo que Mapafiscal guarda en tu navegador desde su configuración (en la mayoría, «Privacidad» → «Borrar datos de navegación» o «Datos de sitios web»). Si lo borras, tendrás que volver a iniciar sesión.</p>
 
@@ -153,6 +167,7 @@
   ver("[data-prueba-carriles]", con && Number(cfg.pruebaCarriles) > 0);
   ver("[data-informe-anuncio]", !!cfg.informeAnuncio);
   ver("[data-google-analytics]", /^G-[A-Z0-9]{4,15}$/.test(cfg.googleAnalytics || ""));
+  ver("[data-clarity]", /^[a-z0-9]{6,16}$/.test(cfg.clarity || ""));
 })();
 </script>
 <script src="../js/ui.js"></script>

@@ -268,7 +268,7 @@ export function bloqueCalculoRapido({ territorio = "ES-MD", ejercicio = EJERCICI
   titulo = "Calcula tu sueldo neto y tu IRPF", nota = "" } = {}) {
   const opciones = ORDEN_TERRITORIOS.map(t => `<option value="${t}"${t === territorio ? " selected" : ""}>${esc(NOMBRE_CORTO[t])}</option>`).join("");
   const href = `/index.html#calculadora?t=${territorio}&bruto=${bruto}${ejercicio ? `&ejercicio=${ejercicio}` : ""}`;
-  return `<section class="calc-rapido" id="calculo-rapido" aria-labelledby="cr-titulo" data-calculo-rapido data-territorio="${esc(territorio)}"${ejercicio ? ` data-ejercicio="${esc(ejercicio)}"` : ""}>
+  return `<section class="calc-rapido" id="calculo-rapido" aria-labelledby="cr-titulo" data-clarity-mask="True" data-calculo-rapido data-territorio="${esc(territorio)}"${ejercicio ? ` data-ejercicio="${esc(ejercicio)}"` : ""}>
     <h2 class="rotulo" id="cr-titulo">${esc(titulo)}</h2>
     <form class="cr-form" autocomplete="off" novalidate aria-label="Cálculo rápido del sueldo neto">
       <div class="campo cr-bruto"><label for="cr-bruto">Sueldo bruto anual</label><div class="con-sufijo"><input type="text" id="cr-bruto" data-importe data-max="10000000" inputmode="decimal" value="${esc(bruto)}"><span>€</span></div></div>
