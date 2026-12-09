@@ -470,6 +470,7 @@
   const FLAGS_PERSONA = {
     enfermedad_celiaca: "Enfermedad celíaca diagnosticada (con informe médico oficial)",
     dependencia: "Grado de dependencia reconocido",
+    discapacidad_intelectual_mental: "Discapacidad intelectual o mental reconocida de manera permanente (grado de 33 % o más)",
     acogimiento_familiar: "Está en acogimiento familiar (más de 183 días del año)",
     adopcion_internacional: "Adoptado este año en adopción internacional",
     alta_censo_primera_vez: "Alta por primera vez como autónomo este año (censo de Hacienda), menos de 35 años",
@@ -486,7 +487,7 @@
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
   const FLAG_DE = { acogimiento_familiar: "h", adopcion_internacional: "h", alta_censo_primera_vez: "d",
     cambio_residencia_despoblacion: "d", convive_hermano_dependiente: "d", victima_violencia_terrorismo: "d", vivienda_protegida: "d",
-    primera_vivienda: "d", vivienda_nueva_construccion: "d", compra_vivienda_en_ejercicio: "d", hipoteca_interes_variable: "d", victima_terrorismo: "d" };
+    primera_vivienda: "d", discapacidad_intelectual_mental: "d", vivienda_nueva_construccion: "d", compra_vivienda_en_ejercicio: "d", hipoteca_interes_variable: "d", victima_terrorismo: "d" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
