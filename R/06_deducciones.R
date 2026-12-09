@@ -1028,65 +1028,140 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
   list(detalle = det, total = red2(total), estado = "cargado")
 }
 
+# Meses del año en que el hijo da derecho a la deducción por maternidad (art. 81.1 y 81.3 LIRPF;
+# art. 60.2 RIRPF: situación el último día de cada mes, y cuenta el mes en que se cumplen los
+# requisitos). Nacido en el año (edad 0): desde su mes de nacimiento (`mes_nacimiento`; sin él, el año
+# entero); con 1 o 2 años, los 12; el año en que cumple 3, los meses anteriores al de su cumpleaños
+# (ninguno si no se informa el mes).
+meses_maternidad_hijo <- function(h) {
+  mn <- h$mes_nacimiento %||% 0
+  mn <- if (mn >= 1 && mn <= 12) round(mn) else NA
+  e <- h$edad %||% 99
+  if (e == 0) seq(if (is.na(mn)) 1 else mn, 12)
+  else if (e %in% c(1, 2)) 1:12
+  else if (e == 3 && !is.na(mn) && mn > 1) seq_len(mn - 1)
+  else integer(0)
+}
+
 # Deducción por maternidad (art. 81 LIRPF) del declarante que se liquida: devuelve si aplica, su
 # importe total y el incremento por gastos de guardería (art. 81.2), que algunas deducciones
 # autonómicas (Castilla y León, art. 5.1) restan de la suya.
+#   - 100 €/mes por hijo (importe_anual / 12) en los meses de `meses_maternidad_hijo` desde el mes en
+#     que la madre cumple los requisitos (`mes_requisito_maternidad`, 1-12: alta posterior al
+#     nacimiento con 30 días cotizados; sin él, todo el año), y 150 € más ese mes (art. 81.3).
+#   - Guardería (art. 81.2 y 81.3): 1.000 €/año por hijo prorrateados por los meses con gasto por mes
+#     completo (`meses_guarderia` del hijo; sin él, todos los posibles), que en el año en que cumple 3
+#     llegan hasta agosto; límite: el gasto no subvencionado de ese hijo (`gastos_guarderia` menos
+#     `ayudas_principado_guarderia`). El gasto anotado en un declarante (no en un hijo) se reparte
+#     entre los hijos hasta sus topes.
 maternidad_estatal <- function(hogar, P, modo = "conjunta", declarante_id = NULL) {
   dm <- P$estatal$deduccion_maternidad
+  nada <- list(aplica = FALSE, importe = 0, incremento_guarderia = 0)
   decs <- declarantes(hogar)
   ind_compartido <- modo != "conjunta" && length(decs) > 1 && !is.null(declarante_id)
   trabaja <- function(m) !is.null(m$trabajo) || !is.null(m$actividades)
-  hijos_menores_3 <- sum(vapply(descendientes(hogar), function(d) d$edad < 3, logical(1)))
-  madre_trabaja <- if (ind_compartido) {
-    titular <- Filter(trabaja, decs)
-    length(titular) > 0 && identical(titular[[1]]$id, declarante_id)
-  } else any(vapply(decs, trabaja, logical(1)))
-  if (!(hijos_menores_3 > 0 && madre_trabaja)) return(list(aplica = FALSE, importe = 0, incremento_guarderia = 0))
-  guarderia <- sum(vapply(hogar$miembros, function(m) m$gastos_guarderia %||% 0, numeric(1)))
-  inc <- if (guarderia > 0) min(guarderia, dm$incremento_guarderia * hijos_menores_3) else 0
-  list(aplica = TRUE, importe = hijos_menores_3 * dm$importe_anual + inc, incremento_guarderia = inc)
+  titular <- Filter(trabaja, decs)
+  if (!length(titular)) return(nada)
+  titular <- titular[[1]]
+  if (ind_compartido && !identical(titular$id, declarante_id)) return(nada)
+  mr <- titular$mes_requisito_maternidad %||% 0
+  desde <- if (mr >= 1 && mr <= 12) round(mr) else 1
+  mensual <- dm$importe_anual / 12
+  ded <- 0; topes <- 0; inc <- 0
+  for (h in descendientes(hogar)) {
+    mm <- meses_maternidad_hijo(h)
+    mm <- mm[mm >= desde]
+    ded <- ded + mensual * length(mm)
+    if (mr >= 1 && mr <= 12 && desde %in% mm) ded <- ded + dm$incremento_mes_cotizacion
+    # meses posibles de guardería: los de la deducción y, el año en que cumple 3, hasta agosto
+    mg <- if (identical(as.numeric(h$edad %||% 99), as.numeric(dm$edad_maxima_hijo)))
+      seq_len(dm$ultimo_mes_guarderia_cumple_3) else mm
+    mg <- length(mg[mg >= desde])
+    if (!is.null(h$meses_guarderia)) mg <- min(mg, max(0, round(h$meses_guarderia)))
+    tope <- dm$incremento_guarderia * mg / 12
+    gasto <- max(0, (h$gastos_guarderia %||% 0) - (h$ayudas_principado_guarderia %||% 0))
+    usa <- min(tope, gasto)
+    inc <- inc + usa; topes <- topes + (tope - usa)
+  }
+  gasto_comun <- sum(vapply(Filter(function(m) m$rol != "descendiente", hogar$miembros),
+                            function(m) m$gastos_guarderia %||% 0, numeric(1)))
+  inc <- inc + min(gasto_comun, topes)
+  if (ded <= 0 && inc <= 0) return(nada)
+  list(aplica = TRUE, importe = ded + inc, incremento_guarderia = inc)
 }
 
 # Deducciones "impropias" (art. 81 y 81 bis): maternidad, familia numerosa,
-# discapacidad de familiares a cargo. Pueden generar devolución.
+# discapacidad de familiares a cargo y cónyuge con discapacidad. Pueden generar devolución.
+# Art. 81 bis: tiene derecho quien está de alta (trabajo o actividad) o cobra desempleo o pensión;
+# entre los declarantes con derecho se reparte por partes iguales; se prorratea por meses
+# (`meses_familia_numerosa` del hogar; `meses_discapacidad_cargo` del familiar; 12 por defecto) y cada
+# deducción tiene como límite las cotizaciones totales del contribuyente si se informan
+# (`cotizaciones_totales_81bis`), sin contar los incrementos de familia numerosa.
 deducciones_impropias <- function(hogar, P, rentas, modo = "conjunta", declarante_id = NULL) {
   e <- P$estatal
+  df <- e$deduccion_familia_numerosa_y_discapacidad_cargo
   det <- list(); total <- 0
   decs <- declarantes(hogar)
-  n_prog <- length(decs)
-  ind_compartido <- modo != "conjunta" && n_prog > 1 && !is.null(declarante_id)
-  trabaja <- function(m) !is.null(m$trabajo) || !is.null(m$actividades)
+  con_derecho <- Filter(function(m) !is.null(m$trabajo) || !is.null(m$actividades) ||
+                          isTRUE(m$desempleado), decs)
+  n_der <- length(con_derecho)
+  # en individual, solo el declarante del ámbito; en conjunta (o declarante único), todos
+  liquidan <- if (modo != "conjunta" && length(decs) > 1 && !is.null(declarante_id))
+    Filter(function(m) identical(m$id, declarante_id), con_derecho) else con_derecho
+  meses12 <- function(x) min(12, max(0, x %||% 12)) / 12
+  limite <- function(m, v) { lc <- m$cotizaciones_totales_81bis %||% 0; if (lc > 0) min(v, lc) else v }
 
-  # Maternidad (art. 81): corresponde a la madre que trabaja. El motor no registra el
-  # sexo: en individual se atribuye al primer progenitor con actividad (una sola vez).
+  # Maternidad (art. 81): corresponde a la madre. El motor no registra el sexo: se atribuye al
+  # primer progenitor con actividad (una sola vez).
   mat <- maternidad_estatal(hogar, P, modo, declarante_id)
-  if (mat$aplica) {
-    val <- mat$importe
-    det$maternidad <- red2(val); total <- total + val
-    registrar_aviso("Deducción por maternidad: estado PROVISIONAL.")
-  }
+  if (mat$aplica) { det$maternidad <- red2(mat$importe); total <- total + mat$importe }
 
-  # Familia numerosa
-  if (hogar$familia_numerosa != "no") {
-    df <- e$deduccion_familia_numerosa_y_discapacidad_cargo
-    val <- if (hogar$familia_numerosa == "especial") df$familia_numerosa_especial
-           else df$familia_numerosa_general
-    n_desc <- length(descendientes(hogar))
-    umbral <- if (hogar$familia_numerosa == "especial") 6 else 4
-    if (n_desc > umbral) val <- val + (n_desc - umbral + 1) * df$incremento_por_hijo_adicional
-    if (ind_compartido) val <- val / n_prog     # art. 81 bis.3: prorrateo por partes iguales
-    det$familia_numerosa <- red2(val); total <- total + val
-  }
-
-  # Discapacidad de ascendiente/descendiente a cargo
-  n_disc_fam <- sum(vapply(c(descendientes(hogar), ascendientes(hogar)),
-                           function(p) p$discapacidad != "no", logical(1)))
-  if (n_disc_fam > 0) {
-    df <- e$deduccion_familia_numerosa_y_discapacidad_cargo
-    val <- n_disc_fam * df$ascendiente_o_descendiente_discapacidad
-    if (ind_compartido) val <- val / n_prog
-    det$discapacidad_familiares_cargo <- red2(val); total <- total + val
+  if (n_der > 0 && length(liquidan) > 0) {
+    # Familia numerosa (letra c)
+    if (hogar$familia_numerosa != "no") {
+      esp <- hogar$familia_numerosa == "especial"
+      minimo <- if (esp) df$minimo_hijos_especial else df$minimo_hijos_general
+      exceso <- max(0, length(descendientes(hogar)) - minimo)
+      f <- meses12(hogar$meses_familia_numerosa)
+      base <- df$familia_numerosa_general * f / n_der
+      incr <- ((df$familia_numerosa_especial - df$familia_numerosa_general) * esp +
+               exceso * df$incremento_por_hijo_adicional) * f / n_der
+      val <- sum(vapply(liquidan, function(m) limite(m, base) + incr, numeric(1)))
+      if (val > 0) { det$familia_numerosa <- red2(val); total <- total + val }
+    }
+    # Descendientes y ascendientes con discapacidad con derecho al mínimo (letras a y b);
+    # el límite se aplica a cada uno por separado
+    md <- e$minimo_descendientes; ma <- e$minimo_ascendientes
+    fam <- c(Filter(function(p) (p$rentas_propias %||% 0) <= md$limite_rentas_descendiente, descendientes(hogar)),
+             Filter(function(p) (p$rentas_propias %||% 0) <= ma$limite_rentas_ascendiente, ascendientes(hogar)))
+    fam <- Filter(function(p) (p$discapacidad %||% "no") != "no", fam)
+    val <- 0
+    for (p in fam) {
+      u <- df$ascendiente_o_descendiente_discapacidad * meses12(p$meses_discapacidad_cargo) / n_der
+      val <- val + sum(vapply(liquidan, function(m) limite(m, u), numeric(1)))
+    }
+    if (val > 0) { det$discapacidad_familiares_cargo <- red2(val); total <- total + val }
+    # Cónyuge con discapacidad con rentas no superiores a 8.000 € (letra d): del contribuyente
+    # cuyo cónyuge la tiene (no se reparte)
+    val <- 0
+    for (m in liquidan) {
+      cy <- Filter(function(x) !identical(x$id, m$id), decs)
+      if (!length(cy)) next
+      cy <- cy[[1]]
+      if ((cy$discapacidad %||% "no") == "no" || rentas_anuales_persona(cy, P) > df$rentas_conyuge_maximas) next
+      val <- val + limite(m, df$conyuge_discapacidad)
+    }
+    if (val > 0) { det$conyuge_discapacidad <- red2(val); total <- total + val }
   }
 
   list(detalle = det, total = red2(total))
+}
+
+# Rentas anuales de una persona, excluidas las exentas (art. 81 bis.1.d): íntegros del trabajo,
+# capital, actividades, imputaciones y ganancias que no proceden de transmisiones.
+rentas_anuales_persona <- function(m, P) {
+  cm <- rn_capital_mobiliario(m, P, "comun")
+  integro_trabajo(m) + cm$ahorro + cm$general + rn_capital_inmobiliario(m, P, "comun") +
+    rn_actividades(m, P, "comun") + imputacion_inmobiliaria(m, P, "comun") +
+    (m$ganancias_perdidas_no_transmision %||% 0)
 }

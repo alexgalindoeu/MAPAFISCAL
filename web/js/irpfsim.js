@@ -945,47 +945,110 @@
   }
   const camelize = s => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 
-  // Deducción por maternidad (art. 81 LIRPF) del declarante que se liquida: si aplica, su importe y el
-  // incremento por guardería (art. 81.2), que la deducción de Castilla y León (art. 5.1) resta de la suya
-  function maternidadEstatal(hogar, P, modo, declaranteId) {
-    const dm = P.estatal.deduccion_maternidad;
-    const decs = hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge");
-    const indCompartido = modo !== "conjunta" && decs.length > 1 && declaranteId != null;
-    const trabaja = m => !!(m.trabajo || m.actividades);
-    const hijosMenores3 = hogar.miembros.filter(m => m.rol === "descendiente" && m.edad < 3).length;
-    const titular = decs.find(trabaja);
-    const madreTrabaja = indCompartido ? !!titular && titular.id === declaranteId : decs.some(trabaja);
-    if (!(hijosMenores3 > 0 && madreTrabaja)) return { aplica: false, importe: 0, incrementoGuarderia: 0 };
-    const guarderia = hogar.miembros.reduce((s, m) => s + num(m.gastosGuarderia), 0);
-    const inc = guarderia > 0 ? Math.min(guarderia, dm.incremento_guarderia * hijosMenores3) : 0;
-    return { aplica: true, importe: hijosMenores3 * dm.importe_anual + inc, incrementoGuarderia: inc };
+  // Meses del año en que el hijo da derecho a la deducción por maternidad (art. 81.1 y 81.3 LIRPF;
+  // art. 60.2 RIRPF): nacido en el año, desde su mes de nacimiento (sin él, el año entero); con 1 o 2
+  // años, los 12; el año en que cumple 3, los anteriores al de su cumpleaños (ninguno sin el mes)
+  function mesesMaternidadHijo(h) {
+    let mn = num(h.mesNacimiento);
+    mn = mn >= 1 && mn <= 12 ? Math.round(mn) : null;
+    const e = h.edad != null ? h.edad : 99, r = [];
+    const rango = (a, b) => { for (let k = a; k <= b; k++) r.push(k); return r; };
+    if (e === 0) return rango(mn == null ? 1 : mn, 12);
+    if (e === 1 || e === 2) return rango(1, 12);
+    if (e === 3 && mn != null && mn > 1) return rango(1, mn - 1);
+    return r;
   }
 
-  // Deducciones "impropias" (maternidad, familia numerosa, discapacidad a cargo)
+  // Deducción por maternidad (art. 81 LIRPF) del declarante que se liquida: si aplica, su importe y el
+  // incremento por guardería (art. 81.2), que la deducción de Castilla y León (art. 5.1) resta de la suya.
+  // 100 €/mes por hijo desde el mes en que la madre cumple los requisitos (mesRequisitoMaternidad) y 150 €
+  // más ese mes; guardería: 1.000 €/año por hijo prorrateados por meses (mesesGuarderia; el año en que
+  // cumple 3, hasta agosto) con el límite del gasto no subvencionado de ese hijo (art. 81.3)
+  function maternidadEstatal(hogar, P, modo, declaranteId) {
+    const dm = P.estatal.deduccion_maternidad;
+    const nada = { aplica: false, importe: 0, incrementoGuarderia: 0 };
+    const decs = hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge");
+    const indCompartido = modo !== "conjunta" && decs.length > 1 && declaranteId != null;
+    const titular = decs.find(m => !!(m.trabajo || m.actividades));
+    if (!titular || (indCompartido && titular.id !== declaranteId)) return nada;
+    const mr = num(titular.mesRequisitoMaternidad);
+    const conMes = mr >= 1 && mr <= 12, desde = conMes ? Math.round(mr) : 1;
+    const mensual = dm.importe_anual / 12;
+    let ded = 0, topes = 0, inc = 0;
+    for (const h of hogar.miembros.filter(m => m.rol === "descendiente")) {
+      const mm = mesesMaternidadHijo(h).filter(k => k >= desde);
+      ded += mensual * mm.length;
+      if (conMes && mm.includes(desde)) ded += dm.incremento_mes_cotizacion;
+      let mg = (h.edad != null ? h.edad : 99) === dm.edad_maxima_hijo
+        ? Array.from({ length: dm.ultimo_mes_guarderia_cumple_3 }, (_, k) => k + 1) : mm;
+      mg = mg.filter(k => k >= desde).length;
+      if (h.mesesGuarderia != null) mg = Math.min(mg, Math.max(0, Math.round(h.mesesGuarderia)));
+      const tope = dm.incremento_guarderia * mg / 12;
+      const gasto = Math.max(0, num(h.gastosGuarderia) - num(h.ayudasPrincipadoGuarderia));
+      const usa = Math.min(tope, gasto);
+      inc += usa; topes += tope - usa;
+    }
+    const gastoComun = hogar.miembros.filter(m => m.rol !== "descendiente").reduce((s, m) => s + num(m.gastosGuarderia), 0);
+    inc += Math.min(gastoComun, topes);
+    if (ded <= 0 && inc <= 0) return nada;
+    return { aplica: true, importe: ded + inc, incrementoGuarderia: inc };
+  }
+
+  // Rentas anuales de una persona, excluidas las exentas (art. 81 bis.1.d)
+  function rentasAnualesPersona(m, P) {
+    const cm = rnCapitalMobiliario(m, P, "comun");
+    return integroTrabajo(m) + cm.ahorro + cm.general + rnCapitalInmobiliario(m, P, "comun") +
+      rnActividades(m, P, "comun") + imputacionInmobiliaria(m, P, "comun") + num(m.gananciasPerdidasNoTransmision);
+  }
+
+  // Deducciones "impropias" (art. 81 y 81 bis): maternidad, familia numerosa, discapacidad a cargo y
+  // cónyuge con discapacidad. Art. 81 bis: derecho con alta, desempleo o pensión; reparto por partes
+  // iguales entre los declarantes con derecho; prorrateo por meses; límite de las cotizaciones totales
+  // si se informan (cotizacionesTotales81bis), sin los incrementos de familia numerosa
   function deduccionesImpropias(hogar, P, modo, declaranteId) {
-    const e = P.estatal; const detalle = {}; let total = 0;
+    const e = P.estatal, df = e.deduccion_familia_numerosa_y_discapacidad_cargo;
+    const detalle = {}; let total = 0;
     const desc = hogar.miembros.filter(m => m.rol === "descendiente");
     const asc = hogar.miembros.filter(m => m.rol === "ascendiente");
     const decs = hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge");
-    const indCompartido = modo !== "conjunta" && decs.length > 1 && declaranteId != null;
-    const trabaja = m => !!(m.trabajo || m.actividades);
+    const conDerecho = decs.filter(m => !!(m.trabajo || m.actividades) || m.desempleado === true);
+    const nDer = conDerecho.length;
+    const liquidan = modo !== "conjunta" && decs.length > 1 && declaranteId != null
+      ? conDerecho.filter(m => m.id === declaranteId) : conDerecho;
+    const meses12 = x => Math.min(12, Math.max(0, x == null ? 12 : num(x))) / 12;
+    const limite = (m, v) => { const lc = num(m.cotizacionesTotales81bis); return lc > 0 ? Math.min(v, lc) : v; };
     // maternidad: una sola vez, al primer progenitor con actividad (el motor no registra el sexo)
     const mat = maternidadEstatal(hogar, P, modo, declaranteId);
     if (mat.aplica) { detalle.maternidad = red2(mat.importe); total += mat.importe; }
-    if (hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") {
-      const df = e.deduccion_familia_numerosa_y_discapacidad_cargo;
-      let val = hogar.familiaNumerosa === "especial" ? df.familia_numerosa_especial : df.familia_numerosa_general;
-      const umbral = hogar.familiaNumerosa === "especial" ? 6 : 4;
-      if (desc.length > umbral) val += (desc.length - umbral + 1) * df.incremento_por_hijo_adicional;
-      if (indCompartido) val /= decs.length;          // art. 81 bis.3: prorrateo por partes iguales
-      detalle.familiaNumerosa = red2(val); total += val;
-    }
-    const nDiscFam = desc.concat(asc).filter(p => p.discapacidad && p.discapacidad !== "no").length;
-    if (nDiscFam > 0) {
-      const df = e.deduccion_familia_numerosa_y_discapacidad_cargo;
-      let val = nDiscFam * df.ascendiente_o_descendiente_discapacidad;
-      if (indCompartido) val /= decs.length;
-      detalle.discapacidadFamiliaresCargo = red2(val); total += val;
+    if (nDer > 0 && liquidan.length > 0) {
+      if (hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") {
+        const esp = hogar.familiaNumerosa === "especial";
+        const minimo = esp ? df.minimo_hijos_especial : df.minimo_hijos_general;
+        const exceso = Math.max(0, desc.length - minimo);
+        const f = meses12(hogar.mesesFamiliaNumerosa);
+        const base = df.familia_numerosa_general * f / nDer;
+        const incr = ((df.familia_numerosa_especial - df.familia_numerosa_general) * (esp ? 1 : 0) +
+          exceso * df.incremento_por_hijo_adicional) * f / nDer;
+        const val = liquidan.reduce((s, m) => s + (limite(m, base) + incr), 0);
+        if (val > 0) { detalle.familiaNumerosa = red2(val); total += val; }
+      }
+      const md = e.minimo_descendientes, ma = e.minimo_ascendientes;
+      const fam = desc.filter(p => num(p.rentasPropias) <= md.limite_rentas_descendiente)
+        .concat(asc.filter(p => num(p.rentasPropias) <= ma.limite_rentas_ascendiente))
+        .filter(p => p.discapacidad && p.discapacidad !== "no");
+      let val = 0;
+      for (const p of fam) {
+        const u = df.ascendiente_o_descendiente_discapacidad * meses12(p.mesesDiscapacidadCargo) / nDer;
+        val += liquidan.reduce((s, m) => s + limite(m, u), 0);
+      }
+      if (val > 0) { detalle.discapacidadFamiliaresCargo = red2(val); total += val; }
+      val = 0;
+      for (const m of liquidan) {
+        const cy = decs.find(x => x.id !== m.id);
+        if (!cy || !cy.discapacidad || cy.discapacidad === "no" || rentasAnualesPersona(cy, P) > df.rentas_conyuge_maximas) continue;
+        val += limite(m, df.conyuge_discapacidad);
+      }
+      if (val > 0) { detalle.conyugeDiscapacidad = red2(val); total += val; }
     }
     return { detalle, total: red2(total) };
   }

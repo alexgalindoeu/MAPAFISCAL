@@ -288,11 +288,14 @@
    "perdidas_patrimoniales_maximas": 500
   },
   "deduccion_maternidad": {
-   "norma": "Art. 81 LIRPF",
-   "estado": "provisional",
+   "norma": "Art. 81 LIRPF (redacción de la Ley 31/2022, en vigor desde el 1-1-2023) y art. 60 RIRPF (RD 439/2007)",
+   "fuente": "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81 y https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a60",
+   "estado": "confirmado",
    "importe_anual": 1200,
    "edad_maxima_hijo": 3,
-   "incremento_guarderia": 1000
+   "incremento_mes_cotizacion": 150,
+   "incremento_guarderia": 1000,
+   "ultimo_mes_guarderia_cumple_3": 8
   },
   "gravamen_especial_loterias": {
    "norma": "DA 33.ª LIRPF",
@@ -303,11 +306,14 @@
    "tipo": 0.2
   },
   "deduccion_familia_numerosa_y_discapacidad_cargo": {
-   "norma": "Art. 81 bis LIRPF",
-   "estado": "provisional",
+   "norma": "Art. 81 bis LIRPF y art. 60 bis RIRPF (RD 439/2007)",
+   "fuente": "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81 bis) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60 bis), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81bis; BOE-A-2003-21052 (Ley 40/2003, texto consolidado, redacción vigente del 9-5-2023 al 11-11-2026, https://www.boe.es/buscar/act.php?id=BOE-A-2003-21052&tn=1&p=20230509, art. 2.1: «la integrada por uno o dos ascendientes con tres o más hijos»; art. 4.1.a: «Especial: las de cinco o más hijos y las de cuatro hijos de los cuales al menos tres procedan de parto, adopción o acogimiento permanente o preadoptivo múltiples»); AEAT Manual Práctico Renta 2025, cap. 18, «Prorrateo, cálculo del importe y límite de las deducciones»",
+   "estado": "confirmado",
    "familia_numerosa_general": 1200,
    "familia_numerosa_especial": 2400,
    "incremento_por_hijo_adicional": 600,
+   "minimo_hijos_general": 3,
+   "minimo_hijos_especial": 5,
    "ascendiente_o_descendiente_discapacidad": 1200,
    "conyuge_discapacidad": 1200,
    "rentas_conyuge_maximas": 8000

@@ -3047,3 +3047,51 @@ Motor, en R y en JS: `excluye_flag_contribuyente`, `limite_base_mas_campo`, `hij
   Principado y la doctrina de la DGT: ninguna define «hijos». El art. 11.2 remite a la Ley 40/2003
   (art. 3.1: solteros menores de 21 años, de 25 si estudian, o con discapacidad) solo para «la
   consideración de familia numerosa». Se mantiene la lectura de todo descendiente del hogar.
+
+## Maternidad y familia numerosa (arts. 81 y 81 bis) (2026-12-09)
+
+Fuentes: Ley 35/2006, arts. 81 y 81 bis (texto consolidado, BOE-A-2006-20764; el art. 81 en la
+redacción de la Ley 31/2022, vigente desde 2023), RD 439/2007, arts. 60 y 60 bis (BOE-A-2007-6820) y
+AEAT, Manual Práctico Renta 2025, cap. 18. Tests en `tests/testthat/test-maternidad-81.R`; casos
+`mat81_*` y `fn81bis_meses_limite` en `tools/validar_js.R`.
+
+Reglas (literal en `params/2025/estatal.yaml`):
+
+- Maternidad: «hasta en 1.200 euros anuales por cada hijo menor de tres años», «de forma proporcional
+  al número de meses» (100 €/mes). Los hijos se miran «el último día de cada mes» y cuenta el mes en que
+  se cumplen los requisitos: nacido en mayo → mayo a diciembre; el año en que cumple 3, los meses
+  anteriores al de su cumpleaños. Sin límite de cotizaciones desde 2023. Si la madre se da de alta
+  después del nacimiento, desde el mes en que cumple 30 días cotizados y «se incrementará en 150 euros»
+  ese mes.
+- Guardería: «hasta en 1.000 euros adicionales», prorrateados por los meses con gasto por mes completo,
+  con el límite del «gasto efectivo no subvencionado [...] en relación con ese hijo»; el año en que
+  cumple 3, hasta el mes anterior al segundo ciclo (agosto).
+- Art. 81 bis: derecho con alta, desempleo o pensión; reparto por partes iguales entre quienes lo
+  tienen; meses; límite de las cotizaciones totales (sin los incrementos de familia numerosa), que el
+  motor aplica solo si se informan; los familiares con discapacidad deben dar derecho al mínimo
+  (rentas ≤ 8.000 €); cónyuge con discapacidad y rentas ≤ 8.000 €. Incremento de 600 € por hijo que
+  excede del mínimo de la categoría (3 general, 5 especial; Ley 40/2003, art. 2.1: «tres o más hijos»; art. 4.1.a: «Especial: las de cinco o más hijos [...]», redacción vigente en 2025): con 4 hijos en
+  general, 600 € (antes el motor no lo daba hasta el 5.º).
+
+Cálculos a mano:
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Nacido en mayo | 8 meses × 100 | 800,00 |
+| Cumple 3 en abril | enero-marzo: 3 × 100 | 300,00 |
+| Hijo de 1 año, 30 días cotizados en septiembre | 4 × 100 + 150 | 550,00 |
+| 2 años, 10 meses de guardería, gasto 1.500 | 1.200 + 1.000 × 10/12 | 2.033,33 |
+| 2 años, gasto 600 con 200 de ayuda | 1.200 + mín(1.000; 400) | 1.600,00 |
+| Cumple 3 en marzo, gasto 3.000 | 2 × 100 + 1.000 × 8/12 | 866,67 |
+| FN general, 4 hijos | 1.200 + 600 | 1.800,00 |
+| FN general, 4 hijos, título 6 meses | 1.800 × 6/12 | 900,00 |
+| FN general, 4 hijos, cotizaciones totales 500 | mín(1.200; 500) + 600 | 1.100,00 |
+
+`mat81_nacido_mayo_guarderia` (Madrid): nacido en mayo, 4 meses de guardería con 900 € de gasto:
+800 + 1.000 × 4/12 = 1.133,33; cuota diferencial 866,62 − 1.133,33 = **−266,71**.
+
+`fn81bis_meses_limite` (Andalucía, conjunta): solo d1 trabaja (cotizaciones totales 400), cónyuge con
+discapacidad sin rentas, 4 hijos (uno con discapacidad), abuelo con discapacidad y 9.500 € de rentas
+(sin mínimo), título de familia numerosa 9 meses. Familia numerosa: mín(1.200 × 9/12; 400) + 600 × 9/12
+= 400 + 450 = 850; hijo con discapacidad: mín(1.200; 400) = 400; cónyuge: mín(1.200; 400) = 400.
+Total 1.650; cuota diferencial **−1.650,00**.
