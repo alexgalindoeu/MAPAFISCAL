@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+  <title id="t">Cuánto se paga por un décimo premiado con 400.000 euros</title>
+  <desc id="d">De un décimo premiado con 400.000 euros, los primeros 40.000 euros están exentos; del resto, 360.000 euros, se retiene el 20 %: 72.000 euros. Quedan 328.000 euros netos. Fuente: disposición adicional 33.ª de la Ley 35/2006 del IRPF.</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#1f3fc4"/>
+  <rect x="0" y="8" width="1200" height="1" fill="#dce2ec"/>
+  <text x="64" y="92" font-family="ui-monospace, Menlo, monospace" font-size="20" letter-spacing="2" fill="#586579">IRPF · LOTERÍA DE NAVIDAD · EJEMPLO</text>
+  <text x="64" y="160" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="52" fill="#0e1a2c">¿Cuánto te queda del Gordo?</text>
+  <text x="64" y="210" font-family="Public Sans, Arial, sans-serif" font-size="26" fill="#354156">Décimo de 400.000 €: te quedas 328.000 € (40.000 exentos + 288.000).</text>
+  <!-- barra 400.000 = 1072 px -->
+  <rect x="64" y="270" width="107" height="90" fill="#e6ebfb"/>
+  <rect x="171" y="270" width="772" height="90" fill="#1f3fc4"/>
+  <rect x="943" y="270" width="193" height="90" fill="#0e1a2c"/>
+  <text x="76" y="325" font-family="Public Sans, Arial, sans-serif" font-weight="700" font-size="22" fill="#1a36a8">Exento</text>
+  <text x="190" y="325" font-family="Public Sans, Arial, sans-serif" font-weight="700" font-size="26" fill="#ffffff">Para ti: 288.000 €</text>
+  <text x="952" y="325" font-family="Public Sans, Arial, sans-serif" font-weight="700" font-size="20" fill="#ffffff">Hacienda: 72.000 €</text>
+  <text x="64" y="400" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#586579">0 €</text>
+  <text x="140" y="400" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#586579">40.000 €</text>
+  <text x="1040" y="400" font-family="ui-monospace, Menlo, monospace" font-size="20" fill="#586579">400.000 €</text>
+  <text x="64" y="470" font-family="Public Sans, Arial, sans-serif" font-size="24" fill="#0e1a2c">Hasta 40.000 € por décimo: exento. Lo que pasa de ahí: 20 % (360.000 € × 20 % = 72.000 €).</text>
+  <text x="64" y="510" font-family="Public Sans, Arial, sans-serif" font-size="24" fill="#0e1a2c">Décimo compartido: lo exento se reparte según la parte de cada uno.</text>
+  <rect x="0" y="560" width="1200" height="1" fill="#dce2ec"/>
+  <text x="64" y="600" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#586579">FUENTE: LEY 35/2006 DEL IRPF, DISPOSICIÓN ADICIONAL 33.ª (BOE)</text>
+  <text x="1136" y="600" text-anchor="end" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="22" fill="#1f3fc4">mapafiscal.es</text>
+</svg>
