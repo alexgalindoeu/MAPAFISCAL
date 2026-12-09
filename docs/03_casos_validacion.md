@@ -3119,3 +3119,23 @@ cuenta una vez (el hijo menor con discapacidad cuenta como hijo).
 | Hijo de 10 años, 146 días de alta | 300 × 146 / 365 | 120,00 |
 | Ascendiente con 65 % que convive 4 meses | no convive más de 183 días | 0 |
 | Pareja en individual, hijos de 3 y 1 año | 300 + 350, solo en la declaración de la mujer | 650,00 |
+
+### Libros de texto y material escolar: Asturias, Aragón y Castilla-La Mancha
+
+Reglas: Asturias (art. 14 ter DL 2/2014) y Aragón (art. 110-11 DL 1/2005) deducen el 100 % de los libros
+de texto y el material escolar de primaria y ESO (el motor usa la edad a 31-12: de 6 a 16 años), con un
+límite por hijo según el tramo de la suma de bases imponibles (0435 + 0460); en familia numerosa, 75 € por
+hijo en individual y 150 € en conjunta; las becas y ayudas del hijo minoran lo que queda tras el límite.
+Aragón solo cuenta los descendientes con mínimo (queda `provisional`: falta el régimen de fiscalidad
+diferenciada). Castilla-La Mancha (art. 3 Ley 8/2013) suma el 100 % de los libros y el 15 % de los idiomas
+extraescolares y el refuerzo, y aplica a la suma el límite por hijo multiplicado por los hijos con gasto;
+el tramo se mira sobre la base imponible menos el mínimo por descendientes (`provisional`: faltan el alta
+en internet y los estudios fuera del municipio).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Asturias, individual, base 18.603 €, hijo de 8 años con 300 € y 10 € de ayudas; hijo de 4 años | mín(300; 25) − 10 | 15,00 |
+| El mismo en conjunta (tramo hasta 20.000 €) | mín(300; 75) − 10 | 65,00 |
+| El mismo con familia numerosa, individual | mín(300; 75) − 10 | 65,00 |
+| Aragón, individual, base 3.809 €, hijos de 10 y 12 años con 200 € (el de 12, rentas de 9.000 €) | mín(200; 50); el de 12 no da derecho al mínimo | 50,00 |
+| Castilla-La Mancha, individual, base 5.913 − 5.100 = 813 €; hijo de 9 (150 de libros, 400 de idiomas, 20 de becas) y de 14 (30 de libros) | mín(150 + 60 + 30; 100 × 2) − 20 | 180,00 |

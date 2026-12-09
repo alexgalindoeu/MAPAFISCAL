@@ -1907,6 +1907,14 @@ cgr("gr_mc_mujer_disc", "ES-MC", list(gd(campos = mt, bruto = 38000), gh("h3", 6
 cgr("gr_mc_mujer_dias", "ES-MC", list(gd(campos = c(mt, dias_alta_ss = 146)), gh("h1", 10), ga("a1", 60, disc = "65_mas", conv = 4)))
 cgr("gr_mc_mujer_pareja", "ES-MC", list(gd(campos = mt), gd("d2", 40, 16000, rol = "conyuge"), gh("h1", 3)), uf = "biparental")
 cgr("gr_mc_mujer_renta", "ES-MC", list(gd(campos = mt, bruto = 30000), gh("h1", 3)))
+lib_as <- list(gd(bruto = 22000), gd("d2", 40, 12000, rol = "conyuge"), gh("h1", 8, list(gastos_libros_texto = 300, ayudas_libros_texto = 10)), gh("h2", 4, list(gastos_libros_texto = 100)))
+cgr("gr_as_libros", "ES-AS", lib_as, uf = "biparental")
+cgr("gr_as_libros_fn", "ES-AS", lib_as, uf = "biparental", fnum = "general")
+cgr("gr_ar_libros", "ES-AR", list(gd(bruto = 18000), gh("h1", 10, list(gastos_libros_texto = 200)), gh("h2", 12, list(gastos_libros_texto = 200), rentas = 9000)))
+lib_cm <- list(gd(bruto = 18000), gh("h1", 9, list(gastos_libros_texto = 150, gastos_idiomas = 400, gastos_clases_refuerzo = 200, ayudas_libros_texto = 20)),
+               gh("h2", 14, list(gastos_libros_texto = 30)))
+cgr("gr_cm_libros", "ES-CM", lib_cm)
+cgr("gr_cm_libros_fn", "ES-CM", lib_cm, fnum = "general")
 
 # Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
 # (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge

@@ -398,6 +398,8 @@
     gastos_idiomas_informatica: "Clases de idiomas o informática",
     gastos_idiomas_extranjeros: "Clases extraescolares de idiomas",
     gastos_libros_texto: "Libros de texto y material escolar",
+    ayudas_libros_texto: "Becas y ayudas públicas recibidas este año por esos libros, material o estudios de este hijo",
+    gastos_clases_refuerzo: "Clases de refuerzo o apoyo fuera del colegio",
     cuotas_ss_empleada_hogar: "Cotizaciones a la Seguridad Social de empleada del hogar",
     gastos_empleada_hogar: "Salario de la persona que cuida de tus hijos en casa",
     gastos_escuela_infantil_cyl: "Escuela infantil o guardería (hijos de 0 a 3 años)",
@@ -575,7 +577,7 @@
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
       if (d.tipo === "porcentaje_campos_hijo") {
         const max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
-        for (const c of Object.keys(d.campos || {})) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
+        for (const c of Object.keys(d.campos || {}).concat(d.campo_ayudas ? [d.campo_ayudas] : [])) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
         continue;
       }
       if (!d.campo || d.campo === "alquiler_vivienda_pagos") continue;

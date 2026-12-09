@@ -35,3 +35,29 @@ test_that("Murcia, mujeres trabajadoras: días de alta, convivencia y límite de
   r <- liquidar(hp, modo = "individual")
   expect_equal(r$deducciones_autonomicas$detalle$mujeres_trabajadoras_hijos, 650)
 })
+
+test_that("Asturias, libros de texto y material escolar: tramos, familia numerosa y ayudas (art. 14 ter)", {
+  hh <- function() list(dgr(bruto = 22000), persona("h1", "descendiente", 8, gastos_libros_texto = 300, ayudas_libros_texto = 10),
+                        persona("h2", "descendiente", 4, gastos_libros_texto = 100))
+  h <- nuevo_hogar("v", "ES-AS", hh(), tipo_unidad_familiar = "monoparental")
+  # base 18.603,10: tramo individual de 10.000,01 a 26.000 -> 25 € por hijo; el de 4 años no está en primaria
+  expect_equal(det_aut(h, modo = "individual")$libros_texto_material_escolar, 15)
+  expect_equal(det_aut(h, modo = "conjunta")$libros_texto_material_escolar, 65)   # tramo conjunto hasta 20.000 -> 75 €
+  hf <- nuevo_hogar("v", "ES-AS", hh(), tipo_unidad_familiar = "monoparental", familia_numerosa = "general")
+  expect_equal(det_aut(hf, modo = "individual")$libros_texto_material_escolar_familia_numerosa, 65)   # 75 - 10
+})
+
+test_that("Aragón, libros de texto: tramos de base y descendientes con mínimo (art. 110-11)", {
+  h <- nuevo_hogar("v", "ES-AR", list(dgr(bruto = 14000), persona("h1", "descendiente", 10, gastos_libros_texto = 200),
+    persona("h2", "descendiente", 12, gastos_libros_texto = 200, rentas_propias = 9000)), tipo_unidad_familiar = "monoparental")
+  # base 3.808,93 -> 50 € por hijo; h2 no da derecho al mínimo (rentas > 8.000 €)
+  expect_equal(det_aut(h, modo = "individual")$libros_texto_material_escolar, 50)
+})
+
+test_that("Castilla-La Mancha, libros, idiomas y refuerzo: límite global por hijos y becas (art. 3)", {
+  h <- nuevo_hogar("v", "ES-CM", list(dgr(bruto = 16000),
+    persona("h1", "descendiente", 9, gastos_libros_texto = 150, gastos_idiomas = 400, ayudas_libros_texto = 20),
+    persona("h2", "descendiente", 14, gastos_libros_texto = 30)), tipo_unidad_familiar = "monoparental")
+  # (150 + 60) + 30 = 240, límite 100 x 2 hijos = 200, menos 20 de becas
+  expect_equal(det_aut(h, modo = "individual")$libros_texto_idiomas_educacion, 180)
+})
