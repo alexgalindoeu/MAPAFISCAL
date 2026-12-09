@@ -819,13 +819,16 @@ export function paginaDonar(g) {
   const ents = publicables(cargarEntidades());
   const causas = Object.keys(CAUSA_NOMBRE).filter(c => ents.some(e => e.causa === c));
   const boton = (e, tipo, txt, cls) => { const u = enlaceDonar(e, tipo); return u ? `<a class="btn ${cls} btn-sm" href="${esc(u)}" rel="${relEnlace(e)}" target="_blank" data-medir="ong_clic/${esc(e.id)}/${tipo}">${txt}</a>` : ""; };
-  const prueba = e => e.prueba === "oficial"
-    ? `<a href="${esc(e.registro.url)}" rel="nofollow noopener" target="_blank">${esc(e.registro.nombre)}</a>${/^DA /.test(e.registro.numero) ? "" : `, n.º ${esc(e.registro.numero)}`}`
-    : `según la propia entidad (<a href="${esc(e.ley49_en_su_web)}" rel="nofollow noopener" target="_blank">ver en su web</a>)`;
+  // La prueba de que el donativo desgrava, discreta al pie de la ficha (la explicación está en
+  // «Cómo elegimos estas ONG»): el registro u orden oficial o, si no lo hay, lo que dice la entidad.
+  const pruebaCorta = e => e.prueba === "oficial"
+    ? `<a href="${esc(e.registro.url)}" rel="nofollow noopener" target="_blank" title="${esc(e.registro.nombre)}">Registro oficial</a>`
+    : `<a href="${esc(e.ley49_en_su_web)}" rel="nofollow noopener" target="_blank">Su declaración de la Ley 49/2002</a>`;
   const ficha = e => `<li class="ong-ficha">
       <div class="ong-cab">${fichaCab(e)}${e.etiqueta ? `<span class="ong-etiqueta">${esc(e.etiqueta)}</span>` : ""}</div>
       <p class="ong-legal">${esc(e.nombre)}${e.prueba === "oficial" && FORMA_NOMBRE[e.forma] ? ` · ${esc(FORMA_NOMBRE[e.forma])}` : ""}</p>
-      <p class="ong-prueba">Desgrava: ${prueba(e)}.</p>
+      ${e.descripcion ? `<p class="ong-desc">${esc(e.descripcion)}</p>` : ""}
+      <p class="ong-prueba">${pruebaCorta(e)}</p>
       <p class="ong-botones">${boton(e, "donar", "Donar", "btn-pri")} ${boton(e, "socio", "Hacerse socio", "btn-sec")}</p>
     </li>`;
   const t1 = l.tramo1_limite;
