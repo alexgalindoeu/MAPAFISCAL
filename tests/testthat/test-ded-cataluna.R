@@ -117,3 +117,32 @@ test_that("Cataluña: intereses de préstamos de máster y donaciones ambientale
   expect_equal(ded_rapido_ct(list(intereses_prestamo_master_agaur = 800))$intereses_prestamos_master_doctorado, 800)
   expect_equal(ded_rapido_ct(list(donativos_ecologicos = 1000))$donaciones_medio_ambiente_patrimonio_natural, 150)
 })
+
+test_that("Cataluña: ángel inversor, 50 % (límite 12.000 €) en sociedades de universidades (art. 612-9.4)", {
+  h <- nuevo_hogar("v","ES-CT", list(persona("d1","declarante",45,
+    trabajo=list(dinerarias=80000, cotizaciones_ss=5080),
+    inversion_angel_inversor_universidades=10000)))
+  expect_equal(liquidar(h)$deducciones_autonomicas$detalle$inversion_angel_inversor_universidades, 5000)
+
+  h2 <- nuevo_hogar("v","ES-CT", list(persona("d1","declarante",45,
+    trabajo=list(dinerarias=80000, cotizaciones_ss=5080),
+    inversion_angel_inversor_universidades=40000)))
+  expect_equal(liquidar(h2)$deducciones_autonomicas$detalle$inversion_angel_inversor_universidades, 12000)
+
+  # las dos deducciones son independientes: 40 % de 10.000 + 50 % de 10.000
+  h3 <- nuevo_hogar("v","ES-CT", list(persona("d1","declarante",45,
+    trabajo=list(dinerarias=80000, cotizaciones_ss=5080),
+    inversion_angel_inversor=10000, inversion_angel_inversor_universidades=10000)))
+  d3 <- liquidar(h3)$deducciones_autonomicas$detalle
+  expect_equal(d3$inversion_angel_inversor, 4000)
+  expect_equal(d3$inversion_angel_inversor_universidades, 5000)
+})
+
+test_that("Cataluña: ángel inversor en conjunta, el límite de 12.000 € es por contribuyente (art. 612-9.1)", {
+  h <- nuevo_hogar("v","ES-CT", list(
+    persona("d1","declarante",45, trabajo=list(dinerarias=80000, cotizaciones_ss=5080),
+            inversion_angel_inversor=40000),
+    persona("d2","conyuge",44, trabajo=list(dinerarias=60000, cotizaciones_ss=3810),
+            inversion_angel_inversor=40000)), tipo_unidad_familiar="biparental")
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$inversion_angel_inversor, 24000)
+})

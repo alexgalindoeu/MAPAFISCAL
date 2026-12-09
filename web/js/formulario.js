@@ -398,6 +398,7 @@
     donativos_lengua_catalana: "Donativos para el fomento de la lengua catalana",
     donativos_investigacion: "Donativos a centros de investigación",
     inversion_angel_inversor: "Inversión en empresas de nueva creación",
+    inversion_angel_inversor_universidades: "Inversión en empresas de nueva creación creadas o participadas por universidades o centros de investigación",
     inversion_cooperativas_cat: "Aportaciones al capital de cooperativas",
     intereses_prestamo_estudios: "Intereses de un préstamo para estudios universitarios (tuyos, de tu cónyuge o de tus hijos)",
     matricula_estudios_joven: "Matrícula de grado o FP superior, si tienes menos de 30 años y trabajas (al menos 300 días de alta)",

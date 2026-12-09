@@ -2713,6 +2713,26 @@ caso de parto múltiple**. El motor sumaba 360 € una sola vez; ahora 300 + 60 
 (`multiple_por_hijo`). Test en `test-ded-cv-ga.R` y caso `ga_gemelos_renta_media`:
 monoparental con 60.000 € de trabajo y gemelos nacidos en el año, 60.000 − 3.810 − 2.000 −
 16.250 = 37.940 > 22.000 → 2 × 360 = **720 €** (sin el 20 % de municipio pequeño).
+## Galicia: parto múltiple con hijo con discapacidad (2026-12-09)
+
+Art. 5.Dos.1.a) DL 1/2011: «300 euros ... En caso de parto múltiple, esta deducción ascenderá a
+360 euros por cada hijo»; art. 5.Dos.4: «Las cuantías fijadas por esta deducción se duplicarán
+en el caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior
+al 33 %». El motor duplicaba los 300 € pero no los 60 € del parto múltiple. Ahora: gemelos con
+renta media, uno con discapacidad: 360 + 360 × 2 = **1.080 €** (caso `ga_gemelos_discapacidad`,
+test en `test-ded-cv-ga.R`).
+
+## Cataluña: ángel inversor, art. 612-9 DL 1/2024 (2026-12-09)
+
+«Deducción del 40 % de las cantidades invertidas ... El importe máximo de esta deducción es de
+12.000 euros. En caso de declaración conjunta estos límites se aplican a cada una de las personas
+contribuyentes» (ap. 1) y «del 50 %, con un límite de 12.000 euros, en el caso de sociedades
+creadas o participadas por universidades o centros de investigación» (ap. 4; Manual 2025).
+- 10.000 € invertidos → 40 % = **4.000 €**; 40.000 € → 16.000 → tope **12.000 €**.
+- Universidades: 10.000 € → 50 % = **5.000 €**; 40.000 € → 20.000 → tope **12.000 €**.
+- Conjunta, cada cónyuge con 40.000 €: 2 × 12.000 = **24.000 €** (`limite_por_contribuyente`).
+Caso `ct_angel_universidades` (4.000 + 12.000) y tests en `test-ded-cataluna.R`.
+
 ## Forales vascos: fuentes propias y arrendador (2026-12-06)
 
 Tests en `tests/testthat/test-foral-arrendador.R`; casos `pv_arrendador_*` y `pv_edad*` en
