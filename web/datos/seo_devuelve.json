@@ -1169,11 +1169,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "contribuyente_mayor_65",
+      "titulo": "Por contribuyentes con discapacidad y mayores de 65 años"
+     }
     ],
     "ahorro": {
-     "20000": 213.83,
-     "35000": 213.83,
+     "20000": 373.83,
+     "35000": 373.83,
      "60000": 213.83
     }
    },
@@ -1516,11 +1519,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "contribuyente_discapacidad",
+      "titulo": "Por contribuyentes con discapacidad y mayores de 65 años"
+     }
     ],
     "ahorro": {
-     "20000": 557.7,
-     "35000": 557.7,
+     "20000": 957.7,
+     "35000": 957.7,
      "60000": 557.7
     }
    },
@@ -1866,11 +1872,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "contribuyente_discapacidad",
+      "titulo": "Por contribuyentes con discapacidad y mayores de 65 años"
+     }
     ],
     "ahorro": {
      "20000": 1972.22,
-     "35000": 2457.75,
+     "35000": 2857.75,
      "60000": 2457.75
     }
    },

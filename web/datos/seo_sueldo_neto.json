@@ -7152,6 +7152,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -8242,6 +8259,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 4726,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 4726,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -9378,6 +9412,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -10468,6 +10519,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 7913.24,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 7913.24,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -11604,6 +11672,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -12694,6 +12779,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 10999.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 10999.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -13830,6 +13932,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -14920,6 +15039,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 15514.41,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 15514.41,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -16056,6 +16192,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -17146,6 +17299,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 17515.74,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 17515.74,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -18282,6 +18452,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -19372,6 +19559,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18200.32,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18200.32,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -20508,6 +20712,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -21598,6 +21819,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 18574.4,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 18574.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -22734,6 +22972,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -23824,6 +24079,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 20444.8,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 20444.8,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -24960,6 +25232,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -26050,6 +26339,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21380,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21380,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -27186,6 +27492,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -28276,6 +28599,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 21567.04,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 21567.04,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -29412,6 +29752,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -30502,6 +30859,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 22315.2,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 22315.2,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -31638,6 +32012,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -32728,6 +33119,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 24185.6,
+         "limite": 25000,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 24185.6,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -33864,6 +34272,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -34954,6 +35379,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 26056,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 26056,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -36090,6 +36532,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -37180,6 +37639,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 27926.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 27926.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -38316,6 +38792,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -39406,6 +39899,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 30732,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 30732,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -40542,6 +41052,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -41632,6 +42159,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 31667.2,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 31667.2,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -42768,6 +43312,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -43858,6 +44419,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 35408,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 35408,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -44994,6 +45572,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -46084,6 +46679,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 37278.4,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 37278.4,
+          "limite": 40000,
+          "estado": "entra"
+         }
+        }
        ]
       },
       {
@@ -47220,6 +47832,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -48310,6 +48939,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 40084,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 40084,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
        ]
       },
       {
@@ -49446,6 +50092,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 46455,
+         "estado": "entra",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -50536,6 +51199,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 44760,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 44760,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
        ]
       },
       {
@@ -51672,6 +52352,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 46455,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 61770,
+          "estado": "entra"
+         }
+        }
+       ]
       }
      ]
     },
@@ -52762,6 +53459,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 54180.74,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 54180.74,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
        ]
       },
       {
@@ -53898,6 +54612,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 46455,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 61770,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -54988,6 +55719,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 64164.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 64164.7,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
        ]
       },
       {
@@ -56124,6 +56872,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 46455,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 61770,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -57214,6 +57979,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 74147.7,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 74147.7,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
        ]
       },
       {
@@ -58350,6 +59132,23 @@
        "puertas": [
 
        ]
+      },
+      {
+       "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 46455,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 61770,
+          "estado": "fuera"
+         }
+        }
+       ]
       }
      ]
     },
@@ -59440,6 +60239,23 @@
        "sin_limite": true,
        "puertas": [
 
+       ]
+      },
+      {
+       "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+       "sin_limite": false,
+       "puertas": [
+        {
+         "base": "imponible",
+         "valor": 94111.38,
+         "limite": 25000,
+         "estado": "fuera",
+         "conjunta": {
+          "valor": 94111.38,
+          "limite": 40000,
+          "estado": "fuera"
+         }
+        }
        ]
       },
       {
