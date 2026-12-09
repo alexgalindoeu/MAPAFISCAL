@@ -1915,6 +1915,9 @@ lib_cm <- list(gd(bruto = 18000), gh("h1", 9, list(gastos_libros_texto = 150, ga
                gh("h2", 14, list(gastos_libros_texto = 30)))
 cgr("gr_cm_libros", "ES-CM", lib_cm)
 cgr("gr_cm_libros_fn", "ES-CM", lib_cm, fnum = "general")
+cgr("gr_cb_cuidado", "ES-CB", list(gd(bruto = 80000), gh("h1", 0, nacido = TRUE), gh("h2", 2), gh("h3", 1, disc = "65_mas"),
+  ga("a1", 75), ga("a2", 72, rentas = 7000), ga("a3", 50, disc = "65_mas", rentas = 9000)))
+cgr("gr_cb_cuidado_pareja", "ES-CB", list(gd(bruto = 30000), gd("d2", 50, 9000, disc = "65_mas", rol = "conyuge"), ga("a1", 80)), uf = "biparental")
 
 # Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
 # (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge

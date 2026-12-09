@@ -894,8 +894,9 @@
           if (dis(a)) n++;
         }
         const cony = esConj ? decs : decs.filter(p => !idsAmbito.has(p.id));
-        n += cony.filter(p => dis(p) && conv(p) && (d.rentas_max_discapacidad == null || biPersona(p) <= d.rentas_max_discapacidad)).length;
-        val = n * num(d.importe);
+        // el cónyuge solo da derecho a su pareja: no se reparte (se compensa el reparto general de abajo)
+        const nC = cony.filter(p => dis(p) && conv(p) && (d.rentas_max_discapacidad == null || biPersona(p) <= d.rentas_max_discapacidad)).length;
+        val = (n + nC * (prorratea(d) && indCompartido ? nProg : 1)) * num(d.importe);
       } else if (d.tipo === "fija_por_miembro_uf_discapacidad") {
         // por contribuyente y miembro de la unidad familiar con discapacidad (Illes Balears, art. 6): ver R
         const imps = d.importes || {}, fl = d.flag != null ? camelize(d.flag) : null;

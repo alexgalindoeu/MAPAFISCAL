@@ -3139,3 +3139,20 @@ en internet y los estudios fuera del municipio).
 | El mismo con familia numerosa, individual | mín(300; 75) − 10 | 65,00 |
 | Aragón, individual, base 3.809 €, hijos de 10 y 12 años con 200 € (el de 12, rentas de 9.000 €) | mín(200; 50); el de 12 no da derecho al mínimo | 50,00 |
 | Castilla-La Mancha, individual, base 5.913 − 5.100 = 813 €; hijo de 9 (150 de libros, 400 de idiomas, 20 de becas) y de 14 (30 de libros) | mín(150 + 60 + 30; 100 × 2) − 20 | 180,00 |
+
+### Cantabria: cuidado de familiares (art. 2.2 DL 62/2008)
+
+Regla: «100 euros por cada descendiente menor de tres años, por cada ascendiente mayor de setenta, y por
+cada ascendiente, descendiente, cónyuge o hermano con [...] discapacidad [...] igual o superior al 65 por
+ciento»; convivencia de más de 183 días (no para los menores de 3 años) y rentas brutas ≤ 6.000 € (1,5 ×
+IPREM = 12.600 € con discapacidad). Incompatible con la deducción por nacimiento para los mismos hijos,
+salvo con discapacidad ≥ 65 % (el menor de 3 años con discapacidad suma 100 + 100). `provisional`: falta
+el hermano y la norma no regula el reparto (el motor, por partes iguales; el cónyuge, entero para su
+pareja).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijos de 0 (con nacimiento), 2 y 1 año (este con 65 %), abuelos de 75 y 72 (este con 7.000 € de rentas) | 0 + 100 + (100 + 100) + 100 + 0 | 400,00 |
+| Igual, más un ascendiente de 50 años con 65 % y 9.000 € de rentas (≤ 12.600) | 400 + 100 | 500,00 |
+| Pareja en individual: abuelo de 80 años, cónyuge con 65 % y 9.000 € | d1: 100 / 2 + 100 | 150,00 |
+| La misma pareja en conjunta | 100 + 100 | 200,00 |

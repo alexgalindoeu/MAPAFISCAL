@@ -1978,8 +1978,28 @@ territorios:
           limite: 3000
           limite_compartido: { clave: economia_social_cb, importe: 3000 }
           prorratea_progenitores: false
+        # Cuidado de familiares (art. 2.2): 100 € por descendiente menor de 3 años, por ascendiente mayor de
+        # 70 años (70 cumplidos, criterio de la AEAT en el mínimo por edad) y por ascendiente, descendiente o
+        # cónyuge con discapacidad >= 65 % (las dos cuantías si se dan las dos condiciones), con más de 183
+        # días de convivencia (salvo los menores de 3 años) y rentas de hasta 6.000 € (12.600 €, 1,5 veces el
+        # IPREM de 8.400 €, con discapacidad; del cónyuge se mira su base imponible). Los hijos con derecho a
+        # la deducción por nacimiento (apartado 10) no cuentan por la edad, salvo con discapacidad >= 65 %.
+        # Provisional: no se modela el hermano con discapacidad, y la norma no dice cómo se reparte entre
+        # contribuyentes con derecho por el mismo familiar (el motor, por partes iguales).
+        - id: cuidado_familiares
+          norma: "Art. 2.2 DL 62/2008 Cantabria"
+          estado: provisional
+          fuente: "Art. 2.2 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «2. Por cuidado de familiares. El contribuyente podrá deducir 100 euros por cada descendiente menor de tres años, por cada ascendiente mayor de setenta, y por cada ascendiente, descendiente, cónyuge o hermano con discapacidad física, psíquica o sensorial que tenga un grado de discapacidad igual o superior al 65 por ciento [...]. Se tendrá derecho a la deducción, aunque el parentesco lo sea por afinidad. Para dar lugar a la deducción, el descendiente, ascendiente o familiar con discapacidad deberá, además, reunir los siguientes requisitos: a) Convivir más de ciento ochenta y tres días del año natural con el contribuyente. Se exceptúa del cumplimiento de este requisito a los menores de tres años. b) No tener rentas brutas anuales superiores a 6.000 euros. En los supuestos de discapacidad el límite será de 1,5 veces el IPREM. Esta deducción será incompatible con la de los hijos a los que sea aplicable la deducción por nacimiento o adopción de hijo, prevista en el apartado 10. En ningún caso existirá esta incompatibilidad para los ascendientes mayores de setenta años o para ascendientes, descendientes, cónyuge o hermanos con el grado de discapacidad regulado en el primer párrafo de este apartado.»; AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por cuidado de familiares» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/cuidado-familiares.html): «Por descendiente menor de 3 años con un grado de discapacidad igual o superior al 65 por 100, procederá aplicar una deducción de 100 euros por descendiente y otros 100 euros por discapacidad»; «El importe del IPREM anual para el ejercicio 2025 es de 8.400 euros»"
+          tipo: fija_por_familiar_cuidado
+          importe: 100
+          desc_edad_max: 2
+          asc_edad_min: 70
+          discapacidad_grado: "65_mas"
+          rentas_max: 6000
+          rentas_max_discapacidad: 12600
+          excluye_hijos_de: nacimiento_adopcion
+          prorratea_progenitores: true
       pendientes:
-        - cuidado_familiares          # 100 €/familiar (desc. < 3, asc. > 70, o familiar con discapacidad >= 65 %) — por miembro y multicondición
         - ayuda_domestica             # requisitos alternativos (hijos y ambos trabajan, >= 75 años o discapacidad >= 65 %) no modelados
         - traslado_residencia_despoblamiento          # condicionada a municipio
         - nuevos_contribuyentes_extranjero            # datos de traslado y de varios años

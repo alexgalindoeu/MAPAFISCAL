@@ -61,3 +61,19 @@ test_that("Castilla-La Mancha, libros, idiomas y refuerzo: límite global por hi
   # (150 + 60) + 30 = 240, límite 100 x 2 hijos = 200, menos 20 de becas
   expect_equal(det_aut(h, modo = "individual")$libros_texto_idiomas_educacion, 180)
 })
+
+test_that("Cantabria, cuidado de familiares: edad, discapacidad, rentas e incompatibilidad con nacimiento (art. 2.2)", {
+  h <- nuevo_hogar("v", "ES-CB", list(dgr(bruto = 30000),
+    persona("h1", "descendiente", 0, nacido_en_ejercicio = TRUE),          # con deducción por nacimiento
+    persona("h2", "descendiente", 2),                                       # 100
+    persona("h3", "descendiente", 1, discapacidad = "65_mas"),              # 100 + 100 (sin incompatibilidad)
+    persona("a1", "ascendiente", 75),                                       # 100
+    persona("a2", "ascendiente", 72, rentas_propias = 7000)),               # rentas > 6.000 €
+    tipo_unidad_familiar = "monoparental")
+  expect_equal(det_aut(h, modo = "individual")$cuidado_familiares, 400)
+  # pareja en individual: el ascendiente se reparte; el cónyuge con discapacidad cuenta entero para el otro
+  hp <- nuevo_hogar("v", "ES-CB", list(dgr(bruto = 30000), dgr(50, 9000, "d2", "conyuge", discapacidad = "65_mas"),
+    persona("a1", "ascendiente", 80)), tipo_unidad_familiar = "biparental")
+  # declaración de d1 (la que devuelve el detalle de la individual): 100 / 2 + 100
+  expect_equal(det_aut(hp, modo = "individual")$cuidado_familiares, 150)
+})

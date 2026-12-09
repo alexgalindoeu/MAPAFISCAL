@@ -973,9 +973,10 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       }
       # cónyuge con discapacidad: el otro declarante (en conjunta, cada uno lo es del otro)
       cony <- if (es_conj) decs else Filter(function(p) !((p$id %||% "") %in% ids_ambito), decs)
-      n <- n + sum(vapply(cony, function(p) dis(p) && conv(p) &&
+      # el cónyuge solo da derecho a su pareja: no se reparte (se compensa el reparto general de abajo)
+      n_c <- sum(vapply(cony, function(p) dis(p) && conv(p) &&
         (is.null(g(d, "rentas_max_discapacidad")) || bi_persona(p) <= g(d, "rentas_max_discapacidad")), logical(1)))
-      val <- n * imp
+      val <- (n + n_c * (if (prorratea(d) && ind_compartido) n_prog else 1)) * imp
 
     } else if (identical(tipo, "fija_por_miembro_uf_discapacidad")) {
       # por cada contribuyente y miembro de la unidad familiar con discapacidad (los declarantes del
