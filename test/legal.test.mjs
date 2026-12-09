@@ -99,8 +99,9 @@ test("cookies.html lista exactamente lo que web/js guarda en el navegador", () =
   const html = leer("legal/cookies.html");
   const tabla = new Set([...html.matchAll(/<tr[^>]*><td><code>([^<]+)<\/code>/g)].map(m => m[1].replace("&lt;id&gt;", "<id>")));
   for (const k of claves) assert.ok(tabla.has(k), `cookies.html no explica «${k}»`);
-  // cookies que pone Google, no la web: AdSense, su aviso de consentimiento y Google Analytics
-  const deGoogle = new Set(["FCCDCF", "__gads", "__eoi", "IDE", "_ga", "_ga_&lt;ID&gt;"]);
+  // cookies que ponen terceros, no la web: AdSense, su aviso de consentimiento, Google Analytics
+  // y Microsoft Clarity
+  const deGoogle = new Set(["FCCDCF", "__gads", "__eoi", "IDE", "_ga", "_ga_&lt;ID&gt;", "_clck", "_clsk", "CLID"]);
   for (const k of tabla) assert.ok(claves.has(k) || deGoogle.has(k), `cookies.html explica «${k}», que la web ya no usa`);
 });
 

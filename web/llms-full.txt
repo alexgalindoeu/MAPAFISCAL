@@ -1405,7 +1405,7 @@ No, si en la venta no es tu vivienda habitual: la exención del art. 38.1 de la 
 ## Sueldo neto en 2026: de bruto a neto en los 19 territorios
 
 URL: https://mapafiscal.es/sueldo-neto/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Cuánto queda en neto de cada sueldo bruto, en 12 y en 14 pagas, tras el IRPF y la Seguridad Social del ejercicio 2026, en las 15 comunidades de régimen común, las tres diputaciones forales vascas y Navarra. Persona soltera, sin hijos, de 40 años (menor de 65), con contrato indefinido y sin otras rentas, en el ejercicio 2026. El neto es el que queda tras la declaración de la renta, no la retención de la nómina.
 
@@ -1488,7 +1488,7 @@ En Comunidad Foral de Navarra: 20.112 € netos al año, 946 € más que en Cat
 ## 33.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
 
 URL: https://mapafiscal.es/sueldo-neto/33000/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 ¿Cuánto se queda en neto un sueldo de 33.000 € brutos? Depende del territorio: en Bizkaia, 25.575 € al año; en Cataluña, 25.027 €. La Seguridad Social (2.145 €) es igual en todas partes; lo que cambia es el IRPF.
 

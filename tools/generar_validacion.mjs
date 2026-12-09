@@ -18,7 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { layout, esc, miles, fecha, jsonLdMigas, migasHtml } from "./seo_comun.mjs";
+import { layout, esc, miles, fecha, jsonLdMigas, migasHtml, MARCA_FECHA, MARCA_FECHA_LARGA } from "./seo_comun.mjs";
 
 const require = createRequire(import.meta.url);
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -368,7 +368,11 @@ function construir({ conGit = true, previa = null } = {}) {
   <p>Debajo de cada resultado de la calculadora y de las herramientas hay un enlace «Comunicar un error»: abre tu correo con los datos del cálculo para que nos digas qué cifra esperabas y de dónde sale. También puedes escribir a <a href="mailto:contacto@mapafiscal.es">contacto@mapafiscal.es</a>.</p>`;
 
   const html = layout({ title: titulo, description: descripcion, canonical: "/validacion/", breadcrumb: migasHtml(migas), main, generado,
-    jsonld: [jsonLdMigas(migas)] }).replace("</body>", `<script type="application/json" id="datos-validacion">${JSON.stringify({ git }).replace(/</g, "\\u003c")}</script>\n</body>`);
+    jsonld: [jsonLdMigas(migas)] })
+    // Esta página no pasa por fecharContenido (no está en seo_fechas.json): su fecha de contenido
+    // es la del último cambio del registro, la misma que `generado`.
+    .split(MARCA_FECHA_LARGA).join(fecha(generado)).split(MARCA_FECHA).join(generado)
+    .replace("</body>", `<script type="application/json" id="datos-validacion">${JSON.stringify({ git }).replace(/</g, "\\u003c")}</script>\n</body>`);
   return { html, res, ok, ejemplos };
 }
 
