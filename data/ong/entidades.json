@@ -398,6 +398,47 @@
       },
       "logo_con_nombre": true,
       "descripcion": "Grupo de investigación clínica sobre el cáncer de mama: impulsa ensayos y estudios para mejorar su tratamiento."
+    },
+    {
+      "id": "dalecandela",
+      "nombre": "Asociación Dalecandela a la ELA",
+      "nombre_corto": "DalecandELA",
+      "causa": "salud",
+      "forma": "asociacion-utilidad-publica",
+      "ambito": "ES-PV",
+      "registro": {
+        "nombre": "Registro General de Asociaciones del País Vasco; utilidad pública por el Decreto 163/2023 (BOPV)",
+        "numero": "AS/B/18960/2015",
+        "url": "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2023/11/2305112a.shtml"
+      },
+      "url_donar": "https://dalecandela.org/donacion/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-09",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "logo_con_nombre": true,
+      "descripcion": "Da visibilidad a la ELA, recauda fondos para investigar la enfermedad y apoya a quienes la padecen."
+    },
+    {
+      "id": "walk-on-project",
+      "nombre": "Fundación The Walk On Project (WOP)",
+      "nombre_corto": "Walk On Project (WOP)",
+      "causa": "salud",
+      "forma": "fundacion",
+      "ambito": "ES-PV",
+      "registro": {
+        "nombre": "Registro de Fundaciones del País Vasco",
+        "numero": "F-361",
+        "url": "https://www.euskadi.eus/fundacion/fundacion-the-walk-on-projectthe-walk-on-proyect-fundazioa/web01-ejeduki/es/adjuntos/x42tFundacion.pdf"
+      },
+      "url_donar": "https://www.walkonproject.org/impulsa-wop/",
+      "estado": "verificada",
+      "verificado_el": "2026-12-09",
+      "colaboracion": {
+        "tipo": "ninguna"
+      },
+      "descripcion": "Destina lo que recauda (la Estropatada, el WOP Challenge, su tienda) a investigar terapias contra las enfermedades neurodegenerativas."
     }
   ]
 }
