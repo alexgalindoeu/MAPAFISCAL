@@ -2127,6 +2127,24 @@
     return { bruto: o.bruto, cotizaciones, irpf, neto: red2(o.bruto - cotizaciones - irpf), liquidacion: liq };
   }
 
+  // ---- Pensión pública neta (pension_neta() de R/15_sueldo_neto.R) ---------------------
+  // Rendimiento del trabajo (art. 17.2.a).1.ª LIRPF) sin cotizaciones del perceptor; neto =
+  // bruto − IRPF del año («en la Renta»). Exenta (art. 7.f) LIRPF): neto = bruto.
+  // o: { bruto, territorio, edad, pagas (12|14), exenta }
+  function pensionNeta(o, P) {
+    const pe = P.estatal.pensiones;
+    if (!pe) throw new Error("faltan los parámetros pensiones");
+    const pagas = num(o.pagas, 14), bruto = num(o.bruto);
+    if (!pe.pagas_admitidas.includes(pagas)) throw new Error("número de pagas no admitido: " + pagas);
+    if (pe.mei_pensionistas && pe.mei_pensionistas.aplica) throw new Error("el MEI de pensionistas no está modelado");
+    const base = o.exenta || bruto <= 0 ? 0 : bruto;
+    const d1 = { id: "d1", rol: "declarante", edad: num(o.edad, 65),
+      trabajo: base > 0 ? { dinerarias: base, cotizacionesSs: 0, pensionJubilacion: true } : null };
+    const liq = liquidar({ territorio: o.territorio, ejercicio: P.ejercicio, tipoUnidadFamiliar: "ninguna", familiaNumerosa: "no", miembros: [d1] }, P, "auto");
+    const irpf = irpfAnual(liq), neto = red2(bruto - irpf);
+    return { bruto, irpf, neto, pagas, brutoPaga: red2(bruto / pagas), netoPaga: red2(neto / pagas), liquidacion: liq };
+  }
+
   // ---- Rescate de un plan de pensiones, régimen común (R/16_rescate_plan.R) ------------
   // Rendimiento del trabajo (art. 17.2.a.3.º LIRPF); en capital, reducción del 40 % de lo
   // aportado hasta el 31-12-2006 (DT 12.ª) en un único ejercicio y en los plazos de la DT 12.ª.4.
@@ -2186,7 +2204,7 @@
   }
 
   const api = { aplicarEscala, tipoMarginal, liquidar, compararTerritorios, optimizar,
-    cotizacionesTrabajador, cotizacionesTrabajadorDetalle, irpfAnual, sueldoNeto, dt12EnPlazo, rescatePlan };
+    cotizacionesTrabajador, cotizacionesTrabajadorDetalle, irpfAnual, sueldoNeto, pensionNeta, dt12EnPlazo, rescatePlan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.irpfsim = api;
 })(typeof window !== "undefined" ? window : this);

@@ -1927,6 +1927,26 @@ for (cn in casos_neto) {
                modo = s$liquidacion$modo_tributacion_elegido))
 }
 
+# 19 bis. Pensión pública neta (pension_neta() de R/15_sueldo_neto.R ↔ irpfsim.pensionNeta):
+#     sin cotizaciones, mínimo a 65/75 años, deducción navarra por pensión, exenta y 12 pagas
+casos_pension <- list(
+  list(id = "pension26_md_20000_68", bruto = 20000, territorio = "ES-MD", edad = 68, pagas = 14),
+  list(id = "pension26_md_20000_76", bruto = 20000, territorio = "ES-MD", edad = 76, pagas = 14),
+  list(id = "pension26_nc_14000", bruto = 14000, territorio = "ES-NC", edad = 68, pagas = 14),
+  list(id = "pension26_pv_vi_30000_12", bruto = 30000, territorio = "ES-PV-VI", edad = 70, pagas = 12),
+  list(id = "pension26_ct_45000", bruto = 45000, territorio = "ES-CT", edad = 66, pagas = 14),
+  list(id = "pension26_an_exenta", bruto = 25000, territorio = "ES-AN", edad = 60, pagas = 14, exenta = TRUE)
+)
+for (cp in casos_pension) {
+  s <- pension_neta(cp$bruto, cp$territorio, 2026, edad = cp$edad, pagas = cp$pagas, exenta = isTRUE(cp$exenta))
+  out[[cp$id]] <- list(
+    pension = TRUE,
+    js = list(bruto = cp$bruto, territorio = cp$territorio, ejercicio = 2026, edad = cp$edad, pagas = cp$pagas,
+              exenta = isTRUE(cp$exenta)),
+    ref = list(irpf = s$irpf, neto = s$neto, neto_paga = s$neto_paga,
+               cr = s$liquidacion$cuota_resultante_autoliquidacion))
+}
+
 # 20. Rescate del plan de pensiones (R/16_rescate_plan.R ↔ irpfsim.rescatePlan): reducción
 #     del 40 % de la DT 12.ª en capital, plazos de la DT 12.ª.4, renta y mixto
 casos_rescate <- list(
