@@ -99,7 +99,7 @@ y condiciones: confirmar siempre en la página oficial.
 
 | Categoría | Programa | Red | Página oficial | Estado |
 |---|---|---|---|---|
-| Facturación autónomos | Quipu (programa de afiliados; 30 % de la suscripción, 12 meses en mensual) | Propia, panel propio | https://getquipu.com/es/referral y https://getquipu.com/es/terminos-afiliados | Verificado en resultados de búsqueda; página no abierta |
+| Facturación autónomos | Quipu (programa de afiliados; 30 % de la suscripción, 12 meses en mensual) | Propia, panel propio | https://getquipu.com/es/referral y https://getquipu.com/es/terminos-afiliados | **Alta hecha** (diciembre de 2026): enlace `https://getquipu.com/?via=mapafiscal`, oferta `quipu-facturacion-autonomos` encendida |
 | Facturación autónomos | Billin (TeamSystem Facturas Billin; comisión «hasta 72 €» por referido) | Propia, según su página | https://www.billin.net/?p=45089 | Sin verificar (la página no se pudo abrir) |
 | Facturación autónomos | Holded (Solution Partners con comisiones recurrentes; referidos de usuarios) | Gestión propia/Kiflo | https://www.holded.com/es/solution-partners y https://help.holded.com/en/articles/13435604-refer-holded-and-earn-cash | Sin verificar (pensado para consultoras; comisión no visible) |
 | Asesoría / gestoría | Sin candidato identificado | | | Buscar programas de asesorías online para autónomos y confirmar |
