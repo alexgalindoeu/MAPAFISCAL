@@ -103,9 +103,41 @@ ded_rapido_cl <- function(campos, edad = 40, bruto = 60000, modo = "individual",
 }
 
 test_that("Castilla y León: emprendimiento, donaciones y movilidad sostenible (arts. 8 y 9) [modo rápido]", {
-  expect_equal(ded_rapido_cl(list(inversion_nueva_creacion = 30000))$fomento_emprendimiento, 6000)
+  expect_equal(ded_rapido_cl(list(inversion_nueva_creacion = 30000, empleo_incremento_plantilla = 1))$fomento_emprendimiento, 6000)
   expect_equal(ded_rapido_cl(list(donativos_fundaciones_cyl = 1000), bruto = 20000)$donaciones_fundaciones_cyl, 150)
   expect_null(ded_rapido_cl(list(donativos_fundaciones_cyl = 1000))$donaciones_fundaciones_cyl)
   expect_equal(ded_rapido_cl(list(donativos_investigacion = 1000))$donaciones_i_d_i, 150)
   expect_equal(ded_rapido_cl(list(adquisicion_vehiculo_electrico = 40000))$movilidad_sostenible, 4000)
+})
+
+test_that("Castilla y León: emprendimiento, inversión computable según los empleos creados (art. 8.3)", {
+  fe <- function(...) ded_rapido_cl(list(...))$fomento_emprendimiento
+  expect_null(fe(inversion_nueva_creacion = 20000))                                        # sin empleo creado
+  expect_equal(fe(inversion_nueva_creacion = 80000, empleo_incremento_plantilla = 0.3), 6000)   # base 30.000
+  expect_equal(fe(inversion_nueva_creacion = 80000, empleo_incremento_plantilla = 1), 10000)    # tope 10.000
+  expect_equal(fe(inversion_nueva_creacion = 80000, empleo_contratos_autonomos_dependientes = 1), 10000)   # base 50.000
+  # 0,5 familiares colaboradores -> 25.000 computables; la inversión (20.000) no los supera: 20 % = 4.000
+  expect_equal(fe(inversion_nueva_creacion = 20000, empleo_altas_familiares_colaboradores = 0.5), 4000)
+})
+
+test_that("Castilla y León: movilidad sostenible, valor de adquisición máximo de 40.000 € (art. 9.g)", {
+  mv <- function(v) ded_rapido_cl(list(adquisicion_vehiculo_electrico = v))$movilidad_sostenible
+  expect_equal(mv(26000), 3900)        # 15 % de 26.000
+  expect_equal(mv(40000), 4000)        # 15 % = 6.000 -> tope 4.000
+  expect_null(mv(40001))               # supera 40.000 € -> sin deducción
+})
+
+test_that("Castilla y León: escuela infantil, se resta el incremento estatal por guardería (art. 5.1.b)", {
+  mk <- function(escuela, guarderia) {
+    d1 <- persona("d1","declarante",34, trabajo=list(dinerarias=18000, cotizaciones_ss=1143))
+    d1$gastos_escuela_infantil_cyl <- escuela
+    h1 <- persona("h1","descendiente",2); h1$gastos_guarderia <- guarderia
+    liquidar(nuevo_hogar("v","ES-CL", list(d1, h1), tipo_unidad_familiar="monoparental"),
+             modo = "individual")$deducciones_autonomicas$detalle$cuidado_hijos_escuela_infantil
+  }
+  expect_equal(mk(3000, 0), 1320)      # sin incremento estatal
+  expect_equal(mk(3000, 800), 520)     # límite 1.320 - 800
+  expect_equal(mk(3000, 5000), 320)    # incremento topado a 1.000 por hijo: 1.320 - 1.000
+  expect_equal(mk(1000, 800), 200)     # tope del gasto efectivo: 1.000 - 800
+  expect_equal(mk(500, 0), 500)        # sin incremento, el gasto es menor que el límite
 })

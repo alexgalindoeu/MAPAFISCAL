@@ -452,10 +452,13 @@
     cuotas_organizacion_agraria: "Cuotas a una organización profesional agraria",
     gastos_bucodental: "Dentista (tratamientos no estéticos)",
     gastos_salud_mental: "Atención de salud mental (psicología, psiquiatría)",
+    empleo_incremento_plantilla: "Empleos creados en la empresa en la que inviertes: aumento de plantilla (personas/año)",
+    empleo_contratos_autonomos_dependientes: "Contratos con autónomos económicamente dependientes de esa empresa",
+    empleo_altas_familiares_colaboradores: "Altas de familiares colaboradores en esa empresa",
     gastos_gafas_lentillas: "Gafas graduadas, lentillas y líquidos de limpieza"
   };
   // campos que se cuentan por unidades, no en euros
-  const UNIDADES = new Set(["viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
+  const UNIDADES = new Set(["empleo_incremento_plantilla", "empleo_contratos_autonomos_dependientes", "empleo_altas_familiares_colaboradores", "viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65"]);
   // campos poco frecuentes: se agrupan en un desplegable para no alargar el paso de gastos
   const POCO_FRECUENTES = new Set(["exceso_intereses_hipoteca_euribor", "viviendas_vacias_arrendadas", "personas_acogidas_mayores", "personas_acogidas_mayores_65",
     "gastos_arrendador_vivienda", "donativos_fundaciones_madrid", "precio_adquisicion_vivienda_nacimiento",
@@ -463,7 +466,7 @@
     "inversion_universidades_md", "inversion_mab", "inversion_nuevo_residente_md", "gastos_defensa_juridica_laboral",
     "donativos_ecologicos_an", "inversion_nueva_creacion_an", "inversion_universidades_an",
     "pagos_nueva_vivienda_familia_numerosa", "alquiler_traslado_actividad_vc", "alquiler_traslado_isla_ib",
-    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "obras_mejora_pendientes_cb", "donaciones_economia_social_actividad_cb", "donaciones_economia_social_fomento_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria"]);
+    "donativos_ecologicos_investigacion_ar", "inversion_economia_social", "inversion_nueva_creacion", "empleo_incremento_plantilla", "empleo_contratos_autonomos_dependientes", "empleo_altas_familiares_colaboradores", "gastos_certificacion_forestal", "adquisicion_vehiculo_electrico", "donativos_tercer_sector", "donativos_ecologicos", "donativos_patrimonio_cultural", "donativos_cultura_deporte", "obras_mejora_vivienda_cb", "obras_mejora_pendientes_cb", "donaciones_economia_social_actividad_cb", "donaciones_economia_social_fomento_cb", "donativos_fundaciones_cb", "donativos_cantabria_coopera", "donativos_cooperacion_social_cm", "donativos_fundaciones_cyl", "intereses_prestamo_master_agaur", "gastos_alta_internet", "donativos_mecenazgo", "donativos_investigacion_biosanitaria", "gastos_enfermedades_raras", "gastos_patrimonio_historico_propio", "gastos_ela", "cuotas_organizacion_agraria"]);
   const etiqueta = c => ETIQUETAS[c] || c.replace(/_/g, " ").replace(/^./, m => m.toUpperCase());
   // circunstancias personales (sí/no) que piden algunas deducciones autonómicas (tipo
   // `fija_por_persona_flag`): se preguntan a cada persona del hogar solo en esos territorios
@@ -513,6 +516,7 @@
       } else if (d.tipo === "porcentaje_campo" || d.tipo === "fija_por_unidad") {
         hogar.set(d.campo, true);
         for (const c of (d.campos_adicionales || [])) hogar.set(c, true);   // p. ej. lo pendiente de años anteriores
+        for (const c of Object.keys(d.base_maxima_por_unidad || {})) hogar.set(c, true);   // p. ej. los empleos creados (CyL, art. 8.3)
       }
     }
     if (opciones && opciones.menor3 && terr && terr.regimen === "comun" && !hogar.has("gastos_guarderia") && !hijo.has("gastos_guarderia"))
