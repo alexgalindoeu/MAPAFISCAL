@@ -653,7 +653,10 @@
           if (limC != null) limC = Math.max(0, limC - incG);
           val = Math.min(val, Math.max(0, base * num(d.porcentaje) - incG));
         }
-        if (limC != null) val = Math.min(val, limC);
+        // limite_por_declarante_con_gasto: el límite es por contribuyente que ha pagado (La Rioja, art. 32.19)
+        if (d.limite_por_declarante_con_gasto && limC != null)
+          val = ambito.reduce((s, p) => s + Math.min(num(d.porcentaje) * num(p[camelize(d.campo)]), limC), 0);
+        else if (limC != null) val = Math.min(val, limC);
         if (d.limite_pct_cuota_autonomica != null && cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut))
           val = Math.min(val, cuotaIntegraAut * d.limite_pct_cuota_autonomica);
       } else if (d.tipo === "porcentaje_campo_hijo") {
@@ -707,6 +710,9 @@
             const nacM = desc.filter(h => esNacido(h) && (!d.multiple_solo_primer_anio || num(h.edad, 99) === 0 || h.nacidoEnEjercicio));
             val += d.multiple_por_hijo ? im * nacM.length : im;
           }
+          // importes_parto_multiple: importe total según el número de hijos del parto múltiple (CLM, art. 1)
+          const nNac = desc.filter(esNacido).length;
+          if (d.importes_parto_multiple && hogar.partoMultiple && nNac >= 2) val = num(importePorOrden(d.importes_parto_multiple, nNac));
         }
       } else if (d.tipo === "fija_por_hijo") {
         const hh = desc.filter(h => (d.edad_hijo_min == null || num(h.edad, 99) >= d.edad_hijo_min) &&
@@ -813,7 +819,9 @@
         const b = d.sobre_cuota_integra ? Math.max(0, cuotaIntegraAut)
           : d.sobre_cuota_liquida_autonomica ? Math.max(0, cuotaIntegraAut - total - num(dedEstAut))
           : baseCuota;
-        let val = b * num(d.porcentaje);
+        // porcentaje_por_nivel_zona: porcentaje según el tipo de zona (riesgo / intensa / extrema; CLM, art. 12 bis)
+        const ppz = d.porcentaje_por_nivel_zona;
+        let val = b * (ppz ? num(ppz[hogar.nivelDespoblacion] != null ? ppz[hogar.nivelDespoblacion] : ppz.riesgo) : num(d.porcentaje));
         let lim = (esConj && d.limite_conjunta != null) ? d.limite_conjunta : d.limite;
         // por_declarante_en_conjunta: en conjunta, un límite por cada contribuyente que cumpla (Cantabria, art. 2.11.5)
         if (lim != null && d.por_declarante_en_conjunta && esConj) lim *= ambito.filter(p => pasaPersonales(d, p)).length;

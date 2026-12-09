@@ -70,3 +70,19 @@ test_that("Aragón (600 €), Extremadura (15 % cuota, < 3.000 hab.) y La Rioja 
             despoblada = TRUE, uf = "monoparental")
   expect_equal(det(ri)$hijo_0_3_pequenos_municipios, 1200)
 })
+
+test_that("Castilla-La Mancha: porcentaje de residencia rural según el tipo de zona (art. 12 bis)", {
+  m <- list(trab("d1", "declarante", 50, 30000, 1905))
+  ded <- function(nivel, hab) {
+    h <- nuevo_hogar("m", "ES-CM", m, municipio_habitantes = hab, zona_despoblada = TRUE, nivel_despoblacion = nivel)
+    l <- liquidar(h)
+    c(ded = unlist(l$deducciones_autonomicas$detalle)[["residencia_zona_rural_menos_2000"]] %||%
+            unlist(l$deducciones_autonomicas$detalle)[["residencia_zona_rural_2000_5000"]],
+      ci = l$cuota_integra_autonomica)
+  }
+  for (x in list(list("riesgo", 1200, .15), list("intensa", 1200, .20), list("extrema", 1200, .25),
+                 list("riesgo", 3500, .10), list("intensa", 3500, .15), list("extrema", 3500, .20))) {
+    r <- ded(x[[1]], x[[2]])
+    expect_equal(unname(r["ded"]), round(x[[3]] * unname(r["ci"]), 2), tolerance = 0.011)
+  }
+})

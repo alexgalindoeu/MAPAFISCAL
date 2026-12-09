@@ -49,7 +49,7 @@
   }
   function estadoInicial() {
     return {
-      territorio: "ES-MD", municipio: "", despoblada: false,
+      territorio: "ES-MD", municipio: "", despoblada: false, nivelDespoblacion: "riesgo",
       pareja: "no", ver: "d1",
       personas: { d1: personaInicial(32000), d2: personaInicial(0) },
       hijos: [], ascendientes: [],
@@ -202,6 +202,7 @@
       familiaNumerosaReciente: fn !== "no" && !!e.fnReciente,
       municipioHabitantes: Number.isFinite(hab) && hab > 0 ? hab : null,
       zonaDespoblada: !!e.despoblada,
+      nivelDespoblacion: ["intensa", "extrema"].includes(e.nivelDespoblacion) ? e.nivelDespoblacion : "riesgo",
       tituloMonoparental: hijos.length && ["general", "especial"].includes(e.tituloMonoparental) ? e.tituloMonoparental : "no",
       miembros
     };
@@ -284,6 +285,7 @@
     e.territorio = h.territorio || e.territorio;
     e.municipio = h.municipioHabitantes != null ? String(h.municipioHabitantes) : "";
     e.despoblada = !!h.zonaDespoblada;
+    e.nivelDespoblacion = h.nivelDespoblacion || "riesgo";
     e.pareja = d2 ? "si" : "no";
     e.personas.d1 = personaDesdeMiembro(d1);
     e.personas.d2 = d2 ? personaDesdeMiembro(d2) : personaInicial(0);

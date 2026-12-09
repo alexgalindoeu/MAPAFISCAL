@@ -555,7 +555,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         if (!is.null(lim)) lim <- max(0, lim - inc_g)
         val <- min(val, max(0, base * porc - inc_g))
       }
-      if (!is.null(lim)) val <- min(val, lim)
+      # `limite_por_declarante_con_gasto`: el límite es por contribuyente que ha pagado (en
+      # conjunta, cada cónyuge con su gasto: La Rioja, art. 32.19)
+      if (isTRUE(g(d, "limite_por_declarante_con_gasto")) && !is.null(lim))
+        val <- sum(vapply(ambito, function(p) min(porc * (p[[campo]] %||% 0), lim), numeric(1)))
+      else if (!is.null(lim)) val <- min(val, lim)
       tpc <- g(d, "limite_pct_cuota_autonomica")
       if (!is.null(tpc) && !is.na(cuota_integra_autonomica))
         val <- min(val, cuota_integra_autonomica * tpc)
@@ -631,6 +635,12 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
             Filter(function(h) (h$edad %||% 99) == 0 || isTRUE(h$nacido_en_ejercicio), nacidos) else nacidos
           val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im * length(nac_m) else im
         }
+        # `importes_parto_multiple`: importe TOTAL según el número de hijos del parto o adopción
+        # múltiple ({ "2": 500, "3+": 900 }); sustituye al cálculo anterior (Castilla-La Mancha,
+        # art. 1 Ley 8/2013: 100 / 500 / 900 € por partos de uno, dos, tres o más hijos)
+        ipm <- g(d, "importes_parto_multiple")
+        if (!is.null(ipm) && isTRUE(hogar$parto_multiple) && length(nacidos) >= 2)
+          val <- importe_por_orden(ipm, length(nacidos))
       }
 
     } else if (identical(tipo, "fija_por_hijo")) {
@@ -782,7 +792,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
            else if (isTRUE(g(d, "sobre_cuota_liquida_autonomica")))
              max(0, cuota_integra_autonomica - total - deducciones_estatales_autonomicas)
            else base_cuota
-      val <- b * (g(d,"porcentaje") %||% 0)
+      # `porcentaje_por_nivel_zona`: porcentaje según el tipo de zona del municipio
+      # (`hogar$nivel_despoblacion`: riesgo / intensa / extrema; Castilla-La Mancha, art. 12 bis)
+      ppz <- g(d, "porcentaje_por_nivel_zona")
+      porc_z <- if (!is.null(ppz)) (ppz[[hogar$nivel_despoblacion %||% "riesgo"]] %||% ppz[["riesgo"]]) else (g(d,"porcentaje") %||% 0)
+      val <- b * porc_z
       lim <- if (es_conj && !is.null(g(d,"limite_conjunta"))) g(d,"limite_conjunta") else g(d,"limite")
       # `por_declarante_en_conjunta`: en conjunta, un límite por cada contribuyente que cumpla
       # (Cantabria, art. 2.11.5)
