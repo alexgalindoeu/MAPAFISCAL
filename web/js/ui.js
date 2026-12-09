@@ -89,6 +89,7 @@
     ] },
     { grupo: "Planificar", items: [
       { titulo: "Ahorra antes del 31 de diciembre", texto: "Plan de pensiones y donativos: cuánto te rebajan el IRPF de este año.", href: "#plan-pensiones", icono: "hucha" },
+      { titulo: "Noticias", texto: "El Diario Fiscal: lo que cambia en tus impuestos, con su fuente.", href: "/noticias/", icono: "libro" },
       { titulo: "Donar y desgravar", texto: "ONG verificadas y cuánto te devuelve Hacienda por donar.", href: "/donar-y-desgravar/", icono: "hucha" },
       { titulo: "Rescatar el plan de pensiones", texto: "Cuánto tributa sacarlo de golpe, en renta o repartido en años.", href: "#rescate-plan", icono: "rescate" }
     ] },

@@ -12,6 +12,7 @@
 // la calculadora interactiva. Así Google puede indexar cada territorio y cada
 // sueldo como una página propia, con su propio título y su propia URL.
 // =============================================================================
+import { leerArticulos } from "./generar_noticias.mjs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
@@ -541,6 +542,10 @@ export function generar({ conGit = false } = {}) {
   pagina(RUTA_WIDGET, paginaWidget(territorios, territorios.generado));
   // «Cómo comprobamos los cálculos»: la escribe tools/generar_validacion.mjs; aquí solo va al sitemap
   urls.push("/validacion/");
+  // El Diario Fiscal (/noticias/): lo escribe tools/generar_noticias.mjs; aquí, al sitemap (portada y
+  // artículos publicados; los borradores no).
+  urls.push("/noticias/");
+  for (const a of leerArticulos()) urls.push(`/noticias/${a.id}/`);
   // «Sobre Mapafiscal» y «Contacto»: van al final para contar todas las páginas (más estas dos
   // y la portada). Las cifras salen de los datos, no se escriben a mano.
   const regimenes = ORDEN_TERRITORIOS.map(c => territorios.territorios[c]?.regimen);
@@ -556,8 +561,11 @@ export function generar({ conGit = false } = {}) {
   // «Cómo comprobamos los cálculos» la escribe tools/generar_validacion.mjs, pero su fecha va aquí.
   const VALIDACION = "validacion/index.html";
   if (existsSync(join(WEB, VALIDACION))) conPortada.set(VALIDACION, sinCR(readFileSync(join(WEB, VALIDACION), "utf8")));
+  // Noticias: las escribe tools/generar_noticias.mjs; aquí solo su fecha (lastmod del sitemap).
+  const NOTICIAS = ["noticias/index.html", ...leerArticulos().map(x => `noticias/${x.id}/index.html`)];
+  for (const n of NOTICIAS) if (existsSync(join(WEB, n))) conPortada.set(n, sinCR(readFileSync(join(WEB, n), "utf8")));
   const registro = fecharContenido(conPortada, anterior, { generados, hoy: hoyIso(), previa: conGit ? previaGit(conPortada) : undefined });
-  for (const [r, html] of conPortada) if (r !== "index.html" && r !== VALIDACION) ficheros.set(r, r.endsWith(".html") ? tablasAccesibles(html) : html);
+  for (const [r, html] of conPortada) if (r !== "index.html" && r !== VALIDACION && !NOTICIAS.includes(r)) ficheros.set(r, r.endsWith(".html") ? tablasAccesibles(html) : html);
   ficheros.set(REGISTRO_FECHAS, "{\n" + Object.entries(registro).map(([r, v]) => ` ${JSON.stringify(r)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
   const lastmod = u => registro[u.replace(/^\//, "") + "index.html"].fecha;
   ficheros.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

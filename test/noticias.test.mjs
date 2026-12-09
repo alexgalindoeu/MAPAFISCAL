@@ -18,9 +18,9 @@ const articulo = {
   cuerpo: [{ tipo: "p", texto: "Párrafo <con> caracteres." }, { tipo: "h2", texto: "Apartado" }],
 };
 
-test("Portada sin artículos: nota de redacción, noindex y sin piezas falsas", () => {
+test("Portada sin artículos: nota de redacción, indexable y sin piezas falsas", () => {
   const p = plantillaPortada([]);
-  assert.match(p, /<meta name="robots" content="noindex, follow">/);
+  assert.match(p, /<meta name="robots" content="index, follow, max-image-preview:large">/);
   assert.match(p, /El Diario Fiscal/);
   assert.match(p, /El primer número está en preparación/);
   assert.match(p, /\/noticias\/rss\.xml/);
@@ -46,7 +46,7 @@ test("Portada con artículos: distribución FT, artículo principal y rails", ()
 
 test("Página de artículo: fachada de vídeo, cuerpo y fuente", () => {
   const p = plantillaArticulo(articulo);
-  assert.match(p, /<meta name="robots" content="noindex, follow">/);
+  assert.match(p, /<meta name="robots" content="index, follow, max-image-preview:large">/);
   assert.match(p, /<h1>[^<]+<\/h1>/);
   assert.match(p, /data-yt="abc123"/);
   assert.match(p, /Párrafo &lt;con&gt; caracteres\./);
@@ -65,9 +65,9 @@ test("RSS: canal válido, vacío sin artículos y con item con artículo", () =>
   assert.match(con, /<pubDate>Wed, 09 Dec 2026 12:00:00 GMT<\/pubDate>/);
 });
 
-test("La sección Noticias no está en el sitemap (orden del dueño)", () => {
+test("La sección Noticias está en el sitemap (orden del dueño, 09-12-2026)", () => {
   const sitemap = readFileSync(new URL("../web/sitemap.xml", import.meta.url), "utf8");
-  assert.ok(!sitemap.includes("/noticias/"), "noindex y fuera del sitemap hasta nueva orden");
+  assert.ok(sitemap.includes("/noticias/"), "la portada de noticias está en el sitemap");
 });
 
 test("Cinta de mercados: solo símbolos BME y widget oficial de TradingView", () => {
@@ -108,5 +108,5 @@ test("artículo: borradores fuera, y metadatos SEO/GEO alineados con lo visible"
   assert.match(h, /data-premio-loteria/);
   assert.match(h, /<script src="\/js\/premio-loteria\.js" defer>/);
   assert.doesNotMatch(h, /mal\.example/, "solo scripts propios de /js/");
-  assert.match(h, /noindex, follow/);
+  assert.match(h, /index, follow/);
 });

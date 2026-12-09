@@ -463,7 +463,8 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
       <a href="/irpf/">IRPF por territorio</a>
       <a href="/guias/">Guías</a>
       <a href="/vivienda/">Vivienda</a>
-      <a href="/autonomos/">Autónomos</a>`}
+      <a href="/autonomos/">Autónomos</a>
+      <a href="/noticias/">Noticias</a>`}
     </nav>
     <div class="appbar-der">
       ${UI.HTML_BTN_TEMA}
