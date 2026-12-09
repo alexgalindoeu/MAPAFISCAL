@@ -4144,6 +4144,92 @@
        "descendientes_sin_deduccion": "nacimiento_adopcion_antes_2025"
       }
      ]
+    },
+    {
+     "titulo": "el 5 % de las cantidades satisfechas durante el período impositivo por la primera adquisición de vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+     "url_aeat": null,
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.k), Cuatro y Cinco Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "primera_adquisicion_vivienda_35",
+       "norma": "Art. 4.Uno.k), Cuatro y Cinco Ley 13/1997",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_adquisicion_vivienda_sin_intereses",
+       "requiere_flag_contribuyente": "primera_vivienda",
+       "porcentaje": 0.05,
+       "edad_max": 36,
+       "gasto_solo_de_quien_cumple": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por cantidades destinadas a la adquisición de vivienda habitual por personas con un grado de discapacidad igual o superior al 65 %; o un grado de discapacidad intelectual o mental reconocido de manera permanente igual o superior al 33 %: el 5 % de las cantidades satisfechas, durante el período impositivo, por la adquisición de la vivienda que constituya o vaya a constituir la residencia habitual del contribuyente, excepción hecha de la parte de las mismas correspondiente a intereses",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/adquisicion-vivienda-habitual-personas-discapacidad.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997",
+      "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997 (red. Decreto-ley 14/2025)"
+     ],
+     "supuestos": [
+      {
+       "id": "adquisicion_vivienda_discapacidad",
+       "norma": "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_adquisicion_vivienda_sin_intereses",
+       "porcentaje": 0.05,
+       "gasto_solo_de_quien_cumple": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ],
+       "grupo": "adquisicion_vivienda_discapacidad_vc",
+       "requiere_discapacidad_grado": "65_mas"
+      },
+      {
+       "id": "adquisicion_vivienda_discapacidad_intelectual_mental",
+       "norma": "Art. 4.Uno.l), Cuatro y Cinco Ley 13/1997 (red. Decreto-ley 14/2025)",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_adquisicion_vivienda_sin_intereses",
+       "porcentaje": 0.05,
+       "gasto_solo_de_quien_cumple": true,
+       "base_max_individual": 30000,
+       "base_max_conjunta": 47000,
+       "taper_individual": [
+        27000,
+        30000
+       ],
+       "taper_conjunta": [
+        44000,
+        47000
+       ],
+       "grupo": "adquisicion_vivienda_discapacidad_vc",
+       "requiere_discapacidad_contribuyente": true,
+       "requiere_flag_contribuyente": "discapacidad_intelectual_mental"
+      }
+     ]
     }
    ]
   },
