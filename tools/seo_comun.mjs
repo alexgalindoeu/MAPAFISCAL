@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { IDIOMAS, CHROME, fechaLarga, marcaFechaLarga, navI18n, pieNavI18n, legalI18n } from "./seo_i18n.mjs";
 
 export const SITIO = "https://mapafiscal.es";
 
@@ -182,7 +183,7 @@ export function fecharContenido(ficheros, registro, { generados, hoy, previa = (
     const antes = registro[r];
     const f = antes && antes.hash === hash ? antes.fecha : (!antes && previa(r)) || hoy;
     nuevo[r] = { hash, fecha: f };
-    ficheros.set(r, html.split(MARCA_FECHA_LARGA).join(fecha(f)).split(MARCA_FECHA).join(f));
+    ficheros.set(r, Object.keys(IDIOMAS).reduce((h, i) => h.split(marcaFechaLarga(i)).join(fechaLarga(f, i)), html.split(MARCA_FECHA_LARGA).join(fecha(f))).split(MARCA_FECHA).join(f));
   }
   return nuevo;
 }
@@ -231,13 +232,13 @@ export function fuentesOficiales(html) {
 const IMPUESTO = { "@type": "Thing", name: "Impuesto sobre la Renta de las Personas Físicas (IRPF)", url: LIRPF_BOE };
 // WebPage de cada página: ancla el contenido a la organización, a la fecha real de cambio, al
 // impuesto y (si la ruta lo nombra) al territorio, con la norma oficial que la propia página cita.
-export function jsonLdPagina({ title, description, canonical, main }) {
+export function jsonLdPagina({ title, description, canonical, main, idioma = "es" }) {
   const terr = canonical.split("/").map(sg => ORDEN_TERRITORIOS.find(c => SLUG[c] === sg)).find(Boolean);
   const fuentes = fuentesOficiales(main);
   const hablado = [/class="respuesta-directa"/.test(main) && ".respuesta-directa", /class="entradilla/.test(main) && ".entradilla"].filter(Boolean);
   return Object.assign({
     "@context": "https://schema.org", "@type": "WebPage", "@id": SITIO + canonical + "#pagina", url: SITIO + canonical,
-    name: title, description, inLanguage: "es", isPartOf: { "@id": SITIO + "/#web" },
+    name: title, description, inLanguage: idioma, isPartOf: { "@id": SITIO + "/#web" },
     author: { "@id": SITIO + "/#organizacion" }, publisher: { "@id": SITIO + "/#organizacion" },
     dateModified: MARCA_FECHA,
     about: [IMPUESTO].concat(terr ? [{ "@type": "AdministrativeArea", name: NOMBRE_CORTO[terr], containedInPlace: { "@type": "Country", name: "España" } }] : [])
@@ -268,7 +269,7 @@ export function bloqueCalculoRapido({ territorio = "ES-MD", ejercicio = EJERCICI
   titulo = "Calcula tu sueldo neto y tu IRPF", nota = "" } = {}) {
   const opciones = ORDEN_TERRITORIOS.map(t => `<option value="${t}"${t === territorio ? " selected" : ""}>${esc(NOMBRE_CORTO[t])}</option>`).join("");
   const href = `/index.html#calculadora?t=${territorio}&bruto=${bruto}${ejercicio ? `&ejercicio=${ejercicio}` : ""}`;
-  return `<section class="calc-rapido" id="calculo-rapido" aria-labelledby="cr-titulo" data-calculo-rapido data-territorio="${esc(territorio)}"${ejercicio ? ` data-ejercicio="${esc(ejercicio)}"` : ""}>
+  return `<section class="calc-rapido" id="calculo-rapido" aria-labelledby="cr-titulo" data-clarity-mask="True" data-calculo-rapido data-territorio="${esc(territorio)}"${ejercicio ? ` data-ejercicio="${esc(ejercicio)}"` : ""}>
     <h2 class="rotulo" id="cr-titulo">${esc(titulo)}</h2>
     <form class="cr-form" autocomplete="off" novalidate aria-label="Cálculo rápido del sueldo neto">
       <div class="campo cr-bruto"><label for="cr-bruto">Sueldo bruto anual</label><div class="con-sufijo"><input type="text" id="cr-bruto" data-importe data-max="10000000" inputmode="decimal" value="${esc(bruto)}"><span>€</span></div></div>
@@ -393,7 +394,8 @@ export function numeroCasos() {
 }
 // Bloque de confianza al pie del contenido: ejercicio, revisión, verificación y fuentes.
 // Sin nombres de personas (no se publican datos personales del titular).
-export function bloqueConfianza(generado) {
+export function bloqueConfianza(generado, idioma = "es") {
+  if (idioma !== "es") return `<ul class="confianza">\n    ${CHROME[idioma].confianza(`<time datetime="${esc(generado)}">${esc(fechaLarga(generado, idioma))}</time>`, numeroCasos(), "2025/2026").map(x => `<li>${x}</li>`).join("\n    ")}\n  </ul>`;
   return `<ul class="confianza">
     <li>Ejercicio 2025/2026</li>
     <li>Revisado el <time datetime="${esc(generado)}">${esc(fecha(generado))}</time></li>
@@ -402,17 +404,18 @@ export function bloqueConfianza(generado) {
   </ul>`;
 }
 // `imagen`: { src, ancho, alto, alt } de la página (si no, la imagen de marca /og.png).
-export function layout({ title, description, canonical, breadcrumb, main, generado, ejercicio = EJERCICIO.valor, jsonld = [], css = [], scripts = [], imagen = null }) {
+export function layout({ title, description, canonical, breadcrumb, main, generado, ejercicio = EJERCICIO.valor, jsonld = [], css = [], scripts = [], imagen = null, idioma = "es" }) {
+  const C = idioma === "es" ? null : CHROME[idioma];
   const img = imagen || { src: `${SITIO}/og.png`, ancho: 1200, alto: 630, alt: "Mapafiscal: el mismo sueldo, 19 IRPF distintos" };
   title = tituloFinal(title);
   const anuncios = conAnuncios(canonical);
   if (anuncios) main = ponerHuecos(main);
   // Fecha visible justo después del <h1>.
-  main = main.replace(/(<\/h1>)/, `$1\n  <p class="actualizado">Actualizado el <time datetime="${MARCA_FECHA}">${MARCA_FECHA_LARGA}</time></p>`);
-  jsonld = [ORGANIZACION, WEBSITE, jsonLdPagina({ title, description, canonical, main }), ...jsonld];
+  main = main.replace(/(<\/h1>)/, `$1\n  <p class="actualizado">${C ? C.actualizado : "Actualizado el"} <time datetime="${MARCA_FECHA}">${C ? marcaFechaLarga(idioma) : MARCA_FECHA_LARGA}</time></p>`);
+  jsonld = [ORGANIZACION, WEBSITE, jsonLdPagina({ title, description, canonical, main, idioma }), ...jsonld];
   const ld = jsonld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n");
   return `<!doctype html>
-<html lang="es">
+<html lang="${idioma}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -425,7 +428,7 @@ export function layout({ title, description, canonical, breadcrumb, main, genera
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITIO}${canonical}">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="${C ? IDIOMAS[idioma].locale : "es_ES"}">
 <meta property="og:image" content="${img.src}">
 <meta property="og:image:width" content="${img.ancho}">
 <meta property="og:image:height" content="${img.alto}">
@@ -454,17 +457,17 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
       <svg class="marca-ico" viewBox="0 0 101 82" aria-hidden="true"><polygon class="marca-m" points="2,80 16,4 28,4 54,30 46,41 24,20 17,80"/><polygon class="marca-m" points="72,2 83,2 99,80 85,80 75,30"/><polygon class="marca-m-tu" points="31,80 46,80 87,24 79,10"/></svg>
       <span class="marca-txt"><span class="sr-only">M</span>apafiscal</span>
     </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="/index.html#calculadora">Calculadora</a>
+    <nav class="nav" aria-label="${C ? C.seccionesAria : "Secciones"}">
+      ${C ? navI18n(idioma) : `<a href="/index.html#calculadora">Calculadora</a>
       <a href="/index.html#comparar">Comparar territorios</a>
       <a href="/irpf/">IRPF por territorio</a>
       <a href="/guias/">Guías</a>
       <a href="/vivienda/">Vivienda</a>
-      <a href="/autonomos/">Autónomos</a>
+      <a href="/autonomos/">Autónomos</a>`}
     </nav>
     <div class="appbar-der">
       ${UI.HTML_BTN_TEMA}
-      <a class="btn btn-pri btn-sm" href="/index.html#calculadora">Calcula tu caso</a>
+      <a class="btn btn-pri btn-sm" href="/index.html#calculadora"${C ? ' lang="es"' : ""}>${C ? C.enlaceCalcular : "Calcula tu caso"}</a>
     </div>
   </div>
 </header>
@@ -472,16 +475,16 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
   <p class="migas">${breadcrumb}</p>
   ${main}
 </main>
-${huecoAfiliados(canonical)}<aside class="contenedor pagina-seo-confianza" aria-label="Sobre estos cálculos">
-  ${bloqueConfianza(generado)}
+${huecoAfiliados(canonical)}<aside class="contenedor pagina-seo-confianza" aria-label="${C ? C.confianzaAria : "Sobre estos cálculos"}">
+  ${bloqueConfianza(generado, idioma)}
 </aside>
 <footer class="pie">
   <div class="contenedor pie-in">
-    <p><b>Mapafiscal</b> ofrece estimaciones con fines informativos. No es una liquidación oficial ni asesoramiento fiscal.</p>
-    ${REDES_HTML}
-    <nav class="pie-nav" aria-label="Más de Mapafiscal"><div class="pie-col"><p class="pie-tit">Calcula</p><ul><li><a href="/sueldo-neto/">Sueldo neto según tu bruto</a></li><li><a href="/cuanto-me-devuelve/">¿Cuánto me devuelve Hacienda?</a></li><li><a href="/rescate-plan-pensiones/">Rescatar el plan de pensiones</a></li><li><a href="/donar-y-desgravar/">Donar y desgravar</a></li><li><a href="/dos-pagadores/">Dos pagadores: ¿me toca pagar?</a></li><li><a href="/comparar-ofertas/">Comparar dos ofertas de trabajo</a></li></ul></div><div class="pie-col"><p class="pie-tit">Descubre</p><ul><li><a href="/comparar-sueldo/">Dónde se paga menos IRPF</a></li><li><a href="/irpf/">IRPF de tu comunidad</a></li><li><a href="/declaracion-conjunta/">¿Conjunta o individual?</a></li><li><a href="/guias/">Guías del IRPF</a></li></ul></div><div class="pie-col"><p class="pie-tit">Mapafiscal</p><ul><li><a href="/sobre-mapafiscal/">Sobre Mapafiscal</a></li><li><a href="/validacion/">Cómo comprobamos los cálculos</a></li><li><a href="/contacto/">Contacto</a></li>${ENLACE_YOUTUBE}</ul></div></nav>
-    <p class="pie-sec pie-fechas">Normativa revisada el <time datetime="${esc(generado)}">${esc(fecha(generado))}</time> · Contenido actualizado el <time datetime="${MARCA_FECHA}">${MARCA_FECHA_LARGA}</time>${ejercicio ? ` · Ejercicio ${esc(ejercicio)} (renta que se declara en ${esc(+ejercicio + 1)})` : ""}</p>
-    <p class="pie-sec pie-legal"><a href="/legal/aviso-legal.html">Aviso legal</a> · <a href="/legal/privacidad.html">Privacidad</a> · <a href="/legal/condiciones.html">Condiciones</a> · <a href="/legal/cookies.html">Cookies</a></p>
+    <p><b>Mapafiscal</b> ${C ? C.aviso.replace("Mapafiscal ", "") : "ofrece estimaciones con fines informativos. No es una liquidación oficial ni asesoramiento fiscal."}</p>
+    ${C ? REDES_HTML.replace("Síguenos", C.sigue).split("(se abre en otra pestaña)").join(C.pestana) : REDES_HTML}
+    <nav class="pie-nav" aria-label="${C ? C.pieAria : "Más de Mapafiscal"}">${C ? pieNavI18n(idioma) : `<div class="pie-col"><p class="pie-tit">Calcula</p><ul><li><a href="/sueldo-neto/">Sueldo neto según tu bruto</a></li><li><a href="/cuanto-me-devuelve/">¿Cuánto me devuelve Hacienda?</a></li><li><a href="/rescate-plan-pensiones/">Rescatar el plan de pensiones</a></li><li><a href="/donar-y-desgravar/">Donar y desgravar</a></li><li><a href="/dos-pagadores/">Dos pagadores: ¿me toca pagar?</a></li><li><a href="/comparar-ofertas/">Comparar dos ofertas de trabajo</a></li></ul></div><div class="pie-col"><p class="pie-tit">Descubre</p><ul><li><a href="/comparar-sueldo/">Dónde se paga menos IRPF</a></li><li><a href="/irpf/">IRPF de tu comunidad</a></li><li><a href="/declaracion-conjunta/">¿Conjunta o individual?</a></li><li><a href="/guias/">Guías del IRPF</a></li></ul></div><div class="pie-col"><p class="pie-tit">Mapafiscal</p><ul><li><a href="/sobre-mapafiscal/">Sobre Mapafiscal</a></li><li><a href="/validacion/">Cómo comprobamos los cálculos</a></li><li><a href="/contacto/">Contacto</a></li>${ENLACE_YOUTUBE}</ul></div>`}</nav>
+    <p class="pie-sec pie-fechas">${C ? C.fechas(`<time datetime="${esc(generado)}">${esc(fechaLarga(generado, idioma))}</time>`, `<time datetime="${MARCA_FECHA}">${marcaFechaLarga(idioma)}</time>`, ejercicio ? esc(ejercicio) : "") : `Normativa revisada el <time datetime="${esc(generado)}">${esc(fecha(generado))}</time> · Contenido actualizado el <time datetime="${MARCA_FECHA}">${MARCA_FECHA_LARGA}</time>${ejercicio ? ` · Ejercicio ${esc(ejercicio)} (renta que se declara en ${esc(+ejercicio + 1)})` : ""}`}</p>
+    <p class="pie-sec pie-legal">${C ? legalI18n(idioma) : `<a href="/legal/aviso-legal.html">Aviso legal</a> · <a href="/legal/privacidad.html">Privacidad</a> · <a href="/legal/condiciones.html">Condiciones</a> · <a href="/legal/cookies.html">Cookies</a>`}</p>
   </div>
 </footer>
 <script src="/js/ui.js" defer></script>

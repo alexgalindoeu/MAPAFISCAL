@@ -38,6 +38,11 @@
     cfg = cfg || {};
     return !cfg.demo && /^G-[A-Z0-9]{4,15}$/.test(cfg.googleAnalytics || "");
   }
+  // Microsoft Clarity: solo con un ID de proyecto válido y fuera de la demo.
+  function clarityActiva(cfg) {
+    cfg = cfg || {};
+    return !cfg.demo && /^[a-z0-9]{6,16}$/.test(cfg.clarity || "");
+  }
   function activa(cfg) {
     cfg = cfg || {};
     return cfg.analitica === "goatcounter" && !cfg.demo && /^[a-z0-9-]{2,50}$/.test(cfg.goatcounterCodigo || "");
@@ -61,13 +66,13 @@
     } catch (e) { return ""; }
   }
 
-  const API = { EVENTOS, AFILIADO, ONG, activa, gaActiva, rutaVista, datosEvento, referente };
+  const API = { EVENTOS, AFILIADO, ONG, activa, gaActiva, clarityActiva, rutaVista, datosEvento, referente };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; return; }
 
   // ==== navegador ==========================================================================
   const cfg = window.MAPAFISCAL_CONFIG || {};
-  const gc = activa(cfg), ga = gaActiva(cfg);
-  if (!gc && !ga) return;
+  const gc = activa(cfg), ga = gaActiva(cfg), cl = clarityActiva(cfg);
+  if (!gc && !ga && !cl) return;
 
   // ---- GoatCounter (sin cookies)
   const cola = [];
@@ -104,6 +109,22 @@
     g.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(cfg.googleAnalytics);
     document.head.appendChild(g);
   }
+  // ---- Microsoft Clarity (mapas de calor y grabaciones), con su consentimiento en «denegado»
+  // por defecto: sin cookies; cada página vista cuenta como una sesión suelta. Los importes de
+  // la calculadora no se graban (data-clarity-mask en index.html y en el cálculo rápido).
+  if (cl) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });
+    const c = document.createElement("script");
+    c.async = true;
+    c.src = "https://www.clarity.ms/tag/" + encodeURIComponent(cfg.clarity);
+    document.head.appendChild(c);
+  }
+  function enviarCL(datos) {
+    if (!cl || !datos.event || typeof window.clarity !== "function") return;
+    // Clarity no admite «/» con sentido en el nombre: el evento va hasta la primera barra.
+    try { window.clarity("event", datos.path.split("/")[0]); } catch (e) { /* nunca rompe la web */ }
+  }
   function enviarGA(datos) {
     if (!ga || typeof window.gtag !== "function") return;
     try {
@@ -116,7 +137,7 @@
       else window.gtag("event", "page_view", { page_location: location.origin + datos.path, page_title: datos.title });
     } catch (e) { /* la analítica nunca rompe la web */ }
   }
-  function enviar(datos) { enviarGC(datos); enviarGA(datos); }
+  function enviar(datos) { enviarGC(datos); enviarGA(datos); enviarCL(datos); }
 
   // páginas vistas: la de entrada y cada cambio de vista (app.js puede avisar dos veces seguidas)
   let ultimaRuta = null, primera = true;

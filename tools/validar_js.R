@@ -1559,6 +1559,32 @@ add("as_equiparada_alquiler_concejo", "ES-AS", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=28000,cotizacionesSs=1778), alquilerViviendaPagos=4800),
          list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, gastosGuarderia=2000),
          list(id="h2",rol="descendiente",edad=6)), despoblada = TRUE)
+# Asturias, cotejo de las provisionales (2026-12-09): monoparental con descendientes del art. 12.2
+# (menor con rentas > 8.000 € no cuenta; mayor con discapacidad y rentas <= 8.000 € sí), gastos de
+# 0 a 3 años al 30 % en concejo en riesgo de despoblamiento, gastos vitales de dos cónyuges jóvenes
+# en conjunta y celíaca (propio sin prorrateo, hijo a partes iguales)
+add("as_mono_art12_alquiler", "ES-AS", "monoparental", "no",
+    list(persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000),
+         persona("h1","descendiente",10, rentas_propias=9000),
+         persona("h2","descendiente",22, discapacidad="33_64", rentas_propias=5000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000),
+         list(id="h1",rol="descendiente",edad=10, rentasPropias=9000),
+         list(id="h2",rol="descendiente",edad=22, discapacidad="33_64", rentasPropias=5000)))
+add("as_guarderia_concejo_30", "ES-AS", "monoparental", "no",
+    list(persona("d1","declarante",35, trabajo=list(dinerarias=36000, cotizaciones_ss=2286)),
+         {h <- persona("h1","descendiente",1); h$gastos_guarderia <- 4000; h}),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=36000,cotizacionesSs=2286)),
+         list(id="h1",rol="descendiente",edad=1, gastosGuarderia=4000)), despoblada = TRUE)
+add("as_vitales_pareja_celiaca", "ES-AS", "biparental", "no",
+    list({d <- persona("d1","declarante",24, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d$gastos_vitales_joven <- 2500; d$enfermedad_celiaca <- TRUE; d},
+         {d <- persona("d2","conyuge",25, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d$gastos_vitales_joven <- 1800; d$enfermedad_celiaca <- TRUE; d},
+         {h <- persona("h1","descendiente",2); h$enfermedad_celiaca <- TRUE; h}),
+    list(list(id="d1",rol="declarante",edad=24, trabajo=list(dinerarias=12000,cotizacionesSs=762), gastosVitalesJoven=2500, enfermedadCeliaca=TRUE),
+         list(id="d2",rol="conyuge",edad=25, trabajo=list(dinerarias=12000,cotizacionesSs=762), gastosVitalesJoven=1800, enfermedadCeliaca=TRUE),
+         list(id="h1",rol="descendiente",edad=2, enfermedadCeliaca=TRUE)))
+add("as_vitales_edad_26_31", "ES-AS", "ninguna", "no",
+    list({d <- persona("d1","declarante",26, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)); d$gastos_vitales_joven <- 3000; d}),
+    list(list(id="d1",rol="declarante",edad=26, trabajo=list(dinerarias=25000,cotizacionesSs=1587), gastosVitalesJoven=3000)))
 # Cantabria: monoparental con el límite sobre base LIQUIDABLE − mínimo (el plan de pensiones la
 # deja por debajo de 31.485 €) y alquiler de joven sin límite de renta (supera el 10 % de la renta)
 add("cb_liquidable_menos_minimo", "ES-CB", "monoparental", "no",

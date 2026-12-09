@@ -515,13 +515,18 @@
       if (d.requiere_familia_numerosa_reciente && !hogar.familiaNumerosaReciente) return false;
       // descendientes_sin_deduccion: no cuentan los que dan derecho a esa otra deducción
       // descendientes_edad_max_cuenta: descendientes_min/max solo cuentan a los de edad <= E
+      // descendientes_menores_o_disc_rentas_max: solo cuentan los menores de 18 años o con discapacidad
+      // con rentasPropias <= R (Asturias, art. 12.2)
+      const descN = d.descendientes_menores_o_disc_rentas_max != null
+        ? desc.filter(h => (num(h.edad, 99) < 18 || (h.discapacidad && h.discapacidad !== "no")) &&
+            num(h.rentasPropias) <= d.descendientes_menores_o_disc_rentas_max) : desc;
       let nd = d.descendientes_edad_max_cuenta != null
-        ? desc.filter(h => num(h.edad, 99) <= d.descendientes_edad_max_cuenta).length : desc.length;
+        ? descN.filter(h => num(h.edad, 99) <= d.descendientes_edad_max_cuenta).length : descN.length;
       if (d.descendientes_sin_deduccion != null) {
         const d2 = da.lista.find(x => x.id === d.descendientes_sin_deduccion);
         if (d2 && pasaPuertas(d2)) {
           const v2 = num(d2.anios_ventana, 1);
-          nd = desc.filter(h => !(num(h.edad, 99) <= v2 - 1 || h.nacidoEnEjercicio)).length;
+          nd = descN.filter(h => !(num(h.edad, 99) <= v2 - 1 || h.nacidoEnEjercicio)).length;
         }
       }
       if (d.descendientes_min != null && nd < d.descendientes_min) return false;
@@ -653,7 +658,12 @@
           if (limC != null) limC = Math.max(0, limC - incG);
           val = Math.min(val, Math.max(0, base * num(d.porcentaje) - incG));
         }
-        if (limC != null) val = Math.min(val, limC);
+        // limite_por_declarante_en_conjunta: en conjunta, el límite vale para cada cónyuge que cumple los
+        // requisitos personales, sobre su propio gasto (Asturias, art. 14 sexdecies)
+        if (d.limite_por_declarante_en_conjunta && esConj && limC != null)
+          val = Math.min(val, ambito.reduce((s, p) => s + (pasaPersonales(d, p)
+            ? Math.min(num(d.porcentaje) * num(p[camelize(d.campo)]), limC) : 0), 0));
+        else if (limC != null) val = Math.min(val, limC);
         if (d.limite_pct_cuota_autonomica != null && cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut))
           val = Math.min(val, cuotaIntegraAut * d.limite_pct_cuota_autonomica);
       } else if (d.tipo === "porcentaje_campo_hijo") {
@@ -747,6 +757,12 @@
         const ascMin = asc.filter(a => num(a.rentasPropias) <= ma.limite_rentas_ascendiente &&
           (num(a.edad, 0) >= ma.edad_minima || (a.discapacidad && a.discapacidad !== "no")) && num(a.convivenciaMeses, 12) >= 6);
         val = decs.concat(descendientesConMinimo(), ascMin).filter(p => p[fl] === true).length * num(d.importe);
+        // propio_sin_prorrateo: el ámbito cuenta como propio (el cónyuge, solo en conjunta) sin reparto; el de
+        // descendientes y ascendientes se reparte entre los progenitores en individual (Asturias, art. 14 novodecies)
+        if (d.propio_sin_prorrateo) {
+          const nf = l => l.filter(p => p[fl] === true).length;
+          val = (nf(ambito) + nf(descendientesConMinimo().concat(ascMin)) / (indCompartido ? nProg : 1)) * num(d.importe);
+        }
       } else if (d.tipo === "fija_por_familiar_discapacidad") {
         // importe por cada descendiente o ascendiente con el mínimo por discapacidad (Andalucía, art. 18.1)
         val = familiaresDiscapacidadMinimo(false).length * num(d.importe);
