@@ -21,7 +21,7 @@ const irpfDe = liq => liq.cuotaResultanteAutoliquidacion - ((liq.deduccionesCuot
 const texto = h => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 test("hay una página por sueldo × territorio × situación, todas noindex", () => {
-  assert.equal(S.situaciones.length, 6);
+  assert.equal(S.situaciones.length, 5);
   assert.equal(paginas.length, S.importes.length * TERR.length * slugs.length);
   for (const [r, h] of paginas) {
     assert.match(h, /<meta name="robots" content="noindex, follow">/, r);
@@ -31,13 +31,13 @@ test("hay una página por sueldo × territorio × situación, todas noindex", ()
 
 test("ninguna va al sitemap ni a llms.txt, y el sitemap no cambia de tamaño por ellas", () => {
   const mapa = ficheros.get("sitemap.xml");
-  assert.equal(urls.filter(u => slugs.some(s => u.endsWith(`/${s}/`))).length, 0);
-  for (const s of slugs) assert.ok(!mapa.includes(`/${s}/`), `${s} en el sitemap`);
-  for (const f of ["llms.txt", "llms-full.txt"]) for (const s of slugs) assert.ok(!ficheros.get(f).includes(`/${s}/`), `${s} en ${f}`);
+  assert.equal(urls.filter(u => u.startsWith("/sueldo-neto/") && slugs.some(s => u.endsWith(`/${s}/`))).length, 0);
+  for (const s of slugs) assert.ok(!mapa.includes(`/sueldo-neto/`) || !new RegExp(`/sueldo-neto/[^<]*/${s}/<`).test(mapa), `${s} en el sitemap`);
+  for (const f of ["llms.txt", "llms-full.txt"]) for (const s of slugs) assert.ok(!new RegExp(`/sueldo-neto/[^\\s)]*/${s}/`).test(ficheros.get(f)), `${s} en ${f}`);
   assert.equal([...mapa.matchAll(/<loc>/g)].length, urls.length + 1);
 });
 
-test("la página de sueldo × territorio enlaza sus seis situaciones, y estas se enlazan entre sí", () => {
+test("la página de sueldo × territorio enlaza sus cinco situaciones, y estas se enlazan entre sí", () => {
   const base = ficheros.get("sueldo-neto/30000/madrid/index.html");
   for (const s of slugs) assert.ok(base.includes(`href="/sueldo-neto/30000/madrid/${s}/"`), s);
   const h = ficheros.get("sueldo-neto/30000/madrid/pareja-con-2-hijos/index.html");
@@ -68,7 +68,6 @@ test("coherencia: con hijos, o con más hijos, el IRPF no sube; el neto sale de 
     const x = S.territorios[String(b)][c];
     assert.ok(x["pareja-con-1-hijo"].irpf <= x["pareja-un-sueldo"].irpf + 0.005, `${b} ${c}: 1 hijo`);
     assert.ok(x["pareja-con-2-hijos"].irpf <= x["pareja-con-1-hijo"].irpf + 0.005, `${b} ${c}: 2 hijos`);
-    assert.ok(x["pareja-con-3-hijos"].irpf <= x["pareja-con-2-hijos"].irpf + 0.005, `${b} ${c}: 3 hijos`);
     assert.ok(x["monoparental"].irpf <= x.base.irpf + 0.005, `${b} ${c}: monoparental`);
     assert.ok(x["pareja-un-sueldo"].irpf <= x.base.irpf + 0.005, `${b} ${c}: pareja`);
     assert.ok(x["mayor-65"].irpf <= x.base.irpf + 0.005, `${b} ${c}: mayor de 65`);
@@ -87,13 +86,13 @@ test("la persona sola y la pareja sin hijos coinciden con seo_sueldo_neto.json",
 });
 
 test("las cifras coinciden con el motor JS (R ↔ JS)", () => {
-  const [e1, e2, e3] = S.supuesto.edades_hijos, edad = S.supuesto.edad;
+  const [e1, e2] = S.supuesto.edades_hijos, edad = S.supuesto.edad;
   for (const [bruto, t] of [[30000, "ES-MD"], [22000, "ES-GA"], [45000, "ES-PV-SS"], [60000, "ES-NC"], [18000, "ES-CN"], [35000, "ES-CT"]]) {
     const x = S.territorios[String(bruto)][t];
     const neto = (edadX, hijos) => motor.sueldoNeto({ bruto, territorio: t, edad: edadX, hijos, tipoContrato: "indefinido" }, P);
     assert.ok(Math.abs(neto(S.supuesto.edad_mayor, []).irpf - x["mayor-65"].irpf) < 0.01, `${bruto} ${t}: mayor de 65`);
     assert.ok(Math.abs(neto(edad, [e1]).irpf - x.monoparental.irpf) < 0.01, `${bruto} ${t}: monoparental`);
-    for (const [k, hijos] of [["pareja-un-sueldo", []], ["pareja-con-1-hijo", [e1]], ["pareja-con-2-hijos", [e1, e2]], ["pareja-con-3-hijos", [e1, e2, e3]]]) {
+    for (const [k, hijos] of [["pareja-un-sueldo", []], ["pareja-con-1-hijo", [e1]], ["pareja-con-2-hijos", [e1, e2]]]) {
       const h = C.conjunta(P, { territorio: t, tipo: "matrimonio", a: { bruto, edad }, b: { bruto: 0, edad }, hijos: hijos.slice() }).hogar;
       const liq = motor.liquidar(h, P, "auto");
       assert.ok(Math.abs(irpfDe(liq) - x[k].irpf) < 0.01, `${bruto} ${t} ${k}: ${irpfDe(liq)} ≠ ${x[k].irpf}`);
@@ -107,7 +106,7 @@ test("las cifras de la página son las del JSON", () => {
   const irpf = Math.round(x.irpf), neto = 30000 - Math.round(N.sueldos["30000"].ss.total) - irpf;
   const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   const h = texto(ficheros.get("sueldo-neto/30000/madrid/pareja-con-1-hijo/index.html"));
-  assert.ok(h.includes(`${miles(neto)} netos al año`), "neto anual");
+  assert.ok(h.includes(`${miles(neto)} € netos al año`), "neto anual");
   assert.ok(h.includes(`${miles(irpf)} €`), "IRPF");
   assert.match(h, /declaración conjunta/);
 });

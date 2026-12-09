@@ -47,13 +47,6 @@
    "pareja": false,
    "edad": 40,
    "hijos": 1
-  },
-  {
-   "slug": "pareja-con-3-hijos",
-   "hogar_ine": "Pareja con 3 o más hijos",
-   "pareja": true,
-   "edad": 40,
-   "hijos": 3
   }
  ],
  "importes": [
@@ -356,24 +349,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 601.02,
      "neto": 16228.98,
@@ -479,24 +454,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
      "deducciones": [
 
      ],
@@ -629,27 +586,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 900
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 546.67,
      "neto": 16283.33,
@@ -755,24 +691,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
      "deducciones": [
 
      ],
@@ -894,24 +812,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 591.58,
      "neto": 16238.42,
@@ -1022,24 +922,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -1156,24 +1038,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 623.82,
      "neto": 16206.18,
@@ -1284,24 +1148,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 596.62,
      "neto": 16233.38,
@@ -1407,24 +1253,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
      "deducciones": [
 
      ],
@@ -1549,27 +1377,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "material_escolar",
-       "importe": 22.5
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 528.62,
      "neto": 16301.38,
@@ -1683,24 +1490,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 575.11,
      "neto": 16254.89,
@@ -1808,27 +1597,6 @@
      "reduccion_conjunta": 2150,
      "deducciones": [
 
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "familias_dos_descendientes_ingresos_reducidos",
-       "importe": 0.82
-      }
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -1955,27 +1723,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 180
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 623.82,
      "neto": 16206.18,
@@ -2081,24 +1828,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
      "deducciones": [
 
      ],
@@ -2214,24 +1943,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 10100,
-      "contribuyente": 5550,
-      "descendientes": 4550,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 536.9,
      "neto": 16293.1,
@@ -2335,24 +2046,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 1473.5
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -2461,24 +2154,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 1473.5
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 700.62,
      "neto": 16129.38,
@@ -2579,24 +2254,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 1690.7
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -2740,32 +2397,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 16830,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 3572.9
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 2364
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 1208.9
-      },
-      {
-       "id": "trabajo",
-       "importe": 793.8
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 347.58,
      "neto": 16482.42,
@@ -2885,24 +2516,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1114.66,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1998.16,
      "neto": 16701.84,
@@ -3008,24 +2621,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1154.65,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -3158,27 +2753,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 580.26,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1950.26,
      "neto": 16749.74,
@@ -3284,24 +2858,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1150.73,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -3423,24 +2979,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1101.6,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1947.44,
      "neto": 16752.56,
@@ -3551,24 +3089,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1102.4,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -3685,24 +3205,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1170.21,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2034.71,
      "neto": 16665.29,
@@ -3813,24 +3315,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1158.46,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2000.21,
      "neto": 16699.79,
@@ -3936,24 +3420,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1183.99,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -4078,27 +3544,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1037.83,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar",
-       "importe": 45
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1845.21,
      "neto": 16854.79,
@@ -4212,24 +3657,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1094.48,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1953.82,
      "neto": 16746.18,
@@ -4338,24 +3765,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 975.55,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -4484,27 +3893,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 965.77,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2010.27,
      "neto": 16689.73,
@@ -4610,24 +3998,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1092.18,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -4746,24 +4116,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "conjunta",
-     "cuota_individual": 1019.92,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1941.46,
      "neto": 16758.54,
@@ -4867,24 +4219,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 1473.5
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -4993,24 +4327,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 1473.5
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1392.99,
      "neto": 17307.01,
@@ -5111,24 +4427,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 1690.7
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -5272,32 +4570,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 18700,
-     "modo": "individual",
-     "cuota_individual": 0,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 3464.42
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 2255.52
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 1208.9
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1017.36,
      "neto": 17682.64,
@@ -5417,24 +4689,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 1859.75,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2743.25,
      "neto": 17826.75,
@@ -5540,24 +4794,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 124.8,
-     "neto": 20445.2,
-     "modo": "conjunta",
-     "cuota_individual": 1899.74,
-     "cuota_conjunta": 124.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -5690,27 +4926,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 957.65,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2712.61,
      "neto": 17857.39,
@@ -5816,24 +5031,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 1889.94,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -5955,24 +5152,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 105.3,
-     "neto": 20464.7,
-     "modo": "conjunta",
-     "cuota_individual": 1831.37,
-     "cuota_conjunta": 105.3,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2677.21,
      "neto": 17892.79,
@@ -6083,24 +5262,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 119.6,
-     "neto": 20450.4,
-     "modo": "conjunta",
-     "cuota_individual": 1816.85,
-     "cuota_conjunta": 119.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -6217,24 +5378,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 124.8,
-     "neto": 20445.2,
-     "modo": "conjunta",
-     "cuota_individual": 1915.3,
-     "cuota_conjunta": 124.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2779.8,
      "neto": 17790.2,
@@ -6345,24 +5488,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 124.8,
-     "neto": 20445.2,
-     "modo": "conjunta",
-     "cuota_individual": 1903.55,
-     "cuota_conjunta": 124.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2745.3,
      "neto": 17824.7,
@@ -6468,24 +5593,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 127.4,
-     "neto": 20442.6,
-     "modo": "conjunta",
-     "cuota_individual": 1944.4,
-     "cuota_conjunta": 127.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -6610,27 +5717,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 68.1,
-     "neto": 20501.9,
-     "modo": "conjunta",
-     "cuota_individual": 1713.98,
-     "cuota_conjunta": 68.1,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar",
-       "importe": 45
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2521.35,
      "neto": 18048.65,
@@ -6744,24 +5830,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 1828.84,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2688.18,
      "neto": 17881.82,
@@ -6870,24 +5938,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 1648.01,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -7016,27 +6066,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 1686.34,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2730.84,
      "neto": 17839.16,
@@ -7142,24 +6171,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 117.52,
-     "neto": 20452.48,
-     "modo": "conjunta",
-     "cuota_individual": 1794.37,
-     "cuota_conjunta": 117.52,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -7278,24 +6289,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 62.4,
-     "neto": 20507.6,
-     "modo": "conjunta",
-     "cuota_individual": 1719.96,
-     "cuota_conjunta": 62.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2677.35,
      "neto": 17892.65,
@@ -7399,24 +6392,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 20570,
-     "modo": "conjunta",
-     "cuota_individual": 611.87,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -7525,24 +6500,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 20570,
-     "modo": "conjunta",
-     "cuota_individual": 611.87,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2085.37,
      "neto": 18484.63,
@@ -7643,24 +6600,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 20570,
-     "modo": "conjunta",
-     "cuota_individual": 394.67,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -7804,32 +6743,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 20570,
-     "modo": "conjunta",
-     "cuota_individual": 457.27,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 6856.01
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 4450.47
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2405.54
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 1653.91,
      "neto": 18916.09,
@@ -7949,24 +6862,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 496.8,
-     "neto": 21943.2,
-     "modo": "conjunta",
-     "cuota_individual": 2315.75,
-     "cuota_conjunta": 496.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3199.25,
      "neto": 19240.75,
@@ -8072,24 +6967,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 573.6,
-     "neto": 21866.4,
-     "modo": "conjunta",
-     "cuota_individual": 2355.74,
-     "cuota_conjunta": 573.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -8222,27 +7099,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 286.8,
-     "neto": 22153.2,
-     "modo": "conjunta",
-     "cuota_individual": 1423.31,
-     "cuota_conjunta": 286.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3206.01,
      "neto": 19233.99,
@@ -8348,24 +7204,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 480.3,
-     "neto": 21959.7,
-     "modo": "conjunta",
-     "cuota_individual": 2388.01,
-     "cuota_conjunta": 480.3,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -8487,24 +7325,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 544.75,
-     "neto": 21895.25,
-     "modo": "conjunta",
-     "cuota_individual": 2303.47,
-     "cuota_conjunta": 544.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3149.31,
      "neto": 19290.69,
@@ -8615,24 +7435,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 549.7,
-     "neto": 21890.3,
-     "modo": "conjunta",
-     "cuota_individual": 2254.15,
-     "cuota_conjunta": 549.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -8749,24 +7551,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 573.6,
-     "neto": 21866.4,
-     "modo": "conjunta",
-     "cuota_individual": 2378.5,
-     "cuota_conjunta": 573.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3243,
      "neto": 19197,
@@ -8877,24 +7661,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 573.6,
-     "neto": 21866.4,
-     "modo": "conjunta",
-     "cuota_individual": 2364.35,
-     "cuota_conjunta": 573.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3206.1,
      "neto": 19233.9,
@@ -9000,24 +7766,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 585.55,
-     "neto": 21854.45,
-     "modo": "conjunta",
-     "cuota_individual": 2409.75,
-     "cuota_conjunta": 585.55,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -9142,27 +7890,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 474.83,
-     "neto": 21965.17,
-     "modo": "conjunta",
-     "cuota_individual": 2165.4,
-     "cuota_conjunta": 474.83,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar",
-       "importe": 45
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2950.28,
      "neto": 19489.72,
@@ -9271,24 +7998,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 491.84,
-     "neto": 21948.16,
-     "modo": "conjunta",
-     "cuota_individual": 2278.29,
-     "cuota_conjunta": 491.84,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -9404,27 +8113,6 @@
      "reduccion_conjunta": 2150,
      "deducciones": [
 
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 403.29,
-     "neto": 22036.71,
-     "modo": "conjunta",
-     "cuota_individual": 2086.83,
-     "cuota_conjunta": 403.29,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "familias_dos_descendientes_ingresos_reducidos",
-       "importe": 12.94
-      }
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -9551,27 +8239,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 286.8,
-     "neto": 22153.2,
-     "modo": "conjunta",
-     "cuota_individual": 2312.42,
-     "cuota_conjunta": 286.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3176.92,
      "neto": 19263.08,
@@ -9677,24 +8344,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 540.14,
-     "neto": 21899.86,
-     "modo": "conjunta",
-     "cuota_individual": 2231.39,
-     "cuota_conjunta": 540.14,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -9813,27 +8462,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 384.21,
-     "neto": 22055.79,
-     "modo": "conjunta",
-     "cuota_individual": 2148.47,
-     "cuota_conjunta": 384.21,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "dos_o_mas_descendientes",
-       "importe": 10.82
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3127.74,
      "neto": 19312.26,
@@ -9937,24 +8565,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 22440,
-     "modo": "conjunta",
-     "cuota_individual": 1355.18,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -10063,24 +8673,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 22440,
-     "modo": "conjunta",
-     "cuota_individual": 1355.18,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2828.68,
      "neto": 19611.32,
@@ -10181,24 +8773,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 22440,
-     "modo": "conjunta",
-     "cuota_individual": 1137.98,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -10342,32 +8916,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 22440,
-     "modo": "conjunta",
-     "cuota_individual": 1172.18,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 6646.55
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 4281.42
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2365.13
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2328.41,
      "neto": 20111.59,
@@ -10487,24 +9035,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 721.2,
-     "neto": 22653.8,
-     "modo": "conjunta",
-     "cuota_individual": 2576.45,
-     "cuota_conjunta": 721.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3459.95,
      "neto": 19915.05,
@@ -10610,24 +9140,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 798,
-     "neto": 22577,
-     "modo": "conjunta",
-     "cuota_individual": 2613.14,
-     "cuota_conjunta": 798,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -10760,27 +9272,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 399,
-     "neto": 22976,
-     "modo": "conjunta",
-     "cuota_individual": 1694.46,
-     "cuota_conjunta": 399,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3477.16,
      "neto": 19897.84,
@@ -10886,24 +9377,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 697.69,
-     "neto": 22677.31,
-     "modo": "conjunta",
-     "cuota_individual": 2661.5,
-     "cuota_conjunta": 697.69,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -11025,24 +9498,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 764.47,
-     "neto": 22610.53,
-     "modo": "conjunta",
-     "cuota_individual": 2574.62,
-     "cuota_conjunta": 764.47,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3420.46,
      "neto": 19954.54,
@@ -11153,24 +9608,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 764.75,
-     "neto": 22610.25,
-     "modo": "conjunta",
-     "cuota_individual": 2510.38,
-     "cuota_conjunta": 764.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -11287,24 +9724,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 798,
-     "neto": 22577,
-     "modo": "conjunta",
-     "cuota_individual": 2659,
-     "cuota_conjunta": 798,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3523.5,
      "neto": 19851.5,
@@ -11415,24 +9834,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 798,
-     "neto": 22577,
-     "modo": "conjunta",
-     "cuota_individual": 2635.5,
-     "cuota_conjunta": 798,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3477.25,
      "neto": 19897.75,
@@ -11538,24 +9939,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 814.63,
-     "neto": 22560.37,
-     "modo": "conjunta",
-     "cuota_individual": 2666.88,
-     "cuota_conjunta": 814.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -11680,27 +10063,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 678.19,
-     "neto": 22696.81,
-     "modo": "conjunta",
-     "cuota_individual": 2455.25,
-     "cuota_conjunta": 678.19,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar",
-       "importe": 45
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3240.13,
      "neto": 20134.87,
@@ -11809,24 +10171,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 712.97,
-     "neto": 22662.03,
-     "modo": "conjunta",
-     "cuota_individual": 2537.43,
-     "cuota_conjunta": 712.97,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -11942,27 +10286,6 @@
      "reduccion_conjunta": 2150,
      "deducciones": [
 
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 605.53,
-     "neto": 22769.47,
-     "modo": "conjunta",
-     "cuota_individual": 2334.79,
-     "cuota_conjunta": 605.53,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "familias_dos_descendientes_ingresos_reducidos",
-       "importe": 22.95
-      }
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -12089,27 +10412,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 411.4,
-     "neto": 22963.6,
-     "modo": "conjunta",
-     "cuota_individual": 2577.03,
-     "cuota_conjunta": 411.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3441.53,
      "neto": 19933.47,
@@ -12215,24 +10517,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 751.45,
-     "neto": 22623.55,
-     "modo": "conjunta",
-     "cuota_individual": 2498.8,
-     "cuota_conjunta": 751.45,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -12351,27 +10635,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 594.86,
-     "neto": 22780.14,
-     "modo": "conjunta",
-     "cuota_individual": 2387.18,
-     "cuota_conjunta": 594.86,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "dos_o_mas_descendientes",
-       "importe": 21.76
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3377.39,
      "neto": 19997.61,
@@ -12475,24 +10738,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 23375,
-     "modo": "conjunta",
-     "cuota_individual": 1712.5,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -12601,24 +10846,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 23375,
-     "modo": "conjunta",
-     "cuota_individual": 1712.5,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3186,
      "neto": 20189,
@@ -12719,24 +10946,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 23375,
-     "modo": "conjunta",
-     "cuota_individual": 1495.3,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -12880,32 +11089,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 23375,
-     "modo": "conjunta",
-     "cuota_individual": 1538.71,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 6541.82
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 4196.9
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2344.92
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 2674.73,
      "neto": 20700.27,
@@ -13025,24 +11208,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1411.8,
-     "neto": 24768.2,
-     "modo": "conjunta",
-     "cuota_individual": 3417.95,
-     "cuota_conjunta": 1411.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4301.45,
      "neto": 21878.55,
@@ -13148,24 +11313,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1488.6,
-     "neto": 24691.4,
-     "modo": "conjunta",
-     "cuota_individual": 3454.64,
-     "cuota_conjunta": 1488.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -13298,27 +11445,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 753,
-     "neto": 25427,
-     "modo": "conjunta",
-     "cuota_individual": 2507.91,
-     "cuota_conjunta": 753,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4290.61,
      "neto": 21889.39,
@@ -13424,24 +11550,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1450.65,
-     "neto": 24729.35,
-     "modo": "conjunta",
-     "cuota_individual": 3481.96,
-     "cuota_conjunta": 1450.65,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -13563,24 +11671,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1475,
-     "neto": 24705,
-     "modo": "conjunta",
-     "cuota_individual": 3388.07,
-     "cuota_conjunta": 1475,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4233.91,
      "neto": 21946.09,
@@ -13691,24 +11781,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1427.3,
-     "neto": 24752.7,
-     "modo": "conjunta",
-     "cuota_individual": 3337.85,
-     "cuota_conjunta": 1427.3,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -13825,24 +11897,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1506,
-     "neto": 24674,
-     "modo": "conjunta",
-     "cuota_individual": 3500.5,
-     "cuota_conjunta": 1506,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4365,
      "neto": 21815,
@@ -13948,24 +12002,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1500.2,
-     "neto": 24679.8,
-     "modo": "conjunta",
-     "cuota_individual": 3448.95,
-     "cuota_conjunta": 1500.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -14081,24 +12117,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1519.25,
-     "neto": 24660.75,
-     "modo": "conjunta",
-     "cuota_individual": 3514.55,
-     "cuota_conjunta": 1519.25,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4379.05,
      "neto": 21800.95,
@@ -14204,24 +12222,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1386.93,
-     "neto": 24793.07,
-     "modo": "conjunta",
-     "cuota_individual": 3324.8,
-     "cuota_conjunta": 1386.93,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -14340,24 +12340,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1393.75,
-     "neto": 24786.25,
-     "modo": "conjunta",
-     "cuota_individual": 3376.12,
-     "cuota_conjunta": 1393.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4235.47,
      "neto": 21944.53,
@@ -14468,27 +12450,6 @@
      "reduccion_conjunta": 2150,
      "deducciones": [
 
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1263.21,
-     "neto": 24916.79,
-     "modo": "conjunta",
-     "cuota_individual": 3078.68,
-     "cuota_conjunta": 1263.21,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "familias_dos_descendientes_ingresos_reducidos",
-       "importe": 56.69
-      }
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -14615,27 +12576,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1091.74,
-     "neto": 25088.26,
-     "modo": "conjunta",
-     "cuota_individual": 3370.84,
-     "cuota_conjunta": 1091.74,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4235.34,
      "neto": 21944.66,
@@ -14741,24 +12681,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1420.18,
-     "neto": 24759.82,
-     "modo": "conjunta",
-     "cuota_individual": 3301.03,
-     "cuota_conjunta": 1420.18,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -14877,27 +12799,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1244.23,
-     "neto": 24935.77,
-     "modo": "conjunta",
-     "cuota_individual": 3160.19,
-     "cuota_conjunta": 1244.23,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "dos_o_mas_descendientes",
-       "importe": 54.58
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4189.54,
      "neto": 21990.46,
@@ -15001,24 +12902,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 26180,
-     "modo": "conjunta",
-     "cuota_individual": 2497.9,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -15127,24 +13010,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 26180,
-     "modo": "conjunta",
-     "cuota_individual": 2497.9,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3971.4,
      "neto": 22208.6,
@@ -15245,24 +13110,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 26180,
-     "modo": "conjunta",
-     "cuota_individual": 2280.7,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -15406,32 +13253,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 26180,
-     "modo": "conjunta",
-     "cuota_individual": 2638.21,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 6227.72
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3943.33
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2284.39
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 3713.7,
      "neto": 22466.3,
@@ -15551,24 +13372,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1963.2,
-     "neto": 26086.8,
-     "modo": "conjunta",
-     "cuota_individual": 3978.95,
-     "cuota_conjunta": 1963.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4862.45,
      "neto": 23187.55,
@@ -15674,24 +13477,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2036.7,
-     "neto": 26013.3,
-     "modo": "conjunta",
-     "cuota_individual": 4015.64,
-     "cuota_conjunta": 2036.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -15824,27 +13609,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1033.5,
-     "neto": 27016.5,
-     "modo": "conjunta",
-     "cuota_individual": 3050.21,
-     "cuota_conjunta": 1033.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4832.91,
      "neto": 23217.09,
@@ -15950,24 +13714,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1997.63,
-     "neto": 26052.37,
-     "modo": "conjunta",
-     "cuota_individual": 4028.94,
-     "cuota_conjunta": 1997.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -16089,24 +13835,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2017.3,
-     "neto": 26032.7,
-     "modo": "conjunta",
-     "cuota_individual": 3930.37,
-     "cuota_conjunta": 2017.3,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4776.21,
      "neto": 23273.79,
@@ -16217,24 +13945,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1971.25,
-     "neto": 26078.75,
-     "modo": "conjunta",
-     "cuota_individual": 3889.5,
-     "cuota_conjunta": 1971.25,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -16351,24 +14061,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2067,
-     "neto": 25983,
-     "modo": "conjunta",
-     "cuota_individual": 4061.5,
-     "cuota_conjunta": 2067,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4926,
      "neto": 23124,
@@ -16474,24 +14166,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2042.5,
-     "neto": 26007.5,
-     "modo": "conjunta",
-     "cuota_individual": 3991.25,
-     "cuota_conjunta": 2042.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -16607,24 +14281,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2056.25,
-     "neto": 25993.75,
-     "modo": "conjunta",
-     "cuota_individual": 4094.25,
-     "cuota_conjunta": 2056.25,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4958.75,
      "neto": 23091.25,
@@ -16730,24 +14386,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1966.63,
-     "neto": 26083.37,
-     "modo": "conjunta",
-     "cuota_individual": 3932.25,
-     "cuota_conjunta": 1966.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -16866,24 +14504,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1943.5,
-     "neto": 26106.5,
-     "modo": "conjunta",
-     "cuota_individual": 3935.25,
-     "cuota_conjunta": 1943.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4794.6,
      "neto": 23255.4,
@@ -16989,24 +14609,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1839.76,
-     "neto": 26210.24,
-     "modo": "conjunta",
-     "cuota_individual": 3746.14,
-     "cuota_conjunta": 1839.76,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -17135,27 +14737,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1620.95,
-     "neto": 26429.05,
-     "modo": "conjunta",
-     "cuota_individual": 3900.05,
-     "cuota_conjunta": 1620.95,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4764.55,
      "neto": 23285.45,
@@ -17261,24 +14842,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1955,
-     "neto": 26095,
-     "modo": "conjunta",
-     "cuota_individual": 3835.85,
-     "cuota_conjunta": 1955,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -17397,27 +14960,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1738.61,
-     "neto": 26311.39,
-     "modo": "conjunta",
-     "cuota_individual": 3686.41,
-     "cuota_conjunta": 1738.61,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "dos_o_mas_descendientes",
-       "importe": 78.34
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4743.06,
      "neto": 23306.94,
@@ -17521,24 +15063,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 177.12,
-     "neto": 27872.88,
-     "modo": "conjunta",
-     "cuota_individual": 3021.5,
-     "cuota_conjunta": 177.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -17647,24 +15171,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 177.12,
-     "neto": 27872.88,
-     "modo": "conjunta",
-     "cuota_individual": 3021.5,
-     "cuota_conjunta": 177.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4495,
      "neto": 23555,
@@ -17765,24 +15271,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 28050,
-     "modo": "conjunta",
-     "cuota_individual": 2804.3,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -17926,32 +15414,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 0,
-     "neto": 28050,
-     "modo": "conjunta",
-     "cuota_individual": 3371.19,
-     "cuota_conjunta": 0,
-     "minimos": {
-      "total": 6018.34
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3774.28
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2244.06
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 4406.35,
      "neto": 23643.65,
@@ -18071,24 +15533,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2524.2,
-     "neto": 27395.8,
-     "modo": "conjunta",
-     "cuota_individual": 4539.95,
-     "cuota_conjunta": 2524.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5423.45,
      "neto": 24496.55,
@@ -18194,24 +15638,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2597.7,
-     "neto": 27322.3,
-     "modo": "conjunta",
-     "cuota_individual": 4576.64,
-     "cuota_conjunta": 2597.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -18344,27 +15770,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1314,
-     "neto": 28606,
-     "modo": "conjunta",
-     "cuota_individual": 3592.51,
-     "cuota_conjunta": 1314,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5375.21,
      "neto": 24544.79,
@@ -18470,24 +15875,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2544.6,
-     "neto": 27375.4,
-     "modo": "conjunta",
-     "cuota_individual": 4575.91,
-     "cuota_conjunta": 2544.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -18609,24 +15996,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2559.6,
-     "neto": 27360.4,
-     "modo": "conjunta",
-     "cuota_individual": 4472.67,
-     "cuota_conjunta": 2559.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5318.51,
      "neto": 24601.49,
@@ -18737,24 +16106,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2522.9,
-     "neto": 27397.1,
-     "modo": "conjunta",
-     "cuota_individual": 4441.15,
-     "cuota_conjunta": 2522.9,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -18871,24 +16222,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2628,
-     "neto": 27292,
-     "modo": "conjunta",
-     "cuota_individual": 4622.5,
-     "cuota_conjunta": 2628,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5487,
      "neto": 24433,
@@ -18994,24 +16327,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2584.8,
-     "neto": 27335.2,
-     "modo": "conjunta",
-     "cuota_individual": 4533.55,
-     "cuota_conjunta": 2584.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -19127,24 +16442,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2635.95,
-     "neto": 27284.05,
-     "modo": "conjunta",
-     "cuota_individual": 4673.95,
-     "cuota_conjunta": 2635.95,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5538.45,
      "neto": 24381.55,
@@ -19250,24 +16547,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2551.13,
-     "neto": 27368.87,
-     "modo": "conjunta",
-     "cuota_individual": 4540,
-     "cuota_conjunta": 2551.13,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -19386,24 +16665,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2502.63,
-     "neto": 27417.37,
-     "modo": "conjunta",
-     "cuota_individual": 4494.38,
-     "cuota_conjunta": 2502.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5353.73,
      "neto": 24566.27,
@@ -19509,24 +16770,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2359.62,
-     "neto": 27560.38,
-     "modo": "conjunta",
-     "cuota_individual": 4266,
-     "cuota_conjunta": 2359.62,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -19655,27 +16898,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2150.16,
-     "neto": 27769.84,
-     "modo": "conjunta",
-     "cuota_individual": 4429.26,
-     "cuota_conjunta": 2150.16,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5293.76,
      "neto": 24626.24,
@@ -19781,24 +17003,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2489.82,
-     "neto": 27430.18,
-     "modo": "conjunta",
-     "cuota_individual": 4370.67,
-     "cuota_conjunta": 2489.82,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -19917,27 +17121,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2264.82,
-     "neto": 27655.18,
-     "modo": "conjunta",
-     "cuota_individual": 4212.63,
-     "cuota_conjunta": 2264.82,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "dos_o_mas_descendientes",
-       "importe": 105.65
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5296.58,
      "neto": 24623.42,
@@ -20041,24 +17224,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 700.72,
-     "neto": 29219.28,
-     "modo": "conjunta",
-     "cuota_individual": 3545.1,
-     "cuota_conjunta": 700.72,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -20167,24 +17332,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 700.72,
-     "neto": 29219.28,
-     "modo": "conjunta",
-     "cuota_individual": 3545.1,
-     "cuota_conjunta": 700.72,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5018.6,
      "neto": 24901.4,
@@ -20285,24 +17432,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 266.32,
-     "neto": 29653.68,
-     "modo": "conjunta",
-     "cuota_individual": 3327.9,
-     "cuota_conjunta": 266.32,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -20446,32 +17575,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 531.35,
-     "neto": 29388.65,
-     "modo": "conjunta",
-     "cuota_individual": 4104.25,
-     "cuota_conjunta": 531.35,
-     "minimos": {
-      "total": 5808.88
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3605.23
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2203.65
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5099,
      "neto": 24821,
@@ -20591,24 +17694,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3365.7,
-     "neto": 29359.3,
-     "modo": "conjunta",
-     "cuota_individual": 5381.45,
-     "cuota_conjunta": 3365.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6264.95,
      "neto": 26460.05,
@@ -20714,24 +17799,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3439.2,
-     "neto": 29285.8,
-     "modo": "conjunta",
-     "cuota_individual": 5418.14,
-     "cuota_conjunta": 3439.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -20864,27 +17931,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1734.75,
-     "neto": 30990.25,
-     "modo": "conjunta",
-     "cuota_individual": 4405.96,
-     "cuota_conjunta": 1734.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6188.66,
      "neto": 26536.34,
@@ -20990,24 +18036,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3365.06,
-     "neto": 29359.94,
-     "modo": "conjunta",
-     "cuota_individual": 5419.94,
-     "cuota_conjunta": 3365.06,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -21129,24 +18157,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3373.05,
-     "neto": 29351.95,
-     "modo": "conjunta",
-     "cuota_individual": 5286.12,
-     "cuota_conjunta": 3373.05,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6131.96,
      "neto": 26593.04,
@@ -21257,24 +18267,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3350.38,
-     "neto": 29374.62,
-     "modo": "conjunta",
-     "cuota_individual": 5268.63,
-     "cuota_conjunta": 3350.38,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -21391,24 +18383,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3469.5,
-     "neto": 29255.5,
-     "modo": "conjunta",
-     "cuota_individual": 5464,
-     "cuota_conjunta": 3469.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6328.5,
      "neto": 26396.5,
@@ -21514,24 +18488,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3398.25,
-     "neto": 29326.75,
-     "modo": "conjunta",
-     "cuota_individual": 5347,
-     "cuota_conjunta": 3398.25,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -21647,24 +18603,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3505.5,
-     "neto": 29219.5,
-     "modo": "conjunta",
-     "cuota_individual": 5543.5,
-     "cuota_conjunta": 3505.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6408,
      "neto": 26317,
@@ -21770,24 +18708,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3462.75,
-     "neto": 29262.25,
-     "modo": "conjunta",
-     "cuota_individual": 5451.63,
-     "cuota_conjunta": 3462.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -21906,24 +18826,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3341.33,
-     "neto": 29383.67,
-     "modo": "conjunta",
-     "cuota_individual": 5333.08,
-     "cuota_conjunta": 3341.33,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6192.42,
      "neto": 26532.58,
@@ -22029,24 +18931,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3139.41,
-     "neto": 29585.59,
-     "modo": "conjunta",
-     "cuota_individual": 5045.79,
-     "cuota_conjunta": 3139.41,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -22175,27 +19059,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2943.98,
-     "neto": 29781.02,
-     "modo": "conjunta",
-     "cuota_individual": 5223.08,
-     "cuota_conjunta": 2943.98,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6087.58,
      "neto": 26637.42,
@@ -22301,24 +19164,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3292.05,
-     "neto": 29432.95,
-     "modo": "conjunta",
-     "cuota_individual": 5172.9,
-     "cuota_conjunta": 3292.05,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -22434,24 +19279,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3200.75,
-     "neto": 29524.25,
-     "modo": "conjunta",
-     "cuota_individual": 5254.17,
-     "cuota_conjunta": 3200.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6126.86,
      "neto": 26598.14,
@@ -22555,24 +19382,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1486.12,
-     "neto": 31238.88,
-     "modo": "conjunta",
-     "cuota_individual": 4330.5,
-     "cuota_conjunta": 1486.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -22681,24 +19490,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1486.12,
-     "neto": 31238.88,
-     "modo": "conjunta",
-     "cuota_individual": 4330.5,
-     "cuota_conjunta": 1486.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 5804,
      "neto": 26921,
@@ -22799,24 +19590,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1051.72,
-     "neto": 31673.28,
-     "modo": "conjunta",
-     "cuota_individual": 4113.3,
-     "cuota_conjunta": 1051.72,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -22960,32 +19733,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1605.23,
-     "neto": 31119.77,
-     "modo": "conjunta",
-     "cuota_individual": 5178.13,
-     "cuota_conjunta": 1605.23,
-     "minimos": {
-      "total": 5520.4
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3448
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2072.4
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6041.63,
      "neto": 26683.37,
@@ -23105,24 +19852,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3646.2,
-     "neto": 30013.8,
-     "modo": "conjunta",
-     "cuota_individual": 5661.95,
-     "cuota_conjunta": 3646.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6545.45,
      "neto": 27114.55,
@@ -23228,24 +19957,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3719.7,
-     "neto": 29940.3,
-     "modo": "conjunta",
-     "cuota_individual": 5698.64,
-     "cuota_conjunta": 3719.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -23378,27 +20089,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1875,
-     "neto": 31785,
-     "modo": "conjunta",
-     "cuota_individual": 4677.11,
-     "cuota_conjunta": 1875,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6459.81,
      "neto": 27200.19,
@@ -23504,24 +20194,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3638.55,
-     "neto": 30021.45,
-     "modo": "conjunta",
-     "cuota_individual": 5723.81,
-     "cuota_conjunta": 3638.55,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -23643,24 +20315,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3644.2,
-     "neto": 30015.8,
-     "modo": "conjunta",
-     "cuota_individual": 5557.27,
-     "cuota_conjunta": 3644.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6403.11,
      "neto": 27256.89,
@@ -23771,24 +20425,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3626.2,
-     "neto": 30033.8,
-     "modo": "conjunta",
-     "cuota_individual": 5544.45,
-     "cuota_conjunta": 3626.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -23905,24 +20541,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3750,
-     "neto": 29910,
-     "modo": "conjunta",
-     "cuota_individual": 5744.5,
-     "cuota_conjunta": 3750,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6609,
      "neto": 27051,
@@ -24028,24 +20646,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3669.4,
-     "neto": 29990.6,
-     "modo": "conjunta",
-     "cuota_individual": 5618.15,
-     "cuota_conjunta": 3669.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -24161,24 +20761,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3795.35,
-     "neto": 29864.65,
-     "modo": "conjunta",
-     "cuota_individual": 5833.35,
-     "cuota_conjunta": 3795.35,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6697.85,
      "neto": 26962.15,
@@ -24284,24 +20866,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3766.63,
-     "neto": 29893.37,
-     "modo": "conjunta",
-     "cuota_individual": 5755.5,
-     "cuota_conjunta": 3766.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -24420,24 +20984,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3620.89,
-     "neto": 30039.11,
-     "modo": "conjunta",
-     "cuota_individual": 5612.64,
-     "cuota_conjunta": 3620.89,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6471.99,
      "neto": 27188.01,
@@ -24543,24 +21089,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3399.34,
-     "neto": 30260.66,
-     "modo": "conjunta",
-     "cuota_individual": 5305.72,
-     "cuota_conjunta": 3399.34,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -24689,27 +21217,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3208.58,
-     "neto": 30451.42,
-     "modo": "conjunta",
-     "cuota_individual": 5487.68,
-     "cuota_conjunta": 3208.58,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6352.18,
      "neto": 27307.82,
@@ -24815,24 +21322,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3559.46,
-     "neto": 30100.54,
-     "modo": "conjunta",
-     "cuota_individual": 5440.31,
-     "cuota_conjunta": 3559.46,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -24948,24 +21437,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3477.51,
-     "neto": 30182.49,
-     "modo": "conjunta",
-     "cuota_individual": 5530.93,
-     "cuota_conjunta": 3477.51,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6403.62,
      "neto": 27256.38,
@@ -25066,24 +21537,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1747.92,
-     "neto": 31912.08,
-     "modo": "conjunta",
-     "cuota_individual": 4592.3,
-     "cuota_conjunta": 1747.92,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -25189,24 +21642,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1747.92,
-     "neto": 31912.08,
-     "modo": "conjunta",
-     "cuota_individual": 4592.3,
-     "cuota_conjunta": 1747.92,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6065.8,
      "neto": 27594.2,
@@ -25304,24 +21739,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 1313.52,
-     "neto": 32346.48,
-     "modo": "conjunta",
-     "cuota_individual": 4375.1,
-     "cuota_conjunta": 1313.52,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -25465,32 +21882,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 1867.03,
-     "neto": 31792.97,
-     "modo": "conjunta",
-     "cuota_individual": 5439.93,
-     "cuota_conjunta": 1867.03,
-     "minimos": {
-      "total": 5520.4
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3448
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2072.4
-      },
-      {
-       "id": "trabajo",
-       "importe": 700
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 6303.43,
      "neto": 27356.57,
@@ -25610,24 +22001,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4768.2,
-     "neto": 32631.8,
-     "modo": "conjunta",
-     "cuota_individual": 6797.95,
-     "cuota_conjunta": 4768.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7681.45,
      "neto": 29718.55,
@@ -25733,24 +22106,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4841.7,
-     "neto": 32558.3,
-     "modo": "conjunta",
-     "cuota_individual": 6827.64,
-     "cuota_conjunta": 4841.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -25883,27 +22238,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2828.06,
-     "neto": 34571.94,
-     "modo": "conjunta",
-     "cuota_individual": 6793.13,
-     "cuota_conjunta": 2828.06,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7675.83,
      "neto": 29724.17,
@@ -26009,24 +22343,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4797.5,
-     "neto": 32602.5,
-     "modo": "conjunta",
-     "cuota_individual": 6946.31,
-     "cuota_conjunta": 4797.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -26148,24 +22464,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4728.8,
-     "neto": 32671.2,
-     "modo": "conjunta",
-     "cuota_individual": 6648.87,
-     "cuota_conjunta": 4728.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7494.71,
      "neto": 29905.29,
@@ -26276,24 +22574,6 @@
        "id": "familias_monoparentales",
        "importe": 200
       }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4729.5,
-     "neto": 32670.5,
-     "modo": "conjunta",
-     "cuota_individual": 6661.75,
-     "cuota_conjunta": 4729.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
      ],
      "cuota_diferencial_deducciones": 0
     },
@@ -26410,24 +22690,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4872,
-     "neto": 32528,
-     "modo": "conjunta",
-     "cuota_individual": 6880.5,
-     "cuota_conjunta": 4872,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7745,
      "neto": 29655,
@@ -26533,24 +22795,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4754,
-     "neto": 32646,
-     "modo": "conjunta",
-     "cuota_individual": 6718.75,
-     "cuota_conjunta": 4754,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -26666,24 +22910,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4954.75,
-     "neto": 32445.25,
-     "modo": "conjunta",
-     "cuota_individual": 7071.75,
-     "cuota_conjunta": 4954.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7936.25,
      "neto": 29463.75,
@@ -26789,24 +23015,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4982.13,
-     "neto": 32417.87,
-     "modo": "conjunta",
-     "cuota_individual": 6985,
-     "cuota_conjunta": 4982.13,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -26925,24 +23133,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4739.15,
-     "neto": 32660.85,
-     "modo": "conjunta",
-     "cuota_individual": 6744.9,
-     "cuota_conjunta": 4739.15,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7604.25,
      "neto": 29795.75,
@@ -27048,24 +23238,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4439.06,
-     "neto": 32960.94,
-     "modo": "conjunta",
-     "cuota_individual": 6352.44,
-     "cuota_conjunta": 4439.06,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -27190,27 +23362,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4267,
-     "neto": 33133,
-     "modo": "conjunta",
-     "cuota_individual": 6617.5,
-     "cuota_conjunta": 4267,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "material_escolar_libros",
-       "importe": 360
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7482,
      "neto": 29918,
@@ -27316,24 +23467,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4629.1,
-     "neto": 32770.9,
-     "modo": "conjunta",
-     "cuota_individual": 6525.35,
-     "cuota_conjunta": 4629.1,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -27449,24 +23582,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4584.55,
-     "neto": 32815.45,
-     "modo": "conjunta",
-     "cuota_individual": 6726.57,
-     "cuota_conjunta": 4584.55,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7599.26,
      "neto": 29800.74,
@@ -27567,24 +23682,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2795.12,
-     "neto": 34604.88,
-     "modo": "conjunta",
-     "cuota_individual": 5639.5,
-     "cuota_conjunta": 2795.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -27690,24 +23787,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 2795.12,
-     "neto": 34604.88,
-     "modo": "conjunta",
-     "cuota_individual": 5639.5,
-     "cuota_conjunta": 2795.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7113,
      "neto": 30287,
@@ -27805,24 +23884,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 2360.72,
-     "neto": 35039.28,
-     "modo": "conjunta",
-     "cuota_individual": 5422.3,
-     "cuota_conjunta": 2360.72,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -27966,32 +24027,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 3109.88,
-     "neto": 34290.12,
-     "modo": "conjunta",
-     "cuota_individual": 6682.78,
-     "cuota_conjunta": 3109.88,
-     "minimos": {
-      "total": 5520.4
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3448
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2072.4
-      },
-      {
-       "id": "trabajo",
-       "importe": 652
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 7546.28,
      "neto": 29853.72,
@@ -28111,24 +24146,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6273.95,
-     "neto": 35801.05,
-     "modo": "conjunta",
-     "cuota_individual": 8527.7,
-     "cuota_conjunta": 6273.95,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9411.2,
      "neto": 32663.8,
@@ -28234,24 +24251,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 6295.83,
-     "neto": 35779.17,
-     "modo": "conjunta",
-     "cuota_individual": 8502.79,
-     "cuota_conjunta": 6295.83,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -28384,27 +24383,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4426.16,
-     "neto": 37648.84,
-     "modo": "conjunta",
-     "cuota_individual": 8555.61,
-     "cuota_conjunta": 4426.16,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9438.31,
      "neto": 32636.69,
@@ -28510,24 +24488,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 6368.5,
-     "neto": 35706.5,
-     "modo": "conjunta",
-     "cuota_individual": 8629.31,
-     "cuota_conjunta": 6368.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -28649,24 +24609,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6169.97,
-     "neto": 35905.03,
-     "modo": "conjunta",
-     "cuota_individual": 8355.04,
-     "cuota_conjunta": 6169.97,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9200.88,
      "neto": 32874.12,
@@ -28780,24 +24722,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6211.88,
-     "neto": 35863.12,
-     "modo": "conjunta",
-     "cuota_individual": 8368.13,
-     "cuota_conjunta": 6211.88,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9187.13,
      "neto": 32887.87,
@@ -28903,24 +24827,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 6377.75,
-     "neto": 35697.25,
-     "modo": "conjunta",
-     "cuota_individual": 8610.25,
-     "cuota_conjunta": 6377.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -29036,24 +24942,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6227.75,
-     "neto": 35847.25,
-     "modo": "conjunta",
-     "cuota_individual": 8448.5,
-     "cuota_conjunta": 6227.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9290.25,
      "neto": 32784.75,
@@ -29164,24 +25052,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6565.88,
-     "neto": 35509.12,
-     "modo": "conjunta",
-     "cuota_individual": 8824.88,
-     "cuota_conjunta": 6565.88,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9689.38,
      "neto": 32385.62,
@@ -29287,24 +25157,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 6604.75,
-     "neto": 35470.25,
-     "modo": "conjunta",
-     "cuota_individual": 8831.63,
-     "cuota_conjunta": 6604.75,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -29423,24 +25275,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6240.23,
-     "neto": 35834.77,
-     "modo": "conjunta",
-     "cuota_individual": 8469.98,
-     "cuota_conjunta": 6240.23,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9329.32,
      "neto": 32745.68,
@@ -29546,24 +25380,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 5847.8,
-     "neto": 36227.2,
-     "modo": "conjunta",
-     "cuota_individual": 8029.58,
-     "cuota_conjunta": 5847.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -29679,24 +25495,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6124.7,
-     "neto": 35950.3,
-     "modo": "conjunta",
-     "cuota_individual": 8319.2,
-     "cuota_conjunta": 6124.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9183.7,
      "neto": 32891.3,
@@ -29802,24 +25600,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 6079.73,
-     "neto": 35995.27,
-     "modo": "conjunta",
-     "cuota_individual": 8222.75,
-     "cuota_conjunta": 6079.73,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -29935,24 +25715,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6132.17,
-     "neto": 35942.83,
-     "modo": "conjunta",
-     "cuota_individual": 8386.2,
-     "cuota_conjunta": 6132.17,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9258.89,
      "neto": 32816.11,
@@ -30053,24 +25815,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 4104.12,
-     "neto": 37970.88,
-     "modo": "conjunta",
-     "cuota_individual": 7152.55,
-     "cuota_conjunta": 4104.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -30176,24 +25920,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4104.12,
-     "neto": 37970.88,
-     "modo": "conjunta",
-     "cuota_individual": 7152.55,
-     "cuota_conjunta": 4104.12,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 8626.05,
      "neto": 33448.95,
@@ -30291,24 +26017,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 3669.72,
-     "neto": 38405.28,
-     "modo": "conjunta",
-     "cuota_individual": 6935.35,
-     "cuota_conjunta": 3669.72,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -30452,32 +26160,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 4909.75,
-     "neto": 37165.25,
-     "modo": "conjunta",
-     "cuota_individual": 8482.65,
-     "cuota_conjunta": 4909.75,
-     "minimos": {
-      "total": 5520.4
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3448
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2072.4
-      },
-      {
-       "id": "trabajo",
-       "importe": 558.5
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 9346.15,
      "neto": 32728.85,
@@ -30597,24 +26279,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 8003.7,
-     "neto": 38746.3,
-     "modo": "conjunta",
-     "cuota_individual": 10257.45,
-     "cuota_conjunta": 8003.7,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 11140.95,
      "neto": 35609.05,
@@ -30720,24 +26384,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 8015.6,
-     "neto": 38734.4,
-     "modo": "conjunta",
-     "cuota_individual": 10232.54,
-     "cuota_conjunta": 8015.6,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -30870,27 +26516,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6188.63,
-     "neto": 40561.37,
-     "modo": "conjunta",
-     "cuota_individual": 10318.08,
-     "cuota_conjunta": 6188.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-      {
-       "id": "cuidado_descendientes_hasta_25",
-       "importe": 1800
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 11200.78,
      "neto": 35549.22,
@@ -30996,24 +26621,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 8051.5,
-     "neto": 38698.5,
-     "modo": "conjunta",
-     "cuota_individual": 10312.31,
-     "cuota_conjunta": 8051.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -31135,24 +26742,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 7899.72,
-     "neto": 38850.28,
-     "modo": "conjunta",
-     "cuota_individual": 10084.79,
-     "cuota_conjunta": 7899.72,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 10930.63,
      "neto": 35819.37,
@@ -31258,24 +26847,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 7918.25,
-     "neto": 38831.75,
-     "modo": "conjunta",
-     "cuota_individual": 10074.5,
-     "cuota_conjunta": 7918.25,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -31391,24 +26962,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 8107.5,
-     "neto": 38642.5,
-     "modo": "conjunta",
-     "cuota_individual": 10340,
-     "cuota_conjunta": 8107.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 11204.5,
      "neto": 35545.5,
@@ -31514,24 +27067,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 7957.5,
-     "neto": 38792.5,
-     "modo": "conjunta",
-     "cuota_individual": 10178.25,
-     "cuota_conjunta": 7957.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -31647,24 +27182,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 8319,
-     "neto": 38431,
-     "modo": "conjunta",
-     "cuota_individual": 10578,
-     "cuota_conjunta": 8319,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 11442.5,
      "neto": 35307.5,
@@ -31770,24 +27287,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 8451.38,
-     "neto": 38298.62,
-     "modo": "conjunta",
-     "cuota_individual": 10678.25,
-     "cuota_conjunta": 8451.38,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -31906,24 +27405,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 7965.3,
-     "neto": 38784.7,
-     "modo": "conjunta",
-     "cuota_individual": 10195.05,
-     "cuota_conjunta": 7965.3,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 11054.4,
      "neto": 35695.6,
@@ -32029,24 +27510,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 7526.13,
-     "neto": 39223.87,
-     "modo": "conjunta",
-     "cuota_individual": 9707.91,
-     "cuota_conjunta": 7526.13,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -32162,24 +27625,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 7826.4,
-     "neto": 38923.6,
-     "modo": "conjunta",
-     "cuota_individual": 10020.9,
-     "cuota_conjunta": 7826.4,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 10885.4,
      "neto": 35864.6,
@@ -32285,24 +27730,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 7783.5,
-     "neto": 38966.5,
-     "modo": "conjunta",
-     "cuota_individual": 9943.15,
-     "cuota_conjunta": 7783.5,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -32418,24 +27845,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 7791.8,
-     "neto": 38958.2,
-     "modo": "conjunta",
-     "cuota_individual": 10111.82,
-     "cuota_conjunta": 7791.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 10984.51,
      "neto": 35765.49,
@@ -32536,24 +27945,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 5601.7,
-     "neto": 41148.3,
-     "modo": "conjunta",
-     "cuota_individual": 8788.8,
-     "cuota_conjunta": 5601.7,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -32659,24 +28050,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 5601.7,
-     "neto": 41148.3,
-     "modo": "conjunta",
-     "cuota_individual": 8788.8,
-     "cuota_conjunta": 5601.7,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 10262.3,
      "neto": 36487.7,
@@ -32774,24 +28147,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 5167.3,
-     "neto": 41582.7,
-     "modo": "conjunta",
-     "cuota_individual": 8571.6,
-     "cuota_conjunta": 5167.3,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -32935,32 +28290,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 6709.63,
-     "neto": 40040.37,
-     "modo": "conjunta",
-     "cuota_individual": 10282.53,
-     "cuota_conjunta": 6709.63,
-     "minimos": {
-      "total": 5520.4
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3448
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2072.4
-      },
-      {
-       "id": "trabajo",
-       "importe": 465
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 11146.03,
      "neto": 35603.97,
@@ -33080,24 +28409,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11463.2,
-     "neto": 44636.8,
-     "modo": "conjunta",
-     "cuota_individual": 13716.95,
-     "cuota_conjunta": 11463.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14600.45,
      "neto": 41499.55,
@@ -33203,24 +28514,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 11475.1,
-     "neto": 44624.9,
-     "modo": "conjunta",
-     "cuota_individual": 13724.04,
-     "cuota_conjunta": 11475.1,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -33336,24 +28629,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11513.58,
-     "neto": 44586.42,
-     "modo": "conjunta",
-     "cuota_individual": 13858.97,
-     "cuota_conjunta": 11513.58,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14741.67,
      "neto": 41358.33,
@@ -33459,24 +28734,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 11458,
-     "neto": 44642,
-     "modo": "conjunta",
-     "cuota_individual": 13769.81,
-     "cuota_conjunta": 11458,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -33595,24 +28852,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11359.22,
-     "neto": 44740.78,
-     "modo": "conjunta",
-     "cuota_individual": 13544.29,
-     "cuota_conjunta": 11359.22,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14390.13,
      "neto": 41709.87,
@@ -33718,24 +28957,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 11331,
-     "neto": 44769,
-     "modo": "conjunta",
-     "cuota_individual": 13487.25,
-     "cuota_conjunta": 11331,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -33851,24 +29072,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11567,
-     "neto": 44533,
-     "modo": "conjunta",
-     "cuota_individual": 13799.5,
-     "cuota_conjunta": 11567,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14664,
      "neto": 41436,
@@ -33974,24 +29177,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 11417,
-     "neto": 44683,
-     "modo": "conjunta",
-     "cuota_individual": 13658.53,
-     "cuota_conjunta": 11417,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -34107,24 +29292,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11825.25,
-     "neto": 44274.75,
-     "modo": "conjunta",
-     "cuota_individual": 14111.75,
-     "cuota_conjunta": 11825.25,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14976.25,
      "neto": 41123.75,
@@ -34230,24 +29397,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 12144.63,
-     "neto": 43955.37,
-     "modo": "conjunta",
-     "cuota_individual": 14371.5,
-     "cuota_conjunta": 12144.63,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -34366,24 +29515,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11415.45,
-     "neto": 44684.55,
-     "modo": "conjunta",
-     "cuota_individual": 13645.2,
-     "cuota_conjunta": 11415.45,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14504.55,
      "neto": 41595.45,
@@ -34489,24 +29620,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 10882.78,
-     "neto": 45217.22,
-     "modo": "conjunta",
-     "cuota_individual": 13064.56,
-     "cuota_conjunta": 10882.78,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -34622,24 +29735,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11229.8,
-     "neto": 44870.2,
-     "modo": "conjunta",
-     "cuota_individual": 13424.3,
-     "cuota_conjunta": 11229.8,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14288.8,
      "neto": 41811.2,
@@ -34745,24 +29840,6 @@
       "ascendientes": 0
      },
      "reduccion_conjunta": 2150,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 11229.2,
-     "neto": 44870.8,
-     "modo": "conjunta",
-     "cuota_individual": 13412.65,
-     "cuota_conjunta": 11229.2,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
      "deducciones": [
 
      ],
@@ -34878,24 +29955,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 11319.85,
-     "neto": 44780.15,
-     "modo": "conjunta",
-     "cuota_individual": 13707.97,
-     "cuota_conjunta": 11319.85,
-     "minimos": {
-      "total": 14650,
-      "contribuyente": 5550,
-      "descendientes": 9100,
-      "ascendientes": 0
-     },
-     "reduccion_conjunta": 3400,
-     "deducciones": [
-
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 14580.66,
      "neto": 41519.34,
@@ -34996,24 +30055,6 @@
       {
        "id": "descendientes",
        "importe": 682
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 8874.2,
-     "neto": 47225.8,
-     "modo": "conjunta",
-     "cuota_individual": 12061.3,
-     "cuota_conjunta": 8874.2,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -35119,24 +30160,6 @@
      ],
      "cuota_diferencial_deducciones": 0
     },
-    "pareja-con-3-hijos": {
-     "irpf": 8874.2,
-     "neto": 47225.8,
-     "modo": "conjunta",
-     "cuota_individual": 12061.3,
-     "cuota_conjunta": 8874.2,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 2947
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
     "base": {
      "irpf": 13534.8,
      "neto": 42565.2,
@@ -35234,24 +30257,6 @@
       {
        "id": "descendientes",
        "importe": 803
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 8439.8,
-     "neto": 47660.2,
-     "modo": "conjunta",
-     "cuota_individual": 11844.1,
-     "cuota_conjunta": 8439.8,
-     "minimos": {
-      "total": 0
-     },
-     "reduccion_conjunta": 4896,
-     "deducciones": [
-      {
-       "id": "descendientes",
-       "importe": 3381.4
       }
      ],
      "cuota_diferencial_deducciones": 0
@@ -35387,32 +30392,6 @@
       {
        "id": "minimo_familiar",
        "importe": 483
-      },
-      {
-       "id": "trabajo",
-       "importe": 400
-      }
-     ],
-     "cuota_diferencial_deducciones": 0
-    },
-    "pareja-con-3-hijos": {
-     "irpf": 10429.08,
-     "neto": 45670.92,
-     "modo": "conjunta",
-     "cuota_individual": 14001.98,
-     "cuota_conjunta": 10429.08,
-     "minimos": {
-      "total": 5520.4
-     },
-     "reduccion_conjunta": 0,
-     "deducciones": [
-      {
-       "id": "minimo_personal",
-       "importe": 3448
-      },
-      {
-       "id": "minimo_familiar",
-       "importe": 2072.4
       },
       {
        "id": "trabajo",
