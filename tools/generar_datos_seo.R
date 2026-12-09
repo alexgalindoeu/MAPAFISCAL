@@ -398,10 +398,9 @@ EJ_NETO <- 2026
 IMPORTES_ANUALES <- c(seq(15000, 50000, by = 1000), seq(55000, 100000, by = 5000))
 MENSUALES <- c(1200, 1500, 1800, 2000, 2500, 3000)
 IMPORTES_NETO <- sort(unique(c(IMPORTES_ANUALES, MENSUALES * 12, MENSUALES * 14)))
-# Importes con página por territorio (los más buscados; los demás, solo la nacional).
-IMPORTES_TERRITORIO <- c(15000, 16800, 18000, 20000, 21000, 21600, 22000, 24000, 25000, 25200,
-                         26000, 28000, 30000, 32000, 35000, 36000, 40000, 42000, 45000, 50000,
-                         60000, 70000, 80000, 100000)
+# Importes con página por territorio: todos los de la nacional (las que no están en
+# tools/seo_demanda.json salen con noindex y fuera del sitemap).
+IMPORTES_TERRITORIO <- IMPORTES_NETO
 stopifnot(all(IMPORTES_TERRITORIO %in% IMPORTES_NETO))
 
 # sueldo_neto() lee los parámetros en cada llamada; aquí se leen una vez por territorio.

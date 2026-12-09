@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { generar } from "../tools/generar_paginas_seo.mjs";
+import { SLUG } from "../tools/seo_comun.mjs";
 
 const require = createRequire(import.meta.url);
 const motor = require("../web/js/irpfsim.js");
@@ -40,6 +41,24 @@ test("se generan todas las páginas, pero solo las de seo_demanda.json van al si
   for (const r of todas) assert.equal(/content="noindex, follow"/.test(ficheros.get(r)), !demanda.includes("/" + r.replace(/index.html$/, "")), r);
   assert.match(ficheros.get("comparar-sueldo/index.html"), /href="\/sueldo-neto\/"/);
   assert.match(ficheros.get("irpf/index.html"), /href="\/sueldo-neto\/">Sueldo neto/, "enlace en el pie");
+});
+
+test("los sueldos que antes no tenían territorios ya los tienen, con noindex y fuera del sitemap", () => {
+  const nuevos = [14400, 16000, 17000, 19000, 23000, 27000, 29000, 31000, 33000, 34000, 37000, 38000, 39000, 41000, 43000, 44000, 46000, 47000, 48000, 49000, 55000, 65000, 75000, 85000, 90000, 95000];
+  const mapa = ficheros.get("sitemap.xml");
+  const demanda = require("../tools/seo_demanda.json").sueldo_neto;
+  for (const b of nuevos) {
+    const nac = ficheros.get(`sueldo-neto/${b}/index.html`);
+    for (const c of Object.keys(D.sueldos[String(b)].territorios)) {
+      const slug = SLUG[c], ruta = `/sueldo-neto/${b}/${slug}/`;
+      const html = ficheros.get(`sueldo-neto/${b}/${slug}/index.html`);
+      assert.ok(html, `existe ${ruta}`);
+      assert.ok(nac.includes(`href="${ruta}"`), `${ruta} enlazada desde su sueldo`);
+      if (demanda.includes(ruta)) continue;
+      assert.match(html, /<meta name="robots" content="noindex, follow">/, ruta);
+      assert.ok(!mapa.includes(`https://mapafiscal.es${ruta}</loc>`), `${ruta} fuera del sitemap`);
+    }
+  }
 });
 
 test("la página de un territorio trae neto, desglose, comparación, vecinos y FAQ", () => {
