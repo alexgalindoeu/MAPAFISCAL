@@ -1797,8 +1797,10 @@
   // (p. ej. de herramientas.js) navega sola por #<nombre>. Al mostrar una vista se dispara
   // «mapafiscal:vista» con { vista } para que su código la pinte.
   const VISTAS = [...document.querySelectorAll("main section.vista[id^='v-']")].map(s => s.id.slice(2));
+  // El título de la vista inicial es el estático de index.html (el que indexa Google): el JS no lo cambia.
+  const TITULO_INICIO = document.title;
   const TITULOS_VISTA = {
-    inicio: () => "Mapafiscal: tu IRPF en los 19 territorios fiscales",
+    inicio: () => TITULO_INICIO,
     calculadora: () => `Calculadora del IRPF ${P.ejercicio} | Mapafiscal`,
     comparar: () => "Comparar territorios | Mapafiscal",
     clientes: () => "Mis clientes | Mapafiscal",

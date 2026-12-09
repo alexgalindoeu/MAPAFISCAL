@@ -60,6 +60,26 @@ test("cada página tiene una meta description no vacía", () => {
     assert.match(cuerpo, /<meta name="description" content="[^"]+"/, ruta);
 });
 
+// Google recorta en torno a 155-160 caracteres: se exige lo mismo a todas las páginas.
+const MAX_DESCRIPCION = 160;
+test(`la meta description no pasa de ${MAX_DESCRIPCION} caracteres`, () => {
+  const largas = [];
+  for (const { ruta, cuerpo } of PAGINAS) {
+    const d = decodificar((cuerpo.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+    if (d.length > MAX_DESCRIPCION) largas.push(`${ruta} (${d.length})`);
+  }
+  assert.deepEqual(largas, []);
+});
+
+test("las páginas de contenido llevan el enlace «Saltar al contenido» hacia un destino que existe", () => {
+  const sin = [];
+  for (const { ruta, cuerpo } of PAGINAS) {
+    if (!/class="pagina-seo"/.test(cuerpo) && ruta !== "index.html") continue;
+    if (!/class="salto-contenido" href="#contenido-principal"/.test(cuerpo) || !/id="contenido-principal"/.test(cuerpo)) sin.push(ruta);
+  }
+  assert.deepEqual(sin, []);
+});
+
 test("cada página tiene un único <h1>", () => {
   for (const { ruta, cuerpo } of PAGINAS)
     assert.equal((cuerpo.match(/<h1[\s>]/gi) || []).length, 1, ruta);

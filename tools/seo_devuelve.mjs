@@ -170,7 +170,7 @@ function paginaTerritorio(sit, t, d, conDeducciones, generado) {
       [`¿De dónde sale la cifra?`, exp],
       [`¿Es mi caso exacto?`, `No: es un hogar tipo. ${S.hogar(euros(+med) + " brutos", d)} Para tu caso, usa la calculadora gratuita de Mapafiscal.`]
     ];
-    description = `En ${nombre}, ${S.que} rebaja el IRPF de 2025 en ${eurosExactos(a)} con ${euros(+med)} brutos. Cálculo con el motor de Mapafiscal, a tres sueldos, y comparativa de los 19 territorios.`;
+    description = `En ${nombre}, ${S.que} rebaja el IRPF de 2025 en ${eurosExactos(a)} con ${euros(+med)} brutos. Compara los 19 territorios.`;
   } else {
     const txt = `Para ${nombre} todavía no damos una cifra de este caso: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial. La calculadora te da tu caso con la normativa de ${nombre}.`;
     cuerpo = `<div class="tarjeta"><p>${esc(txt)}</p></div>`;
@@ -222,7 +222,7 @@ function paginaHub(sit, ts, d, generado) {
   return { ruta: ruta(sit), indexable: true, html: layout({
     jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
     title: tituloQueQuepa(`¿Cuánto me devuelve Hacienda por ${S.corto}? (Renta 2025)`, `Devolución por ${S.corto}: los 19 territorios (Renta 2025)`, `Devolución por ${S.corto} (Renta 2025)`),
-    description: `${resumen} Tabla de los 19 territorios fiscales a tres sueldos.`,
+    description: resumen.replace("rebaja la cuota del IRPF", "rebaja el IRPF").replace(", según el territorio.", "."),
     canonical: ruta(sit), breadcrumb: migasHtml(migas), main, generado
   }) };
 }
@@ -238,7 +238,7 @@ function paginaIndice(d, generado) {
   return { ruta: HUB, indexable: true, html: layout({
     jsonld: [jsonLdMigas(migas)],
     title: "¿Cuánto me devuelve Hacienda por…? Situaciones del IRPF 2025",
-    description: "Cuánto rebaja el IRPF de 2025 tener un hijo, ser familia numerosa, vivir de alquiler, una hipoteca anterior a 2013, una discapacidad o un donativo, en los 19 territorios.",
+    description: "Cuánto rebaja el IRPF de 2025 un hijo, familia numerosa, alquiler, una hipoteca anterior a 2013, discapacidad o un donativo, en los 19 territorios.",
     canonical: HUB, breadcrumb: migasHtml(migas), main, generado
   }) };
 }

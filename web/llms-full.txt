@@ -40,7 +40,7 @@ Además de las estatales, Andalucía tiene deducciones autonómicas propias que 
 ## Deducciones autonómicas de Andalucía en la renta 2025
 
 URL: https://mapafiscal.es/irpf/andalucia/deducciones/
-Actualizado el 2026-12-06
+Actualizado el 2026-12-09
 
 En resumen: Andalucía tiene en la renta de 2025 (la que se presenta en 2026) estas 13 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento, adopción de hijos o acogimiento familiar de menores y cantidades invertidas en el alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
 
@@ -98,7 +98,7 @@ Además de las estatales, Aragón tiene deducciones autonómicas propias que se 
 ## Deducciones autonómicas de Aragón en la renta 2025
 
 URL: https://mapafiscal.es/irpf/aragon/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: Aragón tiene en la renta de 2025 (la que se presenta en 2026) estas 4 deducciones autonómicas con importe publicado en Mapafiscal (mayores de 70 años y residencia en determinados municipios, entre otras). La tabla recoge la cuantía y el límite de cada una.
 
@@ -388,7 +388,7 @@ Además de las estatales, Cataluña tiene deducciones autonómicas propias que s
 ## Deducciones autonómicas de Cataluña en la renta 2025
 
 URL: https://mapafiscal.es/irpf/cataluna/deducciones/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 En resumen: Cataluña tiene en la renta de 2025 (la que se presenta en 2026) estas 6 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento o adopción de un hijo o de una hija o por acogimiento familiar y alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
 
@@ -477,7 +477,7 @@ Además de las estatales, Galicia tiene deducciones autonómicas propias que se 
 ## Deducciones autonómicas de Galicia en la renta 2025
 
 URL: https://mapafiscal.es/irpf/galicia/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: Galicia tiene en la renta de 2025 (la que se presenta en 2026) estas 5 deducciones autonómicas con importe publicado en Mapafiscal (familias con dos hijos e hijas y alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
 
@@ -535,7 +535,7 @@ Además de las estatales, la Comunidad de Madrid tiene deducciones autonómicas 
 ## Deducciones autonómicas de la Comunidad de Madrid en la renta 2025
 
 URL: https://mapafiscal.es/irpf/madrid/deducciones/
-Actualizado el 2026-12-01
+Actualizado el 2026-12-09
 
 En resumen: La Comunidad de Madrid tiene en la renta de 2025 (la que se presenta en 2026) estas 23 deducciones autonómicas con importe publicado en Mapafiscal (arrendamiento de la vivienda habitual y nacimiento o adopción de hijos, entre otras). La tabla recoge la cuantía y el límite de cada una.
 
@@ -752,7 +752,7 @@ Entre otras, por descendientes (682 € el primer hijo en 2026, más 394 € si 
 ## Deducciones del IRPF de Bizkaia 2025
 
 URL: https://mapafiscal.es/irpf/bizkaia/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: esta página recoge 10 deducciones forales de Bizkaia para la renta de 2025 (minoración general de la cuota y descendientes, entre otras), cada una con su importe, sus requisitos y su norma oficial.
 
@@ -810,7 +810,7 @@ Entre otras, por descendientes (682 € el primer hijo en 2026, más 394 € si 
 ## Deducciones del IRPF de Gipuzkoa 2025
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: esta página recoge 10 deducciones forales de Gipuzkoa para la renta de 2025 (minoración general de la cuota y descendientes, entre otras), cada una con su importe, sus requisitos y su norma oficial.
 
@@ -868,7 +868,7 @@ Entre otras, por descendientes (735 € el primer hijo en 2026, más 425 € si 
 ## Deducciones del IRPF de Araba/Álava 2025
 
 URL: https://mapafiscal.es/irpf/araba-alava/deducciones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 En resumen: esta página recoge 8 deducciones forales de Araba/Álava para la renta de 2025 (minoración general de la cuota y descendientes, entre otras), cada una con su importe, sus requisitos y su norma oficial.
 
@@ -926,14 +926,14 @@ Entre otras, por mínimo personal y familiar, por rendimientos del trabajo, por 
 ## Deducciones del IRPF de Navarra 2025
 
 URL: https://mapafiscal.es/irpf/navarra/deducciones/
-Actualizado el 2026-12-02
+Actualizado el 2026-12-09
 
 En resumen: esta página recoge 4 deducciones forales de Navarra para la renta de 2025 (mínimo personal y inversión en vivienda habitual, entre otras), cada una con su importe, sus requisitos y su norma oficial.
 
 ## IRPF por comunidades autónomas (2025): estatal y autonómico en los 19 territorios
 
 URL: https://mapafiscal.es/irpf/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 En resumen: con 30.000 € brutos al año, el IRPF de 2025 va de 4.547 € en Bizkaia a 4.961 € en Cataluña; la media de los 19 territorios es de 4.752 €. En las comunidades de régimen común el tipo máximo, sumadas la escala estatal y la autonómica, va del 45 % al 54 %.
 
@@ -952,7 +952,7 @@ No en el mismo sentido: tienen su propio IRPF foral completo, con su tarifa y su
 ## ¿Dónde se paga menos IRPF en España? (2025)
 
 URL: https://mapafiscal.es/comparar-sueldo/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Comparativas del IRPF en los 19 territorios fiscales de España para varios sueldos de referencia. Una persona declarante, 40 años, un único rendimiento del trabajo de 12 pagas, sin cónyuge ni hijos, sin vivienda ni deducciones autonómicas. Cotización a la Seguridad Social del trabajador según la orden de cotización del ejercicio (contrato indefinido, con la base máxima y la cotización de solidaridad). No es una liquidación oficial ni tiene en cuenta tu situación real.
 
@@ -966,7 +966,7 @@ En resumen: con 30.000 € brutos al año, el IRPF de 2025 va de 4.546,68 € en
 ## Tramos del IRPF 2025 y 2026: escala estatal y autonómica
 
 URL: https://mapafiscal.es/guias/tramos-irpf-2025-2026/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 En resumen: la escala estatal del IRPF 2025 y 2026 (la misma que en 2024) tiene 6 tramos: hasta 12.450 € al 9,5 %, de 12.450 € a 20.200 € al 12 %, de 20.200 € a 35.200 € al 15 %, de 35.200 € a 60.000 € al 18,5 %, de 60.000 € a 300.000 € al 22,5 % y desde 300.000 € al 24,5 %. A cada tramo se suma el de la escala autonómica: con 30.000 € de base liquidable pagas 3.582,75 € de parte estatal y 6.729,68 € en total en Madrid, antes del mínimo. El tipo máximo va del 45 % de Madrid al 54 % de Comunidad Valenciana.
 
@@ -1017,7 +1017,7 @@ En la base del ahorro, con tramos del 19 % al 30 % (partes estatal y autonómica
 ## Escala del IRPF 2024: tramos y tipos estatales
 
 URL: https://mapafiscal.es/guias/escala-irpf-2024/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 En resumen: la escala estatal del IRPF de 2024 tiene 6 tramos, del 9,5 % al 24,5 %, y es la misma que en 2025 y 2026. La parte autonómica depende de cada comunidad.
 
@@ -1040,7 +1040,7 @@ No. Mapafiscal calcula los ejercicios 2025 y 2026. Las escalas autonómicas de 2
 ## Mínimo personal y familiar del IRPF (2025)
 
 URL: https://mapafiscal.es/guias/minimo-personal-familiar/
-Actualizado el 2026-11-25
+Actualizado el 2026-12-09
 
 En resumen: el mínimo personal del IRPF de 2025 es de 5.550 € (6.700 € desde los 65 años) y se suman 2.400 € por el primer hijo, 2.700 € por el segundo y 4.000 € por el tercero, tanto en el gravamen estatal como en el autonómico, salvo en las comunidades con importes propios.
 
@@ -1067,7 +1067,7 @@ Se reparte a partes iguales entre los progenitores que convivan con el hijo y te
 ## Cuánto desgrava un plan de pensiones: límite y ahorro por sueldo
 
 URL: https://mapafiscal.es/guias/plan-pensiones-desgravar/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 En resumen: un plan de pensiones desgrava hasta 1.500 € al año (límite de aportación propia, 10.000 € con plan de empleo); con un sueldo de 30.000 € en Madrid, aportar 1.500 € te ahorra 417 € de IRPF en 2026.
 
@@ -1094,7 +1094,7 @@ Puedes aportar más, pero solo reduce la base lo que esté dentro del límite. C
 ## Deducción por donativos y donaciones en el IRPF
 
 URL: https://mapafiscal.es/guias/deduccion-donativos/
-Actualizado el 2026-12-08
+Actualizado el 2026-12-09
 
 En resumen: la deducción por donativos a ONG y fundaciones de la Ley 49/2002 es del 80 % de los primeros 250 € donados al año y del 40 % del resto (45 % si es recurrente), con un límite del 10 % de la base liquidable. Donar 150 € te rebaja el IRPF en 120 € y donar 500 €, en 300 €.
 
@@ -1125,7 +1125,7 @@ Sí: la base de la deducción no puede pasar del 10 % de tu base liquidable. Y l
 ## ¿Estoy obligado a hacer la declaración de la renta?
 
 URL: https://mapafiscal.es/guias/obligacion-declarar-renta/
-Actualizado el 2026-11-21
+Actualizado el 2026-12-09
 
 En resumen: en la renta de 2025 no tienes que declarar si solo cobras un sueldo de hasta 22.000 € de un pagador, o de hasta 15.876 € si el segundo pagador y siguientes suman más de 1.500 €.
 
@@ -1144,7 +1144,7 @@ Sí, si te han retenido más de lo que te corresponde: solo así te devuelven la
 ## Campaña de la renta: cuándo empieza y fechas clave
 
 URL: https://mapafiscal.es/guias/calendario-renta/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 En resumen: la declaración de la renta 2025 fue del 8 de abril al 30 de junio de 2026; para domiciliar el pago, hasta el 25 de junio de 2026, y el segundo plazo, hasta el 5 de noviembre de 2026. La próxima campaña, la de la renta 2026, se presenta en 2027; sus fechas aún no se han publicado en el BOE.
 
@@ -1179,7 +1179,7 @@ Sí: el 60 % al presentar y el 40 % hasta el 5 de noviembre de 2026, sin interes
 ## 12 o 14 pagas: cuánto cobras al mes con el mismo sueldo
 
 URL: https://mapafiscal.es/guias/12-o-14-pagas/
-Actualizado el 2026-11-21
+Actualizado el 2026-12-09
 
 En resumen: con el mismo bruto anual el neto del año no cambia: con 30.000 € en Madrid son 1.954,33 € al mes en 12 pagas o 1.675,14 € por paga en 14.
 
@@ -1202,7 +1202,7 @@ Porque la retención se calcula sobre todo lo que cobras en el año y se aplica 
 ## Tipo marginal y tipo medio del IRPF: en qué se diferencian
 
 URL: https://mapafiscal.es/guias/tipo-marginal-y-tipo-medio/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 En resumen: el tipo marginal es lo que pagas por el último euro; el medio, el IRPF total entre lo que ganas. Con 30.000 € en Madrid: marginal del 27,8 % y medio del 15,3 %. Cambiar de tramo nunca reduce el neto.
 
@@ -1225,7 +1225,7 @@ No. En régimen común la mitad estatal es igual, pero cada comunidad fija su es
 ## Cambiar de comunidad: dónde haces la renta y cuánto cambia
 
 URL: https://mapafiscal.es/guias/cambiar-de-comunidad-irpf/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 En resumen: te corresponde la comunidad en la que pasas más días del año (art. 72 de la Ley del IRPF). Con 30.000 € brutos, la cuota va de 4.546,68 € en Bizkaia a 4.960,61 € en Cataluña.
 
@@ -1248,7 +1248,7 @@ Con 30.000 € brutos y el supuesto de la tabla, de 4.546,68 € en Bizkaia a 4.
 ## Guías del IRPF
 
 URL: https://mapafiscal.es/guias/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Lo esencial de la renta explicado con las cifras oficiales de cada año y su norma: tramos, mínimos, deducciones y fechas. Cada guía responde con la cifra exacta, sacada de los parámetros normativos y del motor de Mapafiscal, y enlaza con la calculadora para que lo apliques a tu caso.
 
@@ -1278,7 +1278,7 @@ Sí: las cuotas de socio son donativos. Y si mantienes el importe tres años seg
 ## Cómo tributa la vivienda en el IRPF: vivir, tener, alquilar y vender
 
 URL: https://mapafiscal.es/vivienda/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 En resumen: la vivienda habitual no tributa por tenerla; una segunda vivienda imputa el 1,1 % o el 2 % del valor catastral; el alquiler es rendimiento del capital inmobiliario y la venta, ganancia patrimonial en la base del ahorro.
 
@@ -1301,7 +1301,7 @@ No. La reducción del art. 23.2 de la Ley del IRPF es solo para inmuebles arrend
 ## Segunda vivienda en el IRPF: la imputación de rentas inmobiliarias
 
 URL: https://mapafiscal.es/vivienda/segunda-vivienda/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 En resumen: se imputa el 2 % del valor catastral, o el 1,1 % si está revisado, como renta general. Con 80.000 € de valor catastral y 30.000 € de sueldo en Madrid, el IRPF sube 244,64 € o 444,80 € al año.
 
@@ -1324,7 +1324,7 @@ No. Se imputa en proporción a los días del año en que la vivienda ha estado a
 ## Alquiler por temporadas en el IRPF: rendimiento e imputación
 
 URL: https://mapafiscal.es/vivienda/alquiler-por-temporadas/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 En resumen: los días alquilados son rendimiento del capital inmobiliario y los días vacíos, imputación de rentas. Solo el alquiler de vivienda del inquilino tiene reducción: con 9.600 € de alquiler el IRPF sube 834 € como vivienda y 1.668 € como temporada.
 
@@ -1351,7 +1351,7 @@ Los necesarios para obtener el alquiler: IBI, comunidad, seguro, suministros a t
 ## Vender una vivienda: cuánto IRPF se paga por la ganancia
 
 URL: https://mapafiscal.es/vivienda/venta-vivienda/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 En resumen: tributa la ganancia, no el precio, en la base del ahorro. Comprar a 150.000 € y vender a 220.000 € sube el IRPF del año 14.980 €, salvo exención por reinversión o por tener más de 65 años.
 
@@ -1378,7 +1378,7 @@ No por la venta de su vivienda habitual: esa ganancia está exenta (art. 33.4.b 
 ## Vender un piso alquilado: la amortización y el IRPF
 
 URL: https://mapafiscal.es/vivienda/vender-piso-alquilado/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 En resumen: la amortización de los años de alquiler se resta del valor de adquisición (art. 35.1 de la Ley y art. 40 del Reglamento), así que la ganancia es mayor que la diferencia de precios. Sin ella, vender a 220.000 € lo comprado a 150.000 € añade 14.980 € al IRPF.
 
@@ -1507,7 +1507,7 @@ En Bizkaia: 25.575 € netos al año, 548 € más que en Cataluña, donde menos
 ## Sueldo bruto entre 12 y 14 pagas: cuánto es al mes (2026)
 
 URL: https://mapafiscal.es/sueldo-mensual/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Cuánto es al mes tu sueldo bruto anual en 12 o en 14 pagas, en bruto (una división) y en neto con el IRPF y la Seguridad Social de 2026, en Madrid y de media en los 19 territorios fiscales.
 
@@ -1550,7 +1550,7 @@ Se divide entre 15: 30.000 € son 2.000 € brutos por paga y unos 1.563,47 €
 ## Rescate del plan de pensiones 2026: cuánto tributa en cada comunidad
 
 URL: https://mapafiscal.es/rescate-plan-pensiones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 El IRPF de cobrar tu plan de pensiones de una vez, como renta o de forma mixta. Con 60.000 € (la mitad aportada hasta 2006) y una pensión de 15.000 €, va de 16.333 € en Comunidad de Madrid a 17.749 € en Extremadura, eligiendo la mejor forma.
 
@@ -1573,7 +1573,7 @@ Depende de cuánto tengas antes y después de 2007 y de tus otros ingresos. Resc
 ## Comparar dos ofertas de trabajo: qué sueldo te deja más neto (2026)
 
 URL: https://mapafiscal.es/comparar-ofertas/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Pon el bruto anual, el territorio y las pagas de cada oferta (y, si quieres, tu aportación a un plan de empleo) y compara lado a lado el neto anual y mensual, el IRPF, las cotizaciones y el tipo medio.
 
@@ -1600,7 +1600,7 @@ Sí: la herramienta crea un enlace con las dos ofertas. Quien lo abra verá las 
 ## IRPF 2025 frente a 2026: el mismo sueldo en los dos ejercicios
 
 URL: https://mapafiscal.es/irpf-2025-vs-2026/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Cuánto cambian tu IRPF y tu neto de un año a otro con el mismo sueldo, y qué conceptos cambian: mínimos, escalas, la deducción del SMI y las cotizaciones, con la cifra de cada ejercicio sacada de la normativa.
 
@@ -1627,7 +1627,7 @@ La renta de 2025 se presenta en la primavera de 2026; la de 2026, en 2027. Hasta
 ## Tipo marginal real: de cada 100 € más, ¿cuánto te queda? (2026)
 
 URL: https://mapafiscal.es/tipo-marginal-real/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Cuánto llega a tu bolsillo de cada 100 € brutos más, con el IRPF y la Seguridad Social juntos, de 12.000 € a 120.000 € al año, y dónde están los saltos y por qué.
 
@@ -1654,7 +1654,7 @@ Con el motor de Mapafiscal: para cada sueldo, el neto con 100 € brutos más me
 ## Declaración conjunta o individual 2026: cuál os conviene
 
 URL: https://mapafiscal.es/declaracion-conjunta/
-Actualizado el 2026-11-20
+Actualizado el 2026-12-09
 
 Con un sueldo de 30.000 € y la pareja sin ingresos, la conjunta ahorra 945 € en Comunidad de Madrid. Deja de compensar cuando el segundo sueldo pasa de unos 15.900 €.
 
@@ -1677,7 +1677,7 @@ No juntos: la ley solo reconoce como unidad familiar al matrimonio. Uno de los d
 ## Dos pagadores 2026: ¿tengo que declarar y me sale a pagar?
 
 URL: https://mapafiscal.es/dos-pagadores/
-Actualizado el 2026-11-14
+Actualizado el 2026-12-09
 
 Con 24.000 € repartidos entre dos empresas (70/30), estás obligado a declarar y te sale a pagar 3.038 € en Comunidad de Madrid.
 
@@ -1700,7 +1700,7 @@ Sí. La prestación por desempleo es rendimiento del trabajo y el SEPE es un pag
 ## ¿Cuánto me devuelve Hacienda por…? (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/
-Actualizado el 2026-11-25
+Actualizado el 2026-12-09
 
 Lo que rebaja la cuota del IRPF cada situación personal o familiar, en los 19 territorios fiscales de España, calculado con el motor de Mapafiscal sobre un hogar tipo.
 
@@ -1726,7 +1726,7 @@ Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin 
 ## ¿Cuánto me devuelve Hacienda por ser familia numerosa? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/familia-numerosa/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, ser familia numerosa rebaja la cuota del IRPF de 2025 entre 0 € (Comunitat Valenciana) y 600 € (Castilla y León), según el territorio.
 
@@ -1745,7 +1745,7 @@ Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin 
 ## ¿Cuánto me devuelve Hacienda por tener a un padre o una madre a cargo? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/ascendiente-a-cargo/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, tener a un padre o una madre a cargo rebaja la cuota del IRPF de 2025 entre 321 € (Gipuzkoa) y 990,38 € (Comunidad de Madrid), según el territorio.
 
@@ -1821,7 +1821,7 @@ Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin 
 ## ¿Cuánto me devuelve Hacienda por vivir de alquiler? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/alquiler/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, vivir de alquiler rebaja la cuota del IRPF de 2025 entre 0 € (Comunidad Foral de Navarra) y 2.800 € (Bizkaia), según el territorio.
 
@@ -1840,7 +1840,7 @@ Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin 
 ## ¿Cuánto me devuelve Hacienda por pagar una hipoteca firmada antes de 2013? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/hipoteca-antes-2013/
-Actualizado el 2026-12-02
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, pagar una hipoteca firmada antes de 2013 rebaja la cuota del IRPF de 2025 entre 1.050 € (Comunidad Foral de Navarra) y 1.530 € (Bizkaia), según el territorio.
 
@@ -1859,7 +1859,7 @@ Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin 
 ## ¿Cuánto me devuelve Hacienda por hacer un donativo? Los 19 territorios (Renta 2025)
 
 URL: https://mapafiscal.es/cuanto-me-devuelve/donativo/
-Actualizado el 2026-12-02
+Actualizado el 2026-12-09
 
 Con 35.000 € brutos, hacer un donativo rebaja la cuota del IRPF de 2025 entre 62,50 € (Comunidad Foral de Navarra) y 200 € (Andalucía), según el territorio.
 
@@ -1878,7 +1878,7 @@ Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin 
 ## Simulador renta 2026 Bizkaia: tu IRPF con la normativa foral
 
 URL: https://mapafiscal.es/irpf/bizkaia/simulador-renta/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Calcula tu renta 2026 de Bizkaia con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.495 € al año.
 
@@ -1909,7 +1909,7 @@ Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cua
 ## Calculadora de sueldo neto en Bizkaia (2026)
 
 URL: https://mapafiscal.es/irpf/bizkaia/sueldo-neto/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto queda de tu sueldo bruto en Bizkaia después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.555 € netos al año.
 
@@ -1932,7 +1932,7 @@ La nómina lleva una retención a cuenta que la empresa calcula con las tablas f
 ## IRPF de los jubilados en Bizkaia (2026)
 
 URL: https://mapafiscal.es/irpf/bizkaia/jubilados/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto IRPF paga una pensión en Bizkaia y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 2.237 € al año.
 
@@ -1955,7 +1955,7 @@ Es rendimiento del trabajo y se suma a la pensión. El primer cobro en forma de 
 ## Familia numerosa en el IRPF de Bizkaia (2026)
 
 URL: https://mapafiscal.es/irpf/bizkaia/familia-numerosa/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto baja el IRPF con tres o más hijos en Bizkaia: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 3.341 € menos al año.
 
@@ -1978,7 +1978,7 @@ Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te m
 ## Discapacidad en el IRPF de Bizkaia (2026)
 
 URL: https://mapafiscal.es/irpf/bizkaia/discapacidad/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Deducciones por discapacidad y dependencia en Bizkaia, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 906 € menos de IRPF al año.
 
@@ -2001,7 +2001,7 @@ Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de i
 ## EPSV y planes de pensiones en el IRPF de Bizkaia (2026)
 
 URL: https://mapafiscal.es/irpf/bizkaia/planes-pensiones/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto reduce tu EPSV o plan de pensiones la base del IRPF en Bizkaia y cuánto tributa al cobrarlo. Aportando 5.000 € con 35.000 € de sueldo ahorras 1.400 €.
 
@@ -2024,7 +2024,7 @@ Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción 
 ## Simulador renta 2026 Gipuzkoa: tu IRPF con la normativa foral
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/simulador-renta/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Calcula tu renta 2026 de Gipuzkoa con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.495 € al año.
 
@@ -2055,7 +2055,7 @@ Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cua
 ## Calculadora de sueldo neto en Gipuzkoa (2026)
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/sueldo-neto/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto queda de tu sueldo bruto en Gipuzkoa después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.555 € netos al año.
 
@@ -2078,7 +2078,7 @@ La nómina lleva una retención a cuenta que la empresa calcula con las tablas f
 ## IRPF de los jubilados en Gipuzkoa (2026)
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/jubilados/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto IRPF paga una pensión en Gipuzkoa y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 2.237 € al año.
 
@@ -2101,7 +2101,7 @@ Es rendimiento del trabajo y se suma a la pensión. El primer cobro en forma de 
 ## Familia numerosa en el IRPF de Gipuzkoa (2026)
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/familia-numerosa/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto baja el IRPF con tres o más hijos en Gipuzkoa: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 3.341 € menos al año.
 
@@ -2124,7 +2124,7 @@ Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te m
 ## Discapacidad en el IRPF de Gipuzkoa (2026)
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/discapacidad/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Deducciones por discapacidad y dependencia en Gipuzkoa, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 906 € menos de IRPF al año.
 
@@ -2147,7 +2147,7 @@ Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de i
 ## EPSV y planes de pensiones en el IRPF de Gipuzkoa (2026)
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/planes-pensiones/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto reduce tu EPSV o plan de pensiones la base del IRPF en Gipuzkoa y cuánto tributa al cobrarlo. Aportando 5.000 € con 35.000 € de sueldo ahorras 1.400 €.
 
@@ -2170,7 +2170,7 @@ Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción 
 ## Simulador renta 2026 Álava: tu IRPF con la normativa foral
 
 URL: https://mapafiscal.es/irpf/araba-alava/simulador-renta/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Calcula tu renta 2026 de Araba/Álava con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.495 € al año.
 
@@ -2201,7 +2201,7 @@ Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cua
 ## Calculadora de sueldo neto en Araba/Álava (2026)
 
 URL: https://mapafiscal.es/irpf/araba-alava/sueldo-neto/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto queda de tu sueldo bruto en Araba/Álava después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.555 € netos al año.
 
@@ -2224,7 +2224,7 @@ La nómina lleva una retención a cuenta que la empresa calcula con las tablas f
 ## IRPF de los jubilados en Araba/Álava (2026)
 
 URL: https://mapafiscal.es/irpf/araba-alava/jubilados/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto IRPF paga una pensión en Araba/Álava y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 2.237 € al año.
 
@@ -2247,7 +2247,7 @@ Es rendimiento del trabajo y se suma a la pensión. El primer cobro en forma de 
 ## Familia numerosa en el IRPF de Araba/Álava (2026)
 
 URL: https://mapafiscal.es/irpf/araba-alava/familia-numerosa/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto baja el IRPF con tres o más hijos en Araba/Álava: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 3.738 € menos al año.
 
@@ -2270,7 +2270,7 @@ Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te m
 ## Discapacidad en el IRPF de Araba/Álava (2026)
 
 URL: https://mapafiscal.es/irpf/araba-alava/discapacidad/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-09
 
 Deducciones por discapacidad y dependencia en Araba/Álava, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 1.026 € menos de IRPF al año.
 
@@ -2293,7 +2293,7 @@ Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de i
 ## EPSV y planes de pensiones en el IRPF de Araba/Álava (2026)
 
 URL: https://mapafiscal.es/irpf/araba-alava/planes-pensiones/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto reduce tu EPSV o plan de pensiones la base del IRPF en Araba/Álava y cuánto tributa al cobrarlo. Aportando 5.000 € con 35.000 € de sueldo ahorras 1.400 €.
 
@@ -2316,7 +2316,7 @@ Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción 
 ## Simulador renta 2026 Navarra: tu IRPF con la normativa foral
 
 URL: https://mapafiscal.es/irpf/navarra/simulador-renta/
-Actualizado el 2026-11-24
+Actualizado el 2026-12-09
 
 Calcula tu renta 2026 de Navarra con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.406 € al año.
 
@@ -2347,7 +2347,7 @@ Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cua
 ## Calculadora de sueldo neto en Navarra (2026)
 
 URL: https://mapafiscal.es/irpf/navarra/sueldo-neto/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto queda de tu sueldo bruto en Navarra después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.644 € netos al año.
 
@@ -2370,7 +2370,7 @@ La nómina lleva una retención a cuenta que la empresa calcula con las tablas f
 ## IRPF de los jubilados en Navarra (2026)
 
 URL: https://mapafiscal.es/irpf/navarra/jubilados/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto IRPF paga una pensión en Navarra y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 1.901 € al año.
 
@@ -2393,7 +2393,7 @@ Es rendimiento del trabajo y se suma a la pensión. Cobrado en capital, lo aport
 ## Familia numerosa en el IRPF de Navarra (2026)
 
 URL: https://mapafiscal.es/irpf/navarra/familia-numerosa/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto baja el IRPF con tres o más hijos en Navarra: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 2.072 € menos al año.
 
@@ -2416,7 +2416,7 @@ Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te m
 ## Discapacidad en el IRPF de Navarra (2026)
 
 URL: https://mapafiscal.es/irpf/navarra/discapacidad/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Deducciones por discapacidad y dependencia en Navarra, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 766 € menos de IRPF al año.
 
@@ -2439,7 +2439,7 @@ Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de i
 ## Planes de pensiones en el IRPF de Navarra (2026)
 
 URL: https://mapafiscal.es/irpf/navarra/planes-pensiones/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Cuánto reduce tu plan de pensiones la base del IRPF en Navarra y cuánto tributa al cobrarlo. Aportando 1.500 € con 35.000 € de sueldo ahorras 420 €.
 
@@ -2462,7 +2462,7 @@ Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción 
 ## IRPF en el País Vasco (2026): Bizkaia, Gipuzkoa y Álava, comparados
 
 URL: https://mapafiscal.es/irpf/pais-vasco/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 Los tres territorios históricos tienen su propia norma foral del IRPF. Comparten tarifa y estructura, y se diferencian en algunas deducciones. Con 30.000 € brutos, el sueldo neto es de 23.555 €.
 
@@ -2485,7 +2485,7 @@ Navarra tiene su propio IRPF por el convenio económico, con otra tarifa y los m
 ## IRPF de autónomos en estimación directa (2025): cómo se calcula
 
 URL: https://mapafiscal.es/autonomos/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-09
 
 En resumen: un autónomo en la Comunidad de Madrid que factura 30.000 € y tiene 6.000 € de gastos paga 3.694,52 € de IRPF en 2025. Con 30.000 € de rendimiento neto, el IRPF va de 5.696,12 € en la Comunidad de Madrid a 6.183,25 € en Cataluña.
 
@@ -2519,7 +2519,7 @@ Cada cifra de Mapafiscal sale de un motor de cálculo que aplica la normativa de
 ## Calculadora de sueldo neto gratis para tu web
 
 URL: https://mapafiscal.es/widget/
-Actualizado el 2026-11-23
+Actualizado el 2026-12-09
 
 Pon en tu web la calculadora de sueldo neto de Mapafiscal: tus visitantes escriben su sueldo bruto, eligen dónde viven y ven su neto al mes y al año, el IRPF y el tipo medio en los 19 territorios fiscales. Gratis, sin anuncios y sin cookies.
 
@@ -2561,6 +2561,6 @@ Mapafiscal es una calculadora gratuita del IRPF para los 19 territorios fiscales
 ## Contacto
 
 URL: https://mapafiscal.es/contacto/
-Actualizado el 2026-12-05
+Actualizado el 2026-12-09
 
 Puedes escribirnos a contacto@mapafiscal.es. Leemos todos los mensajes.

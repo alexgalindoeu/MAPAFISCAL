@@ -450,6 +450,7 @@ ${UI.SCRIPT_TEMA}
 <link rel="stylesheet" href="/css/seo.css">
 ${css.map(c => `<link rel="stylesheet" href="${c}">\n`).join("")}${ld ? ld + "\n" : ""}</head>
 <body class="pagina-seo">
+<a class="salto-contenido" href="#contenido-principal">${idioma === "ca" ? "Salta al contingut principal" : idioma === "gl" ? "Saltar ao contido principal" : "Saltar al contenido principal"}</a>
 ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
   <div class="appbar-in">
     ${UI.HTML_BTN_PANEL}
@@ -472,7 +473,7 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
     </div>
   </div>
 </header>
-<main class="contenedor pagina-seo-main">
+<main class="contenedor pagina-seo-main" id="contenido-principal" tabindex="-1">
   <p class="migas">${breadcrumb}</p>
   ${main}
 </main>
