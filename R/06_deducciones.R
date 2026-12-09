@@ -647,7 +647,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
           # `multiple_solo_primer_anio`: solo por los nacidos en el ejercicio (Madrid, art. 4)
           nac_m <- if (isTRUE(g(d, "multiple_solo_primer_anio")))
             Filter(function(h) (h$edad %||% 99) == 0 || isTRUE(h$nacido_en_ejercicio), nacidos) else nacidos
-          val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im * length(nac_m) else im
+          # con `duplica_hijo_discapacidad` el incremento también se duplica por cada hijo con
+          # discapacidad >= 33 %: la ley duplica «las cuantías» (Galicia, art. 5.Dos.4: 360 -> 720)
+          n_m <- if (isTRUE(g(d, "duplica_hijo_discapacidad")))
+            sum(vapply(nac_m, f_hijo, numeric(1))) else length(nac_m)
+          val <- val + if (isTRUE(g(d, "multiple_por_hijo"))) im * n_m else im
         }
       }
 

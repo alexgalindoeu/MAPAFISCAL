@@ -1246,6 +1246,41 @@
        "limite": 4000
       }
      ]
+    },
+    {
+     "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-canarias/contribuyentes-discapacidad-mayores-65-anos.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 11.1.a DL 1/2009 Canarias",
+      "Art. 11.1.b DL 1/2009 Canarias"
+     ],
+     "supuestos": [
+      {
+       "id": "contribuyente_discapacidad",
+       "norma": "Art. 11.1.a DL 1/2009 Canarias",
+       "tipo": "fija",
+       "importe": 400,
+       "requiere_discapacidad_contribuyente": true,
+       "por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 46455,
+       "base_max_conjunta": 61770
+      },
+      {
+       "id": "contribuyente_mayor_65",
+       "norma": "Art. 11.1.b DL 1/2009 Canarias",
+       "tipo": "fija",
+       "importe": 160,
+       "edad_min": 65,
+       "por_declarante_en_conjunta": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 46455,
+       "base_max_conjunta": 61770
+      }
+     ]
     }
    ]
   },
@@ -2213,6 +2248,37 @@
        "campo": "donativos_investigacion",
        "porcentaje": 0.3,
        "limite_pct_cuota_autonomica": 0.1
+      }
+     ]
+    },
+    {
+     "titulo": "Por inversión por un ángel inversor para la adquisición de acciones o participaciones sociales",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cataluna/inversion-angel-inversor.html",
+     "boe": [
+      "BOE-A-2024-6951"
+     ],
+     "normas": [
+      "Art. 612-9.1 DL 1/2024",
+      "Art. 612-9.4 DL 1/2024"
+     ],
+     "supuestos": [
+      {
+       "id": "inversion_angel_inversor",
+       "norma": "Art. 612-9.1 DL 1/2024",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_angel_inversor",
+       "porcentaje": 0.4,
+       "limite": 12000,
+       "limite_por_contribuyente": true
+      },
+      {
+       "id": "inversion_angel_inversor_universidades",
+       "norma": "Art. 612-9.4 DL 1/2024",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_angel_inversor_universidades",
+       "porcentaje": 0.5,
+       "limite": 12000,
+       "limite_por_contribuyente": true
       }
      ]
     },
@@ -3492,6 +3558,43 @@
      ]
     },
     {
+     "titulo": "Por gastos asociados a la práctica del deporte y actividades saludables",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-practica-deporte-actividades-saludables.html",
+     "boe": [
+      "BOE-A-2011-10542"
+     ],
+     "normas": [
+      "Art. 1.Veintidós DL 1/2010 Murcia"
+     ],
+     "supuestos": [
+      {
+       "id": "practica_deporte",
+       "norma": "Art. 1.Veintidós DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_deporte",
+       "porcentaje": 0.3,
+       "limite": 150,
+       "suma_bases": "imponibles",
+       "base_max_individual": 25000,
+       "base_max_conjunta": 40000,
+       "grupo": "deporte_mc"
+      },
+      {
+       "id": "practica_deporte_mayores_65",
+       "norma": "Art. 1.Veintidós DL 1/2010 Murcia",
+       "tipo": "porcentaje_campo",
+       "campo": "gastos_deporte",
+       "porcentaje": 1,
+       "limite": 150,
+       "edad_min": 65,
+       "suma_bases": "imponibles",
+       "base_max_individual": 25000,
+       "base_max_conjunta": 40000,
+       "grupo": "deporte_mc"
+      }
+     ]
+    },
+    {
      "titulo": "Por gastos asociados a las Enfermedades Raras",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/gastos-asociados-enfermedades-raras.html",
      "boe": [
@@ -4130,6 +4233,27 @@
        "base_maxima": 165,
        "base_max_individual": 50000,
        "base_max_conjunta": 50000
+      }
+     ]
+    },
+    {
+     "titulo": "Por contribuyentes con dos o más descendientes",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.t) Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "dos_o_mas_descendientes",
+       "norma": "Art. 4.Uno.t) Ley 13/1997",
+       "tipo": "porcentaje_cuota_autonomica",
+       "porcentaje": 0.1,
+       "sobre_cuota_liquida_autonomica": true,
+       "descendientes_con_minimo_min": 2,
+       "base_max_progenitores_descendientes": 30000
       }
      ]
     },

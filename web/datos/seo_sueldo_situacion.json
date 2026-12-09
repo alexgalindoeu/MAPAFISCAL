@@ -126,9 +126,9 @@
   },
   "ES-CN": {
    "contribuyente_mayor_65": {
-    "titulo": null,
+    "titulo": "Por contribuyentes con discapacidad y mayores de 65 años",
     "norma": "Art. 11.1.b DL 1/2009 Canarias",
-    "estado": "provisional"
+    "estado": "confirmado"
    },
    "familia_monoparental": {
     "titulo": "Por familias monoparentales",
@@ -194,9 +194,9 @@
   },
   "ES-VC": {
    "dos_o_mas_descendientes": {
-    "titulo": null,
+    "titulo": "Por contribuyentes con dos o más descendientes",
     "norma": "Art. 4.Uno.t) Ley 13/1997",
-    "estado": "provisional"
+    "estado": "confirmado"
    }
   },
   "ES-PV-BI": {

@@ -715,7 +715,9 @@
             // multiple_por_hijo: el incremento es por cada hijo nacido en el parto múltiple
             // multiple_solo_primer_anio: solo por los nacidos en el ejercicio (Madrid, art. 4)
             const nacM = desc.filter(h => esNacido(h) && (!d.multiple_solo_primer_anio || num(h.edad, 99) === 0 || h.nacidoEnEjercicio));
-            val += d.multiple_por_hijo ? im * nacM.length : im;
+            // con duplica_hijo_discapacidad el incremento también se duplica por hijo con discapacidad >= 33 %
+            const nM = d.duplica_hijo_discapacidad ? nacM.reduce((s, h) => s + fHijo(h), 0) : nacM.length;
+            val += d.multiple_por_hijo ? im * nM : im;
           }
         }
       } else if (d.tipo === "fija_por_hijo") {
