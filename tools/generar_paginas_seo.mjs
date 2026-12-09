@@ -17,8 +17,8 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITIO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, NOMBRE_CORTO, esc, textoPlano, euros, eurosExactos, difEuros, pctMedio, pctTipo, notaDosTipos, tablaEscala, citaFuente, layout, jsonLdMigas, jsonLdFaq, jsonLdDataset, bloqueFaq, respuestaDirecta, bloqueCalculoRapido, migasHtml, tituloQueQuepa, fecharContenido, hashContenido, EJERCICIO, noindex } from "./seo_comun.mjs";
-import { robotsTxt, llmsTxt } from "./seo_ia.mjs";
+import { SITIO, SLUG, ORDEN_TERRITORIOS, HERRAMIENTA, NOMBRE_CORTO, esc, textoPlano, euros, eurosExactos, difEuros, pctMedio, pctTipo, notaDosTipos, tablaEscala, citaFuente, layout, tablasAccesibles, jsonLdMigas, jsonLdFaq, jsonLdDataset, bloqueFaq, respuestaDirecta, bloqueCalculoRapido, migasHtml, tituloQueQuepa, fecharContenido, hashContenido, EJERCICIO, noindex } from "./seo_comun.mjs";
+import { robotsTxt, llmsTxt, llmsFullTxt } from "./seo_ia.mjs";
 import { paginaDeducciones, CAMPO, conDe, conEn, conArticulo } from "./seo_deducciones.mjs";
 import { paginasFichasDeduccion, paramsDe } from "./seo_deduccion_ficha.mjs";
 import { paginasGuias, GUIAS, paginaDonar } from "./seo_guias.mjs";
@@ -539,7 +539,7 @@ export function generar({ conGit = false } = {}) {
   const VALIDACION = "validacion/index.html";
   if (existsSync(join(WEB, VALIDACION))) conPortada.set(VALIDACION, sinCR(readFileSync(join(WEB, VALIDACION), "utf8")));
   const registro = fecharContenido(conPortada, anterior, { generados, hoy: hoyIso(), previa: conGit ? previaGit(conPortada) : undefined });
-  for (const [r, html] of conPortada) if (r !== "index.html" && r !== VALIDACION) ficheros.set(r, html);
+  for (const [r, html] of conPortada) if (r !== "index.html" && r !== VALIDACION) ficheros.set(r, r.endsWith(".html") ? tablasAccesibles(html) : html);
   ficheros.set(REGISTRO_FECHAS, "{\n" + Object.entries(registro).map(([r, v]) => ` ${JSON.stringify(r)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
   const lastmod = u => registro[u.replace(/^\//, "") + "index.html"].fecha;
   ficheros.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -549,7 +549,8 @@ ${urls.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${lastmod(u)}</lastmod><ch
 </urlset>
 `);
   ficheros.set("robots.txt", robotsTxt());
-  ficheros.set("llms.txt", llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA: PAGINAS_VIVIENDA, AUTONOMOS: aut, RANKING: ranking, IMAGENES: imagenes }));
+  ficheros.set("llms.txt", llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA: PAGINAS_VIVIENDA, AUTONOMOS: aut, RANKING: ranking, IMAGENES: imagenes, ficheros, urls: [...urls] }));
+  ficheros.set("llms-full.txt", llmsFullTxt({ ficheros, urls: [...urls] }));
   return {
     ficheros, avisos, urls, imagenes,
     recuento: { territorios: ORDEN_TERRITORIOS.length, sueldos: comparativas.salarios.length, deducciones: ded.length, porDeduccion: porDeduccion.length, guias: gs.length - 1, sueldoNeto: sn.length - 1, glosario: glo.length - 1, vivienda: viv.length - 1, autonomos: aut.length - 1, indices: 7 }

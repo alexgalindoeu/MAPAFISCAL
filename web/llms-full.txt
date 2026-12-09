@@ -1,0 +1,2566 @@
+# Mapafiscal (texto completo)
+
+> Calculadora gratuita del IRPF de España en sus 19 territorios fiscales. Este fichero reúne el texto de las páginas principales de https://mapafiscal.es: título, fecha de actualización, respuesta directa y preguntas frecuentes, tal como se publican. Las cifras salen del motor de cálculo abierto con los parámetros de la norma oficial; cada página cita su fuente (BOE, boletines oficiales o AEAT). Son estimaciones informativas, no asesoramiento fiscal. Resumen con enlaces: https://mapafiscal.es/llms.txt
+
+## IRPF y renta en Andalucía 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/andalucia/
+Actualizado el 2026-12-06
+
+En resumen: en Andalucía el IRPF de 2025 va del 19 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.864 € de IRPF (tipo medio sobre el sueldo bruto del 16,2 %), el puesto 15 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Andalucía en 2025?
+
+8 tramos, del 19 % al 47 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Andalucía?
+
+4.864 € al año (tipo medio sobre el sueldo bruto del 16,2 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 15 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Andalucía?
+
+El Estado fija la escala estatal y Andalucía su escala autonómica, que se suma a la estatal. Andalucía también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Andalucía que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.864 € al año, 112 € más que la media de los 19 territorios (4.752 €), en 2025. Andalucía ocupa el puesto 15 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Andalucía con 40.000 €?
+
+El 37 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,2 % del sueldo bruto, con 7.684 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Andalucía?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Andalucía y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en Andalucía?
+
+Además de las estatales, Andalucía tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por nacimiento, adopción de hijos o acogimiento familiar de menores, por cantidades invertidas en el alquiler de la vivienda habitual y para familia numerosa. La página de deducciones de Andalucía las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de Andalucía en la renta 2025
+
+URL: https://mapafiscal.es/irpf/andalucia/deducciones/
+Actualizado el 2026-12-06
+
+En resumen: Andalucía tiene en la renta de 2025 (la que se presenta en 2026) estas 13 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento, adopción de hijos o acogimiento familiar de menores y cantidades invertidas en el alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en Andalucía en la renta 2025?
+
+Mapafiscal recoge estas 13 deducciones autonómicas de Andalucía para la declaración de la renta de 2025 (la que se presenta en 2026): por nacimiento, adopción de hijos o acogimiento familiar de menores (200 € o 400 € por hijo nacido o adoptado); por cantidades invertidas en el alquiler de la vivienda habitual (15 % de lo pagado); para familia numerosa (200 €); para el padre o madre de familia monoparental y, en su caso, con ascendientes mayores de 75 años (100 €; 100 € por ascendiente); para contribuyentes con discapacidad (150 €); por gastos educativos (15 % del gasto por hijo); por ayuda doméstica (20 % del gasto); para fomentar el ejercicio físico y la práctica deportiva (15 % del gasto); por asistencia a personas con discapacidad (100 € por familiar con discapacidad; 20 % del gasto); para familias con enfermedad celíaca diagnosticada (100 € por persona de la familia); por gastos veterinarios derivados de la adquisición de animales de compañía o de la tenencia de perros de asistencia (30 % del gasto); por adopción de hijos en el ámbito internacional (600 € por hijo) y para contribuyentes con cónyuges o parejas de hecho con discapacidad (100 €). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de Andalucía?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en Andalucía en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿Cuánto se ahorra con la deducción por nacimiento, adopción de hijos o acogimiento familiar de menores en Andalucía?
+
+Una familia monoparental con un hijo nacido en 2025 y un sueldo bruto de 22.000 € se deduce 200 €, según el motor de Mapafiscal.
+
+### ¿La bonificación del IBI es una deducción de la renta en Andalucía?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de Andalucía.
+
+## IRPF y renta en Aragón 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/aragon/
+Actualizado el 2026-11-26
+
+En resumen: en Aragón el IRPF de 2025 va del 19 % al 50 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.882 € de IRPF (tipo medio sobre el sueldo bruto del 16,3 %), el puesto 16 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Aragón en 2025?
+
+13 tramos, del 19 % al 50 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Aragón?
+
+4.882 € al año (tipo medio sobre el sueldo bruto del 16,3 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 16 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Aragón?
+
+El Estado fija la escala estatal y Aragón su escala autonómica, que se suma a la estatal. Aragón también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Aragón que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.882 € al año, 130 € más que la media de los 19 territorios (4.752 €), en 2025. Aragón ocupa el puesto 16 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Aragón con 40.000 €?
+
+El 33,5 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,2 % del sueldo bruto, con 7.695 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Aragón?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Aragón y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en Aragón?
+
+Además de las estatales, Aragón tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como para mayores de 70 años, por residencia en determinados municipios y por nacimiento o adopción del primer y/o segundo hijo en poblaciones de menos de 10.000 habitantes. La página de deducciones de Aragón las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de Aragón en la renta 2025
+
+URL: https://mapafiscal.es/irpf/aragon/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: Aragón tiene en la renta de 2025 (la que se presenta en 2026) estas 4 deducciones autonómicas con importe publicado en Mapafiscal (mayores de 70 años y residencia en determinados municipios, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en Aragón en la renta 2025?
+
+Mapafiscal recoge estas 4 deducciones autonómicas de Aragón para la declaración de la renta de 2025 (la que se presenta en 2026): para mayores de 70 años (75 €); por residencia en determinados municipios (600 €); por nacimiento o adopción del primer y/o segundo hijo en poblaciones de menos de 10.000 habitantes (de 0 € a 300 € o de 0 € a 150 € por hijo nacido o adoptado) y por inversión en acciones de entidades que cotizan en el segmento de empresas en expansión del Mercado Alternativo Bursátil (20 % de lo invertido). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de Aragón?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en Aragón en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿La bonificación del IBI es una deducción de la renta en Aragón?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de Aragón.
+
+## IRPF y renta en el Principado de Asturias 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/asturias/
+Actualizado el 2026-11-26
+
+En resumen: en el Principado de Asturias el IRPF de 2025 va del 18,5 % al 50,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.835 € de IRPF (tipo medio sobre el sueldo bruto del 16,1 %), el puesto 13 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en el Principado de Asturias en 2025?
+
+12 tramos, del 18,5 % al 50,5 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en el Principado de Asturias?
+
+4.835 € al año (tipo medio sobre el sueldo bruto del 16,1 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 13 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en el Principado de Asturias?
+
+El Estado fija la escala estatal y el Principado de Asturias su escala autonómica, que se suma a la estatal. El Principado de Asturias también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en el Principado de Asturias que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.835 € al año, 83 € más que la media de los 19 territorios (4.752 €), en 2025. El Principado de Asturias ocupa el puesto 13 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en el Principado de Asturias con 40.000 €?
+
+El 37,7 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,2 % del sueldo bruto, con 7.679 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en el Principado de Asturias?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica del Principado de Asturias y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+## IRPF y renta en Illes Balears 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/islas-baleares/
+Actualizado el 2026-11-26
+
+En resumen: en Illes Balears el IRPF de 2025 va del 18,5 % al 49,25 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.912 € de IRPF (tipo medio sobre el sueldo bruto del 16,4 %), el puesto 17 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Illes Balears en 2025?
+
+14 tramos, del 18,5 % al 49,25 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Illes Balears?
+
+4.912 € al año (tipo medio sobre el sueldo bruto del 16,4 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 17 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Illes Balears?
+
+El Estado fija la escala estatal y Illes Balears su escala autonómica, que se suma a la estatal. Illes Balears también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Illes Balears que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.912 € al año, 160 € más que la media de los 19 territorios (4.752 €), en 2025. Illes Balears ocupa el puesto 17 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Illes Balears con 40.000 €?
+
+El 36 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,6 % del sueldo bruto, con 7.831 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Illes Balears?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Illes Balears y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+## IRPF y renta en Canarias 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/canarias/
+Actualizado el 2026-11-26
+
+En resumen: en Canarias el IRPF de 2025 va del 18,5 % al 50,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.778 € de IRPF (tipo medio sobre el sueldo bruto del 15,9 %), el puesto 10 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Canarias en 2025?
+
+12 tramos, del 18,5 % al 50,5 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Canarias?
+
+4.778 € al año (tipo medio sobre el sueldo bruto del 15,9 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 10 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Canarias?
+
+El Estado fija la escala estatal y Canarias su escala autonómica, que se suma a la estatal. Canarias también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Canarias que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.778 € al año, 26 € más que la media de los 19 territorios (4.752 €), en 2025. Canarias ocupa el puesto 10 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Canarias con 40.000 €?
+
+El 32,5 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 18,7 % del sueldo bruto, con 7.497 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Canarias?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Canarias y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en Canarias?
+
+Además de las estatales, Canarias tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por nacimiento o adopción de hijos, por familia numerosa y por familias monoparentales. La página de deducciones de Canarias las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de Canarias en la renta 2025
+
+URL: https://mapafiscal.es/irpf/canarias/deducciones/
+Actualizado el 2026-12-01
+
+En resumen: Canarias tiene en la renta de 2025 (la que se presenta en 2026) estas 4 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento o adopción de hijos y familia numerosa, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en Canarias en la renta 2025?
+
+Mapafiscal recoge estas 4 deducciones autonómicas de Canarias para la declaración de la renta de 2025 (la que se presenta en 2026): por nacimiento o adopción de hijos (de 265 € a 928 € por hijo nacido o adoptado); por familia numerosa (597 €, 796 €, 1.326 € o 1.459 €); por familias monoparentales (133 €) y por gastos de custodia en guarderías (18 % del gasto por hijo). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de Canarias?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en Canarias en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿Cuánto se ahorra con la deducción por nacimiento o adopción de hijos en Canarias?
+
+Una familia monoparental con un hijo nacido en 2025 y un sueldo bruto de 22.000 € se deduce 265 €, según el motor de Mapafiscal.
+
+### ¿La bonificación del IBI es una deducción de la renta en Canarias?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de Canarias.
+
+## IRPF y renta en Cantabria 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/cantabria/
+Actualizado el 2026-11-26
+
+En resumen: en Cantabria el IRPF de 2025 va del 18 % al 49 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.710 € de IRPF (tipo medio sobre el sueldo bruto del 15,7 %), el puesto 7 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Cantabria en 2025?
+
+9 tramos, del 18 % al 49 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Cantabria?
+
+4.710 € al año (tipo medio sobre el sueldo bruto del 15,7 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 7 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Cantabria?
+
+El Estado fija la escala estatal y Cantabria su escala autonómica, que se suma a la estatal. Cantabria también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Cantabria que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.710 € al año, 42 € menos que la media de los 19 territorios (4.752 €), en 2025. Cantabria ocupa el puesto 7 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Cantabria con 40.000 €?
+
+El 36,5 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 18,7 % del sueldo bruto, con 7.484 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Cantabria?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Cantabria y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+## IRPF y renta en Castilla-La Mancha 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/castilla-la-mancha/
+Actualizado el 2026-11-26
+
+En resumen: en Castilla-La Mancha el IRPF de 2025 va del 19 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.928 € de IRPF (tipo medio sobre el sueldo bruto del 16,4 %), el puesto 18 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Castilla-La Mancha en 2025?
+
+6 tramos, del 19 % al 47 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Castilla-La Mancha?
+
+4.928 € al año (tipo medio sobre el sueldo bruto del 16,4 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 18 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Castilla-La Mancha?
+
+El Estado fija la escala estatal y Castilla-La Mancha su escala autonómica, que se suma a la estatal. Castilla-La Mancha también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Castilla-La Mancha que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.928 € al año, 176 € más que la media de los 19 territorios (4.752 €), en 2025. Castilla-La Mancha ocupa el puesto 18 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Castilla-La Mancha con 40.000 €?
+
+El 37 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,4 % del sueldo bruto, con 7.748 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Castilla-La Mancha?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Castilla-La Mancha y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+## IRPF y renta en Castilla y León 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/castilla-y-leon/
+Actualizado el 2026-12-07
+
+En resumen: en Castilla y León el IRPF de 2025 va del 18,5 % al 46 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.835 € de IRPF (tipo medio sobre el sueldo bruto del 16,1 %), el puesto 14 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Castilla y León en 2025?
+
+7 tramos, del 18,5 % al 46 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Castilla y León?
+
+4.835 € al año (tipo medio sobre el sueldo bruto del 16,1 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 14 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Castilla y León?
+
+El Estado fija la escala estatal y Castilla y León su escala autonómica, que se suma a la estatal. Castilla y León también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Castilla y León que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.835 € al año, 83 € más que la media de los 19 territorios (4.752 €), en 2025. Castilla y León ocupa el puesto 14 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Castilla y León con 40.000 €?
+
+El 37 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 18,9 % del sueldo bruto, con 7.563 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Castilla y León?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Castilla y León y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en Castilla y León?
+
+Además de las estatales, Castilla y León tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por nacimiento o adopción de hijos, por familia numerosa y por arrendamiento de vivienda habitual por jóvenes. La página de deducciones de Castilla y León las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de Castilla y León en la renta 2025
+
+URL: https://mapafiscal.es/irpf/castilla-y-leon/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: Castilla y León tiene en la renta de 2025 (la que se presenta en 2026) estas 5 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento o adopción de hijos y familia numerosa, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en Castilla y León en la renta 2025?
+
+Mapafiscal recoge estas 5 deducciones autonómicas de Castilla y León para la declaración de la renta de 2025 (la que se presenta en 2026): por nacimiento o adopción de hijos (de 1.010 € a 2.351 € o de 1.420 € a 3.300 € por hijo nacido o adoptado); por familia numerosa (600 €, 1.500 € o 2.500 €; 1.000 € por hijo); por arrendamiento de vivienda habitual por jóvenes (20 % de lo pagado); por cuotas a la Seguridad Social de empleados del hogar (15 % del gasto) y por contribuyentes con discapacidad (300 € o 656 €). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de Castilla y León?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en Castilla y León en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿La bonificación del IBI es una deducción de la renta en Castilla y León?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de Castilla y León.
+
+## IRPF y renta en Cataluña 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/cataluna/
+Actualizado el 2026-11-26
+
+En resumen: en Cataluña el IRPF de 2025 va del 19 % al 50 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.961 € de IRPF (tipo medio sobre el sueldo bruto del 16,5 %), el puesto 19 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Cataluña en 2025?
+
+13 tramos, del 19 % al 50 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Cataluña?
+
+4.961 € al año (tipo medio sobre el sueldo bruto del 16,5 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 19 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Cataluña?
+
+El Estado fija la escala estatal y Cataluña su escala autonómica, que se suma a la estatal. Cataluña también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Cataluña que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.961 € al año, 209 € más que la media de los 19 territorios (4.752 €), en 2025. Cataluña ocupa el puesto 19 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Cataluña con 40.000 €?
+
+El 37,5 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,8 % del sueldo bruto, con 7.939 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Cataluña?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Cataluña y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en Cataluña?
+
+Además de las estatales, Cataluña tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por nacimiento o adopción de un hijo o de una hija o por acogimiento familiar, por alquiler de la vivienda habitual y por rehabilitación de la vivienda habitual. La página de deducciones de Cataluña las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de Cataluña en la renta 2025
+
+URL: https://mapafiscal.es/irpf/cataluna/deducciones/
+Actualizado el 2026-11-22
+
+En resumen: Cataluña tiene en la renta de 2025 (la que se presenta en 2026) estas 6 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento o adopción de un hijo o de una hija o por acogimiento familiar y alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en Cataluña en la renta 2025?
+
+Mapafiscal recoge estas 6 deducciones autonómicas de Cataluña para la declaración de la renta de 2025 (la que se presenta en 2026): por nacimiento o adopción de un hijo o de una hija o por acogimiento familiar (150 € o 300 € por hijo nacido o adoptado); por alquiler de la vivienda habitual (10 % de lo pagado); por rehabilitación de la vivienda habitual (1,5 % de lo invertido); por donativos a entidades que fomentan el uso de la lengua catalana o de la occitana (15 % de lo donado); por donativos a entidades que fomentan la investigación científica y el desarrollo y la innovación tecnológicos (30 % de lo donado) y por inversión en sociedades cooperativas agrarias y de vivienda (20 % de lo aportado). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de Cataluña?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en Cataluña en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿Cuánto se ahorra con la deducción por alquiler de la vivienda habitual en Cataluña?
+
+Con un sueldo bruto de 22.000 € y 2.500 € de gasto deducible (las cantidades pagadas por el alquiler de la vivienda habitual), la cuota del IRPF baja 250 €, según el motor de Mapafiscal.
+
+### ¿La bonificación del IBI es una deducción de la renta en Cataluña?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de Cataluña.
+
+## IRPF y renta en Extremadura 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/extremadura/
+Actualizado el 2026-11-26
+
+En resumen: en Extremadura el IRPF de 2025 va del 17,5 % al 49,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.756 € de IRPF (tipo medio sobre el sueldo bruto del 15,9 %), el puesto 8 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Extremadura en 2025?
+
+10 tramos, del 17,5 % al 49,5 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Extremadura?
+
+4.756 € al año (tipo medio sobre el sueldo bruto del 15,9 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 8 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Extremadura?
+
+El Estado fija la escala estatal y Extremadura su escala autonómica, que se suma a la estatal. Extremadura también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Extremadura que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.756 € al año, 4 € más que la media de los 19 territorios (4.752 €), en 2025. Extremadura ocupa el puesto 8 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Extremadura con 40.000 €?
+
+El 39,5 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,5 % del sueldo bruto, con 7.810 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Extremadura?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Extremadura y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+## IRPF y renta en Galicia 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/galicia/
+Actualizado el 2026-11-26
+
+En resumen: en Galicia el IRPF de 2025 va del 18,5 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.796 € de IRPF (tipo medio sobre el sueldo bruto del 16,0 %), el puesto 11 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en Galicia en 2025?
+
+8 tramos, del 18,5 % al 47 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Galicia?
+
+4.796 € al año (tipo medio sobre el sueldo bruto del 16,0 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 11 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en Galicia?
+
+El Estado fija la escala estatal y Galicia su escala autonómica, que se suma a la estatal. Galicia también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en Galicia que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.796 € al año, 44 € más que la media de los 19 territorios (4.752 €), en 2025. Galicia ocupa el puesto 11 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en Galicia con 40.000 €?
+
+El 36,9 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,0 % del sueldo bruto, con 7.607 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en Galicia?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de Galicia y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en Galicia?
+
+Además de las estatales, Galicia tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como para familias con dos hijos e hijas, por alquiler de la vivienda habitual y por cuidado de hijos menores. La página de deducciones de Galicia las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de Galicia en la renta 2025
+
+URL: https://mapafiscal.es/irpf/galicia/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: Galicia tiene en la renta de 2025 (la que se presenta en 2026) estas 5 deducciones autonómicas con importe publicado en Mapafiscal (familias con dos hijos e hijas y alquiler de la vivienda habitual, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en Galicia en la renta 2025?
+
+Mapafiscal recoge estas 5 deducciones autonómicas de Galicia para la declaración de la renta de 2025 (la que se presenta en 2026): para familias con dos hijos e hijas (250 €); por alquiler de la vivienda habitual (10 % o 20 % de lo pagado); por cuidado de hijos menores (30 % del gasto); por la adquisición de libros de texto y material escolar (15 % del gasto por hijo) y por donaciones con finalidad en investigación y desarrollo científico e innovación tecnológica (25 % de lo donado). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de Galicia?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en Galicia en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿Cuánto se ahorra con la deducción por alquiler de la vivienda habitual en Galicia?
+
+Con un sueldo bruto de 22.000 € y 1.500 € de gasto deducible (las cantidades pagadas por el alquiler de la vivienda habitual), la cuota del IRPF baja 150 €, según el motor de Mapafiscal.
+
+### ¿La bonificación del IBI es una deducción de la renta en Galicia?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de Galicia.
+
+## IRPF y renta en la Comunidad de Madrid 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/madrid/
+Actualizado el 2026-12-01
+
+En resumen: en la Comunidad de Madrid el IRPF de 2025 va del 18 % al 45 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.600 € de IRPF (tipo medio sobre el sueldo bruto del 15,3 %), el puesto 5 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en la Comunidad de Madrid en 2025?
+
+10 tramos, del 18 % al 45 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en la Comunidad de Madrid?
+
+4.600 € al año (tipo medio sobre el sueldo bruto del 15,3 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 5 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en la Comunidad de Madrid?
+
+El Estado fija la escala estatal y la Comunidad de Madrid su escala autonómica, que se suma a la estatal. La Comunidad de Madrid también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en la Comunidad de Madrid que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.600 € al año, 152 € menos que la media de los 19 territorios (4.752 €), en 2025. La Comunidad de Madrid ocupa el puesto 5 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en la Comunidad de Madrid con 40.000 €?
+
+El 31,3 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 18,0 % del sueldo bruto, con 7.207 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en la Comunidad de Madrid?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de la Comunidad de Madrid y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en la Comunidad de Madrid?
+
+Además de las estatales, la Comunidad de Madrid tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por arrendamiento de la vivienda habitual, por nacimiento o adopción de hijos y por la obtención de la condición de familia numerosa de categoría general o especial. La página de deducciones de la Comunidad de Madrid las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de la Comunidad de Madrid en la renta 2025
+
+URL: https://mapafiscal.es/irpf/madrid/deducciones/
+Actualizado el 2026-12-01
+
+En resumen: La Comunidad de Madrid tiene en la renta de 2025 (la que se presenta en 2026) estas 23 deducciones autonómicas con importe publicado en Mapafiscal (arrendamiento de la vivienda habitual y nacimiento o adopción de hijos, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en la Comunidad de Madrid en la renta 2025?
+
+Mapafiscal recoge estas 23 deducciones autonómicas de la Comunidad de Madrid para la declaración de la renta de 2025 (la que se presenta en 2026): por arrendamiento de la vivienda habitual (30 % de lo pagado); por nacimiento o adopción de hijos (721,70 € por hijo nacido o adoptado); por la obtención de la condición de familia numerosa de categoría general o especial (50 % o 100 % de la cuota íntegra autonómica); por cuidado de ascendientes (515,50 € por ascendiente); por cuidado de hijos menores de 3 años, mayores dependientes y personas con discapacidad (25 % o 40 % del gasto); por gastos educativos (5 % o 15 % del gasto por hijo); para familias con dos o más descendientes e ingresos reducidos (10 % de la cuota autonómica); por el pago de intereses de préstamos para la adquisición de vivienda por jóvenes menores de treinta años (25 % de los intereses); por adopción internacional de niños (721,70 € por hijo); por acogimiento familiar de menores (de 618,60 € a 927,90 € por menor); por acogimiento no remunerado de mayores de 65 años y/o con discapacidad (1.546,50 € por persona); por gastos derivados del arrendamiento de viviendas (10 % del gasto); por arrendamiento de viviendas vacías (1.000 € por vivienda); por donativos a fundaciones y clubes deportivos (15 % de lo donado); por el incremento de los costes de la financiación ajena para la inversión en vivienda habitual derivado del alza de los tipos de interés (25 % de lo pagado de más); por cambio de residencia a un municipio en riesgo de despoblación (1.000 €); por adquisición de vivienda habitual en municipios en riesgo de despoblación (1 % del precio, cada año); por el pago de intereses de préstamos a estudios de Grado, Máster y Doctorado (100 % de los intereses); por adquisición de vivienda habitual por nacimiento o adopción de hijos (1 % del precio, cada año); por inversión en la adquisición de acciones y participaciones sociales de nuevas entidades o de reciente creación (40 % o 50 % de lo invertido); para el fomento del autoempleo de jóvenes menores de 35 años (1.031 €); por inversiones realizadas en entidades cotizadas en el mercado alternativo bursátil (20 % de lo invertido) y por inversiones de nuevos contribuyentes procedentes del extranjero (20 % de lo invertido). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de la Comunidad de Madrid?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en la Comunidad de Madrid en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿Cuánto se ahorra con la deducción por gastos educativos en la Comunidad de Madrid?
+
+Una familia monoparental con un hijo de 8 años y un sueldo bruto de 22.000 € se deduce 210 €, según el motor de Mapafiscal.
+
+### ¿La bonificación del IBI es una deducción de la renta en la Comunidad de Madrid?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de la Comunidad de Madrid.
+
+## IRPF y renta en la Región de Murcia 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/murcia/
+Actualizado el 2026-11-26
+
+En resumen: en la Región de Murcia el IRPF de 2025 va del 19 % al 47 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.766 € de IRPF (tipo medio sobre el sueldo bruto del 15,9 %), el puesto 9 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en la Región de Murcia en 2025?
+
+7 tramos, del 19 % al 47 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en la Región de Murcia?
+
+4.766 € al año (tipo medio sobre el sueldo bruto del 15,9 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 9 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en la Región de Murcia?
+
+El Estado fija la escala estatal y la Región de Murcia su escala autonómica, que se suma a la estatal. La Región de Murcia también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en la Región de Murcia que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.766 € al año, 14 € más que la media de los 19 territorios (4.752 €), en 2025. La Región de Murcia ocupa el puesto 9 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en la Región de Murcia con 40.000 €?
+
+El 36,4 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 18,7 % del sueldo bruto, con 7.485 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en la Región de Murcia?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de la Región de Murcia y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en la Región de Murcia?
+
+Además de las estatales, la Región de Murcia tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por nacimiento o adopción, por gastos de guardería y por gastos en la adquisición de material escolar y libros de texto. La página de deducciones de la Región de Murcia las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de la Región de Murcia en la renta 2025
+
+URL: https://mapafiscal.es/irpf/murcia/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: La Región de Murcia tiene en la renta de 2025 (la que se presenta en 2026) estas 8 deducciones autonómicas con importe publicado en Mapafiscal (nacimiento o adopción y gastos de guardería, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en la Región de Murcia en la renta 2025?
+
+Mapafiscal recoge estas 8 deducciones autonómicas de la Región de Murcia para la declaración de la renta de 2025 (la que se presenta en 2026): por nacimiento o adopción (de 100 € a 300 € por hijo nacido o adoptado); por gastos de guardería (20 % del gasto por hijo); por gastos en la adquisición de material escolar y libros de texto (120 € por hijo); para contribuyentes con discapacidad (150 €); por familia monoparental (303 €); por arrendamiento de vivienda habitual (10 % de lo pagado); por gastos de enseñanza de idiomas (15 % del gasto por hijo) y por gastos veterinarios (30 % del gasto). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de la Región de Murcia?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en la Región de Murcia en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿Cuánto se ahorra con la deducción por arrendamiento de vivienda habitual en la Región de Murcia?
+
+Con un sueldo bruto de 22.000 € y 1.500 € de gasto deducible (las cantidades pagadas por el alquiler de la vivienda habitual), la cuota del IRPF baja 150 €, según el motor de Mapafiscal.
+
+### ¿La bonificación del IBI es una deducción de la renta en la Región de Murcia?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de la Región de Murcia.
+
+## IRPF y renta en La Rioja 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/la-rioja/
+Actualizado el 2026-11-26
+
+En resumen: en La Rioja el IRPF de 2025 va del 17,5 % al 51,5 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.634 € de IRPF (tipo medio sobre el sueldo bruto del 15,4 %), el puesto 6 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en La Rioja en 2025?
+
+9 tramos, del 17,5 % al 51,5 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en La Rioja?
+
+4.634 € al año (tipo medio sobre el sueldo bruto del 15,4 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 6 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en La Rioja?
+
+El Estado fija la escala estatal y La Rioja su escala autonómica, que se suma a la estatal. La Rioja también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en La Rioja que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.634 € al año, 118 € menos que la media de los 19 territorios (4.752 €), en 2025. La Rioja ocupa el puesto 6 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en La Rioja con 40.000 €?
+
+El 36,3 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 18,3 % del sueldo bruto, con 7.325 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en La Rioja?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de La Rioja y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+## IRPF y renta en la Comunitat Valenciana 2025: tramos, tipos y comparativa
+
+URL: https://mapafiscal.es/irpf/comunidad-valenciana/
+Actualizado el 2026-12-07
+
+En resumen: en la Comunitat Valenciana el IRPF de 2025 va del 18,5 % al 54 % (escala estatal y autonómica sumadas); el tipo máximo se aplica desde 300.000 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.803 € de IRPF (tipo medio sobre el sueldo bruto del 16,0 %), el puesto 12 de 19. La media de los 19 territorios es de 4.752 €.
+
+### ¿Cuáles son los tramos del IRPF en la Comunitat Valenciana en 2025?
+
+16 tramos, del 18,5 % al 54 %, ya sumadas la escala estatal y la autonómica. El tipo máximo se aplica a la base liquidable general que pasa de 300.000 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en la Comunitat Valenciana?
+
+4.803 € al año (tipo medio sobre el sueldo bruto del 16,0 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 12 de 19 territorios, de más barato a más caro.
+
+### ¿Quién fija el IRPF en la Comunitat Valenciana?
+
+El Estado fija la escala estatal y la Comunitat Valenciana su escala autonómica, que se suma a la estatal. La Comunitat Valenciana también aprueba sus propias deducciones autonómicas.
+
+### ¿Se paga más IRPF en la Comunitat Valenciana que en el resto de España?
+
+Con 30.000 € brutos se pagan 4.803 € al año, 51 € más que la media de los 19 territorios (4.752 €), en 2025. La Comunitat Valenciana ocupa el puesto 12 de 19, de más barato a más caro.
+
+### ¿Cuál es el tipo marginal del IRPF en la Comunitat Valenciana con 40.000 €?
+
+El 36 % (estatal más autonómico): es lo que tributa el último euro. El tipo medio es mucho menor: el 19,3 % del sueldo bruto, con 7.701 € de IRPF en el año (2025, persona sin hijos y con un solo pagador).
+
+### ¿Cómo se hace la declaración de la renta en la Comunitat Valenciana?
+
+Como en todo el régimen común, se presenta ante la Agencia Tributaria (AEAT). La declaración aplica la escala estatal, la escala autonómica de la Comunitat Valenciana y, si cumples los requisitos, sus deducciones autonómicas. Las fechas de la campaña están en el calendario de la renta de Mapafiscal.
+
+### ¿Qué deducciones tiene la renta en la Comunitat Valenciana?
+
+Además de las estatales, la Comunitat Valenciana tiene deducciones autonómicas propias que se restan de la parte autonómica de la cuota, como por familia numerosa o monoparental, por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años y por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años. La página de deducciones de la Comunitat Valenciana las recoge con su cuantía y su límite.
+
+## Deducciones autonómicas de la Comunitat Valenciana en la renta 2025
+
+URL: https://mapafiscal.es/irpf/comunidad-valenciana/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: La Comunitat Valenciana tiene en la renta de 2025 (la que se presenta en 2026) estas 8 deducciones autonómicas con importe publicado en Mapafiscal (familia numerosa o monoparental y las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años, entre otras). La tabla recoge la cuantía y el límite de cada una.
+
+### ¿Qué deducciones autonómicas hay en la Comunitat Valenciana en la renta 2025?
+
+Mapafiscal recoge estas 8 deducciones autonómicas de la Comunitat Valenciana para la declaración de la renta de 2025 (la que se presenta en 2026): por familia numerosa o monoparental (330 € o 660 €); por las cantidades destinadas a la custodia no ocasional en guarderías y centros de primer ciclo de educación infantil de hijos e hijas o personas adoptadas o acogidas o con delegación de guarda con fines de adopción, menores de tres años (15 % del gasto por hijo); por contribuyentes con discapacidad, en grado igual o superior al 33 por 100, de edad igual o superior a 65 años (197 €); por ascendientes mayores de 75 años o mayores de 65 años con discapacidad (197 € por ascendiente); por arrendamiento o pago por la cesión en uso de la vivienda habitual (20 %, 25 % o 30 % de lo pagado); por cantidades destinadas a la adquisición de material escolar (110 € por hijo); por cantidades destinadas a abonos culturales (21 % del gasto) y por residir habitualmente en un municipio en riesgo de despoblamiento (132 €, 198 €, 264 € o 330 €). Cada una tiene su ficha con los requisitos y la norma; el manual práctico de la AEAT recoge el catálogo completo.
+
+### ¿Cómo se aplican las deducciones autonómicas de la Comunitat Valenciana?
+
+Se restan de la parte autonómica de la cuota del IRPF, no de la estatal, en el apartado de deducciones autonómicas de la declaración de la renta. Solo las aplica quien tiene su residencia habitual en la Comunitat Valenciana en el año, que es la comunidad en la que pasa más días (art. 72 de la Ley del IRPF).
+
+### ¿La bonificación del IBI es una deducción de la renta en la Comunitat Valenciana?
+
+No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma parte del IRPF: sus bonificaciones las regula cada ayuntamiento en su ordenanza fiscal y se piden al ayuntamiento, no en la declaración de la renta. Por eso no figuran entre las deducciones autonómicas de la Comunitat Valenciana.
+
+## IRPF en Bizkaia 2025 y 2026: tablas, renta y tipo marginal
+
+URL: https://mapafiscal.es/irpf/bizkaia/
+Actualizado el 2026-11-26
+
+En resumen: en Bizkaia el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 1 de 19.
+
+### ¿Cuáles son los tramos del IRPF en Bizkaia en 2025?
+
+8 tramos, del 23 % al 49 %. El tipo máximo se aplica a la base liquidable general que pasa de 204.270 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Bizkaia?
+
+4.547 € al año (tipo medio sobre el sueldo bruto del 15,2 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 1 de 19 territorios, de más barato a más caro.
+
+### ¿Se aplica la escala estatal en Bizkaia?
+
+No. Bizkaia tiene su propio IRPF foral: aplica su tarifa completa y sus deducciones, no la escala estatal ni las autonómicas.
+
+### ¿Cambia la tabla del IRPF de Bizkaia en 2026?
+
+Sí: para 2026 se actualizan los límites de los tramos (el primero pasa de 17.720 € a 18.080 €); los tipos, del 23 % al 49 %, no cambian.
+
+### ¿Qué diferencia hay entre las tablas de Bizkaia y las del régimen común?
+
+En régimen común la escala tiene dos mitades, la estatal (del 9,5 % al 24,5 %, art. 63.1.1º LIRPF) y la autonómica, que se suman. Bizkaia aplica una tarifa foral única de 8 tramos, del 23 % al 49 %. Bizkaia no aplica la escala estatal ni el mínimo personal y familiar: tiene una tarifa foral única, una bonificación del trabajo de hasta 8.000 € que reduce el rendimiento, una minoración de la cuota de 1.583 € por declaración y deducciones en cuota por hijos, ascendientes, edad y discapacidad.
+
+### ¿Dónde se publica la tabla oficial del IRPF de Bizkaia?
+
+En el Boletín Oficial de Bizkaia (BOB). La tarifa de 2025 está en el art. 75.1 NF 13/2013 Bizkaia; la de 2026, en el art. 75 NF 13/2013 Bizkaia (NF 7/2025, art. 49). La Hacienda Foral de Bizkaia la recoge también en su información de la campaña de la renta.
+
+### ¿Quién gestiona la renta y la fiscalidad de Bizkaia?
+
+La Diputación Foral de Bizkaia, a través de su Hacienda Foral. Por el Concierto Económico con el País Vasco, Bizkaia regula y recauda su propio IRPF con la Norma Foral 13/2013, del IRPF de Bizkaia. Quien reside en Bizkaia declara ante la Hacienda Foral de Bizkaia, no ante la Agencia Tributaria.
+
+### ¿Cómo se presenta la declaración de la renta 2025 en Bizkaia?
+
+Ante la Hacienda Foral de Bizkaia, con su programa y su calendario de campaña; el borrador y Renta Web de la Agencia Tributaria no sirven en Bizkaia. La renta de 2025 se declara en 2026. Antes de presentarla puedes simularla en Mapafiscal con la normativa foral de ese año.
+
+### ¿Cuál es el tipo marginal del IRPF en Bizkaia?
+
+El de la tarifa foral, del 23 % al 49 % según la base liquidable. En 2026, con 30.000 € brutos el último euro tributa al 28 % y el tipo medio es del 15,0 % del sueldo; con 60.000 €, al 35 % y del 22,6 %.
+
+### ¿Qué es la minoración de cuota en el IRPF de Bizkaia?
+
+Una cantidad fija que se resta de la cuota íntegra de cada declaración: 1.615 € en 2026 y 1.583 € en 2025. Hace el papel del mínimo personal del régimen común: en vez de dejar sin gravar una parte de la base, rebaja directamente el impuesto. Norma: Art. 77 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba (redacción de 2026).
+
+### ¿Qué deducciones forales tiene la renta de Bizkaia?
+
+Entre otras, por descendientes (682 € el primer hijo en 2026, más 394 € si es menor de 6 años), por ascendientes a cargo (328 €), por edad desde los 65 años (393 €), por discapacidad (desde 906 €) y por alquiler de la vivienda habitual (el 20 % de lo pagado, hasta 1.600 € al año). Están todas en la página de deducciones de Bizkaia.
+
+## Deducciones del IRPF de Bizkaia 2025
+
+URL: https://mapafiscal.es/irpf/bizkaia/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: esta página recoge 10 deducciones forales de Bizkaia para la renta de 2025 (minoración general de la cuota y descendientes, entre otras), cada una con su importe, sus requisitos y su norma oficial.
+
+## IRPF en Gipuzkoa 2025 y 2026: tablas, renta y tipo marginal
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/
+Actualizado el 2026-11-26
+
+En resumen: en Gipuzkoa el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 2 de 19.
+
+### ¿Cuáles son los tramos del IRPF en Gipuzkoa en 2025?
+
+8 tramos, del 23 % al 49 %. El tipo máximo se aplica a la base liquidable general que pasa de 204.270 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Gipuzkoa?
+
+4.547 € al año (tipo medio sobre el sueldo bruto del 15,2 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 2 de 19 territorios, de más barato a más caro.
+
+### ¿Se aplica la escala estatal en Gipuzkoa?
+
+No. Gipuzkoa tiene su propio IRPF foral: aplica su tarifa completa y sus deducciones, no la escala estatal ni las autonómicas.
+
+### ¿Cambia la tabla del IRPF de Gipuzkoa en 2026?
+
+Sí: para 2026 se actualizan los límites de los tramos (el primero pasa de 17.720 € a 18.080 €); los tipos, del 23 % al 49 %, no cambian.
+
+### ¿Qué diferencia hay entre las tablas de Gipuzkoa y las del régimen común?
+
+En régimen común la escala tiene dos mitades, la estatal (del 9,5 % al 24,5 %, art. 63.1.1º LIRPF) y la autonómica, que se suman. Gipuzkoa aplica una tarifa foral única de 8 tramos, del 23 % al 49 %. Gipuzkoa no aplica la escala estatal ni el mínimo personal y familiar: tiene una tarifa foral única, una bonificación del trabajo de hasta 8.000 € que reduce el rendimiento, una minoración de la cuota de 1.583 € por declaración y deducciones en cuota por hijos, ascendientes, edad y discapacidad.
+
+### ¿Dónde se publica la tabla oficial del IRPF de Gipuzkoa?
+
+En el Boletín Oficial de Gipuzkoa (BOG). La tarifa de 2025 está en el art. 75.1 NF 3/2014 Gipuzkoa; la de 2026, en el art. 75.1 NF 3/2014 Gipuzkoa (NF 6/2025, DF 1.ª.Dos). La Hacienda Foral de Gipuzkoa la recoge también en su información de la campaña de la renta.
+
+### ¿Quién gestiona la renta y la fiscalidad de Gipuzkoa?
+
+La Diputación Foral de Gipuzkoa, a través de su Hacienda Foral. Por el Concierto Económico con el País Vasco, Gipuzkoa regula y recauda su propio IRPF con la Norma Foral 3/2014, del IRPF de Gipuzkoa. Quien reside en Gipuzkoa declara ante la Hacienda Foral de Gipuzkoa, no ante la Agencia Tributaria.
+
+### ¿Cómo se presenta la declaración de la renta 2025 en Gipuzkoa?
+
+Ante la Hacienda Foral de Gipuzkoa, con su programa y su calendario de campaña; el borrador y Renta Web de la Agencia Tributaria no sirven en Gipuzkoa. La renta de 2025 se declara en 2026. Antes de presentarla puedes simularla en Mapafiscal con la normativa foral de ese año.
+
+### ¿Cuál es el tipo marginal del IRPF en Gipuzkoa?
+
+El de la tarifa foral, del 23 % al 49 % según la base liquidable. En 2026, con 30.000 € brutos el último euro tributa al 28 % y el tipo medio es del 15,0 % del sueldo; con 60.000 €, al 35 % y del 22,6 %.
+
+### ¿Qué es la minoración de cuota en el IRPF de Gipuzkoa?
+
+Una cantidad fija que se resta de la cuota íntegra de cada declaración: 1.615 € en 2026 y 1.583 € en 2025. Hace el papel del mínimo personal del régimen común: en vez de dejar sin gravar una parte de la base, rebaja directamente el impuesto. Norma: Art. 77 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba (redacción de 2026).
+
+### ¿Qué deducciones forales tiene la renta de Gipuzkoa?
+
+Entre otras, por descendientes (682 € el primer hijo en 2026, más 394 € si es menor de 6 años), por ascendientes a cargo (328 €), por edad desde los 65 años (393 €), por discapacidad (desde 906 €) y por alquiler de la vivienda habitual (el 20 % de lo pagado, hasta 1.600 € al año). Están todas en la página de deducciones de Gipuzkoa.
+
+## Deducciones del IRPF de Gipuzkoa 2025
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: esta página recoge 10 deducciones forales de Gipuzkoa para la renta de 2025 (minoración general de la cuota y descendientes, entre otras), cada una con su importe, sus requisitos y su norma oficial.
+
+## IRPF en Araba/Álava 2025 y 2026: tablas, renta y tipo marginal
+
+URL: https://mapafiscal.es/irpf/araba-alava/
+Actualizado el 2026-11-26
+
+En resumen: en Araba/Álava el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 3 de 19.
+
+### ¿Cuáles son los tramos del IRPF en Araba/Álava en 2025?
+
+8 tramos, del 23 % al 49 %. El tipo máximo se aplica a la base liquidable general que pasa de 204.270 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Araba/Álava?
+
+4.547 € al año (tipo medio sobre el sueldo bruto del 15,2 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 3 de 19 territorios, de más barato a más caro.
+
+### ¿Se aplica la escala estatal en Araba/Álava?
+
+No. Araba/Álava tiene su propio IRPF foral: aplica su tarifa completa y sus deducciones, no la escala estatal ni las autonómicas.
+
+### ¿Cambia la tabla del IRPF de Araba/Álava en 2026?
+
+Sí: para 2026 se actualizan los límites de los tramos (el primero pasa de 17.720 € a 18.080 €); los tipos, del 23 % al 49 %, no cambian.
+
+### ¿Qué diferencia hay entre las tablas de Araba/Álava y las del régimen común?
+
+En régimen común la escala tiene dos mitades, la estatal (del 9,5 % al 24,5 %, art. 63.1.1º LIRPF) y la autonómica, que se suman. Araba/Álava aplica una tarifa foral única de 8 tramos, del 23 % al 49 %. Araba/Álava no aplica la escala estatal ni el mínimo personal y familiar: tiene una tarifa foral única, una bonificación del trabajo de hasta 8.000 € que reduce el rendimiento, una minoración de la cuota de 1.583 € por declaración y deducciones en cuota por hijos, ascendientes, edad y discapacidad.
+
+### ¿Dónde se publica la tabla oficial del IRPF de Araba/Álava?
+
+En el Boletín Oficial del Territorio Histórico de Álava (BOTHA). La tarifa de 2025 está en el art. 75.1 NF 33/2013 Araba; la de 2026, en el art. 75.1 NF 33/2013 Araba (NF 21/2025, art. 2.4.º.Cuatro). La Hacienda Foral de Álava la recoge también en su información de la campaña de la renta.
+
+### ¿Quién gestiona la renta y la fiscalidad de Álava?
+
+La Diputación Foral de Álava, a través de su Hacienda Foral. Por el Concierto Económico con el País Vasco, Araba/Álava regula y recauda su propio IRPF con la Norma Foral 33/2013, del IRPF de Álava. Quien reside en Álava declara ante la Hacienda Foral de Álava, no ante la Agencia Tributaria.
+
+### ¿Cómo se presenta la declaración de la renta 2025 en Álava?
+
+Ante la Hacienda Foral de Álava, con su programa y su calendario de campaña; el borrador y Renta Web de la Agencia Tributaria no sirven en Álava. La renta de 2025 se declara en 2026. Antes de presentarla puedes simularla en Mapafiscal con la normativa foral de ese año.
+
+### ¿Cuál es el tipo marginal del IRPF en Álava?
+
+El de la tarifa foral, del 23 % al 49 % según la base liquidable. En 2026, con 30.000 € brutos el último euro tributa al 28 % y el tipo medio es del 15,0 % del sueldo; con 60.000 €, al 35 % y del 22,6 %.
+
+### ¿Qué es la minoración de cuota en el IRPF de Álava?
+
+Una cantidad fija que se resta de la cuota íntegra de cada declaración: 1.615 € en 2026 y 1.583 € en 2025. Hace el papel del mínimo personal del régimen común: en vez de dejar sin gravar una parte de la base, rebaja directamente el impuesto. Norma: Art. 77 NF 3/2014 Gipuzkoa, NF 13/2013 Bizkaia y NF 33/2013 Araba (redacción de 2026).
+
+### ¿Qué deducciones forales tiene la renta de Álava?
+
+Entre otras, por descendientes (735 € el primer hijo en 2026, más 425 € si es menor de 6 años), por ascendientes a cargo (424 €), por edad desde los 65 años (393 €), por discapacidad (desde 1.026 €) y por alquiler de la vivienda habitual (el 20 % de lo pagado, hasta 1.600 € al año). Están todas en la página de deducciones de Álava.
+
+## Deducciones del IRPF de Araba/Álava 2025
+
+URL: https://mapafiscal.es/irpf/araba-alava/deducciones/
+Actualizado el 2026-12-07
+
+En resumen: esta página recoge 8 deducciones forales de Araba/Álava para la renta de 2025 (minoración general de la cuota y descendientes, entre otras), cada una con su importe, sus requisitos y su norma oficial.
+
+## IRPF en Navarra 2025 y 2026: tablas, renta y tipo marginal
+
+URL: https://mapafiscal.es/irpf/navarra/
+Actualizado el 2026-11-26
+
+En resumen: en Comunidad Foral de Navarra el IRPF de 2025 va del 13 % al 52 %, con su tarifa foral; el tipo máximo se aplica desde 334.344 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.584 € de IRPF (tipo medio sobre el sueldo bruto del 15,3 %), el puesto 4 de 19.
+
+### ¿Cuáles son los tramos del IRPF en Comunidad Foral de Navarra en 2025?
+
+11 tramos, del 13 % al 52 %. El tipo máximo se aplica a la base liquidable general que pasa de 334.344 €.
+
+### ¿Cuánto IRPF se paga con 30.000 € en Comunidad Foral de Navarra?
+
+4.584 € al año (tipo medio sobre el sueldo bruto del 15,3 %) para una persona de 40 años, sin hijos y con un solo pagador, en 2025. Es el puesto 4 de 19 territorios, de más barato a más caro.
+
+### ¿Se aplica la escala estatal en Comunidad Foral de Navarra?
+
+No. Comunidad Foral de Navarra tiene su propio IRPF foral: aplica su tarifa completa y sus deducciones, no la escala estatal ni las autonómicas.
+
+### ¿Cambia la tabla del IRPF de Comunidad Foral de Navarra en 2026?
+
+No: en 2026 la tarifa de Comunidad Foral de Navarra mantiene los mismos tramos y tipos que en 2025.
+
+### ¿Qué diferencia hay entre las tablas de Comunidad Foral de Navarra y las del régimen común?
+
+En régimen común la escala tiene dos mitades, la estatal (del 9,5 % al 24,5 %, art. 63.1.1º LIRPF) y la autonómica, que se suman. Comunidad Foral de Navarra aplica una tarifa foral única de 11 tramos, del 13 % al 52 %. Navarra no aplica la escala estatal ni el mínimo personal y familiar en la base: tiene una tarifa foral única y convierte los mínimos en deducciones de la cuota (1.084 € por contribuyente, más incrementos por rentas, edad, discapacidad e hijos), junto con una deducción por rendimientos del trabajo.
+
+### ¿Dónde se publica la tabla oficial del IRPF de Comunidad Foral de Navarra?
+
+En el Boletín Oficial de Navarra (BON). La tarifa de 2025 está en el art. 59.1 TR IRPF Navarra (DFL 4/2008), redacción LF 22/2023. La Hacienda Foral de Navarra la recoge también en su información de la campaña de la renta.
+
+### ¿Quién gestiona la renta y la fiscalidad de Navarra?
+
+El Gobierno de Navarra, a través de su Hacienda Foral. Por el Convenio Económico con Navarra, Navarra regula y recauda su propio IRPF con el Texto Refundido de la Ley Foral del IRPF de Navarra (DFL 4/2008). Quien reside en Navarra declara ante la Hacienda Foral de Navarra, no ante la Agencia Tributaria.
+
+### ¿Cómo se presenta la declaración de la renta 2025 en Navarra?
+
+Ante la Hacienda Foral de Navarra, con su programa y su calendario de campaña; el borrador y Renta Web de la Agencia Tributaria no sirven en Navarra. La renta de 2025 se declara en 2026. Antes de presentarla puedes simularla en Mapafiscal con la normativa foral de ese año.
+
+### ¿Cuál es el tipo marginal del IRPF en Navarra?
+
+El de la tarifa foral, del 13 % al 52 % según la base liquidable. En 2026, con 30.000 € brutos el último euro tributa al 28 % y el tipo medio es del 14,7 % del sueldo; con 60.000 €, al 41,5 % y del 24,8 %.
+
+### ¿Qué tiene de propio la renta de Navarra?
+
+Navarra no reduce la base con el mínimo personal y familiar: lo convierte en deducciones de la cuota. En 2026 son 1.084 € por contribuyente y 483 € por el primer hijo, con incrementos por rentas bajas, edad y discapacidad. Norma: Art. 62.9.a) DFL 4/2008 (TR IRPF Navarra): a´) y b´) en la redacción de la LF 22/2023; c´), d´) y e´) en la del art. primero.Catorce de la LF 17/2025 (efectos 1-1-2026).
+
+### ¿Qué deducciones forales tiene la renta de Navarra?
+
+Entre otras, por mínimo personal y familiar, por rendimientos del trabajo, por pensiones de jubilación bajas y por alquiler de la vivienda habitual (el 15 % de lo pagado, hasta 1.500 € al año, con límite de rentas). Están todas en la página de deducciones de Navarra.
+
+## Deducciones del IRPF de Navarra 2025
+
+URL: https://mapafiscal.es/irpf/navarra/deducciones/
+Actualizado el 2026-12-02
+
+En resumen: esta página recoge 4 deducciones forales de Navarra para la renta de 2025 (mínimo personal y inversión en vivienda habitual, entre otras), cada una con su importe, sus requisitos y su norma oficial.
+
+## IRPF por comunidades autónomas (2025): estatal y autonómico en los 19 territorios
+
+URL: https://mapafiscal.es/irpf/
+Actualizado el 2026-11-23
+
+En resumen: con 30.000 € brutos al año, el IRPF de 2025 va de 4.547 € en Bizkaia a 4.961 € en Cataluña; la media de los 19 territorios es de 4.752 €. En las comunidades de régimen común el tipo máximo, sumadas la escala estatal y la autonómica, va del 45 % al 54 %.
+
+### ¿Qué comunidad autónoma paga menos IRPF?
+
+Con 30.000 € brutos al año, Bizkaia (4.547 €); la que más, Cataluña (4.961 €), en 2025, para una persona sin hijos y con un solo pagador. El orden cambia con el sueldo y la situación familiar.
+
+### ¿Qué diferencia hay entre el IRPF estatal y el autonómico?
+
+En régimen común la cuota se calcula dos veces sobre la misma base: con la escala estatal y con la escala de la comunidad autónoma, y se suman. Cada comunidad fija su escala, puede fijar sus mínimos y aprueba deducciones que solo restan de la parte autonómica.
+
+### ¿Tienen IRPF autonómico el País Vasco y Navarra?
+
+No en el mismo sentido: tienen su propio IRPF foral completo, con su tarifa y sus deducciones, en lugar de la escala estatal más la autonómica.
+
+## ¿Dónde se paga menos IRPF en España? (2025)
+
+URL: https://mapafiscal.es/comparar-sueldo/
+Actualizado el 2026-11-23
+
+Comparativas del IRPF en los 19 territorios fiscales de España para varios sueldos de referencia. Una persona declarante, 40 años, un único rendimiento del trabajo de 12 pagas, sin cónyuge ni hijos, sin vivienda ni deducciones autonómicas. Cotización a la Seguridad Social del trabajador según la orden de cotización del ejercicio (contrato indefinido, con la base máxima y la cotización de solidaridad). No es una liquidación oficial ni tiene en cuenta tu situación real.
+
+## Ranking del IRPF por comunidades 2025: dónde se paga menos
+
+URL: https://mapafiscal.es/ranking-irpf-comunidades/
+Actualizado el 2026-12-08
+
+En resumen: con 30.000 € brutos al año, el IRPF de 2025 va de 4.546,68 € en Bizkaia, Gipuzkoa y Araba/Álava a 4.960,61 € en Cataluña: 413,93 € de diferencia por vivir en un territorio u otro.
+
+## Tramos del IRPF 2025 y 2026: escala estatal y autonómica
+
+URL: https://mapafiscal.es/guias/tramos-irpf-2025-2026/
+Actualizado el 2026-11-24
+
+En resumen: la escala estatal del IRPF 2025 y 2026 (la misma que en 2024) tiene 6 tramos: hasta 12.450 € al 9,5 %, de 12.450 € a 20.200 € al 12 %, de 20.200 € a 35.200 € al 15 %, de 35.200 € a 60.000 € al 18,5 %, de 60.000 € a 300.000 € al 22,5 % y desde 300.000 € al 24,5 %. A cada tramo se suma el de la escala autonómica: con 30.000 € de base liquidable pagas 3.582,75 € de parte estatal y 6.729,68 € en total en Madrid, antes del mínimo. El tipo máximo va del 45 % de Madrid al 54 % de Comunidad Valenciana.
+
+### ¿Cuáles son los tramos del IRPF en 2025?
+
+En la escala estatal, 6: hasta 12.450 € al 9,5 %, de 12.450 € a 20.200 € al 12 %, de 20.200 € a 35.200 € al 15 %, de 35.200 € a 60.000 € al 18,5 %, de 60.000 € a 300.000 € al 22,5 % y desde 300.000 € al 24,5 %. En 2026 son los mismos. A cada tramo se suma el tipo de la escala autonómica de tu comunidad.
+
+### ¿Cuál es la escala general del IRPF 2025?
+
+Es la que se aplica a la base liquidable general (sueldo, pensiones, alquileres, actividades). Su mitad estatal va del 9,5 % al 24,5 %; sumada a la autonómica, el tipo máximo va del 45 % de Comunidad de Madrid al 54 % de Comunitat Valenciana.
+
+### ¿Qué diferencia hay entre el IRPF estatal y el autonómico?
+
+En régimen común la cuota se calcula dos veces sobre la misma base, con la escala estatal y con la de tu comunidad, y se suman. Con 30.000 € de base liquidable, la parte estatal es de 3.582,75 € en toda España y la autonómica, de 3.146,93 € en Comunidad de Madrid y de 3.655 € en Cataluña, antes del mínimo y de las deducciones.
+
+### ¿Dónde están las tablas del IRPF de mi comunidad?
+
+En esta página tienes la tabla de los 19 territorios, y cada uno enlaza su escala completa (estatal + autonómica, o la tarifa foral) en la sección de IRPF por territorio.
+
+### ¿Cuántas escalas tiene el IRPF?
+
+Dos: la escala general, para la base liquidable general, y la del ahorro, para intereses, dividendos y ganancias patrimoniales. En régimen común cada una tiene una parte estatal y otra autonómica; el País Vasco y Navarra aplican tarifas forales propias.
+
+### ¿Qué son los escalones del IRPF? ¿Se aplican a todo el sueldo?
+
+Son los tramos de la escala, y no se aplican a todo: cada tipo grava solo la parte de la base que cae dentro de su tramo. Con 30.000 € de base, los primeros 12.450 € pagan el 9,5 % estatal y solo lo que pasa de 20.200 € paga el 15 %. Pasar a un tramo superior no encarece lo que ya tributaba en los anteriores.
+
+### ¿Cuál es el tipo máximo del IRPF en 2025?
+
+Depende del territorio. En el régimen común, sumando Estado y comunidad, el más alto es el de Comunitat Valenciana (54 %) y el más bajo, el de Comunidad de Madrid (45 %).
+
+### ¿Cambian los tramos del IRPF en 2026?
+
+La escala estatal es la misma en 2026. En el País Vasco las normas forales de 2026 actualizan los tramos. Navarra mantiene su tarifa. Cada comunidad de régimen común puede modificar su parte autonómica en sus propias leyes.
+
+### ¿Qué es la base liquidable?
+
+Es lo que queda de tus ingresos después de restar los gastos deducibles (como la Seguridad Social), la reducción por rendimientos del trabajo y otras reducciones, como las aportaciones a planes de pensiones.
+
+### ¿Cuál era la escala estatal del IRPF en 2024?
+
+La misma que en 2025 y 2026: 6 tramos, del 9,5 % al 24,5 %. El art. 63.1.1.º de la Ley del IRPF no ha cambiado desde el 1 de enero de 2021 (art. 58 de la Ley 11/2020, BOE-A-2020-17339).
+
+### ¿Cómo tributan las ganancias patrimoniales en 2025?
+
+En la base del ahorro, con tramos del 19 % al 30 % (partes estatal y autonómica sumadas): 19 % hasta 6.000 €, 21 % hasta 50.000 €, 23 % hasta 200.000 €, 27 % hasta 300.000 €, 30 % desde 300.000 €.
+
+## Escala del IRPF 2024: tramos y tipos estatales
+
+URL: https://mapafiscal.es/guias/escala-irpf-2024/
+Actualizado el 2026-11-23
+
+En resumen: la escala estatal del IRPF de 2024 tiene 6 tramos, del 9,5 % al 24,5 %, y es la misma que en 2025 y 2026. La parte autonómica depende de cada comunidad.
+
+### ¿Cuál es la escala estatal del IRPF de 2024?
+
+Tiene 6 tramos, del 9,5 % al 24,5 %, y es la misma que en 2025 y 2026: el art. 63.1.1.º de la Ley del IRPF no ha cambiado desde el 1 de enero de 2021 (art. 58 de la Ley 11/2020, BOE-A-2020-17339).
+
+### ¿Cambió la escala estatal del IRPF entre 2024 y 2025?
+
+No. Los tramos y los tipos estatales de la base liquidable general son los mismos en 2024, 2025 y 2026.
+
+### ¿Cuánto es el tipo máximo del IRPF en 2024?
+
+La parte estatal llega al 24,5 %. El tipo máximo total depende de la escala autonómica de cada comunidad, que Mapafiscal no reproduce para 2024.
+
+### ¿Mapafiscal calcula la renta de 2024?
+
+No. Mapafiscal calcula los ejercicios 2025 y 2026. Las escalas autonómicas de 2024 dependen de las leyes de cada comunidad para ese año.
+
+## Mínimo personal y familiar del IRPF (2025)
+
+URL: https://mapafiscal.es/guias/minimo-personal-familiar/
+Actualizado el 2026-11-25
+
+En resumen: el mínimo personal del IRPF de 2025 es de 5.550 € (6.700 € desde los 65 años) y se suman 2.400 € por el primer hijo, 2.700 € por el segundo y 4.000 € por el tercero, tanto en el gravamen estatal como en el autonómico, salvo en las comunidades con importes propios.
+
+### ¿Qué es el mínimo personal y familiar?
+
+La parte de la renta que no paga IRPF porque se destina a cubrir las necesidades básicas del contribuyente y su familia (arts. 56 a 61 de la Ley del IRPF). Se calcula la cuota de ese importe con la escala y se resta: los 5.550 € del mínimo general rebajan 527,25 € la cuota estatal.
+
+### ¿Cuáles son los mínimos personales y familiares en 2025?
+
+Del contribuyente, 5.550 € (más 1.150 € desde los 65 años y 1.400 € más desde los 75). Por descendientes, 2.400 € el primero, 2.700 € el segundo, 4.000 € el tercero y 4.500 € el cuarto y siguientes, más 2.800 € por cada menor de 3 años. Por ascendientes, 1.150 €. Por discapacidad, desde 3.000 €.
+
+### ¿Cuánto es el mínimo personal en 2025?
+
+5.550 € con carácter general; 6.700 € desde los 65 años y 8.100 € desde los 75, salvo en las comunidades con importes propios.
+
+### ¿El mínimo personal se resta del sueldo?
+
+No exactamente. Se calcula el impuesto que corresponde al importe del mínimo con la escala y se resta de la cuota. En la práctica, esa parte de la renta tributa al 0 %.
+
+### ¿Quién aplica el mínimo por hijos si los padres declaran por separado?
+
+Se reparte a partes iguales entre los progenitores que convivan con el hijo y tengan derecho a aplicarlo.
+
+## Cuánto desgrava un plan de pensiones: límite y ahorro por sueldo
+
+URL: https://mapafiscal.es/guias/plan-pensiones-desgravar/
+Actualizado el 2026-11-22
+
+En resumen: un plan de pensiones desgrava hasta 1.500 € al año (límite de aportación propia, 10.000 € con plan de empleo); con un sueldo de 30.000 € en Madrid, aportar 1.500 € te ahorra 417 € de IRPF en 2026.
+
+### ¿Cuánto desgrava un plan de pensiones?
+
+Las aportaciones propias reducen la base hasta 1.500 € al año (con el límite del 30 % de los rendimientos del trabajo y de actividades). Lo que ahorras depende de tu tipo marginal: en Madrid, aportar 1.500 € ahorra 340,50 € con un sueldo de 20.000 €, 417 € con un sueldo de 30.000 €, 538,50 € con un sueldo de 45.000 € y 538,50 € con un sueldo de 60.000 € (ejercicio 2026).
+
+### ¿Cuál es el límite actual de las aportaciones al plan de pensiones?
+
+1.500 € al año en aportaciones propias, sin pasar del 30 % de los rendimientos netos del trabajo y de actividades. Con contribuciones de la empresa a un plan de empleo, el límite conjunto sube hasta 10.000 €. Al plan del cónyuge con pocos ingresos, 1.000 € más.
+
+### ¿Cómo se calcula la desgravación por aportación a un plan de pensiones?
+
+No es una deducción fija: la aportación se resta de la base imponible y el ahorro es lo que dejas de pagar en tus tramos más altos. Con 30.000 € en Madrid el tipo marginal es del 27,8 % y aportar 1.500 € rebaja el IRPF en 417 €.
+
+### ¿Hasta cuándo puedo aportar al plan de pensiones para desgravar este año?
+
+Hasta el 31 de diciembre: la reducción se aplica en el ejercicio en que se hace la aportación. Conviene no apurar, porque la gestora necesita unos días para tramitarla.
+
+### ¿Puedo aportar más de 1.500 €?
+
+Puedes aportar más, pero solo reduce la base lo que esté dentro del límite. Con un plan de empleo de la empresa, el límite conjunto llega a 10.000 €.
+
+## Deducción por donativos y donaciones en el IRPF
+
+URL: https://mapafiscal.es/guias/deduccion-donativos/
+Actualizado el 2026-12-08
+
+En resumen: la deducción por donativos a ONG y fundaciones de la Ley 49/2002 es del 80 % de los primeros 250 € donados al año y del 40 % del resto (45 % si es recurrente), con un límite del 10 % de la base liquidable. Donar 150 € te rebaja el IRPF en 120 € y donar 500 €, en 300 €.
+
+### ¿Cuál es la deducción por donativos en el IRPF?
+
+El 80 % de los primeros 250 € donados en el año a entidades de la Ley 49/2002 y el 40 % del resto (45 % si la donación es recurrente), con el límite del 10 % de la base liquidable.
+
+### ¿Cuánto se puede desgravar por donaciones?
+
+Con 150 € donados te deduces 120 € y con 500 €, 300 € (312,50 € si es recurrente). No hay un máximo en euros: el tope es que lo donado no supere el 10 % de tu base liquidable.
+
+### ¿Cómo se aplica la deducción por donaciones en la renta?
+
+Se resta de la cuota, a partes iguales en la estatal y en la autonómica. Las entidades comunican los donativos a Hacienda y suelen aparecer ya en el borrador: revisa que estén todos y guarda los certificados.
+
+### ¿Cuánto me devuelve Hacienda si dono 250 euros?
+
+Te deduces el 80 %: 200 €. El donativo te cuesta en realidad 50 €.
+
+### ¿Qué es una donación recurrente?
+
+La que haces a la misma entidad por tercer año seguido con un importe igual o mayor que en los dos años anteriores. Lo que pase de 250 € deduce el 45 % en lugar del 40 %.
+
+### ¿Hay un límite para deducir donativos?
+
+Sí: la base de la deducción no puede pasar del 10 % de tu base liquidable. Y la deducción solo puede rebajar la cuota hasta cero: no se devuelve lo que no se pueda aplicar.
+
+## ¿Estoy obligado a hacer la declaración de la renta?
+
+URL: https://mapafiscal.es/guias/obligacion-declarar-renta/
+Actualizado el 2026-11-21
+
+En resumen: en la renta de 2025 no tienes que declarar si solo cobras un sueldo de hasta 22.000 € de un pagador, o de hasta 15.876 € si el segundo pagador y siguientes suman más de 1.500 €.
+
+### ¿Con cuánto dinero estoy obligado a hacer la renta?
+
+Con un solo pagador, si tus rendimientos del trabajo superan 22.000 € al año. Con dos o más pagadores, si superan 15.876 € y el segundo y siguientes suman más de 1.500 €.
+
+### Si tengo dos pagadores, ¿siempre tengo que declarar?
+
+No. Si el segundo y siguientes pagadores suman 1.500 € o menos, el límite sigue siendo 22.000 €. Si suman más, baja a 15.876 €.
+
+### ¿Me conviene presentar la declaración si no estoy obligado?
+
+Sí, si te han retenido más de lo que te corresponde: solo así te devuelven la diferencia. Si te sale a pagar y no estás obligado, no tienes que presentarla.
+
+## Campaña de la renta: cuándo empieza y fechas clave
+
+URL: https://mapafiscal.es/guias/calendario-renta/
+Actualizado el 2026-11-22
+
+En resumen: la declaración de la renta 2025 fue del 8 de abril al 30 de junio de 2026; para domiciliar el pago, hasta el 25 de junio de 2026, y el segundo plazo, hasta el 5 de noviembre de 2026. La próxima campaña, la de la renta 2026, se presenta en 2027; sus fechas aún no se han publicado en el BOE.
+
+### ¿Cuáles son las fechas de la declaración de la renta?
+
+En la renta 2025, del 8 de abril al 30 de junio de 2026. Para domiciliar el pago, hasta el 25 de junio de 2026; el segundo plazo, hasta el 5 de noviembre de 2026.
+
+### ¿Cuál es el plazo de la renta?
+
+El plazo para presentar la renta 2025 fue del 8 de abril al 30 de junio de 2026, ambos inclusive, salga a pagar o a devolver. Si domicilias el pago, el último día era el 25 de junio de 2026.
+
+### ¿Cuál es el periodo de la renta?
+
+Es el plazo de la campaña de primavera: en la renta 2025, del 8 de abril al 30 de junio de 2026. Se declara lo cobrado en el año natural anterior (de enero a diciembre de 2025).
+
+### ¿Cuándo es la renta 2025?
+
+La renta 2025 se presenta en 2026: del 8 de abril al 30 de junio de 2026, según la orden publicada en el BOE el 27 de marzo de 2026.
+
+### ¿Cuándo es la próxima campaña de la renta?
+
+La próxima es la de la renta 2026, que se presenta en 2027. Sus fechas aún no se han publicado: las fija cada año una orden del Ministerio de Hacienda en el BOE. En cuanto salga, la recogemos aquí.
+
+### ¿Cuál es el mínimo para hacer la renta?
+
+Con un solo pagador no estás obligado si tus rendimientos del trabajo no pasan de 22.000 € al año; con dos o más, el límite baja a 15.876 € si el segundo y siguientes suman más de 1.500 €. Aunque no estés obligado, te conviene declarar si te sale a devolver.
+
+### ¿Se puede pagar la renta en dos veces?
+
+Sí: el 60 % al presentar y el 40 % hasta el 5 de noviembre de 2026, sin intereses, si presentas la declaración dentro de plazo.
+
+## 12 o 14 pagas: cuánto cobras al mes con el mismo sueldo
+
+URL: https://mapafiscal.es/guias/12-o-14-pagas/
+Actualizado el 2026-11-21
+
+En resumen: con el mismo bruto anual el neto del año no cambia: con 30.000 € en Madrid son 1.954,33 € al mes en 12 pagas o 1.675,14 € por paga en 14.
+
+### ¿Se cobra más con 14 pagas que con 12?
+
+No. Con el mismo bruto anual el neto del año es el mismo. Con 30.000 € brutos en Madrid son 23.451,98 € netos al año: 1.954,33 € al mes en 12 pagas o 1.675,14 € por paga en 14.
+
+### ¿Se paga más IRPF con 14 pagas?
+
+No. El IRPF se calcula sobre lo que cobras en el año, no por nómina. El número de pagas solo cambia cuándo cobras.
+
+### ¿Qué es tener las pagas prorrateadas?
+
+Que las pagas extra se reparten entre las doce nóminas del año: cobras doce pagas iguales y en junio y diciembre no hay paga extra aparte.
+
+### ¿Por qué la paga extra lleva retención?
+
+Porque la retención se calcula sobre todo lo que cobras en el año y se aplica a cada pago, también a las extras. No es un impuesto aparte.
+
+## Tipo marginal y tipo medio del IRPF: en qué se diferencian
+
+URL: https://mapafiscal.es/guias/tipo-marginal-y-tipo-medio/
+Actualizado el 2026-11-23
+
+En resumen: el tipo marginal es lo que pagas por el último euro; el medio, el IRPF total entre lo que ganas. Con 30.000 € en Madrid: marginal del 27,8 % y medio del 15,3 %. Cambiar de tramo nunca reduce el neto.
+
+### ¿Qué diferencia hay entre tipo marginal y tipo medio?
+
+El marginal es el tipo del tramo en el que cae tu último euro; el medio es el IRPF total dividido entre lo que ganas. Con 30.000 € en Madrid el marginal es del 27,8 % y el medio sobre el bruto, del 15,3 %.
+
+### ¿Puedo cobrar menos por cambiar de tramo?
+
+No. El tipo más alto solo se aplica a los euros que pasan del límite del tramo. En Madrid, pasar de 30.000 € a 31.000 € brutos deja 675,07 € netos más al año.
+
+### ¿Qué tipo uso para saber cuánto desgrava un plan de pensiones?
+
+El marginal: la aportación reduce la base, y lo que te ahorras sale de los tramos más altos que dejas de pagar.
+
+### ¿El tipo marginal es el mismo en toda España?
+
+No. En régimen común la mitad estatal es igual, pero cada comunidad fija su escala autonómica. Con 60.000 € el marginal es del 35,9 % en Madrid y del 40 % en Cataluña.
+
+## Cambiar de comunidad: dónde haces la renta y cuánto cambia
+
+URL: https://mapafiscal.es/guias/cambiar-de-comunidad-irpf/
+Actualizado el 2026-11-23
+
+En resumen: te corresponde la comunidad en la que pasas más días del año (art. 72 de la Ley del IRPF). Con 30.000 € brutos, la cuota va de 4.546,68 € en Bizkaia a 4.960,61 € en Cataluña.
+
+### ¿En qué comunidad hago la renta si me he mudado?
+
+En la de tu residencia habitual en el año, que es donde hayas pasado más días del año natural (art. 72 de la Ley del IRPF). Toda la renta del año se declara en esa comunidad.
+
+### Si me mudo en diciembre, ¿declaro en la nueva comunidad?
+
+Normalmente no: si has pasado la mayor parte del año en la comunidad anterior, ese ejercicio se declara allí y la nueva cuenta desde el año siguiente.
+
+### ¿Basta con empadronarme en otra comunidad?
+
+No. Cuenta dónde vives de verdad. El padrón es un indicio, y un cambio hecho para pagar menos no produce efecto.
+
+### ¿Cuánto cambia el IRPF entre comunidades con 30.000 €?
+
+Con 30.000 € brutos y el supuesto de la tabla, de 4.546,68 € en Bizkaia a 4.960,61 € en Cataluña (ejercicio 2025), sin contar deducciones autonómicas.
+
+## Guías del IRPF
+
+URL: https://mapafiscal.es/guias/
+Actualizado el 2026-11-22
+
+Lo esencial de la renta explicado con las cifras oficiales de cada año y su norma: tramos, mínimos, deducciones y fechas. Cada guía responde con la cifra exacta, sacada de los parámetros normativos y del motor de Mapafiscal, y enlaza con la calculadora para que lo apliques a tu caso.
+
+## Donar y desgravar: ONG que desgravan en la renta
+
+URL: https://mapafiscal.es/donar-y-desgravar/
+Actualizado el 2026-12-09
+
+En resumen: donar a una ONG acogida a la Ley 49/2002 desgrava el 80 % de los primeros 250 € al año y el 40 % del resto: donar 250 € te cuesta 50 €. Tienes hasta el 31 de diciembre para que cuente en la renta de este año.
+
+### ¿Qué ONG desgravan en la renta?
+
+Las acogidas a la Ley 49/2002 de mecenazgo: fundaciones, asociaciones declaradas de utilidad pública, ONG de desarrollo con esas formas y entidades como Cruz Roja o las de la Iglesia Católica. Con ellas te deduces el 80 % de los primeros 250 € donados al año.
+
+### ¿Cuánto me devuelve Hacienda si dono 250 €?
+
+200 €: el donativo te cuesta de verdad 50 €, siempre que tengas cuota suficiente.
+
+### ¿Hasta cuándo puedo donar para que cuente en la renta?
+
+Hasta el 31 de diciembre: el donativo desgrava en la declaración del año en que lo haces.
+
+### ¿Ser socio desgrava igual que una donación puntual?
+
+Sí: las cuotas de socio son donativos. Y si mantienes el importe tres años seguidos con la misma entidad, lo que pase de 250 € deduce el 45 %.
+
+## Cómo tributa la vivienda en el IRPF: vivir, tener, alquilar y vender
+
+URL: https://mapafiscal.es/vivienda/
+Actualizado el 2026-11-24
+
+En resumen: la vivienda habitual no tributa por tenerla; una segunda vivienda imputa el 1,1 % o el 2 % del valor catastral; el alquiler es rendimiento del capital inmobiliario y la venta, ganancia patrimonial en la base del ahorro.
+
+### ¿Tengo que declarar mi vivienda habitual en la renta?
+
+Por tenerla, no: la vivienda habitual está excluida de la imputación de rentas inmobiliarias (art. 85 de la Ley del IRPF). Aparece en la declaración si aplicas la deducción transitoria por haberla comprado antes de 2013 o el año en que la vendes.
+
+### ¿Una segunda vivienda vacía paga IRPF?
+
+Sí. Se imputa una renta del 2 % del valor catastral, o del 1,1 % si está revisado, que se suma a la base general. Con 80.000 € de valor catastral revisado y 30.000 € de sueldo en Madrid, el IRPF sube 244,64 € al año.
+
+### ¿Dónde tributa la venta de una vivienda?
+
+En la base del ahorro, como ganancia patrimonial, separada del sueldo. Con una compra de 150.000 € y una venta de 220.000 €, el IRPF del año sube 14.980 € según el motor de Mapafiscal, sin aplicar exenciones.
+
+### ¿El alquiler turístico tiene la misma reducción que el de vivienda?
+
+No. La reducción del art. 23.2 de la Ley del IRPF es solo para inmuebles arrendados como vivienda. El alquiler por temporadas o turístico declara el rendimiento sin esa reducción, y si se prestan servicios propios de la hostelería pasa a ser una actividad económica.
+
+## Segunda vivienda en el IRPF: la imputación de rentas inmobiliarias
+
+URL: https://mapafiscal.es/vivienda/segunda-vivienda/
+Actualizado el 2026-11-24
+
+En resumen: se imputa el 2 % del valor catastral, o el 1,1 % si está revisado, como renta general. Con 80.000 € de valor catastral y 30.000 € de sueldo en Madrid, el IRPF sube 244,64 € o 444,80 € al año.
+
+### ¿Cuánto paga de IRPF una segunda vivienda vacía?
+
+Se imputa el 2 % de su valor catastral, o el 1,1 % si está revisado, y eso se suma a la base general. Con 80.000 € de valor catastral y 30.000 € de sueldo en Madrid, el IRPF sube 244,64 € (revisado) o 444,80 € (no revisado) según el motor de Mapafiscal.
+
+### ¿Se pueden restar el IBI o la comunidad de la imputación?
+
+No. La imputación de rentas inmobiliarias es una renta presunta y no admite gastos. Los gastos solo se deducen de los días en que la vivienda está alquilada.
+
+### ¿Y si la vivienda es de dos personas?
+
+Cada titular declara la parte de la renta imputada que corresponde a su porcentaje de propiedad (art. 11 de la Ley del IRPF).
+
+### ¿Si la compré en julio imputo todo el año?
+
+No. Se imputa en proporción a los días del año en que la vivienda ha estado a tu disposición (art. 85 de la Ley del IRPF).
+
+## Alquiler por temporadas en el IRPF: rendimiento e imputación
+
+URL: https://mapafiscal.es/vivienda/alquiler-por-temporadas/
+Actualizado el 2026-11-24
+
+En resumen: los días alquilados son rendimiento del capital inmobiliario y los días vacíos, imputación de rentas. Solo el alquiler de vivienda del inquilino tiene reducción: con 9.600 € de alquiler el IRPF sube 834 € como vivienda y 1.668 € como temporada.
+
+### ¿Cómo se declara un piso alquilado solo unos meses?
+
+Por los días alquilados, como rendimiento del capital inmobiliario (ingresos menos los gastos de ese periodo); por los días en que estuvo a tu disposición, como imputación de rentas inmobiliarias sobre el valor catastral (arts. 23 y 85 de la Ley del IRPF).
+
+### ¿El alquiler de temporada tiene la reducción del 23.2?
+
+No. La reducción es para inmuebles arrendados como vivienda del inquilino. Un alquiler de temporada es un arrendamiento para uso distinto del de vivienda y declara el rendimiento entero.
+
+### ¿El alquiler turístico es una actividad económica?
+
+Solo si, además de ceder la vivienda, prestas servicios propios de la hostelería. Si no, es rendimiento del capital inmobiliario, sin la reducción por alquiler de vivienda.
+
+### ¿Cuánto sube el IRPF por alquilar un piso 9.600 € al año?
+
+Con 3.600 € de gastos y un sueldo de 30.000 € en Madrid, 834 € si es vivienda habitual del inquilino y 1.668 € si es de temporada o turístico, según el motor de Mapafiscal.
+
+### ¿Qué gastos se deducen del alquiler?
+
+Los necesarios para obtener el alquiler: IBI, comunidad, seguro, suministros a tu cargo, amortización, e intereses y reparaciones con el tope de los ingresos del inmueble (art. 23.1 de la Ley del IRPF y arts. 13 y 14 del Reglamento).
+
+## Vender una vivienda: cuánto IRPF se paga por la ganancia
+
+URL: https://mapafiscal.es/vivienda/venta-vivienda/
+Actualizado el 2026-11-24
+
+En resumen: tributa la ganancia, no el precio, en la base del ahorro. Comprar a 150.000 € y vender a 220.000 € sube el IRPF del año 14.980 €, salvo exención por reinversión o por tener más de 65 años.
+
+### ¿Cuánto IRPF se paga por vender una vivienda?
+
+Depende de la ganancia, no del precio. Comprar a 150.000 € y vender a 220.000 € deja una ganancia de 70.000 € que, con un sueldo de 30.000 € en Madrid, sube el IRPF del año 14.980 € según el motor de Mapafiscal, sin gastos ni exenciones.
+
+### ¿La venta de una vivienda se suma al sueldo?
+
+No. La ganancia va a la base del ahorro y tributa con su propia escala, sin subir el tipo marginal del sueldo.
+
+### ¿Qué gastos reducen la ganancia?
+
+Los de la compra que pagaste (notaría, registro, impuesto de transmisiones o IVA) aumentan el valor de adquisición; los de la venta a tu cargo (inmobiliaria, plusvalía municipal) reducen el valor de transmisión (art. 35 de la Ley del IRPF).
+
+### ¿Si reinvierto en otra vivienda no pago nada?
+
+Si vendes tu vivienda habitual y reinviertes todo lo obtenido en otra vivienda habitual dentro del plazo del art. 41 del Reglamento, la ganancia queda exenta (art. 38.1 de la Ley). Si reinviertes una parte, la exención es proporcional.
+
+### ¿Los mayores de 65 pagan IRPF al vender su casa?
+
+No por la venta de su vivienda habitual: esa ganancia está exenta (art. 33.4.b de la Ley del IRPF). Una segunda vivienda sí tributa.
+
+## Vender un piso alquilado: la amortización y el IRPF
+
+URL: https://mapafiscal.es/vivienda/vender-piso-alquilado/
+Actualizado el 2026-11-24
+
+En resumen: la amortización de los años de alquiler se resta del valor de adquisición (art. 35.1 de la Ley y art. 40 del Reglamento), así que la ganancia es mayor que la diferencia de precios. Sin ella, vender a 220.000 € lo comprado a 150.000 € añade 14.980 € al IRPF.
+
+### ¿Por qué pago más IRPF al vender un piso que he tenido alquilado?
+
+Porque las amortizaciones de los años de alquiler se restan del valor de adquisición (art. 35.1 de la Ley del IRPF). Con un valor de compra más bajo, la ganancia patrimonial es mayor.
+
+### ¿Se resta la amortización si no me la deduje?
+
+Sí. El art. 40 del Reglamento del IRPF obliga a restar al menos la amortización mínima de los años de alquiler, la dedujeras o no.
+
+### ¿La amortización incluye el valor del suelo?
+
+No. El suelo no se amortiza: solo la construcción, el mobiliario y las mejoras (art. 14 del Reglamento del IRPF).
+
+### ¿Cuánto IRPF pago si compré a 150.000 € y vendo a 220.000 €?
+
+Sin amortización, 14.980 € más en el IRPF del año con un sueldo de 30.000 € en Madrid, según el motor de Mapafiscal. Si estuvo alquilado, algo más, porque la amortización aumenta la ganancia.
+
+### ¿Puedo aplicar la exención por reinversión al vender un piso alquilado?
+
+No, si en la venta no es tu vivienda habitual: la exención del art. 38.1 de la Ley del IRPF es solo para la vivienda habitual.
+
+## Sueldo neto en 2026: de bruto a neto en los 19 territorios
+
+URL: https://mapafiscal.es/sueldo-neto/
+Actualizado el 2026-11-23
+
+Cuánto queda en neto de cada sueldo bruto, en 12 y en 14 pagas, tras el IRPF y la Seguridad Social del ejercicio 2026, en las 15 comunidades de régimen común, las tres diputaciones forales vascas y Navarra. Persona soltera, sin hijos, de 40 años (menor de 65), con contrato indefinido y sin otras rentas, en el ejercicio 2026. El neto es el que queda tras la declaración de la renta, no la retención de la nómina.
+
+## 16.800 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
+
+URL: https://mapafiscal.es/sueldo-neto/16800/
+Actualizado el 2026-11-23
+
+16.800 € brutos al año son entre 15.423 € y 15.708 € netos en 2026, según dónde tributes. En 14 pagas, de 1.102 € a 1.122 € al mes. Equivale a 1.200 € brutos al mes en 14 pagas.
+
+### ¿Cuánto es 16.800 € brutos en netos al mes?
+
+En 2026, en la Comunidad de Madrid, unos 1.309 € al mes en 12 pagas o 1.122 € en 14 pagas. En el resto de territorios va de 1.102 € a 1.122 € en 14 pagas.
+
+### ¿Dónde queda más neto con 16.800 €?
+
+En Andalucía: 15.708 € netos al año, 285 € más que en Araba/Álava, donde menos queda.
+
+### ¿Cuánto se paga de Seguridad Social con 16.800 €?
+
+1.092 € al año, el 6,5 % del bruto, igual en los 19 territorios (contrato indefinido).
+
+## 18.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
+
+URL: https://mapafiscal.es/sueldo-neto/18000/
+Actualizado el 2026-11-23
+
+Con 18.000 € brutos anuales, el neto en 2026 va de 1.344 € a 1.374 € al mes en 12 pagas (de 1.152 € a 1.177 € en 14). La tabla compara los 19 territorios fiscales. Equivale a 1.500 € brutos al mes en 12 pagas.
+
+### ¿Cuánto es 18.000 € brutos en netos al mes?
+
+En 2026, en la Comunidad de Madrid, unos 1.358 € al mes en 12 pagas o 1.164 € en 14 pagas. En el resto de territorios va de 1.152 € a 1.177 € en 14 pagas.
+
+### ¿Dónde queda más neto con 18.000 €?
+
+En Comunidad Foral de Navarra: 16.482 € netos al año, 353 € más que en Araba/Álava, donde menos queda.
+
+### ¿Cuánto se paga de Seguridad Social con 18.000 €?
+
+1.170 € al año, el 6,5 % del bruto, igual en los 19 territorios (contrato indefinido).
+
+## 20.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
+
+URL: https://mapafiscal.es/sueldo-neto/20000/
+Actualizado el 2026-11-23
+
+¿Cuánto se queda en neto un sueldo de 20.000 € brutos? Depende del territorio: en Comunidad Foral de Navarra, 17.683 € al año; en Cataluña, 16.652 €. La Seguridad Social (1.300 €) es igual en todas partes; lo que cambia es el IRPF.
+
+### ¿Cuánto es 20.000 € brutos en netos al mes?
+
+En 2026, en la Comunidad de Madrid, unos 1.402 € al mes en 12 pagas o 1.202 € en 14 pagas. En el resto de territorios va de 1.189 € a 1.263 € en 14 pagas.
+
+### ¿Dónde queda más neto con 20.000 €?
+
+En Comunidad Foral de Navarra: 17.683 € netos al año, 1.031 € más que en Cataluña, donde menos queda.
+
+### ¿Cuánto se paga de Seguridad Social con 20.000 €?
+
+1.300 € al año, el 6,5 % del bruto, igual en los 19 territorios (contrato indefinido).
+
+## 24.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
+
+URL: https://mapafiscal.es/sueldo-neto/24000/
+Actualizado el 2026-11-23
+
+24.000 € brutos al año son entre 19.166 € y 20.112 € netos en 2026, según dónde tributes. En 14 pagas, de 1.369 € a 1.437 € al mes. Equivale a 2.000 € brutos al mes en 12 pagas.
+
+### ¿Cuánto es 24.000 € brutos en netos al mes?
+
+En 2026, en la Comunidad de Madrid, unos 1.617 € al mes en 12 pagas o 1.386 € en 14 pagas. En el resto de territorios va de 1.369 € a 1.437 € en 14 pagas.
+
+### ¿Dónde queda más neto con 24.000 €?
+
+En Comunidad Foral de Navarra: 20.112 € netos al año, 946 € más que en Cataluña, donde menos queda.
+
+### ¿Cuánto se paga de Seguridad Social con 24.000 €?
+
+1.560 € al año, el 6,5 % del bruto, igual en los 19 territorios (contrato indefinido).
+
+## 33.000 € brutos a netos (2026): sueldo neto en 12 y 14 pagas
+
+URL: https://mapafiscal.es/sueldo-neto/33000/
+Actualizado el 2026-11-23
+
+¿Cuánto se queda en neto un sueldo de 33.000 € brutos? Depende del territorio: en Bizkaia, 25.575 € al año; en Cataluña, 25.027 €. La Seguridad Social (2.145 €) es igual en todas partes; lo que cambia es el IRPF.
+
+### ¿Cuánto es 33.000 € brutos en netos al mes?
+
+En 2026, en la Comunidad de Madrid, unos 2.123 € al mes en 12 pagas o 1.820 € en 14 pagas. En el resto de territorios va de 1.788 € a 1.827 € en 14 pagas.
+
+### ¿Dónde queda más neto con 33.000 €?
+
+En Bizkaia: 25.575 € netos al año, 548 € más que en Cataluña, donde menos queda.
+
+### ¿Cuánto se paga de Seguridad Social con 33.000 €?
+
+2.145 € al año, el 6,5 % del bruto, igual en los 19 territorios (contrato indefinido).
+
+## Sueldo bruto entre 12 y 14 pagas: cuánto es al mes (2026)
+
+URL: https://mapafiscal.es/sueldo-mensual/
+Actualizado el 2026-11-23
+
+Cuánto es al mes tu sueldo bruto anual en 12 o en 14 pagas, en bruto (una división) y en neto con el IRPF y la Seguridad Social de 2026, en Madrid y de media en los 19 territorios fiscales.
+
+### ¿Cuánto es 30.000 € brutos entre 12?
+
+30.000 € entre 12 pagas son 2.500 € brutos al mes. En neto, unos 1.954,33 € al mes en Madrid y 1.943,51 € de media en los 19 territorios (2026).
+
+### ¿Cuánto es 30.000 € brutos entre 14?
+
+30.000 € entre 14 pagas son 2.142,86 € brutos por paga: 12 mensualidades y 2 pagas extra. En neto, unos 1.675,14 € por paga en Madrid y 1.665,87 € de media; en los meses con paga extra se cobra el doble.
+
+### ¿Cuánto es 48.000 / 12?
+
+48.000 € brutos al año entre 12 son 4.000 € brutos al mes y unos 2.915,96 € netos en Madrid (2.886,22 € de media en los 19 territorios).
+
+### ¿Cuánto es 31.000 / 14?
+
+31.000 € brutos entre 14 pagas son 2.214,29 € brutos por paga y unos 1.723,36 € netos en Madrid (1.712,81 € de media).
+
+### ¿Cuánto es 17.000 € entre 12?
+
+17.000 € brutos entre 12 son 1.416,67 € brutos al mes y unos 1.324,58 € netos en Madrid (1.319,92 € de media).
+
+### ¿Cuánto es 33.000 € entre 12?
+
+33.000 € brutos entre 12 son 2.750 € brutos al mes y unos 2.123,10 € netos en Madrid (2.107,87 € de media).
+
+### ¿Es mejor cobrar en 12 o en 14 pagas?
+
+Con el mismo bruto anual, el neto anual es el mismo; cambia cómo se reparte. En 14 pagas cada nómina es más pequeña, pero en dos meses (normalmente junio y diciembre) se cobra el doble.
+
+### ¿Qué significa que las pagas extra van prorrateadas?
+
+Que las extras no se cobran aparte: se reparten entre las 12 nóminas del año. Con 14 pagas prorrateadas cobras lo mismo que en 12 pagas, todos los meses.
+
+### ¿Y si cobro 15 pagas?
+
+Se divide entre 15: 30.000 € son 2.000 € brutos por paga y unos 1.563,47 € netos en Madrid. Las tres extras se cobran en otros tantos meses, o prorrateadas en las 12 nóminas.
+
+## Rescate del plan de pensiones 2026: cuánto tributa en cada comunidad
+
+URL: https://mapafiscal.es/rescate-plan-pensiones/
+Actualizado el 2026-12-07
+
+El IRPF de cobrar tu plan de pensiones de una vez, como renta o de forma mixta. Con 60.000 € (la mitad aportada hasta 2006) y una pensión de 15.000 €, va de 16.333 € en Comunidad de Madrid a 17.749 € en Extremadura, eligiendo la mejor forma.
+
+### ¿Cómo tributa el rescate de un plan de pensiones?
+
+Como rendimiento del trabajo: se suma a tus demás ingresos del año y paga IRPF según la escala general estatal y la de tu comunidad. No hay retención fija: depende de tu base total.
+
+### ¿Qué es la reducción del 40 % del plan de pensiones?
+
+La parte del plan que corresponde a lo aportado hasta el 31-12-2006 tributa solo al 60 % si la cobras en forma de capital y en plazo (disposición transitoria 12.ª de la Ley del IRPF). Se aplica en un único año; lo aportado desde 2007 no tiene reducción.
+
+### ¿Hasta cuándo puedo aplicar la reducción del 40 %?
+
+Si te jubilaste desde 2015, en el año de la jubilación o en los 2 siguientes. Si fue entre 2011 y 2014, hasta el final del 8.º año siguiente. Si fue antes de 2011, solo hasta 2018.
+
+### ¿Qué conviene más: de una vez, como renta o mixto?
+
+Depende de cuánto tengas antes y después de 2007 y de tus otros ingresos. Rescatar de una vez concentra la renta en un año y sube el tipo, pero aprovecha la reducción; repartirlo baja el tipo de cada año. La forma mixta (lo anterior a 2007 en capital y el resto como renta) suele salir mejor cuando hay mucho aportado antes de 2007.
+
+## Comparar dos ofertas de trabajo: qué sueldo te deja más neto (2026)
+
+URL: https://mapafiscal.es/comparar-ofertas/
+Actualizado el 2026-11-23
+
+Pon el bruto anual, el territorio y las pagas de cada oferta (y, si quieres, tu aportación a un plan de empleo) y compara lado a lado el neto anual y mensual, el IRPF, las cotizaciones y el tipo medio.
+
+### ¿Cómo comparo dos ofertas de trabajo?
+
+Por el neto, no por el bruto: lo que te queda al año después de la Seguridad Social y el IRPF. El IRPF cambia según el territorio donde vivas (cada comunidad tiene su escala y el País Vasco y Navarra su propio impuesto), así que dos brutos parecidos pueden dejar netos distintos.
+
+### ¿Importa cobrar en 12 o en 14 pagas?
+
+No para el neto anual: el mismo bruto deja el mismo neto, solo cambia cómo se reparte. En 14 pagas cada nómina es más pequeña y en dos meses cobras el doble; para comparar, mira el neto al año o el neto al mes en 12 pagas.
+
+### ¿Cuenta el plan de pensiones de empleo?
+
+Si aportas tú a un plan de empleo, ese dinero sale de tu nómina pero reduce la base del IRPF, con los límites de la ley: pagas menos impuesto y el ahorro sigue siendo tuyo. La herramienta lo descuenta del neto en mano y te dice cuánto IRPF te ahorra.
+
+### ¿Por qué una oferta con menos bruto puede dejar más neto?
+
+Porque el IRPF depende del territorio. En el ejemplo, 39.000 € en Comunidad de Madrid frente a 40.000 € en Cataluña: la oferta B te deja 5 €/mes más (64 € al año) aunque su bruto sea 1.000 € menor.
+
+### ¿Puedo compartir la comparación?
+
+Sí: la herramienta crea un enlace con las dos ofertas. Quien lo abra verá las mismas cifras; no se guarda nada en ningún servidor.
+
+## IRPF 2025 frente a 2026: el mismo sueldo en los dos ejercicios
+
+URL: https://mapafiscal.es/irpf-2025-vs-2026/
+Actualizado el 2026-11-23
+
+Cuánto cambian tu IRPF y tu neto de un año a otro con el mismo sueldo, y qué conceptos cambian: mínimos, escalas, la deducción del SMI y las cotizaciones, con la cifra de cada ejercicio sacada de la normativa.
+
+### ¿Qué cambia en el IRPF de 2026 frente a 2025?
+
+Para un asalariado de régimen común sin hijos: deducción por obtención de rendimientos del trabajo, cotizaciones del trabajador a la seguridad social. Además, algunas comunidades y los territorios forales han cambiado su escala o sus mínimos; la herramienta lo muestra para tu territorio.
+
+### ¿Cuánto es la deducción del SMI en 2026?
+
+590,89 € como máximo (340 € en 2025), con un rendimiento íntegro del trabajo de hasta 17.094 €; se anula en 20.048,45 €. DA 61.ª LIRPF, en la redacción del art. 28 del RDL 5/2026, de 17 de febrero (efectos 1-1-2026; convalidado por Resolución de 18-3-2026, BOE-A-2026-6483)
+
+### ¿Suben las cotizaciones en 2026?
+
+El tipo ordinario del trabajador con contrato indefinido pasa del 6,48 % al 6,5 % por el mecanismo de equidad intergeneracional (MEI), y la base máxima de cotización de 4.909,50 € a 5.101,20 € al mes.
+
+### ¿Pagaré menos IRPF en 2026 que en 2025?
+
+Depende del sueldo y del territorio. En el ejemplo 1 (18.000 € en Comunidad de Madrid): en 2026 te quedan 353 € más al año (29 €/mes) que en 2025: pagas 357 € menos de IRPF y 4 € más de cotizaciones.
+
+### ¿Es la declaración que presento este año?
+
+La renta de 2025 se presenta en la primavera de 2026; la de 2026, en 2027. Hasta que acaba 2026, sus cifras son una simulación con la normativa aprobada hasta hoy.
+
+## Tipo marginal real: de cada 100 € más, ¿cuánto te queda? (2026)
+
+URL: https://mapafiscal.es/tipo-marginal-real/
+Actualizado el 2026-11-23
+
+Cuánto llega a tu bolsillo de cada 100 € brutos más, con el IRPF y la Seguridad Social juntos, de 12.000 € a 120.000 € al año, y dónde están los saltos y por qué.
+
+### ¿Qué es el tipo marginal real?
+
+Lo que se llevan el IRPF y la Seguridad Social de cada euro más que ganas. No es el tipo de tu tramo de la escala: también cuentan las reducciones y deducciones que se pierden al subir el sueldo y las cotizaciones.
+
+### ¿Por qué con un sueldo bajo me quedo con tan poco de una subida?
+
+Porque en esa zona se pierden a la vez la reducción por rendimientos del trabajo (hasta 7.302 €, que se anula con 19.748 € de rendimiento neto) y la deducción del SMI (hasta 591 €, que se anula con 20.048 € de rendimiento íntegro). En Comunidad de Madrid lo menos que queda de 100 € es 21 €, con 18.750 € brutos.
+
+### ¿Cobrar más puede hacer que cobre menos?
+
+No: en ningún punto se pierde más de lo que se gana, así que el neto siempre sube con el bruto. Lo que pasa es que en algunas zonas sube muy poco.
+
+### ¿Por qué por encima de unos 61.000 € me queda más de cada euro?
+
+Porque se llega a la base máxima de cotización (61.214 € al año en 2026): lo que ganes por encima ya no paga cotizaciones ordinarias, solo la cotización adicional de solidaridad.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal: para cada sueldo, el neto con 100 € brutos más menos el neto sin ellos, cada 250 €. Persona de 35 años sin hijos, contrato indefinido y normativa de 2026.
+
+## Declaración conjunta o individual 2026: cuál os conviene
+
+URL: https://mapafiscal.es/declaracion-conjunta/
+Actualizado el 2026-11-20
+
+Con un sueldo de 30.000 € y la pareja sin ingresos, la conjunta ahorra 945 € en Comunidad de Madrid. Deja de compensar cuando el segundo sueldo pasa de unos 15.900 €.
+
+### ¿Cuándo conviene la declaración conjunta?
+
+Cuando uno de los dos no tiene ingresos o gana poco. La conjunta resta 3.400 € de la base, pero solo hay un mínimo personal y los sueldos se suman en la escala, así que con dos sueldos parecidos sale mejor la individual.
+
+### ¿Se puede cambiar de modalidad cada año?
+
+Sí. La opción vale solo para ese ejercicio y se puede cambiar dentro del plazo de la campaña. Pasado el plazo ya no se puede cambiar.
+
+### Si uno hace la conjunta, ¿el otro también?
+
+Sí: la conjunta es una única declaración para toda la unidad familiar y la firman los dos. Si uno de los dos presenta la individual, el otro también tiene que hacerla individual.
+
+### ¿Pueden hacer la conjunta las parejas de hecho?
+
+No juntos: la ley solo reconoce como unidad familiar al matrimonio. Uno de los dos puede hacer la conjunta con los hijos, pero al convivir no tiene la reducción de familia monoparental.
+
+## Dos pagadores 2026: ¿tengo que declarar y me sale a pagar?
+
+URL: https://mapafiscal.es/dos-pagadores/
+Actualizado el 2026-11-14
+
+Con 24.000 € repartidos entre dos empresas (70/30), estás obligado a declarar y te sale a pagar 3.038 € en Comunidad de Madrid.
+
+### ¿Con dos pagadores siempre hay que hacer la declaración?
+
+No. Solo si cobras más de 15.876 € y el segundo y siguientes pagadores te pagan, sumados, más de 1.500 €. Si el segundo no pasa de 1.500 €, el límite es de 22.000 €.
+
+### ¿Por qué me sale a pagar si ya me retuvieron?
+
+Porque cada empresa calculó tu retención como si fuera tu único pagador. Al sumar los sueldos tributas a un tipo mayor y solo tienes un mínimo personal.
+
+### ¿Puedo evitar que me salga a pagar?
+
+Puedes pedir a una de las empresas que te aplique un tipo de retención mayor (modelo 145 y solicitud de un tipo superior). No pagas más impuesto: lo adelantas durante el año.
+
+### ¿El paro cuenta como segundo pagador?
+
+Sí. La prestación por desempleo es rendimiento del trabajo y el SEPE es un pagador más.
+
+## ¿Cuánto me devuelve Hacienda por…? (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/
+Actualizado el 2026-11-25
+
+Lo que rebaja la cuota del IRPF cada situación personal o familiar, en los 19 territorios fiscales de España, calculado con el motor de Mapafiscal sobre un hogar tipo.
+
+## ¿Cuánto me devuelve Hacienda por tener un hijo? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/hijo/
+Actualizado el 2026-12-07
+
+Con 35.000 € brutos, tener un hijo rebaja la cuota del IRPF de 2025 entre 910 € (Extremadura) y 2.336 € (Cantabria), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por tener un hijo?
+
+Con 35.000 € brutos, tener un hijo rebaja la cuota del IRPF de 2025 entre 910 € (Extremadura) y 2.336 € (Cantabria), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Pareja con dos sueldos de 35.000 € brutos cada uno y un hijo nacido en 2025, frente a la misma pareja sin hijos.
+
+## ¿Cuánto me devuelve Hacienda por ser familia numerosa? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/familia-numerosa/
+Actualizado el 2026-12-07
+
+Con 35.000 € brutos, ser familia numerosa rebaja la cuota del IRPF de 2025 entre 0 € (Comunitat Valenciana) y 600 € (Castilla y León), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por ser familia numerosa?
+
+Con 35.000 € brutos, ser familia numerosa rebaja la cuota del IRPF de 2025 entre 0 € (Comunitat Valenciana) y 600 € (Castilla y León), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Pareja con dos sueldos de 35.000 € brutos cada uno y tres hijos de 2, 6 y 10 años, con título de familia numerosa general frente a la misma familia sin título.
+
+## ¿Cuánto me devuelve Hacienda por tener a un padre o una madre a cargo? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/ascendiente-a-cargo/
+Actualizado el 2026-12-07
+
+Con 35.000 € brutos, tener a un padre o una madre a cargo rebaja la cuota del IRPF de 2025 entre 321 € (Gipuzkoa) y 990,38 € (Comunidad de Madrid), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por tener a un padre o una madre a cargo?
+
+Con 35.000 € brutos, tener a un padre o una madre a cargo rebaja la cuota del IRPF de 2025 entre 321 € (Gipuzkoa) y 990,38 € (Comunidad de Madrid), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 50 años con 35.000 € brutos que convive todo el año con su madre de 80 años, con 6.000 € de rentas propias, frente a la misma persona sola.
+
+## ¿Cuánto me devuelve Hacienda por tener 65 años o más? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/mayor-65/
+Actualizado el 2026-12-07
+
+Con 35.000 € brutos, tener 65 años o más rebaja la cuota del IRPF de 2025 entre 8,55 € (Araba/Álava) y 273,05 € (Illes Balears), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por tener 65 años o más?
+
+Con 35.000 € brutos, tener 65 años o más rebaja la cuota del IRPF de 2025 entre 8,55 € (Araba/Álava) y 273,05 € (Illes Balears), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 67 años con 35.000 € brutos de rendimientos del trabajo (sueldo o pensión), frente a la misma persona con 60 años.
+
+## ¿Cuánto me devuelve Hacienda por tener una discapacidad del 33 %? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/discapacidad-33/
+Actualizado el 2026-12-06
+
+Con 35.000 € brutos, tener una discapacidad del 33 % rebaja la cuota del IRPF de 2025 entre 525 € (La Rioja) y 1.025,64 € (Araba/Álava), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por tener una discapacidad del 33 %?
+
+Con 35.000 € brutos, tener una discapacidad del 33 % rebaja la cuota del IRPF de 2025 entre 525 € (La Rioja) y 1.025,64 € (Araba/Álava), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 40 años con 35.000 € brutos y un grado de discapacidad entre el 33 % y el 65 %, frente a la misma persona sin discapacidad.
+
+## ¿Cuánto me devuelve Hacienda por tener una discapacidad del 65 % o más? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/discapacidad-65/
+Actualizado el 2026-12-07
+
+Con 35.000 € brutos, tener una discapacidad del 65 % o más rebaja la cuota del IRPF de 2025 entre 1.268 € (Gipuzkoa) y 2.800,50 € (Castilla y León), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por tener una discapacidad del 65 % o más?
+
+Con 35.000 € brutos, tener una discapacidad del 65 % o más rebaja la cuota del IRPF de 2025 entre 1.268 € (Gipuzkoa) y 2.800,50 € (Castilla y León), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 40 años con 35.000 € brutos y un grado de discapacidad igual o superior al 65 %, frente a la misma persona sin discapacidad.
+
+## ¿Cuánto me devuelve Hacienda por vivir de alquiler? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/alquiler/
+Actualizado el 2026-12-07
+
+Con 35.000 € brutos, vivir de alquiler rebaja la cuota del IRPF de 2025 entre 0 € (Comunidad Foral de Navarra) y 2.800 € (Bizkaia), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por vivir de alquiler?
+
+Con 35.000 € brutos, vivir de alquiler rebaja la cuota del IRPF de 2025 entre 0 € (Comunidad Foral de Navarra) y 2.800 € (Bizkaia), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 30 años con 35.000 € brutos que paga 9.000 € al año de alquiler de su vivienda habitual, frente a la misma persona sin alquiler.
+
+## ¿Cuánto me devuelve Hacienda por pagar una hipoteca firmada antes de 2013? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/hipoteca-antes-2013/
+Actualizado el 2026-12-02
+
+Con 35.000 € brutos, pagar una hipoteca firmada antes de 2013 rebaja la cuota del IRPF de 2025 entre 1.050 € (Comunidad Foral de Navarra) y 1.530 € (Bizkaia), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por pagar una hipoteca firmada antes de 2013?
+
+Con 35.000 € brutos, pagar una hipoteca firmada antes de 2013 rebaja la cuota del IRPF de 2025 entre 1.050 € (Comunidad Foral de Navarra) y 1.530 € (Bizkaia), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 45 años con 35.000 € brutos que paga 9.000 € al año (capital e intereses) por la hipoteca de una vivienda habitual comprada antes de 2013, frente a la misma persona sin hipoteca.
+
+## ¿Cuánto me devuelve Hacienda por hacer un donativo? Los 19 territorios (Renta 2025)
+
+URL: https://mapafiscal.es/cuanto-me-devuelve/donativo/
+Actualizado el 2026-12-02
+
+Con 35.000 € brutos, hacer un donativo rebaja la cuota del IRPF de 2025 entre 62,50 € (Comunidad Foral de Navarra) y 200 € (Andalucía), según el territorio.
+
+### ¿Cuánto me devuelve Hacienda por hacer un donativo?
+
+Con 35.000 € brutos, hacer un donativo rebaja la cuota del IRPF de 2025 entre 62,50 € (Comunidad Foral de Navarra) y 200 € (Andalucía), según el territorio.
+
+### ¿Qué significa «—» en la tabla?
+
+Que en ese territorio todavía no damos una cifra: solo publicamos importes cuando todas las piezas del cálculo están cotejadas con el boletín oficial.
+
+### ¿Cómo se calcula?
+
+Con el motor de Mapafiscal se liquida el IRPF de 2025 del mismo hogar con y sin la situación, y se resta. Hogar tipo (solo cambia el sueldo): Una persona de 40 años con 35.000 € brutos que dona 250 € en el año a una ONG acogida a la Ley 49/2002, frente a la misma persona sin donativo.
+
+## Simulador renta 2026 Bizkaia: tu IRPF con la normativa foral
+
+URL: https://mapafiscal.es/irpf/bizkaia/simulador-renta/
+Actualizado el 2026-11-23
+
+Calcula tu renta 2026 de Bizkaia con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.495 € al año.
+
+### ¿Hay un simulador de la renta 2026 de Bizkaia?
+
+Sí. La calculadora de Mapafiscal aplica la normativa foral de Bizkaia de 2026: la tarifa, la bonificación del trabajo, la minoración de la cuota y las deducciones familiares y personales. El enlace de esta página la abre con Bizkaia ya elegido.
+
+### ¿Puedo hacer la renta de Bizkaia con el programa de la Agencia Tributaria?
+
+No. Si resides en Bizkaia declaras ante la Hacienda Foral de Bizkaia, con su propia normativa, su propio programa y su propio calendario de campaña. Renta Web y el borrador de la Agencia Tributaria solo sirven para el régimen común.
+
+### ¿Puedo simular también la renta 2025 de Bizkaia?
+
+Sí: la renta de 2025 es la que se declara en 2026. La calculadora tiene los dos ejercicios, 2025 y 2026, y el segundo botón de esta página la abre en 2025 con Bizkaia ya elegido.
+
+### ¿Cuánto paga una familia en la renta 2026 de Bizkaia?
+
+Una pareja con un sueldo de 40.000 € y dos hijos de 8 y 4 años paga 3.822 € de IRPF en 2026, con declaración conjunta. Con tus datos, el simulador prueba la declaración individual y la conjunta y elige la más barata.
+
+### ¿En qué se diferencia el IRPF de Bizkaia del resto de España?
+
+Bizkaia no aplica la escala estatal ni el mínimo personal y familiar: tiene una tarifa foral única, una bonificación del trabajo de hasta 8.000 € que reduce el rendimiento, una minoración de la cuota de 1.615 € por declaración y deducciones en cuota por hijos, ascendientes, edad y discapacidad.
+
+### ¿Puedo comparar mi resultado con otros territorios?
+
+Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cuatro forales incluidos. Si asesoras a clientes, puedes comparar a cada uno con un clic.
+
+## Calculadora de sueldo neto en Bizkaia (2026)
+
+URL: https://mapafiscal.es/irpf/bizkaia/sueldo-neto/
+Actualizado el 2026-11-22
+
+Cuánto queda de tu sueldo bruto en Bizkaia después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.555 € netos al año.
+
+### ¿Cuánto es el sueldo neto de 30.000 € brutos en Bizkaia?
+
+23.555 € al año en 2026: 1.950 € de cotizaciones a la Seguridad Social y 4.495 € de IRPF foral, para una persona soltera sin hijos. Son 1.963 € al mes en 12 pagas o 1.683 € en 14.
+
+### ¿Se cobra más neto en Bizkaia que en Madrid?
+
+Con 30.000 € brutos, en Bizkaia quedan 23.555 € y en Madrid 23.452 €: 103 € más al año. La diferencia cambia con el sueldo y con la familia; el comparador la calcula para tu caso.
+
+### ¿Las cotizaciones a la Seguridad Social son distintas en los territorios forales?
+
+No. La Seguridad Social es la misma en toda España; lo que cambia es el IRPF, que en los territorios forales tiene tarifa y deducciones propias.
+
+### ¿El neto de la nómina coincide con estas cifras?
+
+La nómina lleva una retención a cuenta que la empresa calcula con las tablas forales; aquí se muestra el IRPF definitivo del año, tras la declaración. La diferencia entre ambos es lo que te sale a pagar o a devolver.
+
+## IRPF de los jubilados en Bizkaia (2026)
+
+URL: https://mapafiscal.es/irpf/bizkaia/jubilados/
+Actualizado el 2026-11-22
+
+Cuánto IRPF paga una pensión en Bizkaia y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 2.237 € al año.
+
+### ¿Cuánto IRPF paga un jubilado en Bizkaia?
+
+Con una pensión de 22.000 € y 67 años, 2.237 € al año en 2026. La pensión tributa como rendimiento del trabajo con la tarifa foral, sin cotizaciones a la Seguridad Social.
+
+### ¿Hay alguna ventaja por edad en el IRPF de Bizkaia?
+
+Sí: una deducción en la cuota de 393 € desde los 65 años y de 714 € desde los 75, que se reduce a partir de 20.000 € de base.
+
+### ¿La pensión de la Seguridad Social tributa igual que un sueldo?
+
+Es rendimiento del trabajo, como el sueldo, pero no paga cotizaciones. Las pensiones de incapacidad permanente absoluta y gran invalidez están exentas.
+
+### ¿Cómo tributa cobrar la EPSV al jubilarme?
+
+Es rendimiento del trabajo y se suma a la pensión. El primer cobro en forma de capital se integra al 60 %, con un límite de 300.000 €; lo cobrado como renta, al 100 %. La calculadora de rescate compara las tres formas.
+
+## Familia numerosa en el IRPF de Bizkaia (2026)
+
+URL: https://mapafiscal.es/irpf/bizkaia/familia-numerosa/
+Actualizado el 2026-11-22
+
+Cuánto baja el IRPF con tres o más hijos en Bizkaia: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 3.341 € menos al año.
+
+### ¿Cuánto ahorra una familia numerosa en el IRPF de Bizkaia?
+
+Con un sueldo de 40.000 € y tres hijos de 10, 7 y 3 años, la cuota baja de 5.742 € a 2.401 €: 3.341 € menos al año que la misma pareja sin hijos.
+
+### ¿Cómo cuentan los hijos en el IRPF de Bizkaia?
+
+Como deducción en la cuota, con un importe fijo por hijo que crece con el orden, no como mínimo que reduce la base. Vale lo mismo para cualquier nivel de renta.
+
+### ¿Se reparte la deducción entre los dos progenitores?
+
+Sí. Si los dos declaran por separado, cada uno aplica la mitad de la deducción por los hijos comunes; en declaración conjunta se aplica entera.
+
+### ¿Conviene la declaración conjunta?
+
+Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te muestra la más barata en Bizkaia.
+
+## Discapacidad en el IRPF de Bizkaia (2026)
+
+URL: https://mapafiscal.es/irpf/bizkaia/discapacidad/
+Actualizado el 2026-12-07
+
+Deducciones por discapacidad y dependencia en Bizkaia, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 906 € menos de IRPF al año.
+
+### ¿Cuánto baja el IRPF por discapacidad en Bizkaia?
+
+Con 26.000 € de sueldo, una persona con un grado del 33 % paga 2.542 € en lugar de 3.448 €: 906 € menos al año en 2026.
+
+### ¿Qué grado de discapacidad hace falta?
+
+Desde el 33 %, reconocido por el órgano competente. Los importes suben desde el 65 % y con la necesidad de ayuda de tercera persona o la dependencia reconocida.
+
+### ¿Puedo deducir por un familiar con discapacidad?
+
+Sí, por los descendientes y ascendientes a tu cargo que convivan contigo y tengan rentas bajas. En Bizkaia es una deducción en la cuota, con los mismos importes que la propia.
+
+### ¿Las pensiones por incapacidad tributan?
+
+Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de incapacidad permanente total tributan como rendimiento del trabajo.
+
+## EPSV y planes de pensiones en el IRPF de Bizkaia (2026)
+
+URL: https://mapafiscal.es/irpf/bizkaia/planes-pensiones/
+Actualizado el 2026-11-22
+
+Cuánto reduce tu EPSV o plan de pensiones la base del IRPF en Bizkaia y cuánto tributa al cobrarlo. Aportando 5.000 € con 35.000 € de sueldo ahorras 1.400 €.
+
+### ¿Cuánto puedo desgravar por mi EPSV o plan de pensiones en Bizkaia?
+
+Hasta 5.000 € al año por tus aportaciones y 8.000 € por las de tu empresa, con un máximo conjunto de 10.000 € en 2026.
+
+### ¿Cuánto IRPF ahorro aportando 5.000 €?
+
+Con un sueldo de 35.000 € en Bizkaia, 1.400 € en 2026. El ahorro es la aportación por tu tipo marginal: cuanto mayor es el sueldo, más ahorra la misma aportación.
+
+### ¿Cómo tributa el rescate en Bizkaia?
+
+Como rendimiento del trabajo. El primer cobro en capital se integra al 60 % hasta 300.000 €; lo cobrado como renta, entero.
+
+### ¿Conviene cobrarlo de una vez o como renta?
+
+Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción pero concentra la renta en un año; repartido baja el tipo de cada año. La calculadora compara las tres formas con tus datos.
+
+## Simulador renta 2026 Gipuzkoa: tu IRPF con la normativa foral
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/simulador-renta/
+Actualizado el 2026-11-23
+
+Calcula tu renta 2026 de Gipuzkoa con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.495 € al año.
+
+### ¿Hay un simulador de la renta 2026 de Gipuzkoa?
+
+Sí. La calculadora de Mapafiscal aplica la normativa foral de Gipuzkoa de 2026: la tarifa, la bonificación del trabajo, la minoración de la cuota y las deducciones familiares y personales. El enlace de esta página la abre con Gipuzkoa ya elegido.
+
+### ¿Puedo hacer la renta de Gipuzkoa con el programa de la Agencia Tributaria?
+
+No. Si resides en Gipuzkoa declaras ante la Hacienda Foral de Gipuzkoa, con su propia normativa, su propio programa y su propio calendario de campaña. Renta Web y el borrador de la Agencia Tributaria solo sirven para el régimen común.
+
+### ¿Puedo simular también la renta 2025 de Gipuzkoa?
+
+Sí: la renta de 2025 es la que se declara en 2026. La calculadora tiene los dos ejercicios, 2025 y 2026, y el segundo botón de esta página la abre en 2025 con Gipuzkoa ya elegido.
+
+### ¿Cuánto paga una familia en la renta 2026 de Gipuzkoa?
+
+Una pareja con un sueldo de 40.000 € y dos hijos de 8 y 4 años paga 3.822 € de IRPF en 2026, con declaración conjunta. Con tus datos, el simulador prueba la declaración individual y la conjunta y elige la más barata.
+
+### ¿En qué se diferencia el IRPF de Gipuzkoa del resto de España?
+
+Gipuzkoa no aplica la escala estatal ni el mínimo personal y familiar: tiene una tarifa foral única, una bonificación del trabajo de hasta 8.000 € que reduce el rendimiento, una minoración de la cuota de 1.615 € por declaración y deducciones en cuota por hijos, ascendientes, edad y discapacidad.
+
+### ¿Puedo comparar mi resultado con otros territorios?
+
+Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cuatro forales incluidos. Si asesoras a clientes, puedes comparar a cada uno con un clic.
+
+## Calculadora de sueldo neto en Gipuzkoa (2026)
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/sueldo-neto/
+Actualizado el 2026-11-22
+
+Cuánto queda de tu sueldo bruto en Gipuzkoa después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.555 € netos al año.
+
+### ¿Cuánto es el sueldo neto de 30.000 € brutos en Gipuzkoa?
+
+23.555 € al año en 2026: 1.950 € de cotizaciones a la Seguridad Social y 4.495 € de IRPF foral, para una persona soltera sin hijos. Son 1.963 € al mes en 12 pagas o 1.683 € en 14.
+
+### ¿Se cobra más neto en Gipuzkoa que en Madrid?
+
+Con 30.000 € brutos, en Gipuzkoa quedan 23.555 € y en Madrid 23.452 €: 103 € más al año. La diferencia cambia con el sueldo y con la familia; el comparador la calcula para tu caso.
+
+### ¿Las cotizaciones a la Seguridad Social son distintas en los territorios forales?
+
+No. La Seguridad Social es la misma en toda España; lo que cambia es el IRPF, que en los territorios forales tiene tarifa y deducciones propias.
+
+### ¿El neto de la nómina coincide con estas cifras?
+
+La nómina lleva una retención a cuenta que la empresa calcula con las tablas forales; aquí se muestra el IRPF definitivo del año, tras la declaración. La diferencia entre ambos es lo que te sale a pagar o a devolver.
+
+## IRPF de los jubilados en Gipuzkoa (2026)
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/jubilados/
+Actualizado el 2026-11-22
+
+Cuánto IRPF paga una pensión en Gipuzkoa y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 2.237 € al año.
+
+### ¿Cuánto IRPF paga un jubilado en Gipuzkoa?
+
+Con una pensión de 22.000 € y 67 años, 2.237 € al año en 2026. La pensión tributa como rendimiento del trabajo con la tarifa foral, sin cotizaciones a la Seguridad Social.
+
+### ¿Hay alguna ventaja por edad en el IRPF de Gipuzkoa?
+
+Sí: una deducción en la cuota de 393 € desde los 65 años y de 714 € desde los 75, que se reduce a partir de 20.000 € de base.
+
+### ¿La pensión de la Seguridad Social tributa igual que un sueldo?
+
+Es rendimiento del trabajo, como el sueldo, pero no paga cotizaciones. Las pensiones de incapacidad permanente absoluta y gran invalidez están exentas.
+
+### ¿Cómo tributa cobrar la EPSV al jubilarme?
+
+Es rendimiento del trabajo y se suma a la pensión. El primer cobro en forma de capital se integra al 60 %, con un límite de 300.000 €; lo cobrado como renta, al 100 %. La calculadora de rescate compara las tres formas.
+
+## Familia numerosa en el IRPF de Gipuzkoa (2026)
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/familia-numerosa/
+Actualizado el 2026-11-22
+
+Cuánto baja el IRPF con tres o más hijos en Gipuzkoa: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 3.341 € menos al año.
+
+### ¿Cuánto ahorra una familia numerosa en el IRPF de Gipuzkoa?
+
+Con un sueldo de 40.000 € y tres hijos de 10, 7 y 3 años, la cuota baja de 5.742 € a 2.401 €: 3.341 € menos al año que la misma pareja sin hijos.
+
+### ¿Cómo cuentan los hijos en el IRPF de Gipuzkoa?
+
+Como deducción en la cuota, con un importe fijo por hijo que crece con el orden, no como mínimo que reduce la base. Vale lo mismo para cualquier nivel de renta.
+
+### ¿Se reparte la deducción entre los dos progenitores?
+
+Sí. Si los dos declaran por separado, cada uno aplica la mitad de la deducción por los hijos comunes; en declaración conjunta se aplica entera.
+
+### ¿Conviene la declaración conjunta?
+
+Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te muestra la más barata en Gipuzkoa.
+
+## Discapacidad en el IRPF de Gipuzkoa (2026)
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/discapacidad/
+Actualizado el 2026-12-07
+
+Deducciones por discapacidad y dependencia en Gipuzkoa, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 906 € menos de IRPF al año.
+
+### ¿Cuánto baja el IRPF por discapacidad en Gipuzkoa?
+
+Con 26.000 € de sueldo, una persona con un grado del 33 % paga 2.542 € en lugar de 3.448 €: 906 € menos al año en 2026.
+
+### ¿Qué grado de discapacidad hace falta?
+
+Desde el 33 %, reconocido por el órgano competente. Los importes suben desde el 65 % y con la necesidad de ayuda de tercera persona o la dependencia reconocida.
+
+### ¿Puedo deducir por un familiar con discapacidad?
+
+Sí, por los descendientes y ascendientes a tu cargo que convivan contigo y tengan rentas bajas. En Gipuzkoa es una deducción en la cuota, con los mismos importes que la propia.
+
+### ¿Las pensiones por incapacidad tributan?
+
+Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de incapacidad permanente total tributan como rendimiento del trabajo.
+
+## EPSV y planes de pensiones en el IRPF de Gipuzkoa (2026)
+
+URL: https://mapafiscal.es/irpf/gipuzkoa/planes-pensiones/
+Actualizado el 2026-11-22
+
+Cuánto reduce tu EPSV o plan de pensiones la base del IRPF en Gipuzkoa y cuánto tributa al cobrarlo. Aportando 5.000 € con 35.000 € de sueldo ahorras 1.400 €.
+
+### ¿Cuánto puedo desgravar por mi EPSV o plan de pensiones en Gipuzkoa?
+
+Hasta 5.000 € al año por tus aportaciones y 8.000 € por las de tu empresa, con un máximo conjunto de 10.000 € en 2026.
+
+### ¿Cuánto IRPF ahorro aportando 5.000 €?
+
+Con un sueldo de 35.000 € en Gipuzkoa, 1.400 € en 2026. El ahorro es la aportación por tu tipo marginal: cuanto mayor es el sueldo, más ahorra la misma aportación.
+
+### ¿Cómo tributa el rescate en Gipuzkoa?
+
+Como rendimiento del trabajo. El primer cobro en capital se integra al 60 % hasta 300.000 €; lo cobrado como renta, entero.
+
+### ¿Conviene cobrarlo de una vez o como renta?
+
+Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción pero concentra la renta en un año; repartido baja el tipo de cada año. La calculadora compara las tres formas con tus datos.
+
+## Simulador renta 2026 Álava: tu IRPF con la normativa foral
+
+URL: https://mapafiscal.es/irpf/araba-alava/simulador-renta/
+Actualizado el 2026-11-23
+
+Calcula tu renta 2026 de Araba/Álava con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.495 € al año.
+
+### ¿Hay un simulador de la renta 2026 de Álava?
+
+Sí. La calculadora de Mapafiscal aplica la normativa foral de Araba/Álava de 2026: la tarifa, la bonificación del trabajo, la minoración de la cuota y las deducciones familiares y personales. El enlace de esta página la abre con Álava ya elegido.
+
+### ¿Puedo hacer la renta de Araba/Álava con el programa de la Agencia Tributaria?
+
+No. Si resides en Araba/Álava declaras ante la Hacienda Foral de Álava, con su propia normativa, su propio programa y su propio calendario de campaña. Renta Web y el borrador de la Agencia Tributaria solo sirven para el régimen común.
+
+### ¿Puedo simular también la renta 2025 de Álava?
+
+Sí: la renta de 2025 es la que se declara en 2026. La calculadora tiene los dos ejercicios, 2025 y 2026, y el segundo botón de esta página la abre en 2025 con Álava ya elegido.
+
+### ¿Cuánto paga una familia en la renta 2026 de Álava?
+
+Una pareja con un sueldo de 40.000 € y dos hijos de 8 y 4 años paga 3.605 € de IRPF en 2026, con declaración conjunta. Con tus datos, el simulador prueba la declaración individual y la conjunta y elige la más barata.
+
+### ¿En qué se diferencia el IRPF de Araba/Álava del resto de España?
+
+Araba/Álava no aplica la escala estatal ni el mínimo personal y familiar: tiene una tarifa foral única, una bonificación del trabajo de hasta 8.000 € que reduce el rendimiento, una minoración de la cuota de 1.615 € por declaración y deducciones en cuota por hijos, ascendientes, edad y discapacidad.
+
+### ¿Puedo comparar mi resultado con otros territorios?
+
+Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cuatro forales incluidos. Si asesoras a clientes, puedes comparar a cada uno con un clic.
+
+## Calculadora de sueldo neto en Araba/Álava (2026)
+
+URL: https://mapafiscal.es/irpf/araba-alava/sueldo-neto/
+Actualizado el 2026-11-22
+
+Cuánto queda de tu sueldo bruto en Araba/Álava después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.555 € netos al año.
+
+### ¿Cuánto es el sueldo neto de 30.000 € brutos en Araba/Álava?
+
+23.555 € al año en 2026: 1.950 € de cotizaciones a la Seguridad Social y 4.495 € de IRPF foral, para una persona soltera sin hijos. Son 1.963 € al mes en 12 pagas o 1.683 € en 14.
+
+### ¿Se cobra más neto en Araba/Álava que en Madrid?
+
+Con 30.000 € brutos, en Araba/Álava quedan 23.555 € y en Madrid 23.452 €: 103 € más al año. La diferencia cambia con el sueldo y con la familia; el comparador la calcula para tu caso.
+
+### ¿Las cotizaciones a la Seguridad Social son distintas en los territorios forales?
+
+No. La Seguridad Social es la misma en toda España; lo que cambia es el IRPF, que en los territorios forales tiene tarifa y deducciones propias.
+
+### ¿El neto de la nómina coincide con estas cifras?
+
+La nómina lleva una retención a cuenta que la empresa calcula con las tablas forales; aquí se muestra el IRPF definitivo del año, tras la declaración. La diferencia entre ambos es lo que te sale a pagar o a devolver.
+
+## IRPF de los jubilados en Araba/Álava (2026)
+
+URL: https://mapafiscal.es/irpf/araba-alava/jubilados/
+Actualizado el 2026-11-22
+
+Cuánto IRPF paga una pensión en Araba/Álava y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 2.237 € al año.
+
+### ¿Cuánto IRPF paga un jubilado en Araba/Álava?
+
+Con una pensión de 22.000 € y 67 años, 2.237 € al año en 2026. La pensión tributa como rendimiento del trabajo con la tarifa foral, sin cotizaciones a la Seguridad Social.
+
+### ¿Hay alguna ventaja por edad en el IRPF de Araba/Álava?
+
+Sí: una deducción en la cuota de 393 € desde los 65 años y de 714 € desde los 75, que se reduce a partir de 20.000 € de base.
+
+### ¿La pensión de la Seguridad Social tributa igual que un sueldo?
+
+Es rendimiento del trabajo, como el sueldo, pero no paga cotizaciones. Las pensiones de incapacidad permanente absoluta y gran invalidez están exentas.
+
+### ¿Cómo tributa cobrar la EPSV al jubilarme?
+
+Es rendimiento del trabajo y se suma a la pensión. El primer cobro en forma de capital se integra al 60 %, con un límite de 300.000 €; lo cobrado como renta, al 100 %. La calculadora de rescate compara las tres formas.
+
+## Familia numerosa en el IRPF de Araba/Álava (2026)
+
+URL: https://mapafiscal.es/irpf/araba-alava/familia-numerosa/
+Actualizado el 2026-11-22
+
+Cuánto baja el IRPF con tres o más hijos en Araba/Álava: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 3.738 € menos al año.
+
+### ¿Cuánto ahorra una familia numerosa en el IRPF de Araba/Álava?
+
+Con un sueldo de 40.000 € y tres hijos de 10, 7 y 3 años, la cuota baja de 5.742 € a 2.004 €: 3.738 € menos al año que la misma pareja sin hijos.
+
+### ¿Cómo cuentan los hijos en el IRPF de Araba/Álava?
+
+Como deducción en la cuota, con un importe fijo por hijo que crece con el orden, no como mínimo que reduce la base. Vale lo mismo para cualquier nivel de renta.
+
+### ¿Se reparte la deducción entre los dos progenitores?
+
+Sí. Si los dos declaran por separado, cada uno aplica la mitad de la deducción por los hijos comunes; en declaración conjunta se aplica entera.
+
+### ¿Conviene la declaración conjunta?
+
+Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te muestra la más barata en Araba/Álava.
+
+## Discapacidad en el IRPF de Araba/Álava (2026)
+
+URL: https://mapafiscal.es/irpf/araba-alava/discapacidad/
+Actualizado el 2026-12-07
+
+Deducciones por discapacidad y dependencia en Araba/Álava, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 1.026 € menos de IRPF al año.
+
+### ¿Cuánto baja el IRPF por discapacidad en Araba/Álava?
+
+Con 26.000 € de sueldo, una persona con un grado del 33 % paga 2.422 € en lugar de 3.448 €: 1.026 € menos al año en 2026.
+
+### ¿Qué grado de discapacidad hace falta?
+
+Desde el 33 %, reconocido por el órgano competente. Los importes suben desde el 65 % y con la necesidad de ayuda de tercera persona o la dependencia reconocida.
+
+### ¿Puedo deducir por un familiar con discapacidad?
+
+Sí, por los descendientes y ascendientes a tu cargo que convivan contigo y tengan rentas bajas. En Araba/Álava es una deducción en la cuota, con los mismos importes que la propia.
+
+### ¿Las pensiones por incapacidad tributan?
+
+Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de incapacidad permanente total tributan como rendimiento del trabajo.
+
+## EPSV y planes de pensiones en el IRPF de Araba/Álava (2026)
+
+URL: https://mapafiscal.es/irpf/araba-alava/planes-pensiones/
+Actualizado el 2026-11-22
+
+Cuánto reduce tu EPSV o plan de pensiones la base del IRPF en Araba/Álava y cuánto tributa al cobrarlo. Aportando 5.000 € con 35.000 € de sueldo ahorras 1.400 €.
+
+### ¿Cuánto puedo desgravar por mi EPSV o plan de pensiones en Araba/Álava?
+
+Hasta 5.000 € al año por tus aportaciones y 8.000 € por las de tu empresa, con un máximo conjunto de 10.000 € en 2026.
+
+### ¿Cuánto IRPF ahorro aportando 5.000 €?
+
+Con un sueldo de 35.000 € en Araba/Álava, 1.400 € en 2026. El ahorro es la aportación por tu tipo marginal: cuanto mayor es el sueldo, más ahorra la misma aportación.
+
+### ¿Cómo tributa el rescate en Araba/Álava?
+
+Como rendimiento del trabajo. El primer cobro en capital se integra al 60 % hasta 300.000 €; lo cobrado como renta, entero.
+
+### ¿Conviene cobrarlo de una vez o como renta?
+
+Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción pero concentra la renta en un año; repartido baja el tipo de cada año. La calculadora compara las tres formas con tus datos.
+
+## Simulador renta 2026 Navarra: tu IRPF con la normativa foral
+
+URL: https://mapafiscal.es/irpf/navarra/simulador-renta/
+Actualizado el 2026-11-24
+
+Calcula tu renta 2026 de Navarra con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga 4.406 € al año.
+
+### ¿Hay un simulador de la renta 2026 de Navarra?
+
+Sí. La calculadora de Mapafiscal aplica la normativa foral de Navarra de 2026: la tarifa, las deducciones por mínimo personal y familiar, la deducción por trabajo y las deducciones familiares y personales. El enlace de esta página la abre con Navarra ya elegido.
+
+### ¿Puedo hacer la renta de Navarra con el programa de la Agencia Tributaria?
+
+No. Si resides en Navarra declaras ante la Hacienda Foral de Navarra, con su propia normativa, su propio programa y su propio calendario de campaña. Renta Web y el borrador de la Agencia Tributaria solo sirven para el régimen común.
+
+### ¿Puedo simular también la renta 2025 de Navarra?
+
+Sí: la renta de 2025 es la que se declara en 2026. La calculadora tiene los dos ejercicios, 2025 y 2026, y el segundo botón de esta página la abre en 2025 con Navarra ya elegido.
+
+### ¿Cuánto paga una familia en la renta 2026 de Navarra?
+
+Una pareja con un sueldo de 40.000 € y dos hijos de 8 y 4 años paga 3.988 € de IRPF en 2026, con declaración conjunta. Con tus datos, el simulador prueba la declaración individual y la conjunta y elige la más barata.
+
+### ¿En qué se diferencia el IRPF de Navarra del resto de España?
+
+Navarra no aplica la escala estatal ni el mínimo personal y familiar en la base: tiene una tarifa foral única y convierte los mínimos en deducciones de la cuota (1.084 € por contribuyente, más incrementos por rentas, edad, discapacidad e hijos), junto con una deducción por rendimientos del trabajo.
+
+### ¿Puedo comparar mi resultado con otros territorios?
+
+Sí: el comparador calcula el mismo caso en los 19 territorios fiscales, los cuatro forales incluidos. Si asesoras a clientes, puedes comparar a cada uno con un clic.
+
+## Calculadora de sueldo neto en Navarra (2026)
+
+URL: https://mapafiscal.es/irpf/navarra/sueldo-neto/
+Actualizado el 2026-11-22
+
+Cuánto queda de tu sueldo bruto en Navarra después de la Seguridad Social y del IRPF foral. Con 30.000 € brutos: 23.644 € netos al año.
+
+### ¿Cuánto es el sueldo neto de 30.000 € brutos en Navarra?
+
+23.644 € al año en 2026: 1.950 € de cotizaciones a la Seguridad Social y 4.406 € de IRPF foral, para una persona soltera sin hijos. Son 1.970 € al mes en 12 pagas o 1.689 € en 14.
+
+### ¿Se cobra más neto en Navarra que en Madrid?
+
+Con 30.000 € brutos, en Navarra quedan 23.644 € y en Madrid 23.452 €: 192 € más al año. La diferencia cambia con el sueldo y con la familia; el comparador la calcula para tu caso.
+
+### ¿Las cotizaciones a la Seguridad Social son distintas en los territorios forales?
+
+No. La Seguridad Social es la misma en toda España; lo que cambia es el IRPF, que en los territorios forales tiene tarifa y deducciones propias.
+
+### ¿El neto de la nómina coincide con estas cifras?
+
+La nómina lleva una retención a cuenta que la empresa calcula con las tablas forales; aquí se muestra el IRPF definitivo del año, tras la declaración. La diferencia entre ambos es lo que te sale a pagar o a devolver.
+
+## IRPF de los jubilados en Navarra (2026)
+
+URL: https://mapafiscal.es/irpf/navarra/jubilados/
+Actualizado el 2026-11-22
+
+Cuánto IRPF paga una pensión en Navarra y qué ventajas tiene la normativa foral desde los 65 años. Con 22.000 € de pensión: 1.901 € al año.
+
+### ¿Cuánto IRPF paga un jubilado en Navarra?
+
+Con una pensión de 22.000 € y 67 años, 1.901 € al año en 2026. La pensión tributa como rendimiento del trabajo con la tarifa foral, sin cotizaciones a la Seguridad Social.
+
+### ¿Hay alguna ventaja por edad en el IRPF de Navarra?
+
+Sí: la deducción por mínimo personal aumenta 264 € desde los 65 años y 585 € desde los 75.
+
+### ¿La pensión de la Seguridad Social tributa igual que un sueldo?
+
+Es rendimiento del trabajo, como el sueldo, pero no paga cotizaciones. Las pensiones de incapacidad permanente absoluta y gran invalidez están exentas.
+
+### ¿Cómo tributa rescatar el plan de pensiones al jubilarme?
+
+Es rendimiento del trabajo y se suma a la pensión. Cobrado en capital, lo aportado hasta 2017 tiene una reducción del 40 % dentro de plazo; lo demás, y lo cobrado como renta, tributa entero. La calculadora de rescate compara las tres formas.
+
+## Familia numerosa en el IRPF de Navarra (2026)
+
+URL: https://mapafiscal.es/irpf/navarra/familia-numerosa/
+Actualizado el 2026-11-22
+
+Cuánto baja el IRPF con tres o más hijos en Navarra: deducciones por descendientes de la normativa foral y ejemplos por sueldo. Con 40.000 € y tres hijos, 2.072 € menos al año.
+
+### ¿Cuánto ahorra una familia numerosa en el IRPF de Navarra?
+
+Con un sueldo de 40.000 € y tres hijos de 10, 7 y 3 años, la cuota baja de 5.182 € a 3.110 €: 2.072 € menos al año que la misma pareja sin hijos.
+
+### ¿Cómo cuentan los hijos en el IRPF de Navarra?
+
+Como deducción en la cuota (mínimo familiar), con un importe por hijo que crece con el orden y que aumenta para las rentas más bajas.
+
+### ¿Se reparte la deducción entre los dos progenitores?
+
+Sí. Si los dos declaran por separado, cada uno aplica la mitad de la deducción por los hijos comunes; en declaración conjunta se aplica entera.
+
+### ¿Conviene la declaración conjunta?
+
+Depende de los ingresos de cada uno. La calculadora prueba las dos formas y te muestra la más barata en Navarra.
+
+## Discapacidad en el IRPF de Navarra (2026)
+
+URL: https://mapafiscal.es/irpf/navarra/discapacidad/
+Actualizado el 2026-11-22
+
+Deducciones por discapacidad y dependencia en Navarra, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, 766 € menos de IRPF al año.
+
+### ¿Cuánto baja el IRPF por discapacidad en Navarra?
+
+Con 26.000 € de sueldo, una persona con un grado del 33 % paga 2.255 € en lugar de 3.021 €: 766 € menos al año en 2026.
+
+### ¿Qué grado de discapacidad hace falta?
+
+Desde el 33 %, reconocido por el órgano competente. Los importes suben desde el 65 % y con la necesidad de ayuda de tercera persona o la dependencia reconocida.
+
+### ¿Puedo deducir por un familiar con discapacidad?
+
+Sí, por los descendientes y ascendientes a tu cargo que convivan contigo y tengan rentas bajas. En Navarra es una deducción en la cuota que se suma al mínimo familiar.
+
+### ¿Las pensiones por incapacidad tributan?
+
+Las de incapacidad permanente absoluta y gran invalidez están exentas. Las de incapacidad permanente total tributan como rendimiento del trabajo.
+
+## Planes de pensiones en el IRPF de Navarra (2026)
+
+URL: https://mapafiscal.es/irpf/navarra/planes-pensiones/
+Actualizado el 2026-11-22
+
+Cuánto reduce tu plan de pensiones la base del IRPF en Navarra y cuánto tributa al cobrarlo. Aportando 1.500 € con 35.000 € de sueldo ahorras 420 €.
+
+### ¿Cuánto puedo desgravar por mi plan de pensiones en Navarra?
+
+Hasta 1.500 € al año por tus aportaciones, más hasta 8.500 € por las contribuciones de tu empresa, sin superar el 30 % de tus rendimientos del trabajo y de actividades (50 % con más de 50 años).
+
+### ¿Cuánto IRPF ahorro aportando 1.500 €?
+
+Con un sueldo de 35.000 € en Navarra, 420 € en 2026. El ahorro es la aportación por tu tipo marginal: cuanto mayor es el sueldo, más ahorra la misma aportación.
+
+### ¿Cómo tributa el rescate en Navarra?
+
+Como rendimiento del trabajo. En capital, lo aportado hasta 2017 tiene una reducción del 40 % dentro de plazo; el resto tributa entero.
+
+### ¿Conviene cobrarlo de una vez o como renta?
+
+Depende del importe y de tus otros ingresos: de una vez aprovecha la reducción pero concentra la renta en un año; repartido baja el tipo de cada año. La calculadora compara las tres formas con tus datos.
+
+## IRPF en el País Vasco (2026): Bizkaia, Gipuzkoa y Álava, comparados
+
+URL: https://mapafiscal.es/irpf/pais-vasco/
+Actualizado el 2026-11-22
+
+Los tres territorios históricos tienen su propia norma foral del IRPF. Comparten tarifa y estructura, y se diferencian en algunas deducciones. Con 30.000 € brutos, el sueldo neto es de 23.555 €.
+
+### ¿Es igual el IRPF en Bizkaia, Gipuzkoa y Álava?
+
+La tarifa, la bonificación del trabajo y la minoración de la cuota coinciden, porque las tres normas forales están armonizadas. Cambian algunas deducciones: Álava tiene importes propios por hijos, ascendientes y discapacidad.
+
+### ¿Cuánto es el sueldo neto de 30.000 € en el País Vasco?
+
+23.555 € al año en 2026 para una persona soltera sin hijos, lo mismo en los tres territorios: 1.950 € de Seguridad Social y 4.495 € de IRPF.
+
+### ¿Dónde declaro si vivo en el País Vasco?
+
+Ante la hacienda foral del territorio donde tienes tu residencia habitual: Bizkaia, Gipuzkoa o Álava. Cada una tiene su programa y su calendario de campaña; el de la Agencia Tributaria no sirve.
+
+### ¿Y Navarra?
+
+Navarra tiene su propio IRPF por el convenio económico, con otra tarifa y los mínimos convertidos en deducciones. Está en la tabla como referencia.
+
+## IRPF de autónomos en estimación directa (2025): cómo se calcula
+
+URL: https://mapafiscal.es/autonomos/
+Actualizado el 2026-11-22
+
+En resumen: un autónomo en la Comunidad de Madrid que factura 30.000 € y tiene 6.000 € de gastos paga 3.694,52 € de IRPF en 2025. Con 30.000 € de rendimiento neto, el IRPF va de 5.696,12 € en la Comunidad de Madrid a 6.183,25 € en Cataluña.
+
+### ¿Cuánto IRPF paga un autónomo?
+
+Depende del rendimiento neto (ingresos menos gastos) y del territorio. Con 30.000 € de ingresos y 6.000 € de gastos en la Comunidad de Madrid, una persona sola sin hijos paga 3.695 € de IRPF en 2025. Con 30.000 € de rendimiento neto, va de 5.696 € en la Comunidad de Madrid a 6.183 € en Cataluña.
+
+### ¿Qué son los gastos de difícil justificación?
+
+En estimación directa simplificada puedes restar, sin justificarlos, un 5 % del rendimiento neto previo, con un máximo de 2.000 € al año (Art. 30 LIRPF; art. 30 RIRPF).
+
+### ¿La cuota de autónomos desgrava en la renta?
+
+Sí: la cuota del RETA es un gasto deducible de la actividad y se resta de los ingresos. No es una deducción de la cuota del IRPF, sino un gasto que baja el rendimiento neto.
+
+### ¿Qué es el modelo 130 y cuánto se paga?
+
+Es el pago fraccionado trimestral del IRPF de los autónomos en estimación directa: un adelanto calculado sobre el rendimiento neto acumulado del año, según el art. 110 del Reglamento del IRPF. Mapafiscal no calcula su importe. En la renta se resta todo lo adelantado.
+
+### ¿Paga menos IRPF un autónomo que un asalariado?
+
+No hay una respuesta única. El asalariado resta sus cotizaciones, 2.000 € de otros gastos (Art. 19.2.f LIRPF) y, con sueldos bajos, la reducción por rendimientos del trabajo; el autónomo resta su cuota de autónomo y los gastos reales de su actividad y, en estimación directa simplificada, los gastos de difícil justificación. Compara tu caso en la calculadora.
+
+## Metodología: cómo calculamos el IRPF
+
+URL: https://mapafiscal.es/metodologia/
+Actualizado el 2026-12-08
+
+Cada cifra de Mapafiscal sale de un motor de cálculo que aplica la normativa del IRPF paso a paso, con parámetros tomados de las normas oficiales. Aquí explicamos cómo está hecho, cómo lo comprobamos y qué no cubre.
+
+## Calculadora de sueldo neto gratis para tu web
+
+URL: https://mapafiscal.es/widget/
+Actualizado el 2026-11-23
+
+Pon en tu web la calculadora de sueldo neto de Mapafiscal: tus visitantes escriben su sueldo bruto, eligen dónde viven y ven su neto al mes y al año, el IRPF y el tipo medio en los 19 territorios fiscales. Gratis, sin anuncios y sin cookies.
+
+### ¿Cuánto cuesta el widget?
+
+Nada. Es gratis para cualquier web, también las comerciales, y no hace falta registrarse: copia el código y pégalo en tu página.
+
+### ¿Qué calcula?
+
+El sueldo neto al mes (en 12 o 14 pagas) y al año, el IRPF del año y el tipo medio a partir del sueldo bruto anual y del territorio, con el mismo motor que la calculadora de Mapafiscal. Supone una persona soltera de 35 años, sin hijos y con contrato indefinido, una vez hecha la declaración de la renta.
+
+### ¿Lleva anuncios, cookies o analítica?
+
+No. El widget no muestra anuncios, no instala cookies, no guarda nada en el navegador y no carga analítica de terceros. Tampoco lee nada de tu web: solo le comunica su altura, para que el marco se ajuste.
+
+### ¿Se actualiza solo cuando cambia la normativa?
+
+Sí. El widget carga los parámetros vigentes de Mapafiscal cada vez que se abre, así que, cuando se actualizan las escalas o las cuotas, tu web muestra los cálculos nuevos sin que tengas que cambiar el código.
+
+### ¿Puedo cambiar el aspecto?
+
+Puedes elegir el territorio por defecto, el tema (claro, oscuro o el del sistema de cada visitante) y el tamaño normal o compacto. El ancho se adapta al de tu página y el alto, al contenido.
+
+### ¿Puedo quitar el enlace a Mapafiscal?
+
+No. El uso es gratuito a cambio de mantener visibles la línea «Calculado con Mapafiscal» del propio widget y el enlace que va debajo del marco, tal y como salen en el código.
+
+### ¿Es una liquidación oficial?
+
+No. Es una estimación informativa con los datos que se introducen; no sustituye a la declaración de la renta ni al asesoramiento fiscal.
+
+## Sobre Mapafiscal
+
+URL: https://mapafiscal.es/sobre-mapafiscal/
+Actualizado el 2026-12-08
+
+Mapafiscal es una calculadora gratuita del IRPF para los 19 territorios fiscales de España. Te dice cuánto pagarás en la renta, cuánto te queda del sueldo y cómo cambia todo según dónde vivas, con la normativa oficial de cada territorio aplicada paso a paso.
+
+## Contacto
+
+URL: https://mapafiscal.es/contacto/
+Actualizado el 2026-12-05
+
+Puedes escribirnos a contacto@mapafiscal.es. Leemos todos los mensajes.
