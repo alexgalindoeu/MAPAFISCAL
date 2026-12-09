@@ -1,4 +1,4 @@
-# Especificación: pensiones netas (nicho frente a calculadora-jubilacion.com)
+# Especificación: pensiones netas
 
 Documento de trabajo para la sesión que tenga R y pueda implementar las reglas y parámetros
 de este nicho en el motor de referencia (`R/`) y en su port (`web/js/irpfsim.js`) con paridad
@@ -7,7 +7,7 @@ añadir normativa» de `CLAUDE.md` (fuente primaria, `estado` honesto, test + ca
 caso del validador, sin cifras en el código) y el estilo de `docs/08_especificacion_nichos.md`.
 
 Nicho: **pensión de jubilación bruta → pensión neta**, con páginas programáticas por
-importe y por territorio. Competidor directo: <https://calculadora-jubilacion.com>.
+importe y por territorio.
 
 ---
 
@@ -46,7 +46,7 @@ Fuentes que habrá que citar (cotejar el literal antes de `confirmado`):
 
 ---
 
-## 1. Análisis del competidor: calculadora-jubilacion.com
+## 1. Análisis del competidor principal
 
 ### 1.1 Qué se visitó
 

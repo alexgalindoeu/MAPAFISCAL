@@ -1,4 +1,4 @@
-# Especificación: sueldo por profesión/convenio (nicho frente a sueldobrutoaneto.es/convenios)
+# Especificación: sueldo por profesión/convenio
 
 Documento de trabajo para la sesión que implemente el ingesta de tablas de convenios y las
 páginas programáticas de este nicho. Aquí no se toca el motor ni `params/`: solo se
@@ -9,8 +9,7 @@ boletín que publica el convenio** (BOE para convenios estatales, boletín auton
 para los territoriales): vale exactamente lo mismo que un BOE, con el mismo estándar de
 `estado`.
 
-Nicho: **tabla salarial de convenio colectivo × neto por comunidad**. Competidor directo:
-<https://sueldobrutoaneto.es/convenios>.
+Nicho: **tabla salarial de convenio colectivo × neto por comunidad**.
 
 ---
 
@@ -30,7 +29,7 @@ Nicho: **tabla salarial de convenio colectivo × neto por comunidad**. Competido
 
 ---
 
-## 1. Análisis del competidor: sueldobrutoaneto.es/convenios
+## 1. Análisis del competidor principal
 
 ### 1.1 Qué se visitó
 

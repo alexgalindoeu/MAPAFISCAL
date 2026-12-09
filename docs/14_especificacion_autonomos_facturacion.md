@@ -1,4 +1,4 @@
-# Especificación: autónomos por facturación (nicho frente a sueldonetoautonomo.es)
+# Especificación: autónomos por facturación
 
 Documento de trabajo para la sesión que tenga R y pueda implementar lo que aquí se
 especifica en el motor de referencia (`R/`) y en su port (`web/js/irpfsim.js`) con paridad
@@ -6,8 +6,7 @@ al céntimo. Aquí no se toca el motor ni `params/`: solo se especifica. Sigue l
 añadir normativa» de `CLAUDE.md` y el estilo de `docs/08_especificacion_nichos.md`.
 
 Nicho: **cuota de autónomos por tramo de ingresos netos + IRPF → lo que queda cada mes**,
-con páginas programáticas por tramo de facturación y por territorio. Competidor directo:
-<https://sueldonetoautonomo.es>. Punto de partida en el repo: la sección existente
+con páginas programáticas por tramo de facturación y por territorio. Punto de partida en el repo: la sección existente
 `web/autonomos/<ccaa>/index.html` (una página por comunidad).
 
 ---
@@ -44,7 +43,7 @@ Fuentes a citar:
 
 ---
 
-## 1. Análisis del competidor: sueldonetoautonomo.es
+## 1. Análisis del competidor principal
 
 ### 1.1 Qué se visitó
 
