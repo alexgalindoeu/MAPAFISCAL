@@ -12,7 +12,7 @@
 //
 // Con cero artículos la portada muestra la nota de redacción y el RSS sale
 // con el canal vacío: el andamiaje queda publicado y probado desde el día uno.
-import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -49,7 +49,8 @@ export function leerArticulos(dir = FUENTE) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter(f => f.endsWith(".json") && f !== "mercados.json").sort().map(f =>
     validarArticulo(JSON.parse(readFileSync(join(dir, f), "utf8")), f)
-  ).sort((x, y) => y.fecha.localeCompare(x.fecha) || x.titulo.localeCompare(y.titulo));
+  ).filter(a => a.estado !== "borrador")   // «estado: borrador»: escrito pero aún sin publicar
+  .sort((x, y) => y.fecha.localeCompare(x.fecha) || x.titulo.localeCompare(y.titulo));
 }
 
 // Cinta de cotizaciones (solo escritorio, orden del dueño del 09-12-2026):
@@ -105,7 +106,7 @@ const FAVICON = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/mapafiscal.css">
 <link rel="stylesheet" href="/css/noticias.css">`;
 
-function plantillaPagina({ titulo, descripcion, ruta, cuerpo }) {
+function plantillaPagina({ titulo, descripcion, ruta, cuerpo, cabeza = "" }) {
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -118,7 +119,7 @@ function plantillaPagina({ titulo, descripcion, ruta, cuerpo }) {
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#1f3fc4">
 <meta name="color-scheme" content="light dark">
-${FAVICON}
+${cabeza}${FAVICON}
 </head>
 <body class="df">
 ${cuerpo}
@@ -236,30 +237,74 @@ export function plantillaPortada(articulos) {
 
 // ------------------------------------------------------ página de artículo
 
+// Bloques del cuerpo: p, h2, cita, tabla ({cabecera:[], filas:[[]]}) y widget (calculadora
+// incrustada; p. ej. "premio-loteria" → <div data-premio-loteria>, con su script en «scripts»).
+function bloque(b) {
+  const html = esc(b.texto ?? "");
+  if (b.tipo === "h2") return `<h2>${html}</h2>`;
+  if (b.tipo === "cita") return `<blockquote>${html}</blockquote>`;
+  if (b.tipo === "tabla") return `<div class="df-tabla"><table>${b.titulo ? `<caption>${esc(b.titulo)}</caption>` : ""}
+    <thead><tr>${(b.cabecera || []).map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${(b.filas || []).map(f => `<tr>${f.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.tipo === "widget" && /^[a-z0-9-]+$/.test(b.widget || "")) return `<div class="df-widget" data-${b.widget}></div>`;
+  return `<p>${html}</p>`;
+}
+
+function faqHtml(faq) {
+  if (!faq || !faq.length) return "";
+  return `<section class="df-faq" aria-labelledby="df-faq-t"><h2 id="df-faq-t">Preguntas frecuentes</h2>
+    ${faq.map(q => `<h3>${esc(q.pregunta)}</h3><p>${esc(q.respuesta)}</p>`).join("\n    ")}</section>`;
+}
+
+// Metadatos para buscadores, redes y asistentes: Open Graph, NewsArticle (con la fuente
+// oficial en «citation») y FAQPage, alineados con lo que se ve en la página.
+function cabezaArticulo(a) {
+  const url = `${SITIO}/noticias/${a.id}/`, img = a.imagen ? SITIO + a.imagen.src : null;
+  const desc = a.descripcion || a.entradilla || a.titulo;
+  const art = { "@context": "https://schema.org", "@type": "NewsArticle", headline: a.titulo, description: desc,
+    datePublished: a.fecha, dateModified: a.fecha, inLanguage: "es", mainEntityOfPage: url,
+    author: { "@type": "Organization", name: "Mapafiscal", url: SITIO + "/" },
+    publisher: { "@type": "Organization", name: "Mapafiscal", url: SITIO + "/" } };
+  if (img) art.image = [img];
+  if (a.fuente) art.citation = a.fuente_url ? { "@type": "CreativeWork", name: a.fuente, url: a.fuente_url } : a.fuente;
+  if (a.respuesta_corta) art.abstract = a.respuesta_corta;
+  const ld = [art];
+  if (a.faq && a.faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: a.faq.map(q => ({ "@type": "Question", name: q.pregunta, acceptedAnswer: { "@type": "Answer", text: q.respuesta } })) });
+  const j = o => JSON.stringify(o).replace(/</g, "\\u003c");
+  return [`<meta property="og:type" content="article">`, `<meta property="og:title" content="${esc(a.titulo_seo || a.titulo)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:url" content="${url}">`,
+    img ? `<meta property="og:image" content="${esc(img)}">` : "", img ? `<meta property="og:image:alt" content="${esc(a.imagen.alt || "")}">` : "",
+    img ? `<meta name="twitter:card" content="summary_large_image">` : "",
+    ...ld.map(o => `<script type="application/ld+json">${j(o)}</script>`)].filter(Boolean).join("\n") + "\n";
+}
+
 export function plantillaArticulo(a) {
-  const cuerpoHtml = (a.cuerpo || []).map(b => {
-    const html = esc(b.texto ?? "");
-    return b.tipo === "h2" ? `<h2>${html}</h2>` : b.tipo === "cita" ? `<blockquote>${html}</blockquote>` : `<p>${html}</p>`;
-  }).join("\n  ");
+  const cuerpoHtml = (a.cuerpo || []).map(bloque).join("\n  ");
   const cuerpo = `${plantillaCabecera({ seccionActiva: a.seccion, articulos: [a] })}
 <main class="df-wrap df-articulo">
   <article>
     <p class="df-kicker"><span class="df-dg" aria-hidden="true"></span> ${SECCIONES.find(([s]) => s === a.seccion)[1]}${a.territorio ? ` · ${esc(a.territorio)}` : ""}</p>
     <h1>${esc(a.titulo)}</h1>
     ${a.entradilla ? `<p class="df-entradilla">${esc(a.entradilla)}</p>` : ""}
+    ${a.respuesta_corta ? `<p class="df-respuesta"><b>En resumen:</b> ${esc(a.respuesta_corta)}</p>` : ""}
     <p class="df-firma"><b>Por Mapafiscal</b> · ${fechaLarga(a.fecha)}${a.lectura_min ? ` · Lectura ${a.lectura_min} min` : ""}</p>
     ${videoFachada(a.video, a.titulo)}
     ${cuerpoHtml ? `<div class="df-cuerpo">
     ${cuerpoHtml}
     </div>` : ""}
+    ${a.imagen ? `<figure class="df-figura"><img src="${esc(a.imagen.src)}" alt="${esc(a.imagen.alt || "")}" width="${a.imagen.ancho || 1200}" height="${a.imagen.alto || 630}" loading="lazy"></figure>` : ""}
+    ${faqHtml(a.faq)}
     ${fuentePie(a)}
   </article>
-</main>`;
+</main>
+${(a.scripts || []).filter(src => /^\/js\/[a-z0-9-]+\.js$/.test(src)).map(src => `<script src="${esc(src)}" defer></script>`).join("\n")}`;
   return plantillaPagina({
-    titulo: a.titulo,
-    descripcion: a.entradilla || a.titulo,
+    titulo: a.titulo_seo || a.titulo,
+    descripcion: a.descripcion || a.entradilla || a.titulo,
     ruta: `/noticias/${a.id}/`,
     cuerpo,
+    cabeza: cabezaArticulo(a),
   });
 }
 
@@ -302,6 +347,7 @@ const aviso = f => { throw new Error(`generar_noticias: la ruta generada escapa 
 export function escribir(ficheros, raiz = WEB) {
   for (const [f, contenido] of Object.entries(ficheros)) {
     if (!f.startsWith("noticias/") || f.includes("..")) aviso(f);
+    mkdirSync(dirname(join(raiz, f)), { recursive: true });
     writeFileSync(join(raiz, f), contenido);
   }
 }

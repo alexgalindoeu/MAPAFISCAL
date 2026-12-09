@@ -202,3 +202,17 @@ body.df { margin:0; background:var(--df-papel); color:var(--tinta);
   .df-pie { margin-top:26px; }
 }
 @media (prefers-reduced-motion: reduce) { body.df * { transition:none !important; } }
+
+/* Piezas de artículo para SEO y GEO: respuesta corta, tablas, calculadora, imagen y FAQ. */
+.df-respuesta { border-left: 3px solid var(--marca); padding: .6em .9em; background: var(--superficie-2, #f5f7fb); }
+.df-tabla { overflow-x: auto; margin: 1.2em 0; }
+.df-tabla table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.df-tabla caption { text-align: left; font-weight: 700; margin-bottom: .4em; }
+.df-tabla th, .df-tabla td { border-bottom: 1px solid var(--linea, #dce2ec); padding: .45em .6em; text-align: left; }
+.df-tabla thead th { border-bottom-width: 2px; }
+.df-widget { margin: 1.2em 0; padding: 1em; border: 1px solid var(--linea-2, #c3cbda); }
+.df-widget label { display: block; margin-bottom: .5em; }
+.df-widget input { width: 10em; margin-left: .4em; }
+.df-figura { margin: 1.6em 0; }
+.df-figura img { width: 100%; height: auto; display: block; }
+.df-faq h3 { font-size: 1.05em; margin: 1.1em 0 .3em; }
