@@ -90,6 +90,11 @@ const SIN_PAGINA = new Set(["ES-AN:asistencia_personas_discapacidad", "ES-AN:fam
   // Castilla y León (2026-12-06): confirmadas con el Manual, en la lista del territorio sin página propia
   ...["nacimiento_adopcion", "arrendamiento_vivienda_habitual_joven", "cuotas_ss_empleada_hogar",
     "contribuyente_discapacidad_65_grado_33"].map(x => "ES-CL:" + x),
+  // Castilla y León al 100 % (2026-12-09): en la lista del territorio, sin página propia (noindex, fuera del sitemap)
+  ...["partos_adopciones_multiples", "partos_multiples_901", "gastos_adopcion", "gastos_adopcion_internacional",
+    "arrendamiento_vivienda_habitual_joven_medio_rural", "adquisicion_rehabilitacion_vivienda_joven_rural",
+    "rehabilitacion_subvencionada", "rehabilitacion_medio_rural_alquiler", "vivienda_nueva_construccion",
+    "recuperacion_patrimonio_historico_natural"].map(x => "ES-CL:" + x),
   // Navarra, tanda 2: en el motor, sin ficha ni página propia (de momento)
   ...["deduccion_cuotas_sindicales", "deduccion_partidos", "deduccion_cuidado_familiares", "deduccion_mecenazgo",
     "deduccion_renovables", "deduccion_vehiculo", "deduccion_recarga", "deduccion_pension_viudedad",

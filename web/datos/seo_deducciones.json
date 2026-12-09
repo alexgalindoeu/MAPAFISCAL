@@ -1780,7 +1780,10 @@
         "1": 1010,
         "2": 1475,
         "3+": 2351
-       }
+       },
+       "duplica_hijo_discapacidad": true,
+       "incremento_discapacidad_posterior": "discapacidad_reconocida_posterior",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
       },
       {
        "id": "nacimiento_adopcion_medio_rural",
@@ -1793,7 +1796,10 @@
         "3+": 3300
        },
        "municipio_hab_max": 5000,
-       "grupo": "nacimiento_cyl"
+       "grupo": "nacimiento_cyl",
+       "duplica_hijo_discapacidad": true,
+       "incremento_discapacidad_posterior": "discapacidad_reconocida_posterior",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
       }
      ]
     },
@@ -1857,12 +1863,14 @@
 
      ],
      "normas": [
-      "Art. 7.4 y 10.1 DL 1/2013 CyL"
+      "Art. 7.4 y 10.1 DL 1/2013 CyL",
+      "Art. 7.5 y 10.1 DL 1/2013 CyL"
      ],
      "supuestos": [
       {
        "id": "arrendamiento_vivienda_habitual_joven",
        "norma": "Art. 7.4 y 10.1 DL 1/2013 CyL",
+       "grupo": "arrendamiento_cyl",
        "tipo": "porcentaje_campo",
        "campo": "alquiler_vivienda_pagos",
        "porcentaje": 0.2,
@@ -1870,7 +1878,23 @@
        "edad_max": 36,
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
-       "base_max_conjunta": 31500
+       "base_max_conjunta": 31500,
+       "limite_neto_ayudas": "ayudas_alquiler_vivienda"
+      },
+      {
+       "id": "arrendamiento_vivienda_habitual_joven_medio_rural",
+       "norma": "Art. 7.5 y 10.1 DL 1/2013 CyL",
+       "grupo": "arrendamiento_cyl",
+       "tipo": "porcentaje_campo",
+       "campo": "alquiler_vivienda_pagos",
+       "porcentaje": 0.25,
+       "limite": 612,
+       "edad_max": 36,
+       "requiere_flag_contribuyente": "vivienda_municipio_rural_cyl",
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500,
+       "limite_neto_ayudas": "ayudas_alquiler_vivienda"
       }
      ]
     },
@@ -1958,7 +1982,8 @@
        "edad_min": 65,
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
-       "base_max_conjunta": 31500
+       "base_max_conjunta": 31500,
+       "excluye_flag_contribuyente": "usuario_residencia_publica"
       },
       {
        "id": "contribuyente_discapacidad_65_grado_65",
@@ -1969,7 +1994,8 @@
        "edad_min": 65,
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
-       "base_max_conjunta": 31500
+       "base_max_conjunta": 31500,
+       "excluye_flag_contribuyente": "usuario_residencia_publica"
       },
       {
        "id": "contribuyente_discapacidad_menor_65_grado_65",
@@ -1978,6 +2004,199 @@
        "importe": 300,
        "requiere_discapacidad_grado": "65_mas",
        "edad_max": 65,
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500,
+       "excluye_flag_contribuyente": "usuario_residencia_publica"
+      }
+     ]
+    },
+    {
+     "titulo": "Por partos o adopciones múltiples",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/partos-adopciones-multiples.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4.4.a y b DL 1/2013 CyL",
+      "Art. 4.4.c DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "partos_adopciones_multiples",
+       "norma": "Art. 4.4.a y b DL 1/2013 CyL",
+       "tipo": "porcentaje_de_deduccion",
+       "de_grupo": "nacimiento_cyl",
+       "porcentajes_por_numero": {
+        "2": 0.5,
+        "3+": 1
+       },
+       "hijos_12_meses": "nacimiento_12_meses",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
+      },
+      {
+       "id": "partos_multiples_901",
+       "norma": "Art. 4.4.c DL 1/2013 CyL",
+       "tipo": "fija",
+       "importe": 901,
+       "requiere_hijo_con": "parto_multiple_anterior"
+      }
+     ]
+    },
+    {
+     "titulo": "Por gastos de adopción",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/gastos-adopcion.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 4.5.a DL 1/2013 CyL",
+      "Art. 4.5.b DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "gastos_adopcion",
+       "norma": "Art. 4.5.a DL 1/2013 CyL",
+       "tipo": "fija_por_hijo",
+       "importe": 784,
+       "solo_hijos_con": "adopcion_inscrita",
+       "excluye_hijos_con": [
+        "adopcion_internacional",
+        "ayuda_nacimiento_cyl"
+       ]
+      },
+      {
+       "id": "gastos_adopcion_internacional",
+       "norma": "Art. 4.5.b DL 1/2013 CyL",
+       "tipo": "fija_por_hijo",
+       "importe": 3625,
+       "solo_hijos_con": "adopcion_internacional",
+       "excluye_hijos_con": "ayuda_nacimiento_cyl"
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición o rehabilitación de vivienda habitual por jóvenes en el medio rural",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-rehabilitacion-vivienda-habitual-jovenes-rural.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7.1, 7.6 y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "adquisicion_rehabilitacion_vivienda_joven_rural",
+       "norma": "Arts. 7.1, 7.6 y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_vivienda_joven_rural_cyl",
+       "porcentaje": 0.15,
+       "base_maxima": 10000,
+       "edad_max": 36,
+       "gasto_solo_de_quien_cumple": true,
+       "requiere_flag_contribuyente": [
+        "primera_vivienda",
+        "vivienda_nueva_construccion",
+        "vivienda_municipio_rural_cyl",
+        "vivienda_valor_menor_150000",
+        "vivienda_desde_2023",
+        "patrimonio_aumenta_inversion"
+       ],
+       "base_gate": "menos_minimo",
+       "base_max_individual": 18900,
+       "base_max_conjunta": 31500
+      }
+     ]
+    },
+    {
+     "titulo": "Por actuaciones de rehabilitación subvencionadas en el marco de planes estatales o autonómicos de vivienda",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/actuaciones-rehabilitacion-subvencionadas.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7.2 y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "rehabilitacion_subvencionada",
+       "norma": "Arts. 7.2 y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "rehabilitacion_subvencionada_cyl",
+       "porcentaje": 0.15,
+       "base_maxima": 20000
+      }
+     ]
+    },
+    {
+     "titulo": "Por rehabilitación de viviendas en el medio rural destinadas a su alquiler",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/rehabilitacion-viviendas-medio-rural-destinadas-alquiler.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 7.3, 7.6 y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "rehabilitacion_medio_rural_alquiler",
+       "norma": "Arts. 7.3, 7.6 y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "rehabilitacion_alquiler_rural_cyl",
+       "porcentaje": 0.15,
+       "base_maxima": 20000,
+       "requiere_flag_contribuyente": [
+        "rehabilitada_municipio_rural_cyl",
+        "rehabilitada_valor_menor_150000",
+        "rehabilitada_alquiler_cumple_cyl"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por adquisición de vivienda de nueva construcción para residencia habitual",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-vivienda-nueva-construccion-residencia-habitual.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "DT 5.ª DL 1/2008 CyL, vigente por la DD única.3 DL 1/2013"
+     ],
+     "supuestos": [
+      {
+       "id": "vivienda_nueva_construccion",
+       "norma": "DT 5.ª DL 1/2008 CyL, vigente por la DD única.3 DL 1/2013",
+       "tipo": "porcentaje_campo",
+       "campo": "pagos_vivienda_nueva_construccion_cyl",
+       "porcentaje": 0.075,
+       "base_maxima": 9040,
+       "requiere_flag_contribuyente": [
+        "primera_vivienda",
+        "vivienda_visado_2011_2012"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Por cantidades invertidas en la recuperación del patrimonio histórico, cultural y natural de Castilla y León",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-invertidas-recuperacion-patrimonio-historico-natural.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Arts. 9.a-b y 10 DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "recuperacion_patrimonio_historico_natural",
+       "norma": "Arts. 9.a-b y 10 DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "inversion_patrimonio_cyl",
+       "porcentaje": 0.15,
+       "base_max_compartida": {
+        "clave": "donaciones_cyl",
+        "pct_base_liquidable": 0.1
+       },
        "base_gate": "menos_minimo",
        "base_max_individual": 18900,
        "base_max_conjunta": 31500
@@ -2044,6 +2263,28 @@
         "clave": "donaciones_cyl",
         "pct_base_liquidable": 0.1
        }
+      }
+     ]
+    },
+    {
+     "titulo": "Para el fomento de la movilidad sostenible",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html",
+     "boe": [
+
+     ],
+     "normas": [
+      "Art. 9.g DL 1/2013 CyL"
+     ],
+     "supuestos": [
+      {
+       "id": "movilidad_sostenible",
+       "norma": "Art. 9.g DL 1/2013 CyL",
+       "tipo": "porcentaje_campo",
+       "campo": "adquisicion_vehiculo_electrico",
+       "porcentaje": 0.15,
+       "limite": 4000,
+       "valor_max_base": 40000,
+       "minora_deduccion_estatal_da58": true
       }
      ]
     }
