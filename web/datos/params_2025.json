@@ -2555,17 +2555,23 @@
      {
       "id": "conciliacion_menores_6",
       "norma": "Art. 6 bis DL 1/2014 Illes Balears",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.4,
       "limite": 660,
       "suma_bases": "imponibles",
       "base_max_individual": 33000,
-      "base_max_conjunta": 52800
+      "base_max_conjunta": 52800,
+      "grupo": "conciliacion_ib"
      },
      {
       "id": "arrendamiento_traslado_laboral",
@@ -2578,8 +2584,7 @@
       "limite": 440,
       "suma_bases": "imponibles",
       "base_max_individual": 33000,
-      "base_max_conjunta": 52800,
-      "grupo": "conciliacion_ib"
+      "base_max_conjunta": 52800
      },
      {
       "id": "conciliacion_menores_6_monoparental",
@@ -2589,6 +2594,11 @@
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.4,
       "limite": 660,
@@ -2601,11 +2611,16 @@
      {
       "id": "conciliacion_menores_6_menores_36",
       "norma": "Art. 6 bis DL 1/2014 Illes Balears",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.5,
       "limite": 900,
@@ -2618,11 +2633,16 @@
      {
       "id": "conciliacion_menores_6_discapacidad",
       "norma": "Art. 6 bis DL 1/2014 Illes Balears",
-      "estado": "provisional",
+      "estado": "confirmado",
       "fuente": "Art. 6 bis TR de las disposiciones legales de las Illes Balears en materia de tributos cedidos (DL 1/2014, de 6 de junio), versión consolidada del BOE (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción vigente en 2025; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Por gastos relativos a los descendientes o acogidos menores de seis años por motivos de conciliación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/gastos-descendientes-acogidos-menores-seis-conciliacion.html)",
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.5,
       "limite": 900,
@@ -2640,6 +2660,11 @@
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.5,
       "limite": 900,
@@ -2657,6 +2682,11 @@
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.5,
       "limite": 900,
@@ -2674,6 +2704,11 @@
       "tipo": "porcentaje_campo",
       "campo": "gastos_conciliacion_menores",
       "descendiente_edad_max": 5,
+      "prorrateo_dias_descendientes": {
+       "campo": "dias_menor_seis",
+       "edad_max": 5
+      },
+      "limite_prorratea_con_derecho": true,
       "requiere_trabajo_o_actividad": true,
       "porcentaje": 0.5,
       "limite": 900,

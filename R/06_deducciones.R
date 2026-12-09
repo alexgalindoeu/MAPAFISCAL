@@ -138,6 +138,10 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #   fija_por_unidad: `importe` por cada unidad de `campo` (admite fracciones); campo_del_hogar:
 #     el campo se suma entre todos los declarantes
 #   base_max_pct_base_liquidable (porcentaje_campo): tope de la base sobre la base liquidable
+#   prorrateo_dias_descendientes: {campo, edad_max}: el límite se prorratea por los días del año con
+#     descendientes de edad <= edad_max (`campo` del hijo: días; Illes Balears, art. 6 bis.5)
+#   limite_prorratea_con_derecho (porcentaje_campo): en individual, el límite se reparte por mitades si
+#     el otro declarante también tiene derecho (Illes Balears, art. 6 bis.4)
 #   aplicar_al_final (porcentaje_campo): se aplica después de todas las demás (Madrid, art. 17 bis)
 #   fija_por_ascendiente: edad_ascendiente_min, ascendiente_discapacidad (false/"65_mas"),
 #     edad_ascendiente_min_discapacidad, requiere_minimo_ascendiente (ver el bloque del tipo)
@@ -387,7 +391,11 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     }
     if (!is.null(g(d,"descendientes_min")) && nd < g(d,"descendientes_min")) return(FALSE)
     if (!is.null(g(d,"descendientes_max")) && nd > g(d,"descendientes_max")) return(FALSE)
-    if (!is.null(g(d,"descendiente_edad_max")) &&
+    # con `prorrateo_dias_descendientes`, basta un día con derecho (también el del hijo que cumple
+    # la edad en el año); sin él, un descendiente de edad <= descendiente_edad_max a 31-12
+    pdd <- g(d, "prorrateo_dias_descendientes")
+    if (!is.null(pdd)) { if (dias_descendientes(pdd) <= 0) return(FALSE) }
+    else if (!is.null(g(d,"descendiente_edad_max")) &&
         !any(vapply(desc, function(h) (h$edad %||% 99) <= g(d,"descendiente_edad_max"), logical(1))))
       return(FALSE)
     if (!any(vapply(ambito, function(p) pasa_personales(d, p), logical(1)))) return(FALSE)
@@ -479,6 +487,34 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     max(0, min(1, 1 - (b - tp[1]) / (tp[2] - tp[1])))
   }
 
+  # Días del año con derecho por los descendientes (`prorrateo_dias_descendientes: {campo,
+  # edad_max}`; Illes Balears, art. 6 bis.5): el de edad <= edad_max a 31 de diciembre cuenta los
+  # días de `campo` (si se ha nacido, adoptado o acogido en el año) o, sin el dato, el año entero;
+  # el que cumple edad_max + 1 en el año, solo los días de `campo` (0 sin el dato). Factor: la
+  # suma de días entre los del ejercicio, hasta 1 (prorratear no puede subir el límite).
+  dias_descendientes <- function(pdd) {
+    dias_ej <- dias_ejercicio(P$meta$ejercicio)
+    sum(vapply(desc, function(h) {
+      e <- h$edad %||% 99; v <- h[[pdd$campo]]
+      if (e <= pdd$edad_max) min(dias_ej, if (!is.null(v) && v > 0) v else dias_ej)
+      else if (e == pdd$edad_max + 1) min(dias_ej, max(0, v %||% 0))
+      else 0
+    }, numeric(1)))
+  }
+  factor_dias_descendientes <- function(pdd)
+    min(1, dias_descendientes(pdd) / dias_ejercicio(P$meta$ejercicio))
+
+  # `limite_prorratea_con_derecho`: el otro declarante (individual) también tiene derecho a la
+  # deducción: ha pagado gasto propio (`campo`), obtiene rendimientos del trabajo o de actividades
+  # si se exigen, y su base imponible (0435 + 0460) no pasa del límite individual.
+  otro_con_derecho <- function(d) {
+    otros <- Filter(function(p) !((p$id %||% "") %in% ids_ambito), decs)
+    bmi <- g(d, "base_max_individual")
+    any(vapply(otros, function(p) (p[[g(d, "campo")]] %||% 0) > 0 &&
+                 (!isTRUE(g(d, "requiere_trabajo_o_actividad")) || !is.null(p$trabajo) || !is.null(p$actividades)) &&
+                 (is.null(bmi) || bi_persona(p) <= bmi), logical(1)))
+  }
+
   # Candidatos de la 1ª pasada; `grupo` agrupa variantes excluyentes de una misma
   # deducción (p. ej. alquiler general / joven / discapacidad): se aplica la mayor.
   cand <- list()
@@ -501,6 +537,14 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     ft <- factor_taper(d)
     taper_en_limite <- tipo %in% c("porcentaje_campo", "porcentaje_campo_hijo") && !is.null(lim)
     if (taper_en_limite) lim <- lim * ft
+    # `prorrateo_dias_descendientes: {campo, edad_max}`: el límite se prorratea por la suma de los
+    # días del año en que los descendientes han tenido edad <= edad_max (Illes Balears, art. 6 bis.5)
+    pdd <- g(d, "prorrateo_dias_descendientes")
+    if (!is.null(pdd) && !is.null(lim)) lim <- lim * factor_dias_descendientes(pdd)
+    # `limite_prorratea_con_derecho`: en individual, si el otro declarante también tiene derecho a
+    # la deducción, el límite se reparte por partes iguales (Illes Balears, art. 6 bis.4)
+    if (isTRUE(g(d, "limite_prorratea_con_derecho")) && ind_compartido && !is.null(lim) &&
+        otro_con_derecho(d)) lim <- lim / 2
 
     if (identical(tipo, "fija")) {
       val <- g(d, "importe") %||% 0

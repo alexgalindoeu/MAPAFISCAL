@@ -436,7 +436,7 @@ familias numerosas/monoparentales no se modelan.
 | Nacimiento (6 ter) | **800 / 1.000 / 1.200 €** por orden del hijo nacido (🟡 4.º y siguientes 1.400 € no distinguidos; regla del 50 % al superar el límite no modelada); prorrateo |
 | Libros de texto (4) | **100 %**, límite **220 €/hijo** (🟡 límite incrementado a 350 € no modelado) |
 | Aprendizaje extraescolar de idiomas (4 bis) | **15 %**, límite **110 €/hijo** |
-| Conciliación — descendientes < 6 años (6 bis) | **40 %** de guardería/custodia/comedor/persona contratada, límite **660 €** (🟡 variante 50 %/900 € y requisito de rendimientos del trabajo no modelados) |
+| Conciliación — descendientes < 6 años (6 bis) | **40 %** de guardería/custodia/comedor/persona contratada, límite **660 €**; 50 % / 900 € en las variantes del apdo. 6 (`grupo`, la mayor); exige rendimientos del trabajo o de actividades; límite a mitades en individual si los dos tienen derecho (apdo. 4) y prorrateado por días (apdo. 5): ver «Illes Balears: conciliación, reparto del límite y días» |
 
 ### Comprobación numérica (test `ib_familia`, validado R↔JS)
 
@@ -445,10 +445,11 @@ Monoparental en Balears, declarante 34 años, trabajo 30.000 € (cot. SS 1.905)
 hijo recién nacido (2.º hijo).
 
 - Nacimiento (2.º hijo): **1.000 €**.
-- Libros de texto: 300 → **220** (tope por hijo).
-- Conciliación < 6: 40 % · 2.000 = 800 → **660** (tope).
-- Deducciones autonómicas = 1.880. `cuota_líquida_total` = **1.371,75 €**, idéntica
-  en R y en `irpfsim.js`.
+- Libros de texto: monoparental con dos hijos, tope de 350 € por hijo → **300 €**.
+- Conciliación < 6: menor de 36 años, 50 % · 2.000 = 1.000 → **900** (tope). Es la mayor de su
+  `grupo`: la general (40 %, 660 €) ya no se suma aparte (hasta el 12-2026 se sumaban las dos).
+- Deducciones autonómicas = 2.200, por encima de la cuota íntegra autonómica (1.328,66 €), que
+  queda a cero. `cuota_líquida_total` = **1.371,75 €**, idéntica en R y en `irpfsim.js`.
 
 **Pendientes:** inversiones de mejora de la sostenibilidad, estudios de educación
 superior fuera de la isla (necesita el dato), adopción (art. 6 quater), gastos de
@@ -2622,10 +2623,45 @@ incrementados va como variantes de un `grupo` (se aplica la mayor):
   alquiler: monoparental con dos hijos y 300 + 150 € de libros → **450 €** (antes 370 €).
 - **Conciliación (art. 6 bis).** 40 % con 660 €, o 50 % con 900 € (menores de 36, discapacidad,
   familia numerosa, monoparental con 2+ hijos); exige rendimientos del trabajo o de actividades.
+  Reparto del límite y prorrateo por días: ver la sección siguiente.
 - **Caso R ↔ JS `ib_fn_especial`.** Pareja con título de familia numerosa especial y cuatro hijos
   (uno nacido en el año), sueldos de 38.000 y 62.000 €, en individual: alquiler 20 % × 7.000 →
   **650 €**, libros (400 → 350) + 300 = 650 / 2 = **325 €**, conciliación 50 % × 2.400 → **900 €**
   y nacimiento del 4.º hijo 1.400 / 2 = **700 €** por progenitor.
+
+## Illes Balears: conciliación, reparto del límite y días (2026-12-09)
+
+Art. 6 bis del DL 1/2014 (BOE-A-2014-6925, redacción vigente desde el 11-07-2025) y Manual
+Práctico Renta 2025 de la AEAT. Tests en `tests/testthat/test-ded-baleares.R`; casos R ↔ JS
+`ib_conc_reparto` e `ib_conc_dias`.
+
+- **Apdo. 4:** «Cuando dos contribuyentes tengan derecho a la aplicación de esta deducción y opten
+  por la declaración individual, se tiene que prorratear entre ellos por partes iguales». El Manual:
+  «el límite máximo de la deducción se tiene que prorratear entre ellos por partes iguales».
+  Motor (`limite_prorratea_con_derecho`): cada uno deduce sobre su gasto, con la mitad del límite,
+  si el otro declarante también tiene derecho (ha pagado gasto, trabaja o tiene actividad y su base
+  imponible no pasa del límite individual). El formulario pone el gasto en el primer declarante:
+  el otro no tiene gasto propio y el resultado no cambia.
+- **Apdo. 5:** si todos los menores dejan de tener menos de seis años en el año, o han nacido, se
+  han adoptado o acogido en él, el límite «se tiene que prorratear por la suma del número de días»
+  con menores de seis años. Motor (`prorrateo_dias_descendientes`): días de cada hijo en
+  `dias_menor_seis`; sin el dato, el menor de seis a 31-12 cuenta el año entero y el que cumple
+  seis no cuenta; la suma no pasa del año.
+- **`grupo`:** la general (40 %) es variante del mismo `grupo` que las del 50 %; antes se sumaba
+  aparte (y el alquiler por traslado del art. 4 quinquies estaba por error en ese `grupo`).
+
+**Reparto (`ib_conc_reparto`).** Pareja, hijo de 3 años; d1 (40 años, 24.000 €) paga 1.500 € y d2
+(40 años, 20.000 €) 1.000 €; los dos trabajan y sus bases imponibles no pasan de 33.000 €. En
+individual, límite 660 / 2 = 330 €: d1, 40 % × 1.500 = 600 → **330 €**; d2, 40 % × 1.000 = 400 →
+**330 €**. Si d2 no paga nada, no tiene derecho y d1 conserva el límite entero: **600 €**. En
+conjunta, un solo límite: 40 % × 1.500 = **600 €**.
+
+**Días (`ib_conc_dias` y tests).** Declarante de 40 años, 24.000 €, 2.000 € de gastos:
+
+- recién nacido con 146 días: 660 × 146 / 365 = **264 €**;
+- hijo que cumple 6 años tras 73 días: 660 × 73 / 365 = **132 €**;
+- los dos (monoparental con dos hijos, 50 % con 900 €): 900 × (146 + 73) / 365 = **540 €**;
+- con un hijo de 4 años todo el año no hay prorrateo: **900 €** (monoparental con dos hijos).
 
 ## Castilla y León: cotejo con el Manual 2025 (2026-12-06)
 

@@ -108,3 +108,50 @@ test_that("Illes Balears: donaciones a I+D, lengua catalana y tercer sector (art
   expect_equal(ded_rapido_ib(list(donativos_lengua_catalana = 1000))$donaciones_lengua_catalana, 150)
   expect_equal(ded_rapido_ib(list(donativos_tercer_sector = 1000))$donaciones_tercer_sector, 41.25)
 })
+
+# --- Conciliación (art. 6 bis): reparto del límite (apdo. 4) y prorrateo por días (apdo. 5) ---
+# Ver docs/03_casos_validacion.md, «Illes Balears: conciliación, reparto del límite y días».
+test_that("Balears: conciliación — el límite se reparte por mitades si los dos tienen derecho", {
+  a <- persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)); a$gastos_conciliacion_menores <- 1500
+  b <- persona("d2","conyuge",40, trabajo=list(dinerarias=20000, cotizaciones_ss=1270)); b$gastos_conciliacion_menores <- 1000
+  P <- cargar_parametros("ES-IB")
+  amb <- function(h, id) liquidar_comun_scope(h, P, "individual", id)$deducciones_autonomicas$detalle$conciliacion_menores_6
+  h <- nuevo_hogar("v","ES-IB", list(a, b, persona("h1","descendiente",3)), tipo_unidad_familiar="biparental")
+  # d1: 40 % de 1.500 = 600 -> límite 660 / 2 = 330; d2: 40 % de 1.000 = 400 -> 330
+  expect_equal(amb(h, "d1"), 330)
+  expect_equal(amb(h, "d2"), 330)
+  # si d2 no paga nada, no tiene derecho: d1 conserva el límite entero (600)
+  b$gastos_conciliacion_menores <- NULL
+  h <- nuevo_hogar("v","ES-IB", list(a, b, persona("h1","descendiente",3)), tipo_unidad_familiar="biparental")
+  expect_equal(amb(h, "d1"), 600)
+  # en conjunta, un solo límite: 40 % de 1.500 = 600
+  expect_equal(liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle$conciliacion_menores_6, 600)
+})
+
+test_that("Balears: conciliación — límite prorrateado por los días con menores de 6 años", {
+  c1 <- persona("d1","declarante",40, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)); c1$gastos_conciliacion_menores <- 2000
+  ded <- function(...) liquidar(nuevo_hogar("v","ES-IB", list(c1, ...), tipo_unidad_familiar="monoparental"),
+                                modo="individual")$deducciones_autonomicas$detalle
+  # nacido en el año, 146 días: 660 x 146 / 365 = 264
+  hn <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); hn$dias_menor_seis <- 146
+  expect_equal(ded(hn)[["conciliacion_menores_6"]], 264)
+  # cumple 6 años en el año, tras 73 días: 660 x 73 / 365 = 132
+  h6 <- persona("h1","descendiente",6); h6$dias_menor_seis <- 73
+  expect_equal(ded(h6)[["conciliacion_menores_6"]], 132)
+  # sin el dato, el que cumple 6 no da derecho
+  expect_length(ded(persona("h1","descendiente",6)), 0)
+  # un hijo de 4 años todo el año: sin prorrateo aunque el otro haya nacido en el año (con dos
+  # hijos, monoparental: 50 % de 2.000 = 1.000 -> 900 entero)
+  expect_equal(ded(persona("h2","descendiente",4), hn)[["conciliacion_menores_6_monoparental_2_hijos"]], 900)
+})
+
+test_that("Balears: conciliación — variantes excluyentes (la mayor) y compatible con el traslado", {
+  d1 <- persona("d1","declarante",34, trabajo=list(dinerarias=24000, cotizaciones_ss=1524))
+  d1$gastos_conciliacion_menores <- 2000; d1$alquiler_traslado_isla_ib <- 4000
+  h <- nuevo_hogar("v","ES-IB", list(d1, persona("h1","descendiente",4)), tipo_unidad_familiar="monoparental")
+  d <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  # menor de 36: 50 % de 2.000 = 1.000 -> 900, sin sumar además la general de 660
+  expect_equal(d$conciliacion_menores_6_menores_36, 900)
+  expect_null(d[["conciliacion_menores_6"]])
+  expect_equal(d$arrendamiento_traslado_laboral, 440)
+})
