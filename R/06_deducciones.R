@@ -830,7 +830,8 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       hh <- Filter(function(h) (is.null(g(d,"edad_hijo_min")) || (h$edad %||% 99) >= g(d,"edad_hijo_min")) &&
                                (is.null(g(d,"edad_hijo_max")) || (h$edad %||% 99) <= g(d,"edad_hijo_max")) &&
                                (is.null(g(d,"solo_hijos_con")) || isTRUE(h[[g(d,"solo_hijos_con")]])) &&
-                               !any(vapply(unlist(g(d,"excluye_hijos_con")), function(f) isTRUE(h[[f]]), logical(1))), desc)
+                               !any(vapply(unlist(g(d,"excluye_hijos_con")), function(f) isTRUE(h[[f]]), logical(1))),
+                 if (isTRUE(g(d, "solo_descendientes_con_minimo"))) descendientes_con_minimo() else desc)
       # `hijos_desde_orden: N`: solo cuentan a partir del N-ésimo (p. ej. 1.000 € desde el sexto)
       n_h <- max(0, length(hh) - ((g(d, "hijos_desde_orden") %||% 1) - 1))
       if (isTRUE(g(d, "duplica_hijo_discapacidad")))   # cada hijo con discapacidad >= 33 % cuenta dos veces
@@ -855,6 +856,17 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         quien <- Filter(function(p) pasa_personales(d, p), ambito)
         val <- val * max(0, vapply(quien, function(p) min(dej, max(0, p$dias_alta_ss %||% dej)), numeric(1))) / dej
       }
+      # `meses_edad_rango: [a, b]`: por los meses en que el hijo tiene de a a b años el último día del mes
+      # (cumpleaños en `mes_nacimiento`: ese mes ya cuenta la edad nueva; sin el dato, el año en que cumple
+      # a o b + 1 no cuenta) (C. Valenciana, art. 4.Uno.f: «mayor de tres años y menor de cinco años»)
+      mer <- unlist(g(d, "meses_edad_rango"))
+      if (!is.null(mer)) val <- sum(vapply(hh, function(h) {
+        e <- h$edad %||% 99; m <- h$mes_nacimiento %||% 0
+        meses <- if (e > mer[1] && e <= mer[2]) 12
+                 else if (e == mer[1]) (if (m >= 1) 13 - m else 0)
+                 else if (e == mer[2] + 1) (if (m >= 1) m - 1 else 0) else 0
+        (g(d, "importe") %||% 0) * meses / 12
+      }, numeric(1)))
       # el hijo convive con los dos progenitores: incremento (Madrid, art. 5: 50 %)
       iap <- g(d, "incremento_ambos_progenitores")
       if (!is.null(iap) && n_prog > 1) val <- val * (1 + iap)

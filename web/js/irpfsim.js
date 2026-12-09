@@ -798,7 +798,7 @@
           if (d.importes_parto_multiple && hogar.partoMultiple && nNac >= 2) val = num(importePorOrden(d.importes_parto_multiple, nNac));
         }
       } else if (d.tipo === "fija_por_hijo") {
-        const hh = desc.filter(h => (d.edad_hijo_min == null || num(h.edad, 99) >= d.edad_hijo_min) &&
+        const hh = (d.solo_descendientes_con_minimo ? descendientesConMinimo() : desc).filter(h => (d.edad_hijo_min == null || num(h.edad, 99) >= d.edad_hijo_min) &&
                                     (d.edad_hijo_max == null || num(h.edad, 99) <= d.edad_hijo_max) &&
                                     (d.solo_hijos_con == null || h[camelize(d.solo_hijos_con)] === true) &&
                                     ![].concat(d.excluye_hijos_con || []).some(f => h[camelize(f)] === true));
@@ -819,6 +819,15 @@
         if (d.prorrata_dias_alta) {
           const dias = ambito.filter(p => pasaPersonales(d, p)).map(p => Math.min(diasEjAut, Math.max(0, num(p.diasAltaSs, diasEjAut))));
           val *= Math.max(0, ...dias) / diasEjAut;
+        }
+        // meses_edad_rango: por los meses con edad de a a b años el último día del mes (C. Valenciana, art. 4.Uno.f): ver R
+        if (d.meses_edad_rango != null) {
+          const [a, b] = d.meses_edad_rango;
+          val = hh.reduce((s, h) => {
+            const e = num(h.edad, 99), m = num(h.mesNacimiento);
+            const meses = e > a && e <= b ? 12 : e === a ? (m >= 1 ? 13 - m : 0) : e === b + 1 ? (m >= 1 ? m - 1 : 0) : 0;
+            return s + num(d.importe) * meses / 12;
+          }, 0);
         }
         if (d.incremento_ambos_progenitores != null && nProg > 1) val *= 1 + d.incremento_ambos_progenitores;
         // reparto por hijo, para la incompatibilidad hijo a hijo (incompatible_por_hijo_con)

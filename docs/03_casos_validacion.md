@@ -3171,3 +3171,19 @@ mayor de 75 años con esa discapacidad da esta y no la de cuidado de ascendiente
 | IB: contribuyente 33-64 %, hijo de 10 años psíquica, hijo de 20 años 65 % | 88 + 165 + 0 | 253,00 |
 | IB: pareja en individual, cónyuge con 65 % | 165 en la declaración del otro | 165,00 |
 | CLM: abuelo de 80 con 65 %, abuelo de 78, hijo de 30 con 65 % y 5.000 € | art. 5: 300 + 300; art. 6.2: 150 | 600 + 150 |
+
+### Comunitat Valenciana: conciliación (art. 4.Uno.f Ley 13/1997)
+
+Regla: «460 euros por cada hijo [...] mayor de tres años y menor de cinco años», con mínimo por
+descendientes, para la madre de alta en la Seguridad Social o mutualidad, «de forma proporcional al número
+de meses» (situación del hijo «el último día de cada mes»); bases liquidables ≤ 30.000 / 47.000 € con la
+reducción lineal desde 27.000 / 44.000 €. `provisional`: se supone el alta todo el año y no se aplica el
+límite de las cotizaciones totales.
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijo de 4 años | 460 × 12/12 | 460,00 |
+| Hijo que cumple 3 en abril | 460 × 9/12 (abril a diciembre) | 345,00 |
+| Hijo que cumple 5 en marzo | 460 × 2/12 (enero y febrero) | 76,67 |
+| Hijo de 5 años sin mes de nacimiento | no se puede prorratear | 0 |
+| Total de los cuatro | | 881,67 |

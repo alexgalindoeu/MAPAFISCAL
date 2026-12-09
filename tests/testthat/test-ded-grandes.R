@@ -98,3 +98,14 @@ test_that("Castilla-La Mancha, discapacidad de ascendientes o descendientes (art
   expect_equal(d$discapacidad_ascendientes_descendientes, 600)   # a1 y h1
   expect_equal(d$cuidado_ascendientes_75, 150)                    # solo a2: a1 da la del art. 5
 })
+
+test_that("C. Valenciana, conciliación: meses con 3 o 4 años y madre de alta (art. 4.Uno.f)", {
+  h <- nuevo_hogar("v", "ES-VC", list(dgr(bruto = 25000, mujer_trabajadora_alta = TRUE),
+    persona("h1", "descendiente", 4), persona("h2", "descendiente", 3, mes_nacimiento = 4),
+    persona("h3", "descendiente", 5, mes_nacimiento = 3), persona("h4", "descendiente", 5)),
+    tipo_unidad_familiar = "monoparental")
+  # 460 + 460 x 9/12 + 460 x 2/12 + 0 (sin mes de nacimiento)
+  expect_equal(det_aut(h, modo = "individual")$conciliacion_trabajo_vida_familiar, 881.67)
+  h0 <- nuevo_hogar("v", "ES-VC", list(dgr(bruto = 25000), persona("h1", "descendiente", 4)), tipo_unidad_familiar = "monoparental")
+  expect_null(det_aut(h0, modo = "individual")$conciliacion_trabajo_vida_familiar)
+})

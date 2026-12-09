@@ -1922,6 +1922,9 @@ cgr("gr_ib_disc", "ES-IB", list(gd(bruto = 36500, disc = "33_64"), gh("h1", 10, 
 cgr("gr_ib_disc_pareja", "ES-IB", list(gd(bruto = 25000), gd("d2", 45, 12000, disc = "65_mas", rol = "conyuge")), uf = "biparental")
 cgr("gr_cm_disc_familiares", "ES-CM", list(gd(bruto = 29500), ga("a1", 80, disc = "65_mas"), gh("h1", 30, disc = "65_mas", rentas = 5000)), uf = "ninguna")
 cgr("gr_cm_disc_cuidado", "ES-CM", list(gd(bruto = 29500), ga("a1", 80, disc = "65_mas"), ga("a2", 78)), uf = "ninguna")
+cgr("gr_vc_conciliacion", "ES-VC", list(gd(bruto = 28000, campos = mt), gh("h1", 4), gh("h2", 3, list(mes_nacimiento = 4)),
+  gh("h3", 5, list(mes_nacimiento = 3)), gh("h4", 5)))
+cgr("gr_vc_conciliacion_taper", "ES-VC", list(gd(bruto = 38000, campos = mt), gh("h1", 4)))
 
 # Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
 # (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge

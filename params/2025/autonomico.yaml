@@ -4682,6 +4682,28 @@ territorios:
           base_max_conjunta: 47000
           taper_individual: [27000, 30000]
           taper_conjunta: [44000, 47000]
+        # Conciliación (art. 4.Uno.f): 460 € por hijo con mínimo, de 3 o 4 años el último día de cada mes,
+        # en proporción a esos meses (`meses_edad_rango` con `mes_nacimiento` el año en que cumple 3 o 5),
+        # para la madre de alta en la Seguridad Social o mutualidad (`mujer_trabajadora_alta`); bases
+        # liquidables <= 30.000 / 47.000 €, con reducción lineal desde 27.000 / 44.000 €. Provisional: se
+        # supone el alta todo el año (sin meses de alta) y no se aplica el límite de las cotizaciones totales
+        # devengadas mientras el hijo tiene 3 o 4 años; tampoco la adopción y el acogimiento (4.º y 5.º año).
+        - id: conciliacion_trabajo_vida_familiar
+          norma: "Art. 4.Uno.f), Cuatro y Cinco Ley 13/1997 (red. Ley 5/2025)"
+          estado: provisional
+          fuente: "Art. 4.Uno.f), Cuatro y Cinco Ley 13/1997 de la Comunitat Valenciana, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231), redacción de la Ley 5/2025 (BOE-A-2025-11959): «f) Por conciliación del trabajo con la vida familiar: 460 euros por cada hijo o hija o persona acogida o con delegación de guarda con fines de adopción mayor de tres años y menor de cinco años. Esta deducción corresponderá exclusivamente a la madre o acogedora y serán requisitos para su disfrute: 1. Que las personas que generen el derecho a su aplicación permitan la aplicación del correspondiente mínimo por descendientes [...]. 2. Que la madre o acogedora realice una actividad por cuenta propia o ajena por la cual esté dada de alta en el régimen correspondiente de la Seguridad Social o mutualidad. 3. Que la suma de la base liquidable general y de la base liquidable del ahorro del contribuyente no sea superior a los límites establecidos en el párrafo primero del apartado cuatro de este artículo. La deducción se calculará de forma proporcional al número de meses en que se cumplan los requisitos anteriores, entendiéndose a tal efecto que: a. La determinación de las personas que den derecho a la aplicación de la deducción se realizará de acuerdo con su situación el último día de cada mes. b. El requisito de alta en el régimen correspondiente de la Seguridad Social o mutualidad se cumple los meses en que esta situación se produzca en cualquier día del mes. La deducción tendrá como límite las cotizaciones y cuotas totales a la Seguridad Social y mutualidades de carácter alternativo devengadas en cada periodo impositivo, y que, además, lo hubiesen sido desde el día en que el menor cumpla los tres años y hasta el día anterior al que cumpla los cinco años [...]»; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por conciliación del trabajo con la vida familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/conciliacion-trabajo-vida-familiar.html), supuesto B: «El importe íntegro de la deducción (460 euros) solo será aplicable a los contribuyentes cuya suma de la base liquidable general y de la base liquidable del ahorro [...] sea inferior a 27.000 euros, en tributación individual, o inferior a 44.000 euros, en tributación conjunta», con la reducción lineal entre 27.000 y 30.000 € (44.000 y 47.000 € en conjunta)"
+          tipo: fija_por_hijo
+          importe: 460
+          edad_hijo_min: 3
+          edad_hijo_max: 5
+          meses_edad_rango: [3, 4]
+          solo_descendientes_con_minimo: true
+          requiere_flag_contribuyente: mujer_trabajadora_alta
+          prorratea_progenitores: false
+          base_max_individual: 30000
+          base_max_conjunta: 47000
+          taper_individual: [27000, 30000]
+          taper_conjunta: [44000, 47000]
         - id: nacimiento_adopcion_antes_2025
           norma: "Art. 4.Uno.a), Cuatro y Cinco Ley 13/1997, redacción anterior a la Ley 5/2025"
           estado: confirmado
@@ -5131,7 +5153,6 @@ territorios:
       pendientes:
         - nacimiento_adopcion_multiple
         - nacimiento_adopcion_discapacidad
-        - conciliacion_trabajo_vida_familiar      # importe por hijo 6 meses-3 años, madre trabajadora
         - contratacion_indefinida_empleada_hogar_cuidado
         - autoconsumo_energia_renovable
         - obras_conservacion_mejora_vivienda

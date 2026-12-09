@@ -573,6 +573,7 @@
       }
       if (d.limite_base_mas_campo) hogar.set(d.limite_base_mas_campo.campo, true);   // p. ej. anualidades por alimentos exentas (Asturias, art. 12.5)
       if (d.prorrata_meses_edad_hijo != null) prorrata.add(d.prorrata_meses_edad_hijo);
+      if (d.meses_edad_rango) { prorrata.add(d.meses_edad_rango[0]); prorrata.add(d.meses_edad_rango[1] + 1); }   // mes de nacimiento (C. Valenciana, art. 4.Uno.f)
       if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
       if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
