@@ -1527,13 +1527,30 @@ territorios:
           campo: donativos_tercer_sector
           porcentaje: 0.25
           base_maxima: 165
+        # Discapacidad del contribuyente o de los miembros de su unidad familiar (art. 6): 88 € (física o
+        # sensorial del 33 al 64 %), 165 € (física o sensorial >= 65 %, o psíquica >= 33 %: `discapacidad_psiquica`)
+        # por el contribuyente, su cónyuge (aunque declare por separado) y los hijos menores de edad; cada
+        # cónyuge la aplica entera en individual. Suma de bases imponibles <= 33.000 / 52.800 €. No se modelan
+        # los hijos mayores de edad incapacitados judicialmente (también miembros de la unidad familiar).
+        - id: discapacidad_declarantes_descendientes
+          norma: "Art. 6 DL 1/2014 Illes Balears"
+          estado: confirmado
+          fuente: "Art. 6 TR de tributos cedidos de las Illes Balears (DL 1/2014, de 6 de junio), versión consolidada del BOE vigente en 2025 (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción de la Ley 11/2022: «1. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía: a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros. b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros. c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros. 2. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes [...] cada uno tiene derecho a aplicarse íntegramente la deducción. 3. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta.»; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Para los declarantes con discapacidad física, psíquica o sensorial o con descendientes con esta condición» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/declarantes-discapacidad-descendientes-condicion.html): «También resulta aplicable la deducción por la discapacidad del cónyuge, al formar parte de la unidad familiar, con independencia de que este último la aplique en su propia declaración»"
+          tipo: fija_por_miembro_uf_discapacidad
+          importes: { "33_64": 88, "65_mas": 165 }
+          flag: discapacidad_psiquica
+          importe_flag: 165
+          edad_hijo_max: 17
+          prorratea_progenitores: false
+          suma_bases: imponibles
+          base_max_individual: 33000
+          base_max_conjunta: 52800
       pendientes:
         - arrendamiento_mayores_65_sin_actividad      # art. 3 bis.1: 15 %/530 €; necesita el dato «sin actividad laboral»
         - incrementos_minimo_discapacidad_familiares_y_autonomos   # arts. 3 bis, 4 y 6 bis: 20 %/650 €, 350 €/hijo y 50 %/900 € también por mínimo por discapacidad de ascendientes o descendientes y por autónomos (183 días)
         - inversiones_mejora_sostenibilidad_vivienda
         - estudios_educacion_superior_fuera_isla     # necesita el dato "estudia fuera de la isla"
         - adopcion                                    # art. 6 quater, análoga a nacimiento
-        - declarantes_discapacidad_o_descendientes
         - gastos_mayores_65_o_discapacidad
         - arrendador_vivienda_permanente_primas_seguros
         - arrendador_vivienda_permanente_otros_gastos
@@ -2125,6 +2142,20 @@ territorios:
           base_max_individual: 27000
           suma_bases: imponibles       # casillas 0435 + 0460
           base_max_conjunta: 36000
+        # Discapacidad de ascendientes o descendientes (art. 5): 300 € por cada uno con discapacidad >= 65 %
+        # que genera el mínimo por discapacidad de ascendientes o descendientes; bases imponibles <= 27.000 /
+        # 36.000 € (art. 13); por partes iguales si declaran por separado (reglas del mínimo). Excluye la del
+        # art. 6.2 (cuidado de ascendientes mayores de 75 años) para la misma persona.
+        - id: discapacidad_ascendientes_descendientes
+          norma: "Art. 5 Ley 8/2013 CLM"
+          estado: confirmado
+          fuente: "Arts. 5 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231): art. 5: «Los contribuyentes podrán deducirse de la cuota íntegra autonómica la cantidad de 300 euros por cada ascendiente o descendiente, con un grado de discapacidad acreditado igual o superior al 65 por ciento, siempre que estos generen el derecho a la aplicación del mínimo por discapacidad de ascendientes o descendientes, respectivamente, establecido en la Ley 35/2006»; AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por discapacidad de ascendientes o descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-ascendientes-descendientes.html): «Que la suma de la base imponible general y la del ahorro del contribuyente, casillas [0435] y [0460] de la declaración, no supere: - 27.000 euros en tributación individual. - 36.000 euros en tributación conjunta»; «En los supuestos en los que el ascendiente sea una persona mayor de 75 años con un grado de discapacidad acreditado igual o superior al 65 por ciento, se aplicará esta deducción y no la establecida “Por cuidado de ascendientes mayores de 75 años”»"
+          tipo: fija_por_familiar_discapacidad
+          importe: 300
+          familiar_discapacidad_grado: "65_mas"
+          base_max_individual: 27000
+          suma_bases: imponibles
+          base_max_conjunta: 36000
         - id: contribuyente_mayor_75
           norma: "Art. 6.1 Ley 8/2013 CLM"
           fuente: "Arts. 6.1, 6.3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Para contribuyentes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/contribuyentes-mayores-75-anos.html)"
@@ -2143,6 +2174,7 @@ territorios:
           importe: 150
           edad_ascendiente_min: 75   # 75 cumplidos (criterio AEAT)
           ascendiente_discapacidad: false   # solo por edad (corregido 2026-12-06: antes contaba también la discapacidad)
+          excluye_familiar_discapacidad_grado: "65_mas"   # el mayor de 75 con discapacidad >= 65 % da la del art. 5 (Manual AEAT)
           base_max_individual: 27000
           suma_bases: imponibles       # casillas 0435 + 0460
           base_max_conjunta: 36000
@@ -2395,7 +2427,6 @@ territorios:
           base_max_conjunta: 40000
           grupo: libros_cm
       pendientes:
-        - discapacidad_ascendientes_descendientes
         - adquisicion_rehabilitacion_vivienda_rural
         - traslado_vivienda_habitual
 

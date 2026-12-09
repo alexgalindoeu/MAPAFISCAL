@@ -538,6 +538,7 @@
     usuario_residencia_publica: "Usuario de una residencia pública o concertada de la Comunidad",
     vehiculo_da58: "El vehículo eléctrico cumple los requisitos de la deducción estatal (modelo de la base del IDAE, precio máximo del plan MOVES, matriculado este año y sin uso profesional)",
     internado_centro: "No vive contigo: está internado en un centro especializado y depende económicamente de ti",
+    discapacidad_psiquica: "Discapacidad psíquica reconocida (grado de 33 % o más)",
     mujer_trabajadora_alta: "Mujer dada de alta en la Seguridad Social o en una mutualidad por un trabajo por cuenta propia o ajena",
     convive_otra_persona: "Vives con otra persona adulta que no es hijo tuyo ni ascendiente que te dé derecho al mínimo (pareja de hecho, amigos, compañeros de piso…)"
   };
@@ -549,7 +550,7 @@
     vivienda_municipio_rural_cyl: "d", vivienda_valor_menor_150000: "d", vivienda_desde_2023: "d", patrimonio_aumenta_inversion: "d",
     rehabilitada_municipio_rural_cyl: "d", rehabilitada_valor_menor_150000: "d", rehabilitada_alquiler_cumple_cyl: "d", vivienda_visado_2011_2012: "d",
     usuario_residencia_publica: "d", vehiculo_da58: "d",
-    internado_centro: "h", convive_otra_persona: "d", mujer_trabajadora_alta: "d" };
+    internado_centro: "h", convive_otra_persona: "d", mujer_trabajadora_alta: "d", discapacidad_psiquica: "dh" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
@@ -575,6 +576,7 @@
       if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
       if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
+      if (d.tipo === "fija_por_miembro_uf_discapacidad" && FLAGS_PERSONA[d.flag]) persona.add(d.flag);   // discapacidad psíquica (Illes Balears, art. 6)
       if (d.tipo === "porcentaje_campos_hijo") {
         const max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
         for (const c of Object.keys(d.campos || {}).concat(d.campo_ayudas ? [d.campo_ayudas] : [])) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }

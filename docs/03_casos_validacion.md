@@ -3156,3 +3156,18 @@ pareja).
 | Igual, más un ascendiente de 50 años con 65 % y 9.000 € de rentas (≤ 12.600) | 400 + 100 | 500,00 |
 | Pareja en individual: abuelo de 80 años, cónyuge con 65 % y 9.000 € | d1: 100 / 2 + 100 | 150,00 |
 | La misma pareja en conjunta | 100 + 100 | 200,00 |
+
+### Discapacidad: Illes Balears (art. 6 DL 1/2014) y Castilla-La Mancha (art. 5 Ley 8/2013)
+
+Illes Balears: «Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar» con
+discapacidad: 88 € (física o sensorial del 33 al 64 %), 165 € (física o sensorial ≥ 65 %) y 165 €
+(psíquica ≥ 33 %); suma de bases imponibles ≤ 33.000 / 52.800 €; en individual cada cónyuge la aplica
+entera, también por la discapacidad del otro (Manual AEAT). Castilla-La Mancha: 300 € por ascendiente o
+descendiente con discapacidad ≥ 65 % que genera el mínimo por discapacidad; bases ≤ 27.000 / 36.000 €; el
+mayor de 75 años con esa discapacidad da esta y no la de cuidado de ascendientes (art. 6.2).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| IB: contribuyente 33-64 %, hijo de 10 años psíquica, hijo de 20 años 65 % | 88 + 165 + 0 | 253,00 |
+| IB: pareja en individual, cónyuge con 65 % | 165 en la declaración del otro | 165,00 |
+| CLM: abuelo de 80 con 65 %, abuelo de 78, hijo de 30 con 65 % y 5.000 € | art. 5: 300 + 300; art. 6.2: 150 | 600 + 150 |

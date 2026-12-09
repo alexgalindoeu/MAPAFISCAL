@@ -77,3 +77,24 @@ test_that("Cantabria, cuidado de familiares: edad, discapacidad, rentas e incomp
   # declaración de d1 (la que devuelve el detalle de la individual): 100 / 2 + 100
   expect_equal(det_aut(hp, modo = "individual")$cuidado_familiares, 150)
 })
+
+test_that("Illes Balears, discapacidad de declarantes y descendientes (art. 6)", {
+  h <- nuevo_hogar("v", "ES-IB", list(dgr(bruto = 25000, discapacidad = "33_64"),
+    persona("h1", "descendiente", 10, discapacidad = "33_64", discapacidad_psiquica = TRUE),
+    persona("h2", "descendiente", 20, discapacidad = "65_mas")), tipo_unidad_familiar = "monoparental")
+  # 88 (física 33-64 %) + 165 (psíquica); el hijo de 20 años no es de la unidad familiar
+  expect_equal(det_aut(h, modo = "individual")$discapacidad_declarantes_descendientes, 253)
+  # el cónyuge con discapacidad cuenta en la declaración individual del otro, entera
+  hp <- nuevo_hogar("v", "ES-IB", list(dgr(bruto = 25000), dgr(45, 12000, "d2", "conyuge", discapacidad = "65_mas")),
+    tipo_unidad_familiar = "biparental")
+  expect_equal(det_aut(hp, modo = "individual")$discapacidad_declarantes_descendientes, 165)
+})
+
+test_that("Castilla-La Mancha, discapacidad de ascendientes o descendientes (art. 5)", {
+  h <- nuevo_hogar("v", "ES-CM", list(dgr(bruto = 20000),
+    persona("a1", "ascendiente", 80, discapacidad = "65_mas"), persona("a2", "ascendiente", 78),
+    persona("h1", "descendiente", 30, discapacidad = "65_mas", rentas_propias = 5000)), tipo_unidad_familiar = "ninguna")
+  d <- det_aut(h, modo = "individual")
+  expect_equal(d$discapacidad_ascendientes_descendientes, 600)   # a1 y h1
+  expect_equal(d$cuidado_ascendientes_75, 150)                    # solo a2: a1 da la del art. 5
+})
