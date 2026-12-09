@@ -366,11 +366,20 @@ deduccion_obras_eficiencia_energetica:
   rehabilitacion_edif: { porcentaje: 0.60, base_maxima: 5000, base_acumulada_maxima: 15000 }
 
 deduccion_vehiculos_electricos:
-  norma: "DA 58ª LIRPF; RDL 5/2023"
-  estado: pendiente
+  norma: "DA 58.ª LIRPF, añadida por el art. 189 del RDL 5/2023 y redactada para 2025 por la DF 1.ª del RDL 3/2025, de 1 de abril (efectos 1-1-2025)"
+  fuente: "BOE-A-2025-6596 (RDL 3/2025, DF 1.ª, con la corrección de errores BOE-A-2025-7094); texto consolidado de la LIRPF en el BOE (BOE-A-2006-20764), DA 58.ª. Apartado 1: «Los contribuyentes podrán deducir el 15 por ciento del valor de adquisición de un vehículo eléctrico nuevo [...] la base máxima de la deducción será 20.000 euros y estará constituida por el valor de adquisición del vehículo, incluidos los gastos y tributos inherentes a la adquisición, debiendo descontar aquellas cuantías que, en su caso, hubieran sido subvencionadas». Apartado 3: «15 por ciento de las cantidades satisfechas [...] para la instalación [...] de sistemas de recarga de baterías [...] La base máxima anual de esta deducción será de 4.000 euros anuales». Apartado 5: «El importe de estas deducciones se restará de la cuota íntegra estatal después de las deducciones previstas en los apartados 1, 2, 3, 4, 5 y 6 del artículo 68»"
+  # El motor calcula la del vehículo con la matriculación en el ejercicio (apartado 1.a) cuando la
+  # persona declara que cumple los requisitos del apartado 2 (`vehiculo_da58`; categoría, modelo en la
+  # base del IDAE, precio máximo del anexo III del RD 266/2021, sin actividad económica) y la de los
+  # puntos de recarga (`recarga_vehiculo_electrico`). Lo pagado a cuenta (apartado 1.b), si ya se
+  # aplicó en otro ejercicio, se indica en `deduccion_da58_otro_ejercicio` y solo minora la
+  # deducción autonómica de Castilla y León.
+  estado: confirmado
   porcentaje: 0.15
   base_maxima_vehiculo: 20000
   base_maxima_punto_recarga: 4000
+  adquisicion_hasta: "2025-12-31"   # y matriculación antes del 31-12-2025
+  instalacion_recarga_hasta: 2025   # último período en que puede finalizar la instalación
 
 deduccion_ceuta_melilla:
   norma: "Art. 68.4 LIRPF"
