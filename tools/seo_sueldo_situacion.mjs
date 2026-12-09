@@ -49,7 +49,7 @@ export function paginasSueldoSituacion(sit, base, { conDeducciones = new Set() }
     pers.push(`el declarante tiene ${i.edad} años${i.edad >= 65 ? " (65 o más)" : ""}, contrato indefinido y el sueldo de esta página como única renta`);
     if (i.pareja) pers.push(`su cónyuge tiene ${i.edad} años y no tiene rentas`);
     if (i.hijos) pers.push(`${i.hijos === 1 ? "el hijo tiene" : "los hijos tienen"} ${sit.supuesto.edades_hijos.slice(0, i.hijos).join(", ").replace(/, (\d+)$/, " y $1")} años, ${i.hijos === 1 ? "vive" : "viven"} con el declarante, ${i.hijos === 1 ? "no tiene" : "no tienen"} rentas ni discapacidad y ${i.hijos === 1 ? "no cumple" : "no cumplen"} la condición de menor de 3 años`);
-    if (i.hijos >= 3) pers.push("no hay título de familia numerosa");
+    if (i.hijos >= 3) pers.push("con tres hijos la familia es numerosa de categoría general, como supone la calculadora, y se aplican sus deducciones");
     pers.push(i.pareja ? "el motor elige la declaración individual o la conjunta, la que dé menos IRPF"
       : i.hijos ? "el motor elige la declaración individual o la conjunta de familia monoparental, la que dé menos IRPF" : "declaración individual");
     pers.push(`ejercicio ${EJ}; el neto es el que queda tras la declaración de la renta (bruto − Seguridad Social − IRPF del año), no la retención de la nómina`);

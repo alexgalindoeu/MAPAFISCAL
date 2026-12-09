@@ -582,9 +582,11 @@ liq_situacion <- function(b, t, s) {
   hijos <- if (s$hijos > 0) EDADES_FAMILIA[seq_len(s$hijos)] else integer()
   d1 <- persona("d1", "declarante", s$edad, trabajo = list(dinerarias = b, cotizaciones_ss = cot))
   desc <- lapply(seq_along(hijos), function(i) persona(paste0("h", i), "descendiente", hijos[[i]]))
+  # con 3 o más hijos, familia numerosa de categoría general (como la calculadora web, conjunta.js)
+  fam_num <- if (s$hijos >= 3) "general" else "no"
   if (s$pareja) {
     h <- nuevo_hogar("situacion", t, c(list(d1, persona("c1", "conyuge", s$edad)), desc), EJ_NETO,
-                     tipo_unidad_familiar = "biparental")
+                     tipo_unidad_familiar = "biparental", familia_numerosa = fam_num)
   } else {
     h <- nuevo_hogar("situacion", t, c(list(d1), desc), EJ_NETO,
                      tipo_unidad_familiar = if (length(hijos)) "monoparental" else "ninguna")

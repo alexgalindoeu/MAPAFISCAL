@@ -46,7 +46,7 @@ Comunes: ejercicio 2026, contrato indefinido, un solo sueldo (el de la página) 
 renta; el cónyuge, si lo hay, no tiene rentas. El neto es el que queda tras la declaración
 (bruto − Seguridad Social − IRPF del año), no la retención de la nómina. Los hijos tienen 6, 9
 y 12 años (el 1.º, el 2.º y el 3.º): menores de 25, sin rentas, sin discapacidad, a cargo del
-declarante, y sin el incremento por menores de 3 años. Sin título de familia numerosa. El
+declarante, y sin el incremento por menores de 3 años. Con 3 hijos se supone familia numerosa de categoría general (igual que la calculadora web, `web/js/conjunta.js`). El
 motor elige la declaración individual o la conjunta, la que dé menos IRPF.
 
 | Slug | Hogar INE | Declarante | Cónyuge | Hijos | Tributación |
