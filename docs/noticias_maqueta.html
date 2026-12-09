@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maqueta · Noticias de Mapafiscal</title>
+<style>
+/* Maqueta autocontenida: valores del tema claro de web/css/mapafiscal.css.
+   En producción, las clases nt-* viven en mapafiscal.css y usan los tokens. */
+:root {
+  --fondo:#eef1f6; --superficie:#ffffff; --linea:#dce2ec; --linea-2:#c3cbda;
+  --tinta:#0e1a2c; --tinta-2:#354156; --tinta-3:#586579;
+  --marca:#1f3fc4; --marca-hover:#172f9a; --marca-tinta:#1a36a8;
+  --marca-50:#f3f5fd; --marca-100:#e6ebfb; --marca-900:#101d5c;
+  --resalte:#ffd23f; --sobre-resalte:#0e1a2c;
+  --display:"Archivo","Public Sans",system-ui,sans-serif;
+  --sans:"Public Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--fondo); color:var(--tinta);
+  font:16px/1.6 var(--sans); }
+.wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+a { color:var(--marca-tinta); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+/* ---- cabecera de la sección: filete doble + masthead ---- */
+.cab { background:var(--superficie); border-bottom:1px solid var(--linea); }
+.cab-int { padding:14px 0 0; border-top:3px solid var(--marca);
+  box-shadow:inset 0 5px 0 -2px var(--superficie), inset 0 6px 0 -2px var(--marca); }
+.cab-fila { display:flex; align-items:baseline; justify-content:space-between;
+  gap:12px; flex-wrap:wrap; padding-bottom:12px; }
+.masthead { display:flex; align-items:center; gap:10px; margin:0;
+  font-family:var(--display); font-stretch:120%; font-weight:800;
+  font-size:clamp(26px,4vw,40px); letter-spacing:-.01em; line-height:1; }
+.masthead a { color:var(--tinta); }
+.masthead .es { color:var(--marca); }
+.fecha-hoy { font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--tinta-3); }
+.secciones { display:flex; gap:18px; flex-wrap:wrap; border-top:1px solid var(--linea);
+  padding:8px 0; font-family:var(--mono); font-size:12px;
+  text-transform:uppercase; letter-spacing:.05em; color:var(--tinta-2); }
+.secciones a { color:var(--tinta-2); }
+.secciones .activa { color:var(--marca-tinta); font-weight:600; }
+
+/* ---- diagonal M (paralelogramo amarillo, inclinación -32°) ---- */
+.dg { display:inline-block; width:11px; height:9px; background:var(--resalte);
+  transform:skewX(-32deg); margin-right:7px; }
+
+/* ---- portada: principal + columna «al día» ---- */
+.portada { display:grid; grid-template-columns:2fr 1fr; gap:0 28px;
+  padding:22px 0 0; }
+.principal .nt-kicker { margin-bottom:6px; }
+.principal h2 { margin:0 0 10px; font-family:var(--display); font-stretch:112%;
+  font-weight:800; font-size:clamp(24px,3.4vw,34px); line-height:1.15;
+  letter-spacing:-.01em; text-wrap:balance; }
+.principal .entradilla { margin:0 0 14px; font-size:17px; line-height:1.55;
+  color:var(--tinta-2); max-width:62ch; }
+.meta { font-family:var(--mono); font-size:11px; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--tinta-3); }
+.fuente { font-family:var(--mono); font-size:12px; color:var(--tinta-3);
+  margin:10px 0 0; }
+.fuente b { color:var(--marca-tinta); font-weight:500; }
+
+/* ---- vídeo: marco de línea, play de trazo, sin iframe hasta el clic ---- */
+.video { margin:16px 0 0; border:1px solid var(--linea-2); background:var(--superficie); }
+.video-a { display:flex; align-items:center; justify-content:center;
+  aspect-ratio:16/9; position:relative; color:var(--marca); }
+.video-a:hover { background:var(--marca-50); text-decoration:none; }
+.play { width:64px; height:64px; border:2px solid var(--marca); border-radius:50%;
+  display:grid; place-items:center; }
+.play::before { content:""; display:block; margin-left:5px;
+  border-left:18px solid var(--marca); border-top:11px solid transparent;
+  border-bottom:11px solid transparent; }
+.video-et { font-family:var(--mono); font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--tinta-3); padding:8px 12px;
+  border-top:1px solid var(--linea); display:flex; justify-content:space-between; }
+
+/* ---- columna «al día»: titulares breves con filete ---- */
+.aldia { border-left:1px solid var(--linea); padding-left:24px; }
+.aldia h3 { margin:0 0 4px; font-family:var(--mono); font-size:12px; font-weight:600;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--marca-tinta);
+  padding-bottom:8px; border-bottom:1px solid var(--linea-2); }
+.aldia ul { list-style:none; margin:0; padding:0; }
+.aldia li { padding:12px 0; border-bottom:1px solid var(--linea); }
+.aldia li.reciente .nt-kicker::before { content:""; }
+.aldia .tit { font-weight:600; font-size:15px; line-height:1.35;
+  font-family:var(--display); font-stretch:106%; }
+.aldia .meta { margin-top:3px; display:block; }
+
+/* ---- kicker común ---- */
+.nt-kicker { font-family:var(--mono); font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--tinta-3); }
+.nt-kicker .dg { margin-bottom:0; }
+
+/* ---- fila de secundarias: tres columnas con filete doble de sección ---- */
+.seccion-sec { margin:26px 0 0; padding-top:14px;
+  border-top:3px double var(--linea-2); }
+.seccion-sec h3 { margin:0 0 14px; font-family:var(--mono); font-size:12px;
+  font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--marca-tinta); }
+.fila { display:grid; grid-template-columns:repeat(3,1fr); gap:0 28px; }
+.fila article { padding:0 0 6px; }
+.fila article + article { border-left:1px solid var(--linea); padding-left:28px; }
+.fila h4 { margin:6px 0 6px; font-family:var(--display); font-stretch:106%;
+  font-weight:700; font-size:18px; line-height:1.25; }
+.fila p { margin:0; font-size:14px; color:var(--tinta-2); }
+.fila .meta { display:block; margin-top:8px; }
+
+/* ---- pie de maqueta ---- */
+.nota { margin:30px 0 24px; padding:10px 14px; border-left:3px solid var(--resalte);
+  background:var(--superficie); font-size:12px; color:var(--tinta-3); }
+
+@media (max-width:860px) {
+  .portada { grid-template-columns:1fr; }
+  .aldia { border-left:0; padding-left:0; margin-top:20px;
+    border-top:1px solid var(--linea); padding-top:14px; }
+  .fila { grid-template-columns:1fr; }
+  .fila article + article { border-left:0; padding-left:0;
+    border-top:1px solid var(--linea); padding-top:14px; margin-top:8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="cab">
+  <div class="wrap cab-int">
+    <div class="cab-fila">
+      <h1 class="masthead"><span class="dg"></span><a href="#">Noticias <span class="es">·</span> Mapafiscal</a></h1>
+      <p class="fecha-hoy">Miércoles, 9 de diciembre de 2026 · Nº 1</p>
+    </div>
+    <nav class="secciones" aria-label="Secciones de noticias">
+      <a class="activa" href="#">Portada</a>
+      <a href="#">Normas</a>
+      <a href="#">Autonomías</a>
+      <a href="#">Autónomos</a>
+      <a href="#">Campaña de la Renta</a>
+      <a href="#">El motor</a>
+      <a href="#">RSS</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="portada">
+    <article class="principal">
+      <p class="nt-kicker"><span class="dg"></span>NORMA · COMUNITAT VALENCIANA</p>
+      <h2>La Comunitat Valenciana cambia sus tramos de IRPF en 2026: quién gana y cuánto</h2>
+      <p class="entradilla">El nuevo tramo autonómico baja la factura a los sueldos medios. Lo calculamos con el motor para cinco perfiles reales y lo comparamos con 2025, al céntimo y con la norma publicada.</p>
+      <div class="video">
+        <a class="video-a" href="#" aria-label="Reproducir el vídeo: La Comunitat Valenciana cambia sus tramos de IRPF">
+          <span class="play" aria-hidden="true"></span>
+        </a>
+        <p class="video-et"><span>VÍDEO · 12:31</span><span>YOUTUBE · MAPAFISCAL</span></p>
+      </div>
+      <p class="fuente"><b>FUENTE:</b> Ley de Presupuestos de la Generalitat 2026, art. 3 (DOGV) · <span class="meta">09-12-2026 · MAPAFISCAL · LECTURA 4 MIN</span></p>
+    </article>
+
+    <aside class="aldia">
+      <h3>Al día</h3>
+      <ul>
+        <li class="reciente">
+          <p class="nt-kicker"><span class="dg"></span>CAMPAÑA</p>
+          <p class="tit">Donativos antes del 31-D: Hacienda devuelve el 80 % de los primeros 250 €</p>
+          <span class="meta">08-12-2026 · 2 MIN</span>
+        </li>
+        <li>
+          <p class="nt-kicker">MOTOR</p>
+          <p class="tit">Baleares: ya calculamos la deducción por conciliación (art. 6 bis)</p>
+          <span class="meta">09-12-2026 · 3 MIN</span>
+        </li>
+        <li>
+          <p class="nt-kicker">NORMA · ESTATAL</p>
+          <p class="tit">Rehabilitación de vivienda: la base máxima anual sigue en 5.000 €</p>
+          <span class="meta">05-12-2026 · 2 MIN</span>
+        </li>
+        <li>
+          <p class="nt-kicker">AUTÓNOMOS</p>
+          <p class="tit">Cuota del RETA 2026 por tramos: la tabla completa, con fuente</p>
+          <span class="meta">02-12-2026 · 5 MIN</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+
+  <section class="seccion-sec">
+    <h3>En profundidad</h3>
+    <div class="fila">
+      <article>
+        <p class="nt-kicker">GUÍA · CIERRE DE AÑO</p>
+        <h4>Cinco decisiones fiscales que caducan el 31 de diciembre</h4>
+        <p>Planes de pensiones, donativos, ganancias pendientes… lo que conviene cerrar antes de fin de año, con el cálculo exacto de cuánto ahorra cada uno.</p>
+        <span class="meta">07-12-2026 · 6 MIN</span>
+      </article>
+      <article>
+        <p class="nt-kicker">DATOS</p>
+        <h4>¿Dónde se paga menos IRPF con 30.000 €? El ranking de 2026</h4>
+        <p>Todas las comunidades, el mismo sueldo y el mismo perfil: la comparativa que actualizamos cada ejercicio, descargable y con el BOE citado dato a dato.</p>
+        <span class="meta">01-12-2026 · 4 MIN</span>
+      </article>
+      <article>
+        <p class="nt-kicker">CORRECCIÓN</p>
+        <h4>Corregido un importe de la deducción de Asturias (y lo contamos)</h4>
+        <p>El parámetro no coincidía con el texto consolidado: qué cambió, cómo lo detectamos con la validación contra casos oficiales y qué cálculos afectados se regeneraron.</p>
+        <span class="meta">28-11-2026 · 3 MIN</span>
+      </article>
+    </div>
+  </section>
+
+  <p class="nota">MAQUETA — estática y autocontenida, con los valores del tema claro de
+  mapafiscal.css (fondo #eef1f6, tinta #0e1a2c, cobalto #1f3fc4, amarillo #ffd23f).
+  En producción: clases nt- dentro de mapafiscal.css, tema oscuro con los mismos tokens,
+  vídeo con facade (sin iframe hasta el clic) y feed RSS generado junto al sitemap.</p>
+
+</main>
+</body>
+</html>
