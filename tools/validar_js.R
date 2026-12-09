@@ -1809,6 +1809,54 @@ rap("rap_ri", "ES-RI", list(adquisicion_vehiculo_electrico = 20000, donativos_me
 rap("rap_vc", "ES-VC", list(inversion_nueva_creacion = 5000, gastos_enfermedades_raras = 200, gastos_bucodental = 400,
                             gastos_salud_mental = 1000, gastos_gafas_lentillas = 200), bruto = 57000)
 
+# 5s. Castilla y León al 100 % (2026-12-09, docs/03 «Castilla y León al 100 %»): discapacidad del nacido,
+#     partos múltiples, gastos de adopción, Bono Nacimiento, alquiler rural con ayudas, vivienda y
+#     rehabilitación, patrimonio, DT 5.ª, movilidad con la DA 58.ª y residencias públicas
+clc <- function(id, miembros, uf = "monoparental", fnum = "no", ej = 2025) {
+  # miembros: list(list(id, rol, edad, campos = list(...), disc, trabajo))
+  mr <- lapply(miembros, function(m) {
+    do.call(persona, c(list(m$id, m$rol, m$edad, discapacidad = m$disc %||% "no",
+                            trabajo = m$trabajo, nacido_en_ejercicio = isTRUE(m$nacido)), m$campos))
+  })
+  mj <- lapply(miembros, function(m) {
+    x <- list(id = m$id, rol = m$rol, edad = m$edad)
+    if (!is.null(m$disc)) x$discapacidad <- m$disc
+    if (isTRUE(m$nacido)) x$nacidoEnEjercicio <- TRUE
+    if (!is.null(m$trabajo)) x$trabajo <- list(dinerarias = m$trabajo$dinerarias, cotizacionesSs = m$trabajo$cotizaciones_ss)
+    c(x, setNames(m$campos, camel_rap(names(m$campos))))
+  })
+  add(id, "ES-CL", uf, fnum, mr, mj, ejercicio = ej)
+}
+tr_cl <- function(b) list(dinerarias = b, cotizaciones_ss = round(b * 0.0635, 2))
+dcl <- function(campos = list(), edad = 30, bruto = 20000, id = "d1", rol = "declarante") list(id = id, rol = rol, edad = edad, trabajo = tr_cl(bruto), campos = campos)
+hcl <- function(id, edad, campos = list(), disc = NULL, nacido = FALSE) list(id = id, rol = "descendiente", edad = edad, campos = campos, disc = disc, nacido = nacido)
+clc("cl100_nac_disc", list(dcl(), hcl("h1", 0, disc = "33_64", nacido = TRUE)))
+clc("cl100_nac_disc_posterior", list(dcl(), hcl("h1", 2, list(discapacidad_reconocida_posterior = TRUE), disc = "33_64")))
+clc("cl100_gemelos", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)))
+clc("cl100_trillizos_pareja", list(dcl(), dcl(id = "d2", rol = "conyuge", edad = 31), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE),
+    hcl("h3", 0, nacido = TRUE)), uf = "biparental")
+clc("cl100_partos_12m", list(dcl(), hcl("h1", 1, list(nacimiento_12_meses = TRUE)), hcl("h2", 0, nacido = TRUE)))
+clc("cl100_partos_901_pareja", list(dcl(), dcl(id = "d2", rol = "conyuge", edad = 31), hcl("h1", 1, list(parto_multiple_anterior = TRUE)),
+    hcl("h2", 1, list(parto_multiple_anterior = TRUE))), uf = "biparental")
+clc("cl100_adopciones", list(dcl(), hcl("h1", 5, list(adopcion_inscrita = TRUE), nacido = TRUE),
+    hcl("h2", 3, list(adopcion_internacional = TRUE), nacido = TRUE)))
+clc("cl100_bono", list(dcl(), hcl("h1", 0, list(ayuda_nacimiento_cyl = TRUE), nacido = TRUE), hcl("h2", 5, list(adopcion_inscrita = TRUE, ayuda_nacimiento_cyl = TRUE), nacido = TRUE)))
+clc("cl100_alquiler_rural", list(dcl(list(alquiler_vivienda_pagos = 6000, vivienda_municipio_rural_cyl = TRUE))), uf = "ninguna")
+clc("cl100_alquiler_ayudas", list(dcl(list(alquiler_vivienda_pagos = 6000, vivienda_municipio_rural_cyl = TRUE, ayudas_alquiler_vivienda = 5800))), uf = "ninguna")
+clc("cl100_vivienda_joven", list(dcl(list(pagos_vivienda_joven_rural_cyl = 12000, primera_vivienda = TRUE, vivienda_nueva_construccion = TRUE,
+    vivienda_municipio_rural_cyl = TRUE, vivienda_valor_menor_150000 = TRUE, vivienda_desde_2023 = TRUE, patrimonio_aumenta_inversion = TRUE))), uf = "ninguna")
+clc("cl100_rehabilitaciones", list(dcl(list(rehabilitacion_subvencionada_cyl = 25000, rehabilitacion_alquiler_rural_cyl = 30000,
+    rehabilitada_municipio_rural_cyl = TRUE, rehabilitada_valor_menor_150000 = TRUE, rehabilitada_alquiler_cumple_cyl = TRUE,
+    pagos_vivienda_nueva_construccion_cyl = 10000, primera_vivienda = TRUE, vivienda_visado_2011_2012 = TRUE), bruto = 80000)), uf = "ninguna")
+clc("cl100_patrimonio", list(dcl(list(inversion_patrimonio_cyl = 5000, donativos_fundaciones_cyl = 1000))), uf = "ninguna")
+clc("cl100_movilidad_sin_estatal", list(dcl(list(adquisicion_vehiculo_electrico = 30000))), uf = "ninguna")
+clc("cl100_movilidad_da58", list(dcl(list(adquisicion_vehiculo_electrico = 30000, vehiculo_da58 = TRUE, ayudas_vehiculo_electrico = 5000,
+    recarga_vehiculo_electrico = 5000))), uf = "ninguna")
+clc("cl100_movilidad_otro_ejercicio", list(dcl(list(adquisicion_vehiculo_electrico = 30000, deduccion_da58_otro_ejercicio = 2000))), uf = "ninguna")
+clc("cl100_disc_residencia", list(dcl(list(usuario_residencia_publica = TRUE), edad = 70, bruto = 18000), dcl(edad = 70, bruto = 18000, id = "d2", rol = "conyuge")),
+    uf = "biparental")
+clc("cl100_gemelos_2026", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)), ej = 2026)
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(

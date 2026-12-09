@@ -2248,18 +2248,21 @@ territorios:
         - { hasta: .inf,     tipo: 0.215 }
     deducciones_autonomicas:
       # TR de tributos propios y cedidos de Castilla y León (DL 1/2013), arts. 3-10.
-      # Catálogo total ~18. 8 implementadas.
+      # Catálogo completo de 2025: arts. 3 a 9 del DL 1/2013 y la DT 5.ª del DL 1/2008 (vivienda de nueva construcción).
       estado: cargado
       fuente: "TR tributos de Castilla y León (DL 1/2013), arts. 3-7; AEAT Manual Práctico Renta 2025, Parte 2 — Deducciones autonómicas / Castilla y León"
       lista:
         - id: nacimiento_adopcion
           norma: "Art. 4 DL 1/2013 CyL"
           estado: confirmado
-          fuente: "Arts. 4.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html)"
+          fuente: "Arts. 4.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html) Art. 4.3: «Las cantidades que resulten de los apartados anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 %. Si el reconocimiento de la discapacidad fuera realizado con posterioridad al período impositivo correspondiente al nacimiento o adopción y antes de que el menor cumpla cinco años, la deducción se practicará por los mismos importes establecidos en los apartados anteriores en el período impositivo en que se realice dicho reconocimiento.» Art. 10.3.c: «Las deducciones autonómicas reguladas en los artículos 4 y 5 son incompatibles con la percepción de ayudas y prestaciones públicas otorgadas por la Junta de Castilla y León de análoga naturaleza por causa de nacimiento o adopción [...] En el supuesto de que se hubiera optado por solicitar las mencionadas ayudas y prestaciones públicas otorgadas por la Junta de Castilla y León y se hubieran concedido, no se tendrá derecho a la aplicación de estas deducciones.» Manual de la AEAT: «Cuando ambos progenitores o adoptantes tengan derecho a la aplicación de la deducción, su importe, en caso de declaración individual, se prorrateará por partes iguales»"
           grupo: nacimiento_cyl           # se aplica la mayor: general o medio rural (<= 5.000 hab.)
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importes_por_orden: { "1": 1010, "2": 1475, "3+": 2351 }
+          duplica_hijo_discapacidad: true                 # art. 4.3: el doble si el nacido o adoptado tiene discapacidad >= 33 %
+          incremento_discapacidad_posterior: discapacidad_reconocida_posterior   # art. 4.3: reconocida después, antes de los cinco años
+          excluye_hijos_con: ayuda_nacimiento_cyl           # art. 10.3.c: ayudas de la Junta (Bono Nacimiento) concedidas por ese hijo
         # Familia numerosa (art. 3): el importe depende del número de descendientes con
         # mínimo por descendientes: 600 € en general, 1.500 € con 4, 2.500 € con 5 y 1.000 €
         # más por cada uno desde el sexto; +600 € si algún cónyuge o descendiente tiene
@@ -2308,10 +2311,8 @@ territorios:
         - id: arrendamiento_vivienda_habitual_joven
           norma: "Art. 7.4 y 10.1 DL 1/2013 CyL"
           estado: confirmado
-          fuente: "Arts. 7.4, 7.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por arrendamiento de vivienda habitual por jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html)"
-          # Corregido (2026-12-06): faltaba el límite común del art. 10.1 (base imponible
-          # total menos el mínimo <= 18.900 / 31.500 €). Falta la variante del 25 % / 612 € en
-          # municipios de hasta 10.000 habitantes (3.000 a menos de 30 km de la capital).
+          fuente: "Arts. 7.4, 7.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por arrendamiento de vivienda habitual por jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html) Art. 7.5: «El importe deducible por el contribuyente por aplicación de los apartados 4 y 5 anteriores no podrá superar la diferencia entre las cantidades efectivamente satisfechas por el mismo en concepto de renta de alquiler y el importe del total de las ayudas que perciba de cualquier administración o ente público por dicho concepto.»"
+          grupo: arrendamiento_cyl         # arts. 7.4 y 7.5: el 20 % general o el 25 % en el medio rural
           tipo: porcentaje_campo
           campo: alquiler_vivienda_pagos
           porcentaje: 0.20
@@ -2320,6 +2321,22 @@ territorios:
           base_gate: menos_minimo
           base_max_individual: 18900
           base_max_conjunta: 31500
+          limite_neto_ayudas: ayudas_alquiler_vivienda   # art. 7.5: no más que lo pagado menos las ayudas públicas
+        - id: arrendamiento_vivienda_habitual_joven_medio_rural
+          norma: "Art. 7.5 y 10.1 DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 7.4, 7.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por arrendamiento de vivienda habitual por jóvenes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/arrendamiento-vivienda-habitual-jovenes.html) Art. 7.5: «El porcentaje establecido en el apartado anterior será el 25 % con un límite de 612 euros cuando la vivienda habitual se encuentre situada en un municipio o en una entidad local menor de la Comunidad de Castilla y León que no exceda de 10.000 habitantes, con carácter general, o de 3.000 habitantes, si dista menos de 30 kilómetros de la capital de la provincia.» Art. 7.5, último párrafo: «El importe deducible [...] no podrá superar la diferencia entre las cantidades efectivamente satisfechas por el mismo en concepto de renta de alquiler y el importe del total de las ayudas que perciba de cualquier administración o ente público por dicho concepto.»"
+          grupo: arrendamiento_cyl
+          tipo: porcentaje_campo
+          campo: alquiler_vivienda_pagos
+          porcentaje: 0.25
+          limite: 612
+          edad_max: 36
+          requiere_flag_contribuyente: vivienda_municipio_rural_cyl   # municipio o entidad local menor de hasta 10.000 hab. (3.000 si dista menos de 30 km de la capital)
+          base_gate: menos_minimo
+          base_max_individual: 18900
+          base_max_conjunta: 31500
+          limite_neto_ayudas: ayudas_alquiler_vivienda
         # Art. 5.1: el contribuyente «podrá optar» por una de las dos (grupo: se aplica la
         # mayor). Corregido (2026-12-06): faltaban los requisitos del art. 5.1 (hijo con
         # mínimo menor de 4 años, progenitores que trabajan) y el límite común del art. 10.1.
@@ -2340,10 +2357,11 @@ territorios:
         - id: cuidado_hijos_escuela_infantil
           norma: "Art. 5.1 y 10.1 DL 1/2013 CyL"
           fuente: "Arts. 5.1 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cuidado de hijos menores» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cuidado-hijos-menores.html) Art. 5.1.b: «El 100 por 100 de los gastos satisfechos de preinscripción y de matrícula, así como los gastos de asistencia en horario general y ampliado y los gastos de alimentación, siempre que se hayan producido por meses completos, en escuelas infantiles, centros y guarderías infantiles de la Comunidad de Castilla y León, inscritas en el registro de centros para la conciliación de la vida familiar y laboral, con el límite máximo de 1.320 euros. En el supuesto de que el contribuyente tuviera derecho al incremento de la deducción estatal por maternidad a que se refiere el artículo 81.2 de la Ley 35/2006, de 28 de noviembre, [...] el importe de la misma minorará la cuantía determinada conforme al párrafo anterior. En este supuesto, el límite de 1.320 euros se verá reducido en la cantidad a que el contribuyente tuviera derecho por la deducción estatal.» y, al final, «no podrá superar, para el mismo ejercicio, el importe total del gasto efectivo del mismo»"
-          # Confirmado: se resta del límite y de la deducción el incremento estatal por guardería
-          # (art. 81.2 LIRPF) que calcula el motor a partir de `gastos_guarderia` (ficha del hijo),
-          # con el tope del gasto efectivo. Ese incremento sigue en `estado: provisional` en
-          # estatal.yaml (no se le aplica el límite de cotizaciones del art. 81.2).
+          # Se resta del límite y de la deducción el incremento estatal por guardería (art. 81.2
+          # LIRPF) que calcula el motor a partir de `gastos_guarderia` (ficha del hijo): hasta 1.000 €
+          # por hijo menor de tres años, con el tope del gasto efectivo (art. 81.3, último párrafo). Esa
+          # cifra es la del artículo 81.2 sin más requisitos que los de la ficha del hijo; la deducción
+          # estatal por maternidad en su conjunto (art. 81) se revisa aparte en estatal.yaml.
           estado: confirmado
           minora_incremento_guarderia_estatal: true
           grupo: cuidado_hijos_cyl
@@ -2371,7 +2389,7 @@ territorios:
         - id: contribuyente_discapacidad_65_grado_33
           norma: "Art. 6 DL 1/2013 CyL"
           estado: confirmado
-          fuente: "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)"
+          fuente: "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html) Art. 6: «Los contribuyentes que estén afectados por un grado de discapacidad y no sean usuarios de residencias públicas o concertadas de la Comunidad podrán deducirse»"
           tipo: fija
           importe: 300
           requiere_discapacidad_grado: "33_64"
@@ -2379,10 +2397,11 @@ territorios:
           base_gate: menos_minimo
           base_max_individual: 18900
           base_max_conjunta: 31500
+          excluye_flag_contribuyente: usuario_residencia_publica   # art. 6: no ser usuario de residencias públicas o concertadas de la Comunidad
         - id: contribuyente_discapacidad_65_grado_65
           norma: "Art. 6 DL 1/2013 CyL"
           estado: confirmado
-          fuente: "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)"
+          fuente: "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html) Art. 6: «Los contribuyentes que estén afectados por un grado de discapacidad y no sean usuarios de residencias públicas o concertadas de la Comunidad podrán deducirse»"
           tipo: fija
           importe: 656
           requiere_discapacidad_grado: "65_mas"
@@ -2390,10 +2409,11 @@ territorios:
           base_gate: menos_minimo
           base_max_individual: 18900
           base_max_conjunta: 31500
+          excluye_flag_contribuyente: usuario_residencia_publica   # art. 6: no ser usuario de residencias públicas o concertadas de la Comunidad
         - id: contribuyente_discapacidad_menor_65_grado_65
           norma: "Art. 6 DL 1/2013 CyL"
           estado: confirmado
-          fuente: "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html)"
+          fuente: "Arts. 6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por contribuyentes con discapacidad» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/contribuyentes-discapacidad.html) Art. 6: «Los contribuyentes que estén afectados por un grado de discapacidad y no sean usuarios de residencias públicas o concertadas de la Comunidad podrán deducirse»"
           tipo: fija
           importe: 300
           requiere_discapacidad_grado: "65_mas"
@@ -2401,15 +2421,110 @@ territorios:
           base_gate: menos_minimo
           base_max_individual: 18900
           base_max_conjunta: 31500
+          excluye_flag_contribuyente: usuario_residencia_publica   # art. 6: no ser usuario de residencias públicas o concertadas de la Comunidad
         - id: nacimiento_adopcion_medio_rural
           norma: "Art. 4.1 a 3 DL 1/2013 CyL (medio rural: municipios o entidades locales menores <= 5.000 hab.)"
           estado: confirmado
-          fuente: "Arts. 4.1 a 3 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html)"
+          fuente: "Arts. 4.1 a 3 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por nacimiento o adopción de hijos» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/nacimiento-adopcion-hijos.html) Art. 4.3: «Las cantidades que resulten de los apartados anteriores se duplicarán en caso de que el nacido o adoptado tenga reconocido un grado de discapacidad igual o superior al 33 %. Si el reconocimiento de la discapacidad fuera realizado con posterioridad al período impositivo correspondiente al nacimiento o adopción y antes de que el menor cumpla cinco años, la deducción se practicará por los mismos importes establecidos en los apartados anteriores en el período impositivo en que se realice dicho reconocimiento.» Art. 10.3.c: «Las deducciones autonómicas reguladas en los artículos 4 y 5 son incompatibles con la percepción de ayudas y prestaciones públicas otorgadas por la Junta de Castilla y León de análoga naturaleza por causa de nacimiento o adopción [...] En el supuesto de que se hubiera optado por solicitar las mencionadas ayudas y prestaciones públicas otorgadas por la Junta de Castilla y León y se hubieran concedido, no se tendrá derecho a la aplicación de estas deducciones.» Manual de la AEAT: «Cuando ambos progenitores o adoptantes tengan derecho a la aplicación de la deducción, su importe, en caso de declaración individual, se prorrateará por partes iguales»"
           tipo: fija_por_hijo_nacido
           anios_ventana: 1
           importes_por_orden: { "1": 1420, "2": 2070, "3+": 3300 }
           municipio_hab_max: 5000
           grupo: nacimiento_cyl
+          duplica_hijo_discapacidad: true                 # art. 4.3: el doble si el nacido o adoptado tiene discapacidad >= 33 %
+          incremento_discapacidad_posterior: discapacidad_reconocida_posterior   # art. 4.3: reconocida después, antes de los cinco años
+          excluye_hijos_con: ayuda_nacimiento_cyl           # art. 10.3.c: ayudas de la Junta (Bono Nacimiento) concedidas por ese hijo
+        # Art. 4.4.a y b: porcentaje de lo que sale de la deducción por nacimiento o adopción (la general o la
+        # del medio rural, la mayor), según los hijos nacidos o adoptados en doce meses: los del ejercicio y los
+        # que llevan `nacimiento_12_meses` (nacidos el año anterior, dentro de los doce meses de otro).
+        - id: partos_adopciones_multiples
+          norma: "Art. 4.4.a y b DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 4.4 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por partos o adopciones múltiples» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/partos-adopciones-multiples.html) Art. 4.4: «Los contribuyentes podrán deducirse, en el caso de partos múltiples o adopciones, simultáneos o independientes producidos en un periodo de doce meses, de dos o más hijos que generen el derecho a la aplicación del mínimo por descendiente, las siguientes cantidades: a) Un 50% de la cantidad que corresponda por aplicación de alguno de los apartados anteriores, si los partos o adopciones son de dos hijos. b) Un 100% de la cantidad que corresponda por aplicación de alguno de los apartados anteriores, si los partos o adopciones son de tres o más hijos.»"
+          tipo: porcentaje_de_deduccion
+          de_grupo: nacimiento_cyl
+          porcentajes_por_numero: { "2": 0.50, "3+": 1.00 }
+          hijos_12_meses: nacimiento_12_meses
+          excluye_hijos_con: ayuda_nacimiento_cyl
+        # Art. 4.4.c: 901 € los dos años siguientes (flag `parto_multiple_anterior` en los hijos de ese parto,
+        # sin nuevo parto múltiple este año); se prorratea entre los progenitores.
+        - id: partos_multiples_901
+          norma: "Art. 4.4.c DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 4.4 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por partos o adopciones múltiples» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/partos-adopciones-multiples.html) Art. 4.4.c: «901 euros durante los dos años siguientes al nacimiento o adopción.» Manual de la AEAT: «901 euros durante los dos años siguientes al del último nacimiento o adopción que se compute a efectos de entender producido el parto múltiple o a la adopción simultánea que da derecho a aplicar la deducción.»"
+          tipo: fija
+          importe: 901
+          requiere_hijo_con: parto_multiple_anterior
+        - id: gastos_adopcion
+          norma: "Art. 4.5.a DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 4.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por gastos de adopción» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/gastos-adopcion.html) Art. 4.5: «Los contribuyentes podrán deducirse, en el período impositivo en que se produzca la inscripción en el Registro Civil de una adopción de hijos que generen el derecho a la aplicación del mínimo por descendiente, las siguientes cantidades: a) 784 euros con carácter general.»"
+          tipo: fija_por_hijo
+          importe: 784
+          solo_hijos_con: adopcion_inscrita
+          excluye_hijos_con: [adopcion_internacional, ayuda_nacimiento_cyl]
+        - id: gastos_adopcion_internacional
+          norma: "Art. 4.5.b DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 4.5 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por gastos de adopción» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/gastos-adopcion.html) Art. 4.5.b: «La deducción de la letra anterior será de 3.625 euros en el supuesto de adopción internacional, realizada según la legislación vigente y de acuerdo con los tratados y convenios suscritos por España.»"
+          tipo: fija_por_hijo
+          importe: 3625
+          solo_hijos_con: adopcion_internacional
+          excluye_hijos_con: ayuda_nacimiento_cyl
+        - id: adquisicion_rehabilitacion_vivienda_joven_rural
+          norma: "Arts. 7.1, 7.6 y 10 DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 7.1, 7.6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por adquisición o rehabilitación de vivienda habitual por jóvenes en el medio rural» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-rehabilitacion-vivienda-habitual-jovenes-rural.html) Art. 7.1: «podrán deducirse el 15 % de las cantidades satisfechas siempre que se cumplan, simultáneamente, los siguientes requisitos: a) Que los contribuyentes tengan su residencia habitual en la Comunidad de Castilla y León y que a la fecha de devengo del impuesto tengan menos de 36 años. b) Que se trate de su primera vivienda. c) Que la vivienda esté situada en un municipio o en una entidad local menor de la Comunidad de Castilla y León que en el momento de la adquisición o rehabilitación no exceda de 10.000 habitantes, con carácter general, o de 3.000 habitantes, si dista menos de 30 kilómetros de la capital de la provincia, y tenga un valor, a efectos del impuesto que grave su adquisición, menor de 150.000,00 euros. d) Que se trate de una vivienda de nueva construcción o de una rehabilitación. e) Que la adquisición o rehabilitación de la vivienda se produzca a partir del 1 de enero de 2023. La base máxima de esta deducción será de 10.000 euros anuales». Último párrafo: «La aplicación de esta deducción requerirá que el importe comprobado del patrimonio del contribuyente al finalizar el período de la imposición exceda del valor que arrojase su comprobación al comienzo del mismo al menos en la cuantía de las inversiones realizadas, sin computar los intereses y demás gastos de financiación.» Manual de la AEAT, régimen transitorio: «podrán continuar aplicándolo en el ejercicio 2025, conforme a los requisitos vigentes cuando se obtuvo el derecho, con la salvedad de la base máxima de deducción, que pasa de 9.040 a 10.000 euros anuales» (quien se acoja al régimen transitorio marca los requisitos que cumplía cuando obtuvo el derecho)"
+          tipo: porcentaje_campo
+          campo: pagos_vivienda_joven_rural_cyl
+          porcentaje: 0.15
+          base_maxima: 10000
+          edad_max: 36
+          gasto_solo_de_quien_cumple: true
+          # Requisitos del art. 7.1.b a e y del último párrafo, que declara la persona: primera vivienda,
+          # nueva construcción o rehabilitación, municipio rural, valor < 150.000 €, desde 2023 y aumento del patrimonio.
+          requiere_flag_contribuyente: [primera_vivienda, vivienda_nueva_construccion, vivienda_municipio_rural_cyl, vivienda_valor_menor_150000, vivienda_desde_2023, patrimonio_aumenta_inversion]
+          base_gate: menos_minimo
+          base_max_individual: 18900
+          base_max_conjunta: 31500
+        - id: rehabilitacion_subvencionada
+          norma: "Arts. 7.2 y 10 DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 7.2 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por actuaciones de rehabilitación subvencionadas en el marco de planes estatales o autonómicos de vivienda» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/actuaciones-rehabilitacion-subvencionadas.html) Art. 7.2: «Los contribuyentes que realicen actuaciones de rehabilitación de viviendas situadas en la Comunidad de Castilla y León que constituyan o vayan a constituir su vivienda habitual y que sean subvencionadas en el marco de programas regulados en planes estatales o autonómicos de vivienda, podrán deducirse el 15 % de las siguientes inversiones [...] La base de esta deducción estará constituida por las cantidades realmente satisfechas por el contribuyente para la realización de las inversiones, con el límite máximo de 20.000 euros. La deducción se practicará en el ejercicio en el que se perciba el pago de la subvención concedida para la actuación de rehabilitación de la vivienda habitual». Art. 10.1 (no se les aplica el límite de base: «salvo las previstas en los artículos 3, 4, artículo 7 (apartado 2 y 3), artículo 8 y artículo 9 [letras f) y g)]»)"
+          tipo: porcentaje_campo
+          campo: rehabilitacion_subvencionada_cyl
+          porcentaje: 0.15
+          base_maxima: 20000
+        - id: rehabilitacion_medio_rural_alquiler
+          norma: "Arts. 7.3, 7.6 y 10 DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 7.3, 7.6 y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por rehabilitación de viviendas en el medio rural destinadas a su alquiler» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/rehabilitacion-viviendas-medio-rural-destinadas-alquiler.html) Art. 7.3: «Los contribuyentes que realicen actuaciones de rehabilitación de viviendas que cumplan los requisitos establecidos en la letra c) del apartado 1 de este artículo podrán deducirse el 15 % de las cantidades invertidas cuando concurran las siguientes condiciones: a) Que durante los cinco años siguientes a la realización de las actuaciones de rehabilitación la vivienda se encuentre alquilada a personas distintas del cónyuge, ascendientes, descendientes o familiares hasta el tercer grado de parentesco del propietario de la vivienda [...] c) Que el importe del alquiler mensual no supere los 300 euros. d) Que la fianza legal arrendaticia se encuentre depositada conforme lo establecido en la normativa aplicable. La base de esta deducción estará constituida por las cantidades realmente satisfechas por el contribuyente para la realización de las actuaciones de rehabilitación, con el límite máximo de 20.000 euros.» Art. 10.1 (no se les aplica el límite de base)"
+          tipo: porcentaje_campo
+          campo: rehabilitacion_alquiler_rural_cyl
+          porcentaje: 0.15
+          base_maxima: 20000
+          requiere_flag_contribuyente: [rehabilitada_municipio_rural_cyl, rehabilitada_valor_menor_150000, rehabilitada_alquiler_cumple_cyl]
+        # Régimen transitorio: la DT 5.ª del DL 1/2008 sigue vigente (DD única.3 DL 1/2013).
+        - id: vivienda_nueva_construccion
+          norma: "DT 5.ª DL 1/2008 CyL, vigente por la DD única.3 DL 1/2013"
+          estado: confirmado
+          fuente: "AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por adquisición de vivienda de nueva construcción para residencia habitual» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-vivienda-nueva-construccion-residencia-habitual.html): «El 7,5 por 100 de las cantidades satisfechas durante el ejercicio por la adquisición de la vivienda que vaya a constituir su residencia habitual siempre que se cumplan, simultáneamente, los siguientes requisitos: Que el contribuyente tenga su residencia habitual en la Comunidad de Castilla y León. Que se trate de su primera vivienda. [...] La base máxima de la deducción será de 9.040 euros anuales.» Disposición derogatoria única.3 DL 1/2013 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231): «Mantendrá su vigencia la disposición transitoria quinta del texto refundido de las disposiciones legales de la Comunidad de Castilla y León en materia de tributos cedidos, aprobado por el Decreto Legislativo 1/2008, de 25 de septiembre.»"
+          tipo: porcentaje_campo
+          campo: pagos_vivienda_nueva_construccion_cyl
+          porcentaje: 0.075
+          base_maxima: 9040
+          requiere_flag_contribuyente: [primera_vivienda, vivienda_visado_2011_2012]
+        - id: recuperacion_patrimonio_historico_natural
+          norma: "Arts. 9.a-b y 10 DL 1/2013 CyL"
+          estado: confirmado
+          fuente: "Arts. 9.a-b y 10 DL 1/2013 de Castilla y León (texto refundido de tributos propios y cedidos; BOCyL 18-09-2013; texto consolidado en boe.es, BOCL-h-2013-90254, https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Por cantidades invertidas en la recuperación del patrimonio histórico, cultural y natural de Castilla y León» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/cantidades-invertidas-recuperacion-patrimonio-historico-natural.html) Art. 9: «Los contribuyentes podrán deducirse el 15 % de las siguientes cantidades: a) Las cantidades destinadas por los titulares de bienes inmuebles ubicados en Castilla y León a la restauración, rehabilitación o reparación de los mismos [...] b) Las cantidades destinadas por los titulares de bienes naturales ubicados en espacios naturales y lugares integrados en la Red Natura 2000 sitos en el territorio de Castilla y León». Art. 10.3.b: «La suma de las bases de las deducciones previstas en las letras a) a f) del artículo 9 no podrá exceder del 10 por 100 de la base liquidable del contribuyente.»"
+          tipo: porcentaje_campo
+          campo: inversion_patrimonio_cyl
+          porcentaje: 0.15
+          base_max_compartida: { clave: donaciones_cyl, pct_base_liquidable: 0.10 }
+          base_gate: menos_minimo
+          base_max_individual: 18900
+          base_max_conjunta: 31500
         # --- Pendientes cargados en modo rápido (2026-12-06) ---
         - id: fomento_emprendimiento
           norma: "Art. 8 DL 1/2013 CyL"
@@ -2446,26 +2561,17 @@ territorios:
           base_max_compartida: { clave: donaciones_cyl, pct_base_liquidable: 0.10 }
         - id: movilidad_sostenible
           norma: "Art. 9.g DL 1/2013 CyL"
-          estado: provisional   # 08-12-2026: se aplica el valor máximo de 40.000 €, pero NO se resta la deducción estatal de la DA 58.ª (ver abajo)
-          fuente: "Art. 9.g DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Para el fomento de la movilidad sostenible» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html) Art. 9.g: «El importe máximo de la deducción, que se prorrateará, en su caso, entre los adquirentes, será de 4.000 euros por vehículo [...] El valor de adquisición del vehículo, impuestos incluidos, no podrá superar los 40.000 euros. [...] En el supuesto de que el contribuyente tuviera derecho a la deducción a que se refiere la Disposición adicional quincuagésima octava de la Ley 35/2006 [...] la cuantía de la misma minorará el importe máximo de deducción de 4.000 euros»"
+          estado: confirmado    # 09-12-2026: se resta la deducción estatal de la DA 58.ª, que el motor calcula (estatal.yaml)
+          fuente: "Art. 9.g DL 1/2013 CyL, versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla y León, «Para el fomento de la movilidad sostenible» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/fomento-movilidad-sostenible.html) Art. 9.g: «El importe máximo de la deducción, que se prorrateará, en su caso, entre los adquirentes, será de 4.000 euros por vehículo [...] El valor de adquisición del vehículo, impuestos incluidos, no podrá superar los 40.000 euros. [...] En el supuesto de que el contribuyente tuviera derecho a la deducción a que se refiere la Disposición adicional quincuagésima octava de la Ley 35/2006 [...] la cuantía de la misma minorará el importe máximo de deducción de 4.000 euros» Art. 9.g, último párrafo: «En el supuesto de que el contribuyente tuviera derecho a la deducción a que se refiere la Disposición adicional quincuagésima octava de la Ley 35/2006, de 28 de noviembre, del Impuesto sobre la Renta de las Personas Físicas [...], la cuantía de la misma minorará el importe máximo de deducción de 4.000 euros establecido en el párrafo anterior.» Manual de la AEAT: «la cuantía de la deducción estatal minorará el importe máximo de deducción de 4.000 euros respecto del vehículo por el que se aplique la deducción estatal» y «Se debe aplicar la minoración de la deducción estatal sobre el importe de la autonómica con independencia de que la deducción estatal se haya aplicado en otro ejercicio y siempre que se trate del mismo vehículo»"
           tipo: porcentaje_campo
           campo: adquisicion_vehiculo_electrico
           porcentaje: 0.15
           limite: 4000
           valor_max_base: 40000     # valor de adquisición, impuestos incluidos: si lo supera no hay deducción
-          # Pendiente de la minoración por la DA 58.ª LIRPF: el motor no calcula esa deducción estatal
-          # (`deduccion_vehiculos_electricos` está en estado pendiente en estatal.yaml) ni la
-          # ventana de adquisición en que se aplica, y no hay fuente oficial cargada para ello, así
-          # que no se puede restar sin inventar. Hasta entonces la deducción puede salir hasta
-          # 3.000 € de más (15 % de 20.000 €) para quien también tenga derecho a la estatal.
-      pendientes:
-        - partos_adopciones_multiples          # 50/100 % de la deducción por nacimiento — acoplada
-        - gastos_adopcion
-        - vivienda_joven_rural                 # condicionada a municipio
-        - rehabilitacion_subvencionada
-        - rehabilitacion_medio_rural_alquiler
-        - vivienda_nueva_construccion
-        - recuperacion_patrimonio_historico_natural   # art. 9.a-b: titulares de bienes BIC o Red Natura (muy raro; sin campo)
+          # Art. 9.g, último párrafo: la deducción estatal de la DA 58.ª LIRPF (la de este ejercicio, `vehiculo_da58`, o la
+          # ya practicada en otro, `deduccion_da58_otro_ejercicio`) minora los 4.000 € (Manual de la AEAT).
+          minora_deduccion_estatal_da58: true
+      pendientes: []
 
   ES-CT:
     nombre: "Cataluña"
