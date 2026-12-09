@@ -151,3 +151,29 @@ test("el detalle de 30.000 € en Madrid: familia, 1.000 € más y deducciones 
   assert.match(h, /Por gastos educativos/);
   assert.match(h, /declaración conjunta/);
 });
+
+test("los tramos nuevos (cada 1.000 € hasta 99.000 € y cada 5.000 € hasta 150.000 €) existen, con noindex y fuera del sitemap", () => {
+  const nuevos = [];
+  for (let b = 51000; b <= 99000; b += 1000) if (b % 5000 !== 0) nuevos.push(b);
+  for (let b = 105000; b <= 150000; b += 5000) nuevos.push(b);
+  assert.equal(nuevos.length, 50);
+  const demanda = require("../tools/seo_demanda.json").sueldo_neto;
+  const mapa = ficheros.get("sitemap.xml");
+  const noindex = /<meta name="robots" content="noindex, follow">/;
+  for (const b of nuevos) {
+    assert.ok(D.importes_territorio.includes(b), `${b} en importes_territorio`);
+    const rutas = [`/sueldo-neto/${b}/`, ...Object.keys(D.sueldos[String(b)].territorios).map(c => `/sueldo-neto/${b}/${SLUG[c]}/`)];
+    assert.equal(rutas.length, 20, `${b}: nacional + 19 territorios`);
+    for (const ruta of rutas) {
+      const html = ficheros.get(ruta.slice(1) + "index.html");
+      assert.ok(html, `existe ${ruta}`);
+      assert.match(html, noindex, ruta);
+      assert.ok(!demanda.includes(ruta), `${ruta} no está en seo_demanda.json`);
+      assert.ok(!mapa.includes(`https://mapafiscal.es${ruta}</loc>`), `${ruta} fuera del sitemap`);
+    }
+    assert.ok(ficheros.get("sueldo-neto/index.html").includes(`href="/sueldo-neto/${b}/"`), `${b} enlazado desde el índice`);
+  }
+  const h = ficheros.get("sueldo-neto/150000/madrid/index.html");
+  assert.match(h, /al mes en 12 pagas/);
+  assert.match(h, /href="\/sueldo-neto\/145000\/madrid\/"/, "vecino anterior");
+});
