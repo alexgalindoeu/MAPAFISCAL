@@ -53,7 +53,7 @@
       pareja: "no", ver: "d1",
       personas: { d1: personaInicial(32000), d2: personaInicial(0) },
       hijos: [], ascendientes: [],
-      familiaNumerosa: "no", fnReciente: false, tituloMonoparental: "no", partoMultiple: false,
+      familiaNumerosa: "no", fnReciente: false, tituloMonoparental: "no", partoMultiple: false, mesesFn: 0, mesAltaMaternidad: 0,
       gastos: {}
     };
   }
@@ -164,6 +164,7 @@
     m.donativos = pos(p.donativos);
     m.donativosRecurrentes = !!p.donativosRec;
     m.retenciones = pos(p.retenciones);
+    if (pos(p.cotizaciones81bis)) m.cotizacionesTotales81bis = pos(p.cotizaciones81bis);   // límite del art. 81 bis.2
     return m;
   }
 
@@ -181,7 +182,9 @@
       const m = { id: "h" + (i + 1), rol: "descendiente", edad, rentasPropias: pos(h.rentas), nacidoEnEjercicio: edad === 0 };
       if (["33_64", "65_mas"].includes(h.discapacidad)) m.discapacidad = h.discapacidad;
       if (h.compartida) m.convivenciaMeses = 0;      // custodia compartida: el mínimo se reparte (factor 0,5)
-      if (pos(h.mesNacimiento) >= 1 && pos(h.mesNacimiento) <= 12) m.mesNacimiento = Math.round(pos(h.mesNacimiento));   // mes de nacimiento (Asturias, art. 14 bis.4)
+      if (pos(h.mesNacimiento) >= 1 && pos(h.mesNacimiento) <= 12) m.mesNacimiento = Math.round(pos(h.mesNacimiento));   // mes de nacimiento (Asturias, art. 14 bis.4; maternidad, art. 81.3)
+      // meses completos de guardería (art. 81.3 LIRPF); en blanco, todos los posibles
+      if (edad <= 3 && pos(h.mesesGuarderia) >= 1 && pos(h.mesesGuarderia) <= 12) m.mesesGuarderia = Math.round(pos(h.mesesGuarderia));
       for (const f of Object.keys(FLAGS_PERSONA)) if (h[camel(f)] === true) m[camel(f)] = true;
       if (m.adopcionInternacional || m.adopcionInscrita) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
       if (pos(h.anioAdopcion) > 1900) m.anioAdopcion = Math.round(pos(h.anioAdopcion));   // Navarra: año de inscripción
@@ -211,6 +214,11 @@
       miembros
     };
     if (e.partoMultiple && hijos.filter(x => Math.round(n(x.edad)) === 0).length >= 2) h.partoMultiple = true;
+    // art. 81 bis: meses con título de familia numerosa (en blanco, el año entero)
+    if (fn !== "no" && pos(e.mesesFn) >= 1 && pos(e.mesesFn) < 12) h.mesesFamiliaNumerosa = Math.round(pos(e.mesesFn));
+    // art. 81.3: mes en que la madre cumplió 30 días cotizados tras darse de alta después del nacimiento
+    const madre = miembros.find(m => (m.rol === "declarante" || m.rol === "conyuge") && (m.trabajo || m.actividades));
+    if (madre && pos(e.mesAltaMaternidad) >= 1 && pos(e.mesAltaMaternidad) <= 12) madre.mesRequisitoMaternidad = Math.round(pos(e.mesAltaMaternidad));
     return h;
   }
 
@@ -219,7 +227,7 @@
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
-    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento", "diasMenorSeis"]);
+    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento", "diasMenorSeis", "mesesGuarderia", "mesRequisitoMaternidad", "cotizacionesTotales81bis"]);
   function personaDesdeMiembro(m) {
     const p = personaInicial(0);
     if (!m) return p;
@@ -251,7 +259,8 @@
       renCompartido: (m.tipoRenovables || []).includes("compartido"),
       compraVehiculoElectrico: n(m.compraVehiculoElectrico), ayudaVehiculo: n(m.ayudaVehiculo), vehiculoHibrido: !!m.vehiculoHibrido,
       categoriaVehiculo: m.categoriaVehiculo || "m1_n1", instalacionRecarga: n(m.instalacionRecarga), potenciaRecarga: n(m.potenciaRecarga),
-      viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos)
+      viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos),
+      cotizaciones81bis: n(m.cotizacionesTotales81bis)
     });
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
@@ -298,6 +307,7 @@
       compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
       ...(m.anioAdopcion != null ? { anioAdopcion: n(m.anioAdopcion) } : {}),
       ...(m.mesNacimiento != null ? { mesNacimiento: n(m.mesNacimiento) } : {}),
+      ...(m.mesesGuarderia != null ? { mesesGuarderia: n(m.mesesGuarderia) } : {}),
       ...(m.diasMenorSeis != null ? { diasMenorSeis: n(m.diasMenorSeis) } : {}),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
@@ -306,6 +316,9 @@
     e.fnReciente = !!h.familiaNumerosaReciente;
     e.tituloMonoparental = h.tituloMonoparental || "no";
     e.partoMultiple = !!h.partoMultiple;
+    e.mesesFn = h.mesesFamiliaNumerosa != null ? n(h.mesesFamiliaNumerosa) : 0;
+    const madre = [d1, d2].find(m => m && m.mesRequisitoMaternidad != null);
+    e.mesAltaMaternidad = madre ? n(madre.mesRequisitoMaternidad) : 0;
     return e;
   }
 
@@ -803,7 +816,12 @@
           ${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
         ${casilla(e, k + "compartida", "Custodia compartida con su otro progenitor (fuera de tu unidad familiar)")}
         ${flagsPara(ctx, "h").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
-        ${(ctx.campos.prorrata || []).includes(Math.round(n(x.edad))) ? numero(e, k + "mesNacimiento", "Mes en que nació (1 a 12)", 'min="1" max="12" step="1"', "Con esta edad, la deducción de guardería cuenta los meses hasta que cumplió 3 años.") : ""}
+        ${(ctx.campos.prorrata || []).includes(Math.round(n(x.edad))) || (ctx.regimen === "comun" && [0, 3].includes(Math.round(n(x.edad))))
+          ? numero(e, k + "mesNacimiento", "Mes en que nació (1 a 12)", 'min="1" max="12" step="1"', Math.round(n(x.edad)) === 0
+            ? "La deducción por maternidad cuenta desde el mes de nacimiento. En blanco, el año entero."
+            : "Con esta edad, las deducciones por maternidad y de guardería cuentan los meses hasta que cumplió 3 años.") : ""}
+        ${ctx.regimen === "comun" && n(x.edad) <= 3 ? numero(e, k + "mesesGuarderia", "Meses completos pagados de guardería o escuela infantil", 'min="0" max="12" step="1"',
+          "Para el incremento de la deducción por maternidad (hasta 1.000 € al año, por meses). En blanco, todos los meses posibles.") : ""}
         ${ctx.regimen === "foral_navarra" ? numero(e, k + "anioAdopcion", "Si es adoptado, año de inscripción de la adopción", 'min="1990" max="2100" step="1"') +
           (pos(x.anioAdopcion) > 1900 && !flagsPara(ctx, "h").includes("adopcion_internacional") ? casilla(e, k + "adopcionInternacional", "Adopción internacional") : "") : ""}
         ${ctx.campos.diasMenorSeis && (n(x.edad) === 0 || n(x.edad) === 6) ? numero(e, k + "diasMenorSeis", `Días de ${ej} en los que tuvo menos de 6 años`, 'min="0" max="366" step="1"',
@@ -831,6 +849,18 @@
     if (ctx.pideFnReciente && e.familiaNumerosa !== "no") h += casilla(e, "fnReciente", `Obtuvimos el título de familia numerosa con efectos de ${ej - 2} o posterior (lo exige la deducción de la Comunidad de Madrid)`);
     if (ctx.pideTituloMonoparental && e.hijos.length && e.pareja !== "si") h += selector(e, "tituloMonoparental", "Título autonómico de familia monoparental", [["no", "No tengo"], ["general", "Categoría general"], ["especial", "Categoría especial"]]);
     if (nacidos >= 2) h += casilla(e, "partoMultiple", `Los nacidos en ${ej} son de un parto o adopción múltiple`);
+    if (ctx.regimen === "comun") {
+      // deducción por maternidad (art. 81): alta posterior al nacimiento
+      if (e.hijos.some(x => n(x.edad) <= 3)) h += numero(e, "mesAltaMaternidad", `Si la madre empezó a trabajar después del nacimiento: mes de ${ej} en que cumplió 30 días cotizados (1 a 12)`,
+        'min="0" max="12" step="1"', "La deducción por maternidad cuenta desde ese mes, con 150 € más. En blanco, todo el año.");
+      // art. 81 bis: meses con título y límite de cotizaciones
+      if (e.familiaNumerosa !== "no") h += numero(e, "mesesFn", `Meses de ${ej} con título de familia numerosa`, 'min="0" max="12" step="1"', "En blanco, el año entero.");
+      const fam = e.familiaNumerosa !== "no" || e.hijos.concat(e.ascendientes).some(x => x.discapacidad && x.discapacidad !== "no") ||
+        (e.pareja === "si" && ["33_64", "65_mas"].includes(e.personas.d2.discapacidad));
+      if (fam) h += `<div class="rejilla2">${importe(e, "personas.d1.cotizaciones81bis", "Tus cotizaciones y cuotas totales a la Seguridad Social o mutualidad del año (íntegras, sin bonificaciones)",
+          "Límite de las deducciones por familia numerosa o discapacidad a cargo. En blanco, sin límite.", { step: 100 })}
+        ${e.pareja === "si" ? importe(e, "personas.d2.cotizaciones81bis", "Cotizaciones totales de tu pareja", null, { step: 100 }) : ""}</div>`;
+    }
     return h;
   }
 
