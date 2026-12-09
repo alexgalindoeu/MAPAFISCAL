@@ -2499,7 +2499,7 @@ Todos los límites de renta son sobre la base imponible (0435 + 0460): `suma_bas
 - **Caso R ↔ JS `as_equiparada_alquiler_concejo`.** Madre sola de 38 años en concejo en riesgo de
   despoblamiento, sueldo de 28.000 € (base 24.222 €), 4.800 € de alquiler, un hijo nacido en el
   año (2.000 € de guardería) y otro de 6 años: equiparada **1.000 €**, monoparental **500 €**,
-  hasta 25 años 2 × 600 = **1.200 €** (la de 0 a 3, 300 €, cede), alquiler 30 % × 4.800 =
+  hasta 25 años 2 × 600 = **1.200 €** (la de 0 a 3, 300 €, o 600 € con la variante de concejos, cede), alquiler 30 % × 4.800 =
   **1.440 €** y nacimiento del segundo hijo **300 €**: 4.440 €.
 
 ### Cantabria (DL 62/2008)
@@ -2808,3 +2808,65 @@ Caso `nc_prevision_completa` (validador R ↔ JS): declarante de 45 años y 40.0
 individual 3.000, contribución empresarial 1.000, aportación al plan de empresa 2.000, excesos
 500, seguro de dependencia 800 y aportación de 1.500 al cónyuge (44 años, 5.000 €). Tests en
 `tests/testthat/test-navarra-prevision.R`.
+
+## Cotejo de las provisionales de Asturias (2026-12-09)
+
+Las deducciones de Asturias que seguían en `provisional` en `params/2025/autonomico.yaml`,
+cotejadas con el texto consolidado del BOE a 31-12-2025 (DL 2/2014, BOE-A-2015-945; arts. 6,
+7, 11, 12, 14 bis, 14 sexdecies y 14 novodecies, estos tres últimos con la Ley 5/2025 en vigor
+desde su publicación en el BOPA, el 31-12-2025) y con el Manual Práctico de Renta 2025 de la AEAT
+(parte 2, Principado de Asturias). Tests: `tests/testthat/test-ded-asturias.R`; casos R ↔ JS
+`as_mono_art12_alquiler`, `as_guarderia_concejo_30`, `as_vitales_pareja_celiaca` y
+`as_vitales_edad_26_31` de `tools/validar_js.R`. Motor, en R y en JS: `descendientes_menores_o_disc_rentas_max`,
+`limite_por_declarante_en_conjunta` y `propio_sin_prorrateo` (documentados en `R/06_deducciones.R`).
+
+### Confirmadas
+
+- **Vivienda protegida, ejercicios siguientes (art. 6.1).** El Manual aclara lo que la ley
+  dejaba abierto: los intereses y cualquier gasto de la adquisición cuentan como gasto del periodo.
+  Con ello `inversion_vivienda_protegida_ejercicios_siguientes` queda `confirmado` como la del año
+  de la compra: pagos de 7.000 € → 5.000 € el año de la compra y **1.000 €** los siguientes.
+- **Enfermedad celíaca (art. 14 novodecies).** 100 € por cada miembro de la unidad familiar
+  diagnosticado: el contribuyente, su cónyuge **solo en conjunta** y los descendientes y
+  ascendientes que dan derecho al mínimo; base imponible (0435 + 0460) ≤ 35.000 € individual /
+  45.000 € conjunta. Antes el motor repartía por mitades también el propio flag y contaba al
+  cónyuge en individual. Pareja de 40 años con 25.000 € cada uno e hijo de 8:
+  declarante celíaco, individual **100 €**; solo el cónyuge celíaco, individual **0**
+  (conjunta **100 €**); solo el hijo, individual **50 €** (a partes iguales) y conjunta **100 €**;
+  los tres, individual **150 €** (100 + 50) y conjunta **300 €**.
+
+### Corregidas y siguen `provisional`
+
+- **Monoparental (art. 12) y alquiler de monoparentales (art. 7.3 y 7.6).** Solo dan derecho
+  los hijos menores de edad, o mayores con discapacidad, con rentas anuales ≤ 8.000 € (art.
+  12.2.a y b): antes contaba cualquier descendiente del hogar. Madre sola de 45 años, 30.000 €
+  (cot. SS 1.905; base imponible 30.000 − 1.905 − 2.000 = 26.095 ≤ 45.000), 4.000 € de alquiler,
+  una hija de 10 años con 9.000 € de rentas (no cuenta) y un hijo de 22 con discapacidad 33-64 y
+  5.000 € (sí): **500 €** y alquiler 30 % × 4.000 = 1.200 → **1.200 €**. Con un único hijo de 22
+  sin discapacidad, **0**. Siguen provisionales porque la custodia compartida (art. 12.6), las
+  anualidades por alimentos exentas (art. 12.5) y los descendientes internados en centros
+  (art. 12.2.c) no se modelan.
+- **Gastos de 0 a 3 años (art. 14 bis).** Se añade la variante de los concejos en riesgo de
+  despoblamiento (art. 14 bis.2 y 3, Ley 5/2025): 30 % con 1.000 € por hijo y base ≤ 35.000 /
+  45.000 €. Madre sola de 35 años, 36.000 € (cot. SS 2.286; base 36.000 − 2.286 − 2.000 =
+  31.714), hijo de 1 año con 4.000 € de guardería, en concejo en riesgo: la general no aplica
+  (31.714 > 26.000); 30 % × 4.000 = 1.200 → **1.000 €**, frente a los 600 € del art. 14
+  duodecies (incompatibles, se queda la mayor). Fuera de esos concejos, 600 € del art. 14
+  duodecies. Con 40.000 € (base 35.460) no aplica ninguna. Siguen sin modelarse la minoración por
+  las ayudas del Principado (14 bis.5) ni el prorrateo por meses del año en que el menor cumple 3
+  (14 bis.4).
+- **Gastos vitales de jóvenes (art. 14 sexdecies).** El Manual confirma que «base imponible» es
+  la suma 0435 + 0460 (≤ 28.000 €) y que con dos tramos de edad en el año vale el de mayor
+  importe, por lo que con la edad a 31-12: ≤ 26 años 2.000 €; 27 a 31 años 1.500 €; 32 a 35 años
+  1.000 €. Antes `edad_max: 25 / 30 / 35` dejaba sin deducción a los de 25, 30 y 35 años. En
+  conjunta el límite vale para cada cónyuge sobre su propio gasto: cónyuges de 24 y 25 años con
+  2.500 y 1.800 € de gastos (base imponible conjunta 3.872 tras la reducción por rendimientos del trabajo): 2.000 + 1.800 = **3.800 €**. Con 3.000 € de
+  gasto: 25 años → 2.000; 26 → 2.000; 27 → 1.500; 31 → 1.500; 32 → 1.000; 35 → 1.000; 36 → 0.
+  Siguen provisionales porque la edad es la de la fecha del gasto (la calculadora solo conoce la
+  de 31-12, así que a los de 36 años no se les aplica) y en conjunta con cónyuges de tramos
+  distintos solo se aplica el de mayor importe.
+
+### Sin cambios (siguen `provisional`)
+
+- **Familia equiparada a numerosa (art. 11.1, párrafo 2.º).** «Hijos» no está definido en el
+  art. 11 ni en el Manual; se aproxima por los descendientes del hogar.

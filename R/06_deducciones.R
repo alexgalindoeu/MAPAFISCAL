@@ -88,6 +88,10 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     (en fija_por_hijo_nacido) anios_ventana_desde: N -> la ventana empieza en el N-ésimo año
 #     duplica_hijo_discapacidad (fija_por_hijo[_nacido]): x2 por hijo con discapacidad >= 33 %
 #     descendientes_edad_max_cuenta: E -> descendientes_min/max solo cuentan edad <= E
+#     descendientes_menores_o_disc_rentas_max: R -> descendientes_min/max solo cuentan menores de 18 años
+#       o con discapacidad con rentas_propias <= R (Asturias, art. 12.2)
+#     limite_por_declarante_en_conjunta (porcentaje_campo): en conjunta el límite se aplica a cada
+#       cónyuge que cumple los requisitos personales, no una vez por declaración (Asturias, art. 14 sexdecies)
 #     factor_discapacidad: {factor, grado: "33"|"65_mas", de: "contribuyente"|
 #       "contribuyente_o_descendientes"|"declarantes_o_descendientes"}
 #     miembros_uf_hijos_edad_max (base_max_por_miembro_uf): edad máxima de los hijos que
@@ -106,6 +110,8 @@ deducciones_estatales <- function(hogar, P, rentas, base_liquidable_total, perso
 #     descendientes con mínimo); descendientes_con_minimo_min (Madrid, art. 14)
 #   fija_por_persona_flag: `importe` por cada persona del núcleo familiar (declarantes y
 #     descendientes/ascendientes con mínimo) con `flag` (p. ej. enfermedad_celiaca) a TRUE
+#     `propio_sin_prorrateo`: solo el ámbito cuenta como propio (el cónyuge, solo en conjunta) y el
+#     prorrateo entre progenitores es solo para descendientes y ascendientes (Asturias, art. 14 novodecies)
 #   fija_por_familiar_discapacidad: `importe` por cada descendiente o ascendiente con
 #     discapacidad que genera el mínimo por descendientes o ascendientes (Andalucía, art. 18.1)
 #   requiere_familiar_discapacidad_conviviente: descendiente o ascendiente con mínimo y
@@ -360,7 +366,13 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
     # `descendientes_edad_max_cuenta: E`: descendientes_min/max solo cuentan a los de edad <= E
     # (Galicia: «dos o más hijos menores de edad», «dos o más hijos de 3 o menos años»)
     emc <- g(d, "descendientes_edad_max_cuenta")
-    nd <- if (is.null(emc)) length(desc) else sum(vapply(desc, function(h) (h$edad %||% 99) <= emc, logical(1)))
+    # `descendientes_menores_o_disc_rentas_max: R`: en descendientes_min/max solo cuentan los
+    # menores de edad o con discapacidad cuyas rentas anuales (`rentas_propias`) no pasan de R
+    # (Asturias, art. 12.2: hijos menores, o mayores con discapacidad, con rentas <= 8.000 €)
+    dmr <- g(d, "descendientes_menores_o_disc_rentas_max")
+    desc_n <- if (is.null(dmr)) desc else Filter(function(h)
+      ((h$edad %||% 99) < 18 || !identical(h$discapacidad %||% "no", "no")) && (h$rentas_propias %||% 0) <= dmr, desc)
+    nd <- if (is.null(emc)) length(desc_n) else sum(vapply(desc_n, function(h) (h$edad %||% 99) <= emc, logical(1)))
     # `descendientes_sin_deduccion: <id>`: no cuentan los descendientes que dan derecho a
     # la deducción <id> de la misma lista, si esta pasa sus puertas (C. Valenciana, art.
     # 4.Uno.aa: los incrementos por despoblamiento son incompatibles con los de nacimiento)
@@ -369,7 +381,7 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
       d2 <- Find(function(x) identical(g(x, "id"), sd), da$lista)
       if (!is.null(d2) && pasa_puertas(d2)) {
         v2 <- g(d2, "anios_ventana") %||% 1
-        nd <- sum(vapply(desc, function(h) !((h$edad %||% 99) <= v2 - 1 || isTRUE(h$nacido_en_ejercicio)),
+        nd <- sum(vapply(desc_n, function(h) !((h$edad %||% 99) <= v2 - 1 || isTRUE(h$nacido_en_ejercicio)),
                          logical(1)))
       }
     }
@@ -547,7 +559,13 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
         if (!is.null(lim)) lim <- max(0, lim - inc_g)
         val <- min(val, max(0, base * porc - inc_g))
       }
-      if (!is.null(lim)) val <- min(val, lim)
+      # `limite_por_declarante_en_conjunta`: en conjunta, el límite vale para cada cónyuge que
+      # cumple los requisitos personales, sobre su propio gasto (Asturias, art. 14 sexdecies:
+      # «para cada uno de ellos y no por declaración»)
+      if (isTRUE(g(d, "limite_por_declarante_en_conjunta")) && es_conj && !is.null(lim))
+        val <- min(val, sum(vapply(ambito, function(p) if (pasa_personales(d, p))
+          min(porc * (p[[campo]] %||% 0), lim) else 0, numeric(1))))
+      if (!is.null(lim) && !(isTRUE(g(d, "limite_por_declarante_en_conjunta")) && es_conj)) val <- min(val, lim)
       tpc <- g(d, "limite_pct_cuota_autonomica")
       if (!is.null(tpc) && !is.na(cuota_integra_autonomica))
         val <- min(val, cuota_integra_autonomica * tpc)
@@ -682,6 +700,15 @@ deducciones_autonomicas <- function(hogar, P, rentas, modo = "individual", base_
                           (a$convivencia_meses %||% 12) >= 6, ascendientes(hogar))
       nucleo <- c(decs, descendientes_con_minimo(), asc_min)
       val <- sum(vapply(nucleo, function(p) isTRUE(p[[fl]]), logical(1))) * (g(d, "importe") %||% 0)
+      # `propio_sin_prorrateo: true` (con `prorratea_progenitores: false`): el contribuyente cuenta
+      # a sí mismo, y a su cónyuge solo en conjunta (los del ámbito); su flag no se reparte, solo
+      # el de los descendientes y ascendientes, a partes iguales entre los progenitores que
+      # declaran por separado (Asturias, art. 14 novodecies)
+      if (isTRUE(g(d, "propio_sin_prorrateo"))) {
+        nf <- function(l) sum(vapply(l, function(p) isTRUE(p[[fl]]), logical(1)))
+        val <- (nf(ambito) + nf(c(descendientes_con_minimo(), asc_min)) / (if (ind_compartido) n_prog else 1)) *
+          (g(d, "importe") %||% 0)
+      }
 
     } else if (identical(tipo, "fija_por_familiar_discapacidad")) {
       # `importe` por cada descendiente o ascendiente que da derecho al mínimo por
