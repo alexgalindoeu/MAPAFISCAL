@@ -30,6 +30,7 @@ import { alternativasIrpf, conAlternativas } from "./seo_i18n.mjs";
 import { paginaSueldoMensual, RUTA_SUELDO_MENSUAL } from "./seo_sueldo_mensual.mjs";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
 import { paginasRescate } from "./seo_rescate.mjs";
+import { paginasPensiones } from "./seo_pensiones.mjs";
 import { paginasComparadores } from "./seo_comparadores.mjs";
 import { paginasConjuntaPagadores, CARPETAS_CONJUNTA } from "./seo_conjunta.mjs";
 import { paginasDevuelve } from "./seo_devuelve.mjs";
@@ -526,6 +527,8 @@ export function generar({ conGit = false } = {}) {
   // «Sueldo al mes»: una sola página con la tabla de brutos entre 12 y 14 (motor JS)
   pagina(RUTA_SUELDO_MENSUAL, paginaSueldoMensual({ ejercicio: sueldoNeto.ejercicio, generado: sueldoNeto.generado }));
   for (const g of paginasRescate(territorios.generado)) pagina(g.ruta, g.html);
+  // Pensiones netas (docs/13): todas noindex, follow y fuera del sitemap (no entran en `urls`).
+  for (const g of paginasPensiones(territorios.generado)) ficheros.set(g.ruta.slice(1) + "index.html", g.html);
   // Comparar dos ofertas, el mismo sueldo en dos ejercicios y el tipo marginal real (motor JS)
   for (const g of paginasComparadores(territorios.generado)) pagina(g.ruta, g.html);
   for (const g of paginasConjuntaPagadores(territorios.generado)) pagina(g.ruta, g.html);
@@ -608,6 +611,7 @@ export function huerfanas(ficheros) {
   recorrer("guias");
   recorrer("sueldo-neto");
   recorrer("rescate-plan-pensiones");
+  recorrer("pensiones-netas");
   for (const c of CARPETAS_CONJUNTA) recorrer(c);
   recorrer("cuanto-me-devuelve");
   recorrer("glosario");
