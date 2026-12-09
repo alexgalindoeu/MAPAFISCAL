@@ -419,18 +419,60 @@ deduccion_obtencion_rendimientos_trabajo:
 # 11. DEDUCCIONES "IMPROPIAS" (pueden generar devolución) — arts. 81, 81 bis
 # -----------------------------------------------------------------------------
 deduccion_maternidad:
-  norma: "Art. 81 LIRPF"
-  estado: provisional
-  importe_anual: 1200
+  norma: "Art. 81 LIRPF (redacción de la Ley 31/2022, en vigor desde el 1-1-2023) y art. 60 RIRPF (RD 439/2007)"
+  fuente: "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81 y https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a60"
+  # Art. 81.1: «podrán minorar la cuota diferencial de este Impuesto hasta en 1.200 euros anuales por
+  #   cada hijo menor de tres años hasta que el menor alcance los tres años de edad».
+  # Art. 81.2: «se podrá incrementar hasta en 1.000 euros adicionales cuando el contribuyente que tenga
+  #   derecho a la misma hubiera satisfecho en el período impositivo gastos de custodia del hijo menor
+  #   de tres años en guarderías o centros de educación infantil autorizados». «En el período impositivo
+  #   en que el hijo menor cumpla tres años, el incremento [...] podrá resultar de aplicación respecto de
+  #   los gastos incurridos con posterioridad al cumplimiento de dicha edad hasta el mes anterior a aquel
+  #   en el que pueda comenzar el segundo ciclo de educación infantil» (septiembre: hasta agosto).
+  # Art. 81.3: «se calculará de forma proporcional al número de meses del periodo impositivo
+  #   posteriores al momento en el que se cumplen los requisitos»; «la deducción correspondiente al mes
+  #   en el que se cumpla el período de cotización de 30 días [...] se incrementará en 150 euros»; el
+  #   incremento por guardería «tendrá como límite el importe total del gasto efectivo no subvencionado
+  #   satisfecho en dicho período a la guardería o centro educativo en relación con ese hijo».
+  # Art. 60.2 RIRPF: «La determinación de los hijos se realizará de acuerdo con su situación el último
+  #   día de cada mes» y «se computará el mes correspondiente al momento en el que se cumplan los
+  #   requisitos». Sin límite de cotizaciones desde 2023. El abono anticipado (art. 81.4) no cambia la
+  #   deducción. No modelado: adopción o acogimiento de un menor de más de 3 años (se toma la edad) y
+  #   los meses con complemento de ayuda para la infancia del IMV (excluidos por el art. 81.3).
+  estado: confirmado
+  importe_anual: 1200                  # 100 € por mes con derecho
   edad_maxima_hijo: 3
-  incremento_guarderia: 1000
+  incremento_mes_cotizacion: 150       # alta posterior al nacimiento: mes en que se cumplen 30 días cotizados
+  incremento_guarderia: 1000           # anual por hijo, prorrateado por meses (art. 81.3)
+  ultimo_mes_guarderia_cumple_3: 8     # agosto: el segundo ciclo de educación infantil empieza en septiembre
 
 deduccion_familia_numerosa_y_discapacidad_cargo:
-  norma: "Art. 81 bis LIRPF"
-  estado: provisional
+  norma: "Art. 81 bis LIRPF y art. 60 bis RIRPF (RD 439/2007)"
+  fuente: "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81 bis) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60 bis), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81bis; BOE-A-2003-21052 (Ley 40/2003, arts. 2 y 4: número mínimo de hijos); AEAT Manual Práctico Renta 2025, cap. 18, «Prorrateo, cálculo del importe y límite de las deducciones»"
+  # Art. 81 bis.1: «a) Por cada descendiente con discapacidad con derecho a la aplicación del mínimo
+  #   por descendientes [...] hasta 1.200 euros anuales. b) Por cada ascendiente con discapacidad con
+  #   derecho a la aplicación del mínimo por ascendientes [...] hasta 1.200 euros anuales. c) Por ser un
+  #   ascendiente [...] que forme parte de una familia numerosa [...] hasta 1.200 euros anuales. En caso
+  #   de familias numerosas de categoría especial, esta deducción se incrementará en un 100 por ciento»;
+  #   «se incrementará hasta en 600 euros anuales por cada uno de los hijos [...] que exceda del número
+  #   mínimo de hijos exigido»; «d) Por el cónyuge no separado legalmente con discapacidad, siempre que
+  #   no tenga rentas anuales, excluidas las exentas, superiores a 8.000 euros».
+  # Derecho: alta en la Seguridad Social o mutualidad, o prestaciones de desempleo o pensiones.
+  # «Cuando dos o más contribuyentes tengan derecho [...] su importe se prorrateará entre ellos por
+  #   partes iguales».
+  # Art. 81 bis.2: «se calcularán de forma proporcional al número de meses en que se cumplan de forma
+  #   simultánea los requisitos [...] y tendrán como límite para cada una de las deducciones [...] las
+  #   cotizaciones y cuotas totales a la Seguridad Social y Mutualidades devengadas»; los incrementos de
+  #   la letra c) «no se tendrán en cuenta a efectos del límite»; el límite no se aplica a quien cobra
+  #   prestaciones o pensiones (art. 60 bis.1 RIRPF). El motor aplica el límite solo si se informan las
+  #   cotizaciones totales (`cotizaciones_totales_81bis`). No modelado: el ascendiente separado con dos
+  #   hijos sin anualidades por alimentos (letra c, segundo supuesto) ni la cesión (art. 60 bis.5).
+  estado: confirmado
   familia_numerosa_general: 1200
   familia_numerosa_especial: 2400
-  incremento_por_hijo_adicional: 600     # a partir del 4º (general) / 6º (especial)
+  incremento_por_hijo_adicional: 600
+  minimo_hijos_general: 3              # art. 2 Ley 40/2003: tres o más hijos
+  minimo_hijos_especial: 5             # art. 4 Ley 40/2003: cinco o más hijos
   ascendiente_o_descendiente_discapacidad: 1200
   conyuge_discapacidad: 1200
   rentas_conyuge_maximas: 8000

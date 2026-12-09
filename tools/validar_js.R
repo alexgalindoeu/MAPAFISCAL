@@ -5,7 +5,7 @@ source("R/cargar.R"); irpfsim_cargar(".")
 # Cada caso: función que devuelve list(js = <hogar en forma JS>, hogar = <irpfsim_hogar>)
 casos <- list()
 add <- function(id, territorio, uf, fnum, miembros_r, miembros_js, municipio = NULL, despoblada = FALSE,
-                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE, nivel = "riesgo") {
+                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE, nivel = "riesgo", meses_fn = NULL) {
   h <- nuevo_hogar(id, territorio, miembros_r, ejercicio, tipo_unidad_familiar = uf, familia_numerosa = fnum,
                    municipio_habitantes = municipio, zona_despoblada = despoblada,
                    familia_numerosa_reciente = fn_reciente, titulo_monoparental = titulo_mono,
@@ -18,6 +18,7 @@ add <- function(id, territorio, uf, fnum, miembros_r, miembros_js, municipio = N
   if (fn_reciente) js$familiaNumerosaReciente <- TRUE
   if (titulo_mono != "no") js$tituloMonoparental <- titulo_mono
   if (parto_multiple) js$partoMultiple <- TRUE
+  if (!is.null(meses_fn)) { h$meses_familia_numerosa <- meses_fn; js$mesesFamiliaNumerosa <- meses_fn }
   casos[[id]] <<- list(js = js, liq = liquidar(h))
 }
 
@@ -1873,6 +1874,33 @@ clc("cl100_disc_residencia", list(dcl(list(usuario_residencia_publica = TRUE), e
     uf = "biparental")
 clc("cl100_gemelos_2026", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)), ej = 2026)
 
+# Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
+# (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge
+add("mat81_nacido_mayo_guarderia", "ES-MD", "monoparental", "no",
+    list(persona("d1","declarante",33, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)),
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$mes_nacimiento <- 5; h$gastos_guarderia <- 900; h$meses_guarderia <- 4; h}),
+    list(list(id="d1",rol="declarante",edad=33, trabajo=list(dinerarias=24000,cotizacionesSs=1524)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, mesNacimiento=5, gastosGuarderia=900, mesesGuarderia=4)))
+add("mat81_alta_posterior_cumple3_cl", "ES-CL", "biparental", "no",
+    list({d <- persona("d1","declarante",31, trabajo=list(dinerarias=18000, cotizaciones_ss=1143)); d$mes_requisito_maternidad <- 2; d},
+         persona("d2","conyuge",34, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
+         {h <- persona("h1","descendiente",3); h$mes_nacimiento <- 6; h$gastos_guarderia <- 2500; h},
+         persona("h2","descendiente",1)),
+    list(list(id="d1",rol="declarante",edad=31, trabajo=list(dinerarias=18000,cotizacionesSs=1143), mesRequisitoMaternidad=2),
+         list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=26000,cotizacionesSs=1651)),
+         list(id="h1",rol="descendiente",edad=3, mesNacimiento=6, gastosGuarderia=2500),
+         list(id="h2",rol="descendiente",edad=1)))
+add("fn81bis_meses_limite", "ES-AN", "biparental", "general",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d$cotizaciones_totales_81bis <- 400; d},
+         persona("d2","conyuge",44, discapacidad="33_64"),
+         persona("h1","descendiente",14), persona("h2","descendiente",12), persona("h3","descendiente",9),
+         persona("h4","descendiente",6, discapacidad="33_64"),
+         persona("a1","ascendiente",80, discapacidad="65_mas", rentas_propias=9500)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), cotizacionesTotales81bis=400),
+         list(id="d2",rol="conyuge",edad=44, discapacidad="33_64"),
+         list(id="h1",rol="descendiente",edad=14), list(id="h2",rol="descendiente",edad=12), list(id="h3",rol="descendiente",edad=9),
+         list(id="h4",rol="descendiente",edad=6, discapacidad="33_64"),
+         list(id="a1",rol="ascendiente",edad=80, discapacidad="65_mas", rentasPropias=9500)), meses_fn = 9)
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
