@@ -4586,11 +4586,9 @@ territorios:
           # imponibles de los declarantes, de los descendientes con mínimo (como Madrid, art. 14) y,
           # en conjunta, de la UF. Aproximación: un miembro de la UF conjunta sin derecho al mínimo
           # (distinto de los declarantes) no se suma.
-          # Se deja `provisional` a propósito: está verificada, pero al pasar a `confirmado` el
-          # generador SEO publicaría una ficha nueva (/irpf/comunidad-valenciana/deducciones/
-          # contribuyentes-con-dos-o-mas-descendientes/) y esta PR no puede añadir URLs al sitemap.
-          # Para confirmarla basta cambiar este estado y regenerar.
-          estado: provisional
+          # Confirmada (09-12-2026). Su ficha SEO va con noindex y fuera del sitemap
+          # (FICHAS_NOINDEX en tools/generar_paginas_seo.mjs).
+          estado: confirmado
           tipo: porcentaje_cuota_autonomica
           porcentaje: 0.10
           sobre_cuota_liquida_autonomica: true

@@ -41,6 +41,12 @@ import { paginasGlosario, enlazarGlosario, HUB_GLOSARIO } from "./seo_glosario.m
 import { paginasVivienda, PAGINAS_VIVIENDA, HUB_VIVIENDA } from "./seo_vivienda.mjs";
 import { paginasForal, enlacesSuiteForal, enlacesVascos, escalasAhorro, ejemploPasoAPaso, normaDelTerritorio, fuenteDelTerritorio, rasgoForalDe, paramsForal, BOLETIN, rentaForal, enlaceCalculadora, enlacesIndiceForal } from "./seo_foral.mjs";
 
+// Fichas de deducción nuevas que se escriben con noindex y fuera del sitemap (orden del dueño,
+// 09-12-2026): se enlazan desde la página del territorio, pero no se ofrecen a Google.
+const FICHAS_NOINDEX = new Set([
+  "/irpf/comunidad-valenciana/deducciones/contribuyentes-con-dos-o-mas-descendientes/"
+]);
+
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const motor = createRequire(import.meta.url)(join(RAIZ, "web", "js", "irpfsim.js"));
 const WEB = join(RAIZ, "web");
@@ -484,7 +490,8 @@ export function generar({ conGit = false } = {}) {
       pagina(`/irpf/${SLUG[codigo]}/`, tr.length ? conAlternativas(html, { es: `/irpf/${SLUG[codigo]}/`, traducciones: tr, sitio: SITIO }) : html); }
     const p = ded.find(x => x.ruta === `/irpf/${SLUG[codigo]}/deducciones/`);
     if (p) pagina(p.ruta, p.html);
-    for (const f of porDeduccion.filter(x => x.codigo === codigo)) pagina(f.ruta, f.html);
+    for (const f of porDeduccion.filter(x => x.codigo === codigo))
+      FICHAS_NOINDEX.has(f.ruta) ? ficheros.set(f.ruta.replace(/^\//, "") + "index.html", noindex(f.html)) : pagina(f.ruta, f.html);
   }
   pagina("/irpf/", enlazarGlosario(paginaIndiceTerritorios()));
   for (const s of comparativas.salarios) pagina(`/comparar-sueldo/${s}/`, paginaSalario(s));

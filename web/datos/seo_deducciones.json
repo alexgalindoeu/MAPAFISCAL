@@ -4134,6 +4134,27 @@
      ]
     },
     {
+     "titulo": "Por contribuyentes con dos o más descendientes",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html",
+     "boe": [
+      "BOE-A-1998-8202"
+     ],
+     "normas": [
+      "Art. 4.Uno.t) Ley 13/1997"
+     ],
+     "supuestos": [
+      {
+       "id": "dos_o_mas_descendientes",
+       "norma": "Art. 4.Uno.t) Ley 13/1997",
+       "tipo": "porcentaje_cuota_autonomica",
+       "porcentaje": 0.1,
+       "sobre_cuota_liquida_autonomica": true,
+       "descendientes_con_minimo_min": 2,
+       "base_max_progenitores_descendientes": 30000
+      }
+     ]
+    },
+    {
      "titulo": "Por residir habitualmente en un municipio en riesgo de despoblamiento",
      "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/residir-habitualmente-municipio-riesgo-despoblamiento.html",
      "boe": [

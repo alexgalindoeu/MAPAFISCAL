@@ -6677,7 +6677,7 @@
       "id": "dos_o_mas_descendientes",
       "norma": "Art. 4.Uno.t) Ley 13/1997",
       "fuente": "Art. 4.Uno.t) Ley 13/1997, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por contribuyentes con dos o más descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/contribuyentes-dos-descendientes.html) Art. 4.Uno.t): «el 10 % del importe de la cuota íntegra autonómica, en tributación individual o conjunta, una vez deducidas de la misma las minoraciones para determinar la cuota líquida autonómica, excluida la presente deducción [...] Que la suma de las siguientes bases imponibles no sea superior a 30.000 euros: a) Las de los contribuyentes que tengan derecho, por los mismos descendientes, a la aplicación del mínimo por descendientes. b) Las de los propios descendientes que dan derecho al citado mínimo.»",
-      "estado": "provisional",
+      "estado": "confirmado",
       "tipo": "porcentaje_cuota_autonomica",
       "porcentaje": 0.1,
       "sobre_cuota_liquida_autonomica": true,
