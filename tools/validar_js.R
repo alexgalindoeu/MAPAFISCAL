@@ -782,6 +782,16 @@ add("cl_cuidado_hijos", "ES-CL", "monoparental", "no",
     list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=18000,cotizacionesSs=1143),
               gastosEmpleadaHogar=2000, gastosEscuelaInfantilCyl=3000, alquilerViviendaPagos=4000),
          list(id="h1",rol="descendiente",edad=2)))
+# CyL, escuela infantil (art. 5.1.b): al límite de 1.320 € y al gasto se les resta el incremento estatal
+# por guardería (art. 81.2). Guardería 800 € -> incremento 800: límite 520; con gasto 3.000 -> 520,
+# con gasto 1.000 -> tope del gasto efectivo 1.000 - 800 = 200
+for (g in c(3000, 1000)) {
+  add(paste0("cl_escuela_inc_", g), "ES-CL", "monoparental", "no",
+      list({p <- persona("d1","declarante",34, trabajo=list(dinerarias=18000, cotizaciones_ss=1143)); p$gastos_escuela_infantil_cyl <- g; p},
+           {h <- persona("h1","descendiente",2); h$gastos_guarderia <- 800; h}),
+      list(list(id="d1",rol="declarante",edad=34, trabajo=list(dinerarias=18000,cotizacionesSs=1143), gastosEscuelaInfantilCyl=g),
+           list(id="h1",rol="descendiente",edad=2, gastosGuarderia=800)))
+}
 # CLM: familia numerosa especial con discapacidad (900), guardería el año en que cumple 3
 # (250) y alquiler de joven con la base menos el mínimo por descendientes (art. 9.3.b)
 add("cm_fn_alquiler", "ES-CM", "monoparental", "especial",
@@ -1637,8 +1647,14 @@ rap("rap_cb", "ES-CB", list(obras_mejora_vivienda_cb = 3000, donativos_fundacion
                             inversion_nueva_creacion = 4000, inversion_economia_social = 3000))
 rap("rap_cm", "ES-CM", list(donativos_cooperacion_social_cm = 1000, donativos_investigacion = 500, donativos_patrimonio_cultural = 500,
                             inversion_nueva_creacion = 5000, inversion_economia_social = 4000))
-rap("rap_cl", "ES-CL", list(inversion_nueva_creacion = 4000, donativos_fundaciones_cyl = 1000, donativos_investigacion = 500,
-                            adquisicion_vehiculo_electrico = 10000), bruto = 20000)
+rap("rap_cl", "ES-CL", list(inversion_nueva_creacion = 4000, empleo_incremento_plantilla = 1, donativos_fundaciones_cyl = 1000,
+                            donativos_investigacion = 500, adquisicion_vehiculo_electrico = 10000), bruto = 20000)
+# CyL art. 8.3: inversión computable = 100.000 € por persona/año de plantilla (0,3 -> 30.000 -> 6.000 €), sin empleo no hay deducción
+rap("rap_cl_empleo_parcial", "ES-CL", list(inversion_nueva_creacion = 80000, empleo_incremento_plantilla = 0.3))
+rap("rap_cl_sin_empleo", "ES-CL", list(inversion_nueva_creacion = 20000))
+# CyL art. 9.g: valor de adquisición máximo de 40.000 € (45.000 -> sin deducción; 26.000 -> 3.900 €)
+rap("rap_cl_vehiculo_excede", "ES-CL", list(adquisicion_vehiculo_electrico = 45000))
+rap("rap_cl_vehiculo_26000", "ES-CL", list(adquisicion_vehiculo_electrico = 26000))
 rap("rap_ct", "ES-CT", list(intereses_prestamo_master_agaur = 800, donativos_ecologicos = 1000))
 rap("rap_ex", "ES-EX", list(inversion_nueva_creacion = 5000, donativos_cultura_deporte = 1000))
 rap("rap_ga", "ES-GA", list(gastos_alta_internet = 400, inversion_nueva_creacion = 5000, donativos_investigacion = 1000))

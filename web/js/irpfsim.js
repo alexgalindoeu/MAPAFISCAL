@@ -612,6 +612,12 @@
         }
         // pagos_min_pct_base_imponible: el gasto tiene que superar ese % de 0435 + 0460 (Madrid, art. 8)
         if (d.pagos_min_pct_base_imponible != null && !(base > num(d.pagos_min_pct_base_imponible) * baseImp)) base = 0;
+        // valor_max_base: si el valor supera ese importe no hay deducción (CyL, art. 9.g: vehículo de 40.000 €)
+        if (d.valor_max_base != null && base > d.valor_max_base) base = 0;
+        // base_maxima_por_unidad: la base no pasa de la suma de importe x campo en el ámbito (CyL, art. 8.3: empleos creados)
+        if (d.base_maxima_por_unidad != null)
+          base = Math.min(base, Object.entries(d.base_maxima_por_unidad).reduce((s, [c, imp]) =>
+            s + num(imp) * ambito.reduce((t, p) => t + num(p[camelize(c)]), 0), 0));
         if (d.base_maxima != null) base = Math.min(base, d.base_maxima);
         // base_max_pct_base_liquidable: p. ej. donativos, 10 % de la base liquidable
         if (d.base_max_pct_base_liquidable != null) base = Math.min(base, d.base_max_pct_base_liquidable * baseTotal);
@@ -635,6 +641,13 @@
         if (d.limite_por_hijo_adicional != null && limC != null) {
           limC += Math.max(0, desc.length - 1) * d.limite_por_hijo_adicional;
           if (indCompartido) limC /= nProg;
+        }
+        // minora_incremento_guarderia_estatal: se resta el incremento de la deducción estatal por maternidad
+        // (art. 81.2) del límite y de la deducción, con el tope del gasto efectivo (CyL, art. 5.1)
+        if (d.minora_incremento_guarderia_estatal) {
+          const incG = maternidadEstatal(hogar, P, modo, declaranteId).incrementoGuarderia;
+          if (limC != null) limC = Math.max(0, limC - incG);
+          val = Math.min(val, Math.max(0, base * num(d.porcentaje) - incG));
         }
         if (limC != null) val = Math.min(val, limC);
         if (d.limite_pct_cuota_autonomica != null && cuotaIntegraAut != null && !Number.isNaN(cuotaIntegraAut))
@@ -815,6 +828,22 @@
   }
   const camelize = s => s.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 
+  // Deducción por maternidad (art. 81 LIRPF) del declarante que se liquida: si aplica, su importe y el
+  // incremento por guardería (art. 81.2), que la deducción de Castilla y León (art. 5.1) resta de la suya
+  function maternidadEstatal(hogar, P, modo, declaranteId) {
+    const dm = P.estatal.deduccion_maternidad;
+    const decs = hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge");
+    const indCompartido = modo !== "conjunta" && decs.length > 1 && declaranteId != null;
+    const trabaja = m => !!(m.trabajo || m.actividades);
+    const hijosMenores3 = hogar.miembros.filter(m => m.rol === "descendiente" && m.edad < 3).length;
+    const titular = decs.find(trabaja);
+    const madreTrabaja = indCompartido ? !!titular && titular.id === declaranteId : decs.some(trabaja);
+    if (!(hijosMenores3 > 0 && madreTrabaja)) return { aplica: false, importe: 0, incrementoGuarderia: 0 };
+    const guarderia = hogar.miembros.reduce((s, m) => s + num(m.gastosGuarderia), 0);
+    const inc = guarderia > 0 ? Math.min(guarderia, dm.incremento_guarderia * hijosMenores3) : 0;
+    return { aplica: true, importe: hijosMenores3 * dm.importe_anual + inc, incrementoGuarderia: inc };
+  }
+
   // Deducciones "impropias" (maternidad, familia numerosa, discapacidad a cargo)
   function deduccionesImpropias(hogar, P, modo, declaranteId) {
     const e = P.estatal; const detalle = {}; let total = 0;
@@ -823,17 +852,9 @@
     const decs = hogar.miembros.filter(m => m.rol === "declarante" || m.rol === "conyuge");
     const indCompartido = modo !== "conjunta" && decs.length > 1 && declaranteId != null;
     const trabaja = m => !!(m.trabajo || m.actividades);
-    const hijosMenores3 = desc.filter(d => d.edad < 3).length;
     // maternidad: una sola vez, al primer progenitor con actividad (el motor no registra el sexo)
-    const titular = decs.find(trabaja);
-    const madreTrabaja = indCompartido ? !!titular && titular.id === declaranteId : decs.some(trabaja);
-    if (hijosMenores3 > 0 && madreTrabaja) {
-      const dm = e.deduccion_maternidad;
-      let val = hijosMenores3 * dm.importe_anual;
-      const guarderia = hogar.miembros.reduce((s, m) => s + num(m.gastosGuarderia), 0);
-      if (guarderia > 0) val += Math.min(guarderia, dm.incremento_guarderia * hijosMenores3);
-      detalle.maternidad = red2(val); total += val;
-    }
+    const mat = maternidadEstatal(hogar, P, modo, declaranteId);
+    if (mat.aplica) { detalle.maternidad = red2(mat.importe); total += mat.importe; }
     if (hogar.familiaNumerosa && hogar.familiaNumerosa !== "no") {
       const df = e.deduccion_familia_numerosa_y_discapacidad_cargo;
       let val = hogar.familiaNumerosa === "especial" ? df.familia_numerosa_especial : df.familia_numerosa_general;
