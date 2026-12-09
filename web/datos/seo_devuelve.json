@@ -73,11 +73,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "cuidado_descendientes_hasta_25",
+      "titulo": "Por el cuidado de descendientes o adoptados de hasta 25 años de edad"
+     }
     ],
     "ahorro": {
-     "20000": 1008.8,
-     "35000": 1008.8,
+     "20000": 1608.8,
+     "35000": 1608.8,
      "60000": 1008.8
     }
    },

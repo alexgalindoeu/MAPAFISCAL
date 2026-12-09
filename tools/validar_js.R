@@ -1599,11 +1599,45 @@ add("as_equiparada_alquiler_concejo", "ES-AS", "monoparental", "no",
 # en conjunta y celíaca (propio sin prorrateo, hijo a partes iguales)
 add("as_mono_art12_alquiler", "ES-AS", "monoparental", "no",
     list(persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000),
-         persona("h1","descendiente",10, rentas_propias=9000),
+         persona("h1","descendiente",10, rentas_propias=7000),
          persona("h2","descendiente",22, discapacidad="33_64", rentas_propias=5000)),
     list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000),
-         list(id="h1",rol="descendiente",edad=10, rentasPropias=9000),
+         list(id="h1",rol="descendiente",edad=10, rentasPropias=7000),
          list(id="h2",rol="descendiente",edad=22, discapacidad="33_64", rentasPropias=5000)))
+# Asturias al 100 % (2026-12-09): art. 12 con custodia compartida (convivencia 0), hijo internado,
+# convivencia con un mayor con rentas <= 8.000 € y anualidades por alimentos exentas (base + 18.000 <= 45.000)
+add("as_mono_art12_extras", "ES-AS", "monoparental", "no",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000); d$anualidades_alimentos_exentas <- 18000; d},
+         persona("h1","descendiente",12, convivencia_meses=0),
+         {h <- persona("h2","descendiente",9, convivencia_meses=0); h$internado_centro <- TRUE; h},
+         persona("h3","descendiente",22, rentas_propias=5000)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000, anualidadesAlimentosExentas=18000),
+         list(id="h1",rol="descendiente",edad=12, convivenciaMeses=0),
+         list(id="h2",rol="descendiente",edad=9, convivenciaMeses=0, internadoCentro=TRUE),
+         list(id="h3",rol="descendiente",edad=22, rentasPropias=5000)))
+add("as_mono_art12_alimentos_no", "ES-AS", "monoparental", "no",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905), alquiler_vivienda_pagos=4000); d$anualidades_alimentos_exentas <- 20000; d$convive_otra_persona <- FALSE; d},
+         persona("h1","descendiente",10)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), alquilerViviendaPagos=4000, anualidadesAlimentosExentas=20000, conviveOtraPersona=FALSE),
+         list(id="h1",rol="descendiente",edad=10)))
+# Asturias al 100 %: gastos de 0 a 3 años en concejo en riesgo: hijo que cumple 3 en septiembre (9/12),
+# con 100 € de ayudas del Principado (1.000 x 9/12 - 100 = 650 > 600), y otro de 10 años (600 del art. 14 duodecies)
+add("as_guarderia_meses_ayudas", "ES-AS", "monoparental", "no",
+    list(persona("d1","declarante",35, trabajo=list(dinerarias=22000, cotizaciones_ss=1397)),
+         {h <- persona("h1","descendiente",3); h$gastos_guarderia <- 4000; h$mes_nacimiento <- 9; h$ayudas_principado_guarderia <- 100; h},
+         persona("h2","descendiente",10)),
+    list(list(id="d1",rol="declarante",edad=35, trabajo=list(dinerarias=22000,cotizacionesSs=1397)),
+         list(id="h1",rol="descendiente",edad=3, gastosGuarderia=4000, mesNacimiento=9, ayudasPrincipadoGuarderia=100),
+         list(id="h2",rol="descendiente",edad=10)), despoblada = TRUE)
+# Asturias al 100 %: gastos vitales en conjunta con cónyuges de tramos distintos (24 y 30 años: 2.000 + 1.500)
+add("as_vitales_tramos_distintos", "ES-AS", "biparental", "no",
+    list({d <- persona("d1","declarante",24, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d$gastos_vitales_joven <- 2500; d},
+         {d <- persona("d2","conyuge",30, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d$gastos_vitales_joven <- 3000; d}),
+    list(list(id="d1",rol="declarante",edad=24, trabajo=list(dinerarias=12000,cotizacionesSs=762), gastosVitalesJoven=2500),
+         list(id="d2",rol="conyuge",edad=30, trabajo=list(dinerarias=12000,cotizacionesSs=762), gastosVitalesJoven=3000)))
+add("as_vitales_edad_36", "ES-AS", "ninguna", "no",
+    list({d <- persona("d1","declarante",36, trabajo=list(dinerarias=25000, cotizaciones_ss=1587)); d$gastos_vitales_joven <- 1500; d}),
+    list(list(id="d1",rol="declarante",edad=36, trabajo=list(dinerarias=25000,cotizacionesSs=1587), gastosVitalesJoven=1500)))
 add("as_guarderia_concejo_30", "ES-AS", "monoparental", "no",
     list(persona("d1","declarante",35, trabajo=list(dinerarias=36000, cotizaciones_ss=2286)),
          {h <- persona("h1","descendiente",1); h$gastos_guarderia <- 4000; h}),

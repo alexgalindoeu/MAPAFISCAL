@@ -227,7 +227,8 @@ test_that("Asturias: gastos vitales de jóvenes — tramos por la edad a 31-12 (
   expect_equal(imp(31), c(0, 1500, 0))   # cumple 31 en el año: tuvo 30 y 31 -> 1.500
   expect_equal(imp(32), c(0, 0, 1000))
   expect_equal(imp(35), c(0, 0, 1000))
-  expect_equal(imp(36), c(0, 0, 0))      # la edad es la de la fecha del gasto: no modelado
+  expect_equal(imp(36), c(0, 0, 1000))   # cumple 36 en el año: tuvo 35 hasta el cumpleaños (el gasto que se indica es el hecho a esa edad)
+  expect_equal(imp(37), c(0, 0, 0))
   # conjunta, dos cónyuges de 24 y 25 años con 2.500 y 1.800 € de gastos: el límite de 2.000 vale para cada uno
   d1 <- persona("d1","declarante",24, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d1$gastos_vitales_joven <- 2500
   d2 <- persona("d2","conyuge",25, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d2$gastos_vitales_joven <- 1800
@@ -255,4 +256,71 @@ test_that("Asturias: enfermedad celíaca — uno mismo sin prorrateo, el cónyug
   # límite de base: 35.000 en individual / 45.000 en conjunta (suma de bases imponibles)
   d1 <- persona("d1","declarante",40, trabajo=list(dinerarias=45000, cotizaciones_ss=2857)); d1$enfermedad_celiaca <- TRUE
   expect_null(liquidar(nuevo_hogar("v","ES-AS", list(d1)))$deducciones_autonomicas$detalle$enfermedad_celiaca)
+})
+
+# --- Asturias al 100 % (2026-12-09), ver docs/03_casos_validacion.md ---
+test_that("Asturias: gastos vitales — en conjunta, cónyuges de tramos distintos suman cada uno su límite (art. 14 sexdecies)", {
+  d1 <- persona("d1","declarante",24, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d1$gastos_vitales_joven <- 2500
+  d2 <- persona("d2","conyuge",30, trabajo=list(dinerarias=12000, cotizaciones_ss=762)); d2$gastos_vitales_joven <- 3000
+  h <- nuevo_hogar("v","ES-AS", list(d1, d2), tipo_unidad_familiar="biparental")
+  d <- liquidar(h, modo="conjunta")$deducciones_autonomicas$detalle
+  expect_equal(d$gastos_vitales_hasta_25, 2000); expect_equal(d$gastos_vitales_26_30, 1500)   # 2.000 + 1.500
+  di <- liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  expect_equal(di$gastos_vitales_hasta_25, 2000)    # cada uno en lo suyo; el de 30 años en su declaración
+})
+
+test_that("Asturias: gastos de 0 a 3 años — meses del año en que cumple 3, ayudas del Principado e incompatibilidad hijo a hijo (art. 14 bis.4, 5 y 7)", {
+  mk <- function(hijos, despoblada = TRUE, sueldo = 22000) nuevo_hogar("v","ES-AS", c(list(persona("d1","declarante",35,
+    trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635)))), hijos),
+    tipo_unidad_familiar="monoparental", zona_despoblada=despoblada)
+  hijo <- function(id, edad, gasto = 0, mes = 0, ayuda = 0) { h <- persona(id,"descendiente",edad)
+    h$gastos_guarderia <- gasto; h$mes_nacimiento <- mes; h$ayudas_principado_guarderia <- ayuda; h }
+  det <- function(h) liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  # hijo de 2 años, 4.000 €: 30 % = 1.200 -> 1.000; menos 300 de ayudas = 700 (> 600 del art. 14 duodecies)
+  d <- det(mk(list(hijo("h1", 2, 4000, ayuda = 300))))
+  expect_equal(d$gastos_descendientes_0_3_concejos_despoblamiento, 700); expect_null(d$cuidado_descendientes_hasta_25)
+  # con 900 de ayudas: 100 < 600 -> la de hasta 25 años
+  d <- det(mk(list(hijo("h1", 2, 4000, ayuda = 900))))
+  expect_null(d$gastos_descendientes_0_3_concejos_despoblamiento); expect_equal(d$cuidado_descendientes_hasta_25, 600)
+  # hijo que cumple 3 en septiembre (9 meses): 1.000 x 9/12 = 750 (> 600)
+  expect_equal(det(mk(list(hijo("h1", 3, 4000, mes = 9))))$gastos_descendientes_0_3_concejos_despoblamiento, 750)
+  # cumple 3 en marzo: 1.000 x 3/12 = 250 < 600 -> 600 del art. 14 duodecies
+  d <- det(mk(list(hijo("h1", 3, 4000, mes = 3))))
+  expect_null(d$gastos_descendientes_0_3_concejos_despoblamiento); expect_equal(d$cuidado_descendientes_hasta_25, 600)
+  # sin informar el mes de nacimiento, con 3 años no hay deducción de guardería (como hasta ahora)
+  expect_null(det(mk(list(hijo("h1", 3, 4000))))$gastos_descendientes_0_3_concejos_despoblamiento)
+  # hijo a hijo: el de 2 años (1.000) y el de 10 (600 del art. 14 duodecies) -> 1.600, no 1.200 por totales
+  d <- det(mk(list(hijo("h1", 2, 4000), hijo("h2", 10))))
+  expect_equal(d$gastos_descendientes_0_3_concejos_despoblamiento, 1000); expect_equal(d$cuidado_descendientes_hasta_25, 600)
+  # fuera de esos concejos: 15 % x 4.000 = 600 -> 500, que no supera los 600 del art. 14 duodecies
+  d <- det(mk(list(hijo("h1", 2, 4000), hijo("h2", 10)), despoblada = FALSE))
+  expect_null(d[["gastos_descendientes_0_3"]]); expect_equal(d$cuidado_descendientes_hasta_25, 1200)
+})
+
+test_that("Asturias: monoparental — custodia compartida, internados, convivencia con otros descendientes, otra persona y anualidades exentas (art. 12)", {
+  mono <- function(hijos, sueldo = 30000, ...) { d1 <- persona("d1","declarante",45,
+      trabajo=list(dinerarias=sueldo, cotizaciones_ss=round(sueldo*0.0635)), ...)
+    nuevo_hogar("v","ES-AS", c(list(d1), hijos), tipo_unidad_familiar="monoparental") }
+  det <- function(h) liquidar(h, modo="individual")$deducciones_autonomicas$detalle
+  mono_ <- function(h) det(h)$familias_monoparentales
+  expect_equal(mono_(mono(list(persona("h1","descendiente",10)))), 500)
+  # custodia compartida (no convive al menos 6 meses con el contribuyente): no aplica (12.6)
+  expect_null(mono_(mono(list(persona("h1","descendiente",10, convivencia_meses=0)))))
+  # internado en un centro especializado sin convivir y a cargo: sí (12.2.c)
+  expect_equal(mono_(mono(list(persona("h1","descendiente",10, convivencia_meses=0, internado_centro=TRUE)))), 500)
+  # convivir con un hijo mayor sin derecho: se conserva si sus rentas son <= 8.000 € y se pierde si no (12.4)
+  expect_equal(mono_(mono(list(persona("h1","descendiente",10), persona("h2","descendiente",22, rentas_propias=5000)))), 500)
+  expect_null(mono_(mono(list(persona("h1","descendiente",10), persona("h2","descendiente",22, rentas_propias=9000)))))
+  # pero un hijo internado con rentas > 8.000 € no convive: no rompe nada
+  expect_equal(mono_(mono(list(persona("h1","descendiente",10), persona("h2","descendiente",22, rentas_propias=9000, convivencia_meses=0, internado_centro=TRUE)))), 500)
+  # convivir con otra persona ajena a los descendientes (12.1)
+  expect_null(mono_(mono(list(persona("h1","descendiente",10)), convive_otra_persona=TRUE)))
+  # base imponible 26.095 + anualidades por alimentos exentas: 18.000 -> 44.095 (sí); 20.000 -> 46.095 (no) (12.5)
+  expect_equal(mono_(mono(list(persona("h1","descendiente",10)), anualidades_alimentos_exentas=18000)), 500)
+  expect_null(mono_(mono(list(persona("h1","descendiente",10)), anualidades_alimentos_exentas=20000)))
+  # el alquiler al 30 % (art. 7.6) exige los mismos requisitos del art. 12
+  al <- function(h) det(h)$arrendamiento_vivienda_habitual_monoparental
+  expect_equal(al(mono(list(persona("h1","descendiente",10)), alquiler_vivienda_pagos=4000)), 1200)
+  expect_null(al(mono(list(persona("h1","descendiente",10, convivencia_meses=0)), alquiler_vivienda_pagos=4000)))
+  expect_null(al(mono(list(persona("h1","descendiente",10)), alquiler_vivienda_pagos=4000, anualidades_alimentos_exentas=20000)))
 })
