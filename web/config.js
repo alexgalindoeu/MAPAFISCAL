@@ -132,5 +132,5 @@ window.MAPAFISCAL_CONFIG = {
   // la sesión para ver cómo se usa la web. Va con su consentimiento en «denegado»: sin cookies
   // hasta que se acepte la analítica. La zona de la calculadora (resultados e importes) va
   // enmascarada con data-clarity-mask; en el panel de Clarity, «Enmascaramiento: estricto».
-  clarity: ""
+  clarity: "zqw6fkazbv"
 };
