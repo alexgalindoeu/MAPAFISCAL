@@ -88,6 +88,7 @@ export function plantillaCabecera({ seccionActiva = null, articulos = [] } = {})
   const etiqueta = seccionActiva ? "p" : "h1";
   return `<header class="df-cabecera">
   <div class="df-wrap">
+    <a class="df-volver" href="/">← Volver a Mapafiscal</a>
     <div class="df-cab-fila">
       <${etiqueta} class="df-nombre"><a href="/noticias/"><span class="df-dg" aria-hidden="true"></span>${NOMBRE}</a></${etiqueta}>
       <a class="df-cab-calc" href="/index.html#calculadora">Calcula tu IRPF</a>
