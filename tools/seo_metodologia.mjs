@@ -8,7 +8,7 @@ import { layout, jsonLdMigas, jsonLdArticulo, migasHtml, numeroCasos } from "./s
 export function paginaMetodologia(generado) {
   const n = numeroCasos();
   const titulo = "Metodología: cómo calcula Mapafiscal el IRPF";
-  const descripcion = `Cómo calcula Mapafiscal el IRPF: un motor de referencia en R, su versión web en JavaScript con paridad al céntimo en ${n} casos, parámetros con norma y fuente oficial y lo que todavía no cubre.`;
+  const descripcion = `Cómo calcula Mapafiscal el IRPF: motor de referencia en R, versión web con paridad al céntimo en ${n} casos y parámetros con norma y fuente oficial.`;
   const ruta = "/metodologia/";
   const migas = [["Inicio", "/"], ["Metodología", ruta]];
   const main = `

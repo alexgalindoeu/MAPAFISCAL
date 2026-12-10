@@ -127,8 +127,8 @@
     const P0 = await datos("datos-params", "datos/params.json");
     const y = new Date().getFullYear();
     if (P0.ejercicio === y) return P0;
-    try { return await datos("datos-params-" + y, "datos/params_" + y + ".json"); } catch (e) { /* el por defecto */ }
-    try { return await datos("datos-params-" + (P0.ejercicio + 1), "datos/params_" + (P0.ejercicio + 1) + ".json"); } catch (e) { return P0; }
+    if (!((P0.ejercicios && P0.ejercicios.publicados) || []).map(Number).includes(y)) return P0;   // no se pide un ejercicio sin publicar
+    try { return await datos("datos-params-" + y, "datos/params_" + y + ".json"); } catch (e) { return P0; }
   }
 
   let P = null;

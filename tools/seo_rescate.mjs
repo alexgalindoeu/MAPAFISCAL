@@ -82,7 +82,7 @@ function paginaTerritorio(P, terr, generado) {
   ${bloqueFaq(qs)}
   </div>`;
   const title = tituloQueQuepa(`Rescate plan de pensiones ${NOMBRE_CORTO[terr]} ${P.ejercicio}: cuánto tributa`, `Rescate plan de pensiones ${NOMBRE_CORTO[terr]} ${P.ejercicio}: IRPF`);
-  const description = `Rescatar ${euros(total)} del plan de pensiones en ${NOMBRE_CORTO[terr]} (${P.ejercicio}) sube el IRPF ${euros(r[r.mejor].extra)} con la mejor opción. Compara de una vez, renta o mixto. Calculadora gratis.`;
+  const description = `Rescatar ${euros(total)} del plan de pensiones en ${NOMBRE_CORTO[terr]} (${P.ejercicio}) sube el IRPF ${euros(r[r.mejor].extra)} con la mejor opción. Compara de una vez, renta o mixto.`;
   return { ruta, html: layout({ title, description, canonical: ruta, breadcrumb: migasHtml(migas), main, generado, ejercicio: P.ejercicio, css: ["/css/guias.css"],
     jsonld: [jsonLdMigas(migas), jsonLdFaq(qs)] }) };
 }

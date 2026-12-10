@@ -194,7 +194,7 @@ export const DICT = {
     // --- sueldo neto por territorio
     h1Sueldo: (B, a, EJ) => `Sou net de ${B} bruts ${a} (${EJ})`,
     titleSueldo: (B, aCurt, EJ, mes) => `Sou net ${B} ${aCurt} (${EJ}): ${mes}/mes`,
-    descSueldo: (B, a, neto, n12, n14, EJ) => `${B} bruts ${a} són ${neto} nets l'any ${EJ}: ${n12} al mes en 12 pagues o ${n14} en 14. Desglossament d'IRPF i Seguretat Social i comparació amb els 19 territoris.`,
+    descSueldo: (B, a, neto, n12, n14, EJ) => `${B} bruts ${a} són ${neto} nets l'any ${EJ}: ${n12} al mes en 12 pagues o ${n14} en 14. IRPF i Seguretat Social.`,
     intro: [
       (B, a, neto, n12, n14, EJ) => `Amb un sou de ${B} bruts l'any ${a}, et queden <b>${neto} nets</b>: ${n12} al mes en 12 pagues o ${n14} en 14 pagues.`,
       (B, a, neto, n12, n14, EJ) => `${B} bruts anuals es queden en <b>${neto} nets</b> ${a} el ${EJ}. Al mes són ${n14} si cobres 14 pagues i ${n12} si en cobres 12.`
@@ -315,7 +315,7 @@ export const DICT = {
     brutos: b => `${b} brutos`, ejercicio: "exercicio",
     h1Sueldo: (B, a, EJ) => `Soldo neto de ${B} brutos ${a} (${EJ})`,
     titleSueldo: (B, aCurt, EJ, mes) => `Soldo neto ${B} ${aCurt} (${EJ}): ${mes}/mes`,
-    descSueldo: (B, a, neto, n12, n14, EJ) => `${B} brutos ${a} son ${neto} netos ao ano en ${EJ}: ${n12} ao mes en 12 pagas ou ${n14} en 14. Desglose de IRPF e Seguridade Social e comparación cos 19 territorios.`,
+    descSueldo: (B, a, neto, n12, n14, EJ) => `${B} brutos ${a} son ${neto} netos ao ano en ${EJ}: ${n12} ao mes en 12 pagas ou ${n14} en 14. IRPF e Seguridade Social.`,
     intro: [
       (B, a, neto, n12, n14, EJ) => `Cun soldo de ${B} brutos ao ano ${a}, quedan <b>${neto} netos</b>: ${n12} ao mes en 12 pagas ou ${n14} en 14 pagas.`,
       (B, a, neto, n12, n14, EJ) => `${B} brutos anuais quedan en <b>${neto} netos</b> ${a} en ${EJ}. Ao mes son ${n14} se cobras 14 pagas e ${n12} se cobras 12.`

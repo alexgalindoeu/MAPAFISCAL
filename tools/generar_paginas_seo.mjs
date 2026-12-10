@@ -576,6 +576,29 @@ export function generar({ conGit = false } = {}) {
 ${urls.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${lastmod(u)}</lastmod><changefreq>monthly</changefreq><priority>${u.startsWith("/guias/") || u.startsWith(HUB_VIVIENDA) || u === "/irpf/" || u === HUB_GLOSARIO || u === HUB_AUTONOMOS ? "0.8" : "0.7"}</priority></url>`).join("\n")}
 </urlset>
 `);
+  // Un sitemap por tipo de página (Search Console filtra la indexación por sitemap) y un índice.
+  // sitemap.xml sigue completo: lo usan IndexNow y los tests.
+  const tipo = u => u.split("/")[1] || "portada";
+  const grupos = new Map([["portada", ["/"]]]);
+  for (const u of urls) { const t = tipo(u); if (!grupos.has(t)) grupos.set(t, []); grupos.get(t).push(u); }
+  // Los tipos con menos de 5 páginas van juntos a «general» (con la portada).
+  for (const [t, us] of [...grupos]) if (t !== "portada" && us.length < 5) { grupos.get("portada").push(...us); grupos.delete(t); }
+  grupos.set("general", grupos.get("portada")); grupos.delete("portada");
+  const fecha = u => u === "/" ? registro["index.html"].fecha : lastmod(u);
+  const indice = [];
+  for (const [t, us] of grupos) {
+    ficheros.set(`sitemaps/${t}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${us.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${fecha(u)}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+    indice.push(`<sitemap><loc>${SITIO}/sitemaps/${t}.xml</loc><lastmod>${us.map(fecha).sort().at(-1)}</lastmod></sitemap>`);
+  }
+  ficheros.set("sitemap_index.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indice.join("\n")}
+</sitemapindex>
+`);
   ficheros.set("robots.txt", robotsTxt());
   ficheros.set("llms.txt", llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA: PAGINAS_VIVIENDA, AUTONOMOS: aut, RANKING: ranking, IMAGENES: imagenes, ficheros, urls: [...urls] }));
   ficheros.set("llms-full.txt", llmsFullTxt({ ficheros, urls: [...urls] }));

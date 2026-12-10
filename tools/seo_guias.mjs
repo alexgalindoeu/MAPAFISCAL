@@ -245,7 +245,7 @@ function guiaEscala2024(g) {
   return pagina(g, { slug: "escala-irpf-2024", h1: "Escala del IRPF 2024: tramos y tipos estatales",
     titulo: "Escala IRPF 2024: tramos y tipos estatales",
     hub: `La escala estatal de 2024 tiene ${est.length} tramos, del ${pctTipo(est[0].tipo)} al ${pctTipo(ult.tipo)}: la misma que en 2025 y 2026, sin cambios desde 2021.`,
-    description: `Escala estatal del IRPF 2024: ${est.length} tramos del ${pctTipo(est[0].tipo)} al ${pctTipo(ult.tipo)}, igual que en 2025 y 2026 (art. 63.1.1.º LIRPF, sin cambios desde 2021). La parte autonómica depende de cada comunidad.`,
+    description: `Escala estatal del IRPF 2024: ${est.length} tramos del ${pctTipo(est[0].tipo)} al ${pctTipo(ult.tipo)}, igual que en 2025 y 2026 (art. 63.1.1.º LIRPF). La parte autonómica depende de cada comunidad.`,
     resumen: `la escala estatal del IRPF de 2024 tiene ${est.length} tramos, del <b>${pctTipo(est[0].tipo)}</b> al <b>${pctTipo(ult.tipo)}</b>, y es la misma que en 2025 y 2026. La parte autonómica depende de cada comunidad.`,
     cuerpo, faq, generado: g.generado });
 }
@@ -492,7 +492,7 @@ function guiaDonativos(g) {
     titulo: tituloQueQuepa(`Deducción por donativos y donaciones: ${pctTipo(l.tramo1_porcentaje)} de los primeros ${euros(l.tramo1_limite)}`, `Deducción por donativos: ${pctTipo(l.tramo1_porcentaje)} de los primeros ${euros(l.tramo1_limite)}`),
     resumen: `la deducción por donativos a ONG y fundaciones de la Ley 49/2002 es del <b>${pctTipo(l.tramo1_porcentaje)}</b> de los primeros ${eur(l.tramo1_limite)} donados al año y del <b>${pctTipo(l.resto_porcentaje)}</b> del resto (${pctTipo(l.resto_porcentaje_recurrente)} si es recurrente), con un límite del ${pctTipo(l.limite_base_liquidable_pct)} de la base liquidable. Donar ${eur(m150.x)} te rebaja el IRPF en <b>${eur(m150.rebaja)}</b> y donar ${eur(m500.x)}, en <b>${eur(m500.rebaja)}</b>.`,
     hub: `El ${pctTipo(l.tramo1_porcentaje)} de los primeros ${eur(l.tramo1_limite)} donados y el ${pctTipo(l.resto_porcentaje)} del resto (${pctTipo(l.resto_porcentaje_recurrente)} si es recurrente): ${eur(m150.x)} donados te deducen ${eur(m150.rebaja)} y ${eur(m500.x)}, ${eur(m500.rebaja)}.`,
-    description: `Deducción por donativos y donaciones en el IRPF: ${pctTipo(l.tramo1_porcentaje)} de los primeros ${euros(l.tramo1_limite)}, ${pctTipo(l.resto_porcentaje)} del resto (${pctTipo(l.resto_porcentaje_recurrente)} si es recurrente) y límite del ${pctTipo(l.limite_base_liquidable_pct)}. Ejemplos de ${eur(m150.x)} y ${eur(m500.x)}.`,
+    description: `Deducción por donativos en el IRPF: ${pctTipo(l.tramo1_porcentaje)} de los primeros ${euros(l.tramo1_limite)}, ${pctTipo(l.resto_porcentaje)} del resto (${pctTipo(l.resto_porcentaje_recurrente)} si es recurrente) y límite del ${pctTipo(l.limite_base_liquidable_pct)}. Ejemplos de ${eur(m150.x)} y ${eur(m500.x)}.`,
     cuerpo, faq, generado: g.generado });
 }
 
@@ -604,7 +604,7 @@ function guiaCalendario(g) {
     titulo: `Campaña de la renta: cuándo empieza y fechas (${c.ejercicio})`,
     resumen: `la declaración de la renta ${c.ejercicio} ${fue} <b>${rangoTxt}</b>; para domiciliar el pago, hasta el ${fecha(c.fin_domiciliacion)}, y el segundo plazo, hasta el ${fecha(f.segundo_plazo_hasta)}.${terminada ? ` La próxima campaña, la de la renta ${siguiente}, se presenta en ${siguiente + 1}; sus fechas aún no se han publicado en el BOE.` : ""}`,
     hub: `La renta ${c.ejercicio} ${fue} ${rangoTxt} (domiciliación hasta el ${fechaSinAnio(c.fin_domiciliacion)}; segundo plazo, hasta el ${fecha(f.segundo_plazo_hasta)}).${terminada ? ` Las fechas de la renta ${siguiente} aún no se han publicado.` : ""}`,
-    description: `Fechas de la declaración de la renta ${c.ejercicio}: del ${fechaSinAnio(c.inicio)} al ${fecha(c.fin)}; domiciliación hasta el ${fechaSinAnio(c.fin_domiciliacion)} y segundo plazo el ${fechaSinAnio(f.segundo_plazo_hasta)}. Próxima campaña y orden del BOE.`,
+    description: `Fechas de la renta ${c.ejercicio}: del ${fechaSinAnio(c.inicio)} al ${fecha(c.fin)}; domiciliación hasta el ${fechaSinAnio(c.fin_domiciliacion)} y segundo plazo el ${fechaSinAnio(f.segundo_plazo_hasta)}.`,
     cuerpo, faq, generado: g.generado });
 }
 
