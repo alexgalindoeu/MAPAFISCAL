@@ -40,6 +40,12 @@ test("Portada con artículos: principal con imagen y enlace, lista con miniatura
   assert.ok(!p.includes("Titular de prueba <y"), "el titular se escapa");
   assert.match(p, /Titular de prueba &lt;y escapado&gt;/);
   assert.equal((p.match(/<h1[ >]/g) || []).length, 1, "h1 único");
+  assert.match(p, /<title>El Diario Fiscal: noticias fiscales calculadas<\/title>/, "sin repetir la marca");
+  assert.match(p, /og:image" content="https:\/\/mapafiscal\.es\/img\/noticias\/x\.png"/);
+  assert.match(p, /twitter:image/);
+  assert.match(p, /"@type":"CollectionPage"/);
+  assert.match(p, /"position":2,"url":"https:\/\/mapafiscal\.es\/noticias\/segundo\/"/);
+  assert.match(p, /href="#contenido">Saltar al contenido/);
 });
 
 test("Sin bloques vacíos ni RSS visible", () => {
@@ -115,6 +121,7 @@ test("artículo: borradores fuera, y metadatos SEO/GEO alineados con lo visible"
   assert.match(h, /og:image" content="https:\/\/mapafiscal\.es\/img\/noticias\/x\.png"/);
   assert.match(h, /"@type":"NewsArticle"/);
   assert.match(h, /"@type":"FAQPage"/);
+  assert.match(h, /twitter:image" content="https:\/\/mapafiscal\.es\/img\/noticias\/x\.png"/);
   assert.doesNotMatch(h, /En resumen/, "sin recuadro visible «En resumen» (orden del dueño)");
   assert.match(h, /"abstract":"Sí, con cifra\."/);
   assert.match(h, /<th scope="row">1<\/th><td>2<\/td>/);
