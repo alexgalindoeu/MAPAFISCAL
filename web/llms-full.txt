@@ -1067,7 +1067,7 @@ Se reparte a partes iguales entre los progenitores que convivan con el hijo y te
 ## Cuánto desgrava un plan de pensiones: límite y ahorro por sueldo
 
 URL: https://mapafiscal.es/guias/plan-pensiones-desgravar/
-Actualizado el 2026-11-22
+Actualizado el 2026-12-10
 
 En resumen: un plan de pensiones desgrava hasta 1.500 € al año (límite de aportación propia, 10.000 € con plan de empleo); con un sueldo de 30.000 € en Madrid, aportar 1.500 € te ahorra 417 € de IRPF en 2026.
 
@@ -1405,7 +1405,7 @@ No, si en la venta no es tu vivienda habitual: la exención del art. 38.1 de la 
 ## Sueldo neto en 2026: de bruto a neto en los 19 territorios
 
 URL: https://mapafiscal.es/sueldo-neto/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-10
 
 Cuánto queda en neto de cada sueldo bruto, en 12 y en 14 pagas, tras el IRPF y la Seguridad Social del ejercicio 2026, en las 15 comunidades de régimen común, las tres diputaciones forales vascas y Navarra. Persona soltera, sin hijos, de 40 años (menor de 65), con contrato indefinido y sin otras rentas, en el ejercicio 2026. El neto es el que queda tras la declaración de la renta, no la retención de la nómina.
 
@@ -1550,7 +1550,7 @@ Se divide entre 15: 30.000 € son 2.000 € brutos por paga y unos 1.563,47 €
 ## Rescate del plan de pensiones 2026: cuánto tributa en cada comunidad
 
 URL: https://mapafiscal.es/rescate-plan-pensiones/
-Actualizado el 2026-12-07
+Actualizado el 2026-12-10
 
 El IRPF de cobrar tu plan de pensiones de una vez, como renta o de forma mixta. Con 60.000 € (la mitad aportada hasta 2006) y una pensión de 15.000 €, va de 16.333 € en Comunidad de Madrid a 17.749 € en Extremadura, eligiendo la mejor forma.
 
@@ -1569,6 +1569,64 @@ Si te jubilaste desde 2015, en el año de la jubilación o en los 2 siguientes. 
 ### ¿Qué conviene más: de una vez, como renta o mixto?
 
 Depende de cuánto tengas antes y después de 2007 y de tus otros ingresos. Rescatar de una vez concentra la renta en un año y sube el tipo, pero aprovecha la reducción; repartirlo baja el tipo de cada año. La forma mixta (lo anterior a 2007 en capital y el resto como renta) suele salir mejor cuando hay mucho aportado antes de 2007.
+
+## ¿Cuánto me ahorro aportando al plan de pensiones antes del 31 de diciembre? (2026)
+
+URL: https://mapafiscal.es/plan-de-pensiones-ahorro-fiscal/
+Actualizado el 2026-12-10
+
+Lo que aportes a tu plan de pensiones hasta el 31 de diciembre baja tu base imponible de 2026. ¿Cuánto IRPF te ahorra de verdad con tu sueldo y en tu comunidad, y hasta dónde puedes aportar?
+
+### ¿Cuánto me ahorro aportando 1.500 € al plan de pensiones?
+
+Depende de tu sueldo y de dónde vivas, porque la aportación baja tu base imponible y el ahorro es el IRPF que deja de pagarse. Con 35.000 € brutos, aportar 1.500 € en 2026 ahorra 417 € en Madrid; entre territorios, de 417 € a 488 €.
+
+### ¿Hasta cuándo puedo aportar para desgravar este año?
+
+Hasta el 31 de diciembre de 2026: la aportación tiene que estar hecha antes de que acabe el año, así que conviene no dejarla para los últimos días.
+
+### ¿Cuándo recupero el dinero del ahorro fiscal?
+
+En la declaración de la renta de 2026, que se presenta en la primavera de 2027: sale menos a pagar o más a devolver.
+
+### ¿Cuál es el límite de aportación al plan de pensiones?
+
+En territorio común, 1.500 € al año en planes individuales, y hasta 8.500 € más por las contribuciones de tu empresa a un plan de empleo; en total, nunca más del 30 % de tus rendimientos netos del trabajo y de actividades económicas (arts. 51 y 52 de la Ley del IRPF). En el País Vasco, 5.000 € en planes individuales y 10.000 € en total.
+
+### ¿Se paga impuesto al rescatar el plan de pensiones?
+
+Sí. Lo que cobres del plan tributa como rendimiento del trabajo en el año en que lo cobres: el ahorro de ahora es en buena parte un aplazamiento, que sale más a cuenta si al rescatar tienes menos ingresos que hoy.
+
+### ¿Y si aporto más del límite?
+
+Lo que pase del límite absoluto no reduce la base de este año. Si no lo has podido reducir por el límite del 30 % de los rendimientos o porque tu base no daba para más, la ley permite aplicarlo en los cinco ejercicios siguientes (art. 52.2 de la Ley del IRPF).
+
+## Paga extra de diciembre: cuánto queda neto (2026)
+
+URL: https://mapafiscal.es/paga-extra-diciembre-neta/
+Actualizado el 2026-12-10
+
+La paga extra de Navidad no cotiza a la Seguridad Social aparte, pero sí lleva IRPF. ¿Cuánto llega a tu cuenta con tu sueldo y en tu comunidad?
+
+### ¿La paga extra cotiza a la Seguridad Social?
+
+No aparte: la base de cotización de cada mes ya incluye la parte proporcional de las pagas extra (el sueldo anual entre 12), así que en el mes de la extra no se descuenta más Seguridad Social. Con 30.000 € brutos, la cotización es de 163 € todos los meses.
+
+### ¿Por qué me retienen IRPF en la paga extra?
+
+Porque la paga extra es rendimiento del trabajo como el resto del sueldo: la empresa aplica a todas las pagas del año el mismo porcentaje de retención, calculado sobre tu sueldo anual (arts. 80 a 86 del Reglamento del IRPF).
+
+### ¿Cuánto es la paga extra neta con 30.000 € brutos?
+
+En 14 pagas, la extra bruta es de 2.143 € y quedan unos 1.814 € netos en Madrid (2026). En la nómina de diciembre, con la mensualidad, unos 3.466 €.
+
+### ¿Y si cobro en 12 pagas?
+
+Entonces las pagas extra van prorrateadas: cada nómina mensual ya lleva su parte y en diciembre se cobra lo mismo que el resto de meses. El neto del año es el mismo que en 14 pagas.
+
+### ¿Por qué la nómina de diciembre neta no es el doble?
+
+Porque en diciembre solo se descuenta una vez la Seguridad Social (la de la mensualidad): la extra no cotiza aparte. Por eso la paga extra neta es algo mayor que una nómina normal neta.
 
 ## Comparar dos ofertas de trabajo: qué sueldo te deja más neto (2026)
 

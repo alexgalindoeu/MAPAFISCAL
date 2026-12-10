@@ -20,7 +20,7 @@
       texto: "Lo que te devuelve aportar a tu plan de pensiones o donar este año, y cuánto conviene aportar." }
   });
   if (NAVEGADOR) document.dispatchEvent(new CustomEvent("mapafiscal:herramientas"));
-  if (!H || (NAVEGADOR && !document.getElementById("v-sueldo-neto"))) return;
+  if (!H) return;
 
   // ---- utilidades ----------------------------------------------------------------------
   const $ = id => document.getElementById(id);
@@ -179,6 +179,8 @@
   const CALCULOS = { netoPorTerritorio, subida, plan, limitePlan, curvaPlan, planPorTerritorio, donativos, donativosPorTerritorio };
   if (typeof module !== "undefined" && module.exports) { module.exports = CALCULOS; return; }
   window.MapafiscalHerramientas = CALCULOS;
+  // fuera de index.html (p. ej. /plan-de-pensiones-ahorro-fiscal/, web/js/temporada.js) solo los cálculos
+  if (!document.getElementById("v-sueldo-neto")) return;
 
 
   // nota discreta del ejercicio: qué normativa se aplica
