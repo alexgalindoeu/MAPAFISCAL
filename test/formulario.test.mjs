@@ -169,7 +169,7 @@ test("circunstancias personales: la celiaquía (Andalucía) llega al motor y vue
   assert.deepEqual(F.camposTerritorio(T["ES-AN"], {}).persona,
     ["victima_violencia_terrorismo", "enfermedad_celiaca", "adopcion_internacional", "vivienda_protegida"]);
   assert.deepEqual(F.camposTerritorio(T["ES-AR"], {}).persona, ["adopcion_internacional"]);   // art. 110-4
-  assert.deepEqual(F.camposTerritorio(T["ES-MC"], {}).persona, ["vivienda_nueva_construccion"]);   // art. 1.Quince (familias numerosas)
+  assert.deepEqual(F.camposTerritorio(T["ES-MC"], {}).persona, ["mujer_trabajadora_alta", "vivienda_nueva_construccion"]);   // mujer trabajadora; art. 1.Quince (familias numerosas)
   const e = F.estadoInicial();
   e.territorio = "ES-AN"; e.pareja = "si";
   e.personas.d2.enfermedadCeliaca = true;
