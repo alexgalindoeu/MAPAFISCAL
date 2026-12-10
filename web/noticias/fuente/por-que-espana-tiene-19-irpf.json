@@ -100,5 +100,9 @@
       "pregunta": "¿Dónde se paga menos IRPF?",
       "respuesta": "Depende del sueldo y de la situación familiar: hay que calcularlo caso por caso en los 19 territorios."
     }
-  ]
+  ],
+  "video": {
+    "youtube": "lB3d1GW-W9s",
+    "duracion": "11:00"
+  }
 }
