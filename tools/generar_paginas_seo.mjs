@@ -12,6 +12,7 @@
 // la calculadora interactiva. Así Google puede indexar cada territorio y cada
 // sueldo como una página propia, con su propio título y su propia URL.
 // =============================================================================
+import { leerArticulos } from "./generar_noticias.mjs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
@@ -29,6 +30,8 @@ import { alternativasIrpf, conAlternativas } from "./seo_i18n.mjs";
 import { paginaSueldoMensual, RUTA_SUELDO_MENSUAL } from "./seo_sueldo_mensual.mjs";
 import { graficoBrutoNeto, serieSueldoNeto } from "./seo_grafico.mjs";
 import { paginasRescate } from "./seo_rescate.mjs";
+import { paginasTemporada } from "./seo_temporada.mjs";
+import { paginasPensiones } from "./seo_pensiones.mjs";
 import { paginasComparadores } from "./seo_comparadores.mjs";
 import { paginasConjuntaPagadores, CARPETAS_CONJUNTA } from "./seo_conjunta.mjs";
 import { paginasDevuelve } from "./seo_devuelve.mjs";
@@ -42,11 +45,10 @@ import { paginasGlosario, enlazarGlosario, HUB_GLOSARIO } from "./seo_glosario.m
 import { paginasVivienda, PAGINAS_VIVIENDA, HUB_VIVIENDA } from "./seo_vivienda.mjs";
 import { paginasForal, enlacesSuiteForal, enlacesVascos, escalasAhorro, ejemploPasoAPaso, normaDelTerritorio, fuenteDelTerritorio, rasgoForalDe, paramsForal, BOLETIN, rentaForal, enlaceCalculadora, enlacesIndiceForal } from "./seo_foral.mjs";
 
-// Fichas de deducción nuevas que se escriben con noindex y fuera del sitemap (orden del dueño,
-// 09-12-2026): se enlazan desde la página del territorio, pero no se ofrecen a Google.
-const FICHAS_NOINDEX = new Set([
-  "/irpf/comunidad-valenciana/deducciones/contribuyentes-con-dos-o-mas-descendientes/"
-]);
+// Fichas de deducción que se escriben con noindex y fuera del sitemap (mecanismo para futuras
+// fichas nuevas que no se quieran ofrecer a Google). Vacío desde el 09-12-2026: la orden del
+// dueño las hizo indexables.
+const FICHAS_NOINDEX = new Set([]);
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const motor = createRequire(import.meta.url)(join(RAIZ, "web", "js", "irpfsim.js"));
@@ -520,12 +522,16 @@ export function generar({ conGit = false } = {}) {
   for (const p of sn) { const html = enlazarSituaciones(p.html, p.ruta, sueldoSituacion, sueldoNeto); p.indexable ? pagina(p.ruta, html) : ficheros.set(p.ruta.slice(1) + "index.html", html); }
   // Sueldo neto × situación familiar × territorio: todas noindex y fuera del sitemap (no entran en `urls`).
   for (const p of paginasSueldoSituacion(sueldoSituacion, sueldoNeto, { conDeducciones })) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
-  // Versiones en catalán y gallego del IRPF por territorio: noindex y fuera del sitemap (tools/seo_i18n_paginas.mjs).
+  // Versiones en catalán y gallego del IRPF por territorio: indexables y en el sitemap (tools/seo_i18n_paginas.mjs).
   const traducidasIrpf = paginasIrpfI18n({ territorios, comparativas, sueldoNeto, conDeducciones });
-  for (const p of traducidasIrpf) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
+  for (const p of traducidasIrpf) p.indexable ? pagina(p.ruta, p.html) : ficheros.set(p.ruta.slice(1) + "index.html", p.html);
   // «Sueldo al mes»: una sola página con la tabla de brutos entre 12 y 14 (motor JS)
   pagina(RUTA_SUELDO_MENSUAL, paginaSueldoMensual({ ejercicio: sueldoNeto.ejercicio, generado: sueldoNeto.generado }));
   for (const g of paginasRescate(territorios.generado)) pagina(g.ruta, g.html);
+  // Temporada de diciembre (plan de pensiones antes del 31-12 y paga extra): indexables por orden del dueño
+  for (const g of paginasTemporada(territorios.generado)) pagina(g.ruta, g.html);
+  // Pensiones netas (docs/13): todas noindex, follow y fuera del sitemap (no entran en `urls`).
+  for (const g of paginasPensiones(territorios.generado)) ficheros.set(g.ruta.slice(1) + "index.html", g.html);
   // Comparar dos ofertas, el mismo sueldo en dos ejercicios y el tipo marginal real (motor JS)
   for (const g of paginasComparadores(territorios.generado)) pagina(g.ruta, g.html);
   for (const g of paginasConjuntaPagadores(territorios.generado)) pagina(g.ruta, g.html);
@@ -541,6 +547,10 @@ export function generar({ conGit = false } = {}) {
   pagina(RUTA_WIDGET, paginaWidget(territorios, territorios.generado));
   // «Cómo comprobamos los cálculos»: la escribe tools/generar_validacion.mjs; aquí solo va al sitemap
   urls.push("/validacion/");
+  // El Diario Fiscal (/noticias/): lo escribe tools/generar_noticias.mjs; aquí, al sitemap (portada y
+  // artículos publicados; los borradores no).
+  urls.push("/noticias/");
+  for (const a of leerArticulos()) urls.push(`/noticias/${a.id}/`);
   // «Sobre Mapafiscal» y «Contacto»: van al final para contar todas las páginas (más estas dos
   // y la portada). Las cifras salen de los datos, no se escriben a mano.
   const regimenes = ORDEN_TERRITORIOS.map(c => territorios.territorios[c]?.regimen);
@@ -556,8 +566,11 @@ export function generar({ conGit = false } = {}) {
   // «Cómo comprobamos los cálculos» la escribe tools/generar_validacion.mjs, pero su fecha va aquí.
   const VALIDACION = "validacion/index.html";
   if (existsSync(join(WEB, VALIDACION))) conPortada.set(VALIDACION, sinCR(readFileSync(join(WEB, VALIDACION), "utf8")));
+  // Noticias: las escribe tools/generar_noticias.mjs; aquí solo su fecha (lastmod del sitemap).
+  const NOTICIAS = ["noticias/index.html", ...leerArticulos().map(x => `noticias/${x.id}/index.html`)];
+  for (const n of NOTICIAS) if (existsSync(join(WEB, n))) conPortada.set(n, sinCR(readFileSync(join(WEB, n), "utf8")));
   const registro = fecharContenido(conPortada, anterior, { generados, hoy: hoyIso(), previa: conGit ? previaGit(conPortada) : undefined });
-  for (const [r, html] of conPortada) if (r !== "index.html" && r !== VALIDACION) ficheros.set(r, r.endsWith(".html") ? tablasAccesibles(html) : html);
+  for (const [r, html] of conPortada) if (r !== "index.html" && r !== VALIDACION && !NOTICIAS.includes(r)) ficheros.set(r, r.endsWith(".html") ? tablasAccesibles(html) : html);
   ficheros.set(REGISTRO_FECHAS, "{\n" + Object.entries(registro).map(([r, v]) => ` ${JSON.stringify(r)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
   const lastmod = u => registro[u.replace(/^\//, "") + "index.html"].fecha;
   ficheros.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -565,6 +578,29 @@ export function generar({ conGit = false } = {}) {
 <url><loc>${SITIO}/</loc><lastmod>${registro["index.html"].fecha}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 ${urls.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${lastmod(u)}</lastmod><changefreq>monthly</changefreq><priority>${u.startsWith("/guias/") || u.startsWith(HUB_VIVIENDA) || u === "/irpf/" || u === HUB_GLOSARIO || u === HUB_AUTONOMOS ? "0.8" : "0.7"}</priority></url>`).join("\n")}
 </urlset>
+`);
+  // Un sitemap por tipo de página (Search Console filtra la indexación por sitemap) y un índice.
+  // sitemap.xml sigue completo: lo usan IndexNow y los tests.
+  const tipo = u => u.split("/")[1] || "portada";
+  const grupos = new Map([["portada", ["/"]]]);
+  for (const u of urls) { const t = tipo(u); if (!grupos.has(t)) grupos.set(t, []); grupos.get(t).push(u); }
+  // Los tipos con menos de 5 páginas van juntos a «general» (con la portada).
+  for (const [t, us] of [...grupos]) if (t !== "portada" && us.length < 5) { grupos.get("portada").push(...us); grupos.delete(t); }
+  grupos.set("general", grupos.get("portada")); grupos.delete("portada");
+  const fecha = u => u === "/" ? registro["index.html"].fecha : lastmod(u);
+  const indice = [];
+  for (const [t, us] of grupos) {
+    ficheros.set(`sitemaps/${t}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${us.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${fecha(u)}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+    indice.push(`<sitemap><loc>${SITIO}/sitemaps/${t}.xml</loc><lastmod>${us.map(fecha).sort().at(-1)}</lastmod></sitemap>`);
+  }
+  ficheros.set("sitemap_index.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indice.join("\n")}
+</sitemapindex>
 `);
   ficheros.set("robots.txt", robotsTxt());
   ficheros.set("llms.txt", llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA: PAGINAS_VIVIENDA, AUTONOMOS: aut, RANKING: ranking, IMAGENES: imagenes, ficheros, urls: [...urls] }));
@@ -601,6 +637,7 @@ export function huerfanas(ficheros) {
   recorrer("guias");
   recorrer("sueldo-neto");
   recorrer("rescate-plan-pensiones");
+  recorrer("pensiones-netas");
   for (const c of CARPETAS_CONJUNTA) recorrer(c);
   recorrer("cuanto-me-devuelve");
   recorrer("glosario");
@@ -642,7 +679,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     for (const r of sobran) { rmSync(join(WEB, r)); console.log(`Borrada (ya no se genera): ${r}`); }
     if (imgMal.length) console.warn("Aviso: " + avisoImg);
-    console.log(`Páginas SEO: ${recuento.territorios} territorios + ${recuento.deducciones} de deducciones (${recuento.porDeduccion} fichas) + ${recuento.sueldos} sueldos + ${recuento.guias} guías + ${recuento.sueldoNeto} de sueldo neto + ${recuento.glosario} términos del glosario + ${recuento.vivienda} de vivienda + ${recuento.autonomos} de autónomos + ${recuento.indices} índices + el ranking anual (${RUTA_RANKING}) + ${recuento.traducidas} páginas en catalán y gallego (noindex).`);
+    console.log(`Páginas SEO: ${recuento.territorios} territorios + ${recuento.deducciones} de deducciones (${recuento.porDeduccion} fichas) + ${recuento.sueldos} sueldos + ${recuento.guias} guías + ${recuento.sueldoNeto} de sueldo neto + ${recuento.glosario} términos del glosario + ${recuento.vivienda} de vivienda + ${recuento.autonomos} de autónomos + ${recuento.indices} índices + el ranking anual (${RUTA_RANKING}) + ${recuento.traducidas} páginas en catalán y gallego.`);
     console.log(`sitemap.xml: ${urls.length + 1} URLs.`);
   }
 }

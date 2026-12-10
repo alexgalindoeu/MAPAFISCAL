@@ -48,7 +48,7 @@ agregar_rentas <- function(personas, P, regimen) {
       # reducción del art. 20) y de actividades económicas de ESTE partícipe
       prevision_por_persona[[length(prevision_por_persona) + 1]] <- list(
         individual = ps$aportacion_individual %||% 0, empresarial = ps$contribucion_empresarial %||% 0,
-        base_limite = max(0, t$previo + ac), edad = pe$edad %||% 40,
+        base_limite = max(0, t$previo + rn_actividades(pe, P, regimen, art32_2 = FALSE)), edad = pe$edad %||% 40,
         integro_trabajo = integro_trabajo(pe), ps = ps)
     }
     rd <- pe$reducciones

@@ -3047,3 +3047,255 @@ Motor, en R y en JS: `excluye_flag_contribuyente`, `limite_base_mas_campo`, `hij
   Principado y la doctrina de la DGT: ninguna define «hijos». El art. 11.2 remite a la Ley 40/2003
   (art. 3.1: solteros menores de 21 años, de 25 si estudian, o con discapacidad) solo para «la
   consideración de familia numerosa». Se mantiene la lectura de todo descendiente del hogar.
+
+## Maternidad y familia numerosa (arts. 81 y 81 bis) (2026-12-09)
+
+Fuentes: Ley 35/2006, arts. 81 y 81 bis (texto consolidado, BOE-A-2006-20764; el art. 81 en la
+redacción de la Ley 31/2022, vigente desde 2023), RD 439/2007, arts. 60 y 60 bis (BOE-A-2007-6820) y
+AEAT, Manual Práctico Renta 2025, cap. 18. Tests en `tests/testthat/test-maternidad-81.R`; casos
+`mat81_*` y `fn81bis_meses_limite` en `tools/validar_js.R`.
+
+Reglas (literal en `params/2025/estatal.yaml`):
+
+- Maternidad: «hasta en 1.200 euros anuales por cada hijo menor de tres años», «de forma proporcional
+  al número de meses» (100 €/mes). Los hijos se miran «el último día de cada mes» y cuenta el mes en que
+  se cumplen los requisitos: nacido en mayo → mayo a diciembre; el año en que cumple 3, los meses
+  anteriores al de su cumpleaños. Sin límite de cotizaciones desde 2023. Si la madre se da de alta
+  después del nacimiento, desde el mes en que cumple 30 días cotizados y «se incrementará en 150 euros»
+  ese mes.
+- Guardería: «hasta en 1.000 euros adicionales», prorrateados por los meses con gasto por mes completo,
+  con el límite del «gasto efectivo no subvencionado [...] en relación con ese hijo»; el año en que
+  cumple 3, hasta el mes anterior al segundo ciclo (agosto).
+- Art. 81 bis: derecho con alta, desempleo o pensión; reparto por partes iguales entre quienes lo
+  tienen; meses; límite de las cotizaciones totales (sin los incrementos de familia numerosa), que el
+  motor aplica solo si se informan; los familiares con discapacidad deben dar derecho al mínimo
+  (rentas ≤ 8.000 €); cónyuge con discapacidad y rentas ≤ 8.000 €. Incremento de 600 € por hijo que
+  excede del mínimo de la categoría (3 general, 5 especial; Ley 40/2003, art. 2.1: «tres o más hijos»; art. 4.1.a: «Especial: las de cinco o más hijos [...]», redacción vigente en 2025): con 4 hijos en
+  general, 600 € (antes el motor no lo daba hasta el 5.º).
+
+Cálculos a mano:
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Nacido en mayo | 8 meses × 100 | 800,00 |
+| Cumple 3 en abril | enero-marzo: 3 × 100 | 300,00 |
+| Hijo de 1 año, 30 días cotizados en septiembre | 4 × 100 + 150 | 550,00 |
+| 2 años, 10 meses de guardería, gasto 1.500 | 1.200 + 1.000 × 10/12 | 2.033,33 |
+| 2 años, gasto 600 con 200 de ayuda | 1.200 + mín(1.000; 400) | 1.600,00 |
+| Cumple 3 en marzo, gasto 3.000 | 2 × 100 + 1.000 × 8/12 | 866,67 |
+| FN general, 4 hijos | 1.200 + 600 | 1.800,00 |
+| FN general, 4 hijos, título 6 meses | 1.800 × 6/12 | 900,00 |
+| FN general, 4 hijos, cotizaciones totales 500 | mín(1.200; 500) + 600 | 1.100,00 |
+
+`mat81_nacido_mayo_guarderia` (Madrid): nacido en mayo, 4 meses de guardería con 900 € de gasto:
+800 + 1.000 × 4/12 = 1.133,33; cuota diferencial 866,62 − 1.133,33 = **−266,71**.
+
+`fn81bis_meses_limite` (Andalucía, conjunta): solo d1 trabaja (cotizaciones totales 400), cónyuge con
+discapacidad sin rentas, 4 hijos (uno con discapacidad), abuelo con discapacidad y 9.500 € de rentas
+(sin mínimo), título de familia numerosa 9 meses. Familia numerosa: mín(1.200 × 9/12; 400) + 600 × 9/12
+= 400 + 450 = 850; hijo con discapacidad: mín(1.200; 400) = 400; cónyuge: mín(1.200; 400) = 400.
+Total 1.650; cuota diferencial **−1.650,00**.
+
+## Deducciones de mayor alcance (2026-12-09)
+
+Tests en `tests/testthat/test-ded-grandes.R`; casos `gr_*` en `tools/validar_js.R`. Literal de cada
+norma en el `fuente` de `params/2025/autonomico.yaml`.
+
+### Región de Murcia: mujeres trabajadoras (art. 1.Catorce DL 1/2010)
+
+Regla: la mujer de alta en la Seguridad Social o mutualidad deduce «300 euros si se trata del primer
+hijo», «350 euros si se trata del segundo hijo», «400 euros si se trata del tercer hijo o sucesivos»
+(hijos menores de 18 años) y «400 euros por persona dependiente a su cargo» (ascendiente mayor de 75
+años, o ascendiente o descendiente con discapacidad ≥ 65 %, con más de 183 días de convivencia). Suma de
+bases imponibles ≤ 20.000 / 40.000 €. El orden de los hijos es el de nacimiento entre todos («computándose
+todos ellos con independencia de que generen derecho a la deducción o no», Manual AEAT). La cuantía por
+hijo se prorratea por los días trabajados (apartado 4: «por hijo a cargo»; el Manual extiende el prorrateo
+a la persona dependiente, por eso esa parte queda `provisional` y sin prorrateo). Una misma persona solo
+cuenta una vez (el hijo menor con discapacidad cuenta como hijo).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijos de 19, 10 y 6 años (este con 65 %), abuelo de 80 | 350 (2.º) + 400 (3.º); dependiente: 400 | 750 + 400 |
+| Hijo de 10 años, 146 días de alta | 300 × 146 / 365 | 120,00 |
+| Ascendiente con 65 % que convive 4 meses | no convive más de 183 días | 0 |
+| Pareja en individual, hijos de 3 y 1 año | 300 + 350, solo en la declaración de la mujer | 650,00 |
+
+### Libros de texto y material escolar: Asturias, Aragón y Castilla-La Mancha
+
+Reglas: Asturias (art. 14 ter DL 2/2014) y Aragón (art. 110-11 DL 1/2005) deducen el 100 % de los libros
+de texto y el material escolar de primaria y ESO (el motor usa la edad a 31-12: de 6 a 16 años), con un
+límite por hijo según el tramo de la suma de bases imponibles (0435 + 0460); en familia numerosa, 75 € por
+hijo en individual y 150 € en conjunta; las becas y ayudas del hijo minoran lo que queda tras el límite.
+Aragón solo cuenta los descendientes con mínimo (queda `provisional`: falta el régimen de fiscalidad
+diferenciada). Castilla-La Mancha (art. 3 Ley 8/2013) suma el 100 % de los libros y el 15 % de los idiomas
+extraescolares y el refuerzo, y aplica a la suma el límite por hijo multiplicado por los hijos con gasto;
+el tramo se mira sobre la base imponible menos el mínimo por descendientes (`provisional`: faltan el alta
+en internet y los estudios fuera del municipio).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Asturias, individual, base 18.603 €, hijo de 8 años con 300 € y 10 € de ayudas; hijo de 4 años | mín(300; 25) − 10 | 15,00 |
+| El mismo en conjunta (tramo hasta 20.000 €) | mín(300; 75) − 10 | 65,00 |
+| El mismo con familia numerosa, individual | mín(300; 75) − 10 | 65,00 |
+| Aragón, individual, base 3.809 €, hijos de 10 y 12 años con 200 € (el de 12, rentas de 9.000 €) | mín(200; 50); el de 12 no da derecho al mínimo | 50,00 |
+| Castilla-La Mancha, individual, base 5.913 − 5.100 = 813 €; hijo de 9 (150 de libros, 400 de idiomas, 20 de becas) y de 14 (30 de libros) | mín(150 + 60 + 30; 100 × 2) − 20 | 180,00 |
+
+### Cantabria: cuidado de familiares (art. 2.2 DL 62/2008)
+
+Regla: «100 euros por cada descendiente menor de tres años, por cada ascendiente mayor de setenta, y por
+cada ascendiente, descendiente, cónyuge o hermano con [...] discapacidad [...] igual o superior al 65 por
+ciento»; convivencia de más de 183 días (no para los menores de 3 años) y rentas brutas ≤ 6.000 € (1,5 ×
+IPREM = 12.600 € con discapacidad). Incompatible con la deducción por nacimiento para los mismos hijos,
+salvo con discapacidad ≥ 65 % (el menor de 3 años con discapacidad suma 100 + 100). `provisional`: falta
+el hermano y la norma no regula el reparto (el motor, por partes iguales; el cónyuge, entero para su
+pareja).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijos de 0 (con nacimiento), 2 y 1 año (este con 65 %), abuelos de 75 y 72 (este con 7.000 € de rentas) | 0 + 100 + (100 + 100) + 100 + 0 | 400,00 |
+| Igual, más un ascendiente de 50 años con 65 % y 9.000 € de rentas (≤ 12.600) | 400 + 100 | 500,00 |
+| Pareja en individual: abuelo de 80 años, cónyuge con 65 % y 9.000 € | d1: 100 / 2 + 100 | 150,00 |
+| La misma pareja en conjunta | 100 + 100 | 200,00 |
+
+### Discapacidad: Illes Balears (art. 6 DL 1/2014) y Castilla-La Mancha (art. 5 Ley 8/2013)
+
+Illes Balears: «Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar» con
+discapacidad: 88 € (física o sensorial del 33 al 64 %), 165 € (física o sensorial ≥ 65 %) y 165 €
+(psíquica ≥ 33 %); suma de bases imponibles ≤ 33.000 / 52.800 €; en individual cada cónyuge la aplica
+entera, también por la discapacidad del otro (Manual AEAT). Castilla-La Mancha: 300 € por ascendiente o
+descendiente con discapacidad ≥ 65 % que genera el mínimo por discapacidad; bases ≤ 27.000 / 36.000 €; el
+mayor de 75 años con esa discapacidad da esta y no la de cuidado de ascendientes (art. 6.2).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| IB: contribuyente 33-64 %, hijo de 10 años psíquica, hijo de 20 años 65 % | 88 + 165 + 0 | 253,00 |
+| IB: pareja en individual, cónyuge con 65 % | 165 en la declaración del otro | 165,00 |
+| CLM: abuelo de 80 con 65 %, abuelo de 78, hijo de 30 con 65 % y 5.000 € | art. 5: 300 + 300; art. 6.2: 150 | 600 + 150 |
+
+### Comunitat Valenciana: conciliación (art. 4.Uno.f Ley 13/1997)
+
+Regla: «460 euros por cada hijo [...] mayor de tres años y menor de cinco años», con mínimo por
+descendientes, para la madre de alta en la Seguridad Social o mutualidad, «de forma proporcional al número
+de meses» (situación del hijo «el último día de cada mes»); bases liquidables ≤ 30.000 / 47.000 € con la
+reducción lineal desde 27.000 / 44.000 €. `provisional`: se supone el alta todo el año y no se aplica el
+límite de las cotizaciones totales.
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijo de 4 años | 460 × 12/12 | 460,00 |
+| Hijo que cumple 3 en abril | 460 × 9/12 (abril a diciembre) | 345,00 |
+| Hijo que cumple 5 en marzo | 460 × 2/12 (enero y febrero) | 76,67 |
+| Hijo de 5 años sin mes de nacimiento | no se puede prorratear | 0 |
+| Total de los cuatro | | 881,67 |
+
+### Estatal: obras de eficiencia energética (DA 50.ª LIRPF) y tope de la cuota íntegra estatal
+
+Regla: 20 % (base 5.000 €), 40 % (base 7.500 €) y 60 % (base anual 5.000 €, acumulada 15.000 €). Apartado 6:
+«El importe de estas deducciones se restará de la cuota íntegra estatal»: va entera al tramo estatal (no
+se reparte al 50 % con el autonómico) y la cuota líquida estatal no puede ser negativa, así que lo que
+exceda se pierde.
+
+Madrid, 40.000 € de sueldo (2.540 € de cotizaciones), individual, sin hijos. Base liquidable general
+35.460 €; cuota íntegra estatal 3.883,60 €.
+
+| Paso | Cálculo | Resultado |
+|---|---|---|
+| Reducción de demanda | 20 % × mín(6.000; 5.000) | 1.000,00 |
+| Consumo de energía primaria | 40 % × 3.000 | 1.200,00 |
+| Rehabilitación del edificio | 60 % × mín(5.000; 15.000 − 12.000; 4.000 + 3.000) | 1.800,00 |
+| Deducción DA 50.ª | | 4.000,00 |
+| Cuota líquida estatal | máx(0; 3.883,60 − 4.000) | 0 |
+| Bajada de la cuota | 3.883,60 (se pierden 116,40) | 3.883,60 |
+
+## Pensión pública neta (2026-12-09)
+
+`pension_neta()` (R/15_sueldo_neto.R) ↔ `irpfsim.pensionNeta`. La pensión es rendimiento del
+trabajo (art. 17.2.a).1.ª LIRPF) y el perceptor no cotiza: rendimiento íntegro = bruto, sin gastos
+de las letras a) a e) del art. 19.2. Neto = bruto − IRPF «en la Renta» (cuota resultante menos
+deducciones de la cuota diferencial). La retención de la paga (arts. 80 y ss. RIRPF) y el MEI de
+pensionistas quedan `pendiente` y no se aplican. Test: `tests/testthat/test-pension-neta.R`;
+validador: casos `pension26_*` de `tools/validar_js.R`.
+
+**P-a** (`pension26_md_20000_68`): soltero, 68 años, Madrid, ejercicio 2026, pensión de 20.000 €/año.
+
+- Rendimiento íntegro 20.000; otros gastos del art. 19.2.f): 2.000 → rendimiento neto 18.000.
+- Reducción del art. 20: rendimiento previo (íntegro − gastos a) a e)) 20.000 > 19.748 → 0.
+- Base liquidable general 18.000.
+- Mínimo estatal: 5.550 + 1.150 (más de 65 años) = 6.700. Autonómico de Madrid: 5.956,65 + 1.234,26 = 7.190,91.
+- Cuota estatal: 12.450 × 9,5 % + 5.550 × 12 % = 1.182,75 + 666,00 = 1.848,75; menos 6.700 × 9,5 % = 636,50
+  → **1.212,25**.
+- Cuota autonómica (escala de Madrid): 13.362,22 × 8,5 % + 4.637,78 × 10,7 % = 1.135,79 + 496,24 = 1.632,03;
+  menos 7.190,91 × 8,5 % = 611,23 → **1.020,80**.
+- IRPF **2.233,05**; neto anual **17.766,95**; en 14 pagas **1.269,07**; en 12 pagas **1.480,58**.
+
+**P-b** (`pension26_md_20000_76`): la misma pensión a los 76 años. Mínimo estatal 6.700 + 1.400 = 8.100
+(cuota 769,50 → estatal 1.079,25); autonómico 7.190,91 + 1.502,58 = 8.693,49 (cuota 738,95 → autonómica
+893,08). IRPF **1.972,33**.
+
+**Exenta** (`pension26_an_exenta`): incapacidad permanente absoluta o gran invalidez (art. 7.f) LIRPF):
+no hay rendimiento sujeto; IRPF 0 y neto = bruto (25.000).
+
+## Autónomos: cuota RETA, art. 32.2 LIRPF, modelo 130 y retenciones (2026-12-10)
+
+Funciones `cuota_reta()`, `reduccion_art32_2()`, `pagos_fraccionados_130()`,
+`retencion_factura_profesional()` y `autonomo_pagos()` (R/03_rentas.R) ↔ `cuotaReta`,
+`reduccionArt32_2`, `pagosFraccionados130`, `retencionFacturaProfesional` y `autonomo`
+(web/js/irpfsim.js). Parámetros: `reta_cotizacion`, `actividades_reduccion_art32_2`,
+`pagos_fraccionados_130` y `retenciones_actividades_profesionales` en `params/<año>/estatal.yaml`.
+Test: `tests/testthat/test-autonomos.R`; validador: casos `aut_*` y `aut130_*` de `tools/validar_js.R`.
+
+Fuentes: Orden PJC/178/2025 (BOE-A-2025-3780) y Orden PJC/297/2026 (BOE-A-2026-7296), art. 15
+(tablas y tipos del RETA); RDL 13/2022 (BOE-A-2022-12482) y art. 308.1.c) LGSS (BOE-A-2015-11724):
+rendimiento computable = rendimiento neto + cuotas, menos el 7 % de gastos genéricos; Ley 35/2006,
+arts. 32.2 y 101.5 (BOE-A-2006-20764); Real Decreto 439/2007, arts. 95, 109 y 110 (BOE-A-2007-6820).
+
+**Cuota RETA** (base mínima del tramo). Tipo 2025: 28,30 + 1,30 + 0,90 (cese) + 0,10 (FP) + 0,80
+(MEI) = 31,40 %; 2026: MEI 0,90 % → 31,50 %.
+
+- 30.000 € antes de la cuota: 30.000 × 0,93 / 12 = 2.325 €/mes → tabla general, tramo 6
+  (> 2.030 y ≤ 2.330), base 1.274,51. 2025: 1.274,51 × 31,40 % = 400,196 → **400,20 €/mes**,
+  **4.802,40 €/año**. 2026: × 31,50 % = **401,47 €/mes**.
+- 8.000 €: 620 €/mes → tabla reducida, tramo 1, base 653,59 × 31,40 % = 205,23 → **2.462,76 €/año**.
+- 100.000 €: 7.750 €/mes → tramo 12, base 1.928,10 × 31,40 % = 605,42 → **7.265,04 €/año**.
+
+**Art. 32.2.1.º (económicamente dependientes)**: 2.000 € más, si el rendimiento es inferior a
+19.747,5 € y las demás rentas no pasan de 6.500 €, 6.498 € (rendimiento ≤ 14.047,5) o
+6.498 − 1,14 × (rendimiento − 14.047,5); más 3.500 € (discapacidad) o 7.750 € (≥ 65 %, ayuda de
+terceros o movilidad reducida). Sin gastos de difícil justificación (2.º.a).
+
+- 15.000 €: 6.498 − 1,14 × 952,5 = 5.412,15; total 7.412,15 → rendimiento **7.587,85**.
+- 15.000 € con 7.000 € de otras rentas: solo 2.000 → **13.000**.
+- 30.000 € con discapacidad del 33 al 64 %: 2.000 + 3.500 → **24.500**.
+
+**Art. 32.2.3.º (rentas inferiores a 12.000 €, incluida la actividad)**: 1.620 € si no pasan de
+8.000; 1.620 − 0,405 × (rentas − 8.000) hasta 12.000; con la del art. 20, como máximo 3.700 €.
+
+- 9.000 €: 1.620 − 405 = 1.215 → **7.785**.
+- 6.000 € de actividad y 5.000 € de sueldo (rendimiento neto del trabajo 3.000; reducción del art. 20
+  3.000): rentas 9.000 → 1.215, pero 3.700 − 3.000 = 700 → **5.300**.
+- En los territorios forales no se aplica (tienen su propia norma).
+
+**Modelo 130** (art. 110 RIRPF; ingresos y gastos repartidos por igual entre trimestres): por
+trimestre, 20 % del rendimiento acumulado − retenciones acumuladas − pagos de los trimestres
+anteriores; después, la minoración del art. 110.3.c (100 / 75 / 50 / 25 € con rendimiento del año
+anterior ≤ 9.000 / 10.000 / 11.000 / 12.000 €), con el exceso a los trimestres siguientes.
+
+- 40.000 de ingresos y 8.000 de gastos: cuota RETA sobre 32.000 (2.480 €/mes, tramo 7, base
+  1.356,21 × 31,40 % = 425,85) = 5.110,20; rendimiento 26.889,80; trimestre: 20 % × 6.722,45 =
+  **1.344,49** (total 5.377,96).
+- El mismo, profesional con retención del 15 %: 6.000 € de retenciones; 1.344,49 − 1.500 < 0 en cada
+  trimestre → **0**.
+- 14.000 y 3.000: cuota sobre 11.000 (11.000 × 0,93 / 12 = 852,50 €/mes → reducida, tramo 2, base
+  718,95 × 31,40 % = 225,75) = 2.709; rendimiento 8.291; trimestre 20 % × 2.072,75 = 414,55 − 100 = **314,55**.
+
+**Retenciones** (art. 101.5.a LIRPF; art. 95.1 RIRPF): 15 % (1.000 € → 150); 7 % el año de inicio y
+los dos siguientes (1.000 € → 70).
+
+**Límite del 30 % de previsión social (art. 52.1.a LIRPF) y art. 32.2.** La ley y el Manual
+Práctico de Renta 2025 de la AEAT («Reducciones por aportaciones y contribuciones a sistemas de
+previsión social») solo dicen: «30 por 100 de la suma de los rendimientos netos del trabajo y de
+actividades económicas obtenidos en el ejercicio», sin precisar si es antes o después de las
+reducciones de los arts. 20 y 32.2. Sin verificación oficial, el motor mantiene el criterio previo:
+trabajo antes del art. 20 (art. 19) y actividades **antes** del art. 32.2. Caso
+`aut_ps_dependiente_md`: 4.000 € de actividad, dependiente, 5.000 € de alquiler, 1.500 € aportados → límite
+30 % × 4.000 = **1.200** (no 0, aunque el art. 32.2.1.º deja el rendimiento en 0).

@@ -207,29 +207,111 @@ actividades_directa_simplificada:
 
 actividades_reduccion_inicio:
   norma: "Art. 32.3 LIRPF"
+  fuente: "Ley 35/2006, del IRPF, texto consolidado (BOE-A-2006-20764), art. 32.3"
   estado: confirmado
   porcentaje: 0.20
   ejercicios: 2
   rendimiento_maximo: 100000
 
 actividades_reduccion_art32_2:
-  norma: "Art. 32.2.1º LIRPF (autónomos dependientes / rendimientos asimilados a trabajo)"
-  estado: provisional
-  # Estructura análoga al art. 20; se parametriza igual que trabajo_reduccion_art20 salvo cuantías
-  usa_tabla_trabajo: true
+  norma: "Art. 32.2 LIRPF (redacción de la Ley 26/2014 y, en el 1.º.a), de la Ley 31/2022, art. 60.1)"
+  fuente: "Ley 35/2006, del IRPF, texto consolidado (BOE-A-2006-20764), art. 32.2: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a32"
+  estado: confirmado
+  # 1.º Económicamente dependientes / cliente único (requisitos del 2.º, que declara el
+  # contribuyente): 2.000 € y, además, a) por rendimientos bajos y b) por discapacidad.
+  # El saldo no puede quedar negativo (4.º). En directa simplificada es incompatible con
+  # los gastos de difícil justificación (2.º.a).
+  dependientes:
+    importe_fijo: 2000
+    limite_otras_rentas: 6500          # rentas distintas de actividades, excluidas las exentas
+    umbral_pleno: 14047.5              # RN <= 14.047,5 -> 6.498
+    umbral_final: 19747.5              # RN < 19.747,5 -> 6.498 - 1,14 * (RN - 14.047,5)
+    importe_maximo: 6498
+    coeficiente: 1.14
+    discapacidad: 3500                 # 1.º.b
+    discapacidad_65_o_ayuda: 7750      # ayuda de terceros, movilidad reducida o >= 65 %
+  # 3.º Resto de contribuyentes con rentas no exentas < 12.000 € (incluida la actividad)
+  rentas_bajas:
+    umbral_rentas: 12000
+    umbral_pleno: 8000                 # rentas <= 8.000 -> 1.620
+    importe_maximo: 1620
+    coeficiente: 0.405                 # 1.620 - 0,405 * (rentas - 8.000)
+    limite_conjunto_art20: 3700        # con la reducción del art. 20, como máximo 3.700 €
+
+
+# -----------------------------------------------------------------------------
+# 6 bis. AUTÓNOMOS: COTIZACIÓN (RETA), PAGOS FRACCIONADOS Y RETENCIONES
+# -----------------------------------------------------------------------------
+# Cuota de autónomos por tramos de rendimientos netos mensuales (sistema de cotización por
+# ingresos reales del RDL 13/2022). Mapafiscal toma la base MÍNIMA del tramo. Rendimiento
+# computable (art. 308.1.c LGSS): rendimiento neto + cuotas del titular, menos un 7 % de
+# gastos genéricos; en promedio mensual (/12). `hasta` es el límite superior del tramo
+# (incluido, salvo `hasta_excluido: true`); el último tramo no tiene `hasta`.
+reta_cotizacion:
+  norma: "Art. 308 TRLGSS (RDL 13/2022, DT 1.ª); Orden PJC/178/2025, art. 15 (cotización 2025)"
+  fuente: "Orden PJC/178/2025, de 25 de febrero (BOE-A-2025-3780): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-3780 ; RDL 13/2022 (BOE-A-2022-12482); RDLeg 8/2015, LGSS, art. 308 (BOE-A-2015-11724)"
+  estado: confirmado
+  gastos_genericos: 0.07
+  tipos:
+    contingencias_comunes: 0.283
+    contingencias_profesionales: 0.013
+    cese_actividad: 0.009
+    formacion_profesional: 0.001
+    mei: 0.008
+  tramos:
+    - { tabla: reducida, tramo: 1, hasta: 670, base_minima: 653.59 }
+    - { tabla: reducida, tramo: 2, hasta: 900, base_minima: 718.95 }
+    - { tabla: reducida, tramo: 3, hasta: 1166.70, hasta_excluido: true, base_minima: 849.67 }
+    - { tabla: general, tramo: 1, hasta: 1300, base_minima: 950.98 }
+    - { tabla: general, tramo: 2, hasta: 1500, base_minima: 960.78 }
+    - { tabla: general, tramo: 3, hasta: 1700, base_minima: 960.78 }
+    - { tabla: general, tramo: 4, hasta: 1850, base_minima: 1143.79 }
+    - { tabla: general, tramo: 5, hasta: 2030, base_minima: 1209.15 }
+    - { tabla: general, tramo: 6, hasta: 2330, base_minima: 1274.51 }
+    - { tabla: general, tramo: 7, hasta: 2760, base_minima: 1356.21 }
+    - { tabla: general, tramo: 8, hasta: 3190, base_minima: 1437.91 }
+    - { tabla: general, tramo: 9, hasta: 3620, base_minima: 1519.61 }
+    - { tabla: general, tramo: 10, hasta: 4050, base_minima: 1601.31 }
+    - { tabla: general, tramo: 11, hasta: 6000, base_minima: 1732.03 }
+    - { tabla: general, tramo: 12, base_minima: 1928.10 }
+
+pagos_fraccionados_130:
+  norma: "Arts. 109 y 110 RIRPF (Real Decreto 439/2007)"
+  fuente: "Reglamento del IRPF, texto consolidado (BOE-A-2007-6820), arts. 109 y 110: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820"
+  estado: confirmado
+  porcentaje_directa: 0.20            # art. 110.1.a: 20 % del rendimiento neto acumulado
+  exento_si_retenido: 0.70           # art. 109.1: no obligado si >= 70 % de los ingresos (año anterior) con retención (profesionales)
+  # Art. 110.3.c: minoración por trimestre según el rendimiento neto del ejercicio anterior
+  minoracion:
+    - { hasta: 9000, importe: 100 }
+    - { hasta: 10000, importe: 75 }
+    - { hasta: 11000, importe: 50 }
+    - { hasta: 12000, importe: 25 }
+
+retenciones_actividades_profesionales:
+  norma: "Art. 101.5.a LIRPF; art. 95.1 RIRPF"
+  fuente: "Ley 35/2006, art. 101.5 (BOE-A-2006-20764) y Real Decreto 439/2007, art. 95.1 (BOE-A-2007-6820)"
+  estado: confirmado
+  general: 0.15
+  inicio: 0.07                       # periodo de inicio de actividad y los dos siguientes
+  ejercicios_inicio: 3
 
 estimacion_objetiva:
-  norma: "Orden anual HFP de módulos"
-  fuente: "Orden HFP de módulos 2025 (BOE) — PENDIENTE DE LOCALIZAR"
+  norma: "Orden HAC/1347/2024, de 28 de noviembre (módulos de 2025); art. 31.1.3.ª y DT 32.ª LIRPF"
+  fuente: "Orden HAC/1347/2024 (BOE-A-2024-24949, https://www.boe.es/buscar/doc.php?id=BOE-A-2024-24949), DA 1.ª.1: «podrán reducir el rendimiento neto de módulos obtenido en 2025 en un 5 por ciento»; art. 3.1: las magnitudes excluyentes son «el previsto, para el período impositivo 2025» en el art. 31.1.3.ª LIRPF. DT 32.ª LIRPF (BOE-A-2006-20764): el texto consolidado vigente fija 250.000 / 125.000 / 250.000 € «para los ejercicios 2016 a 2027», pero su historial recoge varias redacciones con efectos desde el 1-1-2025 por reales decretos-leyes después derogados (RDL 9/2024, 16/2025 y 2/2026): no se ha podido fijar con seguridad cuál rige para 2025"
   estado: pendiente
+  # Localizada la Orden de módulos de 2025: la reducción general del 5 % queda verificada. Las
+  # magnitudes de exclusión dependen de la DT 32.ª, cuya redacción aplicable a 2025 no se ha podido
+  # cerrar con el historial del BOE (falta contrastarla con el Manual Práctico de Renta 2025). El motor
+  # no usa estas cifras: el rendimiento de módulos es un dato de entrada.
   # Subsistema completo pendiente: magnitudes de exclusión, módulos por actividad,
   # índices correctores, reducción general. En v1 el motor acepta
   # `rendimiento_neto_modulos` como input exógeno (ver R/jurisdicciones).
   magnitudes_exclusion:
     ingresos_totales: 250000
-    facturacion_empresarios: 125000     # prórroga anual — confirmar
+    facturacion_empresarios: 125000     # DT 32.ª: ver la nota de arriba
     compras_bienes_servicios: 250000
-  reduccion_general: 0.05               # confirmar en la Orden 2025
+  reduccion_general: 0.05               # Orden HAC/1347/2024, DA 1.ª.1 (verificado)
 
 # -----------------------------------------------------------------------------
 # 7. GANANCIAS Y PÉRDIDAS PATRIMONIALES (arts. 33–39 + DT 9ª)
@@ -357,8 +439,13 @@ deduccion_donativos:
 
 deduccion_obras_eficiencia_energetica:
   norma: "DA 50.ª LIRPF; RDL 19/2021 y prórrogas (redacción del art. 36.1 RDL 7/2026, con efectos desde el 1-1-2025)"
-  fuente: "Texto consolidado de la LIRPF en el BOE (BOE-A-2006-20764), DA 50.ª, apartados 1 a 3"
-  estado: pendiente     # el motor no calcula esta deducción; importes cotejados el 11-11-2026
+  fuente: "Texto consolidado de la LIRPF en el BOE (BOE-A-2006-20764, https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&tn=1&p=20251231), DA 50.ª: apartado 1: «Los contribuyentes podrán deducirse el 20 por ciento de las cantidades satisfechas [...] por las obras realizadas durante dicho período para la reducción de la demanda de calefacción y refrigeración de su vivienda habitual o de cualquier otra de su titularidad que tuviera arrendada [...] La deducción se practicará en el período impositivo en el que se expida el certificado de eficiencia energética emitido después de la realización de las obras [...] La base máxima anual de esta deducción será de 5.000 euros anuales»; apartado 2: «[...] el 40 por ciento de las cantidades satisfechas [...] para la mejora en el consumo de energía primaria no renovable [...] La base máxima anual de esta deducción será de 7.500 euros anuales»; apartado 3: «[...] podrán deducirse el 60 por ciento de las cantidades satisfechas durante dicho período por tales obras [...] La base máxima anual de esta deducción será de 5.000 euros anuales. Las cantidades satisfechas no deducidas por exceder de la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros»; apartado 4: «En ningún caso, una misma obra realizada en una vivienda dará derecho a las deducciones previstas en los apartados 1 y 2 [...] debiendo descontar aquellas cuantías que, en su caso, hubieran sido subvencionadas a través de un programa de ayudas públicas [...] En ningún caso, darán derecho a practicar deducción las cantidades satisfechas mediante entregas de dinero de curso legal»; apartado 6: «El importe de estas deducciones se restará de la cuota íntegra estatal [...]»"
+  # El motor la calcula por persona con lo pagado ya neto de ayudas y sin efectivo, en el año del
+  # certificado (`obras_reduccion_demanda`, `obras_consumo_energia`), y para el edificio
+  # (`obras_rehabilitacion_edificio`, más lo pendiente de años anteriores `obras_rehabilitacion_pendiente`
+  # y la base ya deducida `obras_rehabilitacion_base_anterior`, que no deja pasar de 15.000 €). Los
+  # requisitos de las obras y los certificados los declara la persona al indicar los importes.
+  estado: confirmado
   reduccion_demanda:   { porcentaje: 0.20, base_maxima: 5000 }
   reduccion_consumo:   { porcentaje: 0.40, base_maxima: 7500 }
   # Apartado 3: base máxima ANUAL de 5.000 €; lo no deducido pasa a los cuatro ejercicios
@@ -419,18 +506,75 @@ deduccion_obtencion_rendimientos_trabajo:
 # 11. DEDUCCIONES "IMPROPIAS" (pueden generar devolución) — arts. 81, 81 bis
 # -----------------------------------------------------------------------------
 deduccion_maternidad:
-  norma: "Art. 81 LIRPF"
-  estado: provisional
-  importe_anual: 1200
+  norma: "Art. 81 LIRPF (redacción de la Ley 31/2022, en vigor desde el 1-1-2023) y art. 60 RIRPF (RD 439/2007)"
+  fuente: "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81 y https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a60"
+  # Art. 81.1: «podrán minorar la cuota diferencial de este Impuesto hasta en 1.200 euros anuales por
+  #   cada hijo menor de tres años hasta que el menor alcance los tres años de edad».
+  # Art. 81.2: «se podrá incrementar hasta en 1.000 euros adicionales cuando el contribuyente que tenga
+  #   derecho a la misma hubiera satisfecho en el período impositivo gastos de custodia del hijo menor
+  #   de tres años en guarderías o centros de educación infantil autorizados». «En el período impositivo
+  #   en que el hijo menor cumpla tres años, el incremento [...] podrá resultar de aplicación respecto de
+  #   los gastos incurridos con posterioridad al cumplimiento de dicha edad hasta el mes anterior a aquel
+  #   en el que pueda comenzar el segundo ciclo de educación infantil» (septiembre: hasta agosto).
+  # Art. 81.3: «se calculará de forma proporcional al número de meses del periodo impositivo
+  #   posteriores al momento en el que se cumplen los requisitos»; «la deducción correspondiente al mes
+  #   en el que se cumpla el período de cotización de 30 días [...] se incrementará en 150 euros»; el
+  #   incremento por guardería «tendrá como límite el importe total del gasto efectivo no subvencionado
+  #   satisfecho en dicho período a la guardería o centro educativo en relación con ese hijo».
+  # Art. 60.2 RIRPF: «La determinación de los hijos se realizará de acuerdo con su situación el último
+  #   día de cada mes» y «se computará el mes correspondiente al momento en el que se cumplan los
+  #   requisitos». Sin límite de cotizaciones desde 2023. El abono anticipado (art. 81.4) no cambia la
+  #   deducción. No modelado: adopción o acogimiento de un menor de más de 3 años (se toma la edad) y
+  #   los meses con complemento de ayuda para la infancia del IMV (excluidos por el art. 81.3).
+  estado: confirmado
+  importe_anual: 1200                  # 100 € por mes con derecho
   edad_maxima_hijo: 3
-  incremento_guarderia: 1000
+  incremento_mes_cotizacion: 150       # alta posterior al nacimiento: mes en que se cumplen 30 días cotizados
+  incremento_guarderia: 1000           # anual por hijo, prorrateado por meses (art. 81.3)
+  ultimo_mes_guarderia_cumple_3: 8     # agosto: el segundo ciclo de educación infantil empieza en septiembre
+
+gravamen_especial_loterias:
+  norma: "DA 33.ª LIRPF"
+  fuente: "Ley 35/2006, disposición adicional trigésima tercera (BOE-A-2006-20764, versión consolidada): «Estarán exentos del gravamen especial los premios cuyo importe íntegro sea igual o inferior a 40.000 euros» (ap. 2); «siempre que la cuantía del décimo, fracción o cupón de lotería, o de la apuesta efectuada, sea de al menos 0,50 euros. En caso de que fuera inferior a 0,50 euros, la cuantía máxima exenta señalada en el párrafo anterior se reducirá de forma proporcional» (ap. 2); «la cuantía exenta [...] se prorrateará entre los cotitulares en función de la cuota que les corresponda» (ap. 2); «el tipo del 20 por ciento» (ap. 4)."
+  estado: confirmado
+  exento_por_decimo: 40000
+  importe_minimo_decimo: 0.5
+  tipo: 0.20
 
 deduccion_familia_numerosa_y_discapacidad_cargo:
-  norma: "Art. 81 bis LIRPF"
-  estado: provisional
+  norma: "Art. 81 bis LIRPF y art. 60 bis RIRPF (RD 439/2007)"
+  fuente: "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81 bis) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60 bis), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81bis; BOE-A-2003-21052 (Ley 40/2003, texto consolidado, redacción vigente del 9-5-2023 al 11-11-2026, https://www.boe.es/buscar/act.php?id=BOE-A-2003-21052&tn=1&p=20230509, art. 2.1: «la integrada por uno o dos ascendientes con tres o más hijos»; art. 4.1.a: «Especial: las de cinco o más hijos y las de cuatro hijos de los cuales al menos tres procedan de parto, adopción o acogimiento permanente o preadoptivo múltiples»); AEAT Manual Práctico Renta 2025, cap. 18, «Prorrateo, cálculo del importe y límite de las deducciones»"
+  # Art. 81 bis.1: «a) Por cada descendiente con discapacidad con derecho a la aplicación del mínimo
+  #   por descendientes [...] hasta 1.200 euros anuales. b) Por cada ascendiente con discapacidad con
+  #   derecho a la aplicación del mínimo por ascendientes [...] hasta 1.200 euros anuales. c) Por ser un
+  #   ascendiente [...] que forme parte de una familia numerosa [...] hasta 1.200 euros anuales. En caso
+  #   de familias numerosas de categoría especial, esta deducción se incrementará en un 100 por ciento»;
+  #   «se incrementará hasta en 600 euros anuales por cada uno de los hijos [...] que exceda del número
+  #   mínimo de hijos exigido»; «d) Por el cónyuge no separado legalmente con discapacidad, siempre que
+  #   no tenga rentas anuales, excluidas las exentas, superiores a 8.000 euros».
+  # Derecho: alta en la Seguridad Social o mutualidad, o prestaciones de desempleo o pensiones.
+  # «Cuando dos o más contribuyentes tengan derecho [...] su importe se prorrateará entre ellos por
+  #   partes iguales».
+  # Art. 81 bis.2: «se calcularán de forma proporcional al número de meses en que se cumplan de forma
+  #   simultánea los requisitos [...] y tendrán como límite para cada una de las deducciones [...] las
+  #   cotizaciones y cuotas totales a la Seguridad Social y Mutualidades devengadas»; los incrementos de
+  #   la letra c) «no se tendrán en cuenta a efectos del límite»; el límite no se aplica a quien cobra
+  #   prestaciones o pensiones (art. 60 bis.1 RIRPF). El motor aplica el límite solo si se informan las
+  #   cotizaciones totales (`cotizaciones_totales_81bis`). No modelado: el ascendiente separado con dos
+  #   hijos sin anualidades por alimentos (letra c, segundo supuesto) ni la cesión (art. 60 bis.5).
+  estado: confirmado
   familia_numerosa_general: 1200
   familia_numerosa_especial: 2400
-  incremento_por_hijo_adicional: 600     # a partir del 4º (general) / 6º (especial)
+  incremento_por_hijo_adicional: 600
+  # Mínimo de hijos de la categoría (Ley 40/2003 en la redacción aplicable a 2025): 3 en general
+  # (art. 2.1) y 5 en especial (art. 4.1.a). En los casos equiparados el mínimo es menor (2 hijos con
+  # discapacidad, art. 2.2.a y b; padre o madre viudo con dos hijos; 4 hijos de parto múltiple o con
+  # ingresos bajos en especial, arts. 4.1.a y 4.2), y el motor no los distingue: con esos mínimos el
+  # exceso que calcula es 0 o menor que el real (nunca mayor), y el hijo con discapacidad no cuenta
+  # doble (art. 4.3). El RDL 35/2026 cambia los arts. 2 y 4 (especial con 4 hijos desde 2027): se
+  # revisará en el ejercicio 2027.
+  minimo_hijos_general: 3
+  minimo_hijos_especial: 5
   ascendiente_o_descendiente_discapacidad: 1200
   conyuge_discapacidad: 1200
   rentas_conyuge_maximas: 8000
@@ -497,3 +641,26 @@ cotizaciones_trabajador:
       - { hasta: 5400.45, tipo: 0.0015 }   # hasta el 10 % por encima: 0,92 % (0,77 % empresa)
       - { hasta: 7364.25, tipo: 0.0017 }   # del 10 % al 50 %: 1,00 % (0,83 % empresa)
       - { hasta: .inf,    tipo: 0.0019 }   # más del 50 %: 1,17 % (0,98 % empresa)
+
+# -----------------------------------------------------------------------------
+# PENSIONES PÚBLICAS (jubilación, viudedad…): pensión bruta → neta
+# -----------------------------------------------------------------------------
+# Rendimiento del trabajo del art. 17.2.a).1.ª LIRPF: el motor la liquida como un sueldo
+# sin cotizaciones del perceptor (pension_neta() en R/15_sueldo_neto.R). Las exentas del
+# art. 7.f) LIRPF (incapacidad permanente absoluta y gran invalidez) no tributan.
+pensiones:
+  norma: "Arts. 17.2.a).1.ª y 7.f) LIRPF (Ley 35/2006)"
+  fuente: "BOE-A-2006-20764, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764)"
+  estado: confirmado
+  pagas_admitidas: [12, 14]          # presentación: el bruto anual se reparte en 12 o 14 pagas
+  # Retención en la paga (arts. 80.1.b), 81 y siguientes RIRPF): no se calcula todavía.
+  retencion:
+    norma: "Arts. 80.1.b) y 81 a 86 RIRPF (RD 439/2007)"
+    fuente: "BOE-A-2007-6820, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820)"
+    estado: pendiente                # procedimiento de retención no modelado: la web da el IRPF «en la Renta»
+  # MEI a cargo del pensionista: no verificado con fuente oficial; el motor no lo aplica.
+  mei_pensionistas:
+    norma: "Art. 127 bis LGSS (RDLeg 8/2015)"
+    fuente: "BOE-A-2015-11430, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430); Orden PJC/297/2026 (BOE-A-2026-7296)"
+    estado: pendiente
+    aplica: false

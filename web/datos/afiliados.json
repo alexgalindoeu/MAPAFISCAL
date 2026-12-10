@@ -111,15 +111,15 @@
       "prioridad": 35
     },
     {
-      "id": "facturacion-autonomos-ejemplo",
+      "id": "quipu-facturacion-autonomos",
       "categoria": "facturacion_autonomos",
-      "activo": false,
-      "anunciante": "Programa de facturación de ejemplo",
-      "url": "https://example.com/facturacion-autonomos?ref=mapafiscal",
-      "titulo": "Facturas y cuotas al día",
+      "activo": true,
+      "anunciante": "Quipu",
+      "url": "https://getquipu.com/?via=mapafiscal",
+      "titulo": "Quipu: facturación para autónomos",
       "texto": "Un programa de facturación para autónomos prepara facturas y te recuerda los trimestres.",
-      "boton": "Ver el programa",
-      "aviso": "",
+      "boton": "Ver Quipu",
+      "aviso": "Condiciones y precios de Quipu en su web. El contrato es entre el usuario y Quipu.",
       "reglas": {
         "con_actividad": true
       },

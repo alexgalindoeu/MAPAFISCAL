@@ -75,7 +75,7 @@
   const NOMBRES_DED = {
     minimoPersonal: "Mínimo personal (deducción foral)", minimoFamiliar: "Mínimo familiar (deducción foral)",
     trabajo: "Deducción por rendimientos del trabajo", maternidad: "Deducción por maternidad",
-    familiaNumerosa: "Deducción por familia numerosa", discapacidadFamiliaresCargo: "Deducción por familiares con discapacidad a cargo",
+    familiaNumerosa: "Deducción por familia numerosa", discapacidadFamiliaresCargo: "Deducción por familiares con discapacidad a cargo", conyugeDiscapacidad: "Deducción por cónyuge con discapacidad",
     alquilerVivienda: "Deducción por alquiler de vivienda habitual", adquisicionVivienda: "Deducción por adquisición de vivienda habitual",
     emancipacion: "Deducción por arrendamiento para emancipación", pensionJubilacion: "Deducción por pensiones de jubilación bajas",
     viviendaTransitoria: "Deducción por inversión en vivienda habitual (régimen transitorio)", donativos: "Deducción por donativos (Ley 49/2002)",
@@ -93,7 +93,7 @@
     emancipacion: "deduccion_emancipacion", pensionJubilacion: "deduccion_pension_jubilacion",
     viviendaTransitoria: "deduccion_vivienda_transitoria", donativos: "deduccion_donativos",
     maternidad: "deduccion_maternidad", familiaNumerosa: "deduccion_familia_numerosa_y_discapacidad_cargo",
-    discapacidadFamiliaresCargo: "deduccion_familia_numerosa_y_discapacidad_cargo",
+    discapacidadFamiliaresCargo: "deduccion_familia_numerosa_y_discapacidad_cargo", conyugeDiscapacidad: "deduccion_familia_numerosa_y_discapacidad_cargo",
     cuidadoFamiliares: "deduccion_cuidado_familiares", cuotasSindicales: "deduccion_cuotas_sindicales", partidos: "deduccion_partidos",
     mecenazgo: "deduccion_mecenazgo", renovables: "deduccion_renovables", vehiculo: "deduccion_vehiculo", recarga: "deduccion_recarga",
     pensionViudedad: "deduccion_pension_viudedad", nacimientoCuidado: "deduccion_nacimiento_cuidado",

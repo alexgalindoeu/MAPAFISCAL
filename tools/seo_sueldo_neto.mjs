@@ -393,7 +393,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     return layout({
       jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
       title: `Sueldo neto ${euros(b)} en ${NOMBRE_CORTO[c]} (${EJ}): ${euros(f.neto / 14)}/mes`,
-      description: `${euros(b)} brutos en ${n} son ${euros(f.neto)} netos al año en ${EJ}: ${euros(f.neto / 12)} al mes en 12 pagas o ${euros(f.neto / 14)} en 14. Desglose de IRPF y Seguridad Social y comparación con los 19 territorios.`,
+      description: `${euros(b)} brutos en ${n}: ${euros(f.neto)} netos al año (${EJ}), ${euros(f.neto / 12)} al mes en 12 pagas o ${euros(f.neto / 14)} en 14. IRPF y Seguridad Social desglosados.`,
       canonical: rutaTer(b, c), breadcrumb: migasHtml(migas), main, generado: gen, ejercicio: EJ
     });
   }
@@ -448,7 +448,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     return layout({
       jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
       title: `${titulo} | Mapafiscal`,
-      description: `${euros(b)} brutos al año son ${euros(md.neto / 14)} netos al mes en 14 pagas en Madrid en ${EJ}, y de ${euros(peor.neto / 14)} a ${euros(mejor.neto / 14)} según el territorio. Tabla de los 19 territorios con IRPF y Seguridad Social.`,
+      description: `${euros(b)} brutos al año son ${euros(md.neto / 14)} netos al mes en 14 pagas en Madrid (${EJ}); de ${euros(peor.neto / 14)} a ${euros(mejor.neto / 14)} según el territorio.`,
       canonical: rutaNac(b), breadcrumb: migasHtml(migas), main, generado: gen, ejercicio: EJ
     });
   }
@@ -492,7 +492,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
   <p class="entradilla">Cuánto queda en neto de cada sueldo bruto, en 12 y en 14 pagas, tras el IRPF y la Seguridad Social del ejercicio ${EJ}, en las 15 comunidades de régimen común, las tres diputaciones forales vascas y Navarra. ${esc(supuesto)}</p>
   <div class="prosa">
   <div class="tarjeta"><h2 class="rotulo">Sueldos al mes</h2><ul class="lista-enlaces">${d.mensuales.map(m => `<li><a href="${rutaMes(m)}">${esc(euros(m))} brutos al mes a netos</a></li>`).join("")}</ul>
-    <p>¿Tienes el bruto anual y quieres saber cuánto es al mes? <a href="/sueldo-mensual/">Sueldo bruto entre 12 y 14 pagas: tabla de 15.000 a 60.000 €</a>.</p></div>
+    <p>¿Tienes el bruto anual y quieres saber cuánto es al mes? <a href="/sueldo-mensual/">Sueldo bruto entre 12 y 14 pagas: tabla de 15.000 a 60.000 €</a>. ¿Y la extra de Navidad? <a href="/paga-extra-diciembre-neta/">Paga extra de diciembre neta</a>.</p></div>
   <div class="tarjeta"><h2 class="rotulo">Sueldos al año</h2><ul class="lista-enlaces">${importes.map(b => `<li><a href="${rutaNac(b)}">${esc(euros(b))} brutos a netos</a></li>`).join("")}</ul></div>
   <div class="tarjeta"><h2 class="rotulo">Por territorio</h2><p>Cada importe enlaza el detalle de los 19 territorios para ${d.importes_territorio.length} sueldos, de ${esc(euros(d.importes_territorio[0]))} a ${esc(euros(d.importes_territorio[d.importes_territorio.length - 1]))}. Por ejemplo, 30.000 € en ${ORDEN_TERRITORIOS.map(c => `<a href="${rutaTer(30000, c)}">${esc(nombre(c))}</a>`).join(", ")}.</p></div>
   ${botones()}
@@ -512,7 +512,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     paginas.push({ ruta: rutaNac(b), html: paginaNacional(b, i) });
     if (conTerritorio.has(b)) ORDEN_TERRITORIOS.forEach((c, j) => paginas.push({ ruta: rutaTer(b, c), html: paginaTerritorio(b, c, j) }));
   });
-  // Versiones en catalán y gallego (siempre noindex): tools/seo_i18n_paginas.mjs. Las páginas
+  // Versiones en catalán y gallego (indexables si lo es su castellana): tools/seo_i18n_paginas.mjs. Las páginas
   // castellanas de esos territorios enlazan a su traducción (hreflang y enlace en la cabecera).
   const conAlternativas = p => {
     const m = p.ruta.match(/^\/sueldo-neto\/(\d+)\/([a-z-]+)\/$/), c = m && ORDEN_TERRITORIOS.find(k => SLUG[k] === m[2]);
@@ -520,5 +520,5 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
       ? { ...p, html: i18nAlternativas(p.html, { es: p.ruta, traducciones: alternativasSueldo(+m[1], c), sitio: SITIO }) } : p;
   };
   return [...paginas.map(p => conAlternativas(indexables.has(p.ruta) ? { ...p, indexable: true } : { ...p, html: noindex(p.html), indexable: false })),
-    ...paginasSueldoNetoI18n(d, { fila, ss, ranking, det })];
+    ...paginasSueldoNetoI18n(d, { fila, ss, ranking, det, indexables })];
 }

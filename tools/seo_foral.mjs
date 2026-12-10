@@ -166,7 +166,7 @@ function pSimulador(P, t, generado) {
   return pagina(P, t, "simulador-renta", { h1: `Simulador renta ${ej} ${c}: tu IRPF con la normativa foral`,
     entradilla: `Calcula tu renta ${ej} de ${esc(n)} con su normativa foral: tarifa, reducciones y deducciones propias. Con 30.000 € de sueldo, una persona soltera paga <b>${esc(e2(ej30))}</b> al año.`,
     cuerpo, qs, title: `Simulador renta ${ej} ${c}: calcula tu IRPF foral`,
-    description: `Simulador renta ${ej} de ${c} gratis, con la normativa foral${ant ? ` (y la renta ${ant})` : ""}: ejemplos por sueldo y familia, tipo marginal y comparador de los 19 territorios.` }, generado);
+    description: `Simulador renta ${ej} de ${c} gratis, con la normativa foral${ant ? ` (y la renta ${ant})` : ""}: ejemplos por sueldo y familia, tipo marginal y comparador de territorios.` }, generado);
 }
 
 // ---- 2. sueldo neto -----------------------------------------------------------------------
@@ -300,7 +300,7 @@ function pDiscapacidad(P, t, generado) {
   return pagina(P, t, "discapacidad", { h1: `Discapacidad en el IRPF de ${n} (${ej})`,
     entradilla: `Deducciones por discapacidad y dependencia en ${esc(n)}, propias y de familiares, con ejemplos por sueldo. Con 26.000 € y un grado del 33 %, <b>${esc(e2(s - a))}</b> menos de IRPF al año.`,
     cuerpo, qs, title: `IRPF y discapacidad en ${n} ${ej}: deducciones y ahorro`,
-    description: `Deducciones del IRPF por discapacidad y dependencia en ${n} (${ej}): importes por grado, familiares a cargo y tabla de ahorro por sueldo. Calculadora gratuita.` }, generado);
+    description: `Deducciones del IRPF por discapacidad y dependencia en ${n} (${ej}): importes por grado, familiares a cargo y tabla de ahorro por sueldo.` }, generado);
 }
 
 // ---- 6. planes de pensiones y EPSV ------------------------------------------------------
@@ -377,7 +377,7 @@ function pPaisVasco(P, generado) {
   ${bloqueFaq(qs)}
   </div>`;
   return { ruta: "/irpf/pais-vasco/", html: layout({ title: `IRPF País Vasco ${ej}: Bizkaia, Gipuzkoa y Álava comparados | Mapafiscal`,
-    description: `IRPF y sueldo neto en el País Vasco (${ej}): Bizkaia, Gipuzkoa y Álava comparados entre sí, con Navarra y con Madrid. Diferencias en deducciones y calculadora gratuita.`,
+    description: `IRPF y sueldo neto en el País Vasco (${ej}): Bizkaia, Gipuzkoa y Álava comparados entre sí, con Navarra y con Madrid. Diferencias en deducciones.`,
     canonical: "/irpf/pais-vasco/", breadcrumb: migasHtml(migas), main, generado, ejercicio: ej, jsonld: [jsonLdMigas(migas), jsonLdFaq(qs)] }) };
 }
 

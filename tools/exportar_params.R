@@ -42,6 +42,11 @@ params_web <- function(ejercicio) {
     capital_inmobiliario = est$capital_inmobiliario,
     capital_mobiliario = est$capital_mobiliario,
     actividades_directa_simplificada = est$actividades_directa_simplificada,
+    actividades_reduccion_inicio = est$actividades_reduccion_inicio,
+    actividades_reduccion_art32_2 = est$actividades_reduccion_art32_2,
+    reta_cotizacion = est$reta_cotizacion,
+    pagos_fraccionados_130 = est$pagos_fraccionados_130,
+    retenciones_actividades_profesionales = est$retenciones_actividades_profesionales,
     dt9_abatimiento = est$dt9_abatimiento,
     integracion_compensacion = est$integracion_compensacion,
     reduccion_prevision_social = est$reduccion_prevision_social,
@@ -52,11 +57,14 @@ params_web <- function(ejercicio) {
     deduccion_vivienda_transitoria = est$deduccion_vivienda_transitoria,
     deduccion_donativos = est$deduccion_donativos,
     deduccion_vehiculos_electricos = est$deduccion_vehiculos_electricos,
+    deduccion_obras_eficiencia_energetica = est$deduccion_obras_eficiencia_energetica,
     obligacion_declarar = est$obligacion_declarar,
     deduccion_maternidad = est$deduccion_maternidad,
+    gravamen_especial_loterias = est$gravamen_especial_loterias,
     deduccion_familia_numerosa_y_discapacidad_cargo = est$deduccion_familia_numerosa_y_discapacidad_cargo,
     cotizaciones_trabajador = flat_cotizaciones(est$cotizaciones_trabajador),
-    prestaciones_prevision_dt12 = est$prestaciones_prevision_dt12
+    prestaciones_prevision_dt12 = est$prestaciones_prevision_dt12,
+    pensiones = est$pensiones
   )
 
   territorios <- list()

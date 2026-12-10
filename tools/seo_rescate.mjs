@@ -82,7 +82,7 @@ function paginaTerritorio(P, terr, generado) {
   ${bloqueFaq(qs)}
   </div>`;
   const title = tituloQueQuepa(`Rescate plan de pensiones ${NOMBRE_CORTO[terr]} ${P.ejercicio}: cuánto tributa`, `Rescate plan de pensiones ${NOMBRE_CORTO[terr]} ${P.ejercicio}: IRPF`);
-  const description = `Rescatar ${euros(total)} del plan de pensiones en ${NOMBRE_CORTO[terr]} (${P.ejercicio}) sube el IRPF ${euros(r[r.mejor].extra)} con la mejor opción. Compara de una vez, renta o mixto. Calculadora gratis.`;
+  const description = `Rescatar ${euros(total)} del plan de pensiones en ${NOMBRE_CORTO[terr]} (${P.ejercicio}) sube el IRPF ${euros(r[r.mejor].extra)} con la mejor opción. Compara de una vez, renta o mixto.`;
   return { ruta, html: layout({ title, description, canonical: ruta, breadcrumb: migasHtml(migas), main, generado, ejercicio: P.ejercicio, css: ["/css/guias.css"],
     jsonld: [jsonLdMigas(migas), jsonLdFaq(qs)] }) };
 }
@@ -105,7 +105,7 @@ function paginaHub(P, generado) {
     <div class="envoltorio"><table class="cobertura"><thead><tr><th class="num">#</th><th>Territorio</th><th class="num">De una vez</th><th class="num">Mixto</th><th class="num">Renta</th><th>Menos IRPF</th></tr></thead><tbody>${filas}</tbody></table></div>
     <p class="ayuda">El País Vasco y Navarra tienen reglas forales propias: <a href="/irpf/bizkaia/planes-pensiones/">Bizkaia</a> · <a href="/irpf/gipuzkoa/planes-pensiones/">Gipuzkoa</a> · <a href="/irpf/araba-alava/planes-pensiones/">Araba/Álava</a> · <a href="/irpf/navarra/planes-pensiones/">Navarra</a>.</p>
   </div>
-  ${cta("Calcula tu rescate", APP(), ["Ahorro por aportar antes del 31-12", "/index.html#plan-pensiones"])}
+  ${cta("Calcula tu rescate", APP(), ["Ahorro por aportar antes del 31-12", "/plan-de-pensiones-ahorro-fiscal/"])}
   ${bloqueFaq(qs)}
   </div>`;
   const title = `Rescate del plan de pensiones ${P.ejercicio}: cuánto IRPF pagas`;

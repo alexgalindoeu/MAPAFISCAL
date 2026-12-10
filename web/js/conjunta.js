@@ -159,7 +159,11 @@
   async function cargarDatos() {
     const P0 = await datos("datos-params", "datos/params.json");
     PS[P0.ejercicio] = P0;
-    try { const P1 = await datos("datos-params-" + (P0.ejercicio + 1), "datos/params_" + (P0.ejercicio + 1) + ".json"); PS[P1.ejercicio] = P1; } catch (e) { /* solo el por defecto */ }
+    // solo los demás ejercicios publicados (params/ejercicios.yaml): no se pide ninguno que no exista
+    const otros = ((P0.ejercicios && P0.ejercicios.publicados) || []).map(Number).filter(a => a !== P0.ejercicio);
+    await Promise.all(otros.map(async a => {
+      try { const P1 = await datos("datos-params-" + a, "datos/params_" + a + ".json"); PS[P1.ejercicio] = P1; } catch (e) { /* solo el por defecto */ }
+    }));
   }
   const ejercicios = () => Object.keys(PS).map(Number).sort();
   const ejercicioActual = () => { const y = new Date().getFullYear(), e = ejercicios(); return e.includes(y) ? y : e[e.length - 1]; };

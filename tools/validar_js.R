@@ -5,7 +5,7 @@ source("R/cargar.R"); irpfsim_cargar(".")
 # Cada caso: función que devuelve list(js = <hogar en forma JS>, hogar = <irpfsim_hogar>)
 casos <- list()
 add <- function(id, territorio, uf, fnum, miembros_r, miembros_js, municipio = NULL, despoblada = FALSE,
-                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE, nivel = "riesgo") {
+                fn_reciente = FALSE, titulo_mono = "no", ejercicio = 2025, parto_multiple = FALSE, nivel = "riesgo", meses_fn = NULL) {
   h <- nuevo_hogar(id, territorio, miembros_r, ejercicio, tipo_unidad_familiar = uf, familia_numerosa = fnum,
                    municipio_habitantes = municipio, zona_despoblada = despoblada,
                    familia_numerosa_reciente = fn_reciente, titulo_monoparental = titulo_mono,
@@ -18,6 +18,7 @@ add <- function(id, territorio, uf, fnum, miembros_r, miembros_js, municipio = N
   if (fn_reciente) js$familiaNumerosaReciente <- TRUE
   if (titulo_mono != "no") js$tituloMonoparental <- titulo_mono
   if (parto_multiple) js$partoMultiple <- TRUE
+  if (!is.null(meses_fn)) { h$meses_familia_numerosa <- meses_fn; js$mesesFamiliaNumerosa <- meses_fn }
   casos[[id]] <<- list(js = js, liq = liquidar(h))
 }
 
@@ -1691,6 +1692,15 @@ add("cb_extras_completos", "ES-CB", "ninguna", "no",
               gastosLibrosTexto=150, gastosIdiomasExtraescolaresCb=1000,
               inversionEconomiaSocial=10000, donacionesEconomiaSocialActividadCb=4000,
               donacionesEconomiaSocialFomentoCb=1000, donativosFundacionesCb=1000)))
+# Estatal DA 50.ª LIRPF: obras de eficiencia energética (4.000 €) mayores que la cuota íntegra
+# estatal (3.883,60 €): la cuota líquida estatal se queda en 0 y la autonómica no se toca
+add("es_da50_obras_tope_cuota", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=40000, cotizaciones_ss=2540),
+                 obras_reduccion_demanda=6000, obras_consumo_energia=3000, obras_rehabilitacion_edificio=4000,
+                 obras_rehabilitacion_pendiente=3000, obras_rehabilitacion_base_anterior=12000)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=40000,cotizacionesSs=2540),
+              obrasReduccionDemanda=6000, obrasConsumoEnergia=3000, obrasRehabilitacionEdificio=4000,
+              obrasRehabilitacionPendiente=3000, obrasRehabilitacionBaseAnterior=12000)))
 # Navarra (2026-12-07): previsión social completa (art. 55.1): aportación al plan de empresa por
 # el cuadro, excesos anteriores, seguro de dependencia y 1.500 € al plan del cónyuge (5.000 €)
 add("nc_prevision_completa", "ES-NC", "biparental", "no",
@@ -1873,6 +1883,121 @@ clc("cl100_disc_residencia", list(dcl(list(usuario_residencia_publica = TRUE), e
     uf = "biparental")
 clc("cl100_gemelos_2026", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)), ej = 2026)
 
+# 21. Deducciones de mayor alcance (2026-12-09): Murcia (mujeres trabajadoras), libros de texto de
+#     Asturias, Aragón y Castilla-La Mancha, cuidado de familiares de Cantabria, discapacidad de Illes
+#     Balears y de Castilla-La Mancha. Miembros: list(id, rol, edad, campos, disc, bruto, conv, rentas)
+cgr <- function(id, terr, miembros, uf = "monoparental", fnum = "no") {
+  mr <- lapply(miembros, function(m) {
+    tr <- if (!is.null(m$bruto)) tr_cl(m$bruto)
+    do.call(persona, c(list(m$id, m$rol, m$edad, discapacidad = m$disc %||% "no", trabajo = tr,
+                            convivencia_meses = m$conv %||% 12, rentas_propias = m$rentas %||% 0,
+                            nacido_en_ejercicio = isTRUE(m$nacido)), m$campos))
+  })
+  mj <- lapply(miembros, function(m) {
+    x <- list(id = m$id, rol = m$rol, edad = m$edad)
+    if (!is.null(m$disc)) x$discapacidad <- m$disc
+    if (!is.null(m$conv)) x$convivenciaMeses <- m$conv
+    if (!is.null(m$rentas)) x$rentasPropias <- m$rentas
+    if (isTRUE(m$nacido)) x$nacidoEnEjercicio <- TRUE
+    if (!is.null(m$bruto)) { t <- tr_cl(m$bruto); x$trabajo <- list(dinerarias = t$dinerarias, cotizacionesSs = t$cotizaciones_ss) }
+    c(x, setNames(m$campos %||% list(), camel_rap(names(m$campos %||% list()))))
+  })
+  add(id, terr, uf, fnum, mr, mj)
+}
+gd <- function(id = "d1", edad = 38, bruto = 22000, campos = list(), disc = NULL, rol = "declarante")
+  list(id = id, rol = rol, edad = edad, bruto = bruto, campos = campos, disc = disc)
+gh <- function(id, edad, campos = list(), disc = NULL, conv = NULL, rentas = NULL, nacido = FALSE)
+  list(id = id, rol = "descendiente", edad = edad, campos = campos, disc = disc, conv = conv, rentas = rentas, nacido = nacido)
+ga <- function(id, edad, disc = NULL, conv = NULL, rentas = NULL)
+  list(id = id, rol = "ascendiente", edad = edad, disc = disc, conv = conv, rentas = rentas)
+mt <- list(mujer_trabajadora_alta = TRUE)
+cgr("gr_mc_mujer_orden", "ES-MC", list(gd(campos = mt), gh("h1", 19), gh("h2", 10), ga("a1", 80)))
+cgr("gr_mc_mujer_disc", "ES-MC", list(gd(campos = mt, bruto = 38000), gh("h3", 6, disc = "65_mas"), gh("h4", 25, disc = "65_mas")))
+cgr("gr_mc_mujer_dias", "ES-MC", list(gd(campos = c(mt, dias_alta_ss = 146)), gh("h1", 10), ga("a1", 60, disc = "65_mas", conv = 4)))
+cgr("gr_mc_mujer_pareja", "ES-MC", list(gd(campos = mt), gd("d2", 40, 16000, rol = "conyuge"), gh("h1", 3)), uf = "biparental")
+cgr("gr_mc_mujer_renta", "ES-MC", list(gd(campos = mt, bruto = 30000), gh("h1", 3)))
+lib_as <- list(gd(bruto = 22000), gd("d2", 40, 12000, rol = "conyuge"), gh("h1", 8, list(gastos_libros_texto = 300, ayudas_libros_texto = 10)), gh("h2", 4, list(gastos_libros_texto = 100)))
+cgr("gr_as_libros", "ES-AS", lib_as, uf = "biparental")
+cgr("gr_as_libros_fn", "ES-AS", lib_as, uf = "biparental", fnum = "general")
+cgr("gr_ar_libros", "ES-AR", list(gd(bruto = 18000), gh("h1", 10, list(gastos_libros_texto = 200)), gh("h2", 12, list(gastos_libros_texto = 200), rentas = 9000)))
+lib_cm <- list(gd(bruto = 18000), gh("h1", 9, list(gastos_libros_texto = 150, gastos_idiomas = 400, gastos_clases_refuerzo = 200, ayudas_libros_texto = 20)),
+               gh("h2", 14, list(gastos_libros_texto = 30)))
+cgr("gr_cm_libros", "ES-CM", lib_cm)
+cgr("gr_cm_libros_fn", "ES-CM", lib_cm, fnum = "general")
+cgr("gr_cb_cuidado", "ES-CB", list(gd(bruto = 80000), gh("h1", 0, nacido = TRUE), gh("h2", 2), gh("h3", 1, disc = "65_mas"),
+  ga("a1", 75), ga("a2", 72, rentas = 7000), ga("a3", 50, disc = "65_mas", rentas = 9000)))
+cgr("gr_cb_cuidado_pareja", "ES-CB", list(gd(bruto = 30000), gd("d2", 50, 9000, disc = "65_mas", rol = "conyuge"), ga("a1", 80)), uf = "biparental")
+cgr("gr_ib_disc", "ES-IB", list(gd(bruto = 36500, disc = "33_64"), gh("h1", 10, list(discapacidad_psiquica = TRUE), disc = "33_64"), gh("h2", 20, disc = "65_mas")))
+cgr("gr_ib_disc_pareja", "ES-IB", list(gd(bruto = 25000), gd("d2", 45, 12000, disc = "65_mas", rol = "conyuge")), uf = "biparental")
+cgr("gr_cm_disc_familiares", "ES-CM", list(gd(bruto = 29500), ga("a1", 80, disc = "65_mas"), gh("h1", 30, disc = "65_mas", rentas = 5000)), uf = "ninguna")
+cgr("gr_cm_disc_cuidado", "ES-CM", list(gd(bruto = 29500), ga("a1", 80, disc = "65_mas"), ga("a2", 78)), uf = "ninguna")
+cgr("gr_vc_conciliacion", "ES-VC", list(gd(bruto = 28000, campos = mt), gh("h1", 4), gh("h2", 3, list(mes_nacimiento = 4)),
+  gh("h3", 5, list(mes_nacimiento = 3)), gh("h4", 5)))
+cgr("gr_vc_conciliacion_taper", "ES-VC", list(gd(bruto = 38000, campos = mt), gh("h1", 4)))
+
+# Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
+# (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge
+add("mat81_nacido_mayo_guarderia", "ES-MD", "monoparental", "no",
+    list(persona("d1","declarante",33, trabajo=list(dinerarias=24000, cotizaciones_ss=1524)),
+         {h <- persona("h1","descendiente",0, nacido_en_ejercicio=TRUE); h$mes_nacimiento <- 5; h$gastos_guarderia <- 900; h$meses_guarderia <- 4; h}),
+    list(list(id="d1",rol="declarante",edad=33, trabajo=list(dinerarias=24000,cotizacionesSs=1524)),
+         list(id="h1",rol="descendiente",edad=0, nacidoEnEjercicio=TRUE, mesNacimiento=5, gastosGuarderia=900, mesesGuarderia=4)))
+add("mat81_alta_posterior_cumple3_cl", "ES-CL", "biparental", "no",
+    list({d <- persona("d1","declarante",31, trabajo=list(dinerarias=18000, cotizaciones_ss=1143)); d$mes_requisito_maternidad <- 2; d},
+         persona("d2","conyuge",34, trabajo=list(dinerarias=26000, cotizaciones_ss=1651)),
+         {h <- persona("h1","descendiente",3); h$mes_nacimiento <- 6; h$gastos_guarderia <- 2500; h},
+         persona("h2","descendiente",1)),
+    list(list(id="d1",rol="declarante",edad=31, trabajo=list(dinerarias=18000,cotizacionesSs=1143), mesRequisitoMaternidad=2),
+         list(id="d2",rol="conyuge",edad=34, trabajo=list(dinerarias=26000,cotizacionesSs=1651)),
+         list(id="h1",rol="descendiente",edad=3, mesNacimiento=6, gastosGuarderia=2500),
+         list(id="h2",rol="descendiente",edad=1)))
+add("fn81bis_meses_limite", "ES-AN", "biparental", "general",
+    list({d <- persona("d1","declarante",45, trabajo=list(dinerarias=30000, cotizaciones_ss=1905)); d$cotizaciones_totales_81bis <- 400; d},
+         persona("d2","conyuge",44, discapacidad="33_64"),
+         persona("h1","descendiente",14), persona("h2","descendiente",12), persona("h3","descendiente",9),
+         persona("h4","descendiente",6, discapacidad="33_64"),
+         persona("a1","ascendiente",80, discapacidad="65_mas", rentas_propias=9500)),
+    list(list(id="d1",rol="declarante",edad=45, trabajo=list(dinerarias=30000,cotizacionesSs=1905), cotizacionesTotales81bis=400),
+         list(id="d2",rol="conyuge",edad=44, discapacidad="33_64"),
+         list(id="h1",rol="descendiente",edad=14), list(id="h2",rol="descendiente",edad=12), list(id="h3",rol="descendiente",edad=9),
+         list(id="h4",rol="descendiente",edad=6, discapacidad="33_64"),
+         list(id="a1",rol="ascendiente",edad=80, discapacidad="65_mas", rentasPropias=9500)), meses_fn = 9)
+
+# 21. Autónomos: cuota RETA como gasto y reducciones del art. 32.2 LIRPF (R/03_rentas.R ↔
+#     rnActividades / reduccionArt32_2 / cuotaReta en web/js/irpfsim.js)
+add("aut_reta_md_30000", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_antes_reta=30000))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoAntesReta=30000))))
+add("aut26_reta_an_20000", "ES-AN", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_normal", rendimiento_antes_reta=20000))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_normal", rendimientoAntesReta=20000))), ejercicio = 2026)
+add("aut_dep_md_15000", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_neto_previo=15000, art32_2_dependiente=TRUE))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoNetoPrevio=15000, art32_2Dependiente=TRUE))))
+add("aut_dep_disc_ct_30000", "ES-CT", "ninguna", "no",
+    list(persona("d1","declarante",40, discapacidad="65_mas", actividades=list(metodo="directa_normal", rendimiento_neto_previo=30000, art32_2_dependiente=TRUE, otras_rentas=8000))),
+    list(list(id="d1",rol="declarante",edad=40, discapacidad="65_mas", actividades=list(metodo="directa_normal", rendimientoNetoPrevio=30000, art32_2Dependiente=TRUE, otrasRentas=8000))))
+add("aut_bajas_vc_9000", "ES-VC", "ninguna", "no",
+    list(persona("d1","declarante",30, actividades=list(metodo="directa_normal", rendimiento_neto_previo=9000))),
+    list(list(id="d1",rol="declarante",edad=30, actividades=list(metodo="directa_normal", rendimientoNetoPrevio=9000))))
+add("aut_bajas_art20_md", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",30, trabajo=list(dinerarias=5000), actividades=list(metodo="directa_normal", rendimiento_neto_previo=6000))),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=5000), actividades=list(metodo="directa_normal", rendimientoNetoPrevio=6000))))
+add("aut_bajas_bi_9000", "ES-PV-BI", "ninguna", "no",
+    list(persona("d1","declarante",30, actividades=list(metodo="directa_normal", rendimiento_neto_previo=9000))),
+    list(list(id="d1",rol="declarante",edad=30, actividades=list(metodo="directa_normal", rendimientoNetoPrevio=9000))))
+add("aut_reta_nc_25000", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_antes_reta=25000))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoAntesReta=25000))))
+
+add("aut_ps_dependiente_md", "ES-MD", "ninguna", "no",   # base del 30 % antes del art. 32.2
+    list(persona("d1","declarante",40, prevision_social=list(aportacion_individual=1500),
+                 actividades=list(metodo="directa_normal", rendimiento_neto_previo=4000, art32_2_dependiente=TRUE),
+                 capital_inmobiliario=list(list(ingresos=5000)))),
+    list(list(id="d1",rol="declarante",edad=40, previsionSocial=list(aportacionIndividual=1500),
+              actividades=list(metodo="directa_normal", rendimientoNetoPrevio=4000, art32_2Dependiente=TRUE),
+              capitalInmobiliario=list(list(ingresos=5000)))))
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
@@ -1897,6 +2022,26 @@ for (cn in casos_neto) {
               aportacionPlan = cn$aportacion_plan %||% 0, donativos = cn$donativos %||% 0),
     ref = list(cot = s$cotizaciones, irpf = s$irpf, neto = s$neto, cr = s$liquidacion$cuota_resultante_autoliquidacion,
                modo = s$liquidacion$modo_tributacion_elegido))
+}
+
+# 19 bis. Pensión pública neta (pension_neta() de R/15_sueldo_neto.R ↔ irpfsim.pensionNeta):
+#     sin cotizaciones, mínimo a 65/75 años, deducción navarra por pensión, exenta y 12 pagas
+casos_pension <- list(
+  list(id = "pension26_md_20000_68", bruto = 20000, territorio = "ES-MD", edad = 68, pagas = 14),
+  list(id = "pension26_md_20000_76", bruto = 20000, territorio = "ES-MD", edad = 76, pagas = 14),
+  list(id = "pension26_nc_14000", bruto = 14000, territorio = "ES-NC", edad = 68, pagas = 14),
+  list(id = "pension26_pv_vi_30000_12", bruto = 30000, territorio = "ES-PV-VI", edad = 70, pagas = 12),
+  list(id = "pension26_ct_45000", bruto = 45000, territorio = "ES-CT", edad = 66, pagas = 14),
+  list(id = "pension26_an_exenta", bruto = 25000, territorio = "ES-AN", edad = 60, pagas = 14, exenta = TRUE)
+)
+for (cp in casos_pension) {
+  s <- pension_neta(cp$bruto, cp$territorio, 2026, edad = cp$edad, pagas = cp$pagas, exenta = isTRUE(cp$exenta))
+  out[[cp$id]] <- list(
+    pension = TRUE,
+    js = list(bruto = cp$bruto, territorio = cp$territorio, ejercicio = 2026, edad = cp$edad, pagas = cp$pagas,
+              exenta = isTRUE(cp$exenta)),
+    ref = list(irpf = s$irpf, neto = s$neto, neto_paga = s$neto_paga,
+               cr = s$liquidacion$cuota_resultante_autoliquidacion))
 }
 
 # 20. Rescate del plan de pensiones (R/16_rescate_plan.R ↔ irpfsim.rescatePlan): reducción
@@ -1924,6 +2069,30 @@ for (cr in casos_rescate) {
               tipoOtros = cr$tipo %||% "pension", edad = cr$edad %||% 65, anioContingencia = cr$anio, anios = cr$anios),
     ref = list(en_plazo = s$en_plazo, sin = s$irpf_sin, capital = s$capital$extra, renta = s$renta$extra,
                mixto = s$mixto$extra, mejor = s$mejor))
+}
+
+
+# 22. Autónomos: cuota RETA, modelo 130 (art. 110 RIRPF) y retenciones de las facturas
+#     (autonomo_pagos() de R/03_rentas.R ↔ irpfsim.autonomo)
+casos_autonomo <- list(
+  list(id = "aut130_40000", ingresos = 40000, gastos = 8000),
+  list(id = "aut130_prof_40000", ingresos = 40000, gastos = 8000, profesional = TRUE),
+  list(id = "aut130_prof_inicio_30000", ingresos = 30000, gastos = 2000, profesional = TRUE, inicio = TRUE),
+  list(id = "aut130_minor_14000", ingresos = 14000, gastos = 3000),
+  list(id = "aut130_minor_ant_20000", ingresos = 20000, gastos = 4000, rn_anterior = 10500),
+  list(id = "aut130_26_60000", ingresos = 60000, gastos = 10000, ejercicio = 2026),
+  list(id = "aut130_26_reducida", ingresos = 9000, gastos = 2000, ejercicio = 2026)
+)
+for (ca in casos_autonomo) {
+  ej <- ca$ejercicio %||% 2025
+  s <- autonomo_pagos(ca$ingresos, ca$gastos, cargar_parametros("ES-MD", ej), isTRUE(ca$profesional),
+                      isTRUE(ca$inicio), ca$rn_anterior)
+  js <- list(ingresos = ca$ingresos, gastos = ca$gastos, ejercicio = ej, profesional = isTRUE(ca$profesional),
+             inicio = isTRUE(ca$inicio))
+  if (!is.null(ca$rn_anterior)) js$rnAnterior <- ca$rn_anterior
+  out[[ca$id]] <- list(autonomo = TRUE, js = js,
+    ref = list(reta = s$reta$cuota_anual, tramo = s$reta$tramo, ret = s$retenciones,
+               pagos = vapply(s$pagos130$trimestres, function(x) x$ingreso, numeric(1)), total = s$pagos130$total))
 }
 
 dir.create("tools", showWarnings = FALSE)

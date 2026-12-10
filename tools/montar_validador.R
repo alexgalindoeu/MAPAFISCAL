@@ -32,6 +32,28 @@ for (const [id, c] of Object.entries(CASOS)) {
     else lines.push("ok   " + id + "  capital=" + s.capital.extra.toFixed(2));
     continue;
   }
+  if (c.autonomo) {   // cuota RETA, modelo 130 y retenciones (autonomo_pagos() de R/03_rentas.R)
+    let s;
+    try { s = irpfsim.autonomo(c.js, PS[c.js.ejercicio]); }
+    catch (e) { lines.push("ERROR " + id + ": " + e.message); nbad++; continue; }
+    const bad = [["reta", s.reta.cuotaAnual, c.ref.reta], ["tramo", s.reta.tramo, c.ref.tramo], ["ret", s.retenciones, c.ref.ret],
+      ...s.pagos130.trimestres.map((x, i) => ["t" + (i + 1), x.ingreso, c.ref.pagos[i]]), ["total", s.pagos130.total, c.ref.total]]
+      .filter(([k, a, b]) => (typeof b === "number") ? Math.abs(a - b) > tol : a !== b);
+    if (bad.length) { nbad++; lines.push("FAIL " + id + " :: " + bad.map(([k, a, b]) => k + " js=" + a + " r=" + b).join(" | ")); }
+    else lines.push("ok   " + id + "  130=" + s.pagos130.total.toFixed(2));
+    continue;
+  }
+  if (c.pension) {   // pensión pública neta (pension_neta() de R/15_sueldo_neto.R)
+    let s;
+    try { s = irpfsim.pensionNeta(c.js, PS[c.js.ejercicio]); }
+    catch (e) { lines.push("ERROR " + id + ": " + e.message); nbad++; continue; }
+    const bad = [["irpf", s.irpf, c.ref.irpf], ["neto", s.neto, c.ref.neto], ["netoPaga", s.netoPaga, c.ref.neto_paga],
+      ["cr", s.liquidacion.cuotaResultanteAutoliquidacion, c.ref.cr]]
+      .filter(([k, a, b]) => (typeof b === "number") ? Math.abs(a - b) > tol : a !== b);
+    if (bad.length) { nbad++; lines.push("FAIL " + id + " :: " + bad.map(([k, a, b]) => k + " js=" + a + " r=" + b).join(" | ")); }
+    else lines.push("ok   " + id + "  neto=" + s.neto.toFixed(2));
+    continue;
+  }
   if (c.neto) {
     let s;
     try { s = irpfsim.sueldoNeto(c.js, PS[c.js.ejercicio]); }

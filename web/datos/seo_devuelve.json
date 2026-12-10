@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-09",
+ "generado": "2026-12-10",
  "salarios": [
   20000,
   35000,
@@ -1507,11 +1507,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "discapacidad_declarantes_descendientes",
+      "titulo": "1. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía: a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros. b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros. c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros. 2. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes [...] cada uno tiene derecho a aplicarse íntegramente la deducción. 3. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta"
+     }
     ],
     "ahorro": {
-     "20000": 582,
-     "35000": 582,
+     "20000": 670,
+     "35000": 670,
      "60000": 582
     }
    },
@@ -1860,11 +1863,14 @@
     ],
     "minimo_autonomico_propio": true,
     "deducciones_autonomicas": [
-
+     {
+      "id": "discapacidad_declarantes_descendientes",
+      "titulo": "1. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía: a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros. b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros. c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros. 2. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes [...] cada uno tiene derecho a aplicarse íntegramente la deducción. 3. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta"
+     }
     ],
     "ahorro": {
      "20000": 2057.04,
-     "35000": 2674.87,
+     "35000": 2839.87,
      "60000": 2674.87
     }
    },

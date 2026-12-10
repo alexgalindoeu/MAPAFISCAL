@@ -1,6 +1,6 @@
 {
  "ejercicio": 2025,
- "generado": "2026-12-09",
+ "generado": "2026-12-10",
  "ejercicios": {
   "por_defecto": 2026,
   "publicados": [
@@ -175,6 +175,174 @@
    "gastos_dificil_justificacion_max": 2000,
    "umbral_cifra_negocio": 600000
   },
+  "actividades_reduccion_inicio": {
+   "norma": "Art. 32.3 LIRPF",
+   "fuente": "Ley 35/2006, del IRPF, texto consolidado (BOE-A-2006-20764), art. 32.3",
+   "estado": "confirmado",
+   "porcentaje": 0.2,
+   "ejercicios": 2,
+   "rendimiento_maximo": 100000
+  },
+  "actividades_reduccion_art32_2": {
+   "norma": "Art. 32.2 LIRPF (redacción de la Ley 26/2014 y, en el 1.º.a), de la Ley 31/2022, art. 60.1)",
+   "fuente": "Ley 35/2006, del IRPF, texto consolidado (BOE-A-2006-20764), art. 32.2: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a32",
+   "estado": "confirmado",
+   "dependientes": {
+    "importe_fijo": 2000,
+    "limite_otras_rentas": 6500,
+    "umbral_pleno": 14047.5,
+    "umbral_final": 19747.5,
+    "importe_maximo": 6498,
+    "coeficiente": 1.14,
+    "discapacidad": 3500,
+    "discapacidad_65_o_ayuda": 7750
+   },
+   "rentas_bajas": {
+    "umbral_rentas": 12000,
+    "umbral_pleno": 8000,
+    "importe_maximo": 1620,
+    "coeficiente": 0.405,
+    "limite_conjunto_art20": 3700
+   }
+  },
+  "reta_cotizacion": {
+   "norma": "Art. 308 TRLGSS (RDL 13/2022, DT 1.ª); Orden PJC/178/2025, art. 15 (cotización 2025)",
+   "fuente": "Orden PJC/178/2025, de 25 de febrero (BOE-A-2025-3780): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-3780 ; RDL 13/2022 (BOE-A-2022-12482); RDLeg 8/2015, LGSS, art. 308 (BOE-A-2015-11724)",
+   "estado": "confirmado",
+   "gastos_genericos": 0.07,
+   "tipos": {
+    "contingencias_comunes": 0.283,
+    "contingencias_profesionales": 0.013,
+    "cese_actividad": 0.009,
+    "formacion_profesional": 0.001,
+    "mei": 0.008
+   },
+   "tramos": [
+    {
+     "tabla": "reducida",
+     "tramo": 1,
+     "hasta": 670,
+     "base_minima": 653.59
+    },
+    {
+     "tabla": "reducida",
+     "tramo": 2,
+     "hasta": 900,
+     "base_minima": 718.95
+    },
+    {
+     "tabla": "reducida",
+     "tramo": 3,
+     "hasta": 1166.7,
+     "hasta_excluido": true,
+     "base_minima": 849.67
+    },
+    {
+     "tabla": "general",
+     "tramo": 1,
+     "hasta": 1300,
+     "base_minima": 950.98
+    },
+    {
+     "tabla": "general",
+     "tramo": 2,
+     "hasta": 1500,
+     "base_minima": 960.78
+    },
+    {
+     "tabla": "general",
+     "tramo": 3,
+     "hasta": 1700,
+     "base_minima": 960.78
+    },
+    {
+     "tabla": "general",
+     "tramo": 4,
+     "hasta": 1850,
+     "base_minima": 1143.79
+    },
+    {
+     "tabla": "general",
+     "tramo": 5,
+     "hasta": 2030,
+     "base_minima": 1209.15
+    },
+    {
+     "tabla": "general",
+     "tramo": 6,
+     "hasta": 2330,
+     "base_minima": 1274.51
+    },
+    {
+     "tabla": "general",
+     "tramo": 7,
+     "hasta": 2760,
+     "base_minima": 1356.21
+    },
+    {
+     "tabla": "general",
+     "tramo": 8,
+     "hasta": 3190,
+     "base_minima": 1437.91
+    },
+    {
+     "tabla": "general",
+     "tramo": 9,
+     "hasta": 3620,
+     "base_minima": 1519.61
+    },
+    {
+     "tabla": "general",
+     "tramo": 10,
+     "hasta": 4050,
+     "base_minima": 1601.31
+    },
+    {
+     "tabla": "general",
+     "tramo": 11,
+     "hasta": 6000,
+     "base_minima": 1732.03
+    },
+    {
+     "tabla": "general",
+     "tramo": 12,
+     "base_minima": 1928.1
+    }
+   ]
+  },
+  "pagos_fraccionados_130": {
+   "norma": "Arts. 109 y 110 RIRPF (Real Decreto 439/2007)",
+   "fuente": "Reglamento del IRPF, texto consolidado (BOE-A-2007-6820), arts. 109 y 110: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820",
+   "estado": "confirmado",
+   "porcentaje_directa": 0.2,
+   "exento_si_retenido": 0.7,
+   "minoracion": [
+    {
+     "hasta": 9000,
+     "importe": 100
+    },
+    {
+     "hasta": 10000,
+     "importe": 75
+    },
+    {
+     "hasta": 11000,
+     "importe": 50
+    },
+    {
+     "hasta": 12000,
+     "importe": 25
+    }
+   ]
+  },
+  "retenciones_actividades_profesionales": {
+   "norma": "Art. 101.5.a LIRPF; art. 95.1 RIRPF",
+   "fuente": "Ley 35/2006, art. 101.5 (BOE-A-2006-20764) y Real Decreto 439/2007, art. 95.1 (BOE-A-2007-6820)",
+   "estado": "confirmado",
+   "general": 0.15,
+   "inicio": 0.07,
+   "ejercicios_inicio": 3
+  },
   "dt9_abatimiento": {
    "norma": "DT 9ª LIRPF (redacción Ley 26/2014)",
    "fuente": "BOE-A-2006-20764; AEAT Manual Renta 2025",
@@ -275,6 +443,24 @@
    "adquisicion_hasta": "2025-12-31",
    "instalacion_recarga_hasta": 2025
   },
+  "deduccion_obras_eficiencia_energetica": {
+   "norma": "DA 50.ª LIRPF; RDL 19/2021 y prórrogas (redacción del art. 36.1 RDL 7/2026, con efectos desde el 1-1-2025)",
+   "fuente": "Texto consolidado de la LIRPF en el BOE (BOE-A-2006-20764, https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&tn=1&p=20251231), DA 50.ª: apartado 1: «Los contribuyentes podrán deducirse el 20 por ciento de las cantidades satisfechas [...] por las obras realizadas durante dicho período para la reducción de la demanda de calefacción y refrigeración de su vivienda habitual o de cualquier otra de su titularidad que tuviera arrendada [...] La deducción se practicará en el período impositivo en el que se expida el certificado de eficiencia energética emitido después de la realización de las obras [...] La base máxima anual de esta deducción será de 5.000 euros anuales»; apartado 2: «[...] el 40 por ciento de las cantidades satisfechas [...] para la mejora en el consumo de energía primaria no renovable [...] La base máxima anual de esta deducción será de 7.500 euros anuales»; apartado 3: «[...] podrán deducirse el 60 por ciento de las cantidades satisfechas durante dicho período por tales obras [...] La base máxima anual de esta deducción será de 5.000 euros anuales. Las cantidades satisfechas no deducidas por exceder de la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros»; apartado 4: «En ningún caso, una misma obra realizada en una vivienda dará derecho a las deducciones previstas en los apartados 1 y 2 [...] debiendo descontar aquellas cuantías que, en su caso, hubieran sido subvencionadas a través de un programa de ayudas públicas [...] En ningún caso, darán derecho a practicar deducción las cantidades satisfechas mediante entregas de dinero de curso legal»; apartado 6: «El importe de estas deducciones se restará de la cuota íntegra estatal [...]»",
+   "estado": "confirmado",
+   "reduccion_demanda": {
+    "porcentaje": 0.2,
+    "base_maxima": 5000
+   },
+   "reduccion_consumo": {
+    "porcentaje": 0.4,
+    "base_maxima": 7500
+   },
+   "rehabilitacion_edif": {
+    "porcentaje": 0.6,
+    "base_maxima": 5000,
+    "base_acumulada_maxima": 15000
+   }
+  },
   "obligacion_declarar": {
    "norma": "Art. 96 LIRPF (apartado 2 en la redacción del RDL 13/2022: alta en el RETA)",
    "fuente": "AEAT Manual Práctico Renta 2025, ¿Quiénes están obligados a presentar declaración? → Delimitación de la obligación de declarar en el IRPF",
@@ -288,18 +474,32 @@
    "perdidas_patrimoniales_maximas": 500
   },
   "deduccion_maternidad": {
-   "norma": "Art. 81 LIRPF",
-   "estado": "provisional",
+   "norma": "Art. 81 LIRPF (redacción de la Ley 31/2022, en vigor desde el 1-1-2023) y art. 60 RIRPF (RD 439/2007)",
+   "fuente": "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81 y https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a60",
+   "estado": "confirmado",
    "importe_anual": 1200,
    "edad_maxima_hijo": 3,
-   "incremento_guarderia": 1000
+   "incremento_mes_cotizacion": 150,
+   "incremento_guarderia": 1000,
+   "ultimo_mes_guarderia_cumple_3": 8
+  },
+  "gravamen_especial_loterias": {
+   "norma": "DA 33.ª LIRPF",
+   "fuente": "Ley 35/2006, disposición adicional trigésima tercera (BOE-A-2006-20764, versión consolidada): «Estarán exentos del gravamen especial los premios cuyo importe íntegro sea igual o inferior a 40.000 euros» (ap. 2); «siempre que la cuantía del décimo, fracción o cupón de lotería, o de la apuesta efectuada, sea de al menos 0,50 euros. En caso de que fuera inferior a 0,50 euros, la cuantía máxima exenta señalada en el párrafo anterior se reducirá de forma proporcional» (ap. 2); «la cuantía exenta [...] se prorrateará entre los cotitulares en función de la cuota que les corresponda» (ap. 2); «el tipo del 20 por ciento» (ap. 4).",
+   "estado": "confirmado",
+   "exento_por_decimo": 40000,
+   "importe_minimo_decimo": 0.5,
+   "tipo": 0.2
   },
   "deduccion_familia_numerosa_y_discapacidad_cargo": {
-   "norma": "Art. 81 bis LIRPF",
-   "estado": "provisional",
+   "norma": "Art. 81 bis LIRPF y art. 60 bis RIRPF (RD 439/2007)",
+   "fuente": "BOE-A-2006-20764 (Ley 35/2006, texto consolidado, art. 81 bis) y BOE-A-2007-6820 (RD 439/2007, texto consolidado, art. 60 bis), https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a81bis; BOE-A-2003-21052 (Ley 40/2003, texto consolidado, redacción vigente del 9-5-2023 al 11-11-2026, https://www.boe.es/buscar/act.php?id=BOE-A-2003-21052&tn=1&p=20230509, art. 2.1: «la integrada por uno o dos ascendientes con tres o más hijos»; art. 4.1.a: «Especial: las de cinco o más hijos y las de cuatro hijos de los cuales al menos tres procedan de parto, adopción o acogimiento permanente o preadoptivo múltiples»); AEAT Manual Práctico Renta 2025, cap. 18, «Prorrateo, cálculo del importe y límite de las deducciones»",
+   "estado": "confirmado",
    "familia_numerosa_general": 1200,
    "familia_numerosa_especial": 2400,
    "incremento_por_hijo_adicional": 600,
+   "minimo_hijos_general": 3,
+   "minimo_hijos_especial": 5,
    "ascendiente_o_descendiente_discapacidad": 1200,
    "conyuge_discapacidad": 1200,
    "rentas_conyuge_maximas": 8000
@@ -349,6 +549,26 @@
    "plazo_desde_2015_anios": 2,
    "plazo_2011_2014_anios": 8,
    "ultimo_anio_anterior_2011": 2018
+  },
+  "pensiones": {
+   "norma": "Arts. 17.2.a).1.ª y 7.f) LIRPF (Ley 35/2006)",
+   "fuente": "BOE-A-2006-20764, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764)",
+   "estado": "confirmado",
+   "pagas_admitidas": [
+    12,
+    14
+   ],
+   "retencion": {
+    "norma": "Arts. 80.1.b) y 81 a 86 RIRPF (RD 439/2007)",
+    "fuente": "BOE-A-2007-6820, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820)",
+    "estado": "pendiente"
+   },
+   "mei_pensionistas": {
+    "norma": "Art. 127 bis LGSS (RDLeg 8/2015)",
+    "fuente": "BOE-A-2015-11430, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430); Orden PJC/297/2026 (BOE-A-2026-7296)",
+    "estado": "pendiente",
+    "aplica": false
+   }
   }
  },
  "foral_pv": {
@@ -1775,11 +1995,80 @@
       "campo": "inversion_economia_social",
       "porcentaje": 0.2,
       "limite": 4000
+     },
+     {
+      "id": "libros_texto_material_escolar",
+      "norma": "Art. 110-11 DL 1/2005 Aragón",
+      "estado": "provisional",
+      "fuente": "Arts. 110-11 y 160-2.6 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231): «1. Los contribuyentes podrán deducirse las cantidades destinadas a la adquisición de libros de texto para sus descendientes, que hayan sido editados para Educación Primaria y Educación Secundaria Obligatoria, así como las cantidades destinadas a la adquisición de material escolar para dichos niveles educativos. [...] 2.1 En las declaraciones conjuntas [...] a) [...] Hasta 12.000 euros: 100 euros por descendiente. Entre 12.000,01 y 20.000,00 euros: 50 euros por descendiente. Entre 20.000,01 y 25.000,00 euros: 37,50 euros por descendiente b) En el supuesto de contribuyentes que tengan la condición legal de familia numerosa, por cada descendiente: una cuantía fija de 150 euros. 2.2 En las declaraciones individuales [...] a) [...] Hasta 6.500 euros: 50 euros por descendiente. Entre 6.500,01 y 10.000,00 euros: 37,50 euros por descendiente. Entre 10.000,01 y 12.500,00 euros: 25 euros por descendiente. b) [...] por cada descendiente: una cuantía fija de 75 euros. 3. La deducción resultante [...] deberá minorarse, por cada descendiente, en la cantidad correspondiente a las becas y ayudas percibidas [...] 4. [...] solo se tendrán en cuenta aquellos descendientes que den derecho a la aplicación del mínimo por descendientes [...] 5. [...] a) Con carácter general, que la cantidad resultante de la suma de la base imponible general y de la base imponible del ahorro, no supere la cuantía de 25.000 euros en tributación conjunta y de 12.500 euros en tributación individual. b) En el supuesto de contribuyentes que tengan la condición legal de familia numerosa [...] 40.000 euros en tributación conjunta y de 30.000 euros en tributación individual. [...] 6. La deducción corresponderá al ascendiente que haya satisfecho las cantidades [...] si se trata de matrimonios con el régimen económico del consorcio conyugal aragonés o análogo, las cantidades satisfechas se atribuirán a ambos cónyuges por partes iguales.»; AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por adquisición de libros de texto y material escolar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/adquisicion-libros-texto-material-escolar.html), que presenta los 150 / 75 € de la familia numerosa como «Límites máximos de la deducción»",
+      "tipo": "porcentaje_campo_hijo",
+      "campo": "gastos_libros_texto",
+      "campo_ayudas": "ayudas_libros_texto",
+      "porcentaje": 1,
+      "edad_hijo_min": 6,
+      "edad_hijo_max": 16,
+      "solo_descendientes_con_minimo": true,
+      "familia_numerosa_categoria": "no",
+      "limite_por_tramo_base": {
+       "individual": [
+        {
+         "hasta": 6500,
+         "limite": 50
+        },
+        {
+         "hasta": 10000,
+         "limite": 37.5
+        },
+        {
+         "hasta": 12500,
+         "limite": 25
+        }
+       ],
+       "conjunta": [
+        {
+         "hasta": 12000,
+         "limite": 100
+        },
+        {
+         "hasta": 20000,
+         "limite": 50
+        },
+        {
+         "hasta": 25000,
+         "limite": 37.5
+        }
+       ]
+      },
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 12500,
+      "base_max_conjunta": 25000,
+      "grupo": "libros_ar"
+     },
+     {
+      "id": "libros_texto_material_escolar_familia_numerosa",
+      "norma": "Art. 110-11 DL 1/2005 Aragón",
+      "estado": "provisional",
+      "fuente": "Arts. 110-11 y 160-2.6 TR de tributos cedidos de Aragón (DL 1/2005, de 26 de septiembre), versión consolidada del BOE vigente en 2025 (https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20251231): «1. Los contribuyentes podrán deducirse las cantidades destinadas a la adquisición de libros de texto para sus descendientes, que hayan sido editados para Educación Primaria y Educación Secundaria Obligatoria, así como las cantidades destinadas a la adquisición de material escolar para dichos niveles educativos. [...] 2.1 En las declaraciones conjuntas [...] a) [...] Hasta 12.000 euros: 100 euros por descendiente. Entre 12.000,01 y 20.000,00 euros: 50 euros por descendiente. Entre 20.000,01 y 25.000,00 euros: 37,50 euros por descendiente b) En el supuesto de contribuyentes que tengan la condición legal de familia numerosa, por cada descendiente: una cuantía fija de 150 euros. 2.2 En las declaraciones individuales [...] a) [...] Hasta 6.500 euros: 50 euros por descendiente. Entre 6.500,01 y 10.000,00 euros: 37,50 euros por descendiente. Entre 10.000,01 y 12.500,00 euros: 25 euros por descendiente. b) [...] por cada descendiente: una cuantía fija de 75 euros. 3. La deducción resultante [...] deberá minorarse, por cada descendiente, en la cantidad correspondiente a las becas y ayudas percibidas [...] 4. [...] solo se tendrán en cuenta aquellos descendientes que den derecho a la aplicación del mínimo por descendientes [...] 5. [...] a) Con carácter general, que la cantidad resultante de la suma de la base imponible general y de la base imponible del ahorro, no supere la cuantía de 25.000 euros en tributación conjunta y de 12.500 euros en tributación individual. b) En el supuesto de contribuyentes que tengan la condición legal de familia numerosa [...] 40.000 euros en tributación conjunta y de 30.000 euros en tributación individual. [...] 6. La deducción corresponderá al ascendiente que haya satisfecho las cantidades [...] si se trata de matrimonios con el régimen económico del consorcio conyugal aragonés o análogo, las cantidades satisfechas se atribuirán a ambos cónyuges por partes iguales.»; AEAT Manual Práctico Renta 2025, Parte 2, Aragón, «Por adquisición de libros de texto y material escolar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-aragon/adquisicion-libros-texto-material-escolar.html), que presenta los 150 / 75 € de la familia numerosa como «Límites máximos de la deducción»",
+      "tipo": "porcentaje_campo_hijo",
+      "campo": "gastos_libros_texto",
+      "campo_ayudas": "ayudas_libros_texto",
+      "porcentaje": 1,
+      "edad_hijo_min": 6,
+      "edad_hijo_max": 16,
+      "solo_descendientes_con_minimo": true,
+      "requiere_familia_numerosa": true,
+      "limite": 75,
+      "limite_conjunta": 150,
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 30000,
+      "base_max_conjunta": 40000,
+      "grupo": "libros_ar"
      }
     ],
     "pendientes": [
      "nacimiento_adopcion_hijo_discapacidad",
-     "libros_texto_material_escolar",
      "clases_apoyo_refuerzo",
      "adquisicion_rehabilitacion_vivienda_nucleos_rurales",
      "arrendamiento_vivienda_social_arrendador",
@@ -2217,10 +2506,77 @@
       "suma_bases": "imponibles",
       "base_max_individual": 35000,
       "base_max_conjunta": 45000
+     },
+     {
+      "id": "libros_texto_material_escolar",
+      "norma": "Art. 14 ter DL 2/2014 Asturias",
+      "estado": "confirmado",
+      "fuente": "Art. 14 ter TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE vigente en 2025 (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), redacción de la Ley 4/2023: «1. Los contribuyentes podrán deducirse los importes destinados a la adquisición de libros de texto para sus descendientes, que hayan sido editados para Educación Primaria y Educación Secundaria Obligatoria, así como las cantidades destinadas a la adquisición de material escolar para dichos niveles educativos con los siguientes límites: a) En las declaraciones conjuntas [...] – Hasta 12 000,00 euros: 100 euros por descendiente. – Entre 12 000,01 y 20 000,00 euros: 75 euros por descendiente. – Entre 20 000,01 y 37 000,00 euros: 50 euros por descendiente. b) En las declaraciones individuales [...] – Hasta 6 500,00 euros: 50 euros por descendiente. – Entre 6 500,01 y 10 000,00: euros 37,50 euros por descendiente. – Entre 10 000,01 y 26 000,00 euros: 25 euros por descendiente. c) En el supuesto de contribuyentes que formen parte de una unidad familiar que, a fecha de devengo del impuesto, ostente el título de familia numerosa [...] el importe máximo de la deducción será de 150 euros en el supuesto de declaración conjunta y 75 euros cuando se opte por presentar declaración individual. 2. Solo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 26 000 euros en tributación individual, ni a 37 000 euros en tributación conjunta. 3. [...] Cuando exista más de un contribuyente con derecho a la aplicación del beneficio fiscal, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos. 4. La deducción establecida en el presente artículo deberá minorarse, por cada descendiente, en la cantidad correspondiente a las becas y ayudas percibidas [...]»; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por adquisición de libros de texto y material escolar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-libros-texto-material-escolar.html): «Los importes máximos de 150 euros y 75 euros están referidos a cada uno de los hijos que originen el derecho a la deducción»",
+      "tipo": "porcentaje_campo_hijo",
+      "campo": "gastos_libros_texto",
+      "campo_ayudas": "ayudas_libros_texto",
+      "porcentaje": 1,
+      "edad_hijo_min": 6,
+      "edad_hijo_max": 16,
+      "familia_numerosa_categoria": "no",
+      "limite_por_tramo_base": {
+       "individual": [
+        {
+         "hasta": 6500,
+         "limite": 50
+        },
+        {
+         "hasta": 10000,
+         "limite": 37.5
+        },
+        {
+         "hasta": 26000,
+         "limite": 25
+        }
+       ],
+       "conjunta": [
+        {
+         "hasta": 12000,
+         "limite": 100
+        },
+        {
+         "hasta": 20000,
+         "limite": 75
+        },
+        {
+         "hasta": 37000,
+         "limite": 50
+        }
+       ]
+      },
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 26000,
+      "base_max_conjunta": 37000,
+      "grupo": "libros_as"
+     },
+     {
+      "id": "libros_texto_material_escolar_familia_numerosa",
+      "norma": "Art. 14 ter DL 2/2014 Asturias",
+      "estado": "confirmado",
+      "fuente": "Art. 14 ter TR de tributos cedidos del Principado de Asturias (DL 2/2014, de 22 de octubre), versión consolidada del BOE vigente en 2025 (BOE-A-2015-945, https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251231), redacción de la Ley 4/2023: «1. Los contribuyentes podrán deducirse los importes destinados a la adquisición de libros de texto para sus descendientes, que hayan sido editados para Educación Primaria y Educación Secundaria Obligatoria, así como las cantidades destinadas a la adquisición de material escolar para dichos niveles educativos con los siguientes límites: a) En las declaraciones conjuntas [...] – Hasta 12 000,00 euros: 100 euros por descendiente. – Entre 12 000,01 y 20 000,00 euros: 75 euros por descendiente. – Entre 20 000,01 y 37 000,00 euros: 50 euros por descendiente. b) En las declaraciones individuales [...] – Hasta 6 500,00 euros: 50 euros por descendiente. – Entre 6 500,01 y 10 000,00: euros 37,50 euros por descendiente. – Entre 10 000,01 y 26 000,00 euros: 25 euros por descendiente. c) En el supuesto de contribuyentes que formen parte de una unidad familiar que, a fecha de devengo del impuesto, ostente el título de familia numerosa [...] el importe máximo de la deducción será de 150 euros en el supuesto de declaración conjunta y 75 euros cuando se opte por presentar declaración individual. 2. Solo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 26 000 euros en tributación individual, ni a 37 000 euros en tributación conjunta. 3. [...] Cuando exista más de un contribuyente con derecho a la aplicación del beneficio fiscal, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos. 4. La deducción establecida en el presente artículo deberá minorarse, por cada descendiente, en la cantidad correspondiente a las becas y ayudas percibidas [...]»; AEAT Manual Práctico Renta 2025, Parte 2, Principado de Asturias, «Por adquisición de libros de texto y material escolar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-libros-texto-material-escolar.html): «Los importes máximos de 150 euros y 75 euros están referidos a cada uno de los hijos que originen el derecho a la deducción»",
+      "tipo": "porcentaje_campo_hijo",
+      "campo": "gastos_libros_texto",
+      "campo_ayudas": "ayudas_libros_texto",
+      "porcentaje": 1,
+      "edad_hijo_min": 6,
+      "edad_hijo_max": 16,
+      "requiere_familia_numerosa": true,
+      "limite": 75,
+      "limite_conjunta": 150,
+      "prorratea_progenitores": true,
+      "suma_bases": "imponibles",
+      "base_max_individual": 26000,
+      "base_max_conjunta": 37000,
+      "grupo": "libros_as"
      }
     ],
     "pendientes": [
-     "libros_texto_material_escolar",
      "arrendamiento_vivienda_victimas_violencia_genero",
      "adquisicion_adecuacion_vivienda_discapacidad",
      "autonomos_concejos_despoblamiento",
@@ -2771,6 +3127,24 @@
       "campo": "donativos_tercer_sector",
       "porcentaje": 0.25,
       "base_maxima": 165
+     },
+     {
+      "id": "discapacidad_declarantes_descendientes",
+      "norma": "Art. 6 DL 1/2014 Illes Balears",
+      "estado": "confirmado",
+      "fuente": "Art. 6 TR de tributos cedidos de las Illes Balears (DL 1/2014, de 6 de junio), versión consolidada del BOE vigente en 2025 (BOE-A-2014-6925, https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20251231), redacción de la Ley 11/2022: «1. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía: a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros. b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros. c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros. 2. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes [...] cada uno tiene derecho a aplicarse íntegramente la deducción. 3. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta.»; AEAT Manual Práctico Renta 2025, Parte 2, Illes Balears, «Para los declarantes con discapacidad física, psíquica o sensorial o con descendientes con esta condición» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/declarantes-discapacidad-descendientes-condicion.html): «También resulta aplicable la deducción por la discapacidad del cónyuge, al formar parte de la unidad familiar, con independencia de que este último la aplique en su propia declaración»",
+      "tipo": "fija_por_miembro_uf_discapacidad",
+      "importes": {
+       "33_64": 88,
+       "65_mas": 165
+      },
+      "flag": "discapacidad_psiquica",
+      "importe_flag": 165,
+      "edad_hijo_max": 17,
+      "prorratea_progenitores": false,
+      "suma_bases": "imponibles",
+      "base_max_individual": 33000,
+      "base_max_conjunta": 52800
      }
     ],
     "pendientes": [
@@ -2779,7 +3153,6 @@
      "inversiones_mejora_sostenibilidad_vivienda",
      "estudios_educacion_superior_fuera_isla",
      "adopcion",
-     "declarantes_discapacidad_o_descendientes",
      "gastos_mayores_65_o_discapacidad",
      "arrendador_vivienda_permanente_primas_seguros",
      "arrendador_vivienda_permanente_otros_gastos",
@@ -3359,10 +3732,24 @@
        "importe": 3000
       },
       "prorratea_progenitores": false
+     },
+     {
+      "id": "cuidado_familiares",
+      "norma": "Art. 2.2 DL 62/2008 Cantabria",
+      "estado": "provisional",
+      "fuente": "Art. 2.2 TR de la Ley de Medidas Fiscales en materia de tributos cedidos de Cantabria (DL 62/2008, de 19 de junio), redacción vigente en 2025 (BOCT-c-2008-90028, https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230): «2. Por cuidado de familiares. El contribuyente podrá deducir 100 euros por cada descendiente menor de tres años, por cada ascendiente mayor de setenta, y por cada ascendiente, descendiente, cónyuge o hermano con discapacidad física, psíquica o sensorial que tenga un grado de discapacidad igual o superior al 65 por ciento [...]. Se tendrá derecho a la deducción, aunque el parentesco lo sea por afinidad. Para dar lugar a la deducción, el descendiente, ascendiente o familiar con discapacidad deberá, además, reunir los siguientes requisitos: a) Convivir más de ciento ochenta y tres días del año natural con el contribuyente. Se exceptúa del cumplimiento de este requisito a los menores de tres años. b) No tener rentas brutas anuales superiores a 6.000 euros. En los supuestos de discapacidad el límite será de 1,5 veces el IPREM. Esta deducción será incompatible con la de los hijos a los que sea aplicable la deducción por nacimiento o adopción de hijo, prevista en el apartado 10. En ningún caso existirá esta incompatibilidad para los ascendientes mayores de setenta años o para ascendientes, descendientes, cónyuge o hermanos con el grado de discapacidad regulado en el primer párrafo de este apartado.»; AEAT Manual Práctico Renta 2025, Parte 2, Cantabria, «Por cuidado de familiares» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-cantabria/cuidado-familiares.html): «Por descendiente menor de 3 años con un grado de discapacidad igual o superior al 65 por 100, procederá aplicar una deducción de 100 euros por descendiente y otros 100 euros por discapacidad»; «El importe del IPREM anual para el ejercicio 2025 es de 8.400 euros»",
+      "tipo": "fija_por_familiar_cuidado",
+      "importe": 100,
+      "desc_edad_max": 2,
+      "asc_edad_min": 70,
+      "discapacidad_grado": "65_mas",
+      "rentas_max": 6000,
+      "rentas_max_discapacidad": 12600,
+      "excluye_hijos_de": "nacimiento_adopcion",
+      "prorratea_progenitores": true
      }
     ],
     "pendientes": [
-     "cuidado_familiares",
      "ayuda_domestica",
      "traslado_residencia_despoblamiento",
      "nuevos_contribuyentes_extranjero",
@@ -3521,6 +3908,18 @@
       "base_max_conjunta": 36000
      },
      {
+      "id": "discapacidad_ascendientes_descendientes",
+      "norma": "Art. 5 Ley 8/2013 CLM",
+      "estado": "confirmado",
+      "fuente": "Arts. 5 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231): art. 5: «Los contribuyentes podrán deducirse de la cuota íntegra autonómica la cantidad de 300 euros por cada ascendiente o descendiente, con un grado de discapacidad acreditado igual o superior al 65 por ciento, siempre que estos generen el derecho a la aplicación del mínimo por discapacidad de ascendientes o descendientes, respectivamente, establecido en la Ley 35/2006»; AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por discapacidad de ascendientes o descendientes» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-ascendientes-descendientes.html): «Que la suma de la base imponible general y la del ahorro del contribuyente, casillas [0435] y [0460] de la declaración, no supere: - 27.000 euros en tributación individual. - 36.000 euros en tributación conjunta»; «En los supuestos en los que el ascendiente sea una persona mayor de 75 años con un grado de discapacidad acreditado igual o superior al 65 por ciento, se aplicará esta deducción y no la establecida “Por cuidado de ascendientes mayores de 75 años”»",
+      "tipo": "fija_por_familiar_discapacidad",
+      "importe": 300,
+      "familiar_discapacidad_grado": "65_mas",
+      "base_max_individual": 27000,
+      "suma_bases": "imponibles",
+      "base_max_conjunta": 36000
+     },
+     {
       "id": "contribuyente_mayor_75",
       "norma": "Art. 6.1 Ley 8/2013 CLM",
       "fuente": "Arts. 6.1, 6.3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, redacción vigente a 31-12-2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231); AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Para contribuyentes mayores de 75 años» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/contribuyentes-mayores-75-anos.html)",
@@ -3541,6 +3940,7 @@
       "importe": 150,
       "edad_ascendiente_min": 75,
       "ascendiente_discapacidad": false,
+      "excluye_familiar_discapacidad_grado": "65_mas",
       "base_max_individual": 27000,
       "suma_bases": "imponibles",
       "base_max_conjunta": 36000
@@ -3782,11 +4182,81 @@
       "campo": "inversion_economia_social",
       "porcentaje": 0.2,
       "limite": 4000
+     },
+     {
+      "id": "libros_texto_idiomas_educacion",
+      "norma": "Art. 3 Ley 8/2013 CLM",
+      "estado": "provisional",
+      "fuente": "Arts. 3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231), art. 3 en la redacción de la Ley 1/2023: «1. [...] a) Los contribuyentes podrán deducirse de la cuota íntegra autonómica las cantidades satisfechas por los gastos destinados a la adquisición de libros de texto editados para las enseñanzas que ofrece el sistema educativo [...] b) Los contribuyentes podrán deducirse el 15 por ciento de las cantidades satisfechas [...] por cada una de las actividades [...] desarrolladas por sus hijos o descendientes [...]: 1.º Por la enseñanza de idiomas recibida como actividad extraescolar. 2.º Por aquellas actividades relacionadas con el aprendizaje fuera de los centros educativos como refuerzo o apoyo [...] 3.º Por los gastos de acceso a las nuevas tecnologías [...] 4.º Por los gastos de estudio y residencia de hijos o descendientes fuera del municipio de residencia [...] 2. La cantidad total a deducir [...] no excederá de las cuantías máximas [...]: a) Declaraciones conjuntas: 1.º [...] no tengan la condición legal de familia numerosa [...] suma de la base imponible general y de la base imponible del ahorro menos el mínimo por descendientes [...] Hasta 12.000,00 euros: 200 euros por hijo. Entre 12.000,01 y 20.000,00 euros: 100 euros por hijo. Entre 20.000,01 y 25.000,00 euros: 75 euros por hijo. 2.º [...] familia numerosa [...] Hasta 40.000 euros: 300 euros por hijo. b) Declaraciones individuales: 1.º [...] Hasta 6.500 euros: 100 euros por hijo. Entre 6.500,01 y 10.000,00 euros: 75 euros por hijo. Entre 10.000,01 y 12.500,00 euros: 50 euros por hijo. 2.º [...] familia numerosa [...] Hasta 30.000 euros: 150 euros por hijo. 3. Las deducciones resultantes [...] se minorarán en el importe de las becas y ayudas [...] 4. [...] sólo tendrán derecho a practicar la deducción los padres o ascendientes respecto de aquellos hijos o descendientes escolarizados que den derecho a la reducción prevista, en concepto de mínimo por descendientes [...]»; AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por gastos en la adquisición de libros de texto, por la enseñanza de idiomas y otros gastos relacionados con la educación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-adquisicion-libros-texto-ensenanza-idiomas.html): «los límites establecidos para el cálculo de la deducción no se aplican individualmente a cada uno de los hijos, sino que a la deducción correspondiente a los gastos satisfechos por todos los hijos se le aplicará el límite resultante de multiplicar el límite individual establecido por el número de hijos que generan el derecho a la deducción»",
+      "tipo": "porcentaje_campos_hijo",
+      "campos": {
+       "gastos_libros_texto": 1,
+       "gastos_idiomas": 0.15,
+       "gastos_clases_refuerzo": 0.15
+      },
+      "campo_ayudas": "ayudas_libros_texto",
+      "solo_descendientes_con_minimo": true,
+      "limite_global_hijos": true,
+      "familia_numerosa_categoria": "no",
+      "base_gate": "menos_minimo_descendientes",
+      "limite_por_tramo_base": {
+       "individual": [
+        {
+         "hasta": 6500,
+         "limite": 100
+        },
+        {
+         "hasta": 10000,
+         "limite": 75
+        },
+        {
+         "hasta": 12500,
+         "limite": 50
+        }
+       ],
+       "conjunta": [
+        {
+         "hasta": 12000,
+         "limite": 200
+        },
+        {
+         "hasta": 20000,
+         "limite": 100
+        },
+        {
+         "hasta": 25000,
+         "limite": 75
+        }
+       ]
+      },
+      "base_max_individual": 12500,
+      "base_max_conjunta": 25000,
+      "grupo": "libros_cm"
+     },
+     {
+      "id": "libros_texto_idiomas_educacion_familia_numerosa",
+      "norma": "Art. 3 Ley 8/2013 CLM",
+      "estado": "provisional",
+      "fuente": "Arts. 3 y 13 Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha, versión consolidada del BOE vigente en 2025 (BOE-A-2014-1368, https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20251231), art. 3 en la redacción de la Ley 1/2023: «1. [...] a) Los contribuyentes podrán deducirse de la cuota íntegra autonómica las cantidades satisfechas por los gastos destinados a la adquisición de libros de texto editados para las enseñanzas que ofrece el sistema educativo [...] b) Los contribuyentes podrán deducirse el 15 por ciento de las cantidades satisfechas [...] por cada una de las actividades [...] desarrolladas por sus hijos o descendientes [...]: 1.º Por la enseñanza de idiomas recibida como actividad extraescolar. 2.º Por aquellas actividades relacionadas con el aprendizaje fuera de los centros educativos como refuerzo o apoyo [...] 3.º Por los gastos de acceso a las nuevas tecnologías [...] 4.º Por los gastos de estudio y residencia de hijos o descendientes fuera del municipio de residencia [...] 2. La cantidad total a deducir [...] no excederá de las cuantías máximas [...]: a) Declaraciones conjuntas: 1.º [...] no tengan la condición legal de familia numerosa [...] suma de la base imponible general y de la base imponible del ahorro menos el mínimo por descendientes [...] Hasta 12.000,00 euros: 200 euros por hijo. Entre 12.000,01 y 20.000,00 euros: 100 euros por hijo. Entre 20.000,01 y 25.000,00 euros: 75 euros por hijo. 2.º [...] familia numerosa [...] Hasta 40.000 euros: 300 euros por hijo. b) Declaraciones individuales: 1.º [...] Hasta 6.500 euros: 100 euros por hijo. Entre 6.500,01 y 10.000,00 euros: 75 euros por hijo. Entre 10.000,01 y 12.500,00 euros: 50 euros por hijo. 2.º [...] familia numerosa [...] Hasta 30.000 euros: 150 euros por hijo. 3. Las deducciones resultantes [...] se minorarán en el importe de las becas y ayudas [...] 4. [...] sólo tendrán derecho a practicar la deducción los padres o ascendientes respecto de aquellos hijos o descendientes escolarizados que den derecho a la reducción prevista, en concepto de mínimo por descendientes [...]»; AEAT Manual Práctico Renta 2025, Parte 2, Castilla-La Mancha, «Por gastos en la adquisición de libros de texto, por la enseñanza de idiomas y otros gastos relacionados con la educación» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/gastos-adquisicion-libros-texto-ensenanza-idiomas.html): «los límites establecidos para el cálculo de la deducción no se aplican individualmente a cada uno de los hijos, sino que a la deducción correspondiente a los gastos satisfechos por todos los hijos se le aplicará el límite resultante de multiplicar el límite individual establecido por el número de hijos que generan el derecho a la deducción»",
+      "tipo": "porcentaje_campos_hijo",
+      "campos": {
+       "gastos_libros_texto": 1,
+       "gastos_idiomas": 0.15,
+       "gastos_clases_refuerzo": 0.15
+      },
+      "campo_ayudas": "ayudas_libros_texto",
+      "solo_descendientes_con_minimo": true,
+      "limite_global_hijos": true,
+      "requiere_familia_numerosa": true,
+      "base_gate": "menos_minimo_descendientes",
+      "limite": 150,
+      "limite_conjunta": 300,
+      "base_max_individual": 30000,
+      "base_max_conjunta": 40000,
+      "grupo": "libros_cm"
      }
     ],
     "pendientes": [
-     "libros_texto_idiomas_educacion",
-     "discapacidad_ascendientes_descendientes",
      "adquisicion_rehabilitacion_vivienda_rural",
      "traslado_vivienda_habitual"
     ]
@@ -5801,6 +6271,42 @@
       "grupo": "alquiler_mc"
      },
      {
+      "id": "mujeres_trabajadoras_hijos",
+      "norma": "Art. 1.Catorce DL 1/2010 Murcia",
+      "estado": "confirmado",
+      "fuente": "Art. 1.Catorce TR de tributos cedidos de la Región de Murcia (DL 1/2010, de 5 de noviembre), versión consolidada del BOE vigente en 2025 (BOE-A-2011-10542, https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231): «1. Las mujeres que realicen una actividad por cuenta propia o ajena por la cual estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad, podrán deducir las siguientes cantidades por cada hijo menor de 18 años o persona dependiente a su cargo: – 300 euros si se trata del primer hijo. – 350 euros si se trata del segundo hijo. – 400 euros si se trata del tercer hijo o sucesivos. – 400 euros por persona dependiente a su cargo. 2. Será requisito para la aplicación de la deducción que la cantidad resultante de la suma de la base imponible general y del ahorro no supere la cantidad de 20.000 euros en declaraciones individuales y 40.000 euros en declaraciones conjuntas. 3. Se considera persona dependiente, a efectos de esta deducción, al ascendiente mayor de 75 años y al ascendiente o descendiente con un grado de discapacidad igual o superior al 65 por 100, cualquiera que sea su edad. Para la aplicación de la deducción será requisito que dicha persona conviva con el contribuyente durante más de ciento ochenta y tres días al año. 4. El importe de la deducción por hijo a cargo se calculará de forma proporcional al número de días trabajados. 5. Una misma persona no podrá dar derecho a la aplicación de más de una deducción de las previstas en el apartado 1.»; AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Para mujeres trabajadoras» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/mujeres-trabajadoras.html): «el número de orden de los hijos y/o descendientes vendrá determinado por su fecha de nacimiento, computándose todos ellos con independencia de que generen derecho a la deducción o no»",
+      "tipo": "fija_por_hijo",
+      "importes_por_orden": {
+       "1": 300,
+       "2": 350,
+       "3+": 400
+      },
+      "orden_entre_todos_hijos": true,
+      "edad_hijo_max": 17,
+      "requiere_flag_contribuyente": "mujer_trabajadora_alta",
+      "prorrata_dias_alta": true,
+      "prorratea_progenitores": false,
+      "suma_bases": "imponibles",
+      "base_max_individual": 20000,
+      "base_max_conjunta": 40000
+     },
+     {
+      "id": "mujeres_trabajadoras_dependientes",
+      "norma": "Art. 1.Catorce DL 1/2010 Murcia",
+      "estado": "provisional",
+      "fuente": "Art. 1.Catorce TR de tributos cedidos de la Región de Murcia (DL 1/2010, de 5 de noviembre), versión consolidada del BOE vigente en 2025 (BOE-A-2011-10542, https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542&tn=1&p=20251231): «1. Las mujeres que realicen una actividad por cuenta propia o ajena por la cual estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad, podrán deducir las siguientes cantidades por cada hijo menor de 18 años o persona dependiente a su cargo: – 300 euros si se trata del primer hijo. – 350 euros si se trata del segundo hijo. – 400 euros si se trata del tercer hijo o sucesivos. – 400 euros por persona dependiente a su cargo. 2. Será requisito para la aplicación de la deducción que la cantidad resultante de la suma de la base imponible general y del ahorro no supere la cantidad de 20.000 euros en declaraciones individuales y 40.000 euros en declaraciones conjuntas. 3. Se considera persona dependiente, a efectos de esta deducción, al ascendiente mayor de 75 años y al ascendiente o descendiente con un grado de discapacidad igual o superior al 65 por 100, cualquiera que sea su edad. Para la aplicación de la deducción será requisito que dicha persona conviva con el contribuyente durante más de ciento ochenta y tres días al año. 4. El importe de la deducción por hijo a cargo se calculará de forma proporcional al número de días trabajados. 5. Una misma persona no podrá dar derecho a la aplicación de más de una deducción de las previstas en el apartado 1.»; AEAT Manual Práctico Renta 2025, Parte 2, Región de Murcia, «Para mujeres trabajadoras» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-region-murcia/mujeres-trabajadoras.html): «el número de orden de los hijos y/o descendientes vendrá determinado por su fecha de nacimiento, computándose todos ellos con independencia de que generen derecho a la deducción o no»",
+      "tipo": "fija_por_dependiente",
+      "importe": 400,
+      "edad_ascendiente_min": 75,
+      "discapacidad_grado": "65_mas",
+      "excluye_hijos_edad_max": 17,
+      "requiere_flag_contribuyente": "mujer_trabajadora_alta",
+      "prorratea_progenitores": false,
+      "suma_bases": "imponibles",
+      "base_max_individual": 20000,
+      "base_max_conjunta": 40000
+     },
+     {
       "id": "acogimiento_no_remunerado_mayores",
       "norma": "Art. 1.Doce DL 1/2010 Murcia",
       "estado": "confirmado",
@@ -5982,7 +6488,6 @@
      }
     ],
     "pendientes": [
-     "mujeres_trabajadoras",
      "conciliacion_cuidado_ascendientes",
      "donativos_bienes_patrimonio_cultural",
      "inversiones_ahorro_agua",
@@ -6404,6 +6909,33 @@
        "3+": 900
       },
       "prorratea_progenitores": true,
+      "base_max_individual": 30000,
+      "base_max_conjunta": 47000,
+      "taper_individual": [
+       27000,
+       30000
+      ],
+      "taper_conjunta": [
+       44000,
+       47000
+      ]
+     },
+     {
+      "id": "conciliacion_trabajo_vida_familiar",
+      "norma": "Art. 4.Uno.f), Cuatro y Cinco Ley 13/1997 (red. Ley 5/2025)",
+      "estado": "provisional",
+      "fuente": "Art. 4.Uno.f), Cuatro y Cinco Ley 13/1997 de la Comunitat Valenciana, redacción vigente a 31-12-2025 (BOE-A-1998-8202, https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202&tn=1&p=20251231), redacción de la Ley 5/2025 (BOE-A-2025-11959): «f) Por conciliación del trabajo con la vida familiar: 460 euros por cada hijo o hija o persona acogida o con delegación de guarda con fines de adopción mayor de tres años y menor de cinco años. Esta deducción corresponderá exclusivamente a la madre o acogedora y serán requisitos para su disfrute: 1. Que las personas que generen el derecho a su aplicación permitan la aplicación del correspondiente mínimo por descendientes [...]. 2. Que la madre o acogedora realice una actividad por cuenta propia o ajena por la cual esté dada de alta en el régimen correspondiente de la Seguridad Social o mutualidad. 3. Que la suma de la base liquidable general y de la base liquidable del ahorro del contribuyente no sea superior a los límites establecidos en el párrafo primero del apartado cuatro de este artículo. La deducción se calculará de forma proporcional al número de meses en que se cumplan los requisitos anteriores, entendiéndose a tal efecto que: a. La determinación de las personas que den derecho a la aplicación de la deducción se realizará de acuerdo con su situación el último día de cada mes. b. El requisito de alta en el régimen correspondiente de la Seguridad Social o mutualidad se cumple los meses en que esta situación se produzca en cualquier día del mes. La deducción tendrá como límite las cotizaciones y cuotas totales a la Seguridad Social y mutualidades de carácter alternativo devengadas en cada periodo impositivo, y que, además, lo hubiesen sido desde el día en que el menor cumpla los tres años y hasta el día anterior al que cumpla los cinco años [...]»; AEAT Manual Práctico Renta 2025, Parte 2, Comunitat Valenciana, «Por conciliación del trabajo con la vida familiar» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunitat-valenciana/conciliacion-trabajo-vida-familiar.html), supuesto B: «El importe íntegro de la deducción (460 euros) solo será aplicable a los contribuyentes cuya suma de la base liquidable general y de la base liquidable del ahorro [...] sea inferior a 27.000 euros, en tributación individual, o inferior a 44.000 euros, en tributación conjunta», con la reducción lineal entre 27.000 y 30.000 € (44.000 y 47.000 € en conjunta)",
+      "tipo": "fija_por_hijo",
+      "importe": 460,
+      "edad_hijo_min": 3,
+      "edad_hijo_max": 5,
+      "meses_edad_rango": [
+       3,
+       4
+      ],
+      "solo_descendientes_con_minimo": true,
+      "requiere_flag_contribuyente": "mujer_trabajadora_alta",
+      "prorratea_progenitores": false,
       "base_max_individual": 30000,
       "base_max_conjunta": 47000,
       "taper_individual": [
@@ -7060,7 +7592,6 @@
     "pendientes": [
      "nacimiento_adopcion_multiple",
      "nacimiento_adopcion_discapacidad",
-     "conciliacion_trabajo_vida_familiar",
      "contratacion_indefinida_empleada_hogar_cuidado",
      "autoconsumo_energia_renovable",
      "obras_conservacion_mejora_vivienda",

@@ -306,7 +306,7 @@
   const NOMBRES_DED = {
     minimoPersonal: "Mínimo personal (deducción foral)", minimoFamiliar: "Mínimo familiar (deducción foral)",
     trabajo: "Deducción por rendimientos del trabajo", maternidad: "Deducción por maternidad",
-    familiaNumerosa: "Deducción por familia numerosa", discapacidadFamiliaresCargo: "Deducción por familiares con discapacidad a cargo",
+    familiaNumerosa: "Deducción por familia numerosa", discapacidadFamiliaresCargo: "Deducción por familiares con discapacidad a cargo", conyugeDiscapacidad: "Deducción por cónyuge con discapacidad",
     alquilerVivienda: "Deducción por alquiler de vivienda habitual", adquisicionVivienda: "Deducción por adquisición de vivienda habitual",
     emancipacion: "Deducción por arrendamiento para emancipación", pensionJubilacion: "Deducción por pensiones de jubilación bajas",
     viviendaTransitoria: "Deducción por inversión en vivienda habitual (régimen transitorio)", donativos: "Deducción por donativos (Ley 49/2002)",
@@ -316,6 +316,7 @@
     vehiculo: "Deducción por vehículo eléctrico o híbrido enchufable", recarga: "Deducción por puntos de recarga",
     pensionViudedad: "Deducción por pensiones de viudedad", nacimientoCuidado: "Deducción por prestación de nacimiento y cuidado de menor",
     eficienciaEdificio: "Deducción por obras de eficiencia energética del edificio",
+    obrasEficienciaEnergetica: "Deducción por obras de mejora de la eficiencia energética de viviendas",
     viviendaIntermedia: "Deducción por inversión en vivienda habitual (compras de 2013 a 2017)"
   };
   // bloque de params del que sale cada deducción estatal o foral (para citar su norma y su estado)
@@ -325,11 +326,12 @@
     emancipacion: "deduccion_emancipacion", pensionJubilacion: "deduccion_pension_jubilacion",
     viviendaTransitoria: "deduccion_vivienda_transitoria", donativos: "deduccion_donativos",
     maternidad: "deduccion_maternidad", familiaNumerosa: "deduccion_familia_numerosa_y_discapacidad_cargo",
-    discapacidadFamiliaresCargo: "deduccion_familia_numerosa_y_discapacidad_cargo",
+    discapacidadFamiliaresCargo: "deduccion_familia_numerosa_y_discapacidad_cargo", conyugeDiscapacidad: "deduccion_familia_numerosa_y_discapacidad_cargo",
     cuidadoFamiliares: "deduccion_cuidado_familiares", cuotasSindicales: "deduccion_cuotas_sindicales", partidos: "deduccion_partidos",
     mecenazgo: "deduccion_mecenazgo", renovables: "deduccion_renovables", vehiculo: "deduccion_vehiculo", recarga: "deduccion_recarga",
     pensionViudedad: "deduccion_pension_viudedad", nacimientoCuidado: "deduccion_nacimiento_cuidado",
-    eficienciaEdificio: "deduccion_eficiencia_edificio", viviendaIntermedia: "deduccion_vivienda_intermedia"
+    eficienciaEdificio: "deduccion_eficiencia_edificio", viviendaIntermedia: "deduccion_vivienda_intermedia",
+    obrasEficienciaEnergetica: "deduccion_obras_eficiencia_energetica"
   };
   function bloqueDed(reg, id) {
     const fuente = reg === "foral_navarra" ? P.navarra : reg === "foral_pais_vasco" ? P.foral_pv : P.estatal;
@@ -1797,8 +1799,10 @@
   // (p. ej. de herramientas.js) navega sola por #<nombre>. Al mostrar una vista se dispara
   // «mapafiscal:vista» con { vista } para que su código la pinte.
   const VISTAS = [...document.querySelectorAll("main section.vista[id^='v-']")].map(s => s.id.slice(2));
+  // El título de la vista inicial es el estático de index.html (el que indexa Google): el JS no lo cambia.
+  const TITULO_INICIO = document.title;
   const TITULOS_VISTA = {
-    inicio: () => "Mapafiscal: tu IRPF en los 19 territorios fiscales",
+    inicio: () => TITULO_INICIO,
     calculadora: () => `Calculadora del IRPF ${P.ejercicio} | Mapafiscal`,
     comparar: () => "Comparar territorios | Mapafiscal",
     clientes: () => "Mis clientes | Mapafiscal",

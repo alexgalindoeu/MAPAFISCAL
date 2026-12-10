@@ -28,7 +28,7 @@
   function personaInicial(salario) {
     return {
       edad: 34, discapacidad: "no", movilidadReducida: false, ayudaTerceros: false,
-      desempleado: false, mesesDesempleo: 12,
+      desempleado: false, mesesDesempleo: 12, diasAltaSs: 0,
       // trabajo o pensión
       salario: salario || 0, pension: false, ss: 0, ssManual: false, otrosPagadores: 0, especie: 0,
       otrosGastos: 0, movilidad: false, activoDiscapacidad: false, irregularImporte: 0, irregularAnios: 0,
@@ -44,6 +44,7 @@
       // reducciones
       planIndividual: 0, planEmpresa: 0, planMismoEmpresa: 0, planAutonomo: 0, planExcesos: 0, planConyuge: 0, planDependencia: 0, compensatoria: 0, alimentos: 0,
       // vivienda y donativos
+      obrasReduccionDemanda: 0, obrasConsumoEnergia: 0, obrasRehabilitacionEdificio: 0, obrasRehabilitacionPendiente: 0, obrasRehabilitacionBaseAnterior: 0,
       alquiler: 0, hipoteca: 0, compra: 0, cuentaVivienda: 0, colectivoEspecial: false, donativos: 0, donativosRec: false
     };
   }
@@ -53,7 +54,7 @@
       pareja: "no", ver: "d1",
       personas: { d1: personaInicial(32000), d2: personaInicial(0) },
       hijos: [], ascendientes: [],
-      familiaNumerosa: "no", fnReciente: false, tituloMonoparental: "no", partoMultiple: false,
+      familiaNumerosa: "no", fnReciente: false, tituloMonoparental: "no", partoMultiple: false, mesesFn: 0, mesAltaMaternidad: 0,
       gastos: {}
     };
   }
@@ -70,6 +71,7 @@
   }
 
   // ---- estado -> hogar ------------------------------------------------------
+  const OBRAS_DA50 = ["obrasReduccionDemanda", "obrasConsumoEnergia", "obrasRehabilitacionEdificio", "obrasRehabilitacionPendiente", "obrasRehabilitacionBaseAnterior"];
   function miembroDeclarante(id, rol, p, ctx) {
     const ej = (ctx && ctx.ejercicio) || 2025;
     const disc = ["33_64", "65_mas"].includes(p.discapacidad) ? p.discapacidad : "no";
@@ -79,6 +81,8 @@
     for (const f of Object.keys(FLAGS_PERSONA)) if (p[camel(f)] === true) m[camel(f)] = true;
     m.desempleado = !!p.desempleado;
     if (p.desempleado) m.mesesDesempleo = Math.max(1, Math.min(12, Math.round(n(p.mesesDesempleo)) || 12));
+    // días de alta de la mujer trabajadora (Murcia, art. 1.Catorce.4); sin dato, el año entero
+    if (m.mujerTrabajadoraAlta && pos(p.diasAltaSs) > 0) m.diasAltaSs = Math.min(366, Math.round(pos(p.diasAltaSs)));
 
     const salario = pos(p.salario), especie = pos(p.especie);
     m.trabajo = null;
@@ -157,6 +161,8 @@
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
+    // obras de eficiencia energética (DA 50.ª LIRPF)
+    for (const k of OBRAS_DA50) if (pos(p[k])) m[k] = pos(p[k]);
     // Navarra: vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª) y eficiencia energética (DA 65.ª)
     if (pos(p.viviendaIntermedia)) m.viviendaIntermediaPagos = pos(p.viviendaIntermedia);
     if (pos(p.eficienciaEnergetica)) m.eficienciaEnergeticaPagos = pos(p.eficienciaEnergetica);
@@ -164,6 +170,7 @@
     m.donativos = pos(p.donativos);
     m.donativosRecurrentes = !!p.donativosRec;
     m.retenciones = pos(p.retenciones);
+    if (pos(p.cotizaciones81bis)) m.cotizacionesTotales81bis = pos(p.cotizaciones81bis);   // límite del art. 81 bis.2
     return m;
   }
 
@@ -181,7 +188,9 @@
       const m = { id: "h" + (i + 1), rol: "descendiente", edad, rentasPropias: pos(h.rentas), nacidoEnEjercicio: edad === 0 };
       if (["33_64", "65_mas"].includes(h.discapacidad)) m.discapacidad = h.discapacidad;
       if (h.compartida) m.convivenciaMeses = 0;      // custodia compartida: el mínimo se reparte (factor 0,5)
-      if (pos(h.mesNacimiento) >= 1 && pos(h.mesNacimiento) <= 12) m.mesNacimiento = Math.round(pos(h.mesNacimiento));   // mes de nacimiento (Asturias, art. 14 bis.4)
+      if (pos(h.mesNacimiento) >= 1 && pos(h.mesNacimiento) <= 12) m.mesNacimiento = Math.round(pos(h.mesNacimiento));   // mes de nacimiento (Asturias, art. 14 bis.4; maternidad, art. 81.3)
+      // meses completos de guardería (art. 81.3 LIRPF); en blanco, todos los posibles
+      if (edad <= 3 && pos(h.mesesGuarderia) >= 1 && pos(h.mesesGuarderia) <= 12) m.mesesGuarderia = Math.round(pos(h.mesesGuarderia));
       for (const f of Object.keys(FLAGS_PERSONA)) if (h[camel(f)] === true) m[camel(f)] = true;
       if (m.adopcionInternacional || m.adopcionInscrita) m.nacidoEnEjercicio = true;   // adoptado en el ejercicio
       if (pos(h.anioAdopcion) > 1900) m.anioAdopcion = Math.round(pos(h.anioAdopcion));   // Navarra: año de inscripción
@@ -211,15 +220,20 @@
       miembros
     };
     if (e.partoMultiple && hijos.filter(x => Math.round(n(x.edad)) === 0).length >= 2) h.partoMultiple = true;
+    // art. 81 bis: meses con título de familia numerosa (en blanco, el año entero)
+    if (fn !== "no" && pos(e.mesesFn) >= 1 && pos(e.mesesFn) < 12) h.mesesFamiliaNumerosa = Math.round(pos(e.mesesFn));
+    // art. 81.3: mes en que la madre cumplió 30 días cotizados tras darse de alta después del nacimiento
+    const madre = miembros.find(m => (m.rol === "declarante" || m.rol === "conyuge") && (m.trabajo || m.actividades));
+    if (madre && pos(e.mesAltaMaternidad) >= 1 && pos(e.mesAltaMaternidad) <= 12) madre.mesRequisitoMaternidad = Math.round(pos(e.mesAltaMaternidad));
     return h;
   }
 
   // ---- hogar -> estado (también hogares guardados con el formulario antiguo) -------------
-  const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo",
+  const CONOCIDOS = new Set([...OBRAS_DA50, "id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo", "diasAltaSs",
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
-    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento", "diasMenorSeis"]);
+    "rentasPropias", "nacidoEnEjercicio", "convivenciaMeses", "mesNacimiento", "diasMenorSeis", "mesesGuarderia", "mesRequisitoMaternidad", "cotizacionesTotales81bis"]);
   function personaDesdeMiembro(m) {
     const p = personaInicial(0);
     if (!m) return p;
@@ -227,7 +241,7 @@
     Object.assign(p, {
       edad: m.edad != null ? m.edad : 40, discapacidad: m.discapacidad || "no",
       movilidadReducida: !!m.movilidadReducida, ayudaTerceros: !!m.ayudaTerceros,
-      desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12,
+      desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12, diasAltaSs: n(m.diasAltaSs),
       salario: n(t.dinerarias), pension: !!t.pensionJubilacion, pensionViudedad: !!t.pensionViudedad, pensionSovi: !!m.pensionSovi,
       prestacionNacimiento: n(m.prestacionNacimiento), ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
       otrosPagadores: n(t.otrosPagadores), especie: n(t.especie), otrosGastos: n(t.otrosGastos),
@@ -251,8 +265,10 @@
       renCompartido: (m.tipoRenovables || []).includes("compartido"),
       compraVehiculoElectrico: n(m.compraVehiculoElectrico), ayudaVehiculo: n(m.ayudaVehiculo), vehiculoHibrido: !!m.vehiculoHibrido,
       categoriaVehiculo: m.categoriaVehiculo || "m1_n1", instalacionRecarga: n(m.instalacionRecarga), potenciaRecarga: n(m.potenciaRecarga),
-      viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos)
+      viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos),
+      cotizaciones81bis: n(m.cotizacionesTotales81bis)
     });
+    for (const k of OBRAS_DA50) p[k] = n(m[k]);
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
       const amort = n(i.amortizacion);
@@ -298,6 +314,7 @@
       compartida: m.convivenciaMeses != null && n(m.convivenciaMeses) < 6, rentas: n(m.rentasPropias), gastos: gastosLibres(m),
       ...(m.anioAdopcion != null ? { anioAdopcion: n(m.anioAdopcion) } : {}),
       ...(m.mesNacimiento != null ? { mesNacimiento: n(m.mesNacimiento) } : {}),
+      ...(m.mesesGuarderia != null ? { mesesGuarderia: n(m.mesesGuarderia) } : {}),
       ...(m.diasMenorSeis != null ? { diasMenorSeis: n(m.diasMenorSeis) } : {}),
       ...Object.fromEntries(flagsDe(m).map(k => [k, true])) }));
     e.ascendientes = ms.filter(m => m.rol === "ascendiente").map(m => ({ edad: n(m.edad), discapacidad: m.discapacidad || "no", rentas: n(m.rentasPropias),
@@ -306,6 +323,9 @@
     e.fnReciente = !!h.familiaNumerosaReciente;
     e.tituloMonoparental = h.tituloMonoparental || "no";
     e.partoMultiple = !!h.partoMultiple;
+    e.mesesFn = h.mesesFamiliaNumerosa != null ? n(h.mesesFamiliaNumerosa) : 0;
+    const madre = [d1, d2].find(m => m && m.mesRequisitoMaternidad != null);
+    e.mesAltaMaternidad = madre ? n(madre.mesRequisitoMaternidad) : 0;
     return e;
   }
 
@@ -383,6 +403,8 @@
     gastos_idiomas_informatica: "Clases de idiomas o informática",
     gastos_idiomas_extranjeros: "Clases extraescolares de idiomas",
     gastos_libros_texto: "Libros de texto y material escolar",
+    ayudas_libros_texto: "Becas y ayudas públicas recibidas este año por esos libros, material o estudios de este hijo",
+    gastos_clases_refuerzo: "Clases de refuerzo o apoyo fuera del colegio",
     cuotas_ss_empleada_hogar: "Cotizaciones a la Seguridad Social de empleada del hogar",
     gastos_empleada_hogar: "Salario de la persona que cuida de tus hijos en casa",
     gastos_escuela_infantil_cyl: "Escuela infantil o guardería (hijos de 0 a 3 años)",
@@ -521,6 +543,8 @@
     usuario_residencia_publica: "Usuario de una residencia pública o concertada de la Comunidad",
     vehiculo_da58: "El vehículo eléctrico cumple los requisitos de la deducción estatal (modelo de la base del IDAE, precio máximo del plan MOVES, matriculado este año y sin uso profesional)",
     internado_centro: "No vive contigo: está internado en un centro especializado y depende económicamente de ti",
+    discapacidad_psiquica: "Discapacidad psíquica reconocida (grado de 33 % o más)",
+    mujer_trabajadora_alta: "Mujer dada de alta en la Seguridad Social o en una mutualidad por un trabajo por cuenta propia o ajena",
     convive_otra_persona: "Vives con otra persona adulta que no es hijo tuyo ni ascendiente que te dé derecho al mínimo (pareja de hecho, amigos, compañeros de piso…)"
   };
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
@@ -531,7 +555,7 @@
     vivienda_municipio_rural_cyl: "d", vivienda_valor_menor_150000: "d", vivienda_desde_2023: "d", patrimonio_aumenta_inversion: "d",
     rehabilitada_municipio_rural_cyl: "d", rehabilitada_valor_menor_150000: "d", rehabilitada_alquiler_cumple_cyl: "d", vivienda_visado_2011_2012: "d",
     usuario_residencia_publica: "d", vehiculo_da58: "d",
-    internado_centro: "h", convive_otra_persona: "d" };
+    internado_centro: "h", convive_otra_persona: "d", mujer_trabajadora_alta: "d", discapacidad_psiquica: "dh" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
@@ -554,12 +578,14 @@
       }
       if (d.limite_base_mas_campo) hogar.set(d.limite_base_mas_campo.campo, true);   // p. ej. anualidades por alimentos exentas (Asturias, art. 12.5)
       if (d.prorrata_meses_edad_hijo != null) prorrata.add(d.prorrata_meses_edad_hijo);
+      if (d.meses_edad_rango) { prorrata.add(d.meses_edad_rango[0]); prorrata.add(d.meses_edad_rango[1] + 1); }   // mes de nacimiento (C. Valenciana, art. 4.Uno.f)
       if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
       if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
+      if (d.tipo === "fija_por_miembro_uf_discapacidad" && FLAGS_PERSONA[d.flag]) persona.add(d.flag);   // discapacidad psíquica (Illes Balears, art. 6)
       if (d.tipo === "porcentaje_campos_hijo") {
         const max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
-        for (const c of Object.keys(d.campos || {})) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
+        for (const c of Object.keys(d.campos || {}).concat(d.campo_ayudas ? [d.campo_ayudas] : [])) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
         continue;
       }
       if (!d.campo || d.campo === "alquiler_vivienda_pagos") continue;
@@ -634,6 +660,8 @@
     }
     // «vives con otra persona» solo tiene sentido para quien tiene hijos y no tiene pareja (familia monoparental)
     for (const f of flagsPara(ctx, "d")) if (f !== "convive_otra_persona" || (tu && e.hijos.length && e.pareja !== "si")) h += casilla(e, r + camel(f), FLAGS_PERSONA[f]);
+    if (p.mujerTrabajadoraAlta && flagsPara(ctx, "d").includes("mujer_trabajadora_alta"))
+      h += numero(e, r + "diasAltaSs", `Días de alta en ${ctx.ejercicio}`, 'min="0" max="366" step="1"', "Déjalo en 0 si estuviste de alta todo el año.");
     h += casilla(e, r + "desempleado", tu ? "Estoy en desempleo e inscrito como demandante de empleo" : "Está en desempleo e inscrito como demandante de empleo");
     if (p.desempleado) h += numero(e, r + "mesesDesempleo", `Meses de ${ctx.ejercicio} en desempleo`, 'min="1" max="12" step="1"');
     return h;
@@ -768,9 +796,15 @@
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +
       casilla(e, r + "colectivoEspecial", "Pertenezco a un colectivo con deducción mayor (discapacidad de al menos el 65 %, dependencia o víctima de violencia)");
-    if (reg === "comun") viv += importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
+    if (reg === "comun") viv += desplegable(id + "-obras", "Obras de eficiencia energética en tu vivienda", OBRAS_DA50.some(k => pos(p[k])), abiertos,
+      importe(e, r + "obrasReduccionDemanda", "Obras que reducen la demanda de calefacción y refrigeración (al menos un 7 %)", `Lo pagado, sin ayudas públicas ni efectivo, si el certificado de eficiencia energética posterior es de ${ej}: deduces el 20 %, con 5.000 € de base.`, { step: 100 }) +
+      importe(e, r + "obrasConsumoEnergia", "Obras que reducen el consumo de energía primaria no renovable (30 %) o dan la clase A o B", `Igual: deduces el 40 %, con 7.500 € de base. Una misma obra no da las dos deducciones.`, { step: 100 }) +
+      importe(e, r + "obrasRehabilitacionEdificio", `Tu parte de la rehabilitación energética del edificio pagada en ${ej}`, "Con certificado del edificio: deduces el 60 %, con 5.000 € de base al año.", { step: 100 }) +
+      `<div class="rejilla2">${importe(e, r + "obrasRehabilitacionPendiente", "De esa rehabilitación, lo pagado antes y aún no deducido", null, { step: 100 })}
+        ${importe(e, r + "obrasRehabilitacionBaseAnterior", "Base ya deducida en años anteriores por esa rehabilitación", "Entre todos los años no pasa de 15.000 €.", { step: 100 })}</div>`) +
+      importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
-    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica), abiertos, viv);
+    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica) || OBRAS_DA50.some(k => pos(p[k])), abiertos, viv);
     if (reg === "foral_navarra") {
       const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar", "mecenazgoNavarra", "inversionRenovables", "compraVehiculoElectrico", "instalacionRecarga"];
       h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,
@@ -803,7 +837,12 @@
           ${selector(e, k + "discapacidad", "Discapacidad", DISC)}</div>
         ${casilla(e, k + "compartida", "Custodia compartida con su otro progenitor (fuera de tu unidad familiar)")}
         ${flagsPara(ctx, "h").map(f => casilla(e, k + camel(f), FLAGS_PERSONA[f])).join("")}
-        ${(ctx.campos.prorrata || []).includes(Math.round(n(x.edad))) ? numero(e, k + "mesNacimiento", "Mes en que nació (1 a 12)", 'min="1" max="12" step="1"', "Con esta edad, la deducción de guardería cuenta los meses hasta que cumplió 3 años.") : ""}
+        ${(ctx.campos.prorrata || []).includes(Math.round(n(x.edad))) || (ctx.regimen === "comun" && [0, 3].includes(Math.round(n(x.edad))))
+          ? numero(e, k + "mesNacimiento", "Mes en que nació (1 a 12)", 'min="1" max="12" step="1"', Math.round(n(x.edad)) === 0
+            ? "La deducción por maternidad cuenta desde el mes de nacimiento. En blanco, el año entero."
+            : "Con esta edad, las deducciones por maternidad y de guardería cuentan los meses hasta que cumplió 3 años.") : ""}
+        ${ctx.regimen === "comun" && n(x.edad) <= 3 ? numero(e, k + "mesesGuarderia", "Meses completos pagados de guardería o escuela infantil", 'min="0" max="12" step="1"',
+          "Para el incremento de la deducción por maternidad (hasta 1.000 € al año, por meses). En blanco, todos los meses posibles.") : ""}
         ${ctx.regimen === "foral_navarra" ? numero(e, k + "anioAdopcion", "Si es adoptado, año de inscripción de la adopción", 'min="1990" max="2100" step="1"') +
           (pos(x.anioAdopcion) > 1900 && !flagsPara(ctx, "h").includes("adopcion_internacional") ? casilla(e, k + "adopcionInternacional", "Adopción internacional") : "") : ""}
         ${ctx.campos.diasMenorSeis && (n(x.edad) === 0 || n(x.edad) === 6) ? numero(e, k + "diasMenorSeis", `Días de ${ej} en los que tuvo menos de 6 años`, 'min="0" max="366" step="1"',
@@ -831,6 +870,18 @@
     if (ctx.pideFnReciente && e.familiaNumerosa !== "no") h += casilla(e, "fnReciente", `Obtuvimos el título de familia numerosa con efectos de ${ej - 2} o posterior (lo exige la deducción de la Comunidad de Madrid)`);
     if (ctx.pideTituloMonoparental && e.hijos.length && e.pareja !== "si") h += selector(e, "tituloMonoparental", "Título autonómico de familia monoparental", [["no", "No tengo"], ["general", "Categoría general"], ["especial", "Categoría especial"]]);
     if (nacidos >= 2) h += casilla(e, "partoMultiple", `Los nacidos en ${ej} son de un parto o adopción múltiple`);
+    if (ctx.regimen === "comun") {
+      // deducción por maternidad (art. 81): alta posterior al nacimiento
+      if (e.hijos.some(x => n(x.edad) <= 3)) h += numero(e, "mesAltaMaternidad", `Si la madre empezó a trabajar después del nacimiento: mes de ${ej} en que cumplió 30 días cotizados (1 a 12)`,
+        'min="0" max="12" step="1"', "La deducción por maternidad cuenta desde ese mes, con 150 € más. En blanco, todo el año.");
+      // art. 81 bis: meses con título y límite de cotizaciones
+      if (e.familiaNumerosa !== "no") h += numero(e, "mesesFn", `Meses de ${ej} con título de familia numerosa`, 'min="0" max="12" step="1"', "En blanco, el año entero.");
+      const fam = e.familiaNumerosa !== "no" || e.hijos.concat(e.ascendientes).some(x => x.discapacidad && x.discapacidad !== "no") ||
+        (e.pareja === "si" && ["33_64", "65_mas"].includes(e.personas.d2.discapacidad));
+      if (fam) h += `<div class="rejilla2">${importe(e, "personas.d1.cotizaciones81bis", "Tus cotizaciones y cuotas totales a la Seguridad Social o mutualidad del año (íntegras, sin bonificaciones)",
+          "Límite de las deducciones por familia numerosa o discapacidad a cargo. En blanco, sin límite.", { step: 100 })}
+        ${e.pareja === "si" ? importe(e, "personas.d2.cotizaciones81bis", "Cotizaciones totales de tu pareja", null, { step: 100 }) : ""}</div>`;
+    }
     return h;
   }
 
