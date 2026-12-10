@@ -465,7 +465,7 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
       <a href="/guias/">Guías</a>
       <a href="/vivienda/">Vivienda</a>
       <a href="/autonomos/">Autónomos</a>
-      <a href="/noticias/">Noticias</a>`}
+      <a href="/noticias/">El Diario Fiscal</a>`}
     </nav>
     <div class="appbar-der">
       ${UI.HTML_BTN_TEMA}

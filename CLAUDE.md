@@ -24,6 +24,9 @@ node tools/generar_paginas_seo.mjs           # esos JSON -> web/irpf/* (y */dedu
 node tools/generar_paginas_seo.mjs --comprobar  # lo que hace la CI: falla si alguna página está desfasada
 node tools/generar_validacion.mjs            # web/validacion/ («Cómo comprobamos los cálculos»); «Publicar web» la regenera sola
 node tools/generar_validacion.mjs --comprobar   # CI: casos R ↔ JS y ejemplos oficiales citados de docs/03
+node tools/generar_noticias.mjs               # web/noticias/fuente/*.json -> El Diario Fiscal (/noticias/, RSS)
+node tools/generar_noticias.mjs --comprobar   # lo que hace la CI
+node tools/indexnow.mjs --desde <commit> --seco  # qué URLs avisaría a Bing (lo lanza solo «Publicar web»)
 ```
 
 Los ejemplos oficiales de `web/validacion/` (lista `EJEMPLOS` de `tools/generar_validacion.mjs`)
@@ -83,3 +86,29 @@ reescribe `node tools/generar_paginas_seo.mjs`; si cambias `web/index.html`, reg
 ## Commits
 
 Terminar los mensajes de commit con la línea `Co-Authored-By:` de Claude.
+
+## Indexación, noticias y publicación (decisiones del dueño, diciembre de 2026)
+
+- **Páginas nuevas: con `noindex, follow` y fuera del sitemap** salvo orden expresa del dueño.
+  Indexables hoy: lo que hay en `web/sitemap.xml` (sueldo neto: las rutas de
+  `tools/seo_demanda.json`; ca/gl: solo las traducciones de páginas indexables en castellano).
+  Situación familiar, sueldos de 51.000 € en adelante y el resto de sueldo × territorio siguen
+  con `noindex`. Abrir por tandas y medir; nunca miles de golpe (AdSense rechazó el sitio por
+  «contenido de poco valor»).
+- **Noticias (El Diario Fiscal):** un JSON por noticia en `web/noticias/fuente/` (esquema en su
+  `LEEME.md`). `"estado": "borrador"` no se publica. Campos SEO/GEO: `titulo_seo`, `descripcion`,
+  `respuesta_corta` (solo en JSON-LD, no visible), `imagen`, `faq`, `fuente_url`, bloques `tabla`
+  y `widget`. La entradilla plantea, no resuelve (nada de spoilers). Indexables y en el sitemap.
+  El RSS existe pero no se enlaza a la vista de la gente. La cinta de TradingView se queda.
+- **IndexNow:** «Publicar web» avisa a Bing de las URLs del sitemap nuevas o con `lastmod`
+  cambiado (clave en `web/<clave>.txt`). Nunca se avisan páginas `noindex`.
+- **Analítica:** GoatCounter (sin cookies), GA4 y Microsoft Clarity con consentimiento denegado
+  por defecto; Clarity se enciende con `clarity` en `web/config.js` y enmascara la calculadora.
+- **Afiliados:** encendidos solo con ofertas reales verificadas (hoy, Quipu); las de ejemplo
+  siguen apagadas.
+- **Vídeo (YouTube):** el kit de vídeo (Three.js + ElevenLabs + ffmpeg) no está en el repo. Cifras
+  solo del motor y con nota de supuestos; fuentes del BOE en la descripción. Los Shorts de una
+  serie se publican el mismo día, en orden y encadenados.
+- **Fusiones:** con varias PRs que tocan ficheros generados, integrar `origin/main`, quedarse con
+  los generados de main en los conflictos y regenerar todo una vez; los conflictos de código
+  (motor, formulario, `tools/validar_js.R`) se resuelven a mano conservando lo de ambas.
