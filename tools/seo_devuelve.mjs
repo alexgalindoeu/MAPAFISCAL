@@ -78,6 +78,18 @@ export const SITUACIONES = {
 
 const ruta = (sit, codigo) => `${HUB}${sit}/${codigo ? SLUG[codigo] + "/" : ""}`;
 
+// Experimento de títulos (orden del dueño, 10-12-2026): estas 4 situaciones
+// salían con CTR bajo en Search Console (14 nov – 9 dic 2026) pese a posiciones
+// de 4–8, y la gente busca «renta 2026», no «Renta 2025». «En 2026» es literal
+// (la devolución llega en 2026). Las demás situaciones no se tocan: hacen de
+// grupo de control para distinguir efecto del título de la temporada.
+const TITULOS_EXPERIMENTO = {
+  "hijo": "¿Cuánto me devuelve Hacienda por tener un hijo? (En 2026)",
+  "familia-numerosa": "¿Cuánto me devuelve Hacienda por familia numerosa? (En 2026)",
+  "discapacidad-33": "Discapacidad del 33 %: cuánto te devuelve Hacienda en 2026",
+  "discapacidad-65": "Discapacidad del 65 %: cuánto te devuelve Hacienda en 2026",
+};
+
 function enlaceDeducciones(codigo, nombre, conDeducciones) {
   return conDeducciones.has(codigo)
     ? `<a href="/irpf/${SLUG[codigo]}/deducciones/">deducciones de ${esc(nombre)}</a>`
@@ -221,7 +233,7 @@ function paginaHub(sit, ts, d, generado) {
   </div>`;
   return { ruta: ruta(sit), indexable: true, html: layout({
     jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
-    title: tituloQueQuepa(`¿Cuánto me devuelve Hacienda por ${S.corto}? (Renta 2025)`, `Devolución por ${S.corto}: los 19 territorios (Renta 2025)`, `Devolución por ${S.corto} (Renta 2025)`),
+    title: TITULOS_EXPERIMENTO[sit] ?? tituloQueQuepa(`¿Cuánto me devuelve Hacienda por ${S.corto}? (Renta 2025)`, `Devolución por ${S.corto}: los 19 territorios (Renta 2025)`, `Devolución por ${S.corto} (Renta 2025)`),
     description: resumen.replace("rebaja la cuota del IRPF", "rebaja el IRPF").replace(", según el territorio.", "."),
     canonical: ruta(sit), breadcrumb: migasHtml(migas), main, generado
   }) };

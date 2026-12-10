@@ -194,8 +194,8 @@ function paginasDosPagadores(P, generado) {
   out.push(pagina({ ruta: HUB_DP, generado, migas: [["Inicio", "/"], ["Dos pagadores", null]],
     h1: `Dos pagadores ${P.ejercicio}: ¿tengo que declarar y me sale a pagar?`,
     entradilla: `Con 24.000 € repartidos entre dos empresas (70/30), estás obligado a declarar y te sale ${esc(signo(ej.resultado).toLowerCase())} en ${esc(nombre(P, TERR))}.`,
-    title: `Dos pagadores ${P.ejercicio}: obligación de declarar y cuánto sale a pagar | Mapafiscal`,
-    description: `Si has tenido dos pagadores en ${P.ejercicio}: el límite de ${euros(P.estatal.obligacion_declarar.trabajo_varios_pagadores)}, por qué sale a pagar y cuánto, con ejemplos de 16.000 a 40.000 €.`,
+    title: `Dos pagadores: ¿me toca declarar? La regla de 1.500 € (${P.ejercicio})`,
+    description: `¿Te pagó un segundo pagador más de 1.500 € en ${P.ejercicio}? El límite baja a ${euros(P.estatal.obligacion_declarar.trabajo_varios_pagadores)} y declaras: por qué sale a pagar y cuánto, con ejemplos de 16.000 a 40.000 €.`,
     faq: faqDp(P),
     cuerpo: `${reglasDp(P)}
     <div class="tarjeta tarjeta-tabla"><h2 class="rotulo">Ejemplos en ${esc(nombre(P, TERR))} (70 % el primero y 30 % el segundo)</h2>${supDp(P)}${tabla(["Total bruto", "Reparto", "¿Obligado?", "Resultado"], filas)}</div>
