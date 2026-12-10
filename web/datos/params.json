@@ -275,6 +275,27 @@
    "adquisicion_hasta": "2026-12-31",
    "instalacion_recarga_hasta": 2026
   },
+  "deduccion_obras_eficiencia_energetica": {
+   "norma": "DA 50.ª LIRPF, en la redacción del art. 36.1 del RDL 7/2026, de 20 de marzo",
+   "fuente": "BOE-A-2026-6544 (RDL 7/2026, art. 36.1); texto consolidado de la LIRPF en el BOE, DA 50.ª",
+   "estado": "confirmado",
+   "reduccion_demanda": {
+    "porcentaje": 0.2,
+    "base_maxima": 5000,
+    "pagos_hasta": "2026-12-31"
+   },
+   "reduccion_consumo": {
+    "porcentaje": 0.4,
+    "base_maxima": 7500,
+    "pagos_hasta": "2026-12-31"
+   },
+   "rehabilitacion_edif": {
+    "porcentaje": 0.6,
+    "base_maxima": 5000,
+    "base_acumulada_maxima": 15000,
+    "pagos_hasta": "2027-12-31"
+   }
+  },
   "obligacion_declarar": {
    "norma": "Art. 96 LIRPF (apartado 2 en la redacción del RDL 13/2022: alta en el RETA)",
    "fuente": "AEAT Manual Práctico Renta 2025, ¿Quiénes están obligados a presentar declaración? → Delimitación de la obligación de declarar en el IRPF",

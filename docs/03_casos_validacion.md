@@ -3187,3 +3187,22 @@ límite de las cotizaciones totales.
 | Hijo que cumple 5 en marzo | 460 × 2/12 (enero y febrero) | 76,67 |
 | Hijo de 5 años sin mes de nacimiento | no se puede prorratear | 0 |
 | Total de los cuatro | | 881,67 |
+
+### Estatal: obras de eficiencia energética (DA 50.ª LIRPF) y tope de la cuota íntegra estatal
+
+Regla: 20 % (base 5.000 €), 40 % (base 7.500 €) y 60 % (base anual 5.000 €, acumulada 15.000 €). Apartado 6:
+«El importe de estas deducciones se restará de la cuota íntegra estatal»: va entera al tramo estatal (no
+se reparte al 50 % con el autonómico) y la cuota líquida estatal no puede ser negativa, así que lo que
+exceda se pierde.
+
+Madrid, 40.000 € de sueldo (2.540 € de cotizaciones), individual, sin hijos. Base liquidable general
+35.460 €; cuota íntegra estatal 3.883,60 €.
+
+| Paso | Cálculo | Resultado |
+|---|---|---|
+| Reducción de demanda | 20 % × mín(6.000; 5.000) | 1.000,00 |
+| Consumo de energía primaria | 40 % × 3.000 | 1.200,00 |
+| Rehabilitación del edificio | 60 % × mín(5.000; 15.000 − 12.000; 4.000 + 3.000) | 1.800,00 |
+| Deducción DA 50.ª | | 4.000,00 |
+| Cuota líquida estatal | máx(0; 3.883,60 − 4.000) | 0 |
+| Bajada de la cuota | 3.883,60 (se pierden 116,40) | 3.883,60 |

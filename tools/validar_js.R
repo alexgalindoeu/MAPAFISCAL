@@ -1692,6 +1692,15 @@ add("cb_extras_completos", "ES-CB", "ninguna", "no",
               gastosLibrosTexto=150, gastosIdiomasExtraescolaresCb=1000,
               inversionEconomiaSocial=10000, donacionesEconomiaSocialActividadCb=4000,
               donacionesEconomiaSocialFomentoCb=1000, donativosFundacionesCb=1000)))
+# Estatal DA 50.ª LIRPF: obras de eficiencia energética (4.000 €) mayores que la cuota íntegra
+# estatal (3.883,60 €): la cuota líquida estatal se queda en 0 y la autonómica no se toca
+add("es_da50_obras_tope_cuota", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=40000, cotizaciones_ss=2540),
+                 obras_reduccion_demanda=6000, obras_consumo_energia=3000, obras_rehabilitacion_edificio=4000,
+                 obras_rehabilitacion_pendiente=3000, obras_rehabilitacion_base_anterior=12000)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=40000,cotizacionesSs=2540),
+              obrasReduccionDemanda=6000, obrasConsumoEnergia=3000, obrasRehabilitacionEdificio=4000,
+              obrasRehabilitacionPendiente=3000, obrasRehabilitacionBaseAnterior=12000)))
 # Navarra (2026-12-07): previsión social completa (art. 55.1): aportación al plan de empresa por
 # el cuadro, excesos anteriores, seguro de dependencia y 1.500 € al plan del cónyuge (5.000 €)
 add("nc_prevision_completa", "ES-NC", "biparental", "no",

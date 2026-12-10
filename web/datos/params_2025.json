@@ -275,6 +275,24 @@
    "adquisicion_hasta": "2025-12-31",
    "instalacion_recarga_hasta": 2025
   },
+  "deduccion_obras_eficiencia_energetica": {
+   "norma": "DA 50.ª LIRPF; RDL 19/2021 y prórrogas (redacción del art. 36.1 RDL 7/2026, con efectos desde el 1-1-2025)",
+   "fuente": "Texto consolidado de la LIRPF en el BOE (BOE-A-2006-20764, https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&tn=1&p=20251231), DA 50.ª: apartado 1: «Los contribuyentes podrán deducirse el 20 por ciento de las cantidades satisfechas [...] por las obras realizadas durante dicho período para la reducción de la demanda de calefacción y refrigeración de su vivienda habitual o de cualquier otra de su titularidad que tuviera arrendada [...] La deducción se practicará en el período impositivo en el que se expida el certificado de eficiencia energética emitido después de la realización de las obras [...] La base máxima anual de esta deducción será de 5.000 euros anuales»; apartado 2: «[...] el 40 por ciento de las cantidades satisfechas [...] para la mejora en el consumo de energía primaria no renovable [...] La base máxima anual de esta deducción será de 7.500 euros anuales»; apartado 3: «[...] podrán deducirse el 60 por ciento de las cantidades satisfechas durante dicho período por tales obras [...] La base máxima anual de esta deducción será de 5.000 euros anuales. Las cantidades satisfechas no deducidas por exceder de la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros»; apartado 4: «En ningún caso, una misma obra realizada en una vivienda dará derecho a las deducciones previstas en los apartados 1 y 2 [...] debiendo descontar aquellas cuantías que, en su caso, hubieran sido subvencionadas a través de un programa de ayudas públicas [...] En ningún caso, darán derecho a practicar deducción las cantidades satisfechas mediante entregas de dinero de curso legal»; apartado 6: «El importe de estas deducciones se restará de la cuota íntegra estatal [...]»",
+   "estado": "confirmado",
+   "reduccion_demanda": {
+    "porcentaje": 0.2,
+    "base_maxima": 5000
+   },
+   "reduccion_consumo": {
+    "porcentaje": 0.4,
+    "base_maxima": 7500
+   },
+   "rehabilitacion_edif": {
+    "porcentaje": 0.6,
+    "base_maxima": 5000,
+    "base_acumulada_maxima": 15000
+   }
+  },
   "obligacion_declarar": {
    "norma": "Art. 96 LIRPF (apartado 2 en la redacción del RDL 13/2022: alta en el RETA)",
    "fuente": "AEAT Manual Práctico Renta 2025, ¿Quiénes están obligados a presentar declaración? → Delimitación de la obligación de declarar en el IRPF",

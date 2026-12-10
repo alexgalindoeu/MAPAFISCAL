@@ -116,4 +116,12 @@ test_that("Estatal, obras de eficiencia energética de viviendas (DA 50.ª LIRPF
   r <- liquidar(h)
   # 20 % de 5.000 + 40 % de 3.000 + 60 % de mín(5.000; 15.000 − 12.000; 7.000)
   expect_equal(r$deducciones_estatales$detalle$obras_eficiencia_energetica, 4000)
+  # Apartado 6: se resta de la cuota íntegra ESTATAL, sin reparto 50/50 y sin pasar de ella. Con
+  # 40.000 € la cuota íntegra estatal es 3.883,60 €: la cuota líquida estatal queda en 0 y la cuota
+  # solo baja 3.883,60 € (los 116,40 € restantes se pierden; no se trasladan a la autonómica)
+  r0 <- liquidar(nuevo_hogar("v", "ES-MD", list(dgr(bruto = 40000))))
+  expect_equal(r$cuota_integra_estatal, 3883.6)
+  expect_equal(r$cuota_liquida_estatal, 0)
+  expect_equal(r$cuota_liquida_autonomica, r0$cuota_liquida_autonomica)
+  expect_equal(r0$cuota_liquida_total - r$cuota_liquida_total, 3883.6)
 })
