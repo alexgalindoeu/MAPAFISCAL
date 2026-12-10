@@ -21,8 +21,12 @@ test_that("El 30 % se calcula sobre el rendimiento neto del art. 19 y limita el 
   # cotizaciones: rendimiento del art. 19 = 26.000 − 1.143 − 2.000 = 22.857
   # límite = mín(30 % × 22.857 = 6.857,10; 1.500 + 8.000) = 6.857,10
   expect_equal(red_ps(con_plan(bruto = 18000, ss = 1143, ind = 1500, emp = 8000)), 6857.10)
-  # autónomo en directa simplificada: 4.000 − 5 % = 3.800 -> 30 % = 1.140
+  # autónomo en directa simplificada: 4.000 − 5 % = 3.800; con rentas <= 8.000 €, reducción
+  # del art. 32.2.3.º de 1.620 € -> 2.180 -> 30 % = 654
   h <- con_plan(bruto = 0, ind = 1500, actividades = list(metodo = "directa_simplificada", rendimiento_neto_previo = 4000))
+  expect_equal(red_ps(h), 654)
+  h <- con_plan(bruto = 0, ind = 1500, actividades = list(metodo = "directa_simplificada",
+                rendimiento_neto_previo = 4000, otras_rentas = 20000))   # rentas >= 12.000 -> 1.140
   expect_equal(red_ps(h), 1140)
 })
 

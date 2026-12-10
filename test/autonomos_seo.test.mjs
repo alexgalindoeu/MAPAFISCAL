@@ -1,5 +1,5 @@
 // Sección /autonomos/: las cifras salen del motor JS (rnActividades + liquidar), hay una
-// página por territorio, en el sitemap, con anuncios, FAQ, fuentes BOE y sin cuotas del RETA.
+// página por territorio, en el sitemap, con anuncios, FAQ, fuentes BOE y la cuota del RETA de la orden de cotización.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -31,25 +31,29 @@ test("autónomos: índice y una página por territorio, en el sitemap y con anun
 
 test("autónomos: el paso a paso y las tablas coinciden con el motor", () => {
   const s = P.estatal.actividades_directa_simplificada;
-  const l = liq("ES-MD", { metodo: "directa_simplificada", rendimientoNetoPrevio: 24000 });
+  // ejemplo: 30.000 de ingresos y 6.000 de gastos, más la cuota RETA con la base mínima
+  const reta = motor.cuotaReta(24000, P).cuotaAnual, previo = 24000 - reta;
+  const l = liq("ES-MD", { metodo: "directa_simplificada", rendimientoAntesReta: 24000 });
   const m = main("autonomos/index.html");
-  assert.equal(l.componentesRenta.actividades, 24000 - Math.min(24000 * s.gastos_dificil_justificacion_pct, s.gastos_dificil_justificacion_max));
+  assert.equal(l.componentesRenta.actividades, previo - Math.min(previo * s.gastos_dificil_justificacion_pct, s.gastos_dificil_justificacion_max));
+  assert.ok(m.includes(eur(reta)), "cuota RETA del ejemplo");
   assert.ok(m.includes(eur(motor.irpfAnual(l))), "IRPF del ejemplo");
+  assert.ok(m.includes(eur(motor.autonomo({ ingresos: 30000, gastos: 6000 }, P).pagos130.total)), "modelo 130");
   for (const [t, r] of [["ES-CN", 30000], ["ES-PV-BI", 45000], ["ES-NC", 20000]]) {
     const irpf = motor.irpfAnual(liq(t, { metodo: "directa_normal", rendimientoNetoPrevio: r }));
     assert.ok(main(`autonomos/${SLUG[t]}/index.html`).includes(eur(irpf)), `${t} ${r}`);
   }
 });
 
-test("autónomos: FAQ, fuentes BOE, municipio explicado y sin cuotas del RETA", () => {
+test("autónomos: FAQ, fuentes BOE, municipio explicado y cuota del RETA con su orden de cotización", () => {
   for (const r of ["autonomos/index.html", ...ORDEN_TERRITORIOS.map(t => `autonomos/${SLUG[t]}/index.html`)]) {
     const h = ficheros.get(r), m = main(r);
     assert.match(h, /"@type":"FAQPage"/, r);
     assert.match(m, /BOE-A-2006-20764/, r);
     assert.match(m, /BOE-A-2007-6820/, r);
     assert.match(m, /modelo 130/, r);
-    assert.match(m, /no calcula la cuota de autónomos/, r);
-    assert.doesNotMatch(m.replace(/<[^>]+>/g, " "), /(cuota|cotización)[^.]{0,40}\d+(\.\d{3})*(,\d+)? €\s*(al mes|mensual)/i, r);
+    assert.match(m, P.ejercicio === 2026 ? /BOE-A-2026-7296/ : /BOE-A-2025-3780/, r);
+    assert.ok(m.includes(eur(motor.cuotaReta(30000, P).cuotaAnual)), r);
     if (r !== "autonomos/index.html") assert.match(m, /Cambia el IRPF de un autónomo según el municipio/, r);
   }
   assert.match(main("autonomos/madrid/index.html"), /Griñón/);

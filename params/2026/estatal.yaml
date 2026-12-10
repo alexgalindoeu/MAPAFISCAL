@@ -121,3 +121,38 @@ cotizaciones_trabajador:
       - { hasta: 5611.32, tipo: 0.0019 }   # hasta el 10 % por encima: 1,15 % (0,96 % empresa)
       - { hasta: 7651.80, tipo: 0.0021 }   # del 10 % al 50 %: 1,25 % (1,04 % empresa)
       - { hasta: .inf,    tipo: 0.0024 }   # más del 50 %: 1,46 % (1,22 % empresa)
+
+# -----------------------------------------------------------------------------
+# COTIZACIÓN DE AUTÓNOMOS (RETA) — cambia en 2026
+# -----------------------------------------------------------------------------
+# Misma forma que en 2025 (ver params/2025/estatal.yaml). Las bases mínimas por tramo no
+# cambian; sube el MEI (0,90 %) y la base máxima de los tramos 11 y 12 (5.101,20 €, que el
+# motor no usa: toma la base mínima). Art. 32.2 LIRPF, art. 101.5 LIRPF y arts. 95, 109 y
+# 110 RIRPF: sin cambios con efectos en 2026 (cotejado con los textos consolidados del BOE).
+reta_cotizacion:
+  norma: "Art. 308 TRLGSS (RDL 13/2022); Orden PJC/297/2026, de 30 de marzo, art. 15 (cotización 2026)"
+  fuente: "BOE-A-2026-7296 (https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296), art. 15.1 (tablas) y 15.2 (tipos), art. 33.5 (cese de actividad) y 33.6 (formación profesional)"
+  estado: confirmado
+  gastos_genericos: 0.07
+  tipos:
+    contingencias_comunes: 0.283
+    contingencias_profesionales: 0.013
+    cese_actividad: 0.009
+    formacion_profesional: 0.001
+    mei: 0.009
+  tramos:
+    - { tabla: reducida, tramo: 1, hasta: 670, base_minima: 653.59 }
+    - { tabla: reducida, tramo: 2, hasta: 900, base_minima: 718.95 }
+    - { tabla: reducida, tramo: 3, hasta: 1166.70, hasta_excluido: true, base_minima: 849.67 }
+    - { tabla: general, tramo: 1, hasta: 1300, base_minima: 950.98 }
+    - { tabla: general, tramo: 2, hasta: 1500, base_minima: 960.78 }
+    - { tabla: general, tramo: 3, hasta: 1700, base_minima: 960.78 }
+    - { tabla: general, tramo: 4, hasta: 1850, base_minima: 1143.79 }
+    - { tabla: general, tramo: 5, hasta: 2030, base_minima: 1209.15 }
+    - { tabla: general, tramo: 6, hasta: 2330, base_minima: 1274.51 }
+    - { tabla: general, tramo: 7, hasta: 2760, base_minima: 1356.21 }
+    - { tabla: general, tramo: 8, hasta: 3190, base_minima: 1437.91 }
+    - { tabla: general, tramo: 9, hasta: 3620, base_minima: 1519.61 }
+    - { tabla: general, tramo: 10, hasta: 4050, base_minima: 1601.31 }
+    - { tabla: general, tramo: 11, hasta: 6000, base_minima: 1732.03 }
+    - { tabla: general, tramo: 12, base_minima: 1928.10 }

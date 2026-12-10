@@ -1901,6 +1901,34 @@ add("fn81bis_meses_limite", "ES-AN", "biparental", "general",
          list(id="h1",rol="descendiente",edad=14), list(id="h2",rol="descendiente",edad=12), list(id="h3",rol="descendiente",edad=9),
          list(id="h4",rol="descendiente",edad=6, discapacidad="33_64"),
          list(id="a1",rol="ascendiente",edad=80, discapacidad="65_mas", rentasPropias=9500)), meses_fn = 9)
+
+# 21. Autónomos: cuota RETA como gasto y reducciones del art. 32.2 LIRPF (R/03_rentas.R ↔
+#     rnActividades / reduccionArt32_2 / cuotaReta en web/js/irpfsim.js)
+add("aut_reta_md_30000", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_antes_reta=30000))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoAntesReta=30000))))
+add("aut26_reta_an_20000", "ES-AN", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_normal", rendimiento_antes_reta=20000))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_normal", rendimientoAntesReta=20000))), ejercicio = 2026)
+add("aut_dep_md_15000", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_neto_previo=15000, art32_2_dependiente=TRUE))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoNetoPrevio=15000, art32_2Dependiente=TRUE))))
+add("aut_dep_disc_ct_30000", "ES-CT", "ninguna", "no",
+    list(persona("d1","declarante",40, discapacidad="65_mas", actividades=list(metodo="directa_normal", rendimiento_neto_previo=30000, art32_2_dependiente=TRUE, otras_rentas=8000))),
+    list(list(id="d1",rol="declarante",edad=40, discapacidad="65_mas", actividades=list(metodo="directa_normal", rendimientoNetoPrevio=30000, art32_2Dependiente=TRUE, otrasRentas=8000))))
+add("aut_bajas_vc_9000", "ES-VC", "ninguna", "no",
+    list(persona("d1","declarante",30, actividades=list(metodo="directa_normal", rendimiento_neto_previo=9000))),
+    list(list(id="d1",rol="declarante",edad=30, actividades=list(metodo="directa_normal", rendimientoNetoPrevio=9000))))
+add("aut_bajas_art20_md", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",30, trabajo=list(dinerarias=5000), actividades=list(metodo="directa_normal", rendimiento_neto_previo=6000))),
+    list(list(id="d1",rol="declarante",edad=30, trabajo=list(dinerarias=5000), actividades=list(metodo="directa_normal", rendimientoNetoPrevio=6000))))
+add("aut_bajas_bi_9000", "ES-PV-BI", "ninguna", "no",
+    list(persona("d1","declarante",30, actividades=list(metodo="directa_normal", rendimiento_neto_previo=9000))),
+    list(list(id="d1",rol="declarante",edad=30, actividades=list(metodo="directa_normal", rendimientoNetoPrevio=9000))))
+add("aut_reta_nc_25000", "ES-NC", "ninguna", "no",
+    list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_antes_reta=25000))),
+    list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoAntesReta=25000))))
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
@@ -1972,6 +2000,30 @@ for (cr in casos_rescate) {
               tipoOtros = cr$tipo %||% "pension", edad = cr$edad %||% 65, anioContingencia = cr$anio, anios = cr$anios),
     ref = list(en_plazo = s$en_plazo, sin = s$irpf_sin, capital = s$capital$extra, renta = s$renta$extra,
                mixto = s$mixto$extra, mejor = s$mejor))
+}
+
+
+# 22. Autónomos: cuota RETA, modelo 130 (art. 110 RIRPF) y retenciones de las facturas
+#     (autonomo_pagos() de R/03_rentas.R ↔ irpfsim.autonomo)
+casos_autonomo <- list(
+  list(id = "aut130_40000", ingresos = 40000, gastos = 8000),
+  list(id = "aut130_prof_40000", ingresos = 40000, gastos = 8000, profesional = TRUE),
+  list(id = "aut130_prof_inicio_30000", ingresos = 30000, gastos = 2000, profesional = TRUE, inicio = TRUE),
+  list(id = "aut130_minor_14000", ingresos = 14000, gastos = 3000),
+  list(id = "aut130_minor_ant_20000", ingresos = 20000, gastos = 4000, rn_anterior = 10500),
+  list(id = "aut130_26_60000", ingresos = 60000, gastos = 10000, ejercicio = 2026),
+  list(id = "aut130_26_reducida", ingresos = 9000, gastos = 2000, ejercicio = 2026)
+)
+for (ca in casos_autonomo) {
+  ej <- ca$ejercicio %||% 2025
+  s <- autonomo_pagos(ca$ingresos, ca$gastos, cargar_parametros("ES-MD", ej), isTRUE(ca$profesional),
+                      isTRUE(ca$inicio), ca$rn_anterior)
+  js <- list(ingresos = ca$ingresos, gastos = ca$gastos, ejercicio = ej, profesional = isTRUE(ca$profesional),
+             inicio = isTRUE(ca$inicio))
+  if (!is.null(ca$rn_anterior)) js$rnAnterior <- ca$rn_anterior
+  out[[ca$id]] <- list(autonomo = TRUE, js = js,
+    ref = list(reta = s$reta$cuota_anual, tramo = s$reta$tramo, ret = s$retenciones,
+               pagos = vapply(s$pagos130$trimestres, function(x) x$ingreso, numeric(1)), total = s$pagos130$total))
 }
 
 dir.create("tools", showWarnings = FALSE)

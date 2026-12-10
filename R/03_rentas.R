@@ -192,9 +192,19 @@ rn_capital_mobiliario <- function(pers, P, regimen) {
 }
 
 # --- Actividades económicas ------------------------------------------------
+# Entradas de `actividades` (además de metodo / rendimiento_neto_previo / inicio_actividad):
+#   rendimiento_antes_reta  ingresos − gastos SIN la cuota de autónomos: el motor calcula la
+#                           cuota (base mínima del tramo, cuota_reta()) y la resta como gasto.
+#   art32_2_dependiente     TRUE si se cumplen los requisitos del art. 32.2.2.º LIRPF (cliente
+#                           único no vinculado o TRADE, gastos <= 30 %, sin rendimientos del
+#                           trabajo, >= 70 % de ingresos con retención...): reducción del 1.º.
+#   otras_rentas            rentas no exentas distintas del trabajo y de las actividades (para
+#                           los límites de 6.500 € del 1.º.a y de 12.000 € del 3.º).
 rn_actividades <- function(pers, P, regimen = "comun") {
   ac <- pers$actividades
   if (is.null(ac)) return(0)
+  if (!is.null(ac$rendimiento_antes_reta))
+    ac$rendimiento_neto_previo <- ac$rendimiento_antes_reta - cuota_reta(ac$rendimiento_antes_reta, P)$cuota_anual
   metodo <- ac$metodo %||% "directa_normal"
   if (regimen == "foral_navarra" && !is.null(P$jurisdiccion$actividades))
     return(rn_actividades_navarra(ac, metodo, P$jurisdiccion$actividades))
@@ -206,16 +216,99 @@ rn_actividades <- function(pers, P, regimen = "comun") {
     return(ac$rendimiento_neto_modulos)
   }
   rnp <- ac$rendimiento_neto_previo %||% 0
-  if (metodo == "directa_simplificada") {
+  dependiente <- regimen == "comun" && isTRUE(ac$art32_2_dependiente)
+  # la reducción del art. 32.2.1.º es incompatible con los gastos de difícil justificación
+  if (metodo == "directa_simplificada" && !dependiente) {
     s <- P$estatal$actividades_directa_simplificada
     rnp <- rnp - min(s$gastos_dificil_justificacion_pct * max(0, rnp),
                      s$gastos_dificil_justificacion_max)
   }
+  if (regimen == "comun") rnp <- rnp - reduccion_art32_2(rnp, pers, P, dependiente)
   if (isTRUE(ac$inicio_actividad) && rnp > 0) {
     ri <- P$estatal$actividades_reduccion_inicio
     rnp <- rnp - min(rnp, ri$rendimiento_maximo) * ri$porcentaje
   }
   rnp
+}
+
+# Art. 32.2 LIRPF: reducción del rendimiento neto de actividades (régimen común). El saldo
+# no puede quedar negativo (4.º).
+reduccion_art32_2 <- function(rn, pers, P, dependiente) {
+  if (rn <= 0) return(0)
+  a <- P$estatal$actividades_reduccion_art32_2
+  ac <- pers$actividades
+  otras <- ac$otras_rentas %||% 0
+  tp <- rn_trabajo_previo(pers, P, "comun")
+  if (dependiente) {
+    d <- a$dependientes
+    red <- d$importe_fijo
+    if (rn < d$umbral_final && max(0, tp$previo) + otras <= d$limite_otras_rentas)
+      red <- red + if (rn <= d$umbral_pleno) d$importe_maximo
+                   else max(0, d$importe_maximo - d$coeficiente * (rn - d$umbral_pleno))
+    if (identical(pers$discapacidad, "65_mas") || isTRUE(pers$movilidad_reducida) || isTRUE(ac$ayuda_terceros))
+      red <- red + d$discapacidad_65_o_ayuda
+    else if (identical(pers$discapacidad, "33_64")) red <- red + d$discapacidad
+    return(min(red, rn))
+  }
+  b <- a$rentas_bajas
+  rentas <- rn + max(0, tp$previo) + otras
+  if (rentas >= b$umbral_rentas) return(0)
+  red <- if (rentas <= b$umbral_pleno) b$importe_maximo
+         else max(0, b$importe_maximo - b$coeficiente * (rentas - b$umbral_pleno))
+  # conjuntamente con la reducción del art. 20, como máximo 3.700 €
+  red20 <- min(reduccion_trabajo(tp$previo_art20, rn + otras, pers, P, "comun"), max(0, tp$previo))
+  red <- min(red, max(0, b$limite_conjunto_art20 - red20))
+  min(red, rn)
+}
+
+# Cuota de autónomos (RETA) con la base mínima del tramo de rendimientos (art. 308 LGSS y la
+# orden de cotización del año). Rendimiento computable: el rendimiento antes de la cuota
+# menos el 7 % de gastos genéricos, en promedio mensual.
+cuota_reta <- function(rendimiento_antes_cuota, P) {
+  r <- P$estatal$reta_cotizacion
+  mensual <- max(0, rendimiento_antes_cuota) * (1 - r$gastos_genericos) / 12
+  tr <- NULL
+  for (t in r$tramos) {
+    h <- t$hasta
+    if (is.null(h) || is.infinite(h) || (if (isTRUE(t$hasta_excluido)) mensual < h else mensual <= h)) { tr <- t; break }
+  }
+  tipo <- sum(unlist(r$tipos))
+  mes <- red2(tr$base_minima * tipo)
+  list(tabla = tr$tabla, tramo = tr$tramo, rendimiento_mensual = red2(mensual), base = tr$base_minima,
+       tipo = tipo, cuota_mensual = mes, cuota_anual = red2(mes * 12))
+}
+
+# Retención de una factura de actividad profesional (art. 101.5.a LIRPF; art. 95.1 RIRPF):
+# 15 %, o 7 % en el año de inicio y los dos siguientes.
+retencion_factura_profesional <- function(base, P, inicio = FALSE) {
+  r <- P$estatal$retenciones_actividades_profesionales
+  red2(base * if (isTRUE(inicio)) r$inicio else r$general)
+}
+
+# Pagos fraccionados del modelo 130 (art. 110 RIRPF, estimación directa), con ingresos,
+# gastos y retenciones repartidos por igual entre los cuatro trimestres. `rn_anterior`:
+# rendimiento neto del ejercicio anterior, para la minoración del art. 110.3.c.
+# Por trimestre: 20 % del rendimiento acumulado − retenciones acumuladas − pagos de los
+# trimestres anteriores (casilla 07, sin la minoración); después, la minoración, cuyo exceso
+# pasa a los trimestres siguientes.
+pagos_fraccionados_130 <- function(ingresos, gastos, retenciones = 0, P, rn_anterior = NULL) {
+  f <- P$estatal$pagos_fraccionados_130
+  rn_ant <- rn_anterior %||% (ingresos - gastos)
+  minor <- 0
+  for (m in f$minoracion) if (rn_ant <= m$hasta) { minor <- m$importe; break }
+  previos <- 0; pendiente <- 0; out <- list()
+  for (t in 1:4) {
+    rn_acum <- (ingresos - gastos) * t / 4
+    c07 <- red2(f$porcentaje_directa * max(0, rn_acum) - retenciones * t / 4 - previos)
+    if (c07 > 0) previos <- previos + c07
+    disponible <- minor + pendiente
+    base <- max(0, c07)
+    aplicada <- min(disponible, base)
+    pendiente <- disponible - aplicada
+    out[[t]] <- list(trimestre = t, rendimiento_acumulado = red2(rn_acum), resultado = c07,
+                     minoracion = red2(aplicada), ingreso = red2(base - aplicada))
+  }
+  list(trimestres = out, total = red2(sum(vapply(out, function(x) x$ingreso, numeric(1)))), minoracion_trimestral = minor)
 }
 
 # Navarra (arts. 34 a 36 TR IRPF Navarra): sin reducción por inicio de actividad; en directa
@@ -328,4 +421,13 @@ integrar_compensar <- function(rend_general, ganancias_generales,
   }
   bia <- s_mob + s_gan
   list(base_imponible_general = big, base_imponible_ahorro = max(0, bia))
+}
+
+# Cuota RETA, retención de las facturas y modelo 130 de un autónomo con `ingresos` y `gastos`
+# (sin la cuota) anuales (↔ irpfsim.autonomo en web/js/irpfsim.js).
+autonomo_pagos <- function(ingresos, gastos, P, profesional = FALSE, inicio = FALSE, rn_anterior = NULL) {
+  reta <- cuota_reta(ingresos - gastos, P)
+  ret <- if (isTRUE(profesional)) retencion_factura_profesional(ingresos, P, inicio) else 0
+  list(reta = reta, retenciones = ret,
+       pagos130 = pagos_fraccionados_130(ingresos, gastos + reta$cuota_anual, ret, P, rn_anterior))
 }

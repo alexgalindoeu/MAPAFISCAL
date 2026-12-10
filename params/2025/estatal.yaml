@@ -207,16 +207,94 @@ actividades_directa_simplificada:
 
 actividades_reduccion_inicio:
   norma: "Art. 32.3 LIRPF"
+  fuente: "Ley 35/2006, del IRPF, texto consolidado (BOE-A-2006-20764), art. 32.3"
   estado: confirmado
   porcentaje: 0.20
   ejercicios: 2
   rendimiento_maximo: 100000
 
 actividades_reduccion_art32_2:
-  norma: "Art. 32.2.1º LIRPF (autónomos dependientes / rendimientos asimilados a trabajo)"
-  estado: provisional
-  # Estructura análoga al art. 20; se parametriza igual que trabajo_reduccion_art20 salvo cuantías
-  usa_tabla_trabajo: true
+  norma: "Art. 32.2 LIRPF (redacción de la Ley 26/2014 y, en el 1.º.a), de la Ley 31/2022, art. 60.1)"
+  fuente: "Ley 35/2006, del IRPF, texto consolidado (BOE-A-2006-20764), art. 32.2: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#a32"
+  estado: confirmado
+  # 1.º Económicamente dependientes / cliente único (requisitos del 2.º, que declara el
+  # contribuyente): 2.000 € y, además, a) por rendimientos bajos y b) por discapacidad.
+  # El saldo no puede quedar negativo (4.º). En directa simplificada es incompatible con
+  # los gastos de difícil justificación (2.º.a).
+  dependientes:
+    importe_fijo: 2000
+    limite_otras_rentas: 6500          # rentas distintas de actividades, excluidas las exentas
+    umbral_pleno: 14047.5              # RN <= 14.047,5 -> 6.498
+    umbral_final: 19747.5              # RN < 19.747,5 -> 6.498 - 1,14 * (RN - 14.047,5)
+    importe_maximo: 6498
+    coeficiente: 1.14
+    discapacidad: 3500                 # 1.º.b
+    discapacidad_65_o_ayuda: 7750      # ayuda de terceros, movilidad reducida o >= 65 %
+  # 3.º Resto de contribuyentes con rentas no exentas < 12.000 € (incluida la actividad)
+  rentas_bajas:
+    umbral_rentas: 12000
+    umbral_pleno: 8000                 # rentas <= 8.000 -> 1.620
+    importe_maximo: 1620
+    coeficiente: 0.405                 # 1.620 - 0,405 * (rentas - 8.000)
+    limite_conjunto_art20: 3700        # con la reducción del art. 20, como máximo 3.700 €
+
+
+# -----------------------------------------------------------------------------
+# 6 bis. AUTÓNOMOS: COTIZACIÓN (RETA), PAGOS FRACCIONADOS Y RETENCIONES
+# -----------------------------------------------------------------------------
+# Cuota de autónomos por tramos de rendimientos netos mensuales (sistema de cotización por
+# ingresos reales del RDL 13/2022). Mapafiscal toma la base MÍNIMA del tramo. Rendimiento
+# computable (art. 308.1.c LGSS): rendimiento neto + cuotas del titular, menos un 7 % de
+# gastos genéricos; en promedio mensual (/12). `hasta` es el límite superior del tramo
+# (incluido, salvo `hasta_excluido: true`); el último tramo no tiene `hasta`.
+reta_cotizacion:
+  norma: "Art. 308 TRLGSS (RDL 13/2022, DT 1.ª); Orden PJC/178/2025, art. 15 (cotización 2025)"
+  fuente: "Orden PJC/178/2025, de 25 de febrero (BOE-A-2025-3780): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-3780 ; RDL 13/2022 (BOE-A-2022-12482); RDLeg 8/2015, LGSS, art. 308 (BOE-A-2015-11724)"
+  estado: confirmado
+  gastos_genericos: 0.07
+  tipos:
+    contingencias_comunes: 0.283
+    contingencias_profesionales: 0.013
+    cese_actividad: 0.009
+    formacion_profesional: 0.001
+    mei: 0.008
+  tramos:
+    - { tabla: reducida, tramo: 1, hasta: 670, base_minima: 653.59 }
+    - { tabla: reducida, tramo: 2, hasta: 900, base_minima: 718.95 }
+    - { tabla: reducida, tramo: 3, hasta: 1166.70, hasta_excluido: true, base_minima: 849.67 }
+    - { tabla: general, tramo: 1, hasta: 1300, base_minima: 950.98 }
+    - { tabla: general, tramo: 2, hasta: 1500, base_minima: 960.78 }
+    - { tabla: general, tramo: 3, hasta: 1700, base_minima: 960.78 }
+    - { tabla: general, tramo: 4, hasta: 1850, base_minima: 1143.79 }
+    - { tabla: general, tramo: 5, hasta: 2030, base_minima: 1209.15 }
+    - { tabla: general, tramo: 6, hasta: 2330, base_minima: 1274.51 }
+    - { tabla: general, tramo: 7, hasta: 2760, base_minima: 1356.21 }
+    - { tabla: general, tramo: 8, hasta: 3190, base_minima: 1437.91 }
+    - { tabla: general, tramo: 9, hasta: 3620, base_minima: 1519.61 }
+    - { tabla: general, tramo: 10, hasta: 4050, base_minima: 1601.31 }
+    - { tabla: general, tramo: 11, hasta: 6000, base_minima: 1732.03 }
+    - { tabla: general, tramo: 12, base_minima: 1928.10 }
+
+pagos_fraccionados_130:
+  norma: "Arts. 109 y 110 RIRPF (Real Decreto 439/2007)"
+  fuente: "Reglamento del IRPF, texto consolidado (BOE-A-2007-6820), arts. 109 y 110: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820"
+  estado: confirmado
+  porcentaje_directa: 0.20            # art. 110.1.a: 20 % del rendimiento neto acumulado
+  exento_si_retenido: 0.70           # art. 109.1: no obligado si >= 70 % de los ingresos (año anterior) con retención (profesionales)
+  # Art. 110.3.c: minoración por trimestre según el rendimiento neto del ejercicio anterior
+  minoracion:
+    - { hasta: 9000, importe: 100 }
+    - { hasta: 10000, importe: 75 }
+    - { hasta: 11000, importe: 50 }
+    - { hasta: 12000, importe: 25 }
+
+retenciones_actividades_profesionales:
+  norma: "Art. 101.5.a LIRPF; art. 95.1 RIRPF"
+  fuente: "Ley 35/2006, art. 101.5 (BOE-A-2006-20764) y Real Decreto 439/2007, art. 95.1 (BOE-A-2007-6820)"
+  estado: confirmado
+  general: 0.15
+  inicio: 0.07                       # periodo de inicio de actividad y los dos siguientes
+  ejercicios_inicio: 3
 
 estimacion_objetiva:
   norma: "Orden anual HFP de módulos"

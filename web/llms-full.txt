@@ -2487,11 +2487,11 @@ Navarra tiene su propio IRPF por el convenio económico, con otra tarifa y los m
 URL: https://mapafiscal.es/autonomos/
 Actualizado el 2026-12-10
 
-En resumen: un autónomo en la Comunidad de Madrid que factura 30.000 € y tiene 6.000 € de gastos paga 3.694,52 € de IRPF en 2025. Con 30.000 € de rendimiento neto, el IRPF va de 5.696,12 € en la Comunidad de Madrid a 6.183,25 € en Cataluña.
+En resumen: un autónomo en la Comunidad de Madrid que factura 30.000 € y tiene 6.000 € de gastos paga 2.554,31 € de IRPF en 2025. Con 30.000 € de rendimiento neto, el IRPF va de 5.696,12 € en la Comunidad de Madrid a 6.183,25 € en Cataluña.
 
 ### ¿Cuánto IRPF paga un autónomo?
 
-Depende del rendimiento neto (ingresos menos gastos) y del territorio. Con 30.000 € de ingresos y 6.000 € de gastos en la Comunidad de Madrid, una persona sola sin hijos paga 3.695 € de IRPF en 2025. Con 30.000 € de rendimiento neto, va de 5.696 € en la Comunidad de Madrid a 6.183 € en Cataluña.
+Depende del rendimiento neto (ingresos menos gastos) y del territorio. Con 30.000 € de ingresos y 6.000 € de gastos en la Comunidad de Madrid, una persona sola sin hijos paga 2.554 € de IRPF en 2025. Con 30.000 € de rendimiento neto, va de 5.696 € en la Comunidad de Madrid a 6.183 € en Cataluña.
 
 ### ¿Qué son los gastos de difícil justificación?
 
@@ -2499,11 +2499,11 @@ En estimación directa simplificada puedes restar, sin justificarlos, un 5 % del
 
 ### ¿La cuota de autónomos desgrava en la renta?
 
-Sí: la cuota del RETA es un gasto deducible de la actividad y se resta de los ingresos. No es una deducción de la cuota del IRPF, sino un gasto que baja el rendimiento neto.
+Sí: la cuota del RETA es un gasto deducible de la actividad y se resta de los ingresos. En el ejemplo, 4.556,04 € al año con la base mínima de su tramo. No es una deducción de la cuota del IRPF, sino un gasto que baja el rendimiento neto.
 
 ### ¿Qué es el modelo 130 y cuánto se paga?
 
-Es el pago fraccionado trimestral del IRPF de los autónomos en estimación directa: un adelanto calculado sobre el rendimiento neto acumulado del año, según el art. 110 del Reglamento del IRPF. Mapafiscal no calcula su importe. En la renta se resta todo lo adelantado.
+Es el pago fraccionado trimestral del IRPF de los autónomos en estimación directa: el 20 % del rendimiento neto acumulado del año, menos las retenciones y los pagos anteriores (art. 110 del Reglamento del IRPF). En el ejemplo, 3.888,79 € en el año. En la renta se resta todo lo adelantado.
 
 ### ¿Paga menos IRPF un autónomo que un asalariado?
 

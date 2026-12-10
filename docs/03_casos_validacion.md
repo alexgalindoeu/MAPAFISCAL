@@ -3123,3 +3123,59 @@ validador: casos `pension26_*` de `tools/validar_js.R`.
 
 **Exenta** (`pension26_an_exenta`): incapacidad permanente absoluta o gran invalidez (art. 7.f) LIRPF):
 no hay rendimiento sujeto; IRPF 0 y neto = bruto (25.000).
+
+## Autónomos: cuota RETA, art. 32.2 LIRPF, modelo 130 y retenciones (2026-12-10)
+
+Funciones `cuota_reta()`, `reduccion_art32_2()`, `pagos_fraccionados_130()`,
+`retencion_factura_profesional()` y `autonomo_pagos()` (R/03_rentas.R) ↔ `cuotaReta`,
+`reduccionArt32_2`, `pagosFraccionados130`, `retencionFacturaProfesional` y `autonomo`
+(web/js/irpfsim.js). Parámetros: `reta_cotizacion`, `actividades_reduccion_art32_2`,
+`pagos_fraccionados_130` y `retenciones_actividades_profesionales` en `params/<año>/estatal.yaml`.
+Test: `tests/testthat/test-autonomos.R`; validador: casos `aut_*` y `aut130_*` de `tools/validar_js.R`.
+
+Fuentes: Orden PJC/178/2025 (BOE-A-2025-3780) y Orden PJC/297/2026 (BOE-A-2026-7296), art. 15
+(tablas y tipos del RETA); RDL 13/2022 (BOE-A-2022-12482) y art. 308.1.c) LGSS (BOE-A-2015-11724):
+rendimiento computable = rendimiento neto + cuotas, menos el 7 % de gastos genéricos; Ley 35/2006,
+arts. 32.2 y 101.5 (BOE-A-2006-20764); Real Decreto 439/2007, arts. 95, 109 y 110 (BOE-A-2007-6820).
+
+**Cuota RETA** (base mínima del tramo). Tipo 2025: 28,30 + 1,30 + 0,90 (cese) + 0,10 (FP) + 0,80
+(MEI) = 31,40 %; 2026: MEI 0,90 % → 31,50 %.
+
+- 30.000 € antes de la cuota: 30.000 × 0,93 / 12 = 2.325 €/mes → tabla general, tramo 6
+  (> 2.030 y ≤ 2.330), base 1.274,51. 2025: 1.274,51 × 31,40 % = 400,196 → **400,20 €/mes**,
+  **4.802,40 €/año**. 2026: × 31,50 % = **401,47 €/mes**.
+- 8.000 €: 620 €/mes → tabla reducida, tramo 1, base 653,59 × 31,40 % = 205,23 → **2.462,76 €/año**.
+- 100.000 €: 7.750 €/mes → tramo 12, base 1.928,10 × 31,40 % = 605,42 → **7.265,04 €/año**.
+
+**Art. 32.2.1.º (económicamente dependientes)**: 2.000 € más, si el rendimiento es inferior a
+19.747,5 € y las demás rentas no pasan de 6.500 €, 6.498 € (rendimiento ≤ 14.047,5) o
+6.498 − 1,14 × (rendimiento − 14.047,5); más 3.500 € (discapacidad) o 7.750 € (≥ 65 %, ayuda de
+terceros o movilidad reducida). Sin gastos de difícil justificación (2.º.a).
+
+- 15.000 €: 6.498 − 1,14 × 952,5 = 5.412,15; total 7.412,15 → rendimiento **7.587,85**.
+- 15.000 € con 7.000 € de otras rentas: solo 2.000 → **13.000**.
+- 30.000 € con discapacidad del 33 al 64 %: 2.000 + 3.500 → **24.500**.
+
+**Art. 32.2.3.º (rentas inferiores a 12.000 €, incluida la actividad)**: 1.620 € si no pasan de
+8.000; 1.620 − 0,405 × (rentas − 8.000) hasta 12.000; con la del art. 20, como máximo 3.700 €.
+
+- 9.000 €: 1.620 − 405 = 1.215 → **7.785**.
+- 6.000 € de actividad y 5.000 € de sueldo (rendimiento neto del trabajo 3.000; reducción del art. 20
+  3.000): rentas 9.000 → 1.215, pero 3.700 − 3.000 = 700 → **5.300**.
+- En los territorios forales no se aplica (tienen su propia norma).
+
+**Modelo 130** (art. 110 RIRPF; ingresos y gastos repartidos por igual entre trimestres): por
+trimestre, 20 % del rendimiento acumulado − retenciones acumuladas − pagos de los trimestres
+anteriores; después, la minoración del art. 110.3.c (100 / 75 / 50 / 25 € con rendimiento del año
+anterior ≤ 9.000 / 10.000 / 11.000 / 12.000 €), con el exceso a los trimestres siguientes.
+
+- 40.000 de ingresos y 8.000 de gastos: cuota RETA sobre 32.000 (2.480 €/mes, tramo 7, base
+  1.356,21 × 31,40 % = 425,85) = 5.110,20; rendimiento 26.889,80; trimestre: 20 % × 6.722,45 =
+  **1.344,49** (total 5.377,96).
+- El mismo, profesional con retención del 15 %: 6.000 € de retenciones; 1.344,49 − 1.500 < 0 en cada
+  trimestre → **0**.
+- 14.000 y 3.000: cuota sobre 11.000 (11.000 × 0,93 / 12 = 852,50 €/mes → reducida, tramo 2, base
+  718,95 × 31,40 % = 225,75) = 2.709; rendimiento 8.291; trimestre 20 % × 2.072,75 = 414,55 − 100 = **314,55**.
+
+**Retenciones** (art. 101.5.a LIRPF; art. 95.1 RIRPF): 15 % (1.000 € → 150); 7 % el año de inicio y
+los dos siguientes (1.000 € → 70).
