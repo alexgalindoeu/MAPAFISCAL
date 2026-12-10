@@ -100,7 +100,7 @@
 <url><loc>https://mapafiscal.es/guias/tramos-irpf-2025-2026/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/guias/escala-irpf-2024/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/guias/minimo-personal-familiar/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mapafiscal.es/guias/plan-pensiones-desgravar/</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://mapafiscal.es/guias/plan-pensiones-desgravar/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/guias/deduccion-donativos/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/guias/obligacion-declarar-renta/</loc><lastmod>2026-11-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/guias/calendario-renta/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -114,7 +114,7 @@
 <url><loc>https://mapafiscal.es/vivienda/alquiler-por-temporadas/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/vivienda/venta-vivienda/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://mapafiscal.es/vivienda/vender-piso-alquilado/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://mapafiscal.es/sueldo-neto/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mapafiscal.es/sueldo-neto/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/sueldo-neto/mensual/1800/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/sueldo-neto/16800/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/sueldo-neto/18000/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -309,7 +309,7 @@
 <url><loc>https://mapafiscal.es/ca/irpf/comunitat-valenciana/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/gl/irpf/galicia/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/sueldo-mensual/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://mapafiscal.es/rescate-plan-pensiones/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mapafiscal.es/rescate-plan-pensiones/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/rescate-plan-pensiones/andalucia/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/rescate-plan-pensiones/aragon/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/rescate-plan-pensiones/asturias/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -325,6 +325,8 @@
 <url><loc>https://mapafiscal.es/rescate-plan-pensiones/murcia/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/rescate-plan-pensiones/la-rioja/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/rescate-plan-pensiones/comunidad-valenciana/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mapafiscal.es/plan-de-pensiones-ahorro-fiscal/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://mapafiscal.es/paga-extra-diciembre-neta/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/comparar-ofertas/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/irpf-2025-vs-2026/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://mapafiscal.es/tipo-marginal-real/</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

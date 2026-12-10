@@ -112,3 +112,17 @@ Terminar los mensajes de commit con la línea `Co-Authored-By:` de Claude.
 - **Fusiones:** con varias PRs que tocan ficheros generados, integrar `origin/main`, quedarse con
   los generados de main en los conflictos y regenerar todo una vez; los conflictos de código
   (motor, formulario, `tools/validar_js.R`) se resuelven a mano conservando lo de ambas.
+
+## ¿Por qué Mapafiscal y no una IA? (criterio del dueño para todo lo nuevo)
+
+Antes de construir algo, pregúntate qué da Mapafiscal que un asistente de IA no da. Prioriza:
+- **Cálculo exacto, no estimación:** el motor da la cifra al céntimo con la normativa de cada uno
+  de los 19 territorios; una IA aproxima y se equivoca con deducciones autonómicas y forales.
+- **Tu caso, no el caso medio:** calculadoras con tus datos (hijos, municipio, pagadores…) y
+  comparativas «y si…» (mudarte, aportar, cambiar de pagas) que una respuesta de chat no hace bien.
+- **Fuente verificable:** cada cifra con su norma y enlace al BOE o boletín; «Cómo comprobamos
+  los cálculos». Es lo que permite fiarse, y lo que hace que las IA nos citen (GEO).
+- **Al día y con fecha:** cambios normativos y campaña de renta antes que los modelos.
+- **Herramienta, no texto:** si una página solo explica lo que cualquier IA explica, no aporta;
+  que lleve cálculo, tabla generada por el motor o comparativa propia.
+Contenido puramente explicativo sin cálculo ni dato propio: no es prioridad.

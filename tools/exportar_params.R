@@ -57,6 +57,7 @@ params_web <- function(ejercicio) {
     deduccion_vivienda_transitoria = est$deduccion_vivienda_transitoria,
     deduccion_donativos = est$deduccion_donativos,
     deduccion_vehiculos_electricos = est$deduccion_vehiculos_electricos,
+    deduccion_obras_eficiencia_energetica = est$deduccion_obras_eficiencia_energetica,
     obligacion_declarar = est$obligacion_declarar,
     deduccion_maternidad = est$deduccion_maternidad,
     gravamen_especial_loterias = est$gravamen_especial_loterias,
