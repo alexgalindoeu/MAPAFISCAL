@@ -84,6 +84,12 @@ test("sitemap.xml y robots.txt recogen todas las páginas", () => {
   for (const u of urls) assert.ok(sitemap.includes(`<loc>https://mapafiscal.es${u}</loc>`), u);
   assert.doesNotMatch(sitemap, /index\.html/);
   assert.match(ficheros.get("robots.txt"), /^Sitemap: https:\/\/mapafiscal\.es\/sitemap\.xml/);
+  const indice = ficheros.get("sitemap_index.xml");
+  const hijos = [...indice.matchAll(/<loc>https:\/\/mapafiscal\.es\/(sitemaps\/[^<]+)<\/loc>/g)].map(m => m[1]);
+  const enHijos = hijos.flatMap(h => [...ficheros.get(h).matchAll(/<loc>https:\/\/mapafiscal\.es([^<]*)<\/loc>/g)].map(m => m[1]));
+  assert.deepEqual(new Set(enHijos), new Set(["/", ...urls]));
+  assert.equal(enHijos.length, urls.length + 1);
+  assert.match(ficheros.get("robots.txt"), /Sitemap: https:\/\/mapafiscal\.es\/sitemap_index\.xml/);
 });
 
 test("el redactor no publica supuestos con claves que no sabe explicar", () => {

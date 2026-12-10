@@ -119,10 +119,11 @@ test("la portada tiene un solo <h1> y declara la calculadora como WebApplication
   assert.equal(app.publisher["@id"], "https://mapafiscal.es/#organizacion");
 });
 
-test("las fichas de deducción nuevas (FICHAS_NOINDEX) llevan noindex y no entran en el sitemap", () => {
+test("la ficha de deducción antes noindex (C. Valenciana, dos o más descendientes) es indexable y está en el sitemap", () => {
   const ruta = "/irpf/comunidad-valenciana/deducciones/contribuyentes-con-dos-o-mas-descendientes/";
   const html = generar().ficheros.get(ruta.slice(1) + "index.html");
-  assert.ok(html, "la ficha se sigue escribiendo");
-  assert.match(html, /<meta name="robots" content="noindex, follow">/);
-  assert.ok(!leer("sitemap.xml").includes(ruta));
+  assert.ok(html, "la ficha se escribe");
+  assert.doesNotMatch(html, /noindex/);
+  assert.match(html, /<meta name="robots" content="index, follow/);
+  assert.ok(leer("sitemap.xml").includes(`https://mapafiscal.es${ruta}</loc>`));
 });

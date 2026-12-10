@@ -43,11 +43,10 @@ import { paginasGlosario, enlazarGlosario, HUB_GLOSARIO } from "./seo_glosario.m
 import { paginasVivienda, PAGINAS_VIVIENDA, HUB_VIVIENDA } from "./seo_vivienda.mjs";
 import { paginasForal, enlacesSuiteForal, enlacesVascos, escalasAhorro, ejemploPasoAPaso, normaDelTerritorio, fuenteDelTerritorio, rasgoForalDe, paramsForal, BOLETIN, rentaForal, enlaceCalculadora, enlacesIndiceForal } from "./seo_foral.mjs";
 
-// Fichas de deducción nuevas que se escriben con noindex y fuera del sitemap (orden del dueño,
-// 09-12-2026): se enlazan desde la página del territorio, pero no se ofrecen a Google.
-const FICHAS_NOINDEX = new Set([
-  "/irpf/comunidad-valenciana/deducciones/contribuyentes-con-dos-o-mas-descendientes/"
-]);
+// Fichas de deducción que se escriben con noindex y fuera del sitemap (mecanismo para futuras
+// fichas nuevas que no se quieran ofrecer a Google). Vacío desde el 09-12-2026: la orden del
+// dueño las hizo indexables.
+const FICHAS_NOINDEX = new Set([]);
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 const motor = createRequire(import.meta.url)(join(RAIZ, "web", "js", "irpfsim.js"));
@@ -521,9 +520,9 @@ export function generar({ conGit = false } = {}) {
   for (const p of sn) { const html = enlazarSituaciones(p.html, p.ruta, sueldoSituacion, sueldoNeto); p.indexable ? pagina(p.ruta, html) : ficheros.set(p.ruta.slice(1) + "index.html", html); }
   // Sueldo neto × situación familiar × territorio: todas noindex y fuera del sitemap (no entran en `urls`).
   for (const p of paginasSueldoSituacion(sueldoSituacion, sueldoNeto, { conDeducciones })) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
-  // Versiones en catalán y gallego del IRPF por territorio: noindex y fuera del sitemap (tools/seo_i18n_paginas.mjs).
+  // Versiones en catalán y gallego del IRPF por territorio: indexables y en el sitemap (tools/seo_i18n_paginas.mjs).
   const traducidasIrpf = paginasIrpfI18n({ territorios, comparativas, sueldoNeto, conDeducciones });
-  for (const p of traducidasIrpf) ficheros.set(p.ruta.slice(1) + "index.html", p.html);
+  for (const p of traducidasIrpf) p.indexable ? pagina(p.ruta, p.html) : ficheros.set(p.ruta.slice(1) + "index.html", p.html);
   // «Sueldo al mes»: una sola página con la tabla de brutos entre 12 y 14 (motor JS)
   pagina(RUTA_SUELDO_MENSUAL, paginaSueldoMensual({ ejercicio: sueldoNeto.ejercicio, generado: sueldoNeto.generado }));
   for (const g of paginasRescate(territorios.generado)) pagina(g.ruta, g.html);
@@ -573,6 +572,29 @@ export function generar({ conGit = false } = {}) {
 <url><loc>${SITIO}/</loc><lastmod>${registro["index.html"].fecha}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 ${urls.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${lastmod(u)}</lastmod><changefreq>monthly</changefreq><priority>${u.startsWith("/guias/") || u.startsWith(HUB_VIVIENDA) || u === "/irpf/" || u === HUB_GLOSARIO || u === HUB_AUTONOMOS ? "0.8" : "0.7"}</priority></url>`).join("\n")}
 </urlset>
+`);
+  // Un sitemap por tipo de página (Search Console filtra la indexación por sitemap) y un índice.
+  // sitemap.xml sigue completo: lo usan IndexNow y los tests.
+  const tipo = u => u.split("/")[1] || "portada";
+  const grupos = new Map([["portada", ["/"]]]);
+  for (const u of urls) { const t = tipo(u); if (!grupos.has(t)) grupos.set(t, []); grupos.get(t).push(u); }
+  // Los tipos con menos de 5 páginas van juntos a «general» (con la portada).
+  for (const [t, us] of [...grupos]) if (t !== "portada" && us.length < 5) { grupos.get("portada").push(...us); grupos.delete(t); }
+  grupos.set("general", grupos.get("portada")); grupos.delete("portada");
+  const fecha = u => u === "/" ? registro["index.html"].fecha : lastmod(u);
+  const indice = [];
+  for (const [t, us] of grupos) {
+    ficheros.set(`sitemaps/${t}.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${us.map(u => `<url><loc>${SITIO}${u}</loc><lastmod>${fecha(u)}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+    indice.push(`<sitemap><loc>${SITIO}/sitemaps/${t}.xml</loc><lastmod>${us.map(fecha).sort().at(-1)}</lastmod></sitemap>`);
+  }
+  ficheros.set("sitemap_index.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indice.join("\n")}
+</sitemapindex>
 `);
   ficheros.set("robots.txt", robotsTxt());
   ficheros.set("llms.txt", llmsTxt({ territorios, comparativas, guias, GUIAS, conDeducciones, VIVIENDA: PAGINAS_VIVIENDA, AUTONOMOS: aut, RANKING: ranking, IMAGENES: imagenes, ficheros, urls: [...urls] }));
@@ -650,7 +672,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     for (const r of sobran) { rmSync(join(WEB, r)); console.log(`Borrada (ya no se genera): ${r}`); }
     if (imgMal.length) console.warn("Aviso: " + avisoImg);
-    console.log(`Páginas SEO: ${recuento.territorios} territorios + ${recuento.deducciones} de deducciones (${recuento.porDeduccion} fichas) + ${recuento.sueldos} sueldos + ${recuento.guias} guías + ${recuento.sueldoNeto} de sueldo neto + ${recuento.glosario} términos del glosario + ${recuento.vivienda} de vivienda + ${recuento.autonomos} de autónomos + ${recuento.indices} índices + el ranking anual (${RUTA_RANKING}) + ${recuento.traducidas} páginas en catalán y gallego (noindex).`);
+    console.log(`Páginas SEO: ${recuento.territorios} territorios + ${recuento.deducciones} de deducciones (${recuento.porDeduccion} fichas) + ${recuento.sueldos} sueldos + ${recuento.guias} guías + ${recuento.sueldoNeto} de sueldo neto + ${recuento.glosario} términos del glosario + ${recuento.vivienda} de vivienda + ${recuento.autonomos} de autónomos + ${recuento.indices} índices + el ranking anual (${RUTA_RANKING}) + ${recuento.traducidas} páginas en catalán y gallego.`);
     console.log(`sitemap.xml: ${urls.length + 1} URLs.`);
   }
 }
