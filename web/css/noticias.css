@@ -60,8 +60,8 @@ body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
 .df-nombre a { color: var(--tinta); }
 .df-nombre a:hover { text-decoration: none; }
 .df-cab-calc { flex: 0 0 auto; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font: 600 13px/1 var(--display); padding: 9px 12px; border-radius: var(--radio-sm);
-  background: var(--marca); color: var(--sobre-marca) !important; }
-.df-cab-calc:hover { background: var(--marca-hover); text-decoration: none !important; }
+  background: var(--tinta); color: var(--df-papel) !important; }
+.df-cab-calc:hover { background: var(--tinta-2); text-decoration: none !important; }
 .df-secciones { border-top: 1px solid var(--df-linea); }
 .df-secciones-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
   font: 600 12.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
@@ -210,6 +210,7 @@ body.df { margin: 0; background: var(--df-papel); color: var(--tinta);
 }
 @media (max-width: 859px) { .df-mercados { display: none; } }
 @media (prefers-reduced-motion: reduce) { body.df * { transition: none !important; } }
-.df-volver { display: block; font: 600 12px/1 var(--mono); letter-spacing: .04em; color: var(--tinta-2);
-  padding: 10px 0 0; min-height: 24px; }
-.df-volver:hover { color: var(--marca-tinta); text-decoration: none; }
+.df-volver { display: inline-flex; align-items: center; gap: 2px; padding: 10px 0 2px; min-height: 32px; color: var(--tinta); }
+.df-volver:hover { color: var(--tinta); text-decoration: none; }
+.df-volver-pre { font: 500 13px/1 var(--display); color: var(--tinta-2); margin-right: 6px; }
+.df-volver .marca-txt { font-size: 15px; color: var(--tinta) !important; }

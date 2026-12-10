@@ -88,7 +88,7 @@ export function plantillaCabecera({ seccionActiva = null, articulos = [] } = {})
   const etiqueta = seccionActiva ? "p" : "h1";
   return `<header class="df-cabecera">
   <div class="df-wrap">
-    <a class="df-volver" href="/">← Volver a Mapafiscal</a>
+    <a class="df-volver marca" href="/"><span class="df-volver-pre">Vuelve a</span><svg class="marca-ico" viewBox="0 0 101 82" aria-hidden="true"><polygon class="marca-m" points="2,80 16,4 28,4 54,30 46,41 24,20 17,80"/><polygon class="marca-m" points="72,2 83,2 99,80 85,80 75,30"/><polygon class="marca-m-tu" points="31,80 46,80 87,24 79,10"/></svg><span class="marca-txt"><span class="sr-only">M</span>apafiscal</span></a>
     <div class="df-cab-fila">
       <${etiqueta} class="df-nombre"><a href="/noticias/"><span class="df-dg" aria-hidden="true"></span>${NOMBRE}</a></${etiqueta}>
       <a class="df-cab-calc" href="/index.html#calculadora">Calcula tu IRPF</a>
