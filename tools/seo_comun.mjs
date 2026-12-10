@@ -163,9 +163,16 @@ export const MARCA_FECHA = "@@FECHA_CONTENIDO@@", MARCA_FECHA_LARGA = "@@FECHA_C
 // cambie ninguna cifra.
 // Solo cuenta lo que lee la persona: <title>, descripción y <main> (si los hay). Cambiar la
 // cabecera, el pie o los metadatos comunes no cambia la fecha de ninguna página.
+// Google corta hacia los 160 caracteres: se recorta en el último espacio y se cierra con «…».
+export function recortarDescripcion(d = "", max = 160) {
+  if (d.length <= max) return d;
+  const c = d.slice(0, max - 1);
+  return c.slice(0, c.lastIndexOf(" ")).replace(/[\s,;:.·—-]+$/, "") + "…";
+}
+
 export function hashContenido(html, generados = []) {
   const main = html.match(/<main[\s\S]*<\/main>/);
-  let s = main ? [html.match(/<title>[\s\S]*?<\/title>/)?.[0], html.match(/<meta name="description"[^>]*>/)?.[0], main[0]].join("\n") : html;
+  let s = main ? [html.match(/<title>[\s\S]*?<\/title>/)?.[0], html.match(/<meta name="description"[^>]*>/)?.[0], main[0].replace(' id="contenido-principal" tabindex="-1"', "")].join("\n") : html;
   for (const g of new Set(generados)) s = s.split(g).join("@@GENERADO@@").split(fecha(g)).join("@@GENERADO@@");
   // Ni el cálculo rápido (es una herramienta, igual en todas las páginas).
   s = s.replace(CALCULO_RAPIDO, "");
@@ -420,7 +427,7 @@ export function layout({ title, description, canonical, breadcrumb, main, genera
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(recortarDescripcion(description))}">
 <link rel="canonical" href="${SITIO}${canonical}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="website">
@@ -450,6 +457,7 @@ ${UI.SCRIPT_TEMA}
 <link rel="stylesheet" href="/css/seo.css">
 ${css.map(c => `<link rel="stylesheet" href="${c}">\n`).join("")}${ld ? ld + "\n" : ""}</head>
 <body class="pagina-seo">
+<a class="salto-contenido" href="#contenido-principal">${idioma === "ca" ? "Salta al contingut principal" : idioma === "gl" ? "Saltar ao contido principal" : "Saltar al contenido principal"}</a>
 ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
   <div class="appbar-in">
     ${UI.HTML_BTN_PANEL}
@@ -472,7 +480,7 @@ ${anuncios ? CARRILES_HTML + "\n" : ""}<header class="appbar">
     </div>
   </div>
 </header>
-<main class="contenedor pagina-seo-main">
+<main class="contenedor pagina-seo-main" id="contenido-principal" tabindex="-1">
   <p class="migas">${breadcrumb}</p>
   ${main}
 </main>

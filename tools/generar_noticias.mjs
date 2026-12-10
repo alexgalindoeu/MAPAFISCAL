@@ -233,7 +233,7 @@ function cintaMercados(m) {
   if (!m) return "";
   const config = {
     symbols: m.simbolos.map(s => ({ proName: s.proName, title: s.titulo })),
-    showSymbolLogo: false,
+    showSymbolLogo: true,
     isTransparent: true,
     displayMode: "adaptive",
     colorTheme: "light",

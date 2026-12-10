@@ -333,7 +333,7 @@ function construir({ conGit = true, previa = null } = {}) {
   </ul>`;
 
   const titulo = "Cómo comprobamos los cálculos | Mapafiscal";
-  const descripcion = `Cómo se verifica la calculadora del IRPF de Mapafiscal: ${res.length} casos que el motor de referencia en R y el de la web dan iguales al céntimo, ejemplos oficiales de la AEAT y la Hacienda Foral, fechas de actualización por territorio y registro de cambios.`;
+  const descripcion = `Cómo se verifica la calculadora del IRPF: ${res.length} casos en que el motor de R y el de la web coinciden al céntimo, y ejemplos oficiales.`;
   const migas = [["Mapafiscal", "/"], ["Cómo comprobamos los cálculos", "/validacion/"]];
   const main = `
   <h1>Cómo comprobamos los cálculos</h1>

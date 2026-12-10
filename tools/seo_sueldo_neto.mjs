@@ -393,7 +393,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     return layout({
       jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
       title: `Sueldo neto ${euros(b)} en ${NOMBRE_CORTO[c]} (${EJ}): ${euros(f.neto / 14)}/mes`,
-      description: `${euros(b)} brutos en ${n} son ${euros(f.neto)} netos al año en ${EJ}: ${euros(f.neto / 12)} al mes en 12 pagas o ${euros(f.neto / 14)} en 14. Desglose de IRPF y Seguridad Social y comparación con los 19 territorios.`,
+      description: `${euros(b)} brutos en ${n}: ${euros(f.neto)} netos al año (${EJ}), ${euros(f.neto / 12)} al mes en 12 pagas o ${euros(f.neto / 14)} en 14. IRPF y Seguridad Social desglosados.`,
       canonical: rutaTer(b, c), breadcrumb: migasHtml(migas), main, generado: gen, ejercicio: EJ
     });
   }
@@ -448,7 +448,7 @@ export function paginasSueldoNeto(d, { conDeducciones = new Set(), ejercicioDedu
     return layout({
       jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
       title: `${titulo} | Mapafiscal`,
-      description: `${euros(b)} brutos al año son ${euros(md.neto / 14)} netos al mes en 14 pagas en Madrid en ${EJ}, y de ${euros(peor.neto / 14)} a ${euros(mejor.neto / 14)} según el territorio. Tabla de los 19 territorios con IRPF y Seguridad Social.`,
+      description: `${euros(b)} brutos al año son ${euros(md.neto / 14)} netos al mes en 14 pagas en Madrid (${EJ}); de ${euros(peor.neto / 14)} a ${euros(mejor.neto / 14)} según el territorio.`,
       canonical: rutaNac(b), breadcrumb: migasHtml(migas), main, generado: gen, ejercicio: EJ
     });
   }

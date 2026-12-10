@@ -264,7 +264,7 @@ function guiaAlquilerTemporadas(g) {
   return paginaViv(g, { slug: "alquiler-por-temporadas", h1: "Alquiler por temporadas en el IRPF: rendimiento e imputación",
     titulo: "Alquiler por temporadas en el IRPF: cómo se declara",
     resumen: `los días alquilados son rendimiento del capital inmobiliario y los días vacíos, imputación de rentas. Solo el alquiler de vivienda del inquilino tiene reducción: con ${euros(alq.ingresos)} de alquiler el IRPF sube ${eur(D.dif(D.alqViv))} como vivienda y ${eur(D.dif(D.alqOtro))} como temporada.`,
-    description: `Alquiler por temporadas o parte del año en el IRPF: rendimiento por los días alquilados, imputación por el resto y reducción solo para vivienda. Ejemplo con el motor.`,
+    description: `Alquiler por temporadas o parte del año en el IRPF: rendimiento por los días alquilados, imputación por el resto y reducción solo para vivienda.`,
     cuerpo, faq, generado: g.generado });
 }
 
