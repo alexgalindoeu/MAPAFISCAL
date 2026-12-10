@@ -1692,6 +1692,15 @@ add("cb_extras_completos", "ES-CB", "ninguna", "no",
               gastosLibrosTexto=150, gastosIdiomasExtraescolaresCb=1000,
               inversionEconomiaSocial=10000, donacionesEconomiaSocialActividadCb=4000,
               donacionesEconomiaSocialFomentoCb=1000, donativosFundacionesCb=1000)))
+# Estatal DA 50.ª LIRPF: obras de eficiencia energética (4.000 €) mayores que la cuota íntegra
+# estatal (3.883,60 €): la cuota líquida estatal se queda en 0 y la autonómica no se toca
+add("es_da50_obras_tope_cuota", "ES-MD", "ninguna", "no",
+    list(persona("d1","declarante",38, trabajo=list(dinerarias=40000, cotizaciones_ss=2540),
+                 obras_reduccion_demanda=6000, obras_consumo_energia=3000, obras_rehabilitacion_edificio=4000,
+                 obras_rehabilitacion_pendiente=3000, obras_rehabilitacion_base_anterior=12000)),
+    list(list(id="d1",rol="declarante",edad=38, trabajo=list(dinerarias=40000,cotizacionesSs=2540),
+              obrasReduccionDemanda=6000, obrasConsumoEnergia=3000, obrasRehabilitacionEdificio=4000,
+              obrasRehabilitacionPendiente=3000, obrasRehabilitacionBaseAnterior=12000)))
 # Navarra (2026-12-07): previsión social completa (art. 55.1): aportación al plan de empresa por
 # el cuadro, excesos anteriores, seguro de dependencia y 1.500 € al plan del cónyuge (5.000 €)
 add("nc_prevision_completa", "ES-NC", "biparental", "no",
@@ -1873,6 +1882,58 @@ clc("cl100_movilidad_otro_ejercicio", list(dcl(list(adquisicion_vehiculo_electri
 clc("cl100_disc_residencia", list(dcl(list(usuario_residencia_publica = TRUE), edad = 70, bruto = 18000), dcl(edad = 70, bruto = 18000, id = "d2", rol = "conyuge")),
     uf = "biparental")
 clc("cl100_gemelos_2026", list(dcl(), hcl("h1", 0, nacido = TRUE), hcl("h2", 0, nacido = TRUE)), ej = 2026)
+
+# 21. Deducciones de mayor alcance (2026-12-09): Murcia (mujeres trabajadoras), libros de texto de
+#     Asturias, Aragón y Castilla-La Mancha, cuidado de familiares de Cantabria, discapacidad de Illes
+#     Balears y de Castilla-La Mancha. Miembros: list(id, rol, edad, campos, disc, bruto, conv, rentas)
+cgr <- function(id, terr, miembros, uf = "monoparental", fnum = "no") {
+  mr <- lapply(miembros, function(m) {
+    tr <- if (!is.null(m$bruto)) tr_cl(m$bruto)
+    do.call(persona, c(list(m$id, m$rol, m$edad, discapacidad = m$disc %||% "no", trabajo = tr,
+                            convivencia_meses = m$conv %||% 12, rentas_propias = m$rentas %||% 0,
+                            nacido_en_ejercicio = isTRUE(m$nacido)), m$campos))
+  })
+  mj <- lapply(miembros, function(m) {
+    x <- list(id = m$id, rol = m$rol, edad = m$edad)
+    if (!is.null(m$disc)) x$discapacidad <- m$disc
+    if (!is.null(m$conv)) x$convivenciaMeses <- m$conv
+    if (!is.null(m$rentas)) x$rentasPropias <- m$rentas
+    if (isTRUE(m$nacido)) x$nacidoEnEjercicio <- TRUE
+    if (!is.null(m$bruto)) { t <- tr_cl(m$bruto); x$trabajo <- list(dinerarias = t$dinerarias, cotizacionesSs = t$cotizaciones_ss) }
+    c(x, setNames(m$campos %||% list(), camel_rap(names(m$campos %||% list()))))
+  })
+  add(id, terr, uf, fnum, mr, mj)
+}
+gd <- function(id = "d1", edad = 38, bruto = 22000, campos = list(), disc = NULL, rol = "declarante")
+  list(id = id, rol = rol, edad = edad, bruto = bruto, campos = campos, disc = disc)
+gh <- function(id, edad, campos = list(), disc = NULL, conv = NULL, rentas = NULL, nacido = FALSE)
+  list(id = id, rol = "descendiente", edad = edad, campos = campos, disc = disc, conv = conv, rentas = rentas, nacido = nacido)
+ga <- function(id, edad, disc = NULL, conv = NULL, rentas = NULL)
+  list(id = id, rol = "ascendiente", edad = edad, disc = disc, conv = conv, rentas = rentas)
+mt <- list(mujer_trabajadora_alta = TRUE)
+cgr("gr_mc_mujer_orden", "ES-MC", list(gd(campos = mt), gh("h1", 19), gh("h2", 10), ga("a1", 80)))
+cgr("gr_mc_mujer_disc", "ES-MC", list(gd(campos = mt, bruto = 38000), gh("h3", 6, disc = "65_mas"), gh("h4", 25, disc = "65_mas")))
+cgr("gr_mc_mujer_dias", "ES-MC", list(gd(campos = c(mt, dias_alta_ss = 146)), gh("h1", 10), ga("a1", 60, disc = "65_mas", conv = 4)))
+cgr("gr_mc_mujer_pareja", "ES-MC", list(gd(campos = mt), gd("d2", 40, 16000, rol = "conyuge"), gh("h1", 3)), uf = "biparental")
+cgr("gr_mc_mujer_renta", "ES-MC", list(gd(campos = mt, bruto = 30000), gh("h1", 3)))
+lib_as <- list(gd(bruto = 22000), gd("d2", 40, 12000, rol = "conyuge"), gh("h1", 8, list(gastos_libros_texto = 300, ayudas_libros_texto = 10)), gh("h2", 4, list(gastos_libros_texto = 100)))
+cgr("gr_as_libros", "ES-AS", lib_as, uf = "biparental")
+cgr("gr_as_libros_fn", "ES-AS", lib_as, uf = "biparental", fnum = "general")
+cgr("gr_ar_libros", "ES-AR", list(gd(bruto = 18000), gh("h1", 10, list(gastos_libros_texto = 200)), gh("h2", 12, list(gastos_libros_texto = 200), rentas = 9000)))
+lib_cm <- list(gd(bruto = 18000), gh("h1", 9, list(gastos_libros_texto = 150, gastos_idiomas = 400, gastos_clases_refuerzo = 200, ayudas_libros_texto = 20)),
+               gh("h2", 14, list(gastos_libros_texto = 30)))
+cgr("gr_cm_libros", "ES-CM", lib_cm)
+cgr("gr_cm_libros_fn", "ES-CM", lib_cm, fnum = "general")
+cgr("gr_cb_cuidado", "ES-CB", list(gd(bruto = 80000), gh("h1", 0, nacido = TRUE), gh("h2", 2), gh("h3", 1, disc = "65_mas"),
+  ga("a1", 75), ga("a2", 72, rentas = 7000), ga("a3", 50, disc = "65_mas", rentas = 9000)))
+cgr("gr_cb_cuidado_pareja", "ES-CB", list(gd(bruto = 30000), gd("d2", 50, 9000, disc = "65_mas", rol = "conyuge"), ga("a1", 80)), uf = "biparental")
+cgr("gr_ib_disc", "ES-IB", list(gd(bruto = 36500, disc = "33_64"), gh("h1", 10, list(discapacidad_psiquica = TRUE), disc = "33_64"), gh("h2", 20, disc = "65_mas")))
+cgr("gr_ib_disc_pareja", "ES-IB", list(gd(bruto = 25000), gd("d2", 45, 12000, disc = "65_mas", rol = "conyuge")), uf = "biparental")
+cgr("gr_cm_disc_familiares", "ES-CM", list(gd(bruto = 29500), ga("a1", 80, disc = "65_mas"), gh("h1", 30, disc = "65_mas", rentas = 5000)), uf = "ninguna")
+cgr("gr_cm_disc_cuidado", "ES-CM", list(gd(bruto = 29500), ga("a1", 80, disc = "65_mas"), ga("a2", 78)), uf = "ninguna")
+cgr("gr_vc_conciliacion", "ES-VC", list(gd(bruto = 28000, campos = mt), gh("h1", 4), gh("h2", 3, list(mes_nacimiento = 4)),
+  gh("h3", 5, list(mes_nacimiento = 3)), gh("h4", 5)))
+cgr("gr_vc_conciliacion_taper", "ES-VC", list(gd(bruto = 38000, campos = mt), gh("h1", 4)))
 
 # Maternidad (art. 81) y familia numerosa o discapacidad a cargo (art. 81 bis): meses, alta posterior
 # (+150 €), guardería prorrateada con su límite, el año en que cumple 3, límite de cotizaciones y cónyuge

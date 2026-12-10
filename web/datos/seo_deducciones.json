@@ -945,6 +945,82 @@
        "base_max_conjunta": 45000
       }
      ]
+    },
+    {
+     "titulo": "1. Los contribuyentes podrán deducirse los importes destinados a la adquisición de libros de texto para sus descendientes, que hayan sido editados para Educación Primaria y Educación Secundaria Obligatoria, así como las cantidades destinadas a la adquisición de material escolar para dichos niveles educativos con los siguientes límites: a) En las declaraciones conjuntas [...] – Hasta 12 000,00 euros: 100 euros por descendiente. – Entre 12 000,01 y 20 000,00 euros: 75 euros por descendiente. – Entre 20 000,01 y 37 000,00 euros: 50 euros por descendiente. b) En las declaraciones individuales [...] – Hasta 6 500,00 euros: 50 euros por descendiente. – Entre 6 500,01 y 10 000,00: euros 37,50 euros por descendiente. – Entre 10 000,01 y 26 000,00 euros: 25 euros por descendiente. c) En el supuesto de contribuyentes que formen parte de una unidad familiar que, a fecha de devengo del impuesto, ostente el título de familia numerosa [...] el importe máximo de la deducción será de 150 euros en el supuesto de declaración conjunta y 75 euros cuando se opte por presentar declaración individual. 2. Solo tendrá derecho a esta deducción el contribuyente cuya base imponible no resulte superior a 26 000 euros en tributación individual, ni a 37 000 euros en tributación conjunta. 3. [...] Cuando exista más de un contribuyente con derecho a la aplicación del beneficio fiscal, el importe de la deducción se prorrateará por partes iguales en la declaración de cada uno de ellos. 4. La deducción establecida en el presente artículo deberá minorarse, por cada descendiente, en la cantidad correspondiente a las becas y ayudas percibidas [...]",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-libros-texto-material-escolar.html",
+     "boe": [
+      "BOE-A-2015-945"
+     ],
+     "normas": [
+      "Art. 14 ter DL 2/2014 Asturias"
+     ],
+     "supuestos": [
+      {
+       "id": "libros_texto_material_escolar",
+       "norma": "Art. 14 ter DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "campo_ayudas": "ayudas_libros_texto",
+       "porcentaje": 1,
+       "edad_hijo_min": 6,
+       "edad_hijo_max": 16,
+       "familia_numerosa_categoria": "no",
+       "limite_por_tramo_base": {
+        "individual": [
+         {
+          "hasta": 6500,
+          "limite": 50
+         },
+         {
+          "hasta": 10000,
+          "limite": 37.5
+         },
+         {
+          "hasta": 26000,
+          "limite": 25
+         }
+        ],
+        "conjunta": [
+         {
+          "hasta": 12000,
+          "limite": 100
+         },
+         {
+          "hasta": 20000,
+          "limite": 75
+         },
+         {
+          "hasta": 37000,
+          "limite": 50
+         }
+        ]
+       },
+       "prorratea_progenitores": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 26000,
+       "base_max_conjunta": 37000,
+       "grupo": "libros_as"
+      },
+      {
+       "id": "libros_texto_material_escolar_familia_numerosa",
+       "norma": "Art. 14 ter DL 2/2014 Asturias",
+       "tipo": "porcentaje_campo_hijo",
+       "campo": "gastos_libros_texto",
+       "campo_ayudas": "ayudas_libros_texto",
+       "porcentaje": 1,
+       "edad_hijo_min": 6,
+       "edad_hijo_max": 16,
+       "requiere_familia_numerosa": true,
+       "limite": 75,
+       "limite_conjunta": 150,
+       "prorratea_progenitores": true,
+       "suma_bases": "imponibles",
+       "base_max_individual": 26000,
+       "base_max_conjunta": 37000,
+       "grupo": "libros_as"
+      }
+     ]
     }
    ]
   },
@@ -1294,6 +1370,34 @@
        "campo": "donativos_tercer_sector",
        "porcentaje": 0.25,
        "base_maxima": 165
+      }
+     ]
+    },
+    {
+     "titulo": "1. Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar residente en las Illes Balears que tenga la consideración legal de persona con discapacidad física, psíquica o sensorial, se establecen las siguientes deducciones según la naturaleza y el grado de la minusvalía: a) Minusvalía física o sensorial de grado igual o superior al 33 % e inferior al 65 %: 88 euros. b) Minusvalía física o sensorial de grado igual o superior al 65 %: 165 euros. c) Minusvalía psíquica de grado igual o superior al 33 %: 165 euros. 2. En caso de que los cónyuges hayan optado por la tributación individual y tengan derecho al mínimo por descendientes [...] cada uno tiene derecho a aplicarse íntegramente la deducción. 3. Tienen derecho a esta deducción los contribuyentes para quienes la cuantía resultante de la suma de su base imponible total no supere el importe de 33.000 euros en caso de tributación individual y de 52.800 euros en caso de tributación conjunta",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/declarantes-discapacidad-descendientes-condicion.html",
+     "boe": [
+      "BOE-A-2014-6925"
+     ],
+     "normas": [
+      "Art. 6 DL 1/2014 Illes Balears"
+     ],
+     "supuestos": [
+      {
+       "id": "discapacidad_declarantes_descendientes",
+       "norma": "Art. 6 DL 1/2014 Illes Balears",
+       "tipo": "fija_por_miembro_uf_discapacidad",
+       "importes": {
+        "33_64": 88,
+        "65_mas": 165
+       },
+       "flag": "discapacidad_psiquica",
+       "importe_flag": 165,
+       "edad_hijo_max": 17,
+       "prorratea_progenitores": false,
+       "suma_bases": "imponibles",
+       "base_max_individual": 33000,
+       "base_max_conjunta": 52800
       }
      ]
     }
@@ -2008,6 +2112,28 @@
        "tipo": "fija",
        "importe": 300,
        "requiere_discapacidad_grado": "65_mas",
+       "base_max_individual": 27000,
+       "suma_bases": "imponibles",
+       "base_max_conjunta": 36000
+      }
+     ]
+    },
+    {
+     "titulo": "Los contribuyentes podrán deducirse de la cuota íntegra autonómica la cantidad de 300 euros por cada ascendiente o descendiente, con un grado de discapacidad acreditado igual o superior al 65 por ciento, siempre que estos generen el derecho a la aplicación del mínimo por discapacidad de ascendientes o descendientes, respectivamente, establecido en la Ley 35/2006",
+     "url_aeat": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-mancha/discapacidad-ascendientes-descendientes.html",
+     "boe": [
+      "BOE-A-2014-1368"
+     ],
+     "normas": [
+      "Art. 5 Ley 8/2013 CLM"
+     ],
+     "supuestos": [
+      {
+       "id": "discapacidad_ascendientes_descendientes",
+       "norma": "Art. 5 Ley 8/2013 CLM",
+       "tipo": "fija_por_familiar_discapacidad",
+       "importe": 300,
+       "familiar_discapacidad_grado": "65_mas",
        "base_max_individual": 27000,
        "suma_bases": "imponibles",
        "base_max_conjunta": 36000

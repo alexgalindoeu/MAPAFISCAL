@@ -316,6 +316,7 @@
     vehiculo: "Deducción por vehículo eléctrico o híbrido enchufable", recarga: "Deducción por puntos de recarga",
     pensionViudedad: "Deducción por pensiones de viudedad", nacimientoCuidado: "Deducción por prestación de nacimiento y cuidado de menor",
     eficienciaEdificio: "Deducción por obras de eficiencia energética del edificio",
+    obrasEficienciaEnergetica: "Deducción por obras de mejora de la eficiencia energética de viviendas",
     viviendaIntermedia: "Deducción por inversión en vivienda habitual (compras de 2013 a 2017)"
   };
   // bloque de params del que sale cada deducción estatal o foral (para citar su norma y su estado)
@@ -329,7 +330,8 @@
     cuidadoFamiliares: "deduccion_cuidado_familiares", cuotasSindicales: "deduccion_cuotas_sindicales", partidos: "deduccion_partidos",
     mecenazgo: "deduccion_mecenazgo", renovables: "deduccion_renovables", vehiculo: "deduccion_vehiculo", recarga: "deduccion_recarga",
     pensionViudedad: "deduccion_pension_viudedad", nacimientoCuidado: "deduccion_nacimiento_cuidado",
-    eficienciaEdificio: "deduccion_eficiencia_edificio", viviendaIntermedia: "deduccion_vivienda_intermedia"
+    eficienciaEdificio: "deduccion_eficiencia_edificio", viviendaIntermedia: "deduccion_vivienda_intermedia",
+    obrasEficienciaEnergetica: "deduccion_obras_eficiencia_energetica"
   };
   function bloqueDed(reg, id) {
     const fuente = reg === "foral_navarra" ? P.navarra : reg === "foral_pais_vasco" ? P.foral_pv : P.estatal;

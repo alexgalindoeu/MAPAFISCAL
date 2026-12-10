@@ -28,7 +28,7 @@
   function personaInicial(salario) {
     return {
       edad: 34, discapacidad: "no", movilidadReducida: false, ayudaTerceros: false,
-      desempleado: false, mesesDesempleo: 12,
+      desempleado: false, mesesDesempleo: 12, diasAltaSs: 0,
       // trabajo o pensión
       salario: salario || 0, pension: false, ss: 0, ssManual: false, otrosPagadores: 0, especie: 0,
       otrosGastos: 0, movilidad: false, activoDiscapacidad: false, irregularImporte: 0, irregularAnios: 0,
@@ -44,6 +44,7 @@
       // reducciones
       planIndividual: 0, planEmpresa: 0, planMismoEmpresa: 0, planAutonomo: 0, planExcesos: 0, planConyuge: 0, planDependencia: 0, compensatoria: 0, alimentos: 0,
       // vivienda y donativos
+      obrasReduccionDemanda: 0, obrasConsumoEnergia: 0, obrasRehabilitacionEdificio: 0, obrasRehabilitacionPendiente: 0, obrasRehabilitacionBaseAnterior: 0,
       alquiler: 0, hipoteca: 0, compra: 0, cuentaVivienda: 0, colectivoEspecial: false, donativos: 0, donativosRec: false
     };
   }
@@ -70,6 +71,7 @@
   }
 
   // ---- estado -> hogar ------------------------------------------------------
+  const OBRAS_DA50 = ["obrasReduccionDemanda", "obrasConsumoEnergia", "obrasRehabilitacionEdificio", "obrasRehabilitacionPendiente", "obrasRehabilitacionBaseAnterior"];
   function miembroDeclarante(id, rol, p, ctx) {
     const ej = (ctx && ctx.ejercicio) || 2025;
     const disc = ["33_64", "65_mas"].includes(p.discapacidad) ? p.discapacidad : "no";
@@ -79,6 +81,8 @@
     for (const f of Object.keys(FLAGS_PERSONA)) if (p[camel(f)] === true) m[camel(f)] = true;
     m.desempleado = !!p.desempleado;
     if (p.desempleado) m.mesesDesempleo = Math.max(1, Math.min(12, Math.round(n(p.mesesDesempleo)) || 12));
+    // días de alta de la mujer trabajadora (Murcia, art. 1.Catorce.4); sin dato, el año entero
+    if (m.mujerTrabajadoraAlta && pos(p.diasAltaSs) > 0) m.diasAltaSs = Math.min(366, Math.round(pos(p.diasAltaSs)));
 
     const salario = pos(p.salario), especie = pos(p.especie);
     m.trabajo = null;
@@ -157,6 +161,8 @@
     m.adquisicionViviendaPagos = pos(p.compra);
     if (pos(p.cuentaVivienda)) m.cuentaViviendaAportaciones = pos(p.cuentaVivienda);
     m.viviendaTransitoriaPagos = pos(p.hipoteca);
+    // obras de eficiencia energética (DA 50.ª LIRPF)
+    for (const k of OBRAS_DA50) if (pos(p[k])) m[k] = pos(p[k]);
     // Navarra: vivienda comprada de 2013 a 2017 (DT 17.ª y 24.ª) y eficiencia energética (DA 65.ª)
     if (pos(p.viviendaIntermedia)) m.viviendaIntermediaPagos = pos(p.viviendaIntermedia);
     if (pos(p.eficienciaEnergetica)) m.eficienciaEnergeticaPagos = pos(p.eficienciaEnergetica);
@@ -223,7 +229,7 @@
   }
 
   // ---- hogar -> estado (también hogares guardados con el formulario antiguo) -------------
-  const CONOCIDOS = new Set(["id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo",
+  const CONOCIDOS = new Set([...OBRAS_DA50, "id", "rol", "edad", "discapacidad", "movilidadReducida", "ayudaTerceros", "desempleado", "mesesDesempleo", "diasAltaSs",
     "trabajo", "capitalMobiliario", "capitalInmobiliario", "imputacionInmobiliaria", "actividades", "ganancias",
     "gananciasPerdidasNoTransmision", "previsionSocial", "reducciones", "alquilerViviendaPagos", "adquisicionViviendaPagos", "cuentaViviendaAportaciones",
     "viviendaTransitoriaPagos", "viviendaIntermediaPagos", "eficienciaEnergeticaPagos", "colectivoEspecialVivienda", "donativos", "donativosRecurrentes", "retenciones",
@@ -235,7 +241,7 @@
     Object.assign(p, {
       edad: m.edad != null ? m.edad : 40, discapacidad: m.discapacidad || "no",
       movilidadReducida: !!m.movilidadReducida, ayudaTerceros: !!m.ayudaTerceros,
-      desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12,
+      desempleado: !!m.desempleado, mesesDesempleo: m.mesesDesempleo || 12, diasAltaSs: n(m.diasAltaSs),
       salario: n(t.dinerarias), pension: !!t.pensionJubilacion, pensionViudedad: !!t.pensionViudedad, pensionSovi: !!m.pensionSovi,
       prestacionNacimiento: n(m.prestacionNacimiento), ss: n(t.cotizacionesSs), ssManual: !!m.trabajo,
       otrosPagadores: n(t.otrosPagadores), especie: n(t.especie), otrosGastos: n(t.otrosGastos),
@@ -262,6 +268,7 @@
       viviendaIntermedia: n(m.viviendaIntermediaPagos), eficienciaEnergetica: n(m.eficienciaEnergeticaPagos),
       cotizaciones81bis: n(m.cotizacionesTotales81bis)
     });
+    for (const k of OBRAS_DA50) p[k] = n(m[k]);
     for (const k of flagsDe(m)) p[k] = true;
     p.inmuebles = (m.capitalInmobiliario || []).map(i => {
       const amort = n(i.amortizacion);
@@ -396,6 +403,8 @@
     gastos_idiomas_informatica: "Clases de idiomas o informática",
     gastos_idiomas_extranjeros: "Clases extraescolares de idiomas",
     gastos_libros_texto: "Libros de texto y material escolar",
+    ayudas_libros_texto: "Becas y ayudas públicas recibidas este año por esos libros, material o estudios de este hijo",
+    gastos_clases_refuerzo: "Clases de refuerzo o apoyo fuera del colegio",
     cuotas_ss_empleada_hogar: "Cotizaciones a la Seguridad Social de empleada del hogar",
     gastos_empleada_hogar: "Salario de la persona que cuida de tus hijos en casa",
     gastos_escuela_infantil_cyl: "Escuela infantil o guardería (hijos de 0 a 3 años)",
@@ -534,6 +543,8 @@
     usuario_residencia_publica: "Usuario de una residencia pública o concertada de la Comunidad",
     vehiculo_da58: "El vehículo eléctrico cumple los requisitos de la deducción estatal (modelo de la base del IDAE, precio máximo del plan MOVES, matriculado este año y sin uso profesional)",
     internado_centro: "No vive contigo: está internado en un centro especializado y depende económicamente de ti",
+    discapacidad_psiquica: "Discapacidad psíquica reconocida (grado de 33 % o más)",
+    mujer_trabajadora_alta: "Mujer dada de alta en la Seguridad Social o en una mutualidad por un trabajo por cuenta propia o ajena",
     convive_otra_persona: "Vives con otra persona adulta que no es hijo tuyo ni ascendiente que te dé derecho al mínimo (pareja de hecho, amigos, compañeros de piso…)"
   };
   // a quién se pregunta cada circunstancia (por defecto, a todos): d = declarantes, h = hijos, a = ascendientes
@@ -544,7 +555,7 @@
     vivienda_municipio_rural_cyl: "d", vivienda_valor_menor_150000: "d", vivienda_desde_2023: "d", patrimonio_aumenta_inversion: "d",
     rehabilitada_municipio_rural_cyl: "d", rehabilitada_valor_menor_150000: "d", rehabilitada_alquiler_cumple_cyl: "d", vivienda_visado_2011_2012: "d",
     usuario_residencia_publica: "d", vehiculo_da58: "d",
-    internado_centro: "h", convive_otra_persona: "d" };
+    internado_centro: "h", convive_otra_persona: "d", mujer_trabajadora_alta: "d", discapacidad_psiquica: "dh" };
   const flagsPara = (ctx, quien) => ((ctx.campos && ctx.campos.persona) || []).filter(f => (FLAG_DE[f] || "dha").includes(quien));
   const flagsDe = m => Object.keys(FLAGS_PERSONA).map(camel).filter(k => m && m[k] === true);
 
@@ -567,12 +578,14 @@
       }
       if (d.limite_base_mas_campo) hogar.set(d.limite_base_mas_campo.campo, true);   // p. ej. anualidades por alimentos exentas (Asturias, art. 12.5)
       if (d.prorrata_meses_edad_hijo != null) prorrata.add(d.prorrata_meses_edad_hijo);
+      if (d.meses_edad_rango) { prorrata.add(d.meses_edad_rango[0]); prorrata.add(d.meses_edad_rango[1] + 1); }   // mes de nacimiento (C. Valenciana, art. 4.Uno.f)
       if (d.familiar_dependencia || d.dependencia_vale) persona.add("dependencia");
       if (d.familiar_dependencia) persona.add("convive_hermano_dependiente");
       if (d.tipo === "fija_por_persona_flag") { if (FLAGS_PERSONA[d.flag]) persona.add(d.flag); continue; }
+      if (d.tipo === "fija_por_miembro_uf_discapacidad" && FLAGS_PERSONA[d.flag]) persona.add(d.flag);   // discapacidad psíquica (Illes Balears, art. 6)
       if (d.tipo === "porcentaje_campos_hijo") {
         const max = d.edad_hijo_max != null ? d.edad_hijo_max : 25;
-        for (const c of Object.keys(d.campos || {})) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
+        for (const c of Object.keys(d.campos || {}).concat(d.campo_ayudas ? [d.campo_ayudas] : [])) { const prev = hijo.get(c); hijo.set(c, prev == null ? max : Math.max(prev, max)); }
         continue;
       }
       if (!d.campo || d.campo === "alquiler_vivienda_pagos") continue;
@@ -647,6 +660,8 @@
     }
     // «vives con otra persona» solo tiene sentido para quien tiene hijos y no tiene pareja (familia monoparental)
     for (const f of flagsPara(ctx, "d")) if (f !== "convive_otra_persona" || (tu && e.hijos.length && e.pareja !== "si")) h += casilla(e, r + camel(f), FLAGS_PERSONA[f]);
+    if (p.mujerTrabajadoraAlta && flagsPara(ctx, "d").includes("mujer_trabajadora_alta"))
+      h += numero(e, r + "diasAltaSs", `Días de alta en ${ctx.ejercicio}`, 'min="0" max="366" step="1"', "Déjalo en 0 si estuviste de alta todo el año.");
     h += casilla(e, r + "desempleado", tu ? "Estoy en desempleo e inscrito como demandante de empleo" : "Está en desempleo e inscrito como demandante de empleo");
     if (p.desempleado) h += numero(e, r + "mesesDesempleo", `Meses de ${ctx.ejercicio} en desempleo`, 'min="1" max="12" step="1"');
     return h;
@@ -781,9 +796,15 @@
     if (reg === "foral_pais_vasco") viv += importe(e, r + "compra", `Pagos por la compra de tu vivienda habitual en ${ej}`, "Deducción foral por adquisición de vivienda.", { step: 100 }) +
       importe(e, r + "cuentaVivienda", `Lo que ingresaste en ${ej} en tu cuenta vivienda`, "Depósito separado para comprar tu vivienda habitual: deduce el 18 % (23 % si tienes menos de 36 años), con una base de 8.500 € al año que comparte con la compra. Tienes 6 años para comprar (10 si la abriste con menos de 36); si no, devuelves lo deducido con intereses.", { step: 100 }) +
       casilla(e, r + "colectivoEspecial", "Pertenezco a un colectivo con deducción mayor (discapacidad de al menos el 65 %, dependencia o víctima de violencia)");
-    if (reg === "comun") viv += importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
+    if (reg === "comun") viv += desplegable(id + "-obras", "Obras de eficiencia energética en tu vivienda", OBRAS_DA50.some(k => pos(p[k])), abiertos,
+      importe(e, r + "obrasReduccionDemanda", "Obras que reducen la demanda de calefacción y refrigeración (al menos un 7 %)", `Lo pagado, sin ayudas públicas ni efectivo, si el certificado de eficiencia energética posterior es de ${ej}: deduces el 20 %, con 5.000 € de base.`, { step: 100 }) +
+      importe(e, r + "obrasConsumoEnergia", "Obras que reducen el consumo de energía primaria no renovable (30 %) o dan la clase A o B", `Igual: deduces el 40 %, con 7.500 € de base. Una misma obra no da las dos deducciones.`, { step: 100 }) +
+      importe(e, r + "obrasRehabilitacionEdificio", `Tu parte de la rehabilitación energética del edificio pagada en ${ej}`, "Con certificado del edificio: deduces el 60 %, con 5.000 € de base al año.", { step: 100 }) +
+      `<div class="rejilla2">${importe(e, r + "obrasRehabilitacionPendiente", "De esa rehabilitación, lo pagado antes y aún no deducido", null, { step: 100 })}
+        ${importe(e, r + "obrasRehabilitacionBaseAnterior", "Base ya deducida en años anteriores por esa rehabilitación", "Entre todos los años no pasa de 15.000 €.", { step: 100 })}</div>`) +
+      importe(e, r + "donativos", "Donativos a ONG y fundaciones de la Ley 49/2002", "Los que tu ONG comunica a Hacienda (certificado de donaciones).") +
       casilla(e, r + "donativosRec", `Doné a la misma entidad en ${ej - 2} y ${ej - 1} sin bajar el importe`);
-    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica), abiertos, viv);
+    h += desplegable(id + "-viv", reg === "comun" ? "Tu vivienda y tus donativos" : "Tu vivienda", pos(p.alquiler) || pos(p.hipoteca) || pos(p.compra) || pos(p.cuentaVivienda) || pos(p.donativos) || pos(p.viviendaIntermedia) || pos(p.eficienciaEnergetica) || OBRAS_DA50.some(k => pos(p[k])), abiertos, viv);
     if (reg === "foral_navarra") {
       const otras = ["cuotasSindicales", "cuotasPartidos", "cuotasEmpleadaHogar", "mecenazgoNavarra", "inversionRenovables", "compraVehiculoElectrico", "instalacionRecarga"];
       h += desplegable(id + "-nvotras", "Otras deducciones de Navarra", otras.some(k => pos(p[k])), abiertos,

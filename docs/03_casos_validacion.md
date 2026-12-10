@@ -3096,6 +3096,117 @@ discapacidad sin rentas, 4 hijos (uno con discapacidad), abuelo con discapacidad
 = 400 + 450 = 850; hijo con discapacidad: mín(1.200; 400) = 400; cónyuge: mín(1.200; 400) = 400.
 Total 1.650; cuota diferencial **−1.650,00**.
 
+## Deducciones de mayor alcance (2026-12-09)
+
+Tests en `tests/testthat/test-ded-grandes.R`; casos `gr_*` en `tools/validar_js.R`. Literal de cada
+norma en el `fuente` de `params/2025/autonomico.yaml`.
+
+### Región de Murcia: mujeres trabajadoras (art. 1.Catorce DL 1/2010)
+
+Regla: la mujer de alta en la Seguridad Social o mutualidad deduce «300 euros si se trata del primer
+hijo», «350 euros si se trata del segundo hijo», «400 euros si se trata del tercer hijo o sucesivos»
+(hijos menores de 18 años) y «400 euros por persona dependiente a su cargo» (ascendiente mayor de 75
+años, o ascendiente o descendiente con discapacidad ≥ 65 %, con más de 183 días de convivencia). Suma de
+bases imponibles ≤ 20.000 / 40.000 €. El orden de los hijos es el de nacimiento entre todos («computándose
+todos ellos con independencia de que generen derecho a la deducción o no», Manual AEAT). La cuantía por
+hijo se prorratea por los días trabajados (apartado 4: «por hijo a cargo»; el Manual extiende el prorrateo
+a la persona dependiente, por eso esa parte queda `provisional` y sin prorrateo). Una misma persona solo
+cuenta una vez (el hijo menor con discapacidad cuenta como hijo).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijos de 19, 10 y 6 años (este con 65 %), abuelo de 80 | 350 (2.º) + 400 (3.º); dependiente: 400 | 750 + 400 |
+| Hijo de 10 años, 146 días de alta | 300 × 146 / 365 | 120,00 |
+| Ascendiente con 65 % que convive 4 meses | no convive más de 183 días | 0 |
+| Pareja en individual, hijos de 3 y 1 año | 300 + 350, solo en la declaración de la mujer | 650,00 |
+
+### Libros de texto y material escolar: Asturias, Aragón y Castilla-La Mancha
+
+Reglas: Asturias (art. 14 ter DL 2/2014) y Aragón (art. 110-11 DL 1/2005) deducen el 100 % de los libros
+de texto y el material escolar de primaria y ESO (el motor usa la edad a 31-12: de 6 a 16 años), con un
+límite por hijo según el tramo de la suma de bases imponibles (0435 + 0460); en familia numerosa, 75 € por
+hijo en individual y 150 € en conjunta; las becas y ayudas del hijo minoran lo que queda tras el límite.
+Aragón solo cuenta los descendientes con mínimo (queda `provisional`: falta el régimen de fiscalidad
+diferenciada). Castilla-La Mancha (art. 3 Ley 8/2013) suma el 100 % de los libros y el 15 % de los idiomas
+extraescolares y el refuerzo, y aplica a la suma el límite por hijo multiplicado por los hijos con gasto;
+el tramo se mira sobre la base imponible menos el mínimo por descendientes (`provisional`: faltan el alta
+en internet y los estudios fuera del municipio).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Asturias, individual, base 18.603 €, hijo de 8 años con 300 € y 10 € de ayudas; hijo de 4 años | mín(300; 25) − 10 | 15,00 |
+| El mismo en conjunta (tramo hasta 20.000 €) | mín(300; 75) − 10 | 65,00 |
+| El mismo con familia numerosa, individual | mín(300; 75) − 10 | 65,00 |
+| Aragón, individual, base 3.809 €, hijos de 10 y 12 años con 200 € (el de 12, rentas de 9.000 €) | mín(200; 50); el de 12 no da derecho al mínimo | 50,00 |
+| Castilla-La Mancha, individual, base 5.913 − 5.100 = 813 €; hijo de 9 (150 de libros, 400 de idiomas, 20 de becas) y de 14 (30 de libros) | mín(150 + 60 + 30; 100 × 2) − 20 | 180,00 |
+
+### Cantabria: cuidado de familiares (art. 2.2 DL 62/2008)
+
+Regla: «100 euros por cada descendiente menor de tres años, por cada ascendiente mayor de setenta, y por
+cada ascendiente, descendiente, cónyuge o hermano con [...] discapacidad [...] igual o superior al 65 por
+ciento»; convivencia de más de 183 días (no para los menores de 3 años) y rentas brutas ≤ 6.000 € (1,5 ×
+IPREM = 12.600 € con discapacidad). Incompatible con la deducción por nacimiento para los mismos hijos,
+salvo con discapacidad ≥ 65 % (el menor de 3 años con discapacidad suma 100 + 100). `provisional`: falta
+el hermano y la norma no regula el reparto (el motor, por partes iguales; el cónyuge, entero para su
+pareja).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijos de 0 (con nacimiento), 2 y 1 año (este con 65 %), abuelos de 75 y 72 (este con 7.000 € de rentas) | 0 + 100 + (100 + 100) + 100 + 0 | 400,00 |
+| Igual, más un ascendiente de 50 años con 65 % y 9.000 € de rentas (≤ 12.600) | 400 + 100 | 500,00 |
+| Pareja en individual: abuelo de 80 años, cónyuge con 65 % y 9.000 € | d1: 100 / 2 + 100 | 150,00 |
+| La misma pareja en conjunta | 100 + 100 | 200,00 |
+
+### Discapacidad: Illes Balears (art. 6 DL 1/2014) y Castilla-La Mancha (art. 5 Ley 8/2013)
+
+Illes Balears: «Por cada contribuyente y, en su caso, por cada miembro de la unidad familiar» con
+discapacidad: 88 € (física o sensorial del 33 al 64 %), 165 € (física o sensorial ≥ 65 %) y 165 €
+(psíquica ≥ 33 %); suma de bases imponibles ≤ 33.000 / 52.800 €; en individual cada cónyuge la aplica
+entera, también por la discapacidad del otro (Manual AEAT). Castilla-La Mancha: 300 € por ascendiente o
+descendiente con discapacidad ≥ 65 % que genera el mínimo por discapacidad; bases ≤ 27.000 / 36.000 €; el
+mayor de 75 años con esa discapacidad da esta y no la de cuidado de ascendientes (art. 6.2).
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| IB: contribuyente 33-64 %, hijo de 10 años psíquica, hijo de 20 años 65 % | 88 + 165 + 0 | 253,00 |
+| IB: pareja en individual, cónyuge con 65 % | 165 en la declaración del otro | 165,00 |
+| CLM: abuelo de 80 con 65 %, abuelo de 78, hijo de 30 con 65 % y 5.000 € | art. 5: 300 + 300; art. 6.2: 150 | 600 + 150 |
+
+### Comunitat Valenciana: conciliación (art. 4.Uno.f Ley 13/1997)
+
+Regla: «460 euros por cada hijo [...] mayor de tres años y menor de cinco años», con mínimo por
+descendientes, para la madre de alta en la Seguridad Social o mutualidad, «de forma proporcional al número
+de meses» (situación del hijo «el último día de cada mes»); bases liquidables ≤ 30.000 / 47.000 € con la
+reducción lineal desde 27.000 / 44.000 €. `provisional`: se supone el alta todo el año y no se aplica el
+límite de las cotizaciones totales.
+
+| Caso | Cálculo | Resultado |
+|---|---|---|
+| Hijo de 4 años | 460 × 12/12 | 460,00 |
+| Hijo que cumple 3 en abril | 460 × 9/12 (abril a diciembre) | 345,00 |
+| Hijo que cumple 5 en marzo | 460 × 2/12 (enero y febrero) | 76,67 |
+| Hijo de 5 años sin mes de nacimiento | no se puede prorratear | 0 |
+| Total de los cuatro | | 881,67 |
+
+### Estatal: obras de eficiencia energética (DA 50.ª LIRPF) y tope de la cuota íntegra estatal
+
+Regla: 20 % (base 5.000 €), 40 % (base 7.500 €) y 60 % (base anual 5.000 €, acumulada 15.000 €). Apartado 6:
+«El importe de estas deducciones se restará de la cuota íntegra estatal»: va entera al tramo estatal (no
+se reparte al 50 % con el autonómico) y la cuota líquida estatal no puede ser negativa, así que lo que
+exceda se pierde.
+
+Madrid, 40.000 € de sueldo (2.540 € de cotizaciones), individual, sin hijos. Base liquidable general
+35.460 €; cuota íntegra estatal 3.883,60 €.
+
+| Paso | Cálculo | Resultado |
+|---|---|---|
+| Reducción de demanda | 20 % × mín(6.000; 5.000) | 1.000,00 |
+| Consumo de energía primaria | 40 % × 3.000 | 1.200,00 |
+| Rehabilitación del edificio | 60 % × mín(5.000; 15.000 − 12.000; 4.000 + 3.000) | 1.800,00 |
+| Deducción DA 50.ª | | 4.000,00 |
+| Cuota líquida estatal | máx(0; 3.883,60 − 4.000) | 0 |
+| Bajada de la cuota | 3.883,60 (se pierden 116,40) | 3.883,60 |
+
 ## Pensión pública neta (2026-12-09)
 
 `pension_neta()` (R/15_sueldo_neto.R) ↔ `irpfsim.pensionNeta`. La pensión es rendimiento del
