@@ -52,10 +52,10 @@ function pieMetodo(P) {
   const pe = P.estatal.pensiones;
   return `<div class="tarjeta metodo-pension"><h2 class="rotulo">Cómo lo calculamos</h2>
     <ul class="lista-req">
-      <li>La pensión pública (jubilación, viudedad, incapacidad no exenta…) es rendimiento del trabajo: ${esc(pe.norma)}. El pensionista no cotiza a la Seguridad Social, así que tributa el bruto entero. Estado del dato: <b>${esc(pe.estado)}</b>.</li>
+      <li>La pensión pública (jubilación, viudedad, incapacidad no exenta…) es rendimiento del trabajo: ${esc(pe.norma)}. El pensionista no cotiza a la Seguridad Social, así que tributa el bruto entero.</li>
       <li>IRPF «en la Renta»: liquidación completa del motor de Mapafiscal (escala estatal y autonómica o foral, mínimo personal según la edad, gastos y reducción por rendimientos del trabajo, deducciones generales), sin pareja, hijos ni otras rentas, y con un solo pagador.</li>
-      <li>Retención en la paga: <b>${esc(pe.retencion.estado)}</b>. El procedimiento de retención (${esc(pe.retencion.norma)}) aún no está en el motor, así que no damos la cifra que te descuentan cada mes. La retención es un anticipo del mismo impuesto: lo que no te retengan lo pagas (o te devuelven) en la declaración.</li>
-      <li>Mecanismo de equidad intergeneracional (MEI) a cargo del pensionista: <b>${esc(pe.mei_pensionistas.estado)}</b>. No está verificado con fuente oficial y no se descuenta.</li>
+      <li>Retención en la paga: no la calculamos. El procedimiento de retención (${esc(pe.retencion.norma)}) aún no está en el motor, así que no damos la cifra que te descuentan cada mes. La retención es un anticipo del mismo impuesto: lo que no te retengan lo pagas (o te devuelven) en la declaración.</li>
+      <li>Mecanismo de equidad intergeneracional (MEI) a cargo del pensionista: no se descuenta en este cálculo.</li>
     </ul>
     <p class="cita">Normas: <a href="${LIRPF_BOE}">Ley 35/2006 del IRPF</a> · <a href="${RIRPF_BOE}">Reglamento del IRPF</a> · <a href="/validacion/">Cómo comprobamos los cálculos</a> · <a href="/metodologia/">Metodología</a>.</p></div>`;
 }
@@ -73,7 +73,7 @@ function bloqueCalculadora(P, { importe = 1500, territorio = "ES-MD", titulo = "
       <label class="pn-exenta"><input type="checkbox" id="pn-exenta"> Incapacidad permanente absoluta o gran invalidez (exenta)</label>
     </form>
     <div class="cr-res" id="pn-res" aria-live="polite"><noscript><p class="cr-aviso">La calculadora necesita JavaScript; las tablas de esta página ya tienen las cifras.</p></noscript><p class="cr-espera">Escribe tu pensión bruta: el neto y el IRPF del año salen al momento.</p></div>
-    <p class="ayuda cr-supuesto">IRPF «en la Renta» del ejercicio ${esc(P.ejercicio)} para una persona sin pareja ni hijos, sin otras rentas y con un solo pagador. No es la retención de la paga (pendiente de modelar). El cálculo se hace en tu navegador.</p>
+    <p class="ayuda cr-supuesto">IRPF «en la Renta» del ejercicio ${esc(P.ejercicio)} para una persona sin pareja ni hijos, sin otras rentas y con un solo pagador. No es la retención de la paga (no la calculamos). El cálculo se hace en tu navegador.</p>
   </section>`;
 }
 
@@ -91,7 +91,7 @@ function preguntas(P, { importe, terr } = {}) {
     ["¿La pensión de jubilación paga IRPF?", `Sí. Las pensiones de la Seguridad Social y de Clases Pasivas son rendimientos del trabajo (art. 17.2.a) de la Ley del IRPF) y tributan con la escala general, como un sueldo, pero sin cotizaciones que restar.`],
     ["¿Qué pensiones están exentas de IRPF?", `Las prestaciones de la Seguridad Social por incapacidad permanente absoluta o gran invalidez (art. 7.f) de la Ley del IRPF), con el límite de la prestación máxima que reconozca la Seguridad Social. La jubilación y la viudedad no están exentas.`],
     ["¿Cambia el IRPF con 12 o con 14 pagas?", `No: el impuesto se calcula sobre lo que cobras en el año. Con 14 pagas cada paga es más pequeña, pero el bruto anual, el IRPF y el neto anual son los mismos.`],
-    ["¿Por qué no aparece la retención de mi paga?", `Porque el procedimiento de retención del Reglamento del IRPF todavía no está en nuestro motor (estado: ${pe.retencion.estado}). Mostramos el IRPF del año «en la Renta», que es lo que de verdad pagas: la retención es un anticipo y la diferencia se regulariza en la declaración.`]
+    ["¿Por qué no aparece la retención de mi paga?", `Porque el procedimiento de retención del Reglamento del IRPF todavía no está en nuestro motor. Mostramos el IRPF del año «en la Renta», que es lo que de verdad pagas: la retención es un anticipo y la diferencia se regulariza en la declaración.`]
   ];
   if (importe) {
     const s = calc(P, terr || "ES-MD", importe * 14), s75 = calc(P, terr || "ES-MD", importe * 14, EDAD_75);
@@ -110,7 +110,8 @@ function paginaTerritorio(P, i, t, generado) {
   const migas = [["Inicio", "/"], ["Pensiones netas", HUB_PENSIONES], [euros(i), rutaImporte(i)], [nombre, null]];
   const main = `
   <h1>Pensión neta de ${esc(euros(i))} ${esc(conEn(nombre))} (14 pagas, ${P.ejercicio})</h1>
-  <p class="entradilla entradilla-cifras">Una pensión de <b>${esc(euros(i))}</b> brutos en 14 pagas (${esc(euros(anual))} al año) deja ${esc(conEn(nombre))} <b>${esc(euros(s.netoPaga))} netos por paga</b>: el IRPF del año es de ${esc(eurosIrpf(s.irpf))} (tipo medio del ${esc(pctMedio(s.irpf / anual))}), para una persona de ${EDAD} años sin otras rentas.</p>
+  <p class="entradilla entradilla-cifras">Una pensión de <b>${esc(euros(i))}</b> brutos en 14 pagas (${esc(euros(anual))} al año) deja ${esc(conEn(nombre))} <b>${esc(euros(s.netoPaga))} netos por paga</b>: el IRPF del año es de ${esc(eurosIrpf(s.irpf))} (tipo medio del ${esc(pctMedio(s.irpf / anual))}), para una persona de ${EDAD} años sin otras rentas.</p>${s.irpf < 0 ? `
+  <p class="ayuda">El IRPF sale negativo porque Navarra tiene una deducción por pensiones de jubilación bajas que <b>se cobra aunque no haya cuota</b> (art. 68.B del Texto Refundido de la Ley Foral del IRPF, en la redacción de la Ley Foral 17/2025): complementa la pensión hasta 15.400 € al año y Hacienda Foral abona la diferencia. Requiere no superar el límite de otras rentas y no declarar Patrimonio.</p>` : ""}
   <div class="prosa">
   <div class="tarjeta tarjeta-tabla">
     <h2 class="rotulo">De bruto a neto</h2>
@@ -229,7 +230,7 @@ function paginaExentas(P, generado) {
       <li>También las de las mutualidades alternativas al régimen de autónomos en situaciones idénticas, con el límite de la prestación máxima que reconozca la Seguridad Social por ese concepto; el exceso tributa como rendimiento del trabajo.</li>
       <li>Las pensiones de jubilación, viudedad, orfandad o incapacidad permanente total no están en esa lista: tributan como rendimiento del trabajo (art. 17.2.a) de la Ley del IRPF).</li>
     </ul>
-    <p class="cita">Norma: ${esc(pe.norma)} · <a href="${LIRPF_BOE}">texto consolidado en el BOE</a> · estado del dato: <b>${esc(pe.estado)}</b>.</p></div>
+    <p class="cita">Norma: ${esc(pe.norma)} · <a href="${LIRPF_BOE}">texto consolidado en el BOE</a>.</p></div>
   <p>En la <a href="${HUB_PENSIONES}#calculadora-pension">calculadora de pensión neta</a> marca «Incapacidad permanente absoluta o gran invalidez»: el neto es igual al bruto. Si además tienes otra pensión o un sueldo, solo tributa lo no exento.</p>
   ${bloqueCalculadora(P, { titulo: "Calcula tu pensión neta" })}
   ${bloqueFaq(qs)}
