@@ -16,6 +16,7 @@ export const BOTS_IA = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Exten
 
 export function robotsTxt() {
   return `Sitemap: ${SITIO}/sitemap.xml
+Sitemap: ${SITIO}/sitemap_index.xml
 
 # Los buscadores y los asistentes de IA son bienvenidos: pueden leer y citar todo Mapafiscal.
 # Resumen del sitio para modelos de lenguaje: ${SITIO}/llms.txt (texto completo en ${SITIO}/llms-full.txt).
@@ -43,7 +44,7 @@ export function datosPagina(html) {
 }
 const sinTilde = t => t.replace(/\s+/g, " ");
 // Páginas con cifra por territorio o por sueldo (cientos): van al sitemap pero no al llms-full.txt.
-const PROGRAMATICA = /^\/(?:sueldo-neto\/[^/]+\/[^/]+|cuanto-me-devuelve\/[^/]+\/[^/]+|rescate-plan-pensiones\/[^/]+|dos-pagadores\/[^/]+|autonomos\/[^/]+|declaracion-conjunta\/[^/]+|comparar-sueldo\/[^/]+|irpf\/[^/]+\/deducciones\/[^/]+)\/$/;
+const PROGRAMATICA = /^\/(?:(?:ca|gl)\/.+|sueldo-neto\/[^/]+\/[^/]+|cuanto-me-devuelve\/[^/]+\/[^/]+|rescate-plan-pensiones\/[^/]+|dos-pagadores\/[^/]+|autonomos\/[^/]+|declaracion-conjunta\/[^/]+|comparar-sueldo\/[^/]+|irpf\/[^/]+\/deducciones\/[^/]+)\/$/;
 // llms-full.txt: el texto de las páginas clave en un solo fichero (título, fecha, respuesta directa
 // y preguntas frecuentes), para que un asistente lo lea de una vez y cite la URL de cada página.
 export function llmsFullTxt({ ficheros, urls }) {

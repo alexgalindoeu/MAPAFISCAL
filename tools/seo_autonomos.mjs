@@ -249,7 +249,7 @@ function paginaHub(P, rk, generado) {
   <div class="tarjeta">${FUENTES}<p>Más sobre la renta: <a href="/guias/">guías del IRPF</a> · <a href="/guias/obligacion-declarar-renta/">¿estoy obligado a declarar?</a> · <a href="/irpf/">IRPF por territorio</a>.</p></div>
   </div>`;
   const title = `IRPF de autónomos ${P.ejercicio}: cálculo paso a paso`;
-  const description = `Cómo tributa un autónomo en estimación directa: rendimiento neto, gastos de difícil justificación, cuota de autónomo y modelo 130. Con ${euros(REFERENCIA)}, de ${euros(c[0].irpf)} a ${euros(c[c.length - 1].irpf)}.`;
+  const description = `Cómo tributa un autónomo en estimación directa: rendimiento neto, gastos de difícil justificación y modelo 130. Con ${euros(REFERENCIA)}, de ${euros(c[0].irpf)} a ${euros(c[c.length - 1].irpf)}.`;
   return { ruta: HUB_AUTONOMOS, html: layout({ title, description, canonical: HUB_AUTONOMOS, breadcrumb: migasHtml(migas), main, generado, ejercicio: P.ejercicio,
     jsonld: [jsonLdMigas(migas), jsonLdArticulo({ titulo: title, descripcion: description, ruta: HUB_AUTONOMOS, generado }), jsonLdFaq(qs)] }) };
 }

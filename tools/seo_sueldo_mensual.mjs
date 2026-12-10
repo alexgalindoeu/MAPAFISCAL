@@ -79,7 +79,7 @@ export function paginaSueldoMensual({ ejercicio, generado }) {
   return layout({
     jsonld: [jsonLdMigas(migas), jsonLdFaq(faq)],
     title: titulo,
-    description: `Tu bruto anual entre 12 y 14 pagas: ${eur(30000)} son ${eur(f30.b12)} al mes en 12 pagas y ${eur(f30.b14)} en 14. Tabla de 15.000 a 60.000 € con el neto en Madrid y la media (${EJ}).`,
+    description: `Tu bruto anual entre 12 y 14 pagas: ${eur(30000)} son ${eur(f30.b12)} al mes en 12 pagas y ${eur(f30.b14)} en 14. Tabla de 15.000 a 60.000 € con el neto (${EJ}).`,
     canonical: RUTA_SUELDO_MENSUAL, breadcrumb: migasHtml(migas), main, generado, ejercicio: EJ
   });
 }

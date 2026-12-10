@@ -7,8 +7,9 @@
 // Mismas cifras que las páginas castellanas: salen de web/datos/seo_sueldo_neto.json y de
 // seo_territorios.json / seo_comparativas.json (motor R). Todos los textos están en el
 // diccionario de tools/seo_i18n.mjs; aquí solo se colocan las cifras. Todas las páginas llevan
-// noindex, follow y van fuera del sitemap y de llms.txt (decisión del dueño: las páginas
-// nuevas, de momento, no se ofrecen a Google).
+// indexables y van al sitemap (orden del dueño, 09-12-2026) con hreflang recíproco con la
+// castellana, salvo las de sueldo neto cuya castellana lleva noindex (siguen con noindex, follow
+// y fuera del sitemap). No entran en llms.txt ni en llms-full.txt, que son solo en castellano.
 //
 // Alcance (lo que se ha dejado fuera de las versiones traducidas, por estar en castellano en
 // los datos o ser contenido de enlace): gráfico bruto-neto, bloque de deducciones con límites de
@@ -25,7 +26,7 @@ const parrafoEs = (href, txt) => `<a href="${href}" lang="es">${esc(txt)}</a>`;
 // ---- sueldo neto por territorio ----------------------------------------------------------
 // `f`: closures de paginasSueldoNeto (fila, ss, ranking, det), para no repetir el cuadre de
 // cifras de las páginas castellanas.
-export function paginasSueldoNetoI18n(d, { fila, ss, ranking, det }) {
+export function paginasSueldoNetoI18n(d, { fila, ss, ranking, det, indexables = new Set() }) {
   const EJ = d.ejercicio, gen = d.generado, paginas = [];
   const [e1, e2] = d.detalle.edades_hijos;
   const lista = d.importes_territorio;
@@ -154,8 +155,11 @@ export function paginasSueldoNetoI18n(d, { fila, ss, ranking, det }) {
         title, description: L.descSueldo(B, nm.enc,euros(f.neto), euros(f.neto / 12), euros(f.neto / 14), EJ),
         canonical: ruta, breadcrumb: migasHtml(migas), main, generado: gen, ejercicio: EJ
       });
-      html = noindex(conAlternativas(html, { es: rutaEs, traducciones: alternativasSueldo(b, c), actual: idioma, sitio: SITIO }));
-      paginas.push({ ruta, html, indexable: false, idioma });
+      html = conAlternativas(html, { es: rutaEs, traducciones: alternativasSueldo(b, c), actual: idioma, sitio: SITIO });
+      // Indexable si lo es su equivalente castellana (hreflang recíproco con una página indexable);
+      // si la castellana lleva noindex, la traducción también.
+      const indexable = indexables.has(rutaEs);
+      paginas.push({ ruta, html: indexable ? html : noindex(html), indexable, idioma });
     }));
   }
   return paginas;
@@ -235,8 +239,8 @@ export function paginasIrpfI18n({ territorios, comparativas, sueldoNeto, conDedu
         title, description: L.descIrpf(nm.curt, ej, pctTipo(tMin), pctTipo(tMax), euros(fila30.cuota_liquida_total), euros(m30.cuota), n30),
         canonical: ruta, breadcrumb: migasHtml(migas), main, generado: gen, ejercicio: ej
       });
-      html = noindex(conAlternativas(html, { es: rutaEs, traducciones: alternativasIrpf(c), actual: idioma, sitio: SITIO }));
-      paginas.push({ ruta, html, indexable: false, idioma });
+      html = conAlternativas(html, { es: rutaEs, traducciones: alternativasIrpf(c), actual: idioma, sitio: SITIO });
+      paginas.push({ ruta, html, indexable: true, idioma });
     }
   }
   return paginas;
