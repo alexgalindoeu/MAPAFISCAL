@@ -190,18 +190,103 @@
     return rnp - pct * Math.max(0, rnp - num(ac.subvenciones));
   }
 
-  function rnActividades(pe, P, regimen) {
-    const ac = pe.actividades;
+  // Entradas de `actividades` (R/03_rentas.R): rendimientoAntesReta (el motor calcula y resta
+  // la cuota de autónomos), art32_2Dependiente (requisitos del art. 32.2.2.º), otrasRentas,
+  // ayudaTerceros.
+  function rnActividades(pe, P, regimen, art32_2 = true) {
+    let ac = pe.actividades;
     if (!ac) return 0;
+    if (ac.rendimientoAntesReta != null)
+      ac = Object.assign({}, ac, { rendimientoNetoPrevio: num(ac.rendimientoAntesReta) - cuotaReta(num(ac.rendimientoAntesReta), P).cuotaAnual });
     if (regimen === "foral_navarra" && P.navarra.actividades) return rnActividadesNavarra(ac, P.navarra.actividades);
     if (ac.metodo === "objetiva") return num(ac.rendimientoNetoModulos);
     let rnp = num(ac.rendimientoNetoPrevio);
-    if (ac.metodo === "directa_simplificada") {
+    const comun = !regimen || regimen === "comun";
+    const dependiente = art32_2 && comun && !!ac.art32_2Dependiente;
+    if (ac.metodo === "directa_simplificada" && !dependiente) {
       const s = P.estatal.actividades_directa_simplificada;
       rnp -= Math.min(s.gastos_dificil_justificacion_pct * Math.max(0, rnp), s.gastos_dificil_justificacion_max);
     }
-    if (ac.inicioActividad && rnp > 0) rnp -= Math.min(rnp, 100000) * 0.20;
+    if (comun && art32_2) rnp -= reduccionArt32_2(rnp, Object.assign({}, pe, { actividades: ac }), P, dependiente);
+    if (ac.inicioActividad && rnp > 0) {
+      const ri = P.estatal.actividades_reduccion_inicio;
+      rnp -= Math.min(rnp, ri.rendimiento_maximo) * ri.porcentaje;
+    }
     return rnp;
+  }
+
+  // Art. 32.2 LIRPF (régimen común); el saldo no puede quedar negativo (4.º)
+  function reduccionArt32_2(rn, pe, P, dependiente) {
+    if (rn <= 0) return 0;
+    const a = P.estatal.actividades_reduccion_art32_2, ac = pe.actividades;
+    const otras = num(ac.otrasRentas);
+    const tPrevio = rnTrabajoPrevio(pe, P, "comun");
+    if (dependiente) {
+      const d = a.dependientes;
+      let red = d.importe_fijo;
+      if (rn < d.umbral_final && Math.max(0, tPrevio) + otras <= d.limite_otras_rentas)
+        red += rn <= d.umbral_pleno ? d.importe_maximo : Math.max(0, d.importe_maximo - d.coeficiente * (rn - d.umbral_pleno));
+      if (pe.discapacidad === "65_mas" || pe.movilidadReducida || ac.ayudaTerceros) red += d.discapacidad_65_o_ayuda;
+      else if (pe.discapacidad === "33_64") red += d.discapacidad;
+      return Math.min(red, rn);
+    }
+    const b = a.rentas_bajas;
+    const rentas = rn + Math.max(0, tPrevio) + otras;
+    if (rentas >= b.umbral_rentas) return 0;
+    let red = rentas <= b.umbral_pleno ? b.importe_maximo : Math.max(0, b.importe_maximo - b.coeficiente * (rentas - b.umbral_pleno));
+    const red20 = Math.min(reduccionTrabajo(rnTrabajoPrevioArt20(pe, P, "comun"), rn + otras, pe, P, "comun"), Math.max(0, tPrevio));
+    red = Math.min(red, Math.max(0, b.limite_conjunto_art20 - red20));
+    return Math.min(red, rn);
+  }
+
+  // Cuota de autónomos (RETA) con la base mínima del tramo (R: cuota_reta)
+  function cuotaReta(rendimientoAntesCuota, P) {
+    const r = P.estatal.reta_cotizacion;
+    const mensual = Math.max(0, rendimientoAntesCuota) * (1 - r.gastos_genericos) / 12;
+    let tr = null;
+    for (const t of r.tramos) {
+      const h = t.hasta;
+      if (h == null || !Number.isFinite(h) || (t.hasta_excluido ? mensual < h : mensual <= h)) { tr = t; break; }
+    }
+    const tipo = Object.values(r.tipos).reduce((x, y) => x + y, 0);
+    const mes = red2(tr.base_minima * tipo);
+    return { tabla: tr.tabla, tramo: tr.tramo, rendimientoMensual: red2(mensual), base: tr.base_minima, tipo,
+      cuotaMensual: mes, cuotaAnual: red2(mes * 12) };
+  }
+
+  // Retención de una factura profesional (art. 101.5.a LIRPF; art. 95.1 RIRPF)
+  function retencionFacturaProfesional(base, P, inicio) {
+    const r = P.estatal.retenciones_actividades_profesionales;
+    return red2(base * (inicio ? r.inicio : r.general));
+  }
+
+  // Modelo 130 (art. 110 RIRPF), trimestres iguales (R: pagos_fraccionados_130)
+  function pagosFraccionados130(ingresos, gastos, retenciones, P, rnAnterior) {
+    const f = P.estatal.pagos_fraccionados_130;
+    retenciones = num(retenciones);
+    const rnAnt = rnAnterior == null ? ingresos - gastos : rnAnterior;
+    let minor = 0;
+    for (const m of f.minoracion) if (rnAnt <= m.hasta) { minor = m.importe; break; }
+    let previos = 0, pendiente = 0;
+    const trimestres = [];
+    for (let t = 1; t <= 4; t++) {
+      const rnAcum = (ingresos - gastos) * t / 4;
+      const c07 = red2(f.porcentaje_directa * Math.max(0, rnAcum) - retenciones * t / 4 - previos);
+      if (c07 > 0) previos += c07;
+      const disponible = minor + pendiente, base = Math.max(0, c07);
+      const aplicada = Math.min(disponible, base);
+      pendiente = disponible - aplicada;
+      trimestres.push({ trimestre: t, rendimientoAcumulado: red2(rnAcum), resultado: c07, minoracion: red2(aplicada), ingreso: red2(base - aplicada) });
+    }
+    return { trimestres, total: red2(trimestres.reduce((x, y) => x + y.ingreso, 0)), minoracionTrimestral: minor };
+  }
+
+  // Caso «autónomo» del validador: cuota RETA, rendimiento neto, modelo 130 y retenciones
+  function autonomo(o, P) {
+    const reta = cuotaReta(num(o.ingresos) - num(o.gastos), P);
+    const gastos = num(o.gastos) + reta.cuotaAnual;
+    const ret = o.profesional ? retencionFacturaProfesional(num(o.ingresos), P, o.inicio) : 0;
+    return { reta, retenciones: ret, pagos130: pagosFraccionados130(num(o.ingresos), gastos, ret, P, o.rnAnterior) };
   }
 
   // un inmueble { valorCatastral, revisado10Anios } o una lista de ellos (se suman)
@@ -287,7 +372,7 @@
         const ind = num(pe.previsionSocial.aportacionIndividual), emp = num(pe.previsionSocial.contribucionEmpresarial);
         psInd += ind; psEmp += emp;
         // base del límite del 30 %: trabajo (art. 19, antes de la reducción del art. 20) y actividades
-        previsionPorPersona.push({ individual: ind, empresarial: emp, baseLimite: Math.max(0, tPrevio + ac), edad: num(pe.edad, 40),
+        previsionPorPersona.push({ individual: ind, empresarial: emp, baseLimite: Math.max(0, tPrevio + rnActividades(pe, P, regimen, false)), edad: num(pe.edad, 40),
           integroTrabajo: integroTrabajo(pe), ps: pe.previsionSocial });
       }
       if (pe.reducciones) { pensComp += num(pe.reducciones.pensionesCompensatorias); anualidades += num(pe.reducciones.anualidadesAlimentosHijos); }
@@ -2304,7 +2389,8 @@
   }
 
   const api = { aplicarEscala, tipoMarginal, liquidar, compararTerritorios, optimizar,
-    cotizacionesTrabajador, cotizacionesTrabajadorDetalle, irpfAnual, sueldoNeto, pensionNeta, dt12EnPlazo, rescatePlan };
+    cotizacionesTrabajador, cotizacionesTrabajadorDetalle, irpfAnual, sueldoNeto, pensionNeta, dt12EnPlazo, rescatePlan,
+    cuotaReta, retencionFacturaProfesional, pagosFraccionados130, autonomo };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   global.irpfsim = api;
 })(typeof window !== "undefined" ? window : this);

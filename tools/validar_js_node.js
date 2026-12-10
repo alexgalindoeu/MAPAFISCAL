@@ -33,6 +33,12 @@ function compararCaso(id, c, PS) {
       comprobaciones = [["plazo", s.enPlazo, c.ref.en_plazo], ["sin", s.irpfSin, c.ref.sin], ["capital", s.capital.extra, c.ref.capital],
         ["renta", s.renta.extra, c.ref.renta], ["mixto", s.mixto.extra, c.ref.mixto], ["mejor", s.mejor, c.ref.mejor]];
       resumen = `capital=${s.capital.extra.toFixed(2)}`;
+    } else if (c.autonomo) {   // cuota RETA, modelo 130 y retenciones (autonomo_pagos() de R/03_rentas.R)
+      const s = irpfsim.autonomo(c.js, P);
+      tipo = "autonomo";
+      comprobaciones = [["reta", s.reta.cuotaAnual, c.ref.reta], ["tramo", s.reta.tramo, c.ref.tramo], ["ret", s.retenciones, c.ref.ret],
+        ...s.pagos130.trimestres.map((x, i) => ["t" + (i + 1), x.ingreso, c.ref.pagos[i]]), ["total", s.pagos130.total, c.ref.total]];
+      resumen = `130=${s.pagos130.total.toFixed(2)}`;
     } else if (c.pension) {   // pensión pública neta (pension_neta() de R/15_sueldo_neto.R)
       const s = irpfsim.pensionNeta(c.js, P);
       tipo = "pension";

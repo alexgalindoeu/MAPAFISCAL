@@ -21,9 +21,15 @@ test_that("El 30 % se calcula sobre el rendimiento neto del art. 19 y limita el 
   # cotizaciones: rendimiento del art. 19 = 26.000 − 1.143 − 2.000 = 22.857
   # límite = mín(30 % × 22.857 = 6.857,10; 1.500 + 8.000) = 6.857,10
   expect_equal(red_ps(con_plan(bruto = 18000, ss = 1143, ind = 1500, emp = 8000)), 6857.10)
-  # autónomo en directa simplificada: 4.000 − 5 % = 3.800 -> 30 % = 1.140
+  # autónomo en directa simplificada: 4.000 − 5 % = 3.800 -> 30 % = 1.140. La base del 30 % toma
+  # el rendimiento ANTES de las reducciones del art. 32.2 (como el del trabajo, antes del art. 20):
+  # el Manual de la AEAT no lo precisa; criterio del motor, ver docs/03.
   h <- con_plan(bruto = 0, ind = 1500, actividades = list(metodo = "directa_simplificada", rendimiento_neto_previo = 4000))
   expect_equal(red_ps(h), 1140)
+  h <- con_plan(bruto = 0, ind = 1500, actividades = list(metodo = "directa_normal",
+                rendimiento_neto_previo = 4000, art32_2_dependiente = TRUE),
+                capital_inmobiliario = list(list(ingresos = 5000)))   # dependiente: igual, 1.200
+  expect_equal(red_ps(h), 1200)
 })
 
 test_that("La contribución empresarial es rendimiento íntegro del trabajo (art. 17.1.e LIRPF)", {
