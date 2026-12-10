@@ -1,11 +1,149 @@
 {
-  "rotulo": "Ibex 35 y selectivas",
+  "rotulo": "Ibex 35",
   "simbolos": [
-    { "proName": "BME:IBC", "titulo": "IBEX 35" },
-    { "proName": "BME:SAN", "titulo": "Santander" },
-    { "proName": "BME:ITX", "titulo": "Inditex" },
-    { "proName": "BME:TEF", "titulo": "Telefónica" },
-    { "proName": "BME:IBE", "titulo": "Iberdrola" },
-    { "proName": "BME:REP", "titulo": "Repsol" }
+    {
+      "proName": "BME:IBC",
+      "titulo": "IBEX 35"
+    },
+    {
+      "proName": "BME:ACS",
+      "titulo": "ACS"
+    },
+    {
+      "proName": "BME:ACX",
+      "titulo": "Acerinox"
+    },
+    {
+      "proName": "BME:AENA",
+      "titulo": "Aena"
+    },
+    {
+      "proName": "BME:AMS",
+      "titulo": "Amadeus"
+    },
+    {
+      "proName": "BME:ANA",
+      "titulo": "Acciona"
+    },
+    {
+      "proName": "BME:ANE",
+      "titulo": "Acciona Energía"
+    },
+    {
+      "proName": "BME:BBVA",
+      "titulo": "BBVA"
+    },
+    {
+      "proName": "BME:BKT",
+      "titulo": "Bankinter"
+    },
+    {
+      "proName": "BME:CABK",
+      "titulo": "CaixaBank"
+    },
+    {
+      "proName": "BME:CLNX",
+      "titulo": "Cellnex"
+    },
+    {
+      "proName": "BME:COL",
+      "titulo": "Colonial"
+    },
+    {
+      "proName": "BME:ELE",
+      "titulo": "Endesa"
+    },
+    {
+      "proName": "BME:ENG",
+      "titulo": "Enagás"
+    },
+    {
+      "proName": "BME:FDR",
+      "titulo": "Fluidra"
+    },
+    {
+      "proName": "BME:FER",
+      "titulo": "Ferrovial"
+    },
+    {
+      "proName": "BME:GRF",
+      "titulo": "Grifols"
+    },
+    {
+      "proName": "BME:IAG",
+      "titulo": "IAG"
+    },
+    {
+      "proName": "BME:IBE",
+      "titulo": "Iberdrola"
+    },
+    {
+      "proName": "BME:IDR",
+      "titulo": "Indra"
+    },
+    {
+      "proName": "BME:ITX",
+      "titulo": "Inditex"
+    },
+    {
+      "proName": "BME:LOG",
+      "titulo": "Logista"
+    },
+    {
+      "proName": "BME:MAP",
+      "titulo": "Mapfre"
+    },
+    {
+      "proName": "BME:MRL",
+      "titulo": "Merlin Properties"
+    },
+    {
+      "proName": "BME:MTS",
+      "titulo": "ArcelorMittal"
+    },
+    {
+      "proName": "BME:NTGY",
+      "titulo": "Naturgy"
+    },
+    {
+      "proName": "BME:PUIG",
+      "titulo": "Puig"
+    },
+    {
+      "proName": "BME:RED",
+      "titulo": "Redeia"
+    },
+    {
+      "proName": "BME:REP",
+      "titulo": "Repsol"
+    },
+    {
+      "proName": "BME:ROVI",
+      "titulo": "Rovi"
+    },
+    {
+      "proName": "BME:SAB",
+      "titulo": "Banco Sabadell"
+    },
+    {
+      "proName": "BME:SAN",
+      "titulo": "Santander"
+    },
+    {
+      "proName": "BME:SCYR",
+      "titulo": "Sacyr"
+    },
+    {
+      "proName": "BME:SLR",
+      "titulo": "Solaria"
+    },
+    {
+      "proName": "BME:TEF",
+      "titulo": "Telefónica"
+    },
+    {
+      "proName": "BME:UNI",
+      "titulo": "Unicaja"
+    }
   ]
 }
