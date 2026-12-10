@@ -1,4 +1,5 @@
 Sitemap: https://mapafiscal.es/sitemap.xml
+Sitemap: https://mapafiscal.es/sitemap_index.xml
 
 # Los buscadores y los asistentes de IA son bienvenidos: pueden leer y citar todo Mapafiscal.
 # Resumen del sitio para modelos de lenguaje: https://mapafiscal.es/llms.txt (texto completo en https://mapafiscal.es/llms-full.txt).
