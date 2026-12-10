@@ -33,6 +33,12 @@ function compararCaso(id, c, PS) {
       comprobaciones = [["plazo", s.enPlazo, c.ref.en_plazo], ["sin", s.irpfSin, c.ref.sin], ["capital", s.capital.extra, c.ref.capital],
         ["renta", s.renta.extra, c.ref.renta], ["mixto", s.mixto.extra, c.ref.mixto], ["mejor", s.mejor, c.ref.mejor]];
       resumen = `capital=${s.capital.extra.toFixed(2)}`;
+    } else if (c.pension) {   // pensión pública neta (pension_neta() de R/15_sueldo_neto.R)
+      const s = irpfsim.pensionNeta(c.js, P);
+      tipo = "pension";
+      comprobaciones = [["irpf", s.irpf, c.ref.irpf], ["neto", s.neto, c.ref.neto], ["netoPaga", s.netoPaga, c.ref.neto_paga],
+        ["cr", s.liquidacion.cuotaResultanteAutoliquidacion, c.ref.cr]];
+      resumen = `neto=${s.neto.toFixed(2)}`;
     } else if (c.neto) {   // cotizaciones del trabajador y sueldo neto (R/15_sueldo_neto.R)
       const s = irpfsim.sueldoNeto(c.js, P);
       tipo = "neto";

@@ -363,6 +363,26 @@
    "plazo_desde_2015_anios": 2,
    "plazo_2011_2014_anios": 8,
    "ultimo_anio_anterior_2011": 2018
+  },
+  "pensiones": {
+   "norma": "Arts. 17.2.a).1.ª y 7.f) LIRPF (Ley 35/2006)",
+   "fuente": "BOE-A-2006-20764, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764)",
+   "estado": "confirmado",
+   "pagas_admitidas": [
+    12,
+    14
+   ],
+   "retencion": {
+    "norma": "Arts. 80.1.b) y 81 a 86 RIRPF (RD 439/2007)",
+    "fuente": "BOE-A-2007-6820, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820)",
+    "estado": "pendiente"
+   },
+   "mei_pensionistas": {
+    "norma": "Art. 127 bis LGSS (RDLeg 8/2015)",
+    "fuente": "BOE-A-2015-11430, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430); Orden PJC/297/2026 (BOE-A-2026-7296)",
+    "estado": "pendiente",
+    "aplica": false
+   }
   }
  },
  "foral_pv": {

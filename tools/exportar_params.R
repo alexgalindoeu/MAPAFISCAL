@@ -57,7 +57,8 @@ params_web <- function(ejercicio) {
     gravamen_especial_loterias = est$gravamen_especial_loterias,
     deduccion_familia_numerosa_y_discapacidad_cargo = est$deduccion_familia_numerosa_y_discapacidad_cargo,
     cotizaciones_trabajador = flat_cotizaciones(est$cotizaciones_trabajador),
-    prestaciones_prevision_dt12 = est$prestaciones_prevision_dt12
+    prestaciones_prevision_dt12 = est$prestaciones_prevision_dt12,
+    pensiones = est$pensiones
   )
 
   territorios <- list()

@@ -959,7 +959,7 @@ Comparativas del IRPF en los 19 territorios fiscales de España para varios suel
 ## Ranking del IRPF por comunidades 2025: dónde se paga menos
 
 URL: https://mapafiscal.es/ranking-irpf-comunidades/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-10
 
 En resumen: con 30.000 € brutos al año, el IRPF de 2025 va de 4.546,68 € en Bizkaia, Gipuzkoa y Araba/Álava a 4.960,61 € en Cataluña: 413,93 € de diferencia por vivir en un territorio u otro.
 
@@ -2554,7 +2554,7 @@ No. Es una estimación informativa con los datos que se introducen; no sustituye
 ## Sobre Mapafiscal
 
 URL: https://mapafiscal.es/sobre-mapafiscal/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-10
 
 Mapafiscal es una calculadora gratuita del IRPF para los 19 territorios fiscales de España. Te dice cuánto pagarás en la renta, cuánto te queda del sueldo y cómo cambia todo según dónde vivas, con la normativa oficial de cada territorio aplicada paso a paso.
 

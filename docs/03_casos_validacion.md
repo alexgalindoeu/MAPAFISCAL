@@ -3095,3 +3095,31 @@ discapacidad sin rentas, 4 hijos (uno con discapacidad), abuelo con discapacidad
 (sin mínimo), título de familia numerosa 9 meses. Familia numerosa: mín(1.200 × 9/12; 400) + 600 × 9/12
 = 400 + 450 = 850; hijo con discapacidad: mín(1.200; 400) = 400; cónyuge: mín(1.200; 400) = 400.
 Total 1.650; cuota diferencial **−1.650,00**.
+
+## Pensión pública neta (2026-12-09)
+
+`pension_neta()` (R/15_sueldo_neto.R) ↔ `irpfsim.pensionNeta`. La pensión es rendimiento del
+trabajo (art. 17.2.a).1.ª LIRPF) y el perceptor no cotiza: rendimiento íntegro = bruto, sin gastos
+de las letras a) a e) del art. 19.2. Neto = bruto − IRPF «en la Renta» (cuota resultante menos
+deducciones de la cuota diferencial). La retención de la paga (arts. 80 y ss. RIRPF) y el MEI de
+pensionistas quedan `pendiente` y no se aplican. Test: `tests/testthat/test-pension-neta.R`;
+validador: casos `pension26_*` de `tools/validar_js.R`.
+
+**P-a** (`pension26_md_20000_68`): soltero, 68 años, Madrid, ejercicio 2026, pensión de 20.000 €/año.
+
+- Rendimiento íntegro 20.000; otros gastos del art. 19.2.f): 2.000 → rendimiento neto 18.000.
+- Reducción del art. 20: rendimiento previo (íntegro − gastos a) a e)) 20.000 > 19.748 → 0.
+- Base liquidable general 18.000.
+- Mínimo estatal: 5.550 + 1.150 (más de 65 años) = 6.700. Autonómico de Madrid: 5.956,65 + 1.234,26 = 7.190,91.
+- Cuota estatal: 12.450 × 9,5 % + 5.550 × 12 % = 1.182,75 + 666,00 = 1.848,75; menos 6.700 × 9,5 % = 636,50
+  → **1.212,25**.
+- Cuota autonómica (escala de Madrid): 13.362,22 × 8,5 % + 4.637,78 × 10,7 % = 1.135,79 + 496,24 = 1.632,03;
+  menos 7.190,91 × 8,5 % = 611,23 → **1.020,80**.
+- IRPF **2.233,05**; neto anual **17.766,95**; en 14 pagas **1.269,07**; en 12 pagas **1.480,58**.
+
+**P-b** (`pension26_md_20000_76`): la misma pensión a los 76 años. Mínimo estatal 6.700 + 1.400 = 8.100
+(cuota 769,50 → estatal 1.079,25); autonómico 7.190,91 + 1.502,58 = 8.693,49 (cuota 738,95 → autonómica
+893,08). IRPF **1.972,33**.
+
+**Exenta** (`pension26_an_exenta`): incapacidad permanente absoluta o gran invalidez (art. 7.f) LIRPF):
+no hay rendimiento sujeto; IRPF 0 y neto = bruto (25.000).

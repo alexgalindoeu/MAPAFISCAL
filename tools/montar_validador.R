@@ -32,6 +32,17 @@ for (const [id, c] of Object.entries(CASOS)) {
     else lines.push("ok   " + id + "  capital=" + s.capital.extra.toFixed(2));
     continue;
   }
+  if (c.pension) {   // pensión pública neta (pension_neta() de R/15_sueldo_neto.R)
+    let s;
+    try { s = irpfsim.pensionNeta(c.js, PS[c.js.ejercicio]); }
+    catch (e) { lines.push("ERROR " + id + ": " + e.message); nbad++; continue; }
+    const bad = [["irpf", s.irpf, c.ref.irpf], ["neto", s.neto, c.ref.neto], ["netoPaga", s.netoPaga, c.ref.neto_paga],
+      ["cr", s.liquidacion.cuotaResultanteAutoliquidacion, c.ref.cr]]
+      .filter(([k, a, b]) => (typeof b === "number") ? Math.abs(a - b) > tol : a !== b);
+    if (bad.length) { nbad++; lines.push("FAIL " + id + " :: " + bad.map(([k, a, b]) => k + " js=" + a + " r=" + b).join(" | ")); }
+    else lines.push("ok   " + id + "  neto=" + s.neto.toFixed(2));
+    continue;
+  }
   if (c.neto) {
     let s;
     try { s = irpfsim.sueldoNeto(c.js, PS[c.js.ejercicio]); }
