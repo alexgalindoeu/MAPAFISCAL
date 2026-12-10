@@ -3179,3 +3179,12 @@ anterior ≤ 9.000 / 10.000 / 11.000 / 12.000 €), con el exceso a los trimestr
 
 **Retenciones** (art. 101.5.a LIRPF; art. 95.1 RIRPF): 15 % (1.000 € → 150); 7 % el año de inicio y
 los dos siguientes (1.000 € → 70).
+
+**Límite del 30 % de previsión social (art. 52.1.a LIRPF) y art. 32.2.** La ley y el Manual
+Práctico de Renta 2025 de la AEAT («Reducciones por aportaciones y contribuciones a sistemas de
+previsión social») solo dicen: «30 por 100 de la suma de los rendimientos netos del trabajo y de
+actividades económicas obtenidos en el ejercicio», sin precisar si es antes o después de las
+reducciones de los arts. 20 y 32.2. Sin verificación oficial, el motor mantiene el criterio previo:
+trabajo antes del art. 20 (art. 19) y actividades **antes** del art. 32.2. Caso
+`aut_ps_dependiente_md`: 4.000 € de actividad, dependiente, 5.000 € de alquiler, 1.500 € aportados → límite
+30 % × 4.000 = **1.200** (no 0, aunque el art. 32.2.1.º deja el rendimiento en 0).

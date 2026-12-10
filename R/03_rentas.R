@@ -200,7 +200,7 @@ rn_capital_mobiliario <- function(pers, P, regimen) {
 #                           trabajo, >= 70 % de ingresos con retención...): reducción del 1.º.
 #   otras_rentas            rentas no exentas distintas del trabajo y de las actividades (para
 #                           los límites de 6.500 € del 1.º.a y de 12.000 € del 3.º).
-rn_actividades <- function(pers, P, regimen = "comun") {
+rn_actividades <- function(pers, P, regimen = "comun", art32_2 = TRUE) {
   ac <- pers$actividades
   if (is.null(ac)) return(0)
   if (!is.null(ac$rendimiento_antes_reta))
@@ -216,14 +216,14 @@ rn_actividades <- function(pers, P, regimen = "comun") {
     return(ac$rendimiento_neto_modulos)
   }
   rnp <- ac$rendimiento_neto_previo %||% 0
-  dependiente <- regimen == "comun" && isTRUE(ac$art32_2_dependiente)
+  dependiente <- art32_2 && regimen == "comun" && isTRUE(ac$art32_2_dependiente)
   # la reducción del art. 32.2.1.º es incompatible con los gastos de difícil justificación
   if (metodo == "directa_simplificada" && !dependiente) {
     s <- P$estatal$actividades_directa_simplificada
     rnp <- rnp - min(s$gastos_dificil_justificacion_pct * max(0, rnp),
                      s$gastos_dificil_justificacion_max)
   }
-  if (regimen == "comun") rnp <- rnp - reduccion_art32_2(rnp, pers, P, dependiente)
+  if (regimen == "comun" && art32_2) rnp <- rnp - reduccion_art32_2(rnp, pers, P, dependiente)
   if (isTRUE(ac$inicio_actividad) && rnp > 0) {
     ri <- P$estatal$actividades_reduccion_inicio
     rnp <- rnp - min(rnp, ri$rendimiento_maximo) * ri$porcentaje

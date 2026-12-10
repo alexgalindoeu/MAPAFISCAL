@@ -193,7 +193,7 @@
   // Entradas de `actividades` (R/03_rentas.R): rendimientoAntesReta (el motor calcula y resta
   // la cuota de autónomos), art32_2Dependiente (requisitos del art. 32.2.2.º), otrasRentas,
   // ayudaTerceros.
-  function rnActividades(pe, P, regimen) {
+  function rnActividades(pe, P, regimen, art32_2 = true) {
     let ac = pe.actividades;
     if (!ac) return 0;
     if (ac.rendimientoAntesReta != null)
@@ -202,12 +202,12 @@
     if (ac.metodo === "objetiva") return num(ac.rendimientoNetoModulos);
     let rnp = num(ac.rendimientoNetoPrevio);
     const comun = !regimen || regimen === "comun";
-    const dependiente = comun && !!ac.art32_2Dependiente;
+    const dependiente = art32_2 && comun && !!ac.art32_2Dependiente;
     if (ac.metodo === "directa_simplificada" && !dependiente) {
       const s = P.estatal.actividades_directa_simplificada;
       rnp -= Math.min(s.gastos_dificil_justificacion_pct * Math.max(0, rnp), s.gastos_dificil_justificacion_max);
     }
-    if (comun) rnp -= reduccionArt32_2(rnp, Object.assign({}, pe, { actividades: ac }), P, dependiente);
+    if (comun && art32_2) rnp -= reduccionArt32_2(rnp, Object.assign({}, pe, { actividades: ac }), P, dependiente);
     if (ac.inicioActividad && rnp > 0) {
       const ri = P.estatal.actividades_reduccion_inicio;
       rnp -= Math.min(rnp, ri.rendimiento_maximo) * ri.porcentaje;
@@ -372,7 +372,7 @@
         const ind = num(pe.previsionSocial.aportacionIndividual), emp = num(pe.previsionSocial.contribucionEmpresarial);
         psInd += ind; psEmp += emp;
         // base del límite del 30 %: trabajo (art. 19, antes de la reducción del art. 20) y actividades
-        previsionPorPersona.push({ individual: ind, empresarial: emp, baseLimite: Math.max(0, tPrevio + ac), edad: num(pe.edad, 40),
+        previsionPorPersona.push({ individual: ind, empresarial: emp, baseLimite: Math.max(0, tPrevio + rnActividades(pe, P, regimen, false)), edad: num(pe.edad, 40),
           integroTrabajo: integroTrabajo(pe), ps: pe.previsionSocial });
       }
       if (pe.reducciones) { pensComp += num(pe.reducciones.pensionesCompensatorias); anualidades += num(pe.reducciones.anualidadesAlimentosHijos); }

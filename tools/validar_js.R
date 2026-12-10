@@ -1929,6 +1929,14 @@ add("aut_reta_nc_25000", "ES-NC", "ninguna", "no",
     list(persona("d1","declarante",40, actividades=list(metodo="directa_simplificada", rendimiento_antes_reta=25000))),
     list(list(id="d1",rol="declarante",edad=40, actividades=list(metodo="directa_simplificada", rendimientoAntesReta=25000))))
 
+add("aut_ps_dependiente_md", "ES-MD", "ninguna", "no",   # base del 30 % antes del art. 32.2
+    list(persona("d1","declarante",40, prevision_social=list(aportacion_individual=1500),
+                 actividades=list(metodo="directa_normal", rendimiento_neto_previo=4000, art32_2_dependiente=TRUE),
+                 capital_inmobiliario=list(list(ingresos=5000)))),
+    list(list(id="d1",rol="declarante",edad=40, previsionSocial=list(aportacionIndividual=1500),
+              actividades=list(metodo="directa_normal", rendimientoNetoPrevio=4000, art32_2Dependiente=TRUE),
+              capitalInmobiliario=list(list(ingresos=5000)))))
+
 out <- lapply(casos, function(c) list(
   js = c$js,
   ref = list(
