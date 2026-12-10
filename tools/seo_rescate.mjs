@@ -105,7 +105,7 @@ function paginaHub(P, generado) {
     <div class="envoltorio"><table class="cobertura"><thead><tr><th class="num">#</th><th>Territorio</th><th class="num">De una vez</th><th class="num">Mixto</th><th class="num">Renta</th><th>Menos IRPF</th></tr></thead><tbody>${filas}</tbody></table></div>
     <p class="ayuda">El País Vasco y Navarra tienen reglas forales propias: <a href="/irpf/bizkaia/planes-pensiones/">Bizkaia</a> · <a href="/irpf/gipuzkoa/planes-pensiones/">Gipuzkoa</a> · <a href="/irpf/araba-alava/planes-pensiones/">Araba/Álava</a> · <a href="/irpf/navarra/planes-pensiones/">Navarra</a>.</p>
   </div>
-  ${cta("Calcula tu rescate", APP(), ["Ahorro por aportar antes del 31-12", "/index.html#plan-pensiones"])}
+  ${cta("Calcula tu rescate", APP(), ["Ahorro por aportar antes del 31-12", "/plan-de-pensiones-ahorro-fiscal/"])}
   ${bloqueFaq(qs)}
   </div>`;
   const title = `Rescate del plan de pensiones ${P.ejercicio}: cuánto IRPF pagas`;

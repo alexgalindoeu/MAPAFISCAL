@@ -373,6 +373,7 @@ function guiaPensiones(g) {
     <h2 class="rotulo">Antes de aportar, ten en cuenta</h2>
     <ul>
       <li>El ahorro es en parte un aplazamiento: cuando rescates el plan, lo que cobres tributará como rendimiento del trabajo en el año del cobro (${lirpf("art. 17.2.a)")}). Ver <a href="/rescate-plan-pensiones/">cómo tributa el rescate</a>.</li>
+      <li>Calcula cuánto te ahorras con tu sueldo y tu aportación en <a href="/plan-de-pensiones-ahorro-fiscal/">plan de pensiones antes del 31 de diciembre</a>.</li>
       <li>Para aplicar la reducción hay que presentar la declaración, aunque no estés obligado (ver <a href="/guias/obligacion-declarar-renta/">¿Estoy obligado a declarar?</a>).</li>
       <li>En el País Vasco y Navarra los límites son los de su normativa foral.</li>
     </ul>
