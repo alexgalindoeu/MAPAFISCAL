@@ -74,32 +74,44 @@ const fechaCorta = iso => iso.split("-").reverse().join("-");
 
 // ------------------------------------------------------------------ shell
 
+const nombreSeccion = s => SECCIONES.find(([x]) => x === s)[1];
+const antetitulo = a => `${nombreSeccion(a.seccion)}${a.territorio ? ` · ${esc(a.territorio)}` : ""}`;
+const lectura = a => a.lectura_min ? ` · ${a.lectura_min} min de lectura` : "";
+
+// El RSS existe (rss.xml) pero no se enlaza en nada visible (orden del dueño,
+// 09-12-2026): solo el <link rel="alternate"> del <head> para lectores de feeds.
 export function plantillaCabecera({ seccionActiva = null, articulos = [] } = {}) {
   const enlaces = SECCIONES
     .filter(([s]) => articulos.some(a => a.seccion === s))
-    .map(([s, nombre]) => `<a href="/noticias/#seccion-${s}"${s === seccionActiva ? ' class="activa" aria-current="page"' : ""}>${nombre}</a>`)
-    .join("\n      ");
-  return `<div class="df-wrap">
-  <header class="df-cabecera">
-    <${seccionActiva ? "p" : "h1"} class="df-nombre"><span class="df-dg" aria-hidden="true"></span><a href="/noticias/">${NOMBRE}</a></${seccionActiva ? "p" : "h1"}>
-    <div class="df-filete" aria-hidden="true"></div>
+    .map(([s, nombre]) => `<a href="/noticias/#seccion-${s}"${s === seccionActiva ? ' class="activa"' : ""}>${nombre}</a>`)
+    .join("\n        ");
+  const etiqueta = seccionActiva ? "p" : "h1";
+  return `<header class="df-cabecera">
+  <div class="df-wrap">
+    <div class="df-cab-fila">
+      <${etiqueta} class="df-nombre"><a href="/noticias/"><span class="df-dg" aria-hidden="true"></span>${NOMBRE}</a></${etiqueta}>
+      <a class="df-cab-calc" href="/index.html#calculadora">Calcula tu IRPF</a>
+    </div>
     <nav class="df-secciones" aria-label="Secciones del periódico">
-      <a href="/noticias/"${seccionActiva === null ? ' class="activa" aria-current="page"' : ""}>Portada</a>
-      ${enlaces}
-      <a href="/noticias/rss.xml">RSS</a>
+      <div class="df-secciones-in">
+        <a href="/noticias/"${seccionActiva === null ? ' class="activa" aria-current="page"' : ""}>Portada</a>
+        ${enlaces}
+      </div>
     </nav>
-  </header>
-</div>`;
+  </div>
+</header>`;
 }
 
 const PIE = `<footer class="df-pie">
   <div class="df-wrap">
-    <p><b>${NOMBRE}</b> · ${LEMA}. Estimaciones informativas con fuente oficial; no es asesoramiento fiscal.</p>
-    <p class="df-pie-nav"><a href="/">← Mapafiscal</a> · <a href="/noticias/rss.xml">RSS</a> · <a href="/legal/aviso-legal.html">Aviso legal</a> · <a href="/legal/privacidad.html">Privacidad</a></p>
+    <p class="df-pie-marca"><b>${NOMBRE}</b> · ${LEMA}</p>
+    <p>Estimaciones informativas con fuente oficial; no es asesoramiento fiscal.</p>
+    <p class="df-pie-nav"><a href="/noticias/">Portada del Diario</a><a href="/">Mapafiscal</a><a href="/legal/aviso-legal.html">Aviso legal</a><a href="/legal/privacidad.html">Privacidad</a></p>
   </div>
 </footer>`;
 
-const FAVICON = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+const FAVICON = `<link rel="alternate" type="application/rss+xml" title="${NOMBRE}" href="/noticias/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>try{var t=localStorage.getItem("mf-tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,6 +133,7 @@ function plantillaPagina({ titulo, descripcion, ruta, cuerpo, cabeza = "" }) {
 ${cabeza}${FAVICON}
 </head>
 <body class="df">
+<a class="df-saltar" href="#contenido">Saltar al contenido</a>
 ${cuerpo}
 ${PIE}
 </body>
@@ -129,77 +142,92 @@ ${PIE}
 
 // ---------------------------------------------------------------- piezas
 
+// Fachada de vídeo: miniatura y botón; el iframe (youtube-nocookie) solo tras el clic.
+const SCRIPT_VIDEO = `<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-yt]");if(!a)return;e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(a.dataset.yt)+"?autoplay=1";f.title=a.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;a.replaceWith(f)});</script>`;
+
 function videoFachada(v, titulo) {
   if (!v) return "";
   return `<div class="df-video">
-        <a class="df-video-a" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" data-yt="${esc(v.youtube)}" aria-label="Reproducir el vídeo: ${esc(titulo)}">
-          <span class="df-play" aria-hidden="true"></span>
-        </a>
-        <p class="df-video-et"><span>Vídeo${v.duracion ? ` · ${esc(v.duracion)}` : ""}</span><span>YouTube · Mapafiscal</span></p>
-      </div>`;
+      <a class="df-video-a" href="https://www.youtube.com/watch?v=${esc(v.youtube)}" data-yt="${esc(v.youtube)}" aria-label="Reproducir el vídeo: ${esc(titulo)}" style="background-image:url(https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg)">
+        <span class="df-play" aria-hidden="true"></span>
+      </a>
+      <p class="df-video-et">Vídeo${v.duracion ? ` · ${esc(v.duracion)}` : ""} · YouTube</p>
+    </div>`;
 }
 
 function fuentePie(a) {
   if (!a.fuente) return "";
-  return `<p class="df-fuente"><b>FUENTE:</b> ${esc(a.fuente)}
-      <span class="df-meta">${fechaCorta(a.fecha)} · MAPAFISCAL · VERIFICADO CON EL MOTOR</span></p>`;
+  const nombre = a.fuente_url ? `<a href="${esc(a.fuente_url)}" rel="noopener">${esc(a.fuente)}</a>` : esc(a.fuente);
+  return `<p class="df-fuente"><b>Fuente:</b> ${nombre}. Cifras verificadas con el motor de Mapafiscal.</p>`;
+}
+
+function imagenHtml(img, { carga = "lazy", clase = "" } = {}) {
+  if (!img) return "";
+  return `<img${clase ? ` class="${clase}"` : ""} src="${esc(img.src)}" alt="${esc(img.alt || "")}" width="${img.ancho || 1200}" height="${img.alto || 630}" loading="${carga}"${carga === "eager" ? ' fetchpriority="high"' : ""}>`;
 }
 
 // -------------------------------------------------------------- portada
 
 function notaRedaccion() {
-  return `<main class="df-wrap">
+  return `<main id="contenido" class="df-wrap">
   <section class="df-nota" aria-labelledby="df-nota-tit">
-    <p class="df-kicker"><span class="df-dg" aria-hidden="true"></span> Nota de redacción</p>
+    <p class="df-kicker"><span class="df-dg" aria-hidden="true"></span>Nota de redacción</p>
     <h2 id="df-nota-tit">El primer número está en preparación</h2>
     <p><em>${NOMBRE}</em> contará lo que cambia en tus impuestos —normas nuevas, tramos, deducciones y campañas— con cada cifra calculada por el motor de Mapafiscal y su fuente oficial al lado: BOE, boletines autonómicos y forales. Sin opiniones, al céntimo.</p>
     <p>Mientras llega el primer número, puedes usar las herramientas: <a href="/index.html#calculadora">calcula tu IRPF</a>, <a href="/comparar-sueldo/">compara territorios</a> o consulta el <a href="/irpf/">IRPF de tu comunidad</a>.</p>
-    <p class="df-meta">También en <a href="/noticias/rss.xml">RSS</a> desde el primer artículo.</p>
   </section>
 </main>`;
 }
 
+// Recuadro fijo de la portada: lleva siempre contenido (nunca un bloque vacío).
+const HERRAMIENTAS = `<aside class="df-herr" aria-labelledby="df-herr-t">
+      <h2 id="df-herr-t" class="df-bloque-tit">Calcula lo tuyo</h2>
+      <ul>
+        <li><a href="/index.html#calculadora"><b>Calculadora de IRPF</b><span>Tu renta en los 19 territorios</span></a></li>
+        <li><a href="/comparar-sueldo/"><b>Compara tu sueldo</b><span>Lo que te queda en cada comunidad</span></a></li>
+        <li><a href="/irpf/"><b>IRPF de tu comunidad</b><span>Tramos, mínimos y deducciones</span></a></li>
+      </ul>
+    </aside>`;
+
 function portadaConArticulos(articulos) {
   const [principal, ...resto] = articulos;
-  const alDia = resto.slice(0, 4);
   const seccionesConArticulo = SECCIONES.filter(([s]) => articulos.some(a => a.seccion === s));
-  const anclas = seccionesConArticulo.map(([s]) => `<span id="seccion-${s}" aria-hidden="true"></span>`).join("");
-  const alDiaHtml = alDia.length ? `<aside class="df-rail-izq">
-      <h3 class="df-bloque-tit">Al día</h3>
-      <div class="df-aldia">
-        <ul>${alDia.map(a => `<li>
-            <p class="df-kicker">${SECCIONES.find(([s]) => s === a.seccion)[1]}${a.territorio ? ` · ${esc(a.territorio)}` : ""}</p>
-            <p class="df-tit"><a href="/noticias/${esc(a.id)}/">${esc(a.titulo)}</a></p>
-            <span class="df-meta">${fechaCorta(a.fecha)}${a.lectura_min ? ` · ${a.lectura_min} min` : ""}</span>
-          </li>`).join("")}
-        </ul>
-      </div>
-    </aside>` : "";
-  const principalHtml = `<article class="df-pluma">
-      <p class="df-kicker"><span class="df-dg" aria-hidden="true"></span> ${SECCIONES.find(([s]) => s === principal.seccion)[1]}${principal.territorio ? ` · ${esc(principal.territorio)}` : ""}</p>
-      <h2><a href="/noticias/${esc(principal.id)}/">${esc(principal.titulo)}</a></h2>
-      ${principal.entradilla ? `<p class="df-entradilla">${esc(principal.entradilla)}</p>` : ""}
-      <p class="df-firma"><b>Por Mapafiscal</b> · ${fechaCorta(principal.fecha)}${principal.lectura_min ? ` · Lectura ${principal.lectura_min} min` : ""}</p>
-      ${videoFachada(principal.video, principal.titulo)}
-      ${fuentePie(principal)}
+  const anclas = seccionesConArticulo.map(([s]) => `<span id="seccion-${s}" class="df-ancla"></span>`).join("");
+  const href = a => `/noticias/${esc(a.id)}/`;
+  const principalHtml = `<article class="df-principal">
+      <a class="df-principal-a" href="${href(principal)}">
+        ${principal.imagen ? `<span class="df-principal-img">${imagenHtml(principal.imagen, { carga: "eager" })}</span>` : ""}
+        <span class="df-principal-txt">
+          <span class="df-kicker"><span class="df-dg" aria-hidden="true"></span>${antetitulo(principal)}</span>
+          <h2>${esc(principal.titulo)}</h2>
+          ${principal.entradilla ? `<span class="df-entradilla">${esc(principal.entradilla)}</span>` : ""}
+          <span class="df-leer">Leer el artículo<span aria-hidden="true"> →</span></span>
+          <span class="df-meta">${fechaLarga(principal.fecha)}${lectura(principal)}</span>
+        </span>
+      </a>
     </article>`;
-  const railDerHtml = `<aside class="df-rail-der">
-      <h3 class="df-bloque-tit">Lo más leído</h3>
-      <div class="df-leidas">
-        <ol>${resto.slice(0, 5).map(a => `<li><p class="df-tit"><a href="/noticias/${esc(a.id)}/">${esc(a.titulo)}</a></p></li>`).join("")}
-        </ol>
-      </div>
-    </aside>`;
-  return `<main class="df-wrap">
+  const restoHtml = resto.length ? `<section class="df-mas" aria-labelledby="df-mas-t">
+    <h2 id="df-mas-t" class="df-bloque-tit">Más noticias</h2>
+    <ul class="df-lista">${resto.map(a => `
+      <li><a href="${href(a)}">
+        <span class="df-lista-txt"><span class="df-kicker">${antetitulo(a)}</span><b class="df-tit">${esc(a.titulo)}</b><span class="df-meta">${fechaCorta(a.fecha)}${lectura(a)}</span></span>
+        ${a.imagen ? imagenHtml(a.imagen, { clase: "df-mini" }) : ""}
+      </a></li>`).join("")}
+    </ul>
+  </section>` : "";
+  return `<main id="contenido" class="df-wrap">
   ${anclas}
   <div class="df-portada">
-    ${alDiaHtml}
     ${principalHtml}
-    ${railDerHtml}
+    ${HERRAMIENTAS}
   </div>
+  ${restoHtml}
 </main>`;
 }
 
+// Cinta transparente sobre el papel; el tema (claro/oscuro) se decide en el navegador
+// según el del sitio, así que el script del widget se crea al vuelo. Atribución
+// de TradingView pequeña e integrada (obligatoria). Solo escritorio (CSS).
 function cintaMercados(m) {
   if (!m) return "";
   const config = {
@@ -211,12 +239,12 @@ function cintaMercados(m) {
     locale: "es",
   };
   const json = JSON.stringify(config).replace(/</g, "\\u003c");
-  return `<div class="df-wrap"><div class="df-mercados">
+  return `<div class="df-wrap"><div class="df-mercados" aria-label="${esc(m.rotulo || "Cotizaciones")}" role="region">
     <div class="tradingview-widget-container">
       <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${json}</script>
     </div>
     <p class="df-mercados-nota">${esc(m.rotulo || "Cotizaciones")} · <a href="https://www.tradingview.com/" rel="noopener nofollow">Cotizaciones de TradingView</a></p>
+    <script>(function(){if(!matchMedia("(min-width:860px)").matches)return;var c=${json},t=document.documentElement.getAttribute("data-theme");c.colorTheme=(t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";s.async=true;s.text=JSON.stringify(c);document.currentScript.parentNode.querySelector(".tradingview-widget-container").appendChild(s)})();</script>
   </div></div>`;
 }
 
@@ -242,7 +270,7 @@ function bloque(b) {
   const html = esc(b.texto ?? "");
   if (b.tipo === "h2") return `<h2>${html}</h2>`;
   if (b.tipo === "cita") return `<blockquote>${html}</blockquote>`;
-  if (b.tipo === "tabla") return `<div class="df-tabla"><table>${b.titulo ? `<caption>${esc(b.titulo)}</caption>` : ""}
+  if (b.tipo === "tabla") return `<div class="df-tabla" tabindex="0" role="region" aria-label="${esc(b.titulo || "Tabla")}"><table>${b.titulo ? `<caption>${esc(b.titulo)}</caption>` : ""}
     <thead><tr>${(b.cabecera || []).map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
     <tbody>${(b.filas || []).map(f => `<tr>${f.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   if (b.tipo === "widget" && /^[a-z0-9-]+$/.test(b.widget || "")) return `<div class="df-widget" data-${b.widget}></div>`;
@@ -252,7 +280,7 @@ function bloque(b) {
 function faqHtml(faq) {
   if (!faq || !faq.length) return "";
   return `<section class="df-faq" aria-labelledby="df-faq-t"><h2 id="df-faq-t">Preguntas frecuentes</h2>
-    ${faq.map(q => `<h3>${esc(q.pregunta)}</h3><p>${esc(q.respuesta)}</p>`).join("\n    ")}</section>`;
+    ${faq.map(q => `<div class="df-faq-p"><h3>${esc(q.pregunta)}</h3><p>${esc(q.respuesta)}</p></div>`).join("\n    ")}</section>`;
 }
 
 // Metadatos para buscadores, redes y asistentes: Open Graph, NewsArticle (con la fuente
@@ -279,25 +307,32 @@ function cabezaArticulo(a) {
 }
 
 export function plantillaArticulo(a) {
-  const cuerpoHtml = (a.cuerpo || []).map(bloque).join("\n  ");
+  const cuerpoHtml = (a.cuerpo || []).map(bloque).join("\n    ");
+  // «respuesta_corta» no se pinta (orden del dueño): solo va como «abstract» en el JSON-LD.
   const cuerpo = `${plantillaCabecera({ seccionActiva: a.seccion, articulos: [a] })}
-<main class="df-wrap df-articulo">
+<main id="contenido" class="df-wrap df-articulo">
+  <p class="df-migas"><a href="/noticias/">← Portada del Diario</a></p>
   <article>
-    <p class="df-kicker"><span class="df-dg" aria-hidden="true"></span> ${SECCIONES.find(([s]) => s === a.seccion)[1]}${a.territorio ? ` · ${esc(a.territorio)}` : ""}</p>
-    <h1>${esc(a.titulo)}</h1>
-    ${a.entradilla ? `<p class="df-entradilla">${esc(a.entradilla)}</p>` : ""}
-    ${a.respuesta_corta ? `<p class="df-respuesta"><b>En resumen:</b> ${esc(a.respuesta_corta)}</p>` : ""}
-    <p class="df-firma"><b>Por Mapafiscal</b> · ${fechaLarga(a.fecha)}${a.lectura_min ? ` · Lectura ${a.lectura_min} min` : ""}</p>
+    <header class="df-art-cab">
+      <p class="df-kicker"><span class="df-dg" aria-hidden="true"></span>${antetitulo(a)}</p>
+      <h1>${esc(a.titulo)}</h1>
+      ${a.entradilla ? `<p class="df-entradilla">${esc(a.entradilla)}</p>` : ""}
+      <p class="df-firma"><b>Mapafiscal</b> · <time datetime="${a.fecha}">${fechaLarga(a.fecha)}</time>${lectura(a)}</p>
+    </header>
+    ${a.imagen ? `<figure class="df-figura">${imagenHtml(a.imagen, { carga: "eager" })}</figure>` : ""}
     ${videoFachada(a.video, a.titulo)}
     ${cuerpoHtml ? `<div class="df-cuerpo">
     ${cuerpoHtml}
     </div>` : ""}
-    ${a.imagen ? `<figure class="df-figura"><img src="${esc(a.imagen.src)}" alt="${esc(a.imagen.alt || "")}" width="${a.imagen.ancho || 1200}" height="${a.imagen.alto || 630}" loading="lazy"></figure>` : ""}
     ${faqHtml(a.faq)}
     ${fuentePie(a)}
   </article>
+  <aside class="df-cta" aria-label="Sigue leyendo">
+    <p><b>¿Y en tu caso?</b> Calcula tu IRPF con tu sueldo y tu comunidad, al céntimo.</p>
+    <p class="df-cta-enl"><a class="df-boton" href="/index.html#calculadora">Abrir la calculadora</a><a href="/noticias/">Más noticias del Diario →</a></p>
+  </aside>
 </main>
-${(a.scripts || []).filter(src => /^\/js\/[a-z0-9-]+\.js$/.test(src)).map(src => `<script src="${esc(src)}" defer></script>`).join("\n")}`;
+${a.video ? SCRIPT_VIDEO + "\n" : ""}${(a.scripts || []).filter(src => /^\/js\/[a-z0-9-]+\.js$/.test(src)).map(src => `<script src="${esc(src)}" defer></script>`).join("\n")}`;
   return plantillaPagina({
     titulo: a.titulo_seo || a.titulo,
     descripcion: a.descripcion || a.entradilla || a.titulo,
