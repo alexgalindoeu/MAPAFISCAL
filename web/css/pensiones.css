@@ -1,0 +1,18 @@
+/* Páginas de pensión neta (/pensiones-netas/, tools/seo_pensiones.mjs): la calculadora
+   reutiliza el estilo del cálculo rápido (.calc-rapido, css/seo.css). */
+.calc-pension .pn-form { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; align-items: end; margin: 0; }
+.calc-pension .campo { margin: 0; }
+.calc-pension #pn-bruto { font-family: var(--display); font-stretch: 108%; font-weight: 700; font-size: 18px; }
+.calc-pension .pn-exenta { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta-2); }
+.calc-pension .pn-exenta input { accent-color: var(--marca); margin: 0; width: 18px; height: 18px; }
+.calc-pension .pn-enlace a { font-weight: 600; }
+.enlaces-importes { line-height: 2; }
+.lista-terr-pension { padding-left: 0; list-style: none; }
+.lista-terr-pension li { padding: 6px 0; border-bottom: 1px solid var(--linea); }
+@media (max-width: 720px) {
+  .calc-pension .pn-form { grid-template-columns: minmax(0, 1fr) auto; }
+  .calc-pension .pn-terr, .calc-pension .pn-edad { grid-column: span 1; }
+}
+@media (max-width: 420px) {
+  .calc-pension .pn-form { grid-template-columns: minmax(0, 1fr); }
+}

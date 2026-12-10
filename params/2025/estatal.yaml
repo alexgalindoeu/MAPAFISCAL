@@ -563,3 +563,26 @@ cotizaciones_trabajador:
       - { hasta: 5400.45, tipo: 0.0015 }   # hasta el 10 % por encima: 0,92 % (0,77 % empresa)
       - { hasta: 7364.25, tipo: 0.0017 }   # del 10 % al 50 %: 1,00 % (0,83 % empresa)
       - { hasta: .inf,    tipo: 0.0019 }   # más del 50 %: 1,17 % (0,98 % empresa)
+
+# -----------------------------------------------------------------------------
+# PENSIONES PÚBLICAS (jubilación, viudedad…): pensión bruta → neta
+# -----------------------------------------------------------------------------
+# Rendimiento del trabajo del art. 17.2.a).1.ª LIRPF: el motor la liquida como un sueldo
+# sin cotizaciones del perceptor (pension_neta() en R/15_sueldo_neto.R). Las exentas del
+# art. 7.f) LIRPF (incapacidad permanente absoluta y gran invalidez) no tributan.
+pensiones:
+  norma: "Arts. 17.2.a).1.ª y 7.f) LIRPF (Ley 35/2006)"
+  fuente: "BOE-A-2006-20764, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764)"
+  estado: confirmado
+  pagas_admitidas: [12, 14]          # presentación: el bruto anual se reparte en 12 o 14 pagas
+  # Retención en la paga (arts. 80.1.b), 81 y siguientes RIRPF): no se calcula todavía.
+  retencion:
+    norma: "Arts. 80.1.b) y 81 a 86 RIRPF (RD 439/2007)"
+    fuente: "BOE-A-2007-6820, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820)"
+    estado: pendiente                # procedimiento de retención no modelado: la web da el IRPF «en la Renta»
+  # MEI a cargo del pensionista: no verificado con fuente oficial; el motor no lo aplica.
+  mei_pensionistas:
+    norma: "Art. 127 bis LGSS (RDLeg 8/2015)"
+    fuente: "BOE-A-2015-11430, texto consolidado (https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430); Orden PJC/297/2026 (BOE-A-2026-7296)"
+    estado: pendiente
+    aplica: false

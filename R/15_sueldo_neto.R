@@ -83,3 +83,35 @@ sueldo_neto <- function(bruto_anual, territorio, ejercicio = 2025, edad = 40, hi
   list(bruto = bruto_anual, cotizaciones = cot, irpf = irpf,
        neto = red2(bruto_anual - cot - irpf), liquidacion = liq)
 }
+
+#' Pensión pública neta anual (jubilación, viudedad…) tras la declaración.
+#'
+#' La pensión es rendimiento del trabajo (art. 17.2.a).1.ª LIRPF): se liquida como un
+#' sueldo sin cotizaciones del perceptor, con la marca `pension_jubilacion` del motor.
+#' neto = bruto − IRPF del año (cuota resultante menos deducciones de la cuota diferencial),
+#' es decir, lo que cuesta la pensión «en la Renta»; la retención de la paga es un anticipo
+#' de ese mismo impuesto y no se calcula (bloque `pensiones$retencion`, pendiente). El MEI
+#' de pensionistas solo se aplicaría con `pensiones$mei_pensionistas$aplica` (hoy, false).
+#' Una pensión exenta (art. 7.f) LIRPF) no tributa: neto = bruto.
+#' Espejo: irpfsim.pensionNeta (web/js/irpfsim.js).
+#' @param pagas 12 o 14 (solo reparte el neto anual en pagas)
+pension_neta <- function(bruto_anual, territorio, ejercicio = 2026, edad = 65, pagas = 14,
+                         exenta = FALSE) {
+  P <- cargar_parametros(territorio, ejercicio)
+  pe <- P$estatal$pensiones
+  if (is.null(pe)) stop("irpfsim: faltan los parámetros `pensiones`.", call. = FALSE)
+  if (!(pagas %in% unlist(pe$pagas_admitidas)))
+    stop("irpfsim: número de pagas no admitido: ", pagas, call. = FALSE)
+  if (isTRUE(pe$mei_pensionistas$aplica))
+    stop("irpfsim: el MEI de pensionistas no está modelado.", call. = FALSE)
+  base <- if (isTRUE(exenta) || bruto_anual <= 0) 0 else bruto_anual
+  d1 <- persona("d1", "declarante", edad,
+                trabajo = if (base > 0) list(dinerarias = base, cotizaciones_ss = 0, pension_jubilacion = TRUE) else NULL)
+  h <- nuevo_hogar("pension", territorio, list(d1), ejercicio, tipo_unidad_familiar = "ninguna")
+  liq <- liquidar(h, P)
+  irpf <- red2(liq$cuota_resultante_autoliquidacion - (liq$deducciones_cuota_diferencial$total %||% 0))
+  neto <- red2(bruto_anual - irpf)
+  list(bruto = bruto_anual, irpf = irpf, neto = neto, pagas = pagas,
+       bruto_paga = red2(bruto_anual / pagas), neto_paga = red2(neto / pagas),
+       liquidacion = liq)
+}
