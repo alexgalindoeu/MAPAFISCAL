@@ -1,0 +1,103 @@
+{
+  "id": "rescate-plan-pensiones-hacienda",
+  "seccion": "campana",
+  "titulo": "Rescatar el plan de pensiones: cuánto te queda después de Hacienda",
+  "titulo_seo": "Rescatar el plan de pensiones: cuánto tributa y cuánto te queda (2026)",
+  "descripcion": "Lo cobrado del plan es rendimiento del trabajo y paga IRPF en tu comunidad. Con 60.000 € en el plan, Hacienda se lleva de 16.333 € en Madrid a 17.749 € en Extremadura si rescatas de una vez. Calcula tu caso en /rescate-plan-pensiones/.",
+  "entradilla": "Lo que sacas del plan se suma a tus demás ingresos y paga IRPF como el sueldo. La forma de cobrarlo —de una vez, como renta o mixta— cambia la factura: en un ejemplo de 60.000 €, la diferencia entre territorios supera los 1.400 €.",
+  "respuesta_corta": "El rescate tributa como rendimiento del trabajo (art. 17.2.a).3.º de la Ley del IRPF): se suma a tus otros ingresos del año. Lo aportado hasta el 31-12-2006 tiene una reducción del 40 % si se cobra en forma de capital y en plazo (disposición transitoria 12.ª). Con un plan de 60.000 €, la mitad aportada antes de 2007 y una pensión de 15.000 €, el IRPF extra va de 16.333 € en Madrid a 17.749 € en Extremadura rescatando de una vez.",
+  "fecha": "2026-12-11",
+  "lectura_min": 4,
+  "fuente": "Ley 35/2006 del IRPF, art. 17.2.a).3.º y disposición transitoria 12.ª (BOE)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "El dinero acumulado en un plan de pensiones no ha pagado todavía IRPF: las aportaciones redujeron la base imponible de los años en que se hizo. La factura llega al rescatarlo. La ley lo trata como rendimiento del trabajo (art. 17.2.a).3.º de la Ley 35/2006): se suma a tu pensión, a tu sueldo o a lo que tengas de otras rentas del año, y tributa según la escala estatal y la de tu comunidad."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La reducción del 40 % de lo aportado antes de 2007"
+    },
+    {
+      "tipo": "p",
+      "texto": "Hay una rebaja histórica: lo aportado hasta el 31 de diciembre de 2006 tributa solo por el 60 % de su importe si se cobra en forma de capital, es decir, de una vez, y dentro del plazo de la disposición transitoria 12.ª de la Ley del IRPF. Si te jubilaste desde 2015, ese año o los dos siguientes; entre 2011 y 2014, hasta el final del octavo año siguiente. Lo aportado desde 2007 no tiene reducción, y cobrar el plan como renta tampoco la aprovecha."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La herramienta que calcula el rescate"
+    },
+    {
+      "tipo": "p",
+      "texto": "La página /rescate-plan-pensiones/ de Mapafiscal compara las tres formas de cobrarlo —de una vez, mixta y como renta, en los plazos que elijas— y muestra cuánto sube el IRPF en cada una, en tu comunidad y con tus aportaciones reales antes y después de 2007. Marca además si sigues dentro del plazo para la reducción del 40 %, que es lo que decide muchas veces la opción ganadora."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un ejemplo: rescatar 60.000 €"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con el motor de Mapafiscal (renta 2026): un plan de 60.000 €, con 30.000 € aportados hasta 2006 y 30.000 € desde entonces, una pensión pública de 15.000 € al año, 65 años, jubilación en 2026 y tributación individual. El IRPF extra por el rescate, sumado todos los años:"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "IRPF extra por rescatar 60.000 € (la mitad aportada antes de 2007), con una pensión de 15.000 €",
+      "cabecera": [
+        "Territorio",
+        "De una vez",
+        "Mixto (5 años)",
+        "Renta (5 años)",
+        "Te quedas con la mejor opción"
+      ],
+      "filas": [
+        [
+          "Comunidad de Madrid",
+          "16.333 €",
+          "17.404 €",
+          "20.460 €",
+          "43.667 € (de una vez)"
+        ],
+        [
+          "Andalucía",
+          "17.010 €",
+          "18.543 €",
+          "21.621 €",
+          "42.990 € (de una vez)"
+        ],
+        [
+          "Extremadura",
+          "17.749 €",
+          "17.870 €",
+          "20.888 €",
+          "42.251 € (de una vez)"
+        ]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "En los tres casos la mejor opción es cobrar de una vez, porque la mitad del plan se aportó antes de 2007 y la reducción del 40 % compensa subir de tipo al concentrar la renta en un solo año. Con poco aportado antes de 2007, en cambio, repartir el cobro en varios años suele salir mejor: por eso conviene calcular el propio caso antes de decidir. En el régimen común, el País Vasco y Navarra tienen reglas forales propias que la herramienta también recoge."
+    },
+    {
+      "tipo": "p",
+      "texto": "No hay retención fija al rescatar: la que aplique la entidad depende de tu base total y la diferencia se ajusta en la declaración. Para el cálculo completo —tu territorio, tus aportaciones, tu edad y tus otras rentas—, la herramienta está en /rescate-plan-pensiones/."
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Cómo tributa el rescate de un plan de pensiones?",
+      "respuesta": "Como rendimiento del trabajo: se suma a tus demás ingresos del año y paga IRPF según la escala general estatal y la de tu comunidad (art. 17.2.a).3.º de la Ley del IRPF)."
+    },
+    {
+      "pregunta": "¿Qué es la reducción del 40 % del plan de pensiones?",
+      "respuesta": "La parte del plan correspondiente a lo aportado hasta el 31-12-2006 tributa solo por el 60 % si se cobra en forma de capital y en plazo (disposición transitoria 12.ª de la Ley del IRPF). Se aplica en un único año; lo aportado desde 2007 no tiene reducción."
+    },
+    {
+      "pregunta": "¿Hasta cuándo puedo aplicar la reducción del 40 %?",
+      "respuesta": "Si te jubilaste desde 2015, en el año de la jubilación o en los dos siguientes. Si fue entre 2011 y 2014, hasta el final del 8.º año siguiente. Si fue antes de 2011, solo hasta 2018."
+    },
+    {
+      "pregunta": "¿Qué conviene más: rescatar de una vez, como renta o mixto?",
+      "respuesta": "Depende de cuánto tengas aportado antes y después de 2007 y de tus otros ingresos. De una vez concentra la renta en un año y sube el tipo, pero aprovecha la reducción del 40 %; repartirlo baja el tipo de cada año."
+    }
+  ]
+}
