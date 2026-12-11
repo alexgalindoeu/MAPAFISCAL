@@ -120,6 +120,52 @@
     c.src = "https://www.clarity.ms/tag/" + encodeURIComponent(cfg.clarity);
     document.head.appendChild(c);
   }
+  // ---- Consentimiento de la medición (GA4 y Clarity) sin la CMP de Google
+  // La CMP certificada de Google solo sale con los anuncios encendidos (anuncios.js). Sin ella,
+  // nadie podía aceptar la analítica y GA4 solo recibía pings sin cookies, que no muestra en sus
+  // informes («Todavía no se han recibido datos»). Con los anuncios apagados, aviso propio:
+  // Aceptar/Rechazar con el mismo peso, 24 meses como máximo (AEPD), y se puede cambiar desde la
+  // política de cookies (botón [data-cookies-analitica]).
+  const CONSENT_AN = "mapafiscal.consentimientoAnalitica", CONSENT_MS = 24 * 30 * 24 * 3600 * 1000;
+  const conCmpGoogle = !!cfg.anuncios && (cfg.consentimiento || "google") === "google";
+  function leerAn() {
+    try { const v = JSON.parse(localStorage.getItem(CONSENT_AN) || "null"); if (v && Date.now() - v.t < CONSENT_MS) return v.si; } catch (e) { /* se vuelve a preguntar */ }
+    return null;
+  }
+  function concederAn() {
+    if (ga && typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "granted" });
+    if (cl && typeof window.clarity === "function") window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+  }
+  function avisoAn() {
+    const a = document.createElement("div");
+    a.className = "aviso-cookies";
+    a.setAttribute("role", "region");
+    a.setAttribute("aria-label", "Cookies de medición");
+    a.innerHTML = '<p>¿Nos dejas usar cookies de medición (Google Analytics y Microsoft Clarity) para saber qué partes de Mapafiscal se usan y mejorarlas? Nunca guardan los datos de tus cálculos. La web funciona igual si rechazas. <a href="/legal/cookies.html#analitica-google">Más información</a></p>' +
+      '<div class="aviso-cookies-botones"><button type="button" class="btn btn-sec btn-sm" data-an="no">Rechazar</button>' +
+      '<button type="button" class="btn btn-sec btn-sm" data-an="si">Aceptar</button></div>';
+    a.addEventListener("click", e => {
+      const b = e.target.closest("[data-an]"); if (!b) return;
+      const si = b.dataset.an === "si";
+      try { localStorage.setItem(CONSENT_AN, JSON.stringify({ si, t: Date.now() })); } catch (x) { /* sin almacenamiento */ }
+      a.hidden = true;
+      if (si) concederAn();
+    });
+    document.body.appendChild(a);
+  }
+  if ((ga || cl) && !conCmpGoogle) {
+    const previo = leerAn();
+    if (previo === true) concederAn();
+    else if (previo === null) {
+      if (document.body) avisoAn(); else document.addEventListener("DOMContentLoaded", avisoAn);
+    }
+    // «Cambiar mi elección» en la política de cookies: borra la elección y vuelve a preguntar.
+    document.addEventListener("click", e => {
+      if (!e.target.closest || !e.target.closest("[data-cookies-analitica]")) return;
+      try { localStorage.removeItem(CONSENT_AN); } catch (x) { /* nada */ }
+      location.reload();
+    });
+  }
   function enviarCL(datos) {
     if (!cl || !datos.event || typeof window.clarity !== "function") return;
     // Clarity no admite «/» con sentido en el nombre: el evento va hasta la primera barra.

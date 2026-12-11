@@ -1976,6 +1976,8 @@
   if (brutoDeHash() != null) formulario.estado.personas.d1.salario = brutoDeHash();
   if (!GESTOR) $("btn-guardar-cliente").hidden = true;
   pintarHijos(); pintarGastosTerritorio(); recalcular(); marcarPestanaClientes(); mostrarVista({ moverFoco: Boolean(vistaDeHash()) });
+  // a partir de aquí, los cambios de vista sí entran con animación (ver .vistas-animadas en el CSS)
+  requestAnimationFrame(() => document.documentElement.classList.add("vistas-animadas"));
   // volver con «atrás» desde otra página: a la misma altura que se dejó
   window.addEventListener("pagehide", guardarScroll);
   try {
