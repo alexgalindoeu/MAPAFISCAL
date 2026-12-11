@@ -1,0 +1,36 @@
+{
+  "id": "subida-3000-neto-bolsillo",
+  "seccion": "motor",
+  "estado": "publicada",
+  "titulo": "Te suben 3.000 €: cuánto llega de verdad a tu bolsillo",
+  "titulo_seo": "Te suben 3.000 € de sueldo: cuánto llega neto a tu bolsillo (2026)",
+  "descripcion": "De una subida bruta de 3.000 €, la Seguridad Social se lleva 195 € y el IRPF entre 780 y 885 € según el territorio: al bolsillo llegan entre 1.919,55 € y 2.025,21 € al año, calculado con el motor de Mapafiscal.",
+  "entradilla": "Una subida de 3.000 € brutos no son 250 € más al mes en la cuenta. Antes pasan la Seguridad Social y el IRPF, y lo que queda depende de dónde vivas: entre el 64 % y el 68 % de la subida llega neto. La herramienta del tipo marginal real lo calcula para cada territorio.",
+  "respuesta_corta": "Con una subida bruta de 3.000 € al año (de 35.000 a 38.000 €, 2026, asalariado sin hijos), la Seguridad Social se lleva 195 € y el IRPF entre 779,79 € (Madrid) y 885,45 € (Cataluña). El neto adicional va de 1.919,55 € en Cataluña a 2.025,21 € en Madrid: de cada 100 € brutos de subida, llegan a tu bolsillo entre 64 y 68 €.",
+  "fecha": "2026-12-15",
+  "lectura_min": 4,
+  "fuente": "Ley 35/2006 del IRPF (BOE-A-2006-20764); cotizaciones del trabajador, art. 6 y disposición adicional 57.ª de la Ley General de la Seguridad Social (RDLeg 8/2015, BOE-A-2015-11724)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    { "tipo": "p", "texto": "La primera sorpresa de cualquier subida es que el bruto no es tuyo entero. En España, el trabajador cotiza con un tipo que en 2026 ronda el 6,5 % del sueldo para un contrato indefinido (contingencias comunes, desempleo, formación profesional y MEI), de modo que de los 3.000 € nuevos, 195 € se van en Seguridad Social antes de tocar el impuesto. Sobre los 2.805 € restantes actúa el IRPF, y no al tipo medio: los 2.805 € se apilan encima de tu renta y tributan al tipo marginal, el del último tramo." },
+    { "tipo": "h2", "texto": "Los mismos 3.000 €, cinco bolsillos distintos" },
+    { "tipo": "p", "texto": "La herramienta del tipo marginal real de Mapafiscal muestra cuánto te queda de cada 100 € brutos más en cada punto de la escala. Aplicada a una subida de 3.000 € —de 35.000 a 38.000 € brutos al año, asalariado de 40 años, sin hijos y con un solo pagador—, el resultado en 2026 es este:" },
+    { "tipo": "tabla", "titulo": "Subida bruta de 3.000 € (35.000 → 38.000 €): neto adicional en 2026", "cabecera": ["Territorio", "Neto con 35.000 €", "Neto con 38.000 €", "Te queda de la subida"], "filas": [
+      ["Comunidad de Madrid", "26.827,33 €", "28.852,54 €", "2.025,21 €"],
+      ["Bizkaia", "26.921,00 €", "28.940,60 €", "2.019,60 €"],
+      ["Comunidad Foral de Navarra", "26.683,37 €", "28.692,37 €", "2.009,00 €"],
+      ["Andalucía", "26.460,05 €", "28.423,55 €", "1.963,50 €"],
+      ["Cataluña", "26.317,00 €", "28.236,55 €", "1.919,55 €"]
+    ] },
+    { "tipo": "p", "texto": "La cotización de 195 € es la misma en toda España, pero el IRPF de la subida varía con la escala autonómica: 779,79 € en Madrid y 885,45 € en Cataluña. En total, el territorio decide más de 100 € al año sobre la misma subida, y en todos los casos Hacienda y la Seguridad Social se llevan entre un tercio y el 36 % de los 3.000 €." },
+    { "tipo": "h2", "texto": "Por qué el tipo marginal y no el tipo medio" },
+    { "tipo": "p", "texto": "Con 35.000 € brutos, el tipo medio sobre el bruto va del 16,85 % en Madrid al 18,31 % en Cataluña, pero nadie paga su renta entera al tipo medio: cada euro paga el tipo del tramo en el que cae. La subida entera cae en los tramos altos de tu escala, entre el 24 % y el 30 % efectivo una vez descontada la Seguridad Social. Por eso la página del tipo marginal real dibuja, territorio a territorio, la curva de lo que queda de cada 100 € brutos más, con sus saltos en los cambios de tramo, y señala los puntos de la escala donde una subida se nota menos." },
+    { "tipo": "h2", "texto": "Compruébalo con tu sueldo" },
+    { "tipo": "p", "texto": "La herramienta acepta cualquier sueldo y territorio, y convierte la pregunta «¿cuánto subo de verdad?» en un número: el neto adicional al año y lo que queda de cada 100 € más. Está en /tipo-marginal-real/, con el mismo motor que la calculadora del sitio." }
+  ],
+  "faq": [
+    { "pregunta": "¿Cuánto queda neto de una subida de 3.000 €?", "respuesta": "En 2026, con 35.000 € brutos y sin hijos, entre 1.919,55 € (Cataluña) y 2.025,21 € (Madrid) al año: la Seguridad Social se lleva 195 € y el IRPF el resto, al tipo marginal." },
+    { "pregunta": "¿Por qué la subida tributa más que mi sueldo medio?", "respuesta": "Porque tributa al tipo marginal, el del último tramo de la escala, no al tipo medio de toda tu renta." },
+    { "pregunta": "¿Dónde se nota más una subida?", "respuesta": "Depende del nivel de renta: en cada punto de la escala el tipo marginal cambia, y la herramienta del tipo marginal real lo muestra para los 19 territorios." }
+  ]
+}

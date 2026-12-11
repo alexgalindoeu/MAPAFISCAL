@@ -1,0 +1,35 @@
+{
+  "id": "comparar-ofertas-neto-territorio",
+  "seccion": "motor",
+  "estado": "publicada",
+  "titulo": "¿Te ofrecen trabajo en otra ciudad? Así se compara lo que de verdad ganarás",
+  "titulo_seo": "Trabajar en otra ciudad: compara el neto real de cada oferta (2026)",
+  "descripcion": "La misma oferta de 35.000 € deja entre 26.317 € netos en Cataluña y 26.921 € en Bizkaia: 604 € al año de diferencia por territorio. Cómo comparar dos ofertas por el neto, con el motor de Mapafiscal.",
+  "entradilla": "Comparar dos ofertas de trabajo por el bruto es comparar mal: la Seguridad Social es la misma en toda España, pero el IRPF cambia con el territorio, y una oferta con menos bruto puede dejar más neto. Con 35.000 €, la diferencia entre comunidades llega a 604 € al año.",
+  "respuesta_corta": "La misma oferta de 35.000 € brutos, 12 pagas, deja en 2026 un neto anual de 26.921 € en Bizkaia, 26.827 € en Madrid, 26.683 € en Navarra y 26.317 € en Cataluña: hasta 604 € de diferencia por territorio. La herramienta de comparar ofertas pone lado a lado bruto, cotizaciones, IRPF y neto de cada una.",
+  "fecha": "2026-12-15",
+  "lectura_min": 4,
+  "fuente": "Ley 35/2006 del IRPF (BOE-A-2006-20764); cotizaciones del trabajador, art. 6 y disposición adicional 57.ª de la Ley General de la Seguridad Social (RDLeg 8/2015, BOE-A-2015-11724)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    { "tipo": "p", "texto": "Una oferta de 35.000 € y otra de 34.000 €: la primera gana, se diría. Pero el bruto es lo que paga la empresa, no lo que llega a la cuenta. De tu bruto se descuentan las cotizaciones del trabajador —iguales en toda España, en torno al 6,5 % con contrato indefinido— y el IRPF, que depende del territorio de residencia: cada comunidad de régimen común aplica su propia escala autonómica, y Álava, Bizkaia, Gipuzkoa y Navarra tienen un impuesto propio. El mismo sueldo cambia de valor al cruzar una frontera autonómica." },
+    { "tipo": "h2", "texto": "La misma oferta, cuatro ciudades" },
+    { "tipo": "p", "texto": "La herramienta de comparar ofertas de Mapafiscal calcula cada oferta por su neto: bruto menos Seguridad Social del trabajador menos IRPF del año, ya liquidado en la renta. Esta es una oferta idéntica de 35.000 € brutos, 12 pagas y sin plan de empleo, para una persona de 35 años, sin hijos y con contrato indefinido, en cuatro territorios:" },
+    { "tipo": "tabla", "titulo": "Oferta de 35.000 € brutos, 12 pagas: neto real por territorio (2026)", "cabecera": ["Territorio", "Seguridad Social", "IRPF del año", "Neto al año", "Neto al mes"], "filas": [
+      ["Bizkaia", "2.275 €", "5.804 €", "26.921 €", "2.243 €"],
+      ["Comunidad de Madrid", "2.275 €", "5.898 €", "26.827 €", "2.236 €"],
+      ["Comunidad Foral de Navarra", "2.275 €", "6.042 €", "26.683 €", "2.224 €"],
+      ["Cataluña", "2.275 €", "6.408 €", "26.317 €", "2.193 €"]
+    ] },
+    { "tipo": "p", "texto": "Bizkaia supera a Madrid por 94 € al año con la misma oferta, y Cataluña se queda 604 € por debajo de Bizkaia: en la escala cataluña, los tramos autonómicos entre 17.500 y 35.000 € de base son más caros. Con 2.193 € frente a 2.243 € al mes, la diferencia se nota en el alquiler: en la mayoría de ciudades, medio mes de piso." },
+    { "tipo": "h2", "texto": "Las pagas y el plan de empleo también cuentan" },
+    { "tipo": "p", "texto": "El número de pagas no cambia el neto anual —el mismo bruto deja el mismo neto, solo se reparte distinto—, pero sí la nómina de cada mes, que es lo que hay que encajar con los gastos. Y si la oferta incluye plan de pensiones de empleo con aportación del trabajador, esa aportación sale de la nómina pero reduce la base del IRPF: la herramienta lo descuenta del neto en mano y calcula cuánto IRPF ahorra. Es el caso de la segunda comparación de la página: 30.000 € en Madrid o 30.000 € en Bizkaia con 1.500 € de plan no dejan el mismo resultado." },
+    { "tipo": "h2", "texto": "Cómo comparar las tuyas" },
+    { "tipo": "p", "texto": "En la herramienta se ponen el bruto, el territorio y las pagas de cada oferta —y la aportación al plan, si la hay—, y la comparación sale lado a lado: cotizaciones, IRPF, neto anual y mensual, tipo medio y diferencia. Además genera un enlace con las dos ofertas para compartirlo, sin que nada se guarde en ningún servidor. Está en /comparar-ofertas/." }
+  ],
+  "faq": [
+    { "pregunta": "¿Cómo comparo dos ofertas de trabajo?", "respuesta": "Por el neto, no por el bruto: bruto menos Seguridad Social del trabajador menos IRPF del año, que cambia con el territorio de residencia." },
+    { "pregunta": "¿Cuánto queda neto de 35.000 € brutos?", "respuesta": "En 2026, con 12 pagas y sin hijos: 26.921 € en Bizkaia, 26.827 € en Madrid, 26.683 € en Navarra y 26.317 € en Cataluña, calculado con el motor de Mapafiscal." },
+    { "pregunta": "¿Importa cobrar en 12 o en 14 pagas?", "respuesta": "No para el neto anual; solo cambia cómo se reparte. Para comparar ofertas, mira el neto al año o el neto al mes en 12 pagas." }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "autonomos-irpf-territorio",
+  "seccion": "autonomos",
+  "estado": "publicada",
+  "titulo": "Autónomos: cuánto IRPF paga según el territorio",
+  "titulo_seo": "Autónomos: cuánto IRPF pagas según el territorio (2026)",
+  "descripcion": "El IRPF de un autónomo con 20.000 € de rendimiento neto va de 2.159,88 € en Navarra a 3.159,25 € en Cataluña: 999 € de diferencia por el lugar de residencia. Tabla calculada con el motor, para los 19 territorios en /autonomos/.",
+  "entradilla": "Dos autónomos con el mismo rendimiento neto no pagan lo mismo: el IRPF cambia con la comunidad o el territorio foral donde residan. Con 20.000 € netos al año, la diferencia entre el territorio más barato y el más caro de los seis comparados se acerca a los 1.000 €.",
+  "respuesta_corta": "Con 20.000 € de rendimiento neto en estimación directa (2026), el IRPF anual va de 2.159,88 € en Navarra a 3.159,25 € en Cataluña, según los datos de la sección de autónomos de Mapafiscal: casi 1.000 € de diferencia solo por el territorio de residencia. La cuota de autónomos (RETA) es la misma en toda España y se resta como gasto antes de aplicar el impuesto.",
+  "fecha": "2026-12-15",
+  "lectura_min": 4,
+  "fuente": "Ley 35/2006 del IRPF, arts. 27 a 32 (BOE-A-2006-20764); Orden PJC/297/2026, de cotización 2026 (BOE-A-2026-7296); art. 308 de la Ley General de la Seguridad Social (RDLeg 8/2015, BOE-A-2015-11724)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    { "tipo": "p", "texto": "El autónomo que factura 20.000 € netos en Cádiz y el que factura lo mismo en Girona tienen el mismo negocio y una factura fiscal distinta. La razón no es la actividad, sino el IRPF: desde 1997 el impuesto se parte en una mitad estatal, igual para todos, y una mitad autonómica que cada comunidad regula con su escala; Álava, Bizkaia y Gipuzkoa (Concierto Económico, Ley 12/2002) y Navarra (Convenio, Ley 28/1990) aplican además un impuesto propio y completo." },
+    { "tipo": "h2", "texto": "El mismo rendimiento, seis resultados" },
+    { "tipo": "p", "texto": "La sección de autónomos de Mapafiscal calcula el IRPF de un autónomo en estimación directa (art. 32 de la Ley del IRPF) para los 19 territorios fiscales, con rendimientos netos de 20.000, 30.000 y 45.000 €. Este es el caso de 20.000 € netos al año —ingresos menos gastos deducibles, incluida la cuota de autónomos—, para una persona de 40 años sin hijos ni otras rentas, en seis territorios de referencia:" },
+    { "tipo": "tabla", "titulo": "IRPF anual de un autónomo con 20.000 € de rendimiento neto (2026)", "cabecera": ["Territorio", "IRPF del año"], "filas": [
+      ["Comunidad Foral de Navarra", "2.159,88 €"],
+      ["Comunidad de Madrid", "2.922,12 €"],
+      ["Comunitat Valenciana", "3.016,26 €"],
+      ["Bizkaia", "3.081,00 €"],
+      ["Andalucía", "3.086,45 €"],
+      ["Cataluña", "3.159,25 €"]
+    ] },
+    { "tipo": "p", "texto": "Entre Navarra y Cataluña median 999,37 €, un 46 % más de impuesto por el mismo rendimiento. En la página de cada territorio, la cifra viene acompañada de su puesto entre los 19: lo que para un asalariado es una comparativa de sueldos, para el autónomo se traduce en el precio de residir en un lugar u otro sin mover el negocio." },
+    { "tipo": "h2", "texto": "La cuota de autónomos cuenta antes" },
+    { "tipo": "p", "texto": "Antes de llegar al IRPF está la cotización. Desde 2023 la cuota del RETA depende de los rendimientos netos reales (art. 308 de la Ley General de la Seguridad Social): con 20.000 € de rendimiento al año corresponde la tabla general, tramo 3, con una base mínima que deja la cuota en 3.631,80 € anuales (Orden PJC/297/2026). Esa cuota no es un impuesto, pero sí un gasto deducible de la actividad (art. 28.1 de la Ley del IRPF): se resta de los ingresos antes de calcular el rendimiento neto que tributa." },
+    { "tipo": "h2", "texto": "Cómo comprobarlo con tu cifra" },
+    { "tipo": "p", "texto": "La herramienta de la sección de autónomos recorre el cálculo paso a paso —rendimiento neto, reducciones por inicio de actividad, pagos fraccionados del modelo 130 y retenciones de las facturas— y muestra el IRPF en tu territorio con el mismo motor que la calculadora. Las tablas completas de los 19 territorios, con el ranking para 20.000, 30.000 y 45.000 €, están en /autonomos/." }
+  ],
+  "faq": [
+    { "pregunta": "¿Cuánto IRPF paga un autónomo con 20.000 € netos?", "respuesta": "Depende del territorio: en 2026, de 2.159,88 € en Navarra a 3.159,25 € en Cataluña entre los seis territorios comparados; la tabla completa de los 19 está en la sección de autónomos de Mapafiscal." },
+    { "pregunta": "¿La cuota de autónomos desgrava en el IRPF?", "respuesta": "No desgrava: es un gasto deducible de la actividad (art. 28.1 de la Ley del IRPF). Se resta de los ingresos para calcular el rendimiento neto, y solo ese rendimiento tributa." },
+    { "pregunta": "¿Por qué Navarra y Bizkaia salen distintos si la cuota de autónomos es la misma?", "respuesta": "Porque el IRPF es distinto: los territorios forales regulan el impuesto completo (Concierto y Convenio), con su propia escala, mínimos y deducciones." }
+  ]
+}

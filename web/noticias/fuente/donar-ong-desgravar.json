@@ -1,0 +1,34 @@
+{
+  "id": "donar-ong-desgravar",
+  "seccion": "normas",
+  "estado": "publicada",
+  "titulo": "Donar: qué ONG desgravan y cuánto te devuelve Hacienda",
+  "titulo_seo": "Donar a ONG: cuánto desgrava en la renta y qué entidades lo permiten (2026)",
+  "descripcion": "Solo desgravan las entidades acogidas a la Ley 49/2002: el 80 % de los primeros 250 € y el 40 % del resto. Donar 500 € puntual te devuelve 300 € en la renta; si repites tres años, 312,50 €.",
+  "entradilla": "No toda donación desgrava: hace falta que la entidad esté acogida a la Ley 49/2002 de mecenazgo y que tengas el certificado. Con los porcentajes vigentes, Hacienda devuelve el 80 % de los primeros 250 € donados en el año, y la página de donar y desgravar lista ONG reales con la prueba de que cumplen.",
+  "respuesta_corta": "Desgravan las entidades de la Ley 49/2002: deduces el 80 % de los primeros 250 € donados al año y el 40 % del resto (45 % si repites tres años seguidos con la misma entidad). Donar 200 € te devuelve 160 € en la renta; donar 500 €, 300 € puntual o 312,50 € recurrente. La lista de ONG está en /donar-y-desgravar/.",
+  "fecha": "2026-12-15",
+  "lectura_min": 4,
+  "fuente": "Ley 49/2002 de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo, arts. 17 a 19 (BOE-A-2002-25039); art. 19 modificado por el RDL 6/2023; art. 68.3 y 69.1 de la Ley 35/2006 del IRPF (BOE-A-2006-20764)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-25039",
+  "cuerpo": [
+    { "tipo": "p", "texto": "El rótulo «tu donación desgrava» aparece en muchas campañas, pero la ley es estricta: solo se deducen los donativos a entidades acogidas al régimen especial de la Ley 49/2002 de mecenazgo —fundaciones, asociaciones declaradas de utilidad pública, ONG de desarrollo con esas formas y otras entidades inscritas—, y solo si donas en los términos del artículo 17, pides el certificado del artículo 18 y das tu NIF. Una donación a una plataforma de crowdfounding, a un club o a un particular no desgrava, por loable que sea la causa." },
+    { "tipo": "h2", "texto": "Cuánto devuelve Hacienda" },
+    { "tipo": "p", "texto": "El artículo 19 de la Ley 49/2002, en su redacción vigente, fija la deducción en el 80 % de los primeros 250 € donados en el año y el 40 % del resto. Si donas tres años seguidos un importe igual o mayor a la misma entidad, ese resto sube al 45 %. Con la herramienta de donar y desgravar de Mapafiscal, que aplica estos porcentajes de sus parámetros normativos verificados, el desglose queda así:" },
+    { "tipo": "tabla", "titulo": "Deducción por donativos a entidades de la Ley 49/2002 (2026)", "cabecera": ["Donativo en el año", "Deducción", "Te cuesta de verdad"], "filas": [
+      ["200 € (puntual)", "160,00 €", "40,00 €"],
+      ["500 € (puntual)", "300,00 €", "200,00 €"],
+      ["500 € (recurrente, tres años)", "312,50 €", "187,50 €"]
+    ] },
+    { "tipo": "p", "texto": "El cálculo, verificado con el motor de Mapafiscal en un caso de referencia (asalariado con 35.000 € brutos en Madrid, con cuota suficiente), cuadra con la norma: con 200 € donados, el 80 % íntegro; con 500 €, 200 € del primer tramo más el 40 % de los 250 € restantes. La deducción se aplica en la cuota del IRPF del año en que donas —hasta el 31 de diciembre—, con un límite conjunto del 10 % de la base liquidable (art. 69.1 de la Ley del IRPF)." },
+    { "tipo": "h2", "texto": "Cuotas de socio, Iglesia y territorios forales" },
+    { "tipo": "p", "texto": "Las cuotas de socio o colaborador son donativos a efectos de la ley, así que quien mantiene su aportación tres años seguidos mejora su porcentaje sin hacer nada. La Iglesia Católica y las entidades que la sustituyen tienen un tratamiento propio, distinto del 80/40 de la Ley 49/2002. Y en País Vasco y Navarra los porcentajes son otros, porque regulan su propio impuesto: la herramienta lo refleja al elegir el territorio." },
+    { "tipo": "h2", "texto": "Cómo elegir entidad" },
+    { "tipo": "p", "texto": "La página de donar y desgravar reúne entidades conocidas agrupadas por causa —infancia, salud, alimentación, medio ambiente, animales, cooperación, discapacidad, mayores—, con el enlace directo a su formulario de donación y, en cada ficha, la prueba de que cumplen la Ley 49/2002: su inscripción en un registro oficial o, si no existe, su propia declaración. Ninguna de ellas paga por aparecer." }
+  ],
+  "faq": [
+    { "pregunta": "¿Qué ONG desgravan en la renta?", "respuesta": "Las acogidas a la Ley 49/2002 de mecenazgo: fundaciones, asociaciones de utilidad pública y otras entidades inscritas. La página de donar y desgravar las lista con la prueba oficial o de la propia entidad." },
+    { "pregunta": "¿Cuánto me devuelve Hacienda si dono 500 €?", "respuesta": "300 € en la renta si la donación es puntual (80 % de los primeros 250 € y 40 % del resto); 312,50 € si es el tercer año seguido con la misma entidad, porque el resto sube al 45 %." },
+    { "pregunta": "¿Hasta cuándo puedo donar para que cuente?", "respuesta": "Hasta el 31 de diciembre: el donativo desgrava en la declaración del año en que se hace, siempre con certificado y NIF." }
+  ]
+}
