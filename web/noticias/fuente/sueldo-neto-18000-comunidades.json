@@ -1,0 +1,157 @@
+{
+  "id": "sueldo-neto-18000-comunidades",
+  "seccion": "motor",
+  "titulo": "18.000 € brutos: cuánto queda al mes en cada comunidad",
+  "titulo_seo": "Sueldo neto de 18.000 € brutos: cuánto queda al mes en cada comunidad (2026)",
+  "descripcion": "Con 18.000 € brutos al año, el neto va de 16.295 € en Madrid a 16.129 € en los territorios forales vascos: al mes, 1.358 € frente a 1.344 €. Tabla completa y calculadora en /sueldo-neto/18000/.",
+  "entradilla": "El mismo bruto deja un neto distinto según dónde vivas, porque el IRPF tiene una mitad autonómica. Con 18.000 € al año, la diferencia entre el territorio que más deja y el que menos es de 166 € al año: poco para el bolsillo, pero el mapa de cómo grava cada comunidad.",
+  "respuesta_corta": "Con 18.000 € brutos al año (40 años, sin hijos, contrato indefinido, renta 2026), el neto anual va de 16.295 € en Madrid a 16.129 € en Bizkaia, Gipuzkoa y Araba/Álava: 166 € de diferencia. En 12 pagas son 1.358 € netos al mes en Madrid y 1.344 € en los forales vascos. La tabla completa de los 19 territorios está en /sueldo-neto/18000/.",
+  "fecha": "2026-12-11",
+  "lectura_min": 4,
+  "fuente": "Ley 35/2006 del IRPF y normas autonómicas y forales del IRPF, aplicadas por el motor de Mapafiscal (renta 2026)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La sección /sueldo-neto/ de Mapafiscal traduce cualquier bruto anual —de 14.400 € a 150.000 €— a neto por paga en los 19 territorios del IRPF, en 12 y en 14 pagas, con la Seguridad Social y el IRPF desglosados. Cada importe tiene su página, y la de 18.000 € brutos —uno de los sueldos más frecuentes de las búsquedas— sirve para ver de un vistazo el mapa fiscal español."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El mismo sueldo, trece netos distintos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Estos son los territorios con página indexada para 18.000 € brutos, ordenados del neto más alto al más bajo, con las cifras del motor (renta 2026; 40 años, sin hijos, contrato indefinido, sin otras rentas ni deducciones):"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Neto de 18.000 € brutos al año, por territorio (renta 2026)",
+      "cabecera": [
+        "Territorio",
+        "Neto al año",
+        "12 pagas",
+        "14 pagas",
+        "IRPF del año"
+      ],
+      "filas": [
+        [
+          "Comunidad de Madrid",
+          "16.295 €",
+          "1.358 €",
+          "1.164 €",
+          "535 €"
+        ],
+        [
+          "Comunitat Valenciana",
+          "16.293 €",
+          "1.358 €",
+          "1.164 €",
+          "537 €"
+        ],
+        [
+          "Galicia",
+          "16.255 €",
+          "1.355 €",
+          "1.161 €",
+          "575 €"
+        ],
+        [
+          "Canarias",
+          "16.238 €",
+          "1.353 €",
+          "1.160 €",
+          "592 €"
+        ],
+        [
+          "Castilla y León",
+          "16.233 €",
+          "1.353 €",
+          "1.160 €",
+          "597 €"
+        ],
+        [
+          "Andalucía",
+          "16.229 €",
+          "1.352 €",
+          "1.159 €",
+          "601 €"
+        ],
+        [
+          "Cataluña",
+          "16.206 €",
+          "1.351 €",
+          "1.158 €",
+          "624 €"
+        ],
+        [
+          "Región de Murcia",
+          "16.206 €",
+          "1.351 €",
+          "1.158 €",
+          "624 €"
+        ],
+        [
+          "Aragón",
+          "16.206 €",
+          "1.351 €",
+          "1.158 €",
+          "624 €"
+        ],
+        [
+          "Castilla-La Mancha",
+          "16.206 €",
+          "1.351 €",
+          "1.158 €",
+          "624 €"
+        ],
+        [
+          "Bizkaia",
+          "16.129 €",
+          "1.344 €",
+          "1.152 €",
+          "701 €"
+        ],
+        [
+          "Gipuzkoa",
+          "16.129 €",
+          "1.344 €",
+          "1.152 €",
+          "701 €"
+        ],
+        [
+          "Araba/Álava",
+          "16.129 €",
+          "1.344 €",
+          "1.152 €",
+          "701 €"
+        ]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "Con 18.000 € brutos, 1.064 € se van en Seguridad Social en todos los territorios (la cotización no depende de la comunidad) y el IRPF va de 535 € en Madrid a 701 € en los tres territorios forales vascos. Al mes, en 12 pagas, la diferencia entre el mejor y el peor territorio es de 14 €; al año, de 166 €. No es una fortuna, pero explica por qué el mismo anuncio de empleo paga distinto según el destino."
+    },
+    {
+      "tipo": "p",
+      "texto": "En los niveles bajos de renta las diferencias son pequeñas porque el mínimo del contribuyente y las escalas autonómicas protegen parecido en todas partes: el tipo medio de IRPF se mueve entre el 3,0 % y el 3,9 %. Con sueldos más altos el mapa se abre. Para cualquier otro importe, la página de cada territorio está en /sueldo-neto/18000/ y desde ahí se enlazan los demás sueldos."
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Cuánto queda neto de 18.000 € brutos al año?",
+      "respuesta": "En Madrid, 16.295 € al año (1.358 € al mes en 12 pagas o 1.164 € en 14 pagas). En el otro extremo, Bizkaia, Gipuzkoa y Araba/Álava dejan 16.129 € (1.344 € al mes en 12 pagas)."
+    },
+    {
+      "pregunta": "¿Por qué el neto cambia según la comunidad?",
+      "respuesta": "Porque la mitad autonómica del IRPF —la escala, el mínimo del contribuyente y las deducciones propias— la fija cada comunidad. La Seguridad Social es la misma en todos los territorios."
+    },
+    {
+      "pregunta": "¿Cuánto se paga de IRPF con 18.000 € brutos?",
+      "respuesta": "Entre 535 € al año en Madrid y 701 € en los territorios forales vascos, en el supuesto de un contribuyente de 40 años, sin hijos y sin otras rentas. El tipo medio queda entre el 3,0 % y el 3,9 %."
+    },
+    {
+      "pregunta": "¿Dónde puedo ver el neto de otros sueldos?",
+      "respuesta": "En mapafiscal.es/sueldo-neto/ hay una página por importe y territorio, de 14.400 € a 150.000 € brutos, con el desglose de Seguridad Social, IRPF y tipo marginal."
+    }
+  ]
+}

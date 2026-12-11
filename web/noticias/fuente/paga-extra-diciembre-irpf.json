@@ -1,0 +1,111 @@
+{
+  "id": "paga-extra-diciembre-irpf",
+  "seccion": "campana",
+  "titulo": "La paga extra de diciembre: por qué cobras menos",
+  "titulo_seo": "Paga extra de diciembre neta: cuánto queda después del IRPF (2026)",
+  "descripcion": "La extra de Navidad no cotiza a la Seguridad Social aparte, pero sí lleva IRPF. Con 30.000 € brutos en 14 pagas, la extra deja 1.814 € netos en Madrid y la nómina de diciembre entera, 3.466 €. Calcula la tuya en /paga-extra-diciembre-neta/.",
+  "entradilla": "La nómina de diciembre suma sueldo y extra, y en el recibo la diferencia se nota: a la paga extra no se le descuenta Seguridad Social, pero sí IRPF, y el resultado queda por debajo del bruto dividido por dos.",
+  "respuesta_corta": "La paga extra no cotiza aparte porque la base de cotización mensual ya prorratea el sueldo anual entre 12 (art. 147 de la Ley General de la Seguridad Social). El IRPF, en cambio, sí se retiene en la extra, con el mismo porcentaje que en las demás pagas. Con 30.000 € brutos en 14 pagas en Madrid, la extra es de 2.143 € brutos y 1.814 € netos (el 15,3 % de IRPF): la nómina de diciembre entera deja 3.466 €.",
+  "fecha": "2026-12-11",
+  "lectura_min": 3,
+  "fuente": "Ley General de la Seguridad Social, art. 147 (RDLeg 8/2015, BOE) y Reglamento del IRPF, arts. 80-86 (RD 439/2007)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cada diciembre llega la nómina más esperada del año y también la que más desconcierta: la suma de sueldo y paga extra no da el doble de lo que se cobra un mes normal. La explicación está en dos tratos distintos que reciben la Seguridad Social y el IRPF dentro de la extra."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Por qué la extra no cotiza aparte"
+    },
+    {
+      "tipo": "p",
+      "texto": "La cotización del trabajador se calcula cada mes sobre una base que ya incluye la parte proporcional de las pagas extra: el sueldo anual dividido entre 12, con su tope máximo (art. 147 de la Ley General de la Seguridad Social). Con 30.000 € brutos anuales, la base mensual es de 2.500 € y la cuota, la misma en los doce meses, también en junio y en diciembre. En el mes de la extra no se descuenta ningún euro más de Seguridad Social: esa es la parte buena."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El IRPF sí se lleva su parte"
+    },
+    {
+      "tipo": "p",
+      "texto": "El IRPF no se prorratea así: la empresa aplica a todas las pagas, extra incluida, el mismo porcentaje de retención, calculado sobre el total del año (arts. 80 a 86 del Reglamento del IRPF). A efectos prácticos, la extra se lleva el tipo medio del IRPF de todo el año. Ojo con un matiz: la retención de la nómina la fija la empresa y no siempre coincide exactamente con lo que al final se paga, y la diferencia se ajusta en la declaración de la renta."
+    },
+    {
+      "tipo": "h2",
+      "texto": "La herramienta que calcula tu extra neta"
+    },
+    {
+      "tipo": "p",
+      "texto": "La página /paga-extra-diciembre-neta/ de Mapafiscal calcula lo que llega a tu cuenta de la extra de diciembre, en tu comunidad y con tu sueldo, en 12 o en 14 pagas, junto con la nómina de diciembre entera. Las tablas de la página comparan la extra neta por territorio para sueldos de 20.000 € a 60.000 €."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Un ejemplo con 30.000 € brutos"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con el motor de Mapafiscal (renta 2026; trabajador de 40 años, sin hijos, contrato indefinido y sin otras rentas), con 30.000 € brutos anuales en 14 pagas. La extra bruta es la misma en todas partes (2.143 €), pero el IRPF cambia con la escala de cada comunidad:"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "La paga extra de diciembre con 30.000 € brutos en 14 pagas (renta 2026)",
+      "cabecera": [
+        "Territorio",
+        "Extra bruta",
+        "Seguridad Social de la extra",
+        "IRPF de la extra",
+        "Extra neta",
+        "Nómina de diciembre"
+      ],
+      "filas": [
+        [
+          "Comunidad de Madrid",
+          "2.143 €",
+          "0 €",
+          "328 €",
+          "1.814 €",
+          "3.466 €"
+        ],
+        [
+          "Canarias",
+          "2.143 €",
+          "0 €",
+          "341 €",
+          "1.802 €",
+          "3.441 €"
+        ],
+        [
+          "Cataluña",
+          "2.143 €",
+          "0 €",
+          "354 €",
+          "1.789 €",
+          "3.415 €"
+        ]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "La nómina de diciembre entera (sueldo más extra) deja 3.466 € netos en Madrid: el mes normal neto, 1.652 €, más la extra neta de 1.814 €. Quien cobre en 12 pagas con la extra prorrateada, en cambio, recibe el mismo neto cada mes: 1.954 € en el ejemplo de Madrid. Para tu caso, la calculadora está en /paga-extra-diciembre-neta/."
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Por qué de la paga extra no se descuenta Seguridad Social?",
+      "respuesta": "Porque la base de cotización mensual ya prorratea el sueldo anual entre 12, de forma que las extras quedan incluidas mes a mes (art. 147 de la Ley General de la Seguridad Social). En el mes de la extra no hay cuota adicional."
+    },
+    {
+      "pregunta": "¿Lleva IRPF la paga extra de Navidad?",
+      "respuesta": "Sí. La empresa retiene el mismo porcentaje que en las demás pagas del año, de modo que la extra soporta el tipo medio de IRPF del año. La diferencia con la retención definitiva se ajusta en la declaración."
+    },
+    {
+      "pregunta": "¿Cuánto queda neto de la paga extra con 30.000 € brutos?",
+      "respuesta": "Con 30.000 € brutos en 14 pagas en Madrid: 2.143 € brutos, 0 € de Seguridad Social y 328 € de IRPF, es decir, 1.814 € netos; la nómina de diciembre entera, 3.466 €."
+    },
+    {
+      "pregunta": "¿Cambia la extra neta según la comunidad?",
+      "respuesta": "Sí, porque el IRPF tiene una mitad autonómica: con el mismo bruto, la extra neta varía entre comunidades, aunque la Seguridad Social de la extra es cero en todas."
+    }
+  ]
+}
