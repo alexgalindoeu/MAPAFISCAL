@@ -1,0 +1,86 @@
+{
+  "id": "donde-se-paga-menos-irpf-ranking-2026",
+  "seccion": "autonomias",
+  "titulo": "Dónde se paga menos IRPF en España: el ranking 2026",
+  "entradilla": "Con el mismo sueldo, el IRPF del año cambia hasta en 413,93 € según la comunidad de residencia. El ranking de Mapafiscal recorre los 19 territorios fiscales con cifras calculadas al céntimo; estos son los cinco primeros y los cinco últimos con 30.000 € brutos.",
+  "fecha": "2026-12-13",
+  "lectura_min": 4,
+  "fuente": "Normativa de los tramos y escalas autonómicas y forales del IRPF 2025 citada en los datos del motor de Mapafiscal: Ley 5/2021 de Andalucía, DL 1/2024 de Cataluña, DL 1/2014 de Illes Balears, DL 1/2010 de Madrid, NF 13/2013 Bizkaia, NF 3/2014 Gipuzkoa, NF 33/2013 Araba y DFL 4/2008 de Navarra (BOE y boletines autonómicos y forales)",
+  "fuente_url": "https://mapafiscal.es/ranking-irpf-comunidades/",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Vivir a un lado u otro de una frontera autonómica puede costar cientos de euros al año en IRPF, con el mismo sueldo y la misma vida. Mapafiscal publica cada año el ranking de los 19 territorios fiscales de España: las 15 comunidades de régimen común, los tres territorios forales del País Vasco y Navarra. El estudio aplica el motor del sitio a la misma persona en los 19 casos: un declarante de 40 años, sin cónyuge ni hijos, con un único sueldo en 12 pagas y la cotización a la Seguridad Social del ejercicio."
+    },
+    {
+      "tipo": "p",
+      "texto": "La herramienta permite ver el ranking con 20.000, 30.000, 50.000 y 80.000 € brutos, junto al tipo medio de cada territorio, y descargar los datos completos en CSV y JSON con licencia Creative Commons."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los cinco primeros y los cinco últimos con 30.000 €"
+    },
+    {
+      "tipo": "p",
+      "texto": "Con 30.000 € brutos al año, la renta de 2025 que se declara en 2026, el IRPF va de 4.546,68 € en Bizkaia, Gipuzkoa y Araba/Álava a 4.960,61 € en Cataluña. La diferencia entre el territorio más barato y el más caro, 413,93 €, es dinero que no desaparece: es la parte autonómica de la cuota, que cada gobierno regional fija en su escala. La parte estatal es la misma en las 15 comunidades de régimen común; solo cambia el tramo autonómico."
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "IRPF de 2025 con 30.000 € brutos: los cinco primeros y los cinco últimos del ranking de 19 territorios",
+      "cabecera": ["Puesto", "Territorio", "IRPF del año", "Tipo medio efectivo"],
+      "filas": [
+        ["1", "Bizkaia", "4.546,68 €", "18,15 %"],
+        ["2", "Gipuzkoa", "4.546,68 €", "18,15 %"],
+        ["3", "Araba/Álava", "4.546,68 €", "18,15 %"],
+        ["4", "Comunidad Foral de Navarra", "4.584,31 €", "16,34 %"],
+        ["5", "Comunidad de Madrid", "4.599,69 €", "17,65 %"],
+        ["15", "Andalucía", "4.864,25 €", "18,67 %"],
+        ["16", "Aragón", "4.881,94 €", "18,74 %"],
+        ["17", "Illes Balears", "4.912,38 €", "18,85 %"],
+        ["18", "Castilla-La Mancha", "4.927,80 €", "18,91 %"],
+        ["19", "Cataluña", "4.960,61 €", "19,04 %"]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "El podio vasco es un empate técnico: los tres territorios del Concierto comparten escala foral en la parte que determina este resultado (art. 23 de las normas forales del IRPF: NF 13/2013 de Bizkaia, NF 3/2014 de Gipuzkoa y NF 33/2013 de Araba). Navarra, con su propio impuesto regulado en el texto refundido aprobado por Decreto Foral Legislativo 4/2008, es cuarta con 30.000 € pese a un tipo medio efectivo más bajo que el de los forales vascos: su escala es más plana."
+    },
+    {
+      "tipo": "h2",
+      "texto": "El ranking se moverá cuando cambie tu sueldo"
+    },
+    {
+      "tipo": "p",
+      "texto": "No hay un territorio barato para todo el mundo. Con 50.000 € brutos, el último puesto ya no es Cataluña sino Extremadura (11.503,70 € frente a los 10.366,20 € de Bizkaia, Gipuzkoa y Araba/Álava: 1.137,50 € de diferencia). Con 80.000 €, Extremadura sigue última con 24.031,44 €, 2.380,16 € más que los territorios vascos (21.651,28 €). Las escalas con más tramos altos pesan más cuanto más se gana."
+    },
+    {
+      "tipo": "cita",
+      "texto": "El puesto en el ranking depende del sueldo: Navarra es el cuarto territorio más barato con 30.000 € brutos y cae puestos a medida que la renta sube."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son simulaciones calculadas con el motor de Mapafiscal, no liquidaciones oficiales: no recogen deducciones autonómicas, vivienda, planes de pensiones ni ninguna circunstancia personal. Para el caso concreto, la herramienta de ranking y la calculadora permiten cambiar el sueldo y el territorio y ver el resultado al céntimo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Herramienta: el ranking completo de los 19 territorios, con los cuatro niveles de sueldo, el tipo medio y los datos descargables, está en mapafiscal.es/ranking-irpf-comunidades/."
+    }
+  ],
+  "titulo_seo": "Dónde se paga menos IRPF en España: el ranking 2026",
+  "descripcion": "El ranking del IRPF en los 19 territorios fiscales de España: los cinco más baratos y los cinco más caros con 30.000 € brutos, calculados al céntimo con el motor de Mapafiscal.",
+  "respuesta_corta": "Con 30.000 € brutos, el IRPF de 2025 más bajo lo pagan Bizkaia, Gipuzkoa y Araba/Álava (4.546,68 €), seguidos de Navarra (4.584,31 €) y Madrid (4.599,69 €); el más alto, Cataluña (4.960,61 €): 413,93 € de diferencia entre el primer y el último puesto del ranking de 19 territorios.",
+  "faq": [
+    {
+      "pregunta": "¿En qué comunidad se paga menos IRPF?",
+      "respuesta": "Con 30.000 € brutos y el supuesto del ranking (declarante de 40 años, sin hijos, un sueldo en 12 pagas), los tres territorios forales vascos, Bizkaia, Gipuzkoa y Araba/Álava, con 4.546,68 € de cuota; les sigue Navarra y después Madrid. El puesto de cada territorio cambia con el nivel de renta."
+    },
+    {
+      "pregunta": "¿Por qué difiere el IRPF entre comunidades?",
+      "respuesta": "En el régimen común, las comunidades gestionan el 50 % del impuesto desde la Ley 22/2009 y fijan su propia escala autonómica; en el País Vasco y Navarra, el Concierto y el Convenio les dan competencia completa sobre el IRPF."
+    },
+    {
+      "pregunta": "¿El ranking sirve para mi caso?",
+      "respuesta": "Como referencia y punto de partida. No incluye deducciones autonómicas ni situaciones familiares: conviene calcular el caso concreto con la calculadora antes de decidir nada."
+    }
+  ]
+}

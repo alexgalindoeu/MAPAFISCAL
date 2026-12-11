@@ -1,0 +1,75 @@
+{
+  "id": "dos-pagadores-regla-1500-euros",
+  "seccion": "normas",
+  "titulo": "Dos pagadores: la regla de los 1.500 € explicada con ejemplos",
+  "entradilla": "Un segundo pagador puede obligarte a declarar aunque cobres menos de 22.000 €. La frontera está en los 1.500 € que te paguen el segundo y siguientes pagadores y en los 15.876 € de rendimientos del trabajo; tres ejemplos lo dejan claro.",
+  "fecha": "2026-12-13",
+  "lectura_min": 4,
+  "fuente": "Ley 35/2006, del IRPF (BOE-A-2006-20764), art. 96, y AEAT Manual Práctico de Renta (¿Quiénes están obligados a presentar declaración?)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Con un solo pagador, la obligación de declarar por rendimientos del trabajo empieza en 22.000 € brutos al año. El artículo 96 de la Ley del IRPF fija el otro límite: si del segundo y siguientes pagadores cobras, sumados, más de 1.500 €, la obligación baja a 15.876 €. Es la regla que más declaraciones obligadas provoca cada campaña, porque la mayoría de los afectados cobra menos de 22.000 €."
+    },
+    {
+      "tipo": "p",
+      "texto": "La razón de la regla es de retenciones: cada pagador calcula sus retenciones como si fuera el único, aplicando entero el mínimo personal y las reducciones. En la declaración se suman los sueldos, el mínimo cuenta una vez y la escala sube de tramo; si el segundo pagador retuvo poco, falta dinero y la declaración sale a pagar."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Tres ejemplos, tres resultados"
+    },
+    {
+      "tipo": "p",
+      "texto": "Todo depende de dos cifras: el total de rendimientos del trabajo y lo que sumen el segundo y siguientes pagadores. El paro cuenta como un pagador más. Estos tres casos cubren las combinaciones más habituales:"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "¿Obliga a declarar un segundo pagador? Ejemplos con la regla del art. 96 LIRPF",
+      "cabecera": ["Caso", "Primer pagador", "Segundo pagador", "Total", "¿Obligado a declarar?"],
+      "filas": [
+        ["A", "18.000 €", "2.000 €", "20.000 €", "Sí: el segundo pasa de 1.500 € y el total supera los 15.876 €"],
+        ["B", "18.600 €", "1.400 €", "20.000 €", "No: el segundo no pasa de 1.500 €, así que rige el límite de 22.000 €"],
+        ["C", "12.000 €", "3.500 €", "15.500 €", "No: el segundo pasa de 1.500 €, pero el total no llega a 15.876 €"]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "Los tres importes del límite son estables: 22.000 € con un pagador, 15.876 € con segundo pagador que pasa de 1.500 €, y el umbral de 1.500 € que activa la reducción. Conviene recordar dos bordes del artículo 96: la obligación también nace por otras rentas (por ejemplo, más de 1.600 € de capital con retención, o 1.000 € de rentas inmobiliarias imputadas), y quien quiera la devolución debe declarar aunque no esté obligado."
+    },
+    {
+      "tipo": "p",
+      "texto": "En el País Vasco y Navarra la obligación de declarar la regula su norma foral propia, con reglas equivalentes pero importes distintos. Y ser obligado no equivale a salir a pagar: con dos pagadores y retenciones bien ajustadas la declaración puede salir a devolver."
+    },
+    {
+      "tipo": "h2",
+      "texto": "¿Cuánto sale a pagar con dos pagadores?"
+    },
+    {
+      "tipo": "p",
+      "texto": "La herramienta de Mapafiscal calcula la declaración con dos pagadores y la diferencia frente a un único pagador, con el IRPF de tu territorio y al céntimo. Sirve tanto para saber si te toca declarar como para anticipar cuánto te pediría Hacienda si el segundo pagador retuvo poco."
+    },
+    {
+      "tipo": "p",
+      "texto": "Herramienta: comprueba tu caso con dos pagadores en mapafiscal.es/dos-pagadores/, con ejemplos de 16.000 a 40.000 € y el cálculo del resultado en tu comunidad."
+    }
+  ],
+  "titulo_seo": "Dos pagadores: la regla de los 1.500 € explicada con ejemplos",
+  "descripcion": "Con un segundo pagador de más de 1.500 €, la obligación de declarar baja de 22.000 € a 15.876 €. Tres ejemplos claros de la regla del art. 96 LIRPF y cuánto sale a pagar.",
+  "respuesta_corta": "Si el segundo y siguientes pagadores te pagan más de 1.500 € en el año, estás obligado a declarar a partir de 15.876 € de rendimientos del trabajo; si no superan los 1.500 €, el límite sigue siendo de 22.000 €. El paro cuenta como un pagador más (art. 96 LIRPF).",
+  "faq": [
+    {
+      "pregunta": "¿El paro cuenta como segundo pagador?",
+      "respuesta": "Sí. El SEPE es un pagador más a efectos del artículo 96 LIRPF: sus pagos se suman a los del segundo y siguientes pagadores para el umbral de 1.500 €."
+    },
+    {
+      "pregunta": "¿Dos empresas de la misma suma los 1.500 €?",
+      "respuesta": "Sí: el umbral se aplica sobre lo que cobres del segundo y siguientes pagadores, sumados, sea cual sea su número."
+    },
+    {
+      "pregunta": "Si no estoy obligado, ¿conviene declarar igual?",
+      "respuesta": "Si te saldría a devolver, sí: la devolución solo llega con la declaración presentada. Si sale a pagar y no estás obligado, no tienes que presentarla."
+    }
+  ]
+}

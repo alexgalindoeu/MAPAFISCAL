@@ -1,0 +1,78 @@
+{
+  "id": "que-cambia-irpf-2025-2026",
+  "seccion": "normas",
+  "titulo": "Qué cambia en tu IRPF entre 2025 y 2026",
+  "entradilla": "La escala estatal no se mueve, pero la deducción del SMI casi se duplica, el MEI sube y la base máxima de cotización crece un 3,9 %. Con 18.000 € brutos en Madrid, la renta de 2026 deja 353 € netos más al año que la de 2025.",
+  "fecha": "2026-12-13",
+  "lectura_min": 5,
+  "fuente": "DA 61.ª LIRPF en la redacción del art. 28 del RDL 5/2026, de 17 de febrero (efectos 1-1-2026; convalidado por Resolución de 18-3-2026, BOE-A-2026-6483); Orden PJC/297/2026, de cotización para 2026 (BOE-A-2026-7296); Orden PJC/178/2025, de cotización para 2025 (BOE-A-2025-3780)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-3810",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La renta de 2025 se presenta en la primavera de 2026 y la de 2026, en 2027. Entre un ejercicio y otro, para un asalariado de régimen común sin hijos, hay tres cambios que afectan al resultado: la deducción por obtención de rendimientos del trabajo (la llamada deducción del SMI), las cotizaciones del trabajador a la Seguridad Social y las escalas autonómicas de las comunidades que las han modificado. La escala estatal, en cambio, se mantiene idéntica: del 9,5 % al 24,5 % en los mismos tramos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Los tres cambios, con sus cifras"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cambios de 2025 a 2026 que coteja el motor de Mapafiscal",
+      "cabecera": ["Concepto", "2025", "2026"],
+      "filas": [
+        ["Deducción por obtención de rendimientos del trabajo (la del SMI), máxima", "340 €", "590,89 €"],
+        ["Rendimiento íntegro hasta el que se cobra la deducción máxima", "16.576 €", "17.094 €"],
+        ["La deducción se anula con un rendimiento íntegro de", "18.276 €", "20.048,45 €"],
+        ["Tipo ordinario de cotización del trabajador (contrato indefinido)", "6,48 %", "6,5 %"],
+        ["MEI (mecanismo de equidad intergeneracional)", "0,13 %", "0,15 %"],
+        ["Base máxima de cotización mensual", "4.909,50 €", "5.101,20 €"]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "La deducción del SMI es la que más se mueve: su máximo pasa de 340 € a 590,89 € y el umbral desde el que desaparece sube de 18.276 € a 20.048,45 € de rendimiento íntegro del trabajo. La regula la disposición adicional 61.ª de la Ley del IRPF, en la redacción dada por el artículo 28 del Real Decreto-ley 5/2026, convalidado por el Congreso en marzo de 2026. Las cotizaciones suben por el MEI, que pasa del 0,13 % al 0,15 %, y porque la base máxima mensual crece de 4.909,50 € a 5.101,20 € (Orden PJC/297/2026)."
+    },
+    {
+      "tipo": "p",
+      "texto": "En lo autonómico, el motor refleja cambios de escala en Extremadura y en la Comunitat Valenciana: la escala valenciana baja todos sus tramos, del 9 % al 8,8 % en el primero y del 29,5 % al 29,35 % en el último, según los datos cotejados de los dos ejercicios. Cantabria y Madrid cambian deducciones autonómicas, no escala."
+    },
+    {
+      "tipo": "h2",
+      "texto": "¿Cuánto se nota en la nómina?"
+    },
+    {
+      "tipo": "p",
+      "texto": "El mismo caso liquidado dos veces, con 18.000 € brutos en Comunidad de Madrid (asalariado de 35 años, sin hijos, contrato indefinido): el IRPF del año baja de 892 € a 535 €, 357 € menos; las cotizaciones suben 4 €, hasta 1.170 €. El neto anual sube de 15.942 € a 16.295 €: 353 € más al año, 29 € al mes en 12 pagas. El efecto es mayor en sueldos bajos porque la deducción del SMI solo actúa por debajo de 20.048,45 € de rendimiento íntegro; con 30.000 € brutos en Comunitat Valenciana, el mismo ejercicio deja 54 € netos más al año (60 € menos de IRPF y 6 € más de cotizaciones)."
+    },
+    {
+      "tipo": "cita",
+      "texto": "Hasta que acaba 2026, sus cifras son una simulación con la normativa aprobada hasta hoy: la declaración de 2026 se presenta en 2027."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son estimaciones calculadas con el motor de Mapafiscal, verificadas con los casos de referencia del sitio, no liquidaciones oficiales. La herramienta permite elegir tu territorio y tu sueldo y ver los dos ejercicios lado a lado, con la partida que cambia en cada uno."
+    },
+    {
+      "tipo": "p",
+      "texto": "Herramienta: compara el IRPF de 2025 y de 2026 con tu sueldo y tu comunidad en mapafiscal.es/irpf-2025-vs-2026/."
+    }
+  ],
+  "titulo_seo": "Qué cambia en tu IRPF entre 2025 y 2026",
+  "descripcion": "Deducción del SMI de 340 € a 590,89 €, MEI al 0,15 % y base máxima de cotización a 5.101,20 €: los cambios del IRPF entre 2025 y 2026 y cuánto cambian tu neto.",
+  "respuesta_corta": "Entre 2025 y 2026 cambian la deducción por obtención de rendimientos del trabajo (de 340 € a 590,89 € de máximo, DA 61.ª LIRPF según el RDL 5/2026), las cotizaciones del trabajador (MEI del 0,13 % al 0,15 %; base máxima mensual de 4.909,50 € a 5.101,20 €) y las escalas de algunas comunidades. La escala estatal no cambia. Con 18.000 € brutos en Madrid, el neto de 2026 sube 353 € al año.",
+  "faq": [
+    {
+      "pregunta": "¿Cuál es la declaración que presento en 2026?",
+      "respuesta": "La renta de 2025, en la campaña de primavera-verano de 2026. La renta de 2026 se declara en 2027 y, hasta que el año acabe, sus cifras son una simulación con la normativa aprobada hasta hoy."
+    },
+    {
+      "pregunta": "¿Cuánto es la deducción del SMI en 2026?",
+      "respuesta": "590,89 € como máximo, con un rendimiento íntegro del trabajo de hasta 17.094 €; se anula a partir de 20.048,45 €. En 2025 eran 340 €, 16.576 € y 18.276 € (DA 61.ª LIRPF)."
+    },
+    {
+      "pregunta": "¿Sube la escala estatal en 2026?",
+      "respuesta": "No: la escala general estatal se mantiene con los mismos tramos y tipos, del 9,5 % al 24,5 %. Lo que cambia son las cotizaciones, la deducción del SMI y las escalas de las comunidades que las han modificado."
+    }
+  ]
+}

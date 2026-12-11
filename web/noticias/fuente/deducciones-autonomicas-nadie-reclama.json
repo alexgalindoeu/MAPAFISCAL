@@ -1,0 +1,74 @@
+{
+  "id": "deducciones-autonomicas-nadie-reclama",
+  "seccion": "normas",
+  "titulo": "Las deducciones autonómicas que casi nadie reclama",
+  "entradilla": "Cada comunidad fija sus propias deducciones de la cuota: desde los 200 € andaluces por cada hijo nacido en el año hasta los 721,70 € de Madrid por nacimiento o adopción. Muchas se pierden porque nadie sabe que existen; estas son seis de ellas, con su norma.",
+  "fecha": "2026-12-13",
+  "lectura_min": 5,
+  "fuente": "Normativa autonómica de las deducciones citada en las fichas de Mapafiscal: art. 11 de la Ley 5/2021 de Andalucía, arts. 4 y 18.1 del DL 1/2010 de Madrid, art. 4.Uno.d) de la Ley 13/1997 valenciana, art. 13 del DL 1/2009 de Canarias, art. 612-1 del DL 1/2024 de Cataluña y art. 5.Tres.1 del DL 1/2011 de Galicia (BOE y boletines autonómicos)",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "La declaración de la renta no acaba en los apartados del formulario estatal. Cada comunidad de régimen común puede crear deducciones propias en la cuota, y las crea: por tener hijos, por familia numerosa, por cuidar de mayores, por alquilar la vivienda habitual o por comprar material escolar. Como casi ninguna aparece en el borrador de Renta, buena parte de los contribuyentes que tendrían derecho no las aplica y, a diferencia de otras ayudas, no se cobran si no se declaran."
+    },
+    {
+      "tipo": "p",
+      "texto": "Mapafiscal mantiene una ficha de deducciones para cada comunidad, con el importe, los requisitos de renta y familia y la norma que respalda cada una. Estas son seis deducciones con importe fijo, tal y como figuran en los datos del motor para la renta de 2025, la que se declara en la campaña de 2026."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Seis deducciones con importe fijo"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Deducciones autonómicas de la renta 2025 con importe fijo (todas restan de la cuota; hay requisitos de renta y de circunstancias)",
+      "cabecera": ["Comunidad", "Deducción", "Importe", "Norma"],
+      "filas": [
+        ["Andalucía", "Por cada hijo nacido o adoptado en el año", "200 €", "Art. 11 Ley 5/2021"],
+        ["Comunidad de Madrid", "Por nacimiento o adopción de hijos", "721,70 €", "Arts. 4 y 18.1 DL 1/2010"],
+        ["Comunitat Valenciana", "Por familia numerosa (categoría general)", "330 €", "Art. 4.Uno.d) Ley 13/1997"],
+        ["Comunitat Valenciana", "Por familia numerosa (categoría especial)", "660 €", "Art. 4.Uno.d) Ley 13/1997"],
+        ["Canarias", "Por familia numerosa (categoría general)", "597 €", "Art. 13 DL 1/2009"],
+        ["Cataluña", "Por nacimiento o adopción de un hijo (300 € en familia monoparental)", "150 €", "Art. 612-1 DL 1/2024"],
+        ["Galicia", "Para familias con dos hijos o hijas", "250 €", "Art. 5.Tres.1 DL 1/2011"]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "Ninguna de estas cifras es un dato provisional en los ficheros del motor: todas provienen de normas en vigor recogidas en las fichas de deducciones, con su referencia normativa al lado. Sí conviene leer los requisitos: casi todas tienen límites de renta (del declarante o de la unidad familiar), y algunas exigen que el hijo haya nacido o sido adoptado dentro del ejercicio, o que la familia figure en el registro de familias numerosas a una fecha concreta."
+    },
+    {
+      "tipo": "cita",
+      "texto": "La deducción que no se declara no se cobra: las autonómicas casi nunca aparecen en el borrador de Renta."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cómo comprobar si te toca alguna"
+    },
+    {
+      "tipo": "p",
+      "texto": "El camino corto: entrar en la ficha de deducciones de tu comunidad, localizar la deducción por situación familiar o de vivienda y revisar los requisitos de renta y de fecha. Si cumples, la deducción se aplica en la casilla de deducción autonómica de la declaración, y en la práctica la mayoría exige presentar la declaración incluso si no estás obligado, para reclamarla. La AEAT admite la rectificación de declaraciones ya presentadas cuando la deducción se descubrió después."
+    },
+    {
+      "tipo": "p",
+      "texto": "Herramienta: las fichas de deducciones de las 19 comunidades y territorios forales están en mapafiscal.es/irpf/, dentro de la página de cada comunidad (sección «Deducciones»), con importe, requisitos y norma para cada una."
+    }
+  ],
+  "titulo_seo": "Las deducciones autonómicas que casi nadie reclama",
+  "descripcion": "Seis deducciones autonómicas del IRPF con importe fijo y su norma: hijos, familia numerosa y más, por comunidad, para la renta de 2025. Muchas no salen en el borrador.",
+  "respuesta_corta": "Cada comunidad fija deducciones propias en la cuota del IRPF que casi nunca aparecen en el borrador: por ejemplo, 200 € de Andalucía por hijo nacido en el año, 721,70 € de Madrid por nacimiento o adopción o 330 € (general) y 660 € (especial) de la Comunitat Valenciana por familia numerosa. Se aplican solo si se declaran.",
+  "faq": [
+    {
+      "pregunta": "¿Salen las deducciones autonómicas en el borrador de Renta?",
+      "respuesta": "Casi nunca. La AEAT aplica de oficio las estatales, pero las autonómicas suelen exigir requisitos que Hacienda no puede comprobar (registros autonómicos, fechas, rentas), así que hay que reclamarlas en la declaración."
+    },
+    {
+      "pregunta": "¿Se puede aplicar una deducción autonómica no reclamada en años anteriores?",
+      "respuesta": "Sí, presentando una solicitud de rectificación de la autoliquidación de esos ejercicios dentro del plazo de prescripción de cuatro años, si cumples los requisitos de aquella ley."
+    },
+    {
+      "pregunta": "¿Las deducciones autonómicas cuentan para la cuota o para la base?",
+      "respuesta": "Para la cuota: restan del impuesto después de aplicar la escala, por lo que su efecto es el importe íntegro de la deducción, no un porcentaje sobre ella."
+    }
+  ]
+}
