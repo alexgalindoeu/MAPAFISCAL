@@ -143,7 +143,7 @@
     a.className = "aviso-cookies";
     a.setAttribute("role", "region");
     a.setAttribute("aria-label", "Cookies");
-    a.innerHTML = '<p>¿Aceptas las cookies? <a href="/legal/cookies.html#analitica-google">Política de cookies</a></p>' +
+    a.innerHTML = '<p>Usamos cookies propias y de terceros para medir el uso de la web. ¿Las aceptas? <a href="/legal/cookies.html#analitica-google">Política de cookies</a></p>' +
       '<div class="aviso-cookies-botones"><button type="button" class="btn btn-sec btn-sm" data-an="no">Rechazar</button>' +
       '<button type="button" class="btn btn-sec btn-sm" data-an="si">Aceptar</button></div>';
     a.addEventListener("click", e => {
