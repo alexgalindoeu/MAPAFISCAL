@@ -786,13 +786,10 @@
   function comprobarCalculos() {
     if (!sb) return Promise.resolve(false);
     if (calculosOk) return calculosOk;
-    // Sin indicios de sesión se pregunta con un fetch directo a PostgREST (la misma petición
-    // que haría supabase-js), para no descargar supabase-js en cada visita a la portada.
-    const consulta = sbReal || hayIndicioSesion() ? sb.from("calculos").select("id").limit(1)
-      : fetch(CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/calculos?select=id&limit=1",
-        { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } })
-        .then(async r => ({ status: r.status, error: r.ok ? null : await r.json().catch(() => ({})) }),
-          error => ({ status: 0, error }));
+    // Sin indicios de sesión no se pregunta: la tabla está desplegada y la RLS respondía 401, que
+    // Chrome anota como error de consola en cada visita (PageSpeed, «Prácticas recomendadas»).
+    if (!sbReal && !hayIndicioSesion()) return (calculosOk = Promise.resolve(true));
+    const consulta = sb.from("calculos").select("id").limit(1);
     calculosOk = consulta
       .then(({ error, status }) => !error || !(status === 404 || error.code === "PGRST205" || error.code === "42P01"))
       .catch(() => false);
@@ -1976,6 +1973,8 @@
   if (brutoDeHash() != null) formulario.estado.personas.d1.salario = brutoDeHash();
   if (!GESTOR) $("btn-guardar-cliente").hidden = true;
   pintarHijos(); pintarGastosTerritorio(); recalcular(); marcarPestanaClientes(); mostrarVista({ moverFoco: Boolean(vistaDeHash()) });
+  // a partir de aquí, los cambios de vista sí entran con animación (ver .vistas-animadas en el CSS)
+  requestAnimationFrame(() => document.documentElement.classList.add("vistas-animadas"));
   // volver con «atrás» desde otra página: a la misma altura que se dejó
   window.addEventListener("pagehide", guardarScroll);
   try {

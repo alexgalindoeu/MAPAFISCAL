@@ -336,22 +336,26 @@
 
   // Las deducciones verificadas (seo_deducciones.json) son de un ejercicio concreto: se usan los
   // parámetros de ese mismo ejercicio aunque el ejercicio por defecto de la web sea otro.
-  Promise.all([datos("datos-params", "datos/params.json"), datos("datos-seo-deducciones", "datos/seo_deducciones.json").catch(() => null)])
-    .then(([p, seo]) => seo && seo.ejercicio && seo.ejercicio !== p.ejercicio
-      ? datos("datos-params-" + seo.ejercicio, "datos/params_" + seo.ejercicio + ".json").then(q => [q, seo], () => [p, seo])
-      : [p, seo])
-    .then(([p, seo]) => {
-    P = p; SEO = seo;
-    const sel = $("dd-territorio"), ts = COMUNES.concat(FORALES).filter(t => P.territorios[t]);
-    sel.innerHTML = ts.map(t => `<option value="${t}">${esc(P.territorios[t].nombre)}</option>`).join("");
-    sel.value = inicial && ts.includes(inicial) ? inicial : "ES-MD";
-    pintarHijos();
-    let t1;
-    $("dd-hijos").addEventListener("change", pintarHijos);
-    $("dd-edades").addEventListener("input", e => { const i = e.target.dataset.edad; if (i != null) edades[+i].edad = Math.max(0, Math.min(30, parseInt(e.target.value, 10) || 0)); });
-    $("dd-form").addEventListener("input", () => { clearTimeout(t1); t1 = setTimeout(pintar, 150); });
-    $("dd-form").addEventListener("change", pintar);
-    document.addEventListener("mapafiscal:vista", e => { if (e.detail && e.detail.vista === "encuentra-deducciones") pintar(); });
-    if (!$("v-encuentra-deducciones").hidden) pintar();
-  }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  // los datos se piden al abrir la herramienta, no al entrar en la portada (MapafiscalUI.alAbrirVista)
+  const alAbrir = (ids, fn) => (window.MapafiscalUI && window.MapafiscalUI.alAbrirVista ? window.MapafiscalUI.alAbrirVista(ids, fn) : fn());
+  alAbrir(["v-encuentra-deducciones"], () => {
+    Promise.all([datos("datos-params", "datos/params.json"), datos("datos-seo-deducciones", "datos/seo_deducciones.json").catch(() => null)])
+      .then(([p, seo]) => seo && seo.ejercicio && seo.ejercicio !== p.ejercicio
+        ? datos("datos-params-" + seo.ejercicio, "datos/params_" + seo.ejercicio + ".json").then(q => [q, seo], () => [p, seo])
+        : [p, seo])
+      .then(([p, seo]) => {
+      P = p; SEO = seo;
+      const sel = $("dd-territorio"), ts = COMUNES.concat(FORALES).filter(t => P.territorios[t]);
+      sel.innerHTML = ts.map(t => `<option value="${t}">${esc(P.territorios[t].nombre)}</option>`).join("");
+      sel.value = inicial && ts.includes(inicial) ? inicial : "ES-MD";
+      pintarHijos();
+      let t1;
+      $("dd-hijos").addEventListener("change", pintarHijos);
+      $("dd-edades").addEventListener("input", e => { const i = e.target.dataset.edad; if (i != null) edades[+i].edad = Math.max(0, Math.min(30, parseInt(e.target.value, 10) || 0)); });
+      $("dd-form").addEventListener("input", () => { clearTimeout(t1); t1 = setTimeout(pintar, 150); });
+      $("dd-form").addEventListener("change", pintar);
+      document.addEventListener("mapafiscal:vista", e => { if (e.detail && e.detail.vista === "encuentra-deducciones") pintar(); });
+      if (!$("v-encuentra-deducciones").hidden) pintar();
+    }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  });
 })();
