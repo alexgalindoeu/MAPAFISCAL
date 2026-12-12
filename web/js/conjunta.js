@@ -326,21 +326,25 @@
     sel.innerHTML = territorios(P).map(t => `<option value="${t}">${esc(P.territorios[t].nombre)}${P.territorios[t].regimen !== "comun" ? " (foral)" : ""}</option>`).join("");
     sel.value = P.territorios[valor] ? valor : sel.options[0].value;
   };
-  cargarDatos().then(() => {
-    const P = PS[ejercicioActual()];
-    for (const id of ["cj-ejercicio", "dp-ejercicio"]) { $(id).innerHTML = ejercicios().map(y => `<option value="${y}">${esc(rotEj(y).completo)}</option>`).join(""); $(id).value = String(ejercicioActual()); }
-    opciones(P, $("cj-territorio"), "ES-MD"); opciones(P, $("dp-territorio"), "ES-MD");
-    edadesCj = hijos("cj-hijos", "cj-edades"); edadesDp = hijos("dp-hijos", "dp-edades");
-    const enlazar = (form, f) => { let t; $(form).addEventListener("input", () => { clearTimeout(t); t = setTimeout(f, 150); }); $(form).addEventListener("change", f); };
-    enlazar("cj-form", pintarCj); enlazar("dp-form", pintarDp);
-    $("cj-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("cj-territorio").value = tr.dataset.t; pintarCj(); } });
-    $("dp-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("dp-territorio").value = tr.dataset.t; pintarDp(); } });
-    document.addEventListener("mapafiscal:vista", e => {
-      const v = e.detail && e.detail.vista;
-      if (v === "conjunta") pintarCj();
-      if (v === "dos-pagadores") pintarDp();
-    });
-    if (!$("v-conjunta").hidden) pintarCj();
-    if (!$("v-dos-pagadores").hidden) pintarDp();
-  }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  // los datos se piden al abrir la herramienta, no al entrar en la portada (MapafiscalUI.alAbrirVista)
+  const alAbrir = (ids, fn) => (window.MapafiscalUI && window.MapafiscalUI.alAbrirVista ? window.MapafiscalUI.alAbrirVista(ids, fn) : fn());
+  alAbrir(["v-conjunta", "v-dos-pagadores"], () => {
+    cargarDatos().then(() => {
+      const P = PS[ejercicioActual()];
+      for (const id of ["cj-ejercicio", "dp-ejercicio"]) { $(id).innerHTML = ejercicios().map(y => `<option value="${y}">${esc(rotEj(y).completo)}</option>`).join(""); $(id).value = String(ejercicioActual()); }
+      opciones(P, $("cj-territorio"), "ES-MD"); opciones(P, $("dp-territorio"), "ES-MD");
+      edadesCj = hijos("cj-hijos", "cj-edades"); edadesDp = hijos("dp-hijos", "dp-edades");
+      const enlazar = (form, f) => { let t; $(form).addEventListener("input", () => { clearTimeout(t); t = setTimeout(f, 150); }); $(form).addEventListener("change", f); };
+      enlazar("cj-form", pintarCj); enlazar("dp-form", pintarDp);
+      $("cj-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("cj-territorio").value = tr.dataset.t; pintarCj(); } });
+      $("dp-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("dp-territorio").value = tr.dataset.t; pintarDp(); } });
+      document.addEventListener("mapafiscal:vista", e => {
+        const v = e.detail && e.detail.vista;
+        if (v === "conjunta") pintarCj();
+        if (v === "dos-pagadores") pintarDp();
+      });
+      if (!$("v-conjunta").hidden) pintarCj();
+      if (!$("v-dos-pagadores").hidden) pintarDp();
+    }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  });
 })();
