@@ -112,7 +112,7 @@
     </li>`).join("");
     return `<p class="afiliados-etiqueta">Publicidad · enlaces de afiliado</p>
     <ul class="afiliados-lista">${items}</ul>
-    <p class="afiliados-nota">${esc(nota || "Si contratas desde estos enlaces, Mapafiscal puede cobrar una comisión. No cambia ningún cálculo ni la información de la web.")} <a href="/legal/aviso-legal.html#afiliados">Más información</a></p>`;
+    <p class="afiliados-nota">${esc(nota || "Si contratas desde estos enlaces, Mapafiscal puede cobrar una comisión. No cambia ningún cálculo ni la información de la web.")} <a href="/legal/aviso-legal.html#afiliados">Cómo funcionan estos enlaces</a></p>`;
   }
 
   // Ahorro en el IRPF del mismo cálculo con `extra` € más de aportación del declarante a planes
