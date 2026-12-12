@@ -71,7 +71,9 @@
 
   // ==== navegador ==========================================================================
   const cfg = window.MAPAFISCAL_CONFIG || {};
-  const gc = activa(cfg), ga = gaActiva(cfg), cl = clarityActiva(cfg);
+  // solo en el dominio publicado: las pruebas en localhost o en vistas previas no se miden
+  const real = /(^|\.)mapafiscal\.es$/.test(location.hostname);
+  const gc = real && activa(cfg), ga = real && gaActiva(cfg), cl = real && clarityActiva(cfg);
   if (!gc && !ga && !cl) return;
 
   // ---- GoatCounter (sin cookies)
