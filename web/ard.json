@@ -1,0 +1,45 @@
+{
+  "specVersion": "0.91",
+  "publisher": "Mapafiscal",
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:mapafiscal.es:web:calculadora-irpf",
+      "displayName": "Mapafiscal: calculadora del IRPF en los 19 territorios fiscales de España",
+      "description": "Calculadora gratuita del IRPF 2025 y 2026 con la normativa de cada comunidad autónoma, las tres diputaciones forales vascas y Navarra. El cálculo se hace en el navegador, sin registro; cada cifra cita su norma (BOE, boletines oficiales o AEAT).",
+      "type": "text/html",
+      "url": "https://mapafiscal.es/",
+      "tags": ["IRPF", "impuestos", "España", "renta", "calculadora"],
+      "representativeQueries": [
+        "¿Cuánto IRPF pago con un sueldo de 30.000 euros en Madrid?",
+        "¿En qué comunidad autónoma se paga menos IRPF?",
+        "¿Cuál es mi sueldo neto mensual con 40.000 euros brutos en Cataluña?",
+        "¿Me conviene la declaración conjunta o la individual?"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:mapafiscal.es:docs:llms",
+      "displayName": "Mapafiscal para modelos de lenguaje (llms.txt)",
+      "description": "Resumen del sitio con enlaces a las páginas clave; el texto completo está en https://mapafiscal.es/llms-full.txt.",
+      "type": "text/plain",
+      "url": "https://mapafiscal.es/llms.txt",
+      "representativeQueries": [
+        "Tramos del IRPF por comunidad autónoma",
+        "Deducciones autonómicas del IRPF con su fuente oficial"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:mapafiscal.es:datos:ranking-irpf-2025",
+      "displayName": "Ranking del IRPF 2025 por territorio (datos abiertos)",
+      "description": "IRPF de varios sueldos en los 19 territorios fiscales, calculado con el motor de Mapafiscal. También en CSV: https://mapafiscal.es/datos/ranking-irpf-2025.csv",
+      "type": "application/json",
+      "url": "https://mapafiscal.es/datos/ranking-irpf-2025.json",
+      "representativeQueries": [
+        "Comparativa del IRPF entre comunidades autónomas en 2025",
+        "Datos del IRPF por comunidad para citar en una noticia"
+      ]
+    }
+  ]
+}

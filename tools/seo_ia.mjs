@@ -17,6 +17,8 @@ export const BOTS_IA = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Exten
 export function robotsTxt() {
   return `Sitemap: ${SITIO}/sitemap.xml
 Sitemap: ${SITIO}/sitemap_index.xml
+# Catálogo de recursos para agentes de IA (Agentic Resource Discovery): ${SITIO}/ard.json
+Agentmap: ${SITIO}/ard.json
 
 # Los buscadores y los asistentes de IA son bienvenidos: pueden leer y citar todo Mapafiscal.
 # Resumen del sitio para modelos de lenguaje: ${SITIO}/llms.txt (texto completo en ${SITIO}/llms-full.txt).
