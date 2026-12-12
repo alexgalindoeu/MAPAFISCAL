@@ -1,0 +1,78 @@
+{
+  "id": "mismo-sueldo-dos-ciudades-madrid",
+  "seccion": "motor",
+  "titulo": "El mismo sueldo, dos ciudades: Madrid no siempre gana",
+  "entradilla": "La fama de «bajos impuestos» de Madrid se enfrenta a los datos: con 30.000 € brutos, un asalariado de Navarra se queda 191,67 € netos más al año que uno de Madrid. La herramienta de comparación de sueldos permite verlo para cualquier importe.",
+  "fecha": "2026-12-13",
+  "lectura_min": 4,
+  "fuente": "Orden PJC/297/2026, de 30 de marzo, de cotización para 2026 (BOE-A-2026-7296), para la Seguridad Social; normativa de los tramos y escalas autonómicas y forales del IRPF 2026 citada en los datos del motor de Mapafiscal",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7296",
+  "cuerpo": [
+    {
+      "tipo": "p",
+      "texto": "Cuando surge una oferta de trabajo en otra ciudad, la primera cuenta que se hace es la del sueldo bruto. La segunda debería ser la del sueldo neto, porque el IRPF cambia con la comunidad de residencia. La herramienta de comparación de Mapafiscal calcula, para el mismo bruto, la Seguridad Social, el IRPF y el neto en cada uno de los 19 territorios fiscales de España, con el supuesto por defecto de un asalariado de 40 años, sin hijos y con contrato indefinido."
+    },
+    {
+      "tipo": "p",
+      "texto": "El resultado desmonta un tópico. Con 30.000 € brutos en la renta de 2026, la comunidad que más dinero deja en el bolsillo no es Madrid: es Navarra. Su IRPF foral, regulado en el texto refundido aprobado por el Decreto Foral Legislativo 4/2008, se lleva 4.406,35 € del año, menos que los 4.598,02 € del IRPF de Madrid."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Cinco territorios, el mismo bruto"
+    },
+    {
+      "tipo": "p",
+      "texto": "La cotización a la Seguridad Social del trabajador es la misma en los cinco territorios (1.950 € al año, según la Orden PJC/297/2026): toda la diferencia la produce el IRPF. Esta es la comparación con 30.000 € brutos al año:"
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "30.000 € brutos en 2026: IRPF y neto en cinco territorios (asalariado de 40 años, sin hijos, contrato indefinido, 12 pagas)",
+      "cabecera": ["Territorio", "IRPF del año", "Neto al año", "Neto al mes (12 pagas)"],
+      "filas": [
+        ["Comunidad de Madrid", "4.598,02 €", "23.451,98 €", "1.954 €"],
+        ["Comunidad Foral de Navarra", "4.406,35 €", "23.643,65 €", "1.970 €"],
+        ["Bizkaia", "4.495,00 €", "23.555,00 €", "1.963 €"],
+        ["Comunitat Valenciana", "4.743,06 €", "23.306,94 €", "1.942 €"],
+        ["Andalucía", "4.862,45 €", "23.187,55 €", "1.932 €"],
+        ["Cataluña", "4.958,75 €", "23.091,25 €", "1.924 €"]
+      ]
+    },
+    {
+      "tipo": "p",
+      "texto": "De Madrid a Cataluña hay 360,73 € de diferencia anual, y de Madrid a Navarra, 191,67 € a favor de Navarra. No es una rareza de este sueldo: los tres territorios forales del País Vasco quedan por delante de Madrid en el ranking del IRPF con casi todos los niveles de renta, y la ventaja de cada territorio cambia con el bruto, porque las escalas tienen tramos distintos."
+    },
+    {
+      "tipo": "h2",
+      "texto": "Lo que la comparación no ve"
+    },
+    {
+      "tipo": "p",
+      "texto": "El neto fiscal no es el coste de vida ni el salario final de la negociación: alquileres, transporte, precios y la propia oferta pesan tanto o más. Pero sí marca el punto de partida: entre dos ofertas con el mismo bruto, la diferencia fiscal puede llegar a los cientos de euros al año, y la herramienta la muestra sin hoja de cálculo."
+    },
+    {
+      "tipo": "p",
+      "texto": "Son estimaciones calculadas con el motor de Mapafiscal, no liquidaciones oficiales: no incluyen deducciones autonómicas, aportaciones a planes de pensiones ni otras circunstancias personales."
+    },
+    {
+      "tipo": "p",
+      "texto": "Herramienta: compara tu sueldo bruto en los 19 territorios en mapafiscal.es/comparar-sueldo/, cambiando el importe y viendo el neto al año y al mes en cada comunidad."
+    }
+  ],
+  "titulo_seo": "El mismo sueldo, dos ciudades: Madrid no siempre gana",
+  "descripcion": "Con 30.000 € brutos, un asalariado de Navarra cobra 191,67 € netos más al año que uno de Madrid. Comparación del IRPF y el neto en cinco territorios con el motor de Mapafiscal.",
+  "respuesta_corta": "Con 30.000 € brutos en 2026, Navarra deja el neto más alto de los grandes territorios (23.643,65 € al año, 1.970 € al mes), por delante de Bizkaia (23.555,00 €) y Madrid (23.451,98 €): la fama fiscal de Madrid no se sostiene en todos los sueldos y territorios.",
+  "faq": [
+    {
+      "pregunta": "¿Se cobra más neto en Madrid que en otras comunidades?",
+      "respuesta": "Entre las comunidades de régimen común, Madrid suele quedar entre las que menos IRPF aplican, pero los territorios forales (Bizkaia, Gipuzkoa, Araba/Álava y Navarra) dejan más neto con el mismo bruto en buena parte de los niveles de renta."
+    },
+    {
+      "pregunta": "¿Por qué cambia el neto con la comunidad si el sueldo es el mismo?",
+      "respuesta": "Porque la parte autonómica (o foral) del IRPF depende de la escala de la comunidad de residencia. La cotización a la Seguridad Social del trabajador es la misma en todo el Estado."
+    },
+    {
+      "pregunta": "¿Qué más conviene mirar al comparar dos ofertas?",
+      "respuesta": "Además del neto fiscal: el coste de vida, la pagas extra, los beneficios sociales y la estabilidad del contrato. La herramienta cubre la parte fiscal."
+    }
+  ]
+}
