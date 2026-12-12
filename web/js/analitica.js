@@ -143,7 +143,7 @@
     a.className = "aviso-cookies";
     a.setAttribute("role", "region");
     a.setAttribute("aria-label", "Cookies de medición");
-    a.innerHTML = '<p>¿Nos dejas usar cookies de medición (Google Analytics y Microsoft Clarity) para saber qué partes de Mapafiscal se usan y mejorarlas? Nunca guardan los datos de tus cálculos. La web funciona igual si rechazas. <a href="/legal/cookies.html#analitica-google">Más información</a></p>' +
+    a.innerHTML = '<p>¿Nos dejas usar cookies de medición (Google Analytics y Microsoft Clarity) para saber qué partes de Mapafiscal se usan y mejorarlas? Nunca guardan los datos de tus cálculos. La web funciona igual si rechazas. <a href="/legal/cookies.html#analitica-google">Qué medimos y cómo</a></p>' +
       '<div class="aviso-cookies-botones"><button type="button" class="btn btn-sec btn-sm" data-an="no">Rechazar</button>' +
       '<button type="button" class="btn btn-sec btn-sm" data-an="si">Aceptar</button></div>';
     a.addEventListener("click", e => {
