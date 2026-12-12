@@ -5,7 +5,42 @@
 <link>https://mapafiscal.es/noticias/</link>
 <description>Lo que cambia en tus impuestos, con cada cifra calculada por el motor de Mapafiscal y su fuente oficial al lado.</description>
 <language>es</language>
-<lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+    <title>¿Te ofrecen trabajo en otra ciudad? Así se compara lo que de verdad ganarás</title>
+    <link>https://mapafiscal.es/noticias/comparar-ofertas-neto-territorio/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/comparar-ofertas-neto-territorio/</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Comparar dos ofertas de trabajo por el bruto es comparar mal: la Seguridad Social es la misma en toda España, pero el IRPF cambia con el territorio, y una oferta con menos bruto puede dejar más neto. Con 35.000 €, la diferencia entre comunidades llega a 604 € al año.</description>
+  </item>
+<item>
+    <title>Autónomos: cuánto IRPF paga según el territorio</title>
+    <link>https://mapafiscal.es/noticias/autonomos-irpf-territorio/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/autonomos-irpf-territorio/</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Dos autónomos con el mismo rendimiento neto no pagan lo mismo: el IRPF cambia con la comunidad o el territorio foral donde residan. Con 20.000 € netos al año, la diferencia entre el territorio más barato y el más caro de los seis comparados se acerca a los 1.000 €.</description>
+  </item>
+<item>
+    <title>Declaración conjunta: cuándo conviene y cuándo sale peor</title>
+    <link>https://mapafiscal.es/noticias/declaracion-conjunta-conviene/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/declaracion-conjunta-conviene/</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    <description>La declaración conjunta apenas tiene trampa teórica y sí mucha práctica: cuando uno de los dos gana poco o nada, ahorra; cuando los dos tienen sueldos parecidos, sale peor que dos declaraciones individuales. Tres ejemplos con cifras del motor lo muestran al céntimo.</description>
+  </item>
+<item>
+    <title>Donar: qué ONG desgravan y cuánto te devuelve Hacienda</title>
+    <link>https://mapafiscal.es/noticias/donar-ong-desgravar/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/donar-ong-desgravar/</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    <description>No toda donación desgrava: hace falta que la entidad esté acogida a la Ley 49/2002 de mecenazgo y que tengas el certificado. Con los porcentajes vigentes, Hacienda devuelve el 80 % de los primeros 250 € donados en el año, y la página de donar y desgravar lista ONG reales con la prueba de que cumplen.</description>
+  </item>
+<item>
+    <title>Te suben 3.000 €: cuánto llega de verdad a tu bolsillo</title>
+    <link>https://mapafiscal.es/noticias/subida-3000-neto-bolsillo/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/subida-3000-neto-bolsillo/</guid>
+    <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Una subida de 3.000 € brutos no son 250 € más al mes en la cuenta. Antes pasan la Seguridad Social y el IRPF, y lo que queda depende de dónde vivas: entre el 64 % y el 68 % de la subida llega neto. La herramienta del tipo marginal real lo calcula para cada territorio.</description>
+  </item>
 <item>
     <title>Por qué España tiene 19 IRPF distintos</title>
     <link>https://mapafiscal.es/noticias/por-que-espana-tiene-19-irpf/</link>

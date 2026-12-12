@@ -1,0 +1,35 @@
+{
+  "id": "declaracion-conjunta-conviene",
+  "seccion": "normas",
+  "estado": "publicada",
+  "titulo": "Declaración conjunta: cuándo conviene y cuándo sale peor",
+  "titulo_seo": "Declaración conjunta o individual: cuándo conviene cada una (2026)",
+  "descripcion": "La conjunta resta 3.400 € de la base, pero suma los sueldos en la escala y aplica un solo mínimo personal. Con un sueldo de 30.000 € ahorra hasta 1.002,89 €; con dos sueldos iguales, sale 2.781,80 € más cara. Ejemplos calculados con el motor.",
+  "entradilla": "La declaración conjunta apenas tiene trampa teórica y sí mucha práctica: cuando uno de los dos gana poco o nada, ahorra; cuando los dos tienen sueldos parecidos, sale peor que dos declaraciones individuales. Tres ejemplos con cifras del motor lo muestran al céntimo.",
+  "respuesta_corta": "La conjunta conviene cuando uno de los dos cónyuges tiene ingresos bajos o nulos: en Madrid, con 30.000 € y la pareja sin ingresos, ahorra 945,20 €; con un segundo sueldo de 12.000 €, 1.002,89 €. Con dos sueldos de 30.000 € sale peor: 2.781,80 € más que las dos individuales, porque los ingresos suman en la escala progresiva y solo se aplica un mínimo personal.",
+  "fecha": "2026-12-15",
+  "lectura_min": 5,
+  "fuente": "Ley 35/2006 del IRPF, arts. 82 a 86 (BOE-A-2006-20764)",
+  "fuente_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764",
+  "cuerpo": [
+    { "tipo": "p", "texto": "En la declaración conjunta la unidad familiar —el matrimonio con los hijos menores, o un progenitor con ellos— presenta una sola declaración con todas las rentas. A cambio, el artículo 84 de la Ley del IRPF concede una reducción de la base imponible de 3.400 € para el matrimonio y de 2.150 € para la familia monoparental. Parece un regalo, y en parte lo es; el problema está en lo que la conjunta se lleva por el camino." },
+    { "tipo": "cita", "texto": "El mínimo del contribuyente se aplica una sola vez por declaración, y los ingresos de los dos tributan juntos en la escala progresiva: esa es toda la aritmética de la conjunta." },
+    { "tipo": "h2", "texto": "Tres matrimonios, tres resultados" },
+    { "tipo": "p", "texto": "La herramienta de declaración conjunta de Mapafiscal calcula las dos modalidades y dice cuál deja una cuota menor. Estos son tres matrimonios de 40 años, sin hijos, en la Comunidad de Madrid, con la normativa de 2026:" },
+    { "tipo": "tabla", "titulo": "IRPF del año en Madrid: individual (los dos) frente a conjunta (2026)", "cabecera": ["Sueldos de la pareja", "Individual (los dos)", "Conjunta", "Conviene"], "filas": [
+      ["30.000 € y 0 €", "4.598,02 €", "3.652,82 €", "Conjunta (945,20 € menos)"],
+      ["30.000 € y 12.000 €", "4.598,02 €", "3.595,13 €", "Conjunta (1.002,89 € menos)"],
+      ["30.000 € y 30.000 €", "9.196,04 €", "11.977,84 €", "Individual (2.781,80 € menos)"]
+    ] },
+    { "tipo": "p", "texto": "El primer caso es el clásico: un sueldo y la pareja sin ingresos, que en la individual pierde su mínimo personal sin aprovecharlo. La reducción de 3.400 € y el mínimo compartido hacen que la conjunta ahorre 945,20 €. En el segundo caso, con un segundo sueldo de 12.000 €, la conjunta sigue ganando, incluso un poco más (1.002,89 €): el sueldo pequeño apenas empuja la escala y la reducción pesa más." },
+    { "tipo": "h2", "texto": "Cuando los dos cobran, la conjunta castiga" },
+    { "tipo": "p", "texto": "El tercer caso invierte el resultado: dos sueldos de 30.000 € tributan juntos, así que buena parte de la renta de la pareja sube de tramo en la escala progresiva. La reducción de 3.400 € no compensa esa subida y la conjunta acaba 2.781,80 € más cara que las dos declaraciones individuales. La herramienta calcula además el umbral aproximado a partir del cual el segundo sueldo elimina la ventaja: en Madrid, con 30.000 € del primero, está en unos 15.900 €." },
+    { "tipo": "h2", "texto": "La opción se renueva cada año" },
+    { "tipo": "p", "texto": "La modalidad vale solo para ese ejercicio: se elige al presentar la declaración y puede cambiarse dentro del plazo de la campaña. No es una decisión para siempre, sino un cálculo que conviene repetir cada año, sobre todo si uno de los dos ha cambiado de empleo, ha estado en ERTE o ha dejado de trabajar. La herramienta compara tu caso concreto en los 19 territorios fiscales en /declaracion-conjunta/." }
+  ],
+  "faq": [
+    { "pregunta": "¿Cuándo conviene la declaración conjunta?", "respuesta": "Cuando uno de los dos cónyuges gana poco o nada: la reducción de 3.400 € y el mínimo compartido compensan. Con dos sueldos parecidos, la individual siempre sale mejor." },
+    { "pregunta": "¿Cuánto se ahorra con la conjunta si solo uno trabaja?", "respuesta": "En Madrid, con 30.000 € y la pareja sin ingresos, 945,20 € en 2026, según el motor de Mapafiscal; el ahorro varía con el territorio y el sueldo." },
+    { "pregunta": "¿Se puede cambiar de conjunta a individual cada año?", "respuesta": "Sí: la opción es anual y se puede cambiar dentro del plazo de presentación de la declaración." }
+  ]
+}
