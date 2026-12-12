@@ -33,11 +33,15 @@ function terminaEn(sub: Stripe.Subscription): string | null {
 
 // Stripe no garantiza el orden de los eventos: en lugar de fiarse del objeto del evento,
 // se lee el estado actual de la suscripción, así un evento atrasado no deshace otro posterior.
+const PLANES_VALIDOS = new Set(["gestor", "despacho"]);
+
 async function sincronizar(s: Stripe, id: string) {
   const sub = await s.subscriptions.retrieve(id);
   const gestorId = sub.metadata?.gestor_id;
   if (!gestorId) return;               // ajena a Mapafiscal, o de una cuenta borrada (borrar-cuenta)
-  const plan = sub.metadata?.plan ?? "gestor";
+  // el plan lo pone crear-checkout en los metadatos; uno desconocido no se escribe nunca
+  const plan = String(sub.metadata?.plan ?? "gestor");
+  if (!PLANES_VALIDOS.has(plan)) { console.error("stripe-webhook: plan desconocido", plan, id); return; }
   const db = admin();
 
   // Si el gestor tiene otra suscripción activa, una antigua que termina no le quita el plan.
