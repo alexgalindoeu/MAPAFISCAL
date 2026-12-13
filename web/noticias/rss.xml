@@ -5,7 +5,42 @@
 <link>https://mapafiscal.es/noticias/</link>
 <description>Lo que cambia en tus impuestos, con cada cifra calculada por el motor de Mapafiscal y su fuente oficial al lado.</description>
 <language>es</language>
-<lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+    <title>¿Cuánto me queda de un premio de Navidad?</title>
+    <link>https://mapafiscal.es/noticias/premio-loteria-declarar/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/premio-loteria-declarar/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Hasta 40.000 € por décimo no pagan nada; del resto, el banco retiene el 20 % al cobrar. El premio no se incluye en la declaración de la renta.</description>
+  </item>
+<item>
+    <title>¿Cuánto queda de la pensión después de IRPF?</title>
+    <link>https://mapafiscal.es/noticias/pension-neta-despues-irpf/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/pension-neta-despues-irpf/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>La Seguridad Social no retiene IRPF, pero la pensión tributa igual que un sueldo. Con las pensiones más bajas el impuesto es cero o casi cero; a partir de cierto nivel, el IRPF se come un trozo visible de la paga.</description>
+  </item>
+<item>
+    <title>18.000 € brutos: cuánto queda al mes en cada comunidad</title>
+    <link>https://mapafiscal.es/noticias/sueldo-neto-18000-comunidades/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/sueldo-neto-18000-comunidades/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>El mismo bruto deja un neto distinto según dónde vivas, porque el IRPF tiene una mitad autonómica. Con 18.000 € al año, la diferencia entre el territorio que más deja y el que menos es de 166 € al año: poco para el bolsillo, pero el mapa de cómo grava cada comunidad.</description>
+  </item>
+<item>
+    <title>La paga extra de diciembre: por qué cobras menos</title>
+    <link>https://mapafiscal.es/noticias/paga-extra-diciembre-irpf/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/paga-extra-diciembre-irpf/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>La nómina de diciembre suma sueldo y extra, y en el recibo la diferencia se nota: a la paga extra no se le descuenta Seguridad Social, pero sí IRPF, y el resultado queda por debajo del bruto dividido por dos.</description>
+  </item>
+<item>
+    <title>Rescatar el plan de pensiones: cuánto te queda después de Hacienda</title>
+    <link>https://mapafiscal.es/noticias/rescate-plan-pensiones-hacienda/</link>
+    <guid isPermaLink="true">https://mapafiscal.es/noticias/rescate-plan-pensiones-hacienda/</guid>
+    <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Lo que sacas del plan se suma a tus demás ingresos y paga IRPF como el sueldo. La forma de cobrarlo —de una vez, como renta o mixta— cambia la factura: en un ejemplo de 60.000 €, la diferencia entre territorios supera los 1.400 €.</description>
+  </item>
 <item>
     <title>Por qué España tiene 19 IRPF distintos</title>
     <link>https://mapafiscal.es/noticias/por-que-espana-tiene-19-irpf/</link>
