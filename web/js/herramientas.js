@@ -501,39 +501,43 @@
   }, true);
   window.addEventListener("hashchange", () => { if (/^#sueldo-neto[?&]subida\b/.test(location.hash)) modoNeto = "subida"; });
 
-  cargarDatos().then(() => {
-    const P = PS[ejercicioActual()];
-    $("neto-ejercicio").innerHTML = ejercicios().map(y => `<option value="${y}">${esc(rotEj(y).completo)}</option>`).join("");
-    $("neto-ejercicio").value = String(ejercicioActual());
-    opcionesTerritorio(P, $("neto-territorio"), "ES-MD");
-    opcionesTerritorio(P, $("pp-territorio"), "ES-MD", x => x.regimen !== "foral_navarra");
-    edadesNeto = hijosWidget("neto-hijos", "neto-edades", [4, 7, 10, 13, 16]);
-    edadesPp = hijosWidget("pp-hijos", "pp-edades", [4, 7, 10, 13]);
-    let t1, t2;
-    $("neto-form").addEventListener("input", () => { clearTimeout(t1); t1 = setTimeout(pintarNeto, 120); });
-    $("neto-form").addEventListener("change", pintarNeto);
-    $("pp-form").addEventListener("input", () => { clearTimeout(t2); t2 = setTimeout(pintarPp, 120); });
-    $("pp-form").addEventListener("change", pintarPp);
-    document.querySelectorAll('input[name="neto-modo"]').forEach(r => r.addEventListener("change", () => { modoNeto = r.value; pintarNeto(); }));
-    document.querySelectorAll('input[name="pp-modo"]').forEach(r => r.addEventListener("change", () => { modoPp = r.value; pintarPp(); }));
-    // pulsar un territorio de una tabla lo elige
-    $("neto-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("neto-territorio").value = tr.dataset.t; pintarNeto(); } });
-    $("pp-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("pp-territorio").value = tr.dataset.t; pintarPp(); } });
-    // las herramientas se abren ya calculadas con el territorio que la persona haya elegido en la
-    // calculadora o en la portada (si no ha elegido otro aquí); si no, con Madrid
-    const tocado = {};
-    ["neto-territorio", "pp-territorio"].forEach(id => $(id).addEventListener("change", () => { tocado[id] = true; }));
-    const terrElegido = () => ["f-territorio", "mc-territorio"].map(id => $(id) && $(id).value)
-      .find(t => t && t !== "ES-MD" && P.territorios[t]) || null;
-    const sincronizar = id => {
-      const t = terrElegido(), sel = $(id);
-      if (!tocado[id] && t && [...(sel.options || [])].some(x => x.value === t)) sel.value = t;
-    };
-    document.addEventListener("mapafiscal:vista", e => {
-      const v = e.detail && e.detail.vista;
-      if (v === "sueldo-neto") { sincronizar("neto-territorio"); pintarNeto(); }
-      if (v === "plan-pensiones") { sincronizar("pp-territorio"); pintarPp(); }
-    });
-    pintarSiVisible();
-  }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  // los datos se piden al abrir la herramienta, no al entrar en la portada (MapafiscalUI.alAbrirVista)
+  const alAbrir = (ids, fn) => (window.MapafiscalUI && window.MapafiscalUI.alAbrirVista ? window.MapafiscalUI.alAbrirVista(ids, fn) : fn());
+  alAbrir(["v-sueldo-neto", "v-plan-pensiones"], () => {
+    cargarDatos().then(() => {
+      const P = PS[ejercicioActual()];
+      $("neto-ejercicio").innerHTML = ejercicios().map(y => `<option value="${y}">${esc(rotEj(y).completo)}</option>`).join("");
+      $("neto-ejercicio").value = String(ejercicioActual());
+      opcionesTerritorio(P, $("neto-territorio"), "ES-MD");
+      opcionesTerritorio(P, $("pp-territorio"), "ES-MD", x => x.regimen !== "foral_navarra");
+      edadesNeto = hijosWidget("neto-hijos", "neto-edades", [4, 7, 10, 13, 16]);
+      edadesPp = hijosWidget("pp-hijos", "pp-edades", [4, 7, 10, 13]);
+      let t1, t2;
+      $("neto-form").addEventListener("input", () => { clearTimeout(t1); t1 = setTimeout(pintarNeto, 120); });
+      $("neto-form").addEventListener("change", pintarNeto);
+      $("pp-form").addEventListener("input", () => { clearTimeout(t2); t2 = setTimeout(pintarPp, 120); });
+      $("pp-form").addEventListener("change", pintarPp);
+      document.querySelectorAll('input[name="neto-modo"]').forEach(r => r.addEventListener("change", () => { modoNeto = r.value; pintarNeto(); }));
+      document.querySelectorAll('input[name="pp-modo"]').forEach(r => r.addEventListener("change", () => { modoPp = r.value; pintarPp(); }));
+      // pulsar un territorio de una tabla lo elige
+      $("neto-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("neto-territorio").value = tr.dataset.t; pintarNeto(); } });
+      $("pp-ranking").addEventListener("click", e => { const tr = e.target.closest("tr[data-t]"); if (tr) { $("pp-territorio").value = tr.dataset.t; pintarPp(); } });
+      // las herramientas se abren ya calculadas con el territorio que la persona haya elegido en la
+      // calculadora o en la portada (si no ha elegido otro aquí); si no, con Madrid
+      const tocado = {};
+      ["neto-territorio", "pp-territorio"].forEach(id => $(id).addEventListener("change", () => { tocado[id] = true; }));
+      const terrElegido = () => ["f-territorio", "mc-territorio"].map(id => $(id) && $(id).value)
+        .find(t => t && t !== "ES-MD" && P.territorios[t]) || null;
+      const sincronizar = id => {
+        const t = terrElegido(), sel = $(id);
+        if (!tocado[id] && t && [...(sel.options || [])].some(x => x.value === t)) sel.value = t;
+      };
+      document.addEventListener("mapafiscal:vista", e => {
+        const v = e.detail && e.detail.vista;
+        if (v === "sueldo-neto") { sincronizar("neto-territorio"); pintarNeto(); }
+        if (v === "plan-pensiones") { sincronizar("pp-territorio"); pintarPp(); }
+      });
+      pintarSiVisible();
+    }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  });
 })();

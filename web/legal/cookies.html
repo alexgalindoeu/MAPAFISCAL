@@ -72,6 +72,7 @@
       <tr><td><code>mf-tema</code></td><td>El tema claro u oscuro que eliges con el botón del tema.</td><td>Hasta que vuelves a «Automático» o borras los datos del navegador</td></tr>
       <tr data-con-anuncios hidden><td><code>mapafiscal.sinAnuncios</code></td><td>Solo si tu cuenta tiene un plan de pago: recordar que no hay que dejar sitio para anuncios.</td><td>Se borra cuando la cuenta ya no tiene plan</td></tr>
       <tr data-consentimiento-propio hidden><td><code>mapafiscal.consentimiento</code></td><td>Guardar tu respuesta al aviso de cookies de publicidad (aceptar o rechazar).</td><td>24 meses como máximo; después te lo volvemos a preguntar</td></tr>
+      <tr><td><code>mapafiscal.consentimientoAnalitica</code></td><td>Guardar tu respuesta al aviso de cookies de medición (Google Analytics y Microsoft Clarity).</td><td>24 meses como máximo; después te lo volvemos a preguntar</td></tr>
       <tr data-prueba-carriles hidden><td><code>mapafiscal.pruebaCarriles</code></td><td>Mientras probamos dos diseños de la página (uno o dos espacios laterales para anuncios): recordar cuál te ha tocado, para que no cambie en cada visita.</td><td>Hasta que borras los datos del navegador</td></tr>
       <tr data-informe-anuncio hidden><td><code>mapafiscal.informeRecompensa</code> (<code>sessionStorage</code>)</td><td>Recordar que has visto el anuncio que desbloquea el informe completo.</td><td>Se borra al cerrar la pestaña</td></tr>
     </tbody>
@@ -113,7 +114,7 @@
 
   <section data-google-analytics hidden>
   <h2 id="analitica-google">Estadísticas con Google Analytics (solo si lo aceptas)</h2>
-  <p>Además de GoatCounter, Mapafiscal usa <b>Google Analytics</b> (Google Ireland Limited) para medir cómo se usa la web: páginas vistas y los mismos pasos de uso, nunca los datos ni los importes de la calculadora. Funciona con el <b>Modo de consentimiento de Google</b>: mientras no aceptes la analítica en el aviso de Google, no instala cookies ni guarda identificadores en tu navegador. Si la aceptas, usa estas cookies:</p>
+  <p>Además de GoatCounter, Mapafiscal usa <b>Google Analytics</b> (Google Ireland Limited) para medir cómo se usa la web: páginas vistas y los mismos pasos de uso, nunca los datos ni los importes de la calculadora. Funciona con el <b>Modo de consentimiento de Google</b>: mientras no aceptes la analítica en el aviso de cookies, no instala cookies ni guarda identificadores en tu navegador. Si la aceptas, usa estas cookies:</p>
   <div class="legal-tabla"><table>
     <thead><tr><th scope="col">Nombre</th><th scope="col">De quién</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th></tr></thead>
     <tbody>
@@ -121,7 +122,7 @@
       <tr><td><code>_ga_&lt;ID&gt;</code></td><td>Google (Analytics)</td><td>Mantener el estado de la visita</td><td>2 años</td></tr>
     </tbody>
   </table></div>
-  <p>Puedes cambiar tu elección cuando quieras desde «Configurar cookies» o instalar el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" rel="noopener">complemento de inhabilitación de Google Analytics</a>. Más detalle en la <a href="privacidad.html#visita">política de privacidad</a>.</p>
+  <p>Puedes cambiar tu elección cuando quieras con este botón: <button type="button" class="btn btn-sec btn-sm" data-cookies-analitica>Cambiar mi elección</button>, o instalar el <a href="https://tools.google.com/dlpage/gaoptout?hl=es" rel="noopener">complemento de inhabilitación de Google Analytics</a>. Más detalle en la <a href="privacidad.html#visita">política de privacidad</a>.</p>
   </section>
 
   <section data-clarity hidden>

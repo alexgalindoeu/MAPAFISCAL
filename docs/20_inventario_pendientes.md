@@ -88,6 +88,8 @@ Los comentarios del agente de ideas del 09-12 están ya recogidos arriba (#26, #
 
 | Fecha | Pendiente | Fuente (fichero y línea) |
 |---|---|---|
+| 11-12-2026 | **Activar el proxy de Cloudflare en `mapafiscal.es`** (el DNS ya está en Cloudflare, registros en «Solo DNS»): 1) SSL/TLS en «Completo», nunca «Flexible» (bucle con GitHub Pages); 2) nube naranja en los 4 registros A y en el CNAME `www`, sin tocar MX/TXT del correo; 3) «Bloquear bots de IA» y *robots.txt gestionado* desactivados. Sirve para ver en *AI Crawl Control* qué IA rastrea el sitio (GitHub Pages no da registros) y deja de mostrar el destino de GitHub Pages. Se deshace volviendo a nube gris | Decisión del dueño, 11-12-2026 («más adelante») |
+| 11-12-2026 | **Auditoría de la YouTube Data API** («YouTube API Services Audit and Quota Extension Form»): hasta que se apruebe, los vídeos subidos por API quedan privados y hay que programarlos a mano en YouTube Studio. App OAuth del proyecto de Google Cloud ya en producción, cliente de escritorio creado | Sesión del 11-12-2026 |
 | 10-12-2026 | **Montar IndexNow (Bing)**: «hay recordatorio programado en la sesión» | `docs/12_sesion_2026-12-09.md:28` |
 | 09-12-2026 | **ID de proyecto de Microsoft Clarity** y enmascaramiento «Estricto» en su panel; Clarity sigue apagado hasta poner `clarity` en `web/config.js` | `docs/12_sesion_2026-12-09.md:33` y `:8` |
 | 09-12-2026 | **Alta en Bing Webmaster Tools** (importar desde Search Console) | `docs/12_sesion_2026-12-09.md:34` |
