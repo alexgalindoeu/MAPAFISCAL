@@ -797,13 +797,10 @@
   function comprobarCalculos() {
     if (!sb) return Promise.resolve(false);
     if (calculosOk) return calculosOk;
-    // Sin indicios de sesión se pregunta con un fetch directo a PostgREST (la misma petición
-    // que haría supabase-js), para no descargar supabase-js en cada visita a la portada.
-    const consulta = sbReal || hayIndicioSesion() ? sb.from("calculos").select("id").limit(1)
-      : fetch(CFG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/calculos?select=id&limit=1",
-        { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } })
-        .then(async r => ({ status: r.status, error: r.ok ? null : await r.json().catch(() => ({})) }),
-          error => ({ status: 0, error }));
+    // Sin indicios de sesión no se pregunta: la tabla está desplegada y la RLS respondía 401, que
+    // Chrome anota como error de consola en cada visita (PageSpeed, «Prácticas recomendadas»).
+    if (!sbReal && !hayIndicioSesion()) return (calculosOk = Promise.resolve(true));
+    const consulta = sb.from("calculos").select("id").limit(1);
     calculosOk = consulta
       .then(({ error, status }) => !error || !(status === 404 || error.code === "PGRST205" || error.code === "42P01"))
       .catch(() => false);
@@ -1146,6 +1143,7 @@
     if (!yaGuardado) { $("guardar-calculo-msg").textContent = ""; $("guardar-calculo-msg").className = "mensaje guardar-calculo-msg"; }
     $("btn-guardar-calculo-txt").textContent = yaGuardado ? "Cálculo guardado" : "Guarda este cálculo";
   }
+  // `texto` es HTML de confianza (enlace al perfil): todo dato externo llega ya escapado con esc()
   function avisoGuardado(texto, error) {
     const m = $("guardar-calculo-msg");
     m.innerHTML = texto; m.className = "mensaje guardar-calculo-msg" + (error ? " error" : " ok");
@@ -1194,6 +1192,7 @@
   // recuerda en este navegador.
   const AVISO_CERRADO = "mapafiscal.avisoCuentaCerrado";
   const ICONO_GUARDAR = '<svg class="aviso-cuenta-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h7l2 2v10h-9z"/><path d="M5.5 2v3.5h4V2M5.5 14v-4.5h5V14"/></svg>';
+  // `texto` y `boton` son literales del código, nunca datos del usuario
   function pintarAviso(cont, texto, boton, accion) {
     if (!cont) return;
     const ver = !!(sb && sesionCargada && !sesion.usuario && sesion.calculosOk && !recordado(AVISO_CERRADO));
@@ -1295,7 +1294,7 @@
           return `<tr><td><div class="alias">${esc(c.alias)}</div>${c.notas ? `<div class="notas">${esc(c.notas)}</div>` : ""}</td>
             <td>${esc(corto(c.territorio))}</td><td class="num">${c.cuota_liquida != null ? eur(+c.cuota_liquida) : "—"}</td><td class="num">${res}</td>
             <td>${new Date(c.actualizado_en).toLocaleDateString("es-ES")}</td>
-            <td class="acc"><button class="btn btn-txt btn-sm" data-abrir="${c.id}">Abrir</button><button class="btn btn-txt btn-sm" data-informe="${c.id}">Informe</button><button class="btn btn-peligro btn-sm" data-borrar="${c.id}">Eliminar</button></td></tr>`;
+            <td class="acc"><button class="btn btn-txt btn-sm" data-abrir="${esc(c.id)}">Abrir</button><button class="btn btn-txt btn-sm" data-informe="${esc(c.id)}">Informe</button><button class="btn btn-peligro btn-sm" data-borrar="${esc(c.id)}">Eliminar</button></td></tr>`;
         }).join("") || `<tr><td colspan="6" class="vacio">Ningún cliente coincide con la búsqueda.</td></tr>`}</tbody></table></div></div>`;
     }
     $("cli-salir").addEventListener("click", async () => { await sb.auth.signOut(); cerrarCliente(); });
@@ -1987,6 +1986,8 @@
   if (brutoDeHash() != null) formulario.estado.personas.d1.salario = brutoDeHash();
   if (!GESTOR) $("btn-guardar-cliente").hidden = true;
   pintarHijos(); pintarGastosTerritorio(); recalcular(); marcarPestanaClientes(); mostrarVista({ moverFoco: Boolean(vistaDeHash()) });
+  // a partir de aquí, los cambios de vista sí entran con animación (ver .vistas-animadas en el CSS)
+  requestAnimationFrame(() => document.documentElement.classList.add("vistas-animadas"));
   // volver con «atrás» desde otra página: a la misma altura que se dejó
   window.addEventListener("pagehide", guardarScroll);
   try {
