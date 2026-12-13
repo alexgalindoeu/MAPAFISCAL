@@ -43,7 +43,18 @@
   try {
     [P, MAPA] = await Promise.all([datos("datos-params", "datos/params.json"), datos("datos-mapa", "datos/mapa_es.json")]);
   } catch (e) {
-    document.querySelector("main").innerHTML = `<div class="tarjeta" style="margin-top:32px">No se han podido cargar los datos de la normativa (${esc(e.message)}). Recarga la página.</div>`;
+    // Sin los datos no se puede calcular, pero el <main> NO se vacía: conservar todo el
+    // contenido estático de la página importa para quien ejecuta la web sin red (rastreadores
+    // de IA en sandbox, como el que mostró este caso en 2026-12-10) y para el lector en una
+    // red caprichosa. El aviso, arriba; el reintento es manual (recarga).
+    const main = document.querySelector("main");
+    if (main) {
+      const aviso = document.createElement("div");
+      aviso.className = "tarjeta";
+      aviso.style.cssText = "margin-top:24px;border-left:4px solid #b8860b";
+      aviso.textContent = `No se han podido cargar los datos de la normativa (${esc(e.message)}). Recarga la página para usar la calculadora.`;
+      main.insertBefore(aviso, main.firstChild);
+    }
     return;
   }
   let T = P.territorios;
