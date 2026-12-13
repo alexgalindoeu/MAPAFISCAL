@@ -196,28 +196,32 @@
       "Para la comunidad, si no ha aprobado cambios para el ejercicio nuevo, se mantienen los del anterior. Cifras redondeadas al euro.";
   }
 
-  cargar().then(ps => {
-    PS = ps;
-    const anios = Object.keys(PS).map(Number).sort((x, y) => x - y);
-    const P = PS[anios[anios.length - 1]];
-    if (anios.length < 2) { $("ej-principal").innerHTML = '<p class="vacio">Solo hay un ejercicio publicado.</p>'; return; }
-    const opt = sel => anios.map(a => `<option value="${a}">${a}</option>`).join("");
-    $("ej-anterior").innerHTML = opt(); $("ej-actual").innerHTML = opt();
-    $("ej-anterior").value = String(anios[anios.length - 2]); $("ej-actual").value = String(anios[anios.length - 1]);
-    $("ej-territorio").innerHTML = ORDEN.filter(t => P.territorios[t]).map(t => `<option value="${t}">${esc(P.territorios[t].nombre)}</option>`).join("");
-    const aplicarEnlace = () => {
-      const e = leerEnlace(location.hash);
-      $("ej-territorio").value = e.territorio && P.territorios[e.territorio] ? e.territorio : $("ej-territorio").value || "ES-MD";
-      if (e.bruto != null && window.MapafiscalImporte) $("ej-bruto").value = window.MapafiscalImporte.formatearImporte(e.bruto);
-    };
-    $("ej-territorio").value = "ES-MD";
-    aplicarEnlace();
-    let t1;
-    $("ej-form").addEventListener("input", () => { clearTimeout(t1); t1 = setTimeout(pintar, 150); });
-    $("ej-form").addEventListener("change", pintar);
-    $("ej-form").addEventListener("submit", e => e.preventDefault());
-    window.addEventListener("hashchange", () => { if (/^#ejercicios\?/.test(location.hash)) { aplicarEnlace(); pintar(); } });
-    document.addEventListener("mapafiscal:vista", e => { if (e.detail && e.detail.vista === "ejercicios") pintar(); });
-    if (!$("v-ejercicios").hidden) pintar();
-  }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  // los datos se piden al abrir la herramienta, no al entrar en la portada (MapafiscalUI.alAbrirVista)
+  const alAbrir = (ids, fn) => (window.MapafiscalUI && window.MapafiscalUI.alAbrirVista ? window.MapafiscalUI.alAbrirVista(ids, fn) : fn());
+  alAbrir(["v-ejercicios"], () => {
+    cargar().then(ps => {
+      PS = ps;
+      const anios = Object.keys(PS).map(Number).sort((x, y) => x - y);
+      const P = PS[anios[anios.length - 1]];
+      if (anios.length < 2) { $("ej-principal").innerHTML = '<p class="vacio">Solo hay un ejercicio publicado.</p>'; return; }
+      const opt = sel => anios.map(a => `<option value="${a}">${a}</option>`).join("");
+      $("ej-anterior").innerHTML = opt(); $("ej-actual").innerHTML = opt();
+      $("ej-anterior").value = String(anios[anios.length - 2]); $("ej-actual").value = String(anios[anios.length - 1]);
+      $("ej-territorio").innerHTML = ORDEN.filter(t => P.territorios[t]).map(t => `<option value="${t}">${esc(P.territorios[t].nombre)}</option>`).join("");
+      const aplicarEnlace = () => {
+        const e = leerEnlace(location.hash);
+        $("ej-territorio").value = e.territorio && P.territorios[e.territorio] ? e.territorio : $("ej-territorio").value || "ES-MD";
+        if (e.bruto != null && window.MapafiscalImporte) $("ej-bruto").value = window.MapafiscalImporte.formatearImporte(e.bruto);
+      };
+      $("ej-territorio").value = "ES-MD";
+      aplicarEnlace();
+      let t1;
+      $("ej-form").addEventListener("input", () => { clearTimeout(t1); t1 = setTimeout(pintar, 150); });
+      $("ej-form").addEventListener("change", pintar);
+      $("ej-form").addEventListener("submit", e => e.preventDefault());
+      window.addEventListener("hashchange", () => { if (/^#ejercicios\?/.test(location.hash)) { aplicarEnlace(); pintar(); } });
+      document.addEventListener("mapafiscal:vista", e => { if (e.detail && e.detail.vista === "ejercicios") pintar(); });
+      if (!$("v-ejercicios").hidden) pintar();
+    }).catch(() => { /* app.js ya avisa si no hay datos */ });
+  });
 })();

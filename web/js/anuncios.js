@@ -150,7 +150,7 @@
     aviso.setAttribute("aria-label", "Cookies de publicidad");
     aviso.innerHTML =
       '<p>Mostramos anuncios de Google para mantener Mapafiscal gratis. ¿Aceptas que Google use cookies para ello? ' +
-      'La web funciona igual si rechazas. <a href="/legal/cookies.html#publicidad">Más información</a></p>' +
+      'La web funciona igual si rechazas. <a href="/legal/cookies.html#publicidad">Cómo usamos las cookies de publicidad</a></p>' +
       '<div class="aviso-cookies-botones">' +
       '<button type="button" class="btn btn-sec btn-sm" data-consentir="no">Rechazar</button>' +
       '<button type="button" class="btn btn-sec btn-sm" data-consentir="si">Aceptar</button></div>';

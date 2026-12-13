@@ -6,15 +6,18 @@ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.4
 export const ACTIVOS = new Set(["active", "trialing", "past_due"]);
 
 // Orígenes de la web admitidos: SITE_ORIGIN, uno o varios separados por comas
-// (p. ej. "https://alexgalindoeu.github.io,http://localhost:8080"). Vacío = cualquiera.
-const ORIGENES = (Deno.env.get("SITE_ORIGIN") ?? "")
+// (p. ej. "https://mapafiscal.es,http://localhost:8080"). Si falta, solo la web publicada:
+// nunca "*" (falla cerrado si la variable no se configura).
+const WEB = "https://mapafiscal.es";
+const ORIGENES_ENV = (Deno.env.get("SITE_ORIGIN") ?? "")
   .split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean);
+const ORIGENES = ORIGENES_ENV.length ? ORIGENES_ENV : [WEB];
 
 /** Cabeceras CORS: devuelve el origen de la petición si está admitido. */
 export function cors(req: Request): Record<string, string> {
   const origen = req.headers.get("origin") ?? "";
   return {
-    "Access-Control-Allow-Origin": ORIGENES.length === 0 ? "*" : ORIGENES.includes(origen) ? origen : ORIGENES[0],
+    "Access-Control-Allow-Origin": ORIGENES.includes(origen) ? origen : ORIGENES[0],
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
@@ -39,13 +42,14 @@ function normalizar(u: URL): string {
  * origen está admitido en SITE_ORIGIN; si no, SITE_URL. Se le añade después "#vista".
  */
 export function urlVuelta(req: Request, volver?: unknown): string {
-  if (typeof volver === "string" && ORIGENES.length) {
+  if (typeof volver === "string") {
     try {
       const u = new URL(volver);
       if (ORIGENES.includes(u.origin)) return normalizar(u);
     } catch { /* URL no válida: se usa SITE_URL */ }
   }
-  const site = Deno.env.get("SITE_URL") ?? req.headers.get("origin") ?? "";
+  // nunca la cabecera Origin de la petición: la manda el cliente y daría una redirección abierta
+  const site = Deno.env.get("SITE_URL") || ORIGENES[0];
   try { return normalizar(new URL(site)); } catch { return site; }
 }
 

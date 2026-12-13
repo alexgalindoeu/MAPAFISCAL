@@ -121,7 +121,9 @@ function registroCambios(n = 40) {
 // Fuera los commits de trabajo (WIP, importación inicial) y, del asunto, las coletillas sobre
 // lo que queda por cotejar: el estado de cada parámetro ya se ve en Metodología.
 function limpiarAsunto(a) {
-  if (!a || /^(WIP\b|Importar$|Merge\b)/i.test(a.trim())) return "";
+  if (!a || /^(WIP\b|Importar$|Merge\b)/i.test(a.trim()) || /\bWIP\b|sin regenerar|sin revisar|guardado de seguridad/i.test(a)) return "";
+  // asuntos cortados o sin sentido fuera de contexto (p. ej. «k, l y t)»): sin mayúscula inicial
+  if (!/^[A-ZÁÉÍÓÚÑ0-9«]/.test(a.trim())) return "";
   return a.split(/(?<=[,;]) /).filter(p => !/provisional|incomplet|pendiente/i.test(p)).join(" ").replace(/[,;]\s*$/, "").trim();
 }
 
@@ -290,7 +292,8 @@ function construir({ conGit = true, previa = null } = {}) {
   const ok = res.filter(r => !r.error && !r.fallos.length);
   const cifras = res.reduce((s, r) => s + r.comprobaciones.length, 0);
   const porEjercicio = ejercicios.map(a => [a, res.filter(r => r.caso.js.ejercicio === a).length]).filter(([, n]) => n);
-  const terrCubiertos = new Set(res.map(r => r.caso.js.territorio)).size;
+  // solo los territorios de la lista (algún caso usa un código que no es uno de los 19)
+  const terrCubiertos = new Set(res.map(r => r.caso.js.territorio).filter(t => territorios[t])).size;
   const porTipo = t => res.filter(r => r.tipo === t).length;
 
   let git = previa && previa.git;
