@@ -67,4 +67,17 @@ icono(192, "icono-192.png");
 icono(512, "icono-512.png");
 icono(512, "icono-maskable-512.png", 0.1);
 icono(180, "apple-touch-icon.png");
+// /favicon.ico: muchos lectores (Google, asistentes de IA) lo piden en la raíz aunque haya
+// <link rel="icon">. Un ICO con un PNG de 48×48 dentro (formato admitido desde Windows Vista).
+icono(48, "favicon-48.png");
+{
+  const png = readFileSync(join(RAIZ, "web", "iconos", "favicon-48.png"));
+  const cab = Buffer.alloc(22);
+  cab.writeUInt16LE(0, 0); cab.writeUInt16LE(1, 2); cab.writeUInt16LE(1, 4);          // ICONDIR: 1 imagen
+  cab.writeUInt8(48, 6); cab.writeUInt8(48, 7); cab.writeUInt8(0, 8); cab.writeUInt8(0, 9);
+  cab.writeUInt16LE(1, 10); cab.writeUInt16LE(32, 12);                                  // planos, bits
+  cab.writeUInt32LE(png.length, 14); cab.writeUInt32LE(22, 18);                         // tamaño y posición
+  writeFileSync(join(RAIZ, "web", "favicon.ico"), Buffer.concat([cab, png]));
+  console.log(`./web/favicon.ico (48×48, ${((png.length + 22) / 1024).toFixed(1)} KB)`);
+}
 rmSync(tmp, { force: true });

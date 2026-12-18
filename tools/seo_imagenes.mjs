@@ -30,8 +30,8 @@ body { background: #edf1f0; color: #0d1b22; font-family: "Public Sans", sans-ser
   background-size: 40px 40px; }
 .caja { position: absolute; inset: 48px 56px; display: grid; grid-template-columns: 1fr 470px; gap: 40px; }
 .izq { display: flex; flex-direction: column; justify-content: space-between; }
-.marca { display: flex; align-items: center; gap: 14px; }
-.marca svg { width: 52px; height: 52px; }
+.marca { display: flex; align-items: baseline; gap: 1px; }
+.marca svg { align-self: center; transform: translateY(-1px); }
 .marca span { font-family: "Archivo"; font-stretch: 118%; font-weight: 800; font-size: 32px; letter-spacing: -.02em; }
 .ante { font-family: "IBM Plex Mono"; font-weight: 500; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; color: #1a36a8; margin: 0 0 12px; }
 h1 { font-family: "Archivo"; font-stretch: 112%; font-weight: 800; font-size: 60px; line-height: 1.04; letter-spacing: -.03em; margin: 0; }
@@ -46,7 +46,8 @@ table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nu
 td { padding: 4px 0; border-top: 1px solid #e3e9e7; font-size: 19px; }
 td.t { text-align: right; font-weight: 700; color: #1f3fc4; }
 tr:first-child td { border-top: 0; }`;
-const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f3fc4"/><path fill="#fff" d="M7 10.5 13 8v15.5L7 26z"/><path fill="#ffd23f" d="M13 8l6 2.5V26l-6-2.5z"/><path fill="#fff" fill-opacity=".55" d="M19 10.5 25 8v15.5L19 26z"/></svg>`;
+// la M de la marca (como en la cabecera de la web), seguida de «apafiscal»
+const LOGO = `<svg viewBox="0 0 101 82" width="35.6" height="28.8" aria-hidden="true"><polygon fill="#1f3fc4" points="2,80 16,4 28,4 54,30 46,41 24,20 17,80"/><polygon fill="#1f3fc4" points="72,2 83,2 99,80 85,80 75,30"/><polygon fill="#ffd23f" points="31,80 46,80 87,24 79,10"/></svg>`;
 
 function filasTramos(tramos) {
   let desde = 0;
@@ -73,7 +74,7 @@ export function imagenesTerritorios({ territorios, comparativas }) {
 <html lang="es"><head><meta charset="utf-8"><title>${esc(alt)}</title><style>${CSS}</style></head>
 <body><div class="caja">
   <div class="izq">
-    <div class="marca">${LOGO}<span>Mapafiscal</span></div>
+    <div class="marca">${LOGO}<span>apafiscal</span></div>
     <div>
       <p class="ante">IRPF ${ej} · ${comun ? "escala estatal + autonómica" : "tarifa foral"}</p>
       <h1>${esc(nombre)}</h1>
