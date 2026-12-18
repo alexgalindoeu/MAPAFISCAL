@@ -254,7 +254,9 @@ main:focus { outline: none; }
 
 /* ---- cabeceras de vista ----------------------------------------------------- */
 .vista { padding: 32px 0 56px; }
-.vista:not([hidden]) { animation: vista-entra var(--dur-lenta) var(--curva); }
+/* Solo al cambiar de vista, nunca en la primera carga: con opacity 0 el texto de la portada no
+   cuenta como pintado hasta que acaba la animación y retrasa el LCP en móvil (PageSpeed). */
+.vistas-animadas .vista:not([hidden]) { animation: vista-entra var(--dur-lenta) var(--curva); }
 @keyframes vista-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .cabecera-vista { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; margin-bottom: 24px; flex-wrap: wrap; }
 .cabecera-vista :is(h1, .titulo-vista) { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }

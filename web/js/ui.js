@@ -330,7 +330,15 @@
   // La configuración se lee al cabo de la espera: en las páginas generadas ui.js se ejecuta antes
   // que config.js (los dos con defer), así que al montar todavía no está.
   function montarAvisoDonativos(doc) {
-    setTimeout(() => {
+    // con el aviso de cookies a la vista, el de donativos espera a que se conteste: en el móvil
+    // los dos van abajo y se taparían
+    const tras = fn => {
+      const ck = doc.querySelector(".aviso-cookies:not([hidden])");
+      if (!ck || typeof global.MutationObserver !== "function") { fn(); return; }
+      const obs = new global.MutationObserver(() => { if (ck.hidden || !ck.isConnected) { obs.disconnect(); setTimeout(fn, 600); } });
+      obs.observe(ck, { attributes: true, attributeFilter: ["hidden"] });
+    };
+    setTimeout(() => tras(() => {
       const a = (global.MAPAFISCAL_CONFIG || {}).avisoDonativos;
       if (!a || !a.url || !/^https?:$/.test(doc.location.protocol) || doc.location.pathname.replace(/index\.html$/, "") === a.url) return;
       let e = estadoAvisoDonativos(a, new Date());
@@ -348,10 +356,26 @@
         clearInterval(reloj); el.remove();
         try { global.localStorage.setItem(CLAVE_AVISO + e.anio, "cerrado"); } catch (err) { /* solo esta visita */ }
       });
-    }, 2500);
+    }), 2500);
   }
 
-  const API = { CLAVE_TEMA, SCRIPT_TEMA, CATALOGO, ICONOS, icono, REDES, HTML_BTN_TEMA, HTML_BTN_PANEL, resolver, htmlPanel, htmlRedes, estadoAvisoDonativos, htmlAvisoDonativos };
+  // Arranque diferido de una herramienta de la app: `fn` se ejecuta ya si alguna de sus vistas
+  // (section.vista con esos id) está visible o si la página no las tiene (páginas sueltas), y
+  // si no, la primera vez que se abra una. Así la portada no descarga los datos de todas las
+  // herramientas ocultas (params de otros ejercicios, deducciones…), solo los de la que se usa.
+  function alAbrirVista(ids, fn) {
+    const d = global.document;
+    const secs = d ? ids.map(id => d.getElementById(id)).filter(Boolean) : [];
+    if (!secs.length || secs.some(s => !s.hidden) || typeof global.MutationObserver !== "function") { fn(); return; }
+    let hecho = false;
+    const obs = new global.MutationObserver(() => {
+      if (hecho || !secs.some(s => !s.hidden)) return;
+      hecho = true; obs.disconnect(); fn();
+    });
+    secs.forEach(s => obs.observe(s, { attributes: true, attributeFilter: ["hidden"] }));
+  }
+
+  const API = { CLAVE_TEMA, SCRIPT_TEMA, CATALOGO, ICONOS, icono, REDES, HTML_BTN_TEMA, HTML_BTN_PANEL, resolver, htmlPanel, htmlRedes, estadoAvisoDonativos, htmlAvisoDonativos, alAbrirVista };
   if (typeof module === "object" && module.exports) module.exports = API;
   else global.MapafiscalUI = API;
   if (typeof document !== "undefined") {
