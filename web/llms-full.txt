@@ -701,7 +701,7 @@ No. El IBI (impuesto sobre bienes inmuebles) es un impuesto municipal, no forma 
 ## IRPF en Bizkaia 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/bizkaia/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-18
 
 En resumen: en Bizkaia el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 1 de 19.
 
@@ -759,7 +759,7 @@ En resumen: esta página recoge 10 deducciones forales de Bizkaia para la renta 
 ## IRPF en Gipuzkoa 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/gipuzkoa/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-18
 
 En resumen: en Gipuzkoa el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 2 de 19.
 
@@ -817,7 +817,7 @@ En resumen: esta página recoge 10 deducciones forales de Gipuzkoa para la renta
 ## IRPF en Araba/Álava 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/araba-alava/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-18
 
 En resumen: en Araba/Álava el IRPF de 2025 va del 23 % al 49 %, con su tarifa foral; el tipo máximo se aplica desde 204.270 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.547 € de IRPF (tipo medio sobre el sueldo bruto del 15,2 %), el puesto 3 de 19.
 
@@ -875,7 +875,7 @@ En resumen: esta página recoge 8 deducciones forales de Araba/Álava para la re
 ## IRPF en Navarra 2025 y 2026: tablas, renta y tipo marginal
 
 URL: https://mapafiscal.es/irpf/navarra/
-Actualizado el 2026-12-09
+Actualizado el 2026-12-18
 
 En resumen: en Comunidad Foral de Navarra el IRPF de 2025 va del 13 % al 52 %, con su tarifa foral; el tipo máximo se aplica desde 334.344 € de base liquidable. Con 30.000 € brutos al año, una persona sin hijos paga 4.584 € de IRPF (tipo medio sobre el sueldo bruto del 15,3 %), el puesto 4 de 19.
 

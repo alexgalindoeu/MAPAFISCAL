@@ -302,16 +302,27 @@ function paginaTerritorio(codigo) {
     ];
     return vs.find(v => v.length <= MAX_DESC) || vs[vs.length - 1];
   }
+  // Descripción foral: la cifra con 30.000 € frente a la media, como en régimen común. Con el
+  // título genérico, «irpf gipuzkoa» tenía 280 impresiones y 0 clics (Search Console, 19-11 a 16-12).
+  function descripcionForal() {
+    const ded = t.regimen === "foral_navarra" ? "mínimos" : "minoración";
+    const vs = [
+      `IRPF ${corto} ${anios}, tarifa foral: con 30.000 € pagas ${euros(fila30.cuota_liquida_total)} (media de los ${m30.n}: ${euros(m30.cuota)}). Tablas del ${pctTipo(tMin)} al ${pctTipo(tMax)}, ${ded} y deducciones.`,
+      `IRPF ${corto} ${anios}: con 30.000 € pagas ${euros(fila30.cuota_liquida_total)} (media de los ${m30.n}: ${euros(m30.cuota)}). Tablas del ${pctTipo(tMin)} al ${pctTipo(tMax)} y deducciones forales.`,
+      `IRPF ${corto} ${anios}: con 30.000 € pagas ${euros(fila30.cuota_liquida_total)} (media de los ${m30.n}: ${euros(m30.cuota)}). Tablas y deducciones forales.`
+    ];
+    return vs.find(v => v.length <= MAX_DESC) || vs[vs.length - 1];
+  }
   return layout({
     jsonld: [jsonLdMigas([["Inicio", "/"], ["IRPF por territorio", "/irpf/"], [nombre, `/irpf/${slug}/`]]), jsonLdFaq(faq),
       jsonLdDataset({ nombre: `Escala del IRPF en ${nombre} ${anios}`, descripcion: `Tramos de la base liquidable general y tipo marginal del IRPF en ${nombre}${esComun ? " (escala estatal más autonómica)" : " (tarifa foral)"}, del ${pctTipo(tMin)} al ${pctTipo(tMax)}.`, ruta: `/irpf/${slug}/`, generado: territorios.generado, ambito: nombre, fuentes: fuentesEscala.flatMap(f => [f.norma, f.fuente]),
         conLirpf: esComun, periodo: anios.replace(" y ", "/") }), jsonLdImagen(img, `/irpf/${slug}/`)],
     imagen: imagenCabecera(img),
     title: !esComun
-      ? `IRPF ${corto} ${anios}: tablas, renta y tipo marginal`
+      ? tituloQueQuepa(`IRPF ${corto} ${anios}: tablas del ${pctTipo(tMin)} al ${pctTipo(tMax)} y cuánto pagas`, `IRPF ${corto} ${anios}: tablas del ${pctTipo(tMin)} al ${pctTipo(tMax)}`, `IRPF ${corto} ${anios}: tablas y tipo marginal`)
       : con26 ? `IRPF ${corto} 2025 y 2026: tabla de tramos hasta el ${pctTipo(tMax)}` : tituloQueQuepa(`IRPF en ${corto} 2025: tramos, tipos y cuánto se paga`, `IRPF en ${corto} 2025: tramos y tipos`),
     description: !esComun
-      ? `IRPF y renta ${anios} en ${corto}: tablas (del ${pctTipo(tMin)} al ${pctTipo(tMax)}), tipo marginal y medio por sueldo, ${t.regimen === "foral_navarra" ? "mínimos" : "minoración"} y deducciones forales. Calculadora gratis.`
+      ? descripcionForal()
       : descripcionComun(),
     canonical: `/irpf/${slug}/`,
     breadcrumb: `<a href="/index.html">Inicio</a> › <a href="/irpf/">IRPF por territorio</a> › ${esc(nombre)}`,
