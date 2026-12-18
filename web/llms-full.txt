@@ -2612,7 +2612,7 @@ No. Es una estimación informativa con los datos que se introducen; no sustituye
 ## Sobre Mapafiscal
 
 URL: https://mapafiscal.es/sobre-mapafiscal/
-Actualizado el 2026-12-13
+Actualizado el 2026-12-18
 
 Mapafiscal es una calculadora gratuita del IRPF para los 19 territorios fiscales de España. Te dice cuánto pagarás en la renta, cuánto te queda del sueldo y cómo cambia todo según dónde vivas, con la normativa oficial de cada territorio aplicada paso a paso.
 
